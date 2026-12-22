@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Flamegraph'da ikkita funksiya ramkasi: `parse_number` eni 30%, `format_value` eni 5%. X o'qi haqida qaysi gap to'g'ri?"
     options:
-      - "X o'qi vaqt: chapdagi ramka avval, o'ngdagisi keyin bajarilgan"
-      - "Ramkalar eng uzun bajarilgan funksiya bo'yicha chapdan o'ngga saralangan"
-      - "X o'qi chaqiruvlar soni, har ramka funksiya necha marta chaqirilganini ko'rsatadi"
-      - "X o'qi sample'lar ulushi: en katta bo'lsa, funksiya (va uning ichidagilar) sample'larning shuncha qismida stack'da bo'lgan; tartib alifbo bo'yicha, vaqt bo'yicha emas"
+      - "X o'qi vaqt chizig'i: chapdagi ramka avval, o'ngdagi ramka esa undan ancha keyinroq bajarilgan"
+      - "Ramkalar eni bo'yicha chapdan o'ngga saralanadi: eng sekin funksiya doim chapda"
+      - "X o'qi chaqiruvlar soni: ramka eni funksiya necha marta chaqirilganini ko'rsatadi"
+      - "X o'qi sample ulushi: eni stack'da bo'lgan ulushni ko'rsatadi, tartib vaqtni bildirmaydi"
     answer: 3
     explain: "Flamegraph sample'larni stack bo'yicha birlashtiradi. Eni sample'lar ulushi, balandligi stack chuqurligi. Ramkalar odatda nom bo'yicha tartiblanadi, shuning uchun chap-o'ng vaqt emas. Chaqiruvlar soni ham ko'rinmaydi: kam chaqiriladigan lekin sekin funksiya keng bo'ladi."
   - q: "Release build'ni profiler ostida ishga tushirdingiz va natijada manba qatorlarisiz, `_ZN3foo3barE` ko'rinishidagi nomlar chiqdi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "Dev build'ga o'tish: u debug info beradi"
-      - "Release profilga `debug = \"line-tables-only\"` qo'shib qayta build qilish va kerak bo'lsa `-C symbol-mangling-version=v0` yoki rustfilt ishlatish"
-      - "`strip = \"symbols\"` yoqish"
-      - "`opt-level = 0` qo'yish"
+      - "Dev build'ga o'tib profiling qilish: unda debug info to'liq, kod esa o'sha kod"
+      - "Release profilga `debug = \"line-tables-only\"` qo'shib qayta build qilish"
+      - "`strip = \"symbols\"` yoqib, profiler'ga toza nomlarni ko'rsatish"
+      - "Release profilga `opt-level = 0` qo'yish: shunda qator ma'lumoti qaytib keladi"
     answer: 1
-    explain: "Release default'da debug info yozmaydi. `line-tables-only` minimal qo'shimcha xarajat bilan nom va qator ma'lumotini beradi, optimizatsiya saqlanadi. Dev build boshqa kodni profiling qiladi, strip esa teskarisini qiladi (simvollarni o'chiradi), opt-level = 0 esa yana debug build bo'ladi. Mangling nomlari rustfilt yoki v0 format bilan o'qiladi."
+    explain: "Release default'da debug info yozmaydi. `line-tables-only` minimal qo'shimcha xarajat bilan nom va qator ma'lumotini beradi, optimizatsiya saqlanadi. Dev build boshqa kodni profiling qiladi, strip esa teskarisini qiladi (simvollarni o'chiradi), opt-level = 0 esa yana debug build bo'ladi. Mangling nomlari rustfilt yoki `-C symbol-mangling-version=v0` format bilan o'qiladi."
   - q: "CI'da 'bu PR hot path'ni sekinlashtirmadi' tekshiruvi kerak. Wall-time o'lchov virtual runner'da juda shovqinli. Qaysi yondashuv mos?"
     options:
-      - "Flamegraph'ni har PR'da qo'lda ko'zdan kechirish"
-      - "Wall-time chegarasini qattiqroq qilish (masalan, 1%)"
-      - "Callgrind (yoki shunga o'xshash instruction-count) bilan o'lchash: instruction soni deyarli deterministik, shovqinga kam bog'liq"
-      - "Debug build'da o'lchash, chunki u sekinroq va farq katta ko'rinadi"
+      - "Har PR'da flamegraph olib, hot path ramkasining enini qo'lda solishtirish"
+      - "Wall-time o'lchovini qoldirib, regressiya chegarasini 1% gacha qattiqlashtirish"
+      - "Callgrind bilan instruction sonini o'lchash: u ancha deterministik bo'ladi"
+      - "Debug build'da wall-time o'lchash: kod sekinroq, shuning uchun farq aniqroq"
     answer: 2
     explain: "perf-book wall-time varyansi yuqori ekanini va instruction count kabi metrikalar muqobil bo'lishini aytadi. Callgrind dasturni simulyatsiya qilib instruction'larni sanaydi: sekin (bizning o'lchovda bitta ishga tushirish sezilarli sekinlashadi), lekin takrorlanuvchan. Instruction count wall-time'ga to'liq teng emas (kesh va tarmoq hisobga olinmaydi), shuning uchun u regressiya signali, haqiqiy tezlik o'lchovi emas."
   - q: "DHAT 100 000 qatorni 5 marta aggregate qilganda: `parse_v1` ning `collect()` qatori 1 000 000 blok, `to_string()` qatori 500 000 blok, `device.clone()` qatori 500 000 blok bergan. Bir qatorga nechta allocation to'g'ri keladi va nima uchun collect() ikkita?"
     options:
-      - "3 ta; collect() ikkitasi hash jadval uchun"
-      - "4 ta; collect() boshlang'ich sig'im (4 element) to'lgach, 5-elementda reallocation qiladi, shuning uchun u ikkita blok"
-      - "2 ta; collect() va to_string() bir xil blokni ishlatadi"
-      - "4 ta; collect() har element uchun alohida blok oladi"
+      - "3 ta; `collect()` ikkitasi: biri `Vec` buferi, biri uning hash jadvali uchun"
+      - "4 ta; `collect()` 4 elementli sig'im to'lgach, 5-elementda qayta ajratadi"
+      - "2 ta; `collect()` va `to_string()` bitta blokni ulashib ishlatadi"
+      - "4 ta; `collect()` avval uzunlikni sanab, keyin aniq hajmni ikkinchi blokda oladi"
     answer: 1
     explain: "Jami: 1 000 000 + 500 000 + 500 000 = 2 000 000 blok / (100 000 qator x 5 takror) = 4 blok qatorga. `Vec<&str>` boshlang'ich sig'imi 4 element; 5 maydonli qatorda beshinchi element sig'maydi va Vec kattaroq blokka ko'chadi: jami ikkita blok. Shuning uchun `Vec::with_capacity` yoki umuman Vec'siz iterator allocation'ni yo'qotadi."
   - q: "Servis asosan PostgreSQL javobini kutadi (tarmoq I/O). CPU bo'yicha ishlaydigan sampling profiler (perf record default) flamegraph'da deyarli bo'sh natija ko'rsatdi. Bu nimani anglatadi?"
     options:
-      - "Servis juda tez ishlayapti va profiling kerak emas"
-      - "Profiler buzilgan"
-      - "Sample'lar asosan CPU'da bajarilayotgan kodni qamrab oladi; kutish vaqti (I/O) bu ko'rinishda yo'q, bottleneck'ni span'lar (tracing) yoki so'rovlar tahlili bilan izlash kerak"
-      - "Tokio runtime profiling'ni bloklaydi"
+      - "Servis juda tez ishlayapti: flamegraph bo'sh bo'lsa, optimallashtiriladigan joy yo'q"
+      - "`perf` symbol'larni o'qiy olmagan: debug info yoqilsa, kutish vaqti ham ko'rinadi"
+      - "Kutish (I/O) vaqti bu ko'rinishda yo'q: uni tracing span'lari bilan izlash kerak"
+      - "Tokio runtime sampling'ni bloklaydi, shuning uchun `perf` async kodni ko'ra olmaydi"
     answer: 2
     explain: "On-CPU profiling faqat CPU ishlayotgan vaqtni ko'rsatadi. Kutish (DB, tarmoq, lock) uchun boshqa vositalar kerak: tracing span davomiyligi (81-dars), DB tomonida EXPLAIN va pg_stat_statements. 'Servis tez' degan xulosa kutish vaqtini o'lchamay chiqarilmaydi."
   - q: "Hisoblovchi allocator natijasi: v1 uchun 3004 allocation (1000 qator), v2 uchun 4. v2'dagi 4 ta allocation qayerdan?"
     options:
-      - "HashMap'ning o'sishi: 20 qurilma uchun jadval bir necha marta kattalashadi, qatorlar esa allocation qilmaydi"
-      - "Har 250 qatorda bitta"
-      - "String::lines() har qator uchun emas, har chaqiruvda bitta oladi"
-      - "format! chaqiruvlaridan"
+      - "`HashMap` sig'imi o'sishidan: qatorlarning o'zi allocation qilmaydi"
+      - "Har 250 qatorda `split` ichki buferi to'lib, bir marta qayta ajratiladi"
+      - "`lines()` iteratori o'lchov davomida to'rtta yordamchi bufer ochadi"
+      - "Kirish matnini tayyorlagan `format!` chaqiruvlarining qoldiq ajratishlari"
     answer: 0
     explain: "v2 qatorni `&str` sifatida qarzga oladi: parse, `split` va kalit allocation qilmaydi. Qolgan 4 ta allocation HashMap kapasitetining o'sishidan (boshlang'ich bo'sh, keyin 3, 7, 14, 28 yacheykagacha). `format!` kirish ma'lumotini tayyorlashda ishlatilgan va o'lchov oynasidan tashqarida."
 task:

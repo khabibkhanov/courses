@@ -15,43 +15,43 @@ quiz:
   - q: "Production'da oddiy `SELECT * FROM payments` osilib qoldi. Jadvalda boshqa tranzaksiyalar yozyapti (INSERT, UPDATE), lekin ular o'qishni to'smaydi. Oddiy SELECT'ni jadval darajasida faqat qaysi qulf bloklay oladi?"
     options:
       - "SHARE: u hamma yozuvchilarni to'sadi, demak o'qishni ham"
-      - "EXCLUSIVE: u faqat bitta tranzaksiyaga ruxsat beradi"
-      - "ACCESS EXCLUSIVE: SELECT oladigan ACCESS SHARE faqat shu rejim bilan to'qnashadi"
-      - "ROW EXCLUSIVE: UPDATE va INSERT shu rejimni oladi, demak o'quvchini kutdiradi"
+      - "EXCLUSIVE: u jadvalni bitta tranzaksiyaga to'liq beradi"
+      - "ACCESS EXCLUSIVE: ACCESS SHARE faqat shu bilan to'qnashadi"
+      - "ROW EXCLUSIVE: yozuvchilar shuni olib, o'quvchini kutdiradi"
     answer: 2
     explain: "ACCESS SHARE konflikt jadvalida faqat ACCESS EXCLUSIVE bilan to'qnashadi: bu rejimni DROP TABLE, TRUNCATE, VACUUM FULL, ko'p ALTER TABLE shakllari va `LOCK TABLE` (rejim ko'rsatilmasa) oladi. SHARE va EXCLUSIVE yozuvchilarni to'sadi, lekin ACCESS SHARE'ga tegmaydi (EXCLUSIVE faqat ACCESS SHARE bilan birga yashay oladi). ROW EXCLUSIVE esa yozuvchilarning o'z rejimi: u o'zi bilan ham, ACCESS SHARE bilan ham to'qnashmaydi."
   - q: "Ikki sessiya bir jadvalning har xil qatorlarini bir vaqtda UPDATE qilyapti. Jadval darajasida ular bir-birini kutadimi?"
     options:
       - "Ha: UPDATE jadvalga ACCESS EXCLUSIVE oladi, shuning uchun navbat bilan ishlaydi"
-      - "Yo'q: ikkalasi ROW EXCLUSIVE oladi va bu rejim o'zi bilan to'qnashmaydi; kutish faqat bir xil qatorga tegsa bo'ladi (qator qulfi, 66-dars)"
-      - "Ha: ROW EXCLUSIVE self-conflicting, ikkinchi UPDATE birinchisi commit bo'lguncha kutadi"
-      - "Yo'q, chunki jadval qulfi umuman olinmaydi: UPDATE faqat qator qulfi bilan ishlaydi"
+      - "Yo'q: ikkalasi oladigan ROW EXCLUSIVE rejimi o'zi bilan o'zi to'qnashmaydi"
+      - "Ha: ROW EXCLUSIVE o'zi bilan to'qnashadi, ikkinchi UPDATE commit'ni kutadi"
+      - "Yo'q: UPDATE jadval qulfini olmaydi, faqat tegilgan qatorlarni qulflaydi"
     answer: 1
-    explain: "UPDATE, DELETE, INSERT va MERGE maqsad jadvalda ROW EXCLUSIVE oladi. Bu rejim SHARE, SHARE ROW EXCLUSIVE, EXCLUSIVE va ACCESS EXCLUSIVE bilan to'qnashadi, o'zi bilan esa yo'q, shuning uchun yozuvchilar jadval darajasida parallel ishlaydi. Jadval qulfi baribir olinadi (to'rtinchi variant noto'g'ri, buni laboratoriyada pg_locks'da ko'rasiz), faqat u yozuvchilarni to'smaydi."
+    explain: "UPDATE, DELETE, INSERT va MERGE maqsad jadvalda ROW EXCLUSIVE oladi. Bu rejim SHARE, SHARE ROW EXCLUSIVE, EXCLUSIVE va ACCESS EXCLUSIVE bilan to'qnashadi, o'zi bilan esa yo'q, shuning uchun yozuvchilar jadval darajasida parallel ishlaydi; kutish bir xil qatorga tegilganda bo'ladi (qator qulfi, 66-dars). 'Jadval qulfi umuman olinmaydi' degan fikr noto'g'ri: u baribir olinadi (laboratoriyada pg_locks'da ko'rasiz), faqat yozuvchilarni to'smaydi."
   - q: "Sessiya A uzoq SELECT ichida (ACCESS SHARE ushlab turibdi). Sessiya B `ALTER TABLE payments ADD COLUMN note text` yubordi va kutyapti. Endi sessiya C oddiy `SELECT` yubordi. Nima bo'ladi?"
     options:
-      - "C darhol ishlaydi: ACCESS SHARE'lar bir-biri bilan to'qnashmaydi, B esa hali qulfni olmagan"
-      - "C ham B kabi A'ni kutadi, chunki A hamma narsani bloklab turibdi"
-      - "C xato bilan tugaydi: kutish navbatida ikkita turli so'rov bo'lishi mumkin emas"
-      - "C B'dan keyin navbatga tushadi va B tugamaguncha kutadi: kutayotgan ACCESS EXCLUSIVE so'rovi bilan to'qnashadigan yangi so'rov uning oldiga o'tib ketmaydi"
+      - "C darhol ishlaydi: ACCESS SHARE'lar to'qnashmaydi, B esa hali qulf olmagan"
+      - "C ham B kabi A ni kutadi, chunki A ning ACCESS SHARE'i yangi SELECT'ni to'sadi"
+      - "C xato bilan tugaydi: jadval navbatida ikki xil rejim kutishi mumkin emas"
+      - "C navbatda B'dan keyin turadi va kutayotgan ACCESS EXCLUSIVE'dan o'tib ketolmaydi"
     answer: 3
     explain: "Lock manager so'rovni faqat ushlab turilgan qulflar bilan emas, navbatdagi kutuvchilar bilan ham solishtiradi: to'qnashadigan so'rovlar kelish tartibida beriladi. Shuning uchun C'ning ACCESS SHARE'i B'ning kutayotgan ACCESS EXCLUSIVE'i orqasiga o'tadi, A tugagach B oladi, B tugagach C. Bitta uzoq tranzaksiya va bitta ALTER butun jadvalni to'xtatadi. Bu 70-darsning asosiy mavzusi."
   - q: "Production'da `CREATE INDEX ix ON payments (customer_id)` (CONCURRENTLY'siz) ishlayapti. Bu vaqtda nima bloklanadi?"
     options:
-      - "Faqat boshqa CREATE INDEX: SHARE o'zi bilan to'qnashmaydi, ammo indekslar bir-biriga halaqit beradi"
-      - "Hamma narsa, SELECT ham: indeks qurilishi jadvalga ACCESS EXCLUSIVE oladi"
-      - "INSERT, UPDATE, DELETE bloklanadi (SHARE ROW EXCLUSIVE bilan to'qnashadi), SELECT esa ishlayveradi"
-      - "INSERT, UPDATE, DELETE bloklanadi: CREATE INDEX SHARE oladi, u ROW EXCLUSIVE bilan to'qnashadi; SELECT ishlayveradi"
+      - "Boshqa CREATE INDEX bloklanadi: SHARE o'zi bilan to'qnashadi, DML esa davom etadi"
+      - "Hamma narsa, SELECT ham: indeks qurilishi tugaguncha jadvalga ACCESS EXCLUSIVE oladi"
+      - "INSERT, UPDATE, DELETE kutadi, chunki CREATE INDEX SHARE ROW EXCLUSIVE rejimini oladi"
+      - "INSERT, UPDATE, DELETE kutadi (SHARE qulfi), SELECT esa odatdagidek ishlayveradi"
     answer: 3
-    explain: "CONCURRENTLY'siz CREATE INDEX jadvalga SHARE oladi. SHARE ROW EXCLUSIVE bilan to'qnashadi, ACCESS SHARE bilan yo'q: o'qish davom etadi, yozish indeks qurilguncha kutadi. Birinchi variant noto'g'ri: SHARE o'zi bilan to'qnashmaydi (ikki CREATE INDEX parallel ishlay oladi). Uchinchi variantda rejim noto'g'ri nomlangan: SHARE ROW EXCLUSIVE CREATE INDEX'ning emas, CREATE TRIGGER va ba'zi ALTER TABLE'larning rejimi."
+    explain: "CONCURRENTLY'siz CREATE INDEX jadvalga SHARE oladi. U ROW EXCLUSIVE (INSERT, UPDATE, DELETE) va SHARE ROW EXCLUSIVE bilan to'qnashadi, ACCESS SHARE bilan yo'q: o'qish davom etadi, yozish indeks qurilguncha kutadi. SHARE o'zi bilan to'qnashmaydi, ya'ni ikki CREATE INDEX parallel ishlay oladi. SHARE ROW EXCLUSIVE esa CREATE INDEX'ning emas, CREATE TRIGGER va ba'zi ALTER TABLE'larning rejimi."
   - q: "`pg_locks` da bir qatorda `fastpath = true`. Bu nimani anglatadi?"
     options:
-      - "Qulf shared lock table'ga yozilmay, shu backend'ning PGPROC'idagi slotda saqlanyapti; bunday qulf hozir hech qanday boshqa qulf bilan to'qnashmasligi aniq tekshirilgan"
-      - "Qulf boshqa tranzaksiyalardan tez beriladi, chunki u ACCESS EXCLUSIVE'ning tezlashtirilgan varianti"
-      - "Qulf tranzaksiya oxirini kutmasdan, statement tugashi bilan bo'shatiladi"
-      - "Qulf boshqa backend'lar tomonidan ko'rinmaydi va deadlock tekshiruviga umuman qatnashmaydi"
+      - "Qulf shu backend'ning PGPROC slotida turibdi, asosiy lock table'ga yozilmagan"
+      - "Qulf tezlashtirilgan ACCESS EXCLUSIVE, shu sababli boshqa tranzaksiyalardan oldin beriladi"
+      - "Qulf tranzaksiya oxirini kutmaydi, statement tugashi bilanoq tezda bo'shatib yuboriladi"
+      - "Qulf boshqa backend'larga ko'rinmaydi va deadlock tekshiruvida umuman hisobga olinmaydi"
     answer: 0
-    explain: "Fast path faqat 'zaif' qulflar (ACCESS SHARE, ROW SHARE, ROW EXCLUSIVE) uchun, faqat joriy bazadagi relation (jadval, indeks) qulflari uchun va faqat to'qnashuvchi 'kuchli' qulf yo'qligi tekshirilgandan keyin ishlatiladi. Kuchli qulf kelganda u mos fast-path yozuvlarni asosiy lock table'ga ko'chiradi, shu sabab deadlock tekshiruvi ularni ko'radi (to'rtinchi variant noto'g'ri). Qulf muddati o'zgarmaydi: u baribir tranzaksiya oxirigacha ushlanadi."
+    explain: "Fast path faqat 'zaif' qulflar (ACCESS SHARE, ROW SHARE, ROW EXCLUSIVE) uchun, faqat joriy bazadagi relation (jadval, indeks) qulflari uchun va faqat to'qnashuvchi 'kuchli' qulf yo'qligi tekshirilgandan keyin ishlatiladi. Kuchli qulf kelganda u mos fast-path yozuvlarni asosiy lock table'ga ko'chiradi, shu sabab deadlock tekshiruvi ularni ko'radi: bunday qulf deadlock tekshiruvidan tashqarida qolmaydi. Qulf muddati o'zgarmaydi: u baribir tranzaksiya oxirigacha ushlanadi."
   - q: "Tranzaksiya `LOCK TABLE orders` (rejimsiz) bajardi, keyin shu jadvaldan `SELECT` va `UPDATE` qildi. Bu tranzaksiya o'zini bloklaydimi?"
     options:
       - "Ha: ACCESS EXCLUSIVE hamma rejim bilan, jumladan ACCESS SHARE va ROW EXCLUSIVE bilan ham to'qnashadi, shuning uchun tranzaksiya o'zini kutadi va deadlock'ga tushadi"
@@ -62,10 +62,10 @@ quiz:
     explain: "Hujjatda aytilganidek, tranzaksiya o'zi bilan konflikt qilmaydi: ACCESS EXCLUSIVE'dan keyin shu jadvalga ACCESS SHARE olish mumkin. Lock manager shu sababli jarayonning o'z qulflarini konflikt tekshiruvidan chiqarib tashlaydi. Savepoint ham buni o'zgartirmaydi: qulflar bitta backend'ga tegishli (qator qulflarida subtransaction'lar alohida xid'ga ega, lekin jadval qulflari backend'ga bog'langan)."
   - q: "Tranzaksiyada `SAVEPOINT s; LOCK TABLE orders IN ACCESS EXCLUSIVE MODE; ROLLBACK TO s;` bajarildi. Tranzaksiya hali ochiq. Jadvaldagi ACCESS EXCLUSIVE qulfi haqida nima to'g'ri?"
     options:
-      - "U tranzaksiya oxirigacha qoladi: qulf hech qachon oldin bo'shatilmaydi"
-      - "U ACCESS SHARE'ga tushiriladi (downgrade), chunki tranzaksiya jadvalni o'qigan"
-      - "U darhol bo'shatiladi, chunki savepoint'dan keyin olingan qulf ROLLBACK TO bilan qaytariladi"
-      - "U faqat COMMIT'da bo'shatiladi, lekin boshqa sessiyalar uchun allaqachon ko'rinmaydi"
+      - "U tranzaksiya oxirigacha qoladi: olingan qulf COMMIT yoki ROLLBACK'siz bo'shamaydi"
+      - "U ACCESS SHARE'ga tushiriladi, chunki tashqi tranzaksiya hali jadvalga bog'liq"
+      - "U darhol bo'shatiladi: savepoint'dan keyingi qulf ROLLBACK TO bilan qaytariladi"
+      - "U COMMIT'gacha saqlanadi, lekin boshqa sessiyalarni endi bloklamaydi"
     answer: 2
     explain: "Hujjat: savepoint o'rnatilgandan keyin olingan qulf shu savepoint'ga ROLLBACK TO qilinganda darhol bo'shatiladi, chunki rollback savepoint'dan keyingi hamma ta'sirni bekor qiladi (PL/pgSQL exception bloki ham xuddi shunday). Laboratoriyada shuni pg_locks'da ko'rasiz. Qulf boshqa sessiyalar uchun ko'rinmay qolmaydi: u haqiqatan yo'qoladi."
 task:

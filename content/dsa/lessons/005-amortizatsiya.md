@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Dinamik massiv sig'im to'lganda sig'imni 10 taga oshiradi (ikkilantirmaydi). n ta push'ning jami nusxalash narxi qanday o'sadi?"
     options:
-      - "Theta(n): har 10 push'da bir marta nusxalash, bu konstanta"
-      - "Theta(n log n)"
-      - "Theta(n^2): nusxalashlar soni n/10 ga chiziqli, har birining narxi esa n ga chiziqli"
-      - "Theta(log n)"
+      - "Theta(n): har 10 ta push'da bir marta nusxalanadi, 10 esa o'zgarmas"
+      - "Theta(n log n): sig'im o'sgani sari nusxalashlar tobora siyraklashadi"
+      - "Theta(n^2): n/10 marta nusxalash, har birining narxi n ga chiziqli"
+      - "Theta(log n): nusxalash faqat sig'im to'lganda, juda kam bo'ladi"
     answer: 2
     explain: "Sig'im k = 10 ga oshsa, nusxalashlar n/10 marta bo'ladi va i-nusxalash qariyb 10*i ta element ko'chiradi: yig'indi 10 * (1 + 2 + ... + n/10) = Theta(n^2/10) = Theta(n^2). Konstantaga bo'linish kvadratik o'sishni o'zgartirmaydi. Faqat sig'imni ko'paytirish (g > 1 marta) amortizatsiyalangan O(1) beradi."
   - q: "Aggregate usulida ikkilanuvchi massivning n ta push'i uchun jami nusxalash 1 + 2 + 4 + ... + 2^k (2^k < n). Nega bu 2n dan kichik?"
     options:
-      - "Chunki har bir push 2 ta nusxalash qiladi"
-      - "Geometrik qator: 1 + 2 + ... + 2^k = 2^(k+1) - 1, va 2^k < n bo'lgani uchun 2^(k+1) <= 2n"
-      - "Chunki nusxalash faqat massivning yarmini ko'chiradi"
-      - "Chunki n log n ni 2n bilan almashtirish mumkin"
+      - "Chunki har bir push o'rtacha emas, aniq 2 ta nusxalash bajaradi"
+      - "Geometrik qator: yig'indi 2^(k+1) - 1, 2^k < n bo'lgani uchun 2n dan kichik"
+      - "Chunki har kengayishda massivning atigi yarmi yangi joyga ko'chiriladi"
+      - "Chunki yig'indida k = log n ta had bor, n log n esa 2n bilan teng tartibda"
     answer: 1
     explain: "Oxirgi nusxalash 2^k element ko'chiradi, bu n dan kichik. Geometrik yig'indi eng katta hadidan ikki baravardan kam: 2^(k+1) - 1 < 2n. Jami ish = n ta yozish + 2n dan kichik nusxalash < 3n, ya'ni push uchun o'rtacha 3 dan kam amal. Har bir push 2 nusxalash qilmaydi: ko'pchilik push 0 nusxalaydi, kam sonlisi juda ko'p."
   - q: "Massiv sig'imi 1024, uzunligi 1024. Siz push(), pop() juftligini 1000 marta takrorlaysiz. Qisqarish qoidasi: 'uzunlik sig'imning yarmiga tushsa sig'imni yarmiga kamaytir'. Nima bo'ladi?"
     options:
-      - "Hech narsa: ikkalasi ham O(1)"
-      - "Har juftlikda sig'im 2048 ga oshib, 1024 ga qaytadi: har safar 1024 element nusxalanadi, amortizatsiya buziladi"
-      - "Massiv bir marta kengayadi va qisqarmaydi"
-      - "pop() xato beradi"
+      - "Hech narsa: push ham, pop ham O(1), sig'im 2048 bo'lib o'zgarmay qoladi"
+      - "Har juftlikda sig'im 2048 ga chiqib qaytadi: har safar 1024 nusxa"
+      - "Massiv bir marta kengayadi va keyingi pop'larda qisqarmay turaveradi"
+      - "Birinchi push'dayoq xato chiqadi, chunki sig'im 1024 bilan cheklangan"
     answer: 1
     explain: "push 1025-element uchun sig'imni 2048 ga oshiradi (1024 nusxa). Keyingi pop uzunlikni 1024 ga tushiradi, bu 2048 ning yarmi, demak qoida qisqartiradi (yana 1024 nusxa). Bu thrashing: har amal ketma-ket qimmat. Yechim: yarmida emas, to'rtdan bir to'lganda qisqartirish, shunda kengaytirish va qisqartirish orasida kamida sig'imning to'rtdan biri qadar amal bo'ladi."
   - q: "Accounting usulida har push'ga 3 'tanga' to'laymiz: 1 yozish uchun, 1 shu elementni keyingi nusxalashga, 1 yarim massivdagi eski elementlardan birini nusxalashga. Kengayish paytida sig'im m bo'lsa, nusxalashga qancha tanga kerak va qayerdan keladi?"
     options:
-      - "m tanga; oxirgi kengayishdan keyin qo'shilgan m/2 ta elementning har birining 2 ta jamg'arilgan tangasidan: jami m tanga"
-      - "m tanga; barcha m elementning har birining 1 tangasidan, shuning uchun 2-tanga ortiqcha"
-      - "2m tanga; amortizatsiya ishlamaydi"
-      - "Hech qancha: nusxalash bepul"
+      - "m tanga: oxirgi kengayishdan keyingi m/2 ta push 2 tangadan yig'gan"
+      - "m tanga: barcha m element 1 tangadan beradi, shuning uchun 2-tanga ortiqcha"
+      - "2m tanga: jamg'arma yetmaydi, demak 3 tangali amortizatsiya ishlamaydi"
+      - "Tanga kerak emas: nusxalashni runtime bajaradi va u hisobga kirmaydi"
     answer: 0
     explain: "Oxirgi kengayishdan keyin sig'im m ga yetgunicha m/2 ta push bo'lgan, har biri 2 tanga jamg'argan: m tanga. Aynan shu m ta nusxalashga yetadi (m/2 yangi element o'zi uchun, m/2 eskilar uchun). Jamg'arma hech qachon manfiy bo'lmaydi, shuning uchun har push uchun 3 haqiqiy narxning yuqori chegarasi."
   - q: "Quyidagi gap qaysi biri to'g'ri? 'Dinamik massivning push'i amortizatsiyalangan O(1)'."
     options:
-      - "Har bir push'ning o'zi O(1) vaqt oladi"
-      - "Tasodifiy kirishlar bo'yicha o'rtacha vaqt O(1)"
-      - "Istalgan n ta push ketma-ketligi jami O(n) vaqt oladi; alohida push O(n) bo'lishi mumkin"
-      - "push hech qachon nusxalamaydi"
+      - "Har bir push'ning o'zi eng yomon holatda ham O(1) vaqt oladi"
+      - "Tasodifiy kirishlar bo'yicha push'ning kutilgan vaqti O(1) bo'ladi"
+      - "Istalgan n ta push jami O(n) vaqt oladi, alohida push O(n) bo'lishi mumkin"
+      - "push hech qachon nusxalamaydi, chunki sig'im oldindan ajratib qo'yilgan"
     answer: 2
     explain: "Amortizatsiya ehtimol emas: u eng yomon ketma-ketlik uchun kafolat. n ta amal jami O(n), shuning uchun amal boshiga O(1). Alohida kengaytiruvchi push Theta(n) vaqt oladi, bu real vaqtli tizimda kechikish sakrashi (latency spike) beradi. O'rtacha holat (average case) esa kirish taqsimotiga tayanadi, amortizatsiya tayanmaydi."
   - q: "V8'da massiv backing store'i to'lganda yangi sig'im old + old/2 + 16 formulasi bilan topiladi (old - hozirgi sig'im). Katta massivlarda bu qancha marta kengayish koeffitsientiga mos keladi va jami nusxalash qancha?"
     options:
-      - "2 marta; jami nusxalash n dan kam"
-      - "Doimiy 16 ta element qo'shadi, jami Theta(n^2)"
-      - "1.5 marta; jami nusxalash n^2/16"
-      - "Qariyb 1.5 marta; jami nusxalash 3n dan kam, ya'ni baribir Theta(n)"
+      - "2 marta; jami nusxalash n dan kam, chunki kengayishlar juda siyrak"
+      - "Har safar 16 ta element qo'shiladi, shuning uchun jami Theta(n^2)"
+      - "1.5 marta; lekin jami nusxalash n^2/16 tartibida, ya'ni kvadratik"
+      - "Qariyb 1.5 marta; jami nusxalash 3n dan kam, ya'ni Theta(n)"
     answer: 3
     explain: "Katta old da 16 qo'shimcha ahamiyatsiz, koeffitsient 1.5. g koeffitsientli o'sishda jami nusxalash g/(g - 1) * n dan kam: g = 1.5 da 3n, g = 2 da 2n. Ikkalasi ham chiziqli. +16 ni doimiy qadam deb o'ylash xato: qo'shimcha 16 old ga qo'shiladi, old/2 esa old ga proporsional bo'lgani uchun o'sish geometrik."
 task:

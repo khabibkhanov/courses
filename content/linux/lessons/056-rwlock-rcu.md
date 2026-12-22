@@ -14,60 +14,60 @@ sources:
 quiz:
   - q: "O'qish ko'p, yozish kam bo'lgan keshni `mutex` dan `rwlock` ga o'tkazdingiz, lekin o'qish bo'limi bir necha nanosekund va 4 thread'da dastur tezlashmadi, hatto sekinlashdi. Eng aniq sabab qaysi?"
     options:
-      - "rwlock o'quvchilarni baribir bittadan kiritadi, shuning uchun mutex bilan farqi yo'q"
-      - "Bo'lim juda qisqa bo'lganda rwlock'ning o'z hisoblagichi (kim ichkarida) hamma o'quvchilar uchun bitta cache line'da atomik o'zgaradi: parallellik foyda bermaydi, qo'shimcha ish va cache line almashinuvi qoladi"
-      - "rwlock futex ishlatmaydi va doim spin qiladi"
-      - "rwlock faqat bitta yozuvchi bilan ishlaydi va o'quvchilarni bloklaydi"
+      - "rwlock o'quvchilarni baribir bittadan kiritadi, shuning uchun uning mutex'dan farqi yo'q"
+      - "Qisqa bo'limda rwlock hisoblagichi ustidagi cache line almashinuvi foydani yeb qo'yadi"
+      - "rwlock futex ishlatmaydi: o'quvchilar doim spin qilib, CPU vaqtini behuda sarflaydi"
+      - "rwlock yozuvchi bo'lmaganda ham o'quvchilarni bloklab, navbat bilan uyg'otadi"
     answer: 1
     explain: "Bu muhitda 4 thread'da mutex 51.6 va 62.1 ns, rwlock 128.3 va 104.5 ns / o'qish chiqdi. Rwlock o'quvchilarni haqiqatan birga kiritadi (modelda ko'rdik), lekin har kirish va chiqish umumiy hisoblagichni atomik o'zgartiradi, 52-darsdagi cache line ping-pong shu yerda ham. Rwlock uzoqroq o'qish bo'limlarida foyda beradi."
   - q: "To'rt reader doim ichkarida (har biri 2 ms ushlab qayta kiradi), writer `pthread_rwlock_wrlock` ni chaqirdi va 1002 ms kutdi. `PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP` bilan 2 ms. Nima o'zgardi?"
     options:
-      - "Writer'ga yuqori scheduler priority berildi"
-      - "Reader'lar soni kamaytirildi"
-      - "Lock spin qiladigan bo'ldi"
-      - "Default siyosat reader'ni afzal ko'radi: writer navbatda turganda ham yangi reader'lar kiraveradi va ichkaridagilar hech qachon nolga tushmaydi (writer starvation). Writer-afzal kind'da yangi reader'lar writer o'tguncha kutadi"
+      - "Writer'ga yuqori scheduler priority berildi va u reader'larni CPU'dan siqib chiqardi"
+      - "Kind ichkaridagi reader'lardan lock'ni majburan tortib olib, darhol writer'ga beradi"
+      - "Lock uxlash o'rniga spin qiladigan bo'ldi, shu sabab writer tezroq uyg'onadi"
+      - "Endi writer navbatda turganda yangi reader'lar kiritilmaydi (default'da kiraverardi)"
     answer: 3
     explain: "Man pthread_rwlockattr_setkind_np: default PTHREAD_RWLOCK_PREFER_READER_NP, writer'lar starvation'ga uchrashi mumkin. Bu o'lchovda writer faqat reader'lar o'z-o'zidan to'xtagach (1 soniya) o'tdi. Scheduler priority'si bilan bog'liq emas: hamma thread bir xil siyosatda."
   - q: "RCU'da writer eski tugunni `kfree` qilishdan oldin `synchronize_rcu()` ni chaqiradi. U aynan nimani kutadi?"
     options:
-      - "Chaqirilgan paytda allaqachon boshlangan read-side critical section'lar tugashini (grace period). Keyin boshlangan reader'lar yangi pointer'ni ko'radi va ularni kutish shart emas"
-      - "Tizimdagi hamma reader thread'lar tugashini"
-      - "Boshqa writer'lar lock'ni bo'shatishini"
-      - "Hamma CPU'larda kamida bitta mutex unlock bo'lishini"
+      - "Chaqiruvdan oldin boshlangan read-side critical section'lar tugashini (grace period)"
+      - "Tizimdagi barcha reader thread'lar butunlay tugab, jarayondan chiqib ketishini"
+      - "Boshqa writer'lar update lock'ini bo'shatib, o'z yozuvlarini tugatib bo'lishini"
+      - "Chaqiruvdan keyin boshlanganlari bilan birga hamma reader section'lar tugashini"
     answer: 0
     explain: "whatisRCU: synchronize_rcu hamma avvaldan mavjud read-side critical section'lar tugaguncha bloklanadi va keyin boshlangan section'larni kutishi shart emas. Pointer allaqachon almashgani uchun keyingi reader'lar eski tugunni ko'ra olmaydi, shuning uchun uni bo'shatish xavfsiz."
   - q: "Quyidagilardan qaysi biri RCU read-side critical section ichida qilib bo'lmaydigan ish?"
     options:
-      - "`rcu_dereference` bilan pointer'ni o'qish va maydonlarini o'qish"
-      - "Ikkita RCU himoyalangan ro'yxatni ketma-ket aylanish"
-      - "Bloklanish: sleep, mutex yoki I/O kutish. Reader'ning section'i tugamaguncha grace period tugamaydi, ya'ni yozuvchilar va xotirani bo'shatish to'xtab qoladi"
-      - "Ichma-ich `rcu_read_lock` chaqirish"
+      - "`rcu_dereference` bilan pointer'ni olib, u ko'rsatgan tuzilma maydonlarini o'qish"
+      - "Ikkita RCU himoyalangan ro'yxatni bitta section ichida ketma-ket aylanib chiqish"
+      - "Bloklanish (sleep, mutex yoki I/O kutish): grace period cho'zilib qoladi"
+      - "`rcu_read_lock` ni ichma-ich chaqirib, section ichida yana bir section ochish"
     answer: 2
     explain: "whatisRCU: RCU read-side critical section ichida bloklanish noqonuniy (CONFIG_PREEMPT_RCU kernel'larda preempt qilinishi mumkin, lekin bloklanishi mumkin emas). Ichma-ich va ustma-ust tushgan section'lar ruxsat etilgan, pointer'ni o'qish esa RCU'ning asosiy ishi."
   - q: "Modelda H (30), M (20), L (10): L lock'ni ushlagan, H kutmoqda, M 400 tick CPU yeydi. Inheritance'siz H 480 tick kutdi, inheritance bilan 80. Inheritance aynan nima qildi?"
     options:
-      - "H'ni lock'ni kutmasdan o'tkazib yubordi"
-      - "M'ni to'xtatib qo'ydi"
-      - "Lock'ni L dan tortib oldi"
-      - "H kutayotgan davrda L'ni vaqtincha H priority'siga ko'tardi: L o'rta M'ni siqib chiqarib critical section'ni tugatdi va H kutishi faqat L'ning qolgan ishi (80) bilan chegaralandi, M'ning 400 siga bog'liq emas"
+      - "H'ni lock'ni kutmasdan critical section'ga L bilan birga kiritib yubordi"
+      - "M'ni 400 tick ishi tugaguncha uxlatib qo'ydi, L'ning priority'si o'zgarmadi"
+      - "Lock'ni L'dan majburan tortib olib, critical section o'rtasida H'ga topshirdi"
+      - "L'ni vaqtincha H priority'siga ko'tardi va L M'ni siqib lock'ni bo'shatdi"
     answer: 3
     explain: "Bu priority inheritance: past priority'li ega yuqori priority'li kutuvchining priority'sini unlock'gacha oladi. Real o'lchovda ham xuddi shu: PTHREAD_PRIO_NONE 480-526 ms, PTHREAD_PRIO_INHERIT 80 ms. Lock hech kimdan tortib olinmaydi va M to'xtatilmaydi, faqat L ustun bo'ladi."
   - q: "Servisda `PTHREAD_PRIO_INHERIT` mutex'i ishlatiladi. Real-time thread (SCHED_FIFO 30) shu mutex'ni kutganda, strace'da qaysi futex operatsiyasi ko'rinadi va bu nimani bildiradi?"
     options:
-      - "`FUTEX_WAIT_PRIVATE`: oddiy kutish, inheritance user space'da hisoblanadi"
-      - "`FUTEX_LOCK_PI_PRIVATE`: kernel PI-futex (rt-mutex) ishlatilmoqda, ega priority'ni kernel o'zi ko'taradi"
-      - "`FUTEX_WAKE_PRIVATE`: kutuvchilar uyg'otiladi"
-      - "Hech narsa ko'rinmaydi: PI mutex tizim chaqiruvisiz ishlaydi"
+      - "`FUTEX_WAIT_PRIVATE`: oddiy kutish, ega priority'sini glibc user space'da ko'taradi"
+      - "`FUTEX_LOCK_PI_PRIVATE`: kernel PI-futex ishlatib, ega priority'sini o'zi ko'taradi"
+      - "`FUTEX_WAKE_PRIVATE`: kutuvchi RT thread egani uyg'otib, lock'ni tezroq bo'shattiradi"
+      - "Hech qanday futex: PI mutex raqobatda ham faqat user space'da spin qilib kutadi"
     answer: 1
     explain: "Bu muhitda ./pi p da `strace -f -e trace=futex` FUTEX_LOCK_PI_PRIVATE chiqardi, oddiy rejimda esa hech qanday PI operatsiyasi yo'q edi. PI mutex raqobatsiz holatda user space'dagi atomik operatsiya bilan olinadi (kernel hujjati: fastpath'da kernel ishi yo'q), raqobatda kernel rt-mutex'ga o'tadi."
   - q: "Node.js'da konfiguratsiya `let config = {...}`. Har so'rov boshida `const c = config` oladi va oxirigacha `c` bilan ishlaydi. Yangilash `config = { ...config, port: 443 }` bilan yangi obyekt tayinlaydi. Bu qaysi g'oyaga eng yaqin?"
     options:
-      - "RCU: reader pointer'ni bir marta o'qib o'zgarmas snapshot bilan ishlaydi, writer yangi nusxani pointer almashtirib e'lon qiladi, eski nusxani GC reader'lar qo'yib yuborgach tozalaydi (grace period vazifasini bajaradi)"
-      - "Reader-writer lock: o'quvchilar yozuvchini kutadi"
-      - "Spinlock: yangilash tugaguncha band kutish"
-      - "Priority inheritance: yangilovchi so'rov priority'sini oshiradi"
+      - "RCU: reader snapshot bilan ishlaydi, writer pointer'ni yangisiga almashtiradi"
+      - "Reader-writer lock: yangilash payti o'qiydigan so'rovlar yozuvchi tugashini kutadi"
+      - "Spinlock: yangilash tugaguncha so'rovlar `config` bo'shashini band aylanib kutadi"
+      - "Priority inheritance: yangilash kodi eski `config` li so'rovlarning priority'sini oladi"
     answer: 0
-    explain: "Reader hech narsa kutmaydi va hech qachon yarim yangilangan obyektni ko'rmaydi (laboratoriyada "pointer almashtirish + snapshot" qatori). Eski obyektni GC o'zi, unga havola qolmaganda bo'shatadi: bu RCU'dagi grace period + free'ning avtomatik varianti. Reader global'ni ikki marta o'qisa (orada await), yarim yangi holat ko'rinadi; snapshot bilan esa butun eski yoki butun yangi holat."
+    explain: "Reader hech narsa kutmaydi va hech qachon yarim yangilangan obyektni ko'rmaydi (laboratoriyada 'pointer almashtirish + snapshot' qatori). Eski obyektni GC o'zi, unga havola qolmaganda bo'shatadi: bu RCU'dagi grace period + free'ning avtomatik varianti. Reader global'ni ikki marta o'qisa (orada await), yarim yangi holat ko'rinadi; snapshot bilan esa butun eski yoki butun yangi holat."
 task:
   title: "Priority inheritance: samarali priority"
   prompt: |

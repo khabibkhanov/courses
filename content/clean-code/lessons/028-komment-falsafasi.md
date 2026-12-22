@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Martin va Ousterhout munozarasida ikkala muallif ham qaysi fikrga qo'shiladi?"
     options:
-      - "Kommentlar har doim kodning muvaffaqiyatsizligidir"
-      - "Jamoa ichidagi interfeyslarga komment kerak emas"
-      - "Public API'lar uchun komment kerak va \"nega\" degan sifat ma'lumotini inson tili koddan yaxshiroq beradi"
-      - "Uzun nomlar kommentlarni to'liq almashtira oladi"
+      - "Kommentlar har doim kodning muvaffaqiyatsizligi va ularni imkon qadar kamaytirish kerak"
+      - "Jamoa ichida ishlatiladigan interfeyslarga komment kerak emas, kodni o'qish yetarli"
+      - "Public API'ga komment kerak va \"nega\" degan savolga tabiiy til koddan yaxshiroq javob beradi"
+      - "Uzun va aniq nomlar interfeys haqidagi kommentlarning o'rnini to'liq bosa oladi"
     answer: 2
     explain: "Munozara xulosasida ikkalasi public API kommentlari zarurligi va \"nega\" degan savolga tabiiy til yaxshiroq javob berishi bo'yicha kelishadi. Qolgan uch variant - aynan ular kelisha olmagan nuqtalar: kommentning umumiy foydasi, jamoa ichki interfeyslari va uzun nomlar."
   - q: "Ousterhoutning \"kommentlar eskiradi\" degan e'tirozga javobi qanday?"
     options:
-      - "Eskirish xavfi bor, shuning uchun komment yozmaslik kerak"
-      - "Eskirishni kommentni o'zgargan kodga yaqin joylashtirish va code review'da tekshirish orqali boshqarish mumkin, yo'qligining narxi esa kattaroq"
-      - "Kommentlar hech qachon eskirmaydi"
-      - "Faqat commit xabarlariga yozish kerak"
+      - "Eskirish xavfi haqiqiy va uni boshqarib bo'lmaydi, shuning uchun komment yozmagan ma'qul"
+      - "Kommentni o'zgaradigan kodga yaqin qo'yib, review bilan boshqarsa bo'ladi; yo'qligi qimmatroq"
+      - "Kommentlar amalda eskirmaydi, chunki kodni o'zgartirgan dasturchi ularni albatta ko'radi"
+      - "Ma'lumotni commit xabariga ko'chirish kerak, chunki commit xabari hech qachon eskirmaydi"
     answer: 1
     explain: "Ousterhout eskirish real muammo ekanini tan oladi, lekin uni intizom bilan (komment kodga yaqin, review'da tekshiriladi) hal qilinadigan muammo deb biladi. Uning bahosiga ko'ra, yo'q kommentning narxi noto'g'ri kommentnikidan ancha katta."
   - q: "Quyidagi kommentlardan qaysi biri ikkala muallif nuqtai nazaridan ham o'rinli?\n\n```ts\n// A: oshiramiz\ncount++;\n// B: GPS qurilmalari ba'zan 0,0 koordinata yuboradi; bu signal yo'qligini bildiradi\nif (lat === 0 && lng === 0) return null;\n// C: bu funksiya tezlikni hisoblaydi\nfunction calculateSpeed() {}\n```"
@@ -38,26 +38,26 @@ quiz:
     explain: "B koddan ko'rinmaydigan domen faktini aytadi: nega 0,0 maxsus holat. A va C esa kodni so'zma-so'z takrorlaydi. Martin ularni shovqin deydi, Ousterhout ham koddan ko'rinib turgan narsani takrorlovchi kommentni foydasiz deb hisoblaydi."
   - q: "Martin nima uchun har bir kommentga ehtiyotkorlik bilan qaraydi?"
     options:
-      - "Chunki komment kompilyator tomonidan tekshirilmaydi va kod o'zgarganda jimgina noto'g'ri bo'lib qolishi mumkin, shuning uchun u uni koddan tekshiradi"
-      - "Chunki kommentlar kompilyatsiyani sekinlashtiradi"
-      - "Chunki kommentlar ingliz tilida yozilishi shart"
-      - "Chunki kommentlar git tarixini buzadi"
+      - "Komment to'g'riligini hech narsa tekshirmaydi: kod o'zgarsa, u jimgina yolg'onga aylanadi"
+      - "Kommentlar ko'payib ketsa, kompilyator ularni o'qishga vaqt sarflab, build'ni ancha sekinlatadi"
+      - "Kommentlar ingliz tilida yozilmasa, jamoaning yangi a'zolari ularni noto'g'ri tushunib qoladi"
+      - "Har bir komment o'zgarishi git tarixini shovqinga to'ldirib, blame'ni foydasiz qiladi"
     answer: 0
     explain: "Martin munozarada har bir kommentni potensial noto'g'ri ma'lumot deb ko'rishini aytadi. Sabab - kommentni hech qanday vosita tekshirmaydi, kod esa o'zgarib turadi."
   - q: "PrimeGenerator misolidagi tortishuvdan qaysi amaliy saboq chiqadi?"
     options:
-      - "Kichik metodlar har doim tezroq ishlaydi"
-      - "Kommentlar algoritmni tushunishga hech qachon yordam bermaydi"
-      - "Murakkab algoritmda komment ham, kod ham xato bo'lishi mumkin, shuning uchun ikkalasi ham review'dan o'tishi kerak"
-      - "Bitta katta metod har doim yaxshiroq"
+      - "Kichik metodlarga bo'lingan algoritm har doim bitta katta metoddan ancha tezroq ishlaydi"
+      - "Murakkab algoritmni tushunishda komment yordam bermaydi, faqat yaxshi nomlar yordam beradi"
+      - "Murakkab algoritmda komment ham, kod ham xato bo'lishi mumkin: ikkisi review qilinsin"
+      - "Murakkab algoritmni bitta katta metodda saqlash har doim ancha tushunarli natija beradi"
     answer: 2
     explain: "Munozarada Martin Ousterhout kommentidagi xatoni topdi, Ousterhout esa Martin versiyasidagi sekinlashuvni topdi. Ikkalasi ham murakkab algoritmni tushuntirish qiyinligini va kod bilan kommentni birga review qilish kerakligini tan oladi."
   - q: "Jamoangizda \"kommentlar - kodning muvaffaqiyatsizligi\" degan qoida qat'iy qo'llanadi. Qaysi oqibat eng ehtimolli?"
     options:
-      - "Kodda hech qanday nomlash muammosi qolmaydi"
-      - "Interfeyslarning shartnomasi (birliklar, chegara holatlari, nega shunday qilingani) hujjatlanmay qoladi va har bir chaqiruvchi implementatsiyani o'qishga majbur bo'ladi"
-      - "Kod tezroq ishlaydi"
-      - "Testlar soni ko'payadi"
+      - "Nomlash muammolari yo'qoladi, chunki komment o'rniga har bir nom juda aniq tanlanadi"
+      - "Interfeys shartnomasi hujjatsiz qoladi va chaqiruvchi implementatsiyani o'qishga majbur bo'ladi"
+      - "Kod tezroq ishlaydi, chunki fayllar ixchamlashib, ularni yuklash va tahlil qilish yengillashadi"
+      - "Testlar soni o'z-o'zidan ko'payadi, chunki jamoa har bir shartnomani testda yozib boradi"
     answer: 1
     explain: "Ousterhoutning asosiy xavotiri aynan shu: kommentsiz interfeys abstraksiya bermaydi, chunki o'quvchi uni ishlatish uchun ichini o'qishi kerak. Nomlar va tiplar hamma narsani ayta olmaydi."
 task:

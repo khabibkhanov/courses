@@ -22,42 +22,42 @@ quiz:
     explain: "Repeatable: test har qanday muhitda va har qanday vaqtda bir xil natija berishi kerak. Joriy vaqt va tartibsiz so'rov natijasi testni muhitga bog'laydi. Meszaros buni Erratic Test deb ataydi. Testning sekinligi yoki kechikib yozilgani bu yerda asosiy muammo emas."
   - q: "Test faylining tepasida `beforeAll` bor, u 12 ta mijoz, 30 ta buyurtma va 5 ta tarifni yaratadi. Har bir test shulardan bir-ikkitasini ishlatadi. Meszaros bo'yicha bu qaysi smell?"
     options:
-      - "General Fixture: hamma test uchun umumiy katta fixture, qaysi ma'lumot qaysi test uchun muhimligi ko'rinmaydi"
-      - "Assertion Roulette"
-      - "Slow Test emas, chunki beforeAll faqat bir marta ishlaydi"
-      - "Test Double ortiqcha ishlatilgan"
+      - "General Fixture: qaysi ma'lumot qaysi testga kerakligi ko'rinmaydi"
+      - "Assertion Roulette: qaysi tasdiq yiqilganini xabardan bilib bo'lmaydi"
+      - "Smell yo'q, chunki `beforeAll` bir marta ishlab, testlarni tezlashtiradi"
+      - "Test Code Duplication: har bir test ma'lumotni o'zi qayta yaratadi"
     answer: 0
     explain: "General Fixture o'quvchini test natijasini tushunish uchun boshqa joyga borishga majbur qiladi va testlarni bir-biriga bog'laydi: bitta test umumiy ma'lumotni o'zgartirsa, boshqasi yiqiladi. Yechim - har test o'ziga kerakli minimal fixture'ni yaratishi (Fresh Fixture)."
   - q: "Martin 'ikki xil standart' deganda nimani nazarda tutadi?"
     options:
-      - "Testlar production kodidan sifatsizroq bo'lishi mumkin"
-      - "Test kodi ham toza bo'lishi kerak, lekin u production'dagi samaradorlik talablariga bo'ysunmaydi"
-      - "Unit va integratsion testlar uchun turli linter qoidalari kerak"
-      - "Testlar faqat CI'da ishlashi kerak"
+      - "Testlar tez o'zgargani uchun ular production kodidan sifatsizroq bo'lishi mumkin"
+      - "Test kodi ham toza, lekin production samaradorlik talablariga bo'ysunmaydi"
+      - "Unit va integratsion testlar uchun linter'da ikki xil, alohida qoidalar to'plami kerak"
+      - "Testlar CI'da qat'iy tekshiriladi, lokal mashinada esa yumshoqroq ishlashi mumkin"
     answer: 1
     explain: "Martin testlar o'qilishi bo'yicha production kodi bilan bir xil darajada bo'lishi kerakligini, lekin test muhitida xotira yoki CPU samaradorligi bo'yicha cheklovlar boshqacha ekanini aytadi. Toza bo'lish va tejamkor bo'lish turli talablar."
   - q: "Quyidagi testning asosiy muammosi nima? `it('works', async () => { const r = await svc.run(fixtures.c7); expect(r).toMatchSnapshot(); })`"
     options:
-      - "async ishlatilgani"
-      - "Snapshot har doim yomon"
-      - "Mystery Guest va tushunarsiz nom: kirish ma'lumoti boshqa faylda, nima kutilayotgani testdan ko'rinmaydi"
-      - "`svc` o'zgaruvchi nomi juda qisqa"
+      - "`await` ishlatilgan: assertion promise tugamasdan bajarilib, test yolg'on o'tib ketadi"
+      - "Snapshot ishlatilgan: Jest snapshot'lari async natijalarni to'g'ri saqlay olmaydi"
+      - "Mystery Guest va noaniq nom: nima kutilayotgani testdan ko'rinmaydi"
+      - "`svc` va `r` nomlari qisqa: testning tushunarsizligi asosan shu qisqartmalardan"
     answer: 2
     explain: "fixtures.c7 nima ekanini bilish uchun boshqa faylni ochish kerak (Mystery Guest), snapshot esa qaysi xususiyat muhimligini aytmaydi, test nomi esa hech narsani tushuntirmaydi. Natijada test yiqilganda nima buzilganini topish qiyin. Qisqa nom ikkinchi darajali muammo."
   - q: "Nega Arrange-Act-Assert'da Act qismi odatda bitta qator bo'lishi kerak?"
     options:
-      - "Chunki Jest bir nechta await'ni qo'llamaydi"
-      - "Chunki test nimani tekshirayotganini aniq ko'rsatadi: bitta harakat va uning natijasi. Bir nechta Act testni bir nechta tushunchaga aylantiradi"
-      - "Chunki bu coverage'ni oshiradi"
-      - "Chunki Arrange qismi har doim beforeEach'da bo'lishi kerak"
+      - "Chunki Jest bitta test ichida bir nechta `await` chaqiruvini to'g'ri kuta olmaydi"
+      - "Chunki bitta harakat va natijasi test nimani tekshirishini aniq ko'rsatadi"
+      - "Chunki har bir qo'shimcha Act qatori coverage hisobotida ikki marta sanalib, raqamni buzadi"
+      - "Chunki qolgan harakatlarning barchasi majburiy ravishda `beforeEach` ichida yozilishi kerak"
     answer: 1
     explain: "Meszaros ham to'rt fazali test haqida shuni aytadi: bir nechta exercise-verify juftligi test bir nechta shartni tekshirayotganining belgisi. Bunday testni ajratish kerak (62-dars)."
   - q: "Testlarda takrorlanuvchi obyekt yaratish kodini qanday tozalash to'g'ri?"
     options:
-      - "Har bir testga to'liq obyektni nusxalab qo'yish, takror testda zarar emas"
-      - "Hammasini bitta global fixture'ga yig'ish"
-      - "Testlarni birlashtirib, bitta katta test qilish"
-      - "Faqat test uchun muhim maydonlarni qabul qiladigan, qolganini standart qiymat bilan to'ldiradigan Creation Method yoki builder yozish"
+      - "Har bir testga to'liq obyektni nusxalash, chunki testda takror zarar qilmaydi"
+      - "Barcha obyektlarni bitta global fixture'ga yig'ib, testlardan uni import qilish"
+      - "O'xshash testlarni bitta katta testga birlashtirib, obyektni bir marta yaratish"
+      - "Faqat muhim maydonlarni oladigan, qolganini standart qiymatlaydigan builder yozish"
     answer: 3
     explain: "Creation Method testda faqat muhim farqni ko'rsatadi, qolgan shovqinni yashiradi. To'liq nusxalash Irrelevant Information beradi, global fixture esa General Fixture va testlar orasida bog'liqlik keltiradi."
 task:

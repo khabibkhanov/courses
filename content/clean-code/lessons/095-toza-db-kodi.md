@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Kod 200 ta mashina uchun sikl ichida `await prisma.fuelEvent.findMany({ where: { vehicleId } })` chaqiradi. Bu nima va qanday tuzatiladi?"
     options:
-      - "N+1 muammosi: bitta so'rov bilan barcha mashinalar uchun `vehicleId: { in: ids }` yoki include bilan yuklash"
-      - "Connection pool muammosi: pool hajmini oshirish"
-      - "Indeks muammosi: vehicleId'ga indeks qo'shish yetarli"
-      - "Muammo yo'q, Prisma buni avtomatik birlashtiradi"
+      - "N+1 muammosi: bitta so'rovda `vehicleId: { in: ids }` yoki `include` bilan yuklash"
+      - "Connection pool muammosi: pool hajmini 200 ga yetkazib, siklni shunday qoldirish"
+      - "Indeks muammosi: `vehicleId`ga indeks qo'shilsa, sikl muammosi to'liq hal bo'ladi"
+      - "Muammo yo'q: Prisma bu `findMany` chaqiruvlarini o'zi bitta so'rovga birlashtirib beradi"
     answer: 0
     explain: "Prisma hujjati N+1'ni natijalar bo'ylab sikl qilib, har bir natija uchun qo'shimcha so'rov yuborish deb ta'riflaydi. Prisma faqat findUnique chaqiruvlarini avtomatik batch qiladi, findMany'ni emas. Indeks har bir so'rovni tezlashtiradi, lekin 201 ta so'rov qoladi."
   - q: "Kysely hujjati nima uchun migratsiya fayllarida `Kysely<Database>` emas, `Kysely<any>` ishlatishni talab qiladi?"
     options:
-      - "Kysely<any> tezroq ishlaydi"
-      - "Kysely<Database> migratsiyalarda kompilyatsiya bo'lmaydi"
-      - "Migratsiya vaqt bo'yicha muzlatilgan bo'lishi kerak: u ilovaning joriy tiplari va kodiga bog'lansa, sxema keyinroq o'zgarganda eski migratsiya buziladi"
-      - "any tipi SQL injection'dan himoya qiladi"
+      - "`Kysely<any>` tip tekshiruvisiz so'rov qurgani uchun tezroq ishlaydi"
+      - "`Kysely<Database>` bilan `db.schema` buyruqlari kompilyatsiya bo'lmaydi"
+      - "Migratsiya muzlatilgan bo'lsin: ilovaning joriy tiplariga bog'lanmasin"
+      - "`any` tipi migratsiyadagi qiymatlarni escape qilib, SQL injection'dan saqlaydi"
     answer: 2
     explain: "Migratsiya o'z vaqtidagi sxema holatini o'zgartiradi. Joriy Database tipi esa eng so'nggi sxemani tasvirlaydi. Ularni bog'lash eski migratsiyani yangi kodga bog'laydi va u bir kun kompilyatsiya bo'lmay qoladi."
   - q: "`drivers.full_name` ustunini `first_name` va `last_name` ga bo'lish kerak. Ilova to'xtovsiz ishlashi kerak. To'g'ri ketma-ketlik qaysi?"
     options:
-      - "Bitta migratsiyada eski ustunni o'chirib, yangilarini qo'shish va kodni bir vaqtda deploy qilish"
-      - "Yangi ustunlarni qo'shish, kod ikkalasiga yozadigan qilish, ma'lumotni ko'chirish, o'qishni yangilariga o'tkazish, oxirida eski ustunni o'chirish"
-      - "Avval eski ustunni o'chirish, keyin yangilarini qo'shish"
-      - "Yangi jadval ochib, eski jadvalni o'chirish"
+      - "Bitta migratsiyada eski ustunni o'chirib, yangilarini qo'shib, kodni shu paytda deploy qilish"
+      - "Ustun qo'shish, ikkalasiga ham yozish, ko'chirish, o'qishni o'tkazish, keyin eskisini o'chirish"
+      - "Avval eski ustunni o'chirish, keyin yangi ustunlarni qo'shib, ma'lumotni backup'dan tiklash"
+      - "Yangi ustunlarni qo'shib, o'qishni darhol ko'chirish, so'ng backfill qilib, eskisini o'chirish"
     answer: 1
     explain: "Bu parallel change: expand (yangi ustunlar, ikki tomonga yozish), migrate (backfill va o'qishni o'tkazish), contract (eski ustunni o'chirish). Bitta migratsiyada o'chirish deploy paytida eski kod versiyasini sindiradi."
   - q: "Repository'ning `findAll(): Promise<Vehicle[]>` va `findById(id)` metodlari bor. Servis `findAll()` ni chaqirib, JavaScript'da `.filter(v => v.companyId === id)` qiladi. Asosiy muammo nima?"
     options:
-      - "filter metodi sekin"
-      - "Repository juda kichik"
-      - "findAll async bo'lmasligi kerak"
-      - "Generic repository so'rov niyatini yashiradi: filtr bazada emas, xotirada bajariladi va jadval o'sishi bilan barcha qatorlar yuklanadi"
+      - "`filter` metodi katta massivda sekin, uni `for` sikliga almashtirish kerak"
+      - "Repository juda kichik: unga `update` va `delete` metodlari ham kerak"
+      - "`findAll` sinxron bo'lishi kerak, `async` filtrlashni kechiktirib yuboradi"
+      - "So'rov niyati yashiringan: filtr bazada emas, xotirada bajarilyapti"
     answer: 3
     explain: "Generic CRUD repository ko'pincha domen so'rovlarini ifodalay olmaydi va servislar uni chetlab o'tadi yoki xotirada filtrlaydi. Toza repository domen tilidagi metod beradi: findActiveByCompany(companyId)."
   - q: "Qaysi holatda Prisma'ning `relationLoadStrategy: \"join\"` foydali bo'lishi mumkin?"
     options:
-      - "Har doim, chunki join har doim tezroq"
-      - "Relation'lar bilan yuklashda alohida so'rovlar o'rniga bitta DB so'rovi kerak bo'lganda, o'lchov bilan tasdiqlangandan keyin"
-      - "Faqat MongoDB bilan"
-      - "Faqat yozish operatsiyalarida"
+      - "Har qanday holatda, chunki bitta `join` alohida so'rovlardan doim tez"
+      - "Relation'ni bitta so'rovda yuklash foydasi o'lchovda tasdiqlansa"
+      - "Faqat MongoDB connector'da, chunki unda `join` eng arzon amal bo'ladi"
+      - "Faqat `create` va `update` kabi relation'li yozish amallarida"
     answer: 1
     explain: "Hujjatga ko'ra join strategiyasi relation'ni bitta DB so'rovida bajaradi. Lekin u har doim ham tezroq emas: katta jadvallarda join natijasi ko'p takroriy qatorlar beradi. Qaror o'lchov bilan qilinadi."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Thomas va Hunt bo'yicha DRY aslida nimani taqiqlaydi?"
     options:
-      - "Har qanday ikki bir xil qator kodni"
-      - "Bir xil bilimning (biznes qoidasi, algoritm, shartnoma) tizimda bir nechta mustaqil ifodasini"
-      - "Copy-paste'ni IDE'da"
-      - "Bir xil nomli o'zgaruvchilarni turli fayllarda"
+      - "Har qanday ikki bir xil qatorni: matni takrorlangan kodning barchasi darhol funksiyaga chiqarilishi shart"
+      - "Bir xil bilim (qoida, algoritm, shartnoma) tizimda bir nechta mustaqil ifodaga ega bo'lishini"
+      - "IDE'da copy-paste ishlatishni: nusxa ko'chirib yozilgan har bir kod parchasi texnik qarz hisoblanadi"
+      - "Turli fayllarda bir xil nomli o'zgaruvchilar e'lon qilishni, chunki bu ham takrorning yashirin bir turi"
     answer: 1
     explain: "DRY bilim haqida: har bir bilim tizimda bitta aniq, ishonchli ifodaga ega bo'lishi kerak. Bir xil ko'rinadigan ikki kod parchasi turli bilimni ifodalashi mumkin va u holda DRY buzilmagan."
   - q: "Ikki xil endpoint'da telefon raqamini validatsiya qiluvchi bir xil regex bor. Biri mijozlar uchun, ikkinchisi haydovchilar uchun. Ikkalasi ham \"O'zbekiston raqami\" qoidasini ifodalaydi. Bu DRY buzilishimi?"
     options:
-      - "Yo'q, chunki ular turli endpoint'larda"
-      - "Yo'q, regex qisqa bo'lsa takror zararsiz"
-      - "Ha: bu bir xil bilim (O'zbekiston raqamining formati), u o'zgarsa ikkala joyni yangilash kerak, shuning uchun bitta joyda bo'lishi kerak"
-      - "Faqat test yozilmagan bo'lsa"
+      - "Yo'q: regex'lar turli endpoint'larda turibdi, har bir endpoint o'z validatsiyasiga mustaqil ega bo'lishi kerak"
+      - "Yo'q: regex qisqa va o'qilishi oson bo'lgani uchun uning ikki nusxasi amalda hech qanday zarar keltirmaydi"
+      - "Ha: bu bitta bilim (O'zbekiston raqami formati), u o'zgarsa, ikkala joyni ham birga yangilashga to'g'ri keladi"
+      - "Faqat bu ikki endpoint uchun test yozilmagan bo'lsa, chunki testlar nusxalar ajralib ketishidan himoya qiladi"
     answer: 2
     explain: "Bu yerda ikki kod bir xil bilimni ifodalaydi va birga o'zgaradi. Bu DRY'ning klassik buzilishi. Aksincha, agar haydovchilar uchun xorijiy raqamlarga ruxsat berish rejalashtirilgan bo'lsa, bu turli bilim bo'lishi mumkin."
   - q: "Sandi Metz bo'yicha noto'g'ri abstraksiyadan qanday chiqish kerak?"
     options:
-      - "Abstraksiyani chaqiruvchilarga qaytadan inline qilish, har bir chaqiruvchida faqat unga kerak bo'lgan qismini qoldirish, keyin yangi to'g'ri abstraksiyani izlash"
-      - "Abstraksiyaga yana bitta parametr qo'shish"
-      - "Abstraksiyani yangi klassga o'rash"
-      - "Yangi kodni nusxa ko'chirib, eskisini o'zgarishsiz qoldirish"
+      - "Abstraksiyani chaqiruvchilarga qaytadan inline qilib, keraksizini o'chirib, keyin yangisini izlash"
+      - "Abstraksiyaga yana bitta parametr yoki bayroq qo'shib, yangi holatni ham mavjud kod ichida hal qilib qo'yish"
+      - "Abstraksiyani yangi klass ichiga o'rab, uning chigal qismlarini tashqaridan ko'rinmaydigan qilib yashirish"
+      - "Yangi holat uchun kodni nusxa ko'chirib yozish va eski abstraksiyani umuman o'zgarishsiz qoldirish"
     answer: 0
     explain: "Metz \"orqaga qaytish - eng tez yo'l\" deydi: takrorni qaytarib kiritish, har bir chaqiruvchidan keraksiz tarmoqlarni o'chirish. Shundan keyin haqiqiy umumiylik ko'rinadi. Yana parametr qo'shish aynan muammoni chuqurlashtiruvchi yo'l."
   - q: "Nega noto'g'ri abstraksiya vaqt o'tishi bilan kuchayadi, garchi hamma uning yomonligini sezsa ham?"
     options:
-      - "Chunki linterlar uni tuzatishga ruxsat bermaydi"
-      - "Chunki abstraksiyalarni o'chirib bo'lmaydi"
-      - "Chunki TypeScript uni qo'llab-quvvatlaydi"
-      - "Chunki mavjud kod ko'p mehnat talab qilganday tuyuladi va har bir yangi dasturchi uni buzish o'rniga yana bitta parametr va shart qo'shishni xavfsizroq deb biladi (sunk cost)"
+      - "Chunki linterlar mavjud abstraksiyani buzib, kodni chaqiruvchilarga qaytarishni xato sifatida belgilab, taqiqlaydi"
+      - "Chunki abstraksiyani bir marta joriy qilgandan keyin uni o'chirish texnik jihatdan deyarli imkonsiz bo'lib qoladi"
+      - "Chunki TypeScript'ning tip tizimi umumiy abstraksiyalarni rag'batlantiradi va inline qilingan nusxalarni qabul qilmaydi"
+      - "Chunki ko'p mehnat singgandek tuyulgan kodni buzishdan ko'ra yana parametr qo'shish xavfsizroq ko'rinadi (sunk cost)"
     answer: 3
     explain: "Metz buni sunk cost fallacy bilan tushuntiradi: kod qanchalik chigal bo'lsa, uni saqlab qolish bosimi shuncha kuchli. Har bir dasturchi lokal jihatdan oqilona qaror qabul qiladi va abstraksiya yanada chigallashadi."
   - q: "Dan Abramov o'z hikoyasidan qaysi xulosani chiqaradi?"
     options:
-      - "Takror har doim yaxshi"
-      - "Clean code maqsad emas: u bilan yo'naltiriling, lekin unga qul bo'lmang; hamkasb kodini kelishmasdan qayta yozish ishonchni buzadi va har bir abstraksiyaning narxi bor"
-      - "Refaktoringni faqat tunda qilish kerak"
-      - "Menejerlar kodni tushunmaydi"
+      - "Takror har doim abstraksiyadan yaxshiroq, shuning uchun takrorlangan kodni birlashtirmaslik kerak"
+      - "Clean code maqsad emas, yo'l-yo'riq: hamkasb kodini kelishmasdan qayta yozish ishonchni buzadi"
+      - "Refaktoringni hamkasblar ishlamayotgan paytda qilish kerak, shunda merge konflikt chiqmaydi"
+      - "Menejerlar kod sifatini tushunmaydi, shuning uchun refaktoringni ulardan yashirib qilgan ma'qul"
     answer: 1
     explain: "Abramov ikki narsani ko'rsatadi: texnik (uning abstraksiyasi keyingi maxsus holatlarni qiyinlashtirgan bo'lardi) va ijtimoiy (hamkasbi bilan gaplashmasdan qayta yozish). U \"iflos kod\" ga qaytishni emas, \"toza\" ni jamoa uchun aniq belgilashni taklif qiladi."
   - q: "Kent C. Dodds'ning AHA yondashuvi qanday amaliy qoidani taklif qiladi?"
     options:
-      - "Har doim uchinchi takrorda abstraksiya qiling"
-      - "Hech qachon abstraksiya qilmang"
-      - "Foydalanish holatlarini yaxshi tushunmaguningizcha takrordan qo'rqmang; abstraksiyani umumiylik aniq ko'ringanda qiling, qat'iy sanoq bo'yicha emas"
-      - "Faqat kutubxonalarda abstraksiya qiling"
+      - "Uchinchi takrorni ko'rgan zahoti abstraksiya qiling, undan oldin esa nusxalarga umuman tegmang"
+      - "Abstraksiyadan butunlay qoching, chunki oddiy takrorlangan kod har qanday umumlashtirishdan yaxshiroq"
+      - "Umumiylik aniq ko'ringuncha takrordan qo'rqmang: qat'iy sanoqqa emas, holatlarni tushunishga tayaning"
+      - "Abstraksiyani faqat kutubxona yozganda qiling, ilova kodida esa takrorni ataylab saqlab qoling"
     answer: 2
     explain: "Dodds DRY va WET (\"uchinchi marta abstraksiya qil\") ikkalasini ham haddan tashqari qat'iy deb hisoblaydi. AHA - shoshilinch abstraksiyadan qochish: o'zgarishga optimizatsiya qiling va abstraksiya o'zini oqlaganda qiling."
 task:

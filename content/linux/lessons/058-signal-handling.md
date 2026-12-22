@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Python va C ilovangiz `Interrupted system call` (EINTR) xatosi bilan tasodifiy ishdan chiqmoqda. Ilova SIGCHLD handler'i o'rnatgan va `read()` ni pipe'dan chaqiradi. Eng to'g'ri tuzatish?"
     options:
-      - "Handler'ni olib tashlash, chunki signal xatoga sabab bo'ladi"
-      - "SIGCHLD'ni `SA_RESTART` bilan o'rnatish yoki `read()` ni `EINTR` bo'lganda qayta chaqirish sikliga o'rash"
-      - "`read()` o'rniga `sleep()` ishlatish"
-      - "Pipe'ni nonblocking qilish EINTR muammosini butunlay yo'qotadi"
+      - "SIGCHLD handler'ini olib tashlash: shunda bolalar o'zi yig'ilib, xato yo'qoladi"
+      - "`SA_RESTART` qo'yish yoki `EINTR` bo'lganda `read()` ni siklda qayta chaqirish"
+      - "`read()` dan oldin `sleep()` qo'yib, signal'lar kelib bo'lishini kutib turish"
+      - "Pipe'ni nonblocking qilib, `read()` qaytargan har qanday xatoni e'tiborsiz qoldirish"
     answer: 1
     explain: "Handler chaqirilganda bloklangan `read()` EINTR bilan uziladi, agar handler SA_RESTART'siz o'rnatilgan bo'lsa. Ikki yo'l bor: SA_RESTART qo'yish (read, write, wait kabilar o'zi davom etadi) yoki `EINTR` ni tekshirib qayta chaqirish. Nonblocking pipe boshqa xato (EAGAIN) beradi va poll/epoll kerak bo'ladi; signal'ni olib tashlash SIGCHLD'ni yo'qotadi."
   - q: "Signal handler ichida `printf(\"got signal\\n\")` va `malloc()` ishlatilgan. Servis kamdan-kam, tasodifiy qotib qolmoqda. Sabab?"
     options:
-      - "printf va malloc async-signal-safe emas: asosiy kod ularning o'rtasida uzilgan bo'lsa, handler ichki lock yoki buferni ikkinchi marta olishga urinib, qotib qoladi yoki holatni buzadi"
-      - "Handler faqat bitta system call chaqira oladi"
-      - "printf signal paytida tezlik tufayli bufer to'lib ketadi"
-      - "Kernel handler ichida stdout'ni yopib qo'yadi"
+      - "`printf` va `malloc` async-signal-safe emas: handler'da ichki lock'da qotish mumkin"
+      - "Handler ichida bittadan ortiq system call chaqirilsa, kernel jarayonni to'xtatib qo'yadi"
+      - "Signal tez-tez kelganda `printf` buferi to'lib, keyingi chaqiruv joy bo'shashini kutadi"
+      - "Kernel handler ishlayotganda stdout'ni yopib qo'yadi va `printf` javob kutib qoladi"
     answer: 0
     explain: "Handler asosiy kodni istalgan nuqtada, shu jumladan malloc yoki printf ichida uzishi mumkin. Ular global holat va lock ishlatadi, qayta kirishga mo'ljallanmagan (signal-safety(7)). Qoida: handler faqat `volatile sig_atomic_t` flag qo'yadi yoki `write()` bilan pipe'ga bayt yozadi. Muammo kamdan-kam bo'lgani uchun testlarda topilmaydi."
   - q: "Node.js jarayonida `process.on('SIGTERM', shutdown)` bor, lekin kimdir `for(;;){}` ga o'xshash uzoq sinxron hisob-kitob ishlatmoqda. `kill -TERM` yuborildi. Nima kuzatiladi?"
     options:
-      - "Jarayon darhol o'ladi, chunki kernel SIGTERM'ni default harakat bilan bajaradi"
-      - "Kernel signal'ni yo'qotadi, chunki jarayon band"
-      - "Signal pending bo'lib qoladi va sinxron kod tugagunga qadar `shutdown` chaqirilmaydi"
-      - "Signal libuv'ning ichki handler'i orqali qabul qilinadi, lekin JavaScript `shutdown` event loop'ga qaytguncha kutadi: jarayon tirik turadi"
+      - "Jarayon darhol o'ladi: handler band bo'lsa, kernel SIGTERM'ning default harakatini bajaradi"
+      - "Kernel signal'ni tashlab yuboradi, chunki jarayonning asosiy oqimi hisob-kitob bilan band"
+      - "`shutdown` sinxron siklni o'rtasida uzib, darhol ishga tushadi, keyin sikl davom etadi"
+      - "Jarayon tirik turadi: `shutdown` sinxron kod tugab, event loop'ga qaytilguncha kutib turadi"
     answer: 3
     explain: "Node.js signal'ni C darajasida libuv handler'i bilan ushlaydi va pipe orqali event loop'ga xabar beradi. JavaScript listener faqat loop aylanganda chaqiriladi. Shuning uchun SigPnd bo'sh, SigCgt'da SIGTERM biti bor, lekin jarayon javob bermaydi. Natija: `docker stop` kutib, SIGKILL yuboradi. Sinxron og'ir ishni bo'laklash yoki worker thread'ga o'tkazish kerak."
   - q: "`/proc/<pid>/status` da `SigIgn: 0000000001001000` ko'rsatilgan. Qaysi signal'lar e'tiborsiz?"
     options:
-      - "SIGHUP va SIGINT"
-      - "SIGPIPE (13) va SIGXFSZ (25): n-signal n-1 bitga mos, 0x1000 - 12-bit, 0x1000000 - 24-bit"
-      - "SIGTERM va SIGKILL"
-      - "Hech qaysi: nol bo'lmagan maska handler borligini bildiradi"
+      - "SIGHUP (1) va SIGINT (2): maskadagi ikkita bit birinchi ikki signal'ga mos keladi"
+      - "SIGPIPE (13) va SIGXFSZ (25): n-signal maskaning n-1 raqamli bitiga mos"
+      - "SIGILL (4) va SIGTRAP (5): maskadagi `1001` qismi shu raqamlarni to'g'ridan bildiradi"
+      - "Hech qaysi: nol bo'lmagan maska shu signal'larga handler o'rnatilganini bildiradi"
     answer: 1
     explain: "Maska bit bo'yicha o'qiladi: signal raqamidan 1 ayriladi. 0x1000 = 2^12 -> 13-signal SIGPIPE, 0x1000000 = 2^24 -> 25-signal SIGXFSZ. Bu real Node.js jarayoni: runtime SIGPIPE'ni o'zi ignore qiladi. Handler borligini `SigCgt`, bloklanganini `SigBlk` ko'rsatadi."
   - q: "Jarayon SIGUSR1 ni `SIG_IGN` qildi, boshqasi esa `sigprocmask` bilan blokladi. Ikkalasiga SIGUSR1 yuborildi, keyin ikkalasi ham himoyasini olib tashladi (SIG_DFL, blokdan chiqarish). Nima bo'ladi?"
     options:
-      - "Ikkalasi ham o'ladi"
-      - "Ikkalasi ham hech narsa sezmaydi"
-      - "Faqat ignore qilgan o'ladi"
-      - "Faqat bloklagan o'ladi: signal pending bo'lib saqlangan edi, ignore qilinganda esa yaratilishi bilan tashlab yuborilgan"
+      - "Ikkalasi ham o'ladi: pending signal har ikkala himoya usulida saqlanib turadi"
+      - "Ikkalasi ham tirik qoladi: himoya paytida kelgan signal har ikkalasida tashlanadi"
+      - "Faqat ignore qilgani o'ladi: `SIG_DFL` qaytganda kutib turgan signal yetkaziladi"
+      - "Faqat bloklagani o'ladi: unda signal pending edi, ignore qilganda esa tashlangan"
     answer: 3
     explain: "Bloklangan signal pending to'plamda kutadi va blok olinganda yetkaziladi (default harakat Term). Ignore qilingan signal esa kernel tomonidan yaratilgan zahoti tashlanadi, keyin SIG_DFL qilsangiz ham qaytib kelmaydi. Shuning uchun 'bloklash = kechiktirish', 'ignore = yo'qotish'."
   - q: "Event loop'li serverda (epoll) SIGTERM'ni handler bilan emas, `signalfd` bilan qabul qilmoqchisiz. Ishlamaydi: SIGTERM jarayonni baribir o'ldiradi. Nima unutilgan?"
     options:
-      - "`signalfd` faqat SIGUSR1 va SIGUSR2 bilan ishlaydi"
-      - "epoll signalfd'ni qo'llamaydi"
-      - "SIGTERM'ni avval `sigprocmask` bilan bloklash kerak: aks holda signal oddiy yetkazish bilan default harakatni bajaradi va fd'dan o'qishga ulgurmaydi"
-      - "signalfd faqat root jarayonda ishlaydi"
+      - "`signalfd` faqat foydalanuvchi signal'lari bo'lgan SIGUSR1 va SIGUSR2 bilan ishlaydi"
+      - "`epoll` signalfd'ni kuzata olmaydi: uni alohida oqimda bloklanib o'qish kerak"
+      - "SIGTERM avval `sigprocmask` bilan bloklanmagan, shuning uchun default harakat ishlaydi"
+      - "`signalfd` faqat root jarayonda signal'ni ushlaydi, oddiy foydalanuvchida e'tiborsiz"
     answer: 2
     explain: "signalfd pending signal'larni o'qiydi. Signal bloklanmagan bo'lsa, kernel uni darhol default harakat bilan yetkazadi va fd'da hech narsa qolmaydi. Odatiy tartib: `sigprocmask(SIG_BLOCK, ...)` keyin `signalfd(-1, ...)`, so'ng fd'ni epoll'ga qo'shish. epoll signalfd'ni to'liq qo'llaydi va root shart emas."
 task:

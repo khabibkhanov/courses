@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`worker` kutubxonasi 0.2.9 va 0.3.0 versiyalarida mavjud. `package.json`da `\"queue-client\": \"^0.2.3\"` yozilgan. `npm install` qaysi versiyani oladi?"
     options:
-      - "0.3.0, chunki `^` minor versiyalarni yangilaydi"
-      - "0.2.3 aynan"
-      - "0.2.9: 0.x da caret chegarasi minor raqamda to'xtaydi (`>=0.2.3 <0.3.0`)"
-      - "Eng so'nggi versiya, chunki 0.x barqaror emas"
+      - "0.3.0, chunki `^` belgisi minor va patch yangilanishlariga ruxsat beradi"
+      - "0.2.3 aynan, chunki 0.x versiyalarda `^` belgisi aniq versiyani qotiradi"
+      - "0.2.9, chunki 0.x da caret chegarasi minor raqamdan yuqoriga o'tmaydi"
+      - "Registry'dagi eng so'nggi versiya, chunki 0.x da `^` chegarasi qo'llanmaydi"
     answer: 2
     explain: "SemVer 0.y.z ni boshlang'ich rivojlanish deb ataydi (har narsa o'zgarishi mumkin), shuning uchun npm 0.x da minor raqamni major o'rnida ko'radi: `^0.2.3` = `>=0.2.3 <0.3.0`, `^0.0.3` esa faqat 0.0.3. Real `semver` paketi va laboratoriya bir xil chegarani berdi."
   - q: "Quyidagilardan qaysi birida SemVer precedence to'g'ri tartiblangan (kichigidan kattasiga)?"
     options:
       - "`1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0`"
-      - "`1.0.0-beta.11 < 1.0.0-beta.2` (satr sifatida solishtiriladi)"
-      - "`1.0.0 < 1.0.0-rc.1`, chunki rc kechroq chiqadi"
-      - "`1.0.0+build.9 > 1.0.0+build.1`, chunki build raqami katta"
+      - "`1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta.11 < 1.0.0-beta.2 < 1.0.0-rc.1 < 1.0.0`"
+      - "`1.0.0 < 1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1`"
+      - "`1.0.0-alpha.1 < 1.0.0-alpha < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0`"
     answer: 0
-    explain: "Pre-release asosiy versiyadan past. Pre-release ichidagi nuqta bilan ajratilgan identifikatorlar chapdan o'ngga solishtiriladi, raqamlilar son sifatida (2 < 11). Build metadata (`+...`) precedence'ga umuman kirmaydi: `1.0.0+build.9` va `1.0.0+build.1` teng."
+    explain: "Pre-release asosiy versiyadan past, shuning uchun `1.0.0-rc.1 < 1.0.0`. Pre-release ichidagi nuqta bilan ajratilgan identifikatorlar chapdan o'ngga solishtiriladi, raqamlilar son sifatida (2 < 11), satr sifatida emas. Qolgani teng bo'lsa, identifikatorlari ko'proq pre-release katta (`alpha < alpha.1`). Build metadata (`+...`) precedence'ga umuman kirmaydi: `1.0.0+build.9` va `1.0.0+build.1` teng."
   - q: "Servis `0.8.4` versiyada. `feat!: ...` commit'idan keyin laboratoriyadagi `ops.semver.nextVersion` default bo'yicha nima beradi va `bumpMinorPreMajor: true` nimani o'zgartiradi?"
     options:
-      - "`0.8.5` beradi, bayroq `0.9.0` qiladi"
-      - "Hech narsa (`null`): 0.x da release yo'q"
-      - "`0.9.0` beradi, bayroq `1.0.0` qiladi"
-      - "`1.0.0` beradi (breaking change major oshiradi); bayroq 0.x da breaking change'ni minor oshirishga o'tkazadi (`0.9.0`)"
+      - "`0.8.5` beradi (0.x da hammasi patch); bayroq esa uni `0.9.0` ga o'zgartiradi"
+      - "`null` beradi (0.x da release yo'q); bayroq esa release'ni yoqib, `0.9.0` qiladi"
+      - "`0.9.0` beradi (0.x da minor); bayroq esa breaking change'ni `1.0.0` qiladi"
+      - "`1.0.0` beradi; bayroq 0.x da breaking change'ni minor qiladi, ya'ni `0.9.0`"
     answer: 3
     explain: "Spetsifikatsiya 0.y.z da barqarorlikni va'da qilmaydi, shuning uchun asboblar farq qiladi. Laboratoriya (semantic-release va release-please default'i) breaking change'da major beradi, ya'ni 1.0.0'ga o'tadi. Ko'p loyihalar 1.0.0 gacha minor'ni breaking uchun ishlatadi: `bumpMinorPreMajor` shuni yoqadi. Jamoada qaysi biri qabul qilinganini oldindan kelishing."
   - q: "Jamoa `perf: indeks qo'shildi` commit'ini patch release deb hisoblaydi. Bu Conventional Commits spetsifikatsiyasidanmi?"
     options:
-      - "Ha, spetsifikatsiya hamma turlarni versiya bilan bog'laydi"
-      - "Yo'q: spetsifikatsiya faqat `feat` (MINOR), `fix` (PATCH) va breaking change (MAJOR) ni versiya bilan bog'laydi; `perf`, `docs`, `chore` kabi turlar ruxsat etilgan, lekin ularga daraja berish asbob (semantic-release, release-please) sozlamasi"
-      - "Yo'q: `perf` hech qachon release chiqarmasligi kerak"
-      - "Ha, lekin faqat 1.0.0 dan keyin"
+      - "Ha, spetsifikatsiya ruxsat etilgan barcha turlarni aniq versiya darajasi bilan bog'laydi"
+      - "Yo'q: u `feat`, `fix` va breaking change'ni bog'laydi, `perf` darajasi esa asbob sozlamasi"
+      - "Yo'q: spetsifikatsiya `perf` turini release chiqarmaydigan tur deb aniq belgilab qo'ygan"
+      - "Ha, spetsifikatsiya `perf`ni PATCH deb belgilaydi, lekin 1.0.0 dan keyingi versiyalarda"
     answer: 1
     explain: "Spetsifikatsiya `feat` va `fix` dan boshqa turlarni belgilamaydi, ro'yxatni (build, chore, ci, docs, perf, refactor, test) asboblar va Angular konvensiyasi beradi. Shuning uchun release asbobining sozlamasini hujjatlashtiring: laboratoriya va ko'p asbob `perf`ni patch qiladi."
   - q: "`v1.4.2` tag'i push qilingandan keyin ichida xato topildi. Kollega `git tag -f v1.4.2 <yangi commit>` va force push taklif qildi. Nega bu yomon fikr?"
     options:
-      - "Git tag'ni o'zgartirishga umuman ruxsat bermaydi"
-      - "Faqat annotated tag'ni o'zgartirib bo'lmaydi"
-      - "Tag'ni siljitish tarixni sekinlashtiradi"
-      - "SemVer: chiqarilgan versiya mazmuni o'zgarmasligi shart. 1.4.2 ni allaqachon CI, registry yoki mijozlar olgan bo'lishi mumkin; endi bir xil raqam ostida ikki xil kod bo'ladi. Tuzatish yangi `1.4.3` bo'lib chiqadi"
+      - "Git push qilingan tag'ni hatto force bilan ham o'zgartirishga ruxsat bermaydi"
+      - "Annotated tag'ni siljitib bo'lmaydi, avval uni lightweight tag'ga aylantirish kerak"
+      - "Tag'ni siljitish commit SHA'larini qayta yozib, main tarixini buzib yuboradi"
+      - "Chiqarilgan versiya o'zgarmasligi shart, tuzatish `1.4.3` bo'ladi"
     answer: 3
     explain: "Texnik jihatdan force bilan tag'ni siljitish mumkin, shuning uchun xavfli: kesh va artifact'lar eski kodni saqlaydi, takrorlanuvchanlik buziladi. Raqam arzon, ishonch qimmat. Qayta chiqarish bilan to'g'rilash: yangi patch versiya."
   - q: "Changelog'ni `git log` chiqishidan avtomatik yig'ib, bevosita CHANGELOG.md ga yozish taklif qilindi. Keep a Changelog tamoyillariga ko'ra bunda nima yetishmaydi?"
     options:
-      - "Changelog odamlar uchun: mijozga ko'rinadigan o'zgarishlar (Added, Changed, Fixed, Removed...) tartiblab yoziladi. Xom commit ro'yxati refaktoring, `chore` va 'wip'larni ham o'z ichiga oladi va foydalanuvchiga foydali emas. Conventional Commits foydalanuvchiga ko'rinadigan turlarni ajratib berishi mumkin, lekin natijani odam ko'zdan kechiradi"
-      - "Changelog faqat tag nomlaridan iborat bo'ladi"
-      - "Changelog'da sana bo'lmasligi kerak"
-      - "Hech narsa yetishmaydi, `git log` changelog bilan teng"
+      - "Changelog odamlar uchun: foydalanuvchiga ko'rinadigan o'zgarishlar saralanishi shart"
+      - "Changelog tag nomlaridan iborat bo'lishi kerak, commit matnlari unga kirmaydi"
+      - "Changelog'da sana bo'lmasligi kerak, `git log` esa har bir yozuvga sana qo'shib beradi"
+      - "Hech narsa yetishmaydi: Keep a Changelog `git log` dump'ini to'liq changelog deb biladi"
     answer: 0
     explain: "Keep a Changelog: changelog odamlar uchun, mashinalar uchun emas, va git log dump'i emas. Conventional Commits asosidagi generatsiya (laboratoriyadagi `changelog`) `chore` va `docs`ni tashlab, `feat` va `fix`ni guruhlaydi, shuning uchun yaxshi boshlang'ich, lekin xabarlar mijoz tiliga mos yozilishi kerak."
   - q: "`package.json`da `\"fastify\": \"^5.0.0\"`, `package-lock.json`da 5.0.0 yozilgan, registry'da 5.6.1 bor. CI'da `npm ci` ishlaydi. Qaysi versiya o'rnatiladi va nega?"
     options:
-      - "5.6.1: `^` doim eng yangisini oladi"
-      - "5.0.0 emas, 5.6.0: o'rta qiymat"
-      - "5.0.0: `npm ci` lockfile'dagi versiyani aynan o'rnatadi; range faqat lockfile yangilanganda (`npm install`, `npm update`) ishlaydi"
-      - "O'rnatish xato bilan to'xtaydi, chunki range va lockfile farq qiladi"
+      - "5.6.1: `^5.0.0` range'i ichidagi eng yangi versiya har o'rnatishda tanlanadi"
+      - "5.6.0: `npm ci` range ichidagi oxirgi minor versiyaning birinchi patch'ini oladi"
+      - "5.0.0: `npm ci` range ichidagi yangisini emas, lockfile'dagi aniq versiyani o'rnatadi"
+      - "O'rnatish xato bilan to'xtaydi, chunki `^5.0.0` range'i va lockfile'dagi 5.0.0 farq qiladi"
     answer: 2
     explain: "Range 'ruxsat etilgan oraliq', lockfile esa 'tanlangan aniq versiya'. `npm ci` lockfile bo'yicha ishlaydi va faqat `package.json` bilan lockfile bir-biriga zid bo'lsagina (masalan lockfile range'ga mos kelmasa) xato beradi. 5.0.0 `^5.0.0` ga mos, shuning uchun xato yo'q."
 task:

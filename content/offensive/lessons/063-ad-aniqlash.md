@@ -26,50 +26,50 @@ sources:
 quiz:
   - q: "SOC `4662` ni kutgan edi, lekin DCSync sinovidan keyin hech narsa yo'q. Eng ehtimolli sabab?"
     options:
-      - "`4662` faqat obyektda mos SACL va Directory Service Access auditi bo'lsa yoziladi"
-      - "DC hech qachon katalog amalini yozmaydi"
-      - "`4662` faqat muvaffaqiyatsiz amal uchun"
-      - "Replikatsiya huquqi Kerberos ishlatmaydi"
+      - "`4662` yozilishi uchun mos SACL va Directory Service Access auditi kerak"
+      - "DC replikatsiyaga oid katalog amallarini hodisa sifatida yozmaydi"
+      - "`4662` muvaffaqiyatsiz amallarga yoziladi, sinov esa o'tib ketgan"
+      - "DCSync Kerberos'siz ishlagani uchun DC'da audit hodisasi bo'lmaydi"
     answer: 0
     explain: "Microsoft hujjati `4662` uchun obyektdagi SACL va amal unga mos kelishi kerakligini aytadi. Audit yoqilmagan yoki SACL yo'q bo'lsa, hodisa yo'q."
   - q: "`4771` da `Status` = `0x18` 2 daqiqada bitta `IpAddress` dan 20 xil akkauntda. Bu nimaga o'xshaydi?"
     options:
-      - "Bitta foydalanuvchi parolini unutgan"
-      - "Password spraying belgisi: bir manba, ko'p akkaunt, noto'g'ri parol"
-      - "Muvaffaqiyatli login"
-      - "Delegatsiya o'zgarishi"
+      - "Bitta foydalanuvchi parolini unutib, ketma-ket qayta urinyapti"
+      - "Password spraying: bitta manba, ko'p akkaunt, parol xato"
+      - "Yigirma akkaunt shu manzildan muvaffaqiyatli login qilgan"
+      - "Shu manzildan 20 akkauntning delegatsiyasi o'zgartirilgan"
     answer: 1
     explain: "`0x18` noto'g'ri parol. Ko'p akkaunt va bitta manba spraying shakli (51-dars); bitta akkauntda ko'p xato esa boshqa naqsh."
   - q: "`Domain Admins` guruhiga a'zo qo'shildi. Qaysi hodisa?"
     options:
-      - "`4732` (local guruh)"
-      - "`4624`"
-      - "`4728` (security-enabled global guruhga a'zo qo'shildi)"
-      - "`4769`"
+      - "`4732` (domain local guruhga a'zo qo'shildi)"
+      - "`4756` (universal guruhga a'zo)"
+      - "`4728` (xavfsizlik global guruhiga a'zo)"
+      - "`4720` (yangi akkaunt yaratildi)"
     answer: 2
     explain: "`Domain Admins` global guruh: `4728`. `4732` domain local (masalan `Administrators`), `4756` universal (masalan `Enterprise Admins`)."
   - q: "`4769` RC4 qoidasi kompyuter akkauntlarini (`$`) chiqarib tashlaydi. Nega bu qoida hali ham yetarli emas?"
     options:
-      - "Hujumchi AES ticket so'rashi mumkin, unda qoida jim qoladi; qo'shimcha naqsh (ko'p xil SPN, odatiy bo'lmagan so'rovchi) kerak"
-      - "RC4 ticket yozilmaydi"
-      - "Kompyuter akkauntlari ham foydalanuvchi"
-      - "`4769` faqat mijozda yoziladi"
+      - "Hujumchi AES ticket so'rashi mumkin: qoida jim qoladi, boshqa naqsh ham kerak"
+      - "RC4 ticket so'rovlari DC'da yozilmaydi, shuning uchun qoida deyarli ishga tushmaydi"
+      - "Kompyuter akkauntlari ham zaif parolli foydalanuvchidek, ularni chiqarish xato"
+      - "`4769` mijoz kompyuterida yoziladi, DC'dagi qoida uni umuman ko'rmay qoladi"
     answer: 0
     explain: "Bitta signal hamisha aylanib o'tiladi yoki ko'r joyga ega. Qoida qatlamlari: shifr turi, hajm, odat va canary akkaunt."
   - q: "`PreAuthType` 0 alerti `b.aliyev` uchun har ertalab keladi. To'g'ri ish qaysi?"
     options:
-      - "Alertni butunlay o'chirish"
-      - "Sababni aniqlash: sozlama o'chirilgan; pre-authentication'ni yoqib parolni almashtirish va qoidani qoldirish"
-      - "Akkauntni Domain Admins'ga qo'shish"
-      - "Kerberos'ni o'chirish"
+      - "Shovqin bo'lgani uchun `PreAuthType` 0 qoidasini butunlay o'chirib qo'yish"
+      - "Pre-authentication'ni yoqib, parolni almashtirish va alert qoidasini qoldirish"
+      - "`b.aliyev` ni Domain Admins'ga qo'shib, uning logonini ishonchli deb belgilash"
+      - "Domenda Kerberos'ni o'chirib, bu akkauntni NTLM autentifikatsiyaga o'tkazish"
     answer: 1
     explain: "Alert to'g'ri ishlayapti, u konfiguratsiya xavfini ko'rsatadi. Sababini tuzatsangiz shovqin yo'qoladi va haqiqiy hodisa ajralib qoladi."
   - q: "`4672` qachon foydali signal?"
     options:
-      - "Har parol xatosida"
-      - "Sezgir imtiyozlar berilgan yangi logon paydo bo'lganda, ayniqsa kutilmagan akkaunt yoki mashinada"
-      - "Faqat fayl o'chirilganda"
-      - "Faqat DNS so'rovida"
+      - "Parol xato kiritilganda, ayniqsa bitta manbadan ketma-ket takrorlanganda"
+      - "Sezgir imtiyozli yangi logon, ayniqsa kutilmagan mashinada"
+      - "Imtiyozli akkaunt fayl o'chirganda, ayniqsa fayl serveridagi umumiy papkada"
+      - "Kompyuter shubhali DNS so'rovi yuborganda, ayniqsa noma'lum tashqi domenga"
     answer: 1
     explain: "`4672` yangi logonga `SeDebugPrivilege`, `SeBackupPrivilege` kabi sezgir imtiyozlar tayinlanganini yozadi; imtiyozli logonlarni ajratib olishda ishlatiladi."
 task:

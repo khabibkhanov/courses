@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Martinning \"data/object anti-symmetry\" g'oyasiga ko'ra, procedural (ma'lumot strukturasi + funksiyalar) kod qaysi o'zgarishni oson qiladi?"
     options:
-      - "Yangi tur (masalan, yangi shakl) qo'shishni"
+      - "Yangi tur (masalan, shakl) qo'shishni: funksiyalarga tegilmaydi"
       - "Mavjud turlarga yangi funksiya (operatsiya) qo'shishni"
-      - "Ikkalasini ham bir xil oson qiladi"
-      - "Hech birini, u faqat performance uchun kerak"
+      - "Ikkalasini bir xil osonlashtiradi: ma'lumot va kod ajratilgan"
+      - "Hech birini: uning yagona ustunligi ishlash tezligida bo'ladi"
     answer: 1
     explain: "Procedural kodda yangi funksiya qo'shish mavjud strukturalarni o'zgartirmaydi. Lekin yangi tur qo'shilsa, barcha funksiyalarni o'zgartirish kerak. OO kodda esa aksincha: yangi klass qo'shish oson, yangi operatsiya qo'shish barcha klasslarga tegadi."
   - q: "Quyidagi klass haqida qaysi baho to'g'ri? `class Vehicle { fuelLiters: number; tankCapacity: number; getFuelPercent() {...}; refuel(l: number) {...} }` va hamma maydonlar public, tashqaridagi kod ularni to'g'ridan-to'g'ri o'zgartiradi."
     options:
-      - "Bu toza obyekt, chunki metodlari bor"
-      - "Bu toza ma'lumot strukturasi, chunki maydonlari ochiq"
-      - "Bu gibrid: metodlar invariant saqlashga urinadi, lekin ochiq maydonlar uni chetlab o'tishga imkon beradi"
-      - "Bu Active Record, demak to'g'ri"
+      - "Bu toza obyekt: metodlari bor, demak ma'lumot to'g'ri inkapsulyatsiya qilingan"
+      - "Bu toza ma'lumot strukturasi: maydonlari ochiq, metodlar buni o'zgartirmaydi"
+      - "Bu gibrid: ochiq maydonlar metodlardagi invariantni chetlab o'tadi"
+      - "Bu Active Record: ochiq maydon va metodlar birga turishi to'g'ri dizayn"
     answer: 2
     explain: "Gibrid ikkala dunyoning yomon tomonini oladi: `refuel` limitni tekshirsa ham, tashqaridagi kod `fuelLiters = 9999` yozib uni chetlab o'tadi. Yangi tur qo'shish ham, yangi funksiya qo'shish ham qiyinlashadi."
   - q: "Martinning abstrakt va konkret Vehicle misolidan qaysi xulosa chiqadi?"
     options:
-      - "Har bir maydon uchun getter yozish inkapsulyatsiyani ta'minlaydi"
-      - "Getterlar har doim zararli"
-      - "Interfeys ichki tuzilishni ochmasligi kerak, ya'ni ma'lumotning mohiyatini abstrakt ko'rinishda berishi kerak"
-      - "Litr o'rniga gallon ishlatish kerak"
+      - "Har bir maydonga getter yozilsa, inkapsulyatsiya to'liq ta'minlangan bo'ladi"
+      - "Getterlar har doim zararli: obyektdan hech qanday qiymat qaytarib bo'lmaydi"
+      - "Interfeys ichki tuzilishni ochmasin: ma'lumot mohiyatini abstrakt ko'rsatsin"
+      - "Metod nomida aniq birlik (litr yoki gallon) bo'lsa, abstraksiya to'liq bo'ladi"
     answer: 2
     explain: "`getTankCapacityLiters()` va `getFuelLiters()` ichki tuzilishni getter orqali baribir ochadi. `getFuelPercentRemaining()` esa chaqiruvchiga kerakli ma'noni beradi va ichki saqlash usulini yashiradi. Getter yozish o'z-o'zidan abstraksiya emas."
   - q: "Prisma'dan qaytgan `Order` modeli (faqat maydonlar) bilan ishlashda eng to'g'ri yondashuv qaysi?"
     options:
-      - "Uni ma'lumot strukturasi deb qabul qilish va biznes qoidalarini alohida domen funksiyalari yoki obyektlariga yozish"
-      - "Prisma modeliga prototype orqali biznes metodlar qo'shish"
-      - "Har bir controllerda biznes qoidasini qayta yozish"
-      - "Prisma modelini to'g'ridan-to'g'ri API javobi sifatida qaytarish"
+      - "Uni ma'lumot strukturasi deb, biznes qoidalarini alohida domen kodiga yozish"
+      - "Unga prototype orqali biznes metodlar qo'shib, to'laqonli obyektga aylantirish"
+      - "Biznes qoidasini uni ishlatadigan har bir controller ichida alohida yozish"
+      - "Uni o'zgartirmasdan API javobi qilib qaytarib, qoidalarni klientga topshirish"
     answer: 0
     explain: "Martin Active Record va DTO'larni ma'lumot strukturasi deb ko'rishni, biznes qoidalarini esa alohida obyektlarga qo'yishni tavsiya qiladi. ORM modelini biznes metodlar bilan to'ldirish gibrid hosil qiladi."
   - q: "TypeScript'da discriminated union va `switch` bilan yozilgan `area(shape)` funksiyasiga yangi `Triangle` turi qo'shilsa nima bo'ladi (exhaustive check bilan)?"
     options:
-      - "Hech narsa, kod ishlayveradi"
-      - "Runtime'da xato chiqadi, kompilyator hech narsa demaydi"
-      - "Faqat `Triangle` klassini yozish kifoya"
-      - "Kompilyator union'ni `switch` qilgan har bir funksiyada `never` tekshiruvi orqali xato beradi va ularni yangilashni talab qiladi"
+      - "Hech narsa bo'lmaydi: `switch` noma'lum turni o'tkazib yuboradi va build o'tadi"
+      - "Kompilyator indamaydi, xato faqat runtime'da `Triangle` kelgan paytda chiqadi"
+      - "`Triangle` turini union'ga qo'shish kifoya: `area` yangi hisobni o'zi aniqlaydi"
+      - "Union'ni qayta ishlovchi har bir `switch`da `never` tekshiruvi kompilyatsiya xatosini beradi"
     answer: 3
     explain: "Bu procedural yondashuvning narxi: yangi tur barcha funksiyalarga tegadi. TypeScript'ning exhaustive check'i bu narxni yo'qotmaydi, lekin uni xavfsiz qiladi, chunki biror joy esdan chiqmaydi."
   - q: "Qaysi holatda klass + polimorfizm discriminated union'dan yaxshiroq tanlov?"
     options:
-      - "Operatsiyalar to'plami barqaror, lekin yangi turlar tez-tez qo'shiladi (masalan, GPS-tracker modellari uchun drayverlar)"
-      - "Turlar barqaror, lekin yangi hisobotlar va operatsiyalar tez-tez qo'shiladi"
-      - "Ma'lumot tarmoq orqali JSON sifatida yuboriladi"
-      - "Ma'lumot React state'da saqlanadi"
+      - "Operatsiyalar barqaror, yangi turlar tez-tez qo'shiladi (masalan, tracker drayverlari)"
+      - "Turlar barqaror, lekin yangi hisobotlar va boshqa operatsiyalar juda tez-tez qo'shib boriladi"
+      - "Ma'lumot servislar orasida tarmoq orqali oddiy JSON ko'rinishida uzatib turiladi"
+      - "Ma'lumot React state'da immutable saqlanadi va spread orqali nusxalab yangilanadi"
     answer: 0
     explain: "Yangi turlar ko'p qo'shiladigan joyda OO yondashuv yangi turni bitta yangi klassga lokallashtiradi. Turlar barqaror, operatsiyalar o'zgaruvchan bo'lsa, union va funksiyalar qulayroq. JSON va React state uchun oddiy ma'lumot strukturalari tabiiy."
 task:

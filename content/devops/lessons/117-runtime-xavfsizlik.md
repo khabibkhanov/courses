@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Pod root sifatida ishlaydi, default capability'lar bor, `securityContext`da faqat `seccompProfile: RuntimeDefault` berilgan. `unshare -U true` shu pod'da xato beradi, oddiy (`seccompProfile`siz) pod'da esa ishlaydi. Nima uchun?"
     options:
-      - "Chunki `RuntimeDefault` capability'larni ham olib tashlaydi"
-      - "Chunki runtime'ning default seccomp profili user namespace yaratadigan syscall'ni (`CLONE_NEWUSER` bilan) `CAP_SYS_ADMIN`siz taqiqlaydi; capability to'plami o'zgarmagan (CapEff bir xil)"
-      - "Chunki `unshare` faqat Unconfined pod'larda mavjud"
-      - "Chunki `RuntimeDefault` `runAsNonRoot`ni yoqadi"
+      - "`RuntimeDefault` default capability'larni, jumladan `CAP_SYS_ADMIN` ni, olib tashlaydi"
+      - "Default seccomp profili user namespace ochadigan syscall'ni `CAP_SYS_ADMIN`siz to'sadi"
+      - "`unshare` binary'si faqat `Unconfined` pod'larning filesystem'iga ulanadi"
+      - "`RuntimeDefault` `runAsNonRoot` ni yoqib, jarayonni root bo'lmagan uid'ga o'tkazadi"
     answer: 1
     explain: "Laboratoriyada ikkala pod'da CapEff `a80425fb`, farqi faqat `Seccomp: 0` va `Seccomp: 2`. seccomp syscall filtri, capability'lar esa boshqa mexanizm: ular bir-birini to'ldiradi. Default'da (`seccompDefault` yoqilmagan bo'lsa) pod `Unconfined`, ya'ni filtrsiz."
   - q: "Konteyner `runAsUser: 10001`, `capabilities: { drop: [\"ALL\"], add: [\"NET_BIND_SERVICE\"] }` bilan ishga tushdi. `/proc/1/status` da `CapBnd: 0000000000000400`, `CapEff: 0000000000000000`. Bu nimani anglatadi?"
     options:
-      - "Jarayon 80-portni ochish huquqiga ega: capability berilgan"
-      - "Xato: `CapEff` ham `0400` bo'lishi kerak edi"
-      - "Capability faqat bounding to'plamga kirdi; root bo'lmagan jarayonning effective to'plami bo'sh (ambient yo'q), shuning uchun `add` bu foydalanuvchi uchun amalda ta'sir qilmaydi"
-      - "Pod PSA tomonidan cheklangan"
+      - "Jarayon 80-portni capability tufayli ochadi, chunki `add` uni effective qiladi"
+      - "Runtime xatosi: `CapBnd` da bor capability `CapEff` da ham chiqishi shart edi"
+      - "Capability faqat bounding to'plamda: non-root jarayonda u ta'sir qilmaydi"
+      - "PSA `add` ro'yxatini ishga tushishda o'chirib, effective to'plamni tozalagan"
     answer: 2
     explain: "Bounding to'plam yuqori chegara, effective to'plam esa jarayon hozir ishlata oladigan huquqlar. Root bo'lmagan uid'da `execve` effective to'plamni tozalaydi, ambient esa Kubernetes'da o'rnatilmaydi. Bu klasterda 1024 dan past portga baribir ulanish mumkin, chunki `ip_unprivileged_port_start` 0: ya'ni portga bog'liq muammo capability bilan emas, sysctl bilan hal bo'ladi."
   - q: "Ilova `readOnlyRootFilesystem: true` bilan joriy qilindi va darhol `Error`, keyin `CrashLoopBackOff`. Log: `can't create /var/run/app.pid: Read-only file system`. To'g'ri tuzatish qaysi?"
     options:
-      - "`readOnlyRootFilesystem: false` qilish: xavfsizlik va barqarorlik o'rtasida tanlov"
-      - "Pod'ni `privileged` qilish"
-      - "`runAsUser: 0` berish"
-      - "Ilova yozishi kerak bo'lgan yo'lga (`/var/run`, `/tmp`) `emptyDir` volume ulash: rootfs yozilmaydigan bo'lib qoladi, faqat kerakli katalog yoziladi"
+      - "`readOnlyRootFilesystem: false` qilish: barqarorlik uchun himoyadan voz kechish"
+      - "Pod'ni `privileged` qilish, shunda jarayon read-only cheklovini chetlab o'tadi"
+      - "`runAsUser: 0` berish, chunki root read-only rootfs'ga ham yoza oladi"
+      - "Ilova yozadigan yo'llarga (`/var/run`, `/tmp`) `emptyDir` volume ulab qo'yish"
     answer: 3
     explain: "Read-only rootfs hujumchi binary almashtirishi yoki skript tashlashini qiyinlashtiradi. Ilovaning legitim yozuvlari uchun alohida yozuvli volume (`emptyDir`, kerak bo'lsa `medium: Memory`) ulanadi. `readOnlyRootFilesystem`ni o'chirish yoki huquqni kengaytirish muammoni emas, himoyani olib tashlaydi."
   - q: "Pod `restricted` profildan o'tdi (PSA `enforce: restricted`). Quyidagilardan qaysi biri shundan kelib chiqadi?"
     options:
-      - "Root filesystem read-only"
-      - "Pod `Unconfined` rejimda emas: seccomp `RuntimeDefault` yoki `Localhost`; non-root; `allowPrivilegeEscalation: false`; `drop: [\"ALL\"]`"
-      - "Pod'da hech qanday Secret yo'q"
-      - "Pod'ning image'i imzolangan"
+      - "Root filesystem read-only qilingan va ilova unga yoza olmaydi"
+      - "Pod non-root, seccomp'li, escalation va ortiqcha capability'siz"
+      - "Pod hech qanday Secret'ni env yoki volume orqali ulay olmaydi"
+      - "Pod'ning image'i ishonchli identity bilan imzolangan va tekshirilgan"
     answer: 1
     explain: "Restricted talablari: non-root, `allowPrivilegeEscalation: false`, `drop: [\"ALL\"]` (faqat `NET_BIND_SERVICE` qo'shish mumkin), seccomp, cheklangan volume turlari. `readOnlyRootFilesystem` talab emas (laboratoriyada 4-qadamda buzilish 0 bo'ldi, 5-qadam hech narsani o'zgartirmadi): uni alohida qo'yish kerak. Image imzosi 118-dars mavzusi."
   - q: "Developer `runAsNonRoot: true` qo'ydi, lekin image `USER`siz yig'ilgan (root). Pod'da nima ko'rinadi?"
     options:
-      - "Pod ishga tushadi va avtomatik boshqa foydalanuvchiga o'tadi"
-      - "Pod ishga tushadi, lekin `kubectl exec` ishlamaydi"
-      - "Pod `Running`, lekin API'ga kira olmaydi"
-      - "`CreateContainerConfigError`: kubelet konteynerni boshlamaydi (\"container has runAsNonRoot and image will run as root\")"
+      - "Pod ishga tushadi: kubelet jarayonni avtomatik non-root uid'ga o'tkazadi"
+      - "Pod ishga tushadi, lekin `kubectl exec` root sifatida kirishni rad etadi"
+      - "Pod `Running` bo'ladi, lekin API server so'rovlarini root uchun rad etadi"
+      - "`CreateContainerConfigError`: kubelet bunday konteynerni umuman boshlamaydi"
     answer: 3
     explain: "`runAsNonRoot` foydalanuvchini o'zgartirmaydi, faqat tekshiradi: image root bo'lsa kubelet konteynerni yaratmaydi. Yechim: image'da raqamli `USER` (22-dars) yoki `runAsUser`. Raqamli bo'lmagan `USER` nomini kubelet tekshira olmaydi, shuning uchun `runAsUser` ni raqam bilan berish ishonchliroq."
   - q: "`allowPrivilegeEscalation: false` konteynerda `NoNewPrivs: 1` ko'rsatdi. U aynan nimani to'xtatadi?"
     options:
-      - "Jarayon yangi dastur ishga tushirganda (`execve`) setuid bit va fayl capability'lari orqali ota jarayondan ko'proq huquq olishni"
-      - "Konteynerdagi barcha `exec` chaqiruvlarini"
-      - "Pod'ning yangi pod yaratishini"
-      - "Root'dan non-root'ga o'tishni"
+      - "`execve` orqali (setuid, fayl capability) ko'proq huquq olishni"
+      - "Konteyner ichida `kubectl exec` bilan har qanday jarayon ochishni"
+      - "Pod ServiceAccount'i orqali API'da yangi privileged pod yaratishni"
+      - "Root jarayonning `setuid` chaqirib non-root foydalanuvchiga o'tishini"
     answer: 0
     explain: "Bu `no_new_privs` bayrog'i: bir marta yoqilgach, `setuid` binary yoki fayl capability yangi huquq bermaydi. Agar maydon berilmasa, hujjat bo'yicha default `true` (ya'ni huquq oshishiga ruxsat). `privileged` yoki `CAP_SYS_ADMIN` bilan birga `false` ni berib bo'lmaydi."
   - q: "`baseline` PSA namespace'iga `privileged: true` va `hostPID: true` bilan pod yuborildi. API server nima qaytaradi?"
     options:
-      - "Pod yaratiladi, `warn` ko'rsatiladi"
-      - "Pod yaratiladi, lekin `Pending`da qoladi"
-      - "`Forbidden`: `violates PodSecurity \"baseline:latest\": host namespaces (hostPID=true), privileged (...)`, pod yaratilmaydi"
-      - "Pod yaratiladi va `privileged` e'tiborsiz qoldiriladi"
+      - "Pod yaratiladi, `baseline` buzilishi faqat `warn` xabarida ko'rsatiladi"
+      - "Pod obyekti yaratiladi, lekin scheduler uni `Pending` holatida ushlab turadi"
+      - "`Forbidden`: `violates PodSecurity \"baseline:latest\"` xatosi qaytib, pod yaratilmaydi"
+      - "Pod yaratiladi, `privileged` va `hostPID` maydonlari esa jimgina o'chiriladi"
     answer: 2
     explain: "Baseline `privileged` va host namespace'larni taqiqlaydi, `enforce` rejimida bu pod'ni rad etadi (laboratoriyada xuddi shu xabar). Privileged konteyner host'ning deyarli hamma capability va qurilmalariga ega, shuning uchun konteyner chegarasi amalda yo'qoladi."
 task:

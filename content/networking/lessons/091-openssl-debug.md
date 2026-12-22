@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Node.js mijozi 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' xatosi berdi. openssl s_client'da xuddi shu server uchun nima ko'rinadi va sabab nima?"
     options:
-      - "Sertifikat muddati tugagan: s_client 'certificate has expired' ko'rsatadi"
-      - "'unable to verify the first certificate' (21): server faqat leaf yuboryapti, intermediate sertifikat zanjirda yo'q"
-      - "Server TLS 1.0 ishlatyapti: s_client 'protocol version' alert'i ko'rsatadi"
-      - "Hostname mos kelmayapti: s_client 'hostname mismatch' (62) ko'rsatadi"
+      - "'certificate has expired' (10): server sertifikati muddati tugagan va almashtirilmagan"
+      - "'unable to verify the first certificate' (21): intermediate zanjirda yuborilmayapti"
+      - "'protocol version' alert'i: server TLS 1.0 ishlatyapti va Node uni qabul qilmaydi"
+      - "'hostname mismatch' (62): sertifikatdagi SAN nomlari so'ralgan hostga mos emas"
     answer: 1
     explain: "Node'ning UNABLE_TO_VERIFY_LEAF_SIGNATURE kodi OpenSSL 21 ga mos: zanjirda bitta sertifikat bor va u o'z-o'zi imzolanmagan. Darsdagi laboratoriyada server faqat leaf yuborganda s_client avval 20 (unable to get local issuer certificate), keyin 21 xatolarini berdi. Muddat 'CERT_HAS_EXPIRED' (10), nom 'ERR_TLS_CERT_ALTNAME_INVALID' (62) bilan keladi."
   - q: "s_client -brief 'CONNECTION ESTABLISHED' va 'Verification error: certificate has expired' ni birga chop etdi. Bu qanday talqin qilinadi?"
     options:
-      - "TLS ulanishi xavfsiz o'rnatilgan, xato ahamiyatsiz"
-      - "Ulanish umuman o'rnatilmagan, 'ESTABLISHED' yozuvi xato"
-      - "s_client muddati o'tgan sertifikatni avtomatik yangilagan"
-      - "Handshake texnik jihatdan tugagan, lekin s_client tekshiruv xatosida to'xtamaydi; haqiqiy mijoz bu sertifikatni rad etadi (s_client'ni to'xtatish uchun -verify_return_error kerak)"
+      - "TLS xavfsiz o'rnatilgan: ESTABLISHED chiqqach, muddat xatosi ahamiyatsiz bo'ladi"
+      - "Ulanish umuman o'rnatilmagan: s_client ESTABLISHED qatorini xatoda ham yozadi"
+      - "s_client muddati o'tgan sertifikatni yangisiga almashtirib, ulanishni davom ettirgan"
+      - "Handshake tugagan, chunki s_client tekshiruv xatosi chiqsa ham to'xtab qolmaydi"
     answer: 3
     explain: "s_client diagnostika asbobi: tekshiruv xatosini chop etadi va davom etadi. Brauzer yoki Node 'tls.connect' esa xatoda ulanishni uzadi. Shuning uchun 'ESTABLISHED' ni 'ishlayapti' deb o'qimang, 'Verification' qatoriga qarang."
   - q: "Server faqat leaf sertifikat yuborayotgani aniqlandi. To'g'ri tuzatish qaysi?"
     options:
-      - "Serverda leaf va intermediate sertifikatlarni birga (fullchain) berish; root odatda mijozning ishonchli to'plamida bor"
-      - "Har mijozga intermediate'ni qo'lda o'rnatish"
-      - "Mijozda tekshirishni o'chirish (rejectUnauthorized: false)"
-      - "Root sertifikatni serverdan qo'shimcha yuborish, intermediate shart emas"
+      - "Serverda leaf va intermediate'ni birgalikda (fullchain) berish"
+      - "Har bir mijozning trust store'iga intermediate'ni qo'lda o'rnatish"
+      - "Mijozda `rejectUnauthorized: false` qilib, tekshiruvni o'chirish"
+      - "Serverdan leaf bilan faqat root'ni yuborish, intermediate'siz"
     answer: 0
     explain: "Mijoz zanjirni leaf'dan boshlab issuer bo'yicha tuzadi: intermediate bo'lmasa u leaf'ning imzolovchisini topa olmaydi. Darsda ham -cert_chain int.pem qo'shilgach 'Verification: OK' chiqdi. Mijozlarni tuzatish yoki tekshirishni o'chirish muammoni yashiradi va xavfsizlikni buzadi."
   - q: "openssl s_client xatosi 'SSL alert number 120' bilan tugadi, 'Verify return code' qatori umuman yo'q. Muammoni qayerdan qidirish kerak?"
     options:
-      - "Sertifikat zanjirida"
-      - "Soat sinxronligida (NTP)"
-      - "Mijoz va serverning ALPN ro'yxatlari kesishmaydi: server sozlamasidagi ilova protokollari (h2, http/1.1) va mijozning -alpn qiymati"
-      - "DNS yozuvlarida"
+      - "Sertifikat zanjirida: intermediate yetishmaydi yoki root ishonchli emas"
+      - "Soat sinxronligida (NTP): notBefore yoki notAfter mos kelmayapti"
+      - "ALPN sozlamasida: mijoz va serverning protokol ro'yxatlari kesishmaydi"
+      - "DNS yozuvlarida: nom boshqa serverga, ya'ni eski IP manzilga qarayapti"
     answer: 2
     explain: "Alert 120 - no_application_protocol (RFC 8446, 6.2): server mijoz taklif qilgan protokollarning birortasini qo'llamaydi. Handshake sertifikat bosqichiga yetmay uziladi, shuning uchun zanjir va vaqt bu yerda ahamiyatsiz. Aksincha 'Verify return code' bor xatolar sertifikat ma'lumotlari bilan bog'liq."
   - q: "Yangi chiqarilgan sertifikat birinchi daqiqalarda ba'zi mijozlarda 'certificate is not yet valid' (9) bermoqda. Eng ehtimoliy sabab va tekshirish?"
     options:
-      - "CA sertifikatni noto'g'ri imzolagan"
-      - "Mijoz soati sertifikatning notBefore vaqtidan orqada; openssl x509 -noout -dates va mijoz vaqtini solishtiring, s_client -attime bilan simulyatsiya qiling"
-      - "Sertifikatning DNS nomi noto'g'ri yozilgan"
-      - "Server TLS 1.3 qo'llamaydi"
+      - "CA imzosi hali tarqalmagan: sertifikatni CA'dan qayta imzolatib tekshirish"
+      - "Mijoz soati notBefore'dan orqada: sanalarni mijoz vaqti bilan taqqoslash"
+      - "Sertifikatdagi DNS nomi xato yozilgan: SAN ro'yxatini `-ext` bilan ko'rish"
+      - "Server TLS 1.3 ni qo'llamaydi: s_client'da `-tls1_3` bilan sinab ko'rish"
     answer: 1
     explain: "Xato 9 amal qilish muddati boshlanmaganini bildiradi: notBefore mijoz vaqtidan keyin. Darsda -attime bilan o'tmish vaqti berilganda zanjirdagi har sertifikat (depth 0, 1, 2) shu xatoni berdi. Sabab ko'pincha mijoz yoki konteyner soatining siljishi."
   - q: "s_client -connect 127.0.0.1:19103 -servername shop.example.com -CAfile ca.pem 'Verification: OK' chiqardi, lekin serverning sertifikati 'shop.example.com' uchun. Mijoz esa cart.example.com ga ulanmoqchi edi. Nega s_client xato bermadi?"
     options:
-      - "s_client nomni default tekshirmaydi: -verify_hostname cart.example.com qo'shilsa 'hostname mismatch' (62) chiqadi"
-      - "Chunki SNI to'g'ri edi, shuning uchun nom mosligi kafolatlangan"
-      - "Sertifikat zanjiri to'g'ri bo'lsa, nom doim mos keladi"
-      - "TLS 1.3 nomni tekshirmaydi"
+      - "s_client nomni tekshirmaydi: buning uchun -verify_hostname kerak"
+      - "SNI to'g'ri berilgan, demak s_client nom mosligini allaqachon kafolatlagan"
+      - "Zanjir to'g'ri bo'lsa, undagi leaf istalgan nom uchun yaroqli hisoblanadi"
+      - "TLS 1.3 da hostname tekshiruvi server tomonga o'tgan, mijoz uni qilmaydi"
     answer: 0
     explain: "SNI faqat serverga qaysi sertifikatni berishni aytadi, mijoz tomonda nom mosligini tekshirish alohida qadam (RFC 6066 ham buni mijozning endpoint identification bosqichiga qoldiradi). s_client uni faqat -verify_hostname (yoki -verify_ip) bilan bajaradi; Node'da bu ERR_TLS_CERT_ALTNAME_INVALID."
 task:

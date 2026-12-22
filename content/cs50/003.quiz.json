@@ -22,10 +22,10 @@
     {
       "q": "44 100 Hz da filtrsiz yozilgan 30 000 Hz tovush tinglanganda nima eshitiladi?",
       "options": [
-        "Hech narsa, chunki 30 kHz eshitilmaydi va yozilmaydi",
-        "14 100 Hz tovush, chunki namunalar shu chastota namunalari bilan bir xil",
-        "30 000 Hz tovush, faqat sokinroq",
-        "22 050 Hz tovush, chunki u Nyquist chastotasi"
+        "Hech narsa eshitilmaydi: 30 kHz tovush yozib ham olinmaydi",
+        "14 100 Hz tovush, chunki namunalar aynan bir xil",
+        "30 000 Hz tovushning o'zi eshitiladi, faqat ancha sokinroq",
+        "22 050 Hz tovush eshitiladi, chunki bu Nyquist chastotasi"
       ],
       "answer": 1,
       "why": "Nyquist chastotasidan yuqori komponent fs - f = 44 100 - 30 000 = 14 100 Hz ga niqoblanadi (aliasing). Shuning uchun sampling dan oldin past chastota filtri qo'yiladi."
@@ -50,10 +50,10 @@
     {
       "q": "Brauzerdagi C muhitida (wasm32) bir daqiqalik siqilmagan Full HD video hajmini hisoblash uchun qaysi tip to'g'ri?",
       "options": [
-        "long long, chunki natija 11 197 440 000 bayt va 4 baytli long ga sig'maydi",
-        "int, chunki u har doim yetarli",
-        "long, chunki u har doim 8 bayt",
-        "char, chunki hajm baytlarda"
+        "`long long`, chunki 11 197 440 000 bayt 4 baytli `long` ga sig'maydi",
+        "`int`, chunki wasm32 da u 8 bayt va bunday hajm bemalol sig'adi",
+        "`long`, chunki u barcha platformalarda, jumladan wasm32 da 8 bayt",
+        "`char`, chunki video hajmi baytlarda o'lchanadi va `char` bir bayt"
       ],
       "answer": 0,
       "why": "wasm32 da long 4 bayt, maksimum 2 147 483 647. 1920·1080·3·30·60 = 11 197 440 000 undan katta; long long kamida 8 bayt."
@@ -61,20 +61,20 @@
     {
       "q": "ZIP arxivni yana ZIP ga siqganda hajm deyarli kamaymaydi. Buning eng to'g'ri izohi qaysi?",
       "options": [
-        "ZIP algoritmi ikkinchi marta ishlamaydi",
-        "Lossless siqish ortiqchalikni olib tashlaydi, siqilgan ma'lumotda u qolmagan; hamma kirishni kichraytiradigan lossless algoritm esa mavjud emas",
-        "ZIP lossy algoritm, ikkinchi marta yo'qotadigan narsa qolmagan",
-        "Fayl tizimi minimal hajmni cheklaydi"
+        "ZIP formati arxiv ichidagi arxivga siqish algoritmini qo'llashni taqiqlab qo'ygan",
+        "Birinchi siqish ortiqchalikni olib tashlagan, ikkinchisiga deyarli hech narsa qolmagan",
+        "ZIP lossy algoritm bo'lib, ikkinchi marta yo'qotadigan ma'lumot qolmagan bo'ladi",
+        "Fayl tizimi har bir fayl uchun minimal hajm belgilab, undan kichraytirmaydi"
       ],
       "answer": 1,
-      "why": "2ⁿ ta n bitli kirish va faqat 2ⁿ - 1 ta qisqaroq chiqish bor, shuning uchun lossless algoritm ba'zi kirishlarni kichraytira olmaydi; ortiqchaligi yo'q ma'lumot aynan shunday."
+      "why": "2ⁿ ta n bitli kirish va faqat 2ⁿ - 1 ta qisqaroq chiqish bor, shuning uchun hamma kirishni kichraytiradigan lossless algoritm mavjud emas; ortiqchaligi yo'q (masalan, allaqachon siqilgan) ma'lumot aynan kichraymaydi."
     },
     {
       "q": "Matematik formulalar va chiziqlar bo'lgan doska skrinshotini qaysi formatda saqlash eng to'g'ri?",
       "options": [
-        "JPEG, chunki u eng kichik fayl beradi",
-        "GIF, chunki u animatsiyani qo'llaydi",
-        "BMP, chunki u siqilmagan",
+        "JPEG, chunki u keskin chiziqlarni ham sifat yo'qotmasdan siqadi",
+        "GIF, chunki u animatsiyani va millionlab ranglarni to'liq qo'llaydi",
+        "BMP, chunki siqilmagan format boshqa lossless formatlardan aniqroq",
         "PNG, chunki u lossless va keskin chiziqlar atrofida artefakt bermaydi"
       ],
       "answer": 3,
@@ -83,13 +83,13 @@
     {
       "q": "Qo'zg'almas kameradan olingan videoda fon deyarli o'zgarmaydi. Video kodek buni qanday qilib arzonlashtiradi?",
       "options": [
-        "Har kadrni JPEG kabi alohida siqadi",
-        "Frame rate ni avtomatik 12 fps ga tushiradi",
-        "Kadrlar orasidagi farqni va harakatni (motion compensation) yozadi, to'liq kadrni faqat vaqti-vaqti bilan keyframe sifatida saqlaydi",
-        "Fonni lossless, odamlarni lossy siqadi"
+        "Har bir kadrni JPEG kabi alohida siqadi, fon bir xil bo'lgani uchun kichik chiqadi",
+        "Frame rate ni avtomatik 12 fps ga tushiradi, chunki fonda harakat deyarli yo'q",
+        "Kadrlar orasidagi farq va harakatni yozadi, to'liq kadrni esa vaqti-vaqti bilan saqlaydi",
+        "Fonni lossless, harakatlanayotgan odamlarni esa lossy usulda alohida-alohida siqadi"
       ],
       "answer": 2,
-      "why": "O'zgarmagan qismlar uchun farq kadrida deyarli hech narsa yozilmaydi. Keyframe lar seek va artefaktlarni tozalash uchun davriy qo'yiladi."
+      "why": "O'zgarmagan qismlar uchun farq kadrida deyarli hech narsa yozilmaydi, harakat motion compensation bilan ifodalanadi. To'liq kadrlar (keyframe) seek va artefaktlarni tozalash uchun davriy qo'yiladi."
     }
   ]
 }

@@ -17,9 +17,9 @@
       "q": "Click listener ichida 2 soniya davom etadigan sinxron sikl bor. Shu vaqtda foydalanuvchi boshqa tugmani bosadi va sahifadagi animatsiya ham ishlashi kerak. Nima bo'ladi?",
       "options": [
         "Ikkinchi click darhol ishlaydi, chunki har bir listener alohida thread'da",
-        "Animatsiya davom etadi, faqat click kechikadi",
-        "Ikkinchi click yo'qoladi va hech qachon ishlamaydi",
-        "2 soniya davomida sahifa qotadi: ikkinchi click task navbatda kutadi va sikl tugagach bajariladi, animatsiya ham to'xtaydi"
+        "Animatsiya silliq davom etadi, faqat ikkinchi click sikl tugaguncha kechikadi",
+        "Ikkinchi click yo'qoladi, chunki thread band paytdagi hodisalar tashlab yuboriladi",
+        "Sahifa 2 soniya qotadi, ikkinchi click navbatda kutib turib, keyin bajariladi"
       ],
       "answer": 3,
       "why": "Bitta thread va run-to-completion: task tugamaguncha event loop na boshqa task'ni, na chizishni bajaradi. Click hodisasi yo'qolmaydi, navbatda kutadi."
@@ -27,10 +27,10 @@
     {
       "q": "fetch(\"/api/cars/99\") so'roviga server 404 status va HTML xato sahifasi bilan javob berdi. Kod `const data = await (await fetch(url)).json();` shaklida. Natija?",
       "options": [
-        "fetch TypeError bilan reject qiladi, chunki status 404",
-        "fetch Response bilan fulfilled bo'ladi (ok = false), keyin .json() HTML matnni tahlil qila olmay SyntaxError bilan reject qiladi",
-        "data ga null yoziladi",
-        "fetch avtomatik qayta urinadi"
+        "fetch TypeError bilan reject qiladi, chunki 404 status xato hisoblanadi",
+        "fetch bajariladi (ok = false), .json() SyntaxError bilan reject qiladi",
+        "fetch bajariladi (ok = false), .json() esa HTML javobdan data'ga null qaytaradi",
+        "fetch 404 javobni olgach, so'rovni bir necha marta avtomatik qayta yuboradi"
       ],
       "answer": 1,
       "why": "fetch faqat javob umuman olinmaganda reject qiladi. 404 - to'liq HTTP javob, shuning uchun Response.ok = false bilan keladi. ok tekshirilmagani uchun haqiqiy sabab SyntaxError ostida yashirinadi."
@@ -43,17 +43,17 @@
     },
     {
       "q": "Dashboard 20 ta mashinaning holatini yuklaydi. Bitta mashina so'rovi xato bersa ham, qolganlari ko'rsatilishi kerak. Qaysi kombinator mos?",
-      "options": ["Promise.all", "Promise.race", "Promise.allSettled", "Promise.any"],
+      "options": ["Promise.all (barchasi)", "Promise.race (poyga)", "Promise.allSettled", "Promise.any (istalgani)"],
       "answer": 2,
       "why": "allSettled hech qachon reject qilmaydi va har bir Promise uchun status (fulfilled yoki rejected) bilan natija beradi. all birinchi xatoda butun natijani rad etadi, race va any esa faqat bitta natija qaytaradi."
     },
     {
       "q": "Quyidagi kodda xato nega ushlanmaydi?\n\nasync function save() { throw new Error(\"server\"); }\ntry {\n  save();\n} catch (e) {\n  console.log(\"ushlandi\");\n}",
       "options": [
-        "async funksiya ichidagi throw umuman xato hisoblanmaydi",
-        "catch faqat SyntaxError ni ushlaydi",
-        "save() sinxron throw qiladi, lekin catch blokida console.log ishlamaydi",
-        "save() xatoni throw qilmaydi, rejected Promise qaytaradi; await bo'lmagani uchun try bu Promise'ni kutmaydi"
+        "async funksiya ichidagi throw JavaScript'da umuman xato hisoblanmaydi",
+        "catch bloki async funksiyadan chiqqan Error turidagi xatoni qabul qilmaydi",
+        "save() sinxron throw qiladi, lekin catch ichida console.log ishlamaydi",
+        "save() rejected Promise qaytaradi, await yo'qligi uchun try uni kutmaydi"
       ],
       "answer": 3,
       "why": "async funksiya har doim Promise qaytaradi, ichidagi throw uni rejected qiladi. try bloki Promise'ni olib darhol tugaydi. To'g'risi: await save() yoki save().catch(...)."
@@ -72,10 +72,10 @@
     {
       "q": "Flask serveri Python'da `json.dumps({\"speed\": float(\"nan\")})` bilan javob tayyorladi, brauzer esa `await response.json()` qiladi. Nima bo'ladi?",
       "options": [
-        "Brauzer speed ni NaN sifatida oladi",
-        "Python ValueError beradi va javob yuborilmaydi",
-        "Python sukut bo'yicha {\"speed\": NaN} yozadi, bu standart JSON emas, brauzerdagi parse SyntaxError bilan reject qiladi",
-        "speed avtomatik null ga aylanadi"
+        "Brauzer javobni muammosiz o'qiydi va speed qiymatini NaN sifatida oladi",
+        "Python json.dumps ichida ValueError beradi va javob brauzerga yuborilmaydi",
+        "Python NaN deb yozadi, bu JSON emas va brauzerda parse SyntaxError beradi",
+        "Python NaN o'rniga null yozadi va brauzer speed qiymatini null deb oladi"
       ],
       "answer": 2,
       "why": "Python json da allow_nan sukut bo'yicha True va NaN literal sifatida yoziladi. RFC 8259 NaN ni taqiqlaydi, JavaScript JSON.parse uni qabul qilmaydi. Server tomonda allow_nan=False yoki None ishlatish kerak."
@@ -83,10 +83,10 @@
     {
       "q": "https://app.example.uz sahifasidagi skript https://api.example.uz/cars ga fetch qiladi. Server javobida Access-Control-Allow-Origin sarlavhasi yo'q. Nima bo'ladi va qayerda tuzatiladi?",
       "options": [
-        "So'rov umuman yuborilmaydi; brauzer kodida mode: \"no-cors\" qo'yish yetarli",
-        "Brauzer javobni skriptga bermaydi va fetch TypeError bilan reject qiladi; tuzatish - serverga to'g'ri Access-Control-Allow-Origin qo'shish",
-        "Server 403 qaytaradi; tuzatish - foydalanuvchini qayta login qildirish",
-        "Hech narsa bo'lmaydi, chunki ikkalasi ham example.uz domenida"
+        "So'rov umuman yuborilmaydi; brauzer kodida fetch'ga mode: \"no-cors\" qo'yish yetarli",
+        "fetch TypeError beradi; serverga to'g'ri Access-Control-Allow-Origin qo'shish kerak",
+        "Server so'rovni 403 bilan rad etadi; tuzatish uchun foydalanuvchini qayta login qildirish kerak",
+        "Javob odatdagidek o'qiladi, chunki ikkala manzil ham bitta example.uz domeniga tegishli"
       ],
       "answer": 1,
       "why": "Origin = sxema + host + port, app va api xostlari farq qiladi. CORS ruxsati serverning javob sarlavhasida beriladi; usiz brauzer javobni o'qishga ruxsat bermaydi. no-cors esa javobni o'qib bo'lmaydigan (opaque) qiladi."

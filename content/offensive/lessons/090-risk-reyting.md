@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Hisobotda \"Risk: 9.3\" deb yozilgan, vektor va nomlanish yo'q. Asosiy muammo nima?"
     options:
-      - "9.3 juda yuqori son"
-      - "O'quvchi bu CVSS-B og'irligimi, muhit hisobga olinganmi yoki umuman boshqa o'lchovmi ekanini bilmaydi va uni tekshira olmaydi"
-      - "CVSS faqat 3.1 bo'lishi kerak"
-      - "Risk har doim harf bilan yoziladi"
+      - "9.3 juda yuqori qiymat bo'lib, pentest topilmasiga 9 dan katta ball qo'yish mumkin emas"
+      - "Raqam qaysi o'lchov va metrikalardan chiqqani noma'lum, uni tekshirib bo'lmaydi"
+      - "Ball CVSS 3.1 bo'yicha hisoblanmagan bo'lsa, u hisobotda umuman ishlatilishi mumkin emas"
+      - "Risk har doim raqam bilan emas, Low, Medium yoki High kabi so'z bilan yozilishi kerak"
     answer: 1
     explain: "CVSS 4.0 raqamni ishlatilgan metrikalarni ko'rsatuvchi nom (CVSS-B, BT, BE, BTE) bilan berishni talab qiladi. Base ball esa risk emas, og'irlik. Versiya va vektorsiz raqamni qayta hisoblab bo'lmaydi."
   - q: "Zaiflik CVSS-B 8.1, lekin u faqat o'chirishga tayyorlanayotgan, ma'lumotsiz, izolyatsiyalangan test serverida. Mijoz uchun daraja qanday belgilanadi?"
     options:
-      - "Har doim CVSS-B ga teng, o'zgartirish mumkin emas"
-      - "Topilma o'chiriladi"
-      - "CVSS vektori va balli ochiq ko'rsatiladi, biznes darajasi pastroq bo'lsa sababi yozma asoslanadi va egasi bilan kelishiladi"
-      - "Pentester o'zi xohlagan darajani asossiz qo'yadi"
+      - "Daraja har doim CVSS-B balliga teng qoladi, muhit sababli uni o'zgartirib bo'lmaydi"
+      - "Server o'chirilishi rejalashtirilgani uchun topilma hisobotdan olib tashlanadi"
+      - "CVSS ko'rsatiladi, pastroq biznes darajasi yozma asoslanib, egasi bilan kelishiladi"
+      - "Pentester o'z tajribasiga tayanib Low qo'yadi va CVSS vektorini hisobotdan olib tashlaydi"
     answer: 2
     explain: "Base ball zaiflikning ichki og'irligi. Muhit bo'yicha farq ruxsat etiladi, lekin ikkala qiymat ko'rinishi va sabab yozilishi kerak. Yashirin tuzatish ishonchni yo'qotadi."
   - q: "OWASP Risk Rating'da texnik ta'sir yuqori, biznes ta'siri esa past baholandi. Qaysi biri ishlatiladi?"
     options:
-      - "Biznes ta'siri, chunki u ma'lum bo'lsa texnik ta'sirdan ustun olinadi"
-      - "Ikkalasining yig'indisi"
-      - "Har doim texnik ta'sir"
-      - "Ehtimollik ta'sir o'rnini bosadi"
+      - "Biznes ta'siri: u yaxshi ma'lum bo'lsa, texnik ta'sir o'rniga olinadi"
+      - "Ikkala bahoning yig'indisi, shunda umumiy ta'sir to'liqroq aks etadi"
+      - "Har doim texnik ta'sir, chunki u obyektiv, biznes bahosi esa taxminiy"
+      - "Ehtimollik bahosi, chunki baholar farq qilsa, u ta'sir o'rnini bosadi"
     answer: 0
     explain: "OWASP usulida yaxshi biznes ta'siri ma'lumoti bo'lsa u ishlatiladi; ma'lumot bo'lmasa texnik ta'sir keyingi eng yaxshi variant."
   - q: "Bitta topilma: ehtimollik 2.5, ta'sir 7. OWASP matritsasida umumiy og'irlik qaysi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Ehtimollik 3 dan past - LOW, ta'sir 6 va undan yuqori - HIGH. LOW ehtimollik va HIGH ta'sir kesishmasi Medium."
   - q: "`CR:L` qo'shilgach laboratoriyada ball 7.1 dan 5.7 ga tushdi, `CR:H` esa o'zgartirmadi. Nega?"
     options:
-      - "`CR:H` noto'g'ri yozilgan"
-      - "Ko'rsatilmagan talab eng yuqori faraz bilan hisoblanadi, shuning uchun `CR:H` yangi ma'lumot qo'shmaydi, `CR:L` esa talab pastligini bildiradi"
-      - "Environmental metrikalar ballga ta'sir qilmaydi"
-      - "CVSS 4.0 da ball faqat oshishi mumkin"
+      - "`CR:H` vektorga noto'g'ri yozilgan, shuning uchun kalkulyator uni jimgina e'tiborsiz qoldirgan"
+      - "Ko'rsatilmagan talab High kabi hisoblanadi, shuning uchun `CR:H` hech qanday yangi ma'lumot qo'shmaydi"
+      - "Environmental metrikalar ballga umuman ta'sir qilmaydi, 5.7 esa yaxlitlash xatosidan chiqqan"
+      - "CVSS 4.0 da ball metrika qo'shilganda faqat kamayishi mumkin, oshishi esa taqiqlangan"
     answer: 1
     explain: "Not Defined (X) qiymati maxfiylik talabi uchun High kabi baholanadi. Ma'lumot bo'lmasa eng yomon faraz qilinadi; nomlanish esa CVSS-BE ga o'zgaradi."
   - q: "Ikki o'rtacha topilma birga internetdan mijoz ma'lumotigacha yo'l ochadi. Hisobotda qanday baholanadi?"
     options:
-      - "Ballari qo'shiladi"
-      - "Zanjir haqida yozilmaydi"
-      - "Har biri o'z balida qoladi, zanjir alohida tavsiflanib o'z risk darajasi va uni uzadigan tavsiya bilan beriladi"
-      - "Ikkalasi ham avtomatik Critical qilinadi va sababi yozilmaydi"
+      - "Ikkala ball qo'shilib, zanjirning yagona yakuniy CVSS balli sifatida beriladi"
+      - "Zanjir yozilmaydi: hisobotda har bir topilma o'zicha alohida baholanishi shart"
+      - "Ballar o'zgarmaydi, zanjir alohida risk darajasi va uzadigan tavsiya bilan beriladi"
+      - "Ikkala topilma ham avtomatik Critical qilinadi, sababini tushuntirish talab etilmaydi"
     answer: 2
     explain: "CVSS ballari qo'shilmaydi. Zanjir alohida ssenariy: ehtimolligi va ta'siri asoslab baholanadi, shunda o'quvchi nima uchun daraja yuqori ekanini ko'radi."
 task:

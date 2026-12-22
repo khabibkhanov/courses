@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Interval DP'da dp[i][j] ni oraliq uzunligi o'sish tartibida to'ldiramiz. Nega bu tartib to'g'ri?"
     options:
-      - "Chunki kichik indekslar doim oldin hisoblanishi kerak"
-      - "Chunki dp[i][j] ning kirishlari dp[i][k] va dp[k][j] qisqaroq oraliqlar, ular uzunlik bo'yicha oldin hisoblangan bo'ladi"
-      - "Chunki uzunlik bo'yicha o'tish O(n^2) da bajariladi, boshqa tartib O(n^3)"
-      - "Chunki dp jadvali simmetrik"
+      - "Chunki kichik indeksli kataklar har qanday DP'da oldin hisoblanadi"
+      - "Chunki dp[i][k], dp[k][j] qisqaroq va tayyor bo'ladi"
+      - "Chunki uzunlik tartibi O(n^2) beradi, boshqa tartiblar esa O(n^3)"
+      - "Chunki dp jadvali simmetrik va yarmini to'ldirish yetarli bo'ladi"
     answer: 1
     explain: "Rekurrensiya [i, j] ni ichiga joylashgan [i, k] va [k, j] ga bog'laydi: ikkalasi [i, j] dan qisqa. Uzunlik bo'yicha o'tishda hamma qisqa oraliq tayyor. i ni kamayish, j ni o'sish tartibida o'tish ham to'g'ri: dp[k][j] (k > i) oldingi satrlarda hisoblangan. Murakkablik tartibga bog'liq emas, hammasi O(n^3)."
   - q: "n ta kesish nuqtasi bor yog'och uchun interval DP'ning vaqti va xotirasi qanday?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Holatlar - oraliqlar (i, j): O(n^2) ta. Har birida k ni (i, j) orasidan tanlaymiz: O(n) o'tish. Jami yig'indi C(n + 2, 3) ga teng, ya'ni O(n^3). Xotira n x n jadval: O(n^2). n! sodda (barcha tartiblarni sinash) yechimning narxi."
   - q: "Chiroqlarni o'chirish masalasida (o'chirilganda qo'shnilari ko'paytmasi qo'shiladi) nega 'qaysi chiroq OXIRGI o'chiriladi' deb tanlaymiz, 'qaysi birinchi' deb emas?"
     options:
-      - "Chunki oxirgi chiroqning qo'shnilari oraliq chegaralari bo'lib qoladi va ikki tomon mustaqil bo'ladi; birinchi o'chirilganda esa qo'shnilar chap va o'ng qismlarni bog'lab qo'yadi"
-      - "Chunki oxirgisi doim eng katta qiymatli chiroq bo'ladi"
-      - "Chunki birinchi tanlashda dp jadvali bo'sh"
-      - "Chunki oxirgi tanlash O(n^2) beradi, birinchisi O(n^3)"
+      - "Oxirgisida chegaralar qoladi, ikki tomon mustaqil bo'ladi"
+      - "Oxirgi o'chiriladigan chiroq har doim eng katta qiymatli chiroq bo'ladi"
+      - "Birinchisini tanlash paytida dp jadvali hali bo'sh turgan bo'ladi"
+      - "Oxirgisini tanlash O(n^2) beradi, birinchisini tanlash esa O(n^3)"
     answer: 0
     explain: "k oxirgi o'chirilsa, uning chap va o'ng tomonidagi chiroqlar o'chirilayotganda k hali turibdi va qo'shni sifatida chegara vazifasini bajaradi: ikki tomon bir-biriga bog'liq emas. Birinchi o'chirilsa, k ketgach chap va o'ng chiroqlar qo'shni bo'lib qoladi va qismlar bog'lanadi. Murakkablik ikkala holatda ham bir xil (O(n^3)), farq to'g'rilikda."
   - q: "Matritsalar ko'paytmasi (o'lchamlar 5x10, 10x3, 3x12, 12x5) chapdan o'ngga ko'paytirilsa 630 amal, optimal qavs bilan 405. Nega ko'paytirish tartibi narxni o'zgartiradi, natijani esa o'zgartirmaydi?"
     options:
-      - "Chunki ko'paytirish kommutativ emas"
-      - "Chunki kichik matritsalar tezroq ko'paytiriladi"
-      - "Chunki matritsa ko'paytmasi assotsiativ (natija bir xil), lekin oraliq matritsalarning o'lchamlari boshqacha bo'lib, amallar soni o'zgaradi"
-      - "Chunki kompyuter ko'paytirish tartibini o'zi tanlaydi"
+      - "Matritsa ko'paytmasi kommutativ emas, shuning uchun amallar soni farq qiladi"
+      - "Kichik matritsalar cache'ga sig'ib, ulardagi amallar hisobga olinmay qoladi"
+      - "Natija assotsiativlikdan bir xil, oraliq matritsa o'lchamlari esa boshqacha"
+      - "Kompyuter ko'paytirish tartibini o'zi tanlaydi, qavs faqat tavsiya xolos"
     answer: 2
     explain: "A(BC) = (AB)C, shuning uchun natija bir xil. Lekin p x q va q x r matritsalar ko'paytmasi p * q * r amal beradi va oraliq natija o'lchami qavsga bog'liq. Interval DP barcha qavs qo'yish usullaridan (soni Catalan sonlari bilan o'sadi) eng arzonini O(n^3) da topadi."
   - q: "dp[i][j] = min over k of (dp[i][k] + dp[k][j]) + (pos[j] - pos[i]) jadvalini i = 0..m-1 va j = i+1..m-1 tartibida (i o'sib, j o'sib) to'ldirsak nima xato bo'ladi?"
     options:
-      - "dp[k][j] (k > i) hali hisoblanmagan bo'ladi, chunki k satri keyinroq to'ldiriladi: tartib bog'liqlikni buzadi"
-      - "Xato bo'lmaydi, har qanday tartib ishlaydi"
-      - "Javob doim 0 chiqadi"
-      - "dp[i][k] noto'g'ri bo'ladi, chunki k < j"
+      - "dp[k][j] (k > i) hali hisoblanmagan bo'ladi"
+      - "Xato bo'lmaydi: har qanday tartib bir xil ishlaydi"
+      - "Javob doim 0 chiqadi: min har safar nolni tanlaydi"
+      - "dp[i][k] (k < j) shu paytda hali hisoblanmagan bo'ladi"
     answer: 0
     explain: "i o'sib borsa, i satri to'ldirilayotganda k > i satrlari hali bo'sh (0 yoki Infinity), shuning uchun min noto'g'ri qiymatni oladi. To'g'ri variantlar: uzunlik bo'yicha yoki i ni kamayish tartibida (i = m-1 dan 0 gacha). dp[i][k] (k < j) esa shu satrda avvalroq to'ldirilgan, u muammo emas."
   - q: "Knuth optimizatsiyasi interval DP'ni O(n^3) dan O(n^2) ga tushiradi. Bu qachon qo'llanadi?"
     options:
-      - "Har qanday interval DP'ga"
-      - "Faqat n juda katta bo'lganda"
-      - "Optimal bo'linish nuqtasi opt(i, j-1) <= opt(i, j) <= opt(i+1, j) shartini qanoatlantirganda (masalan, narx funksiyasi quadrangle inequality'ga bo'ysunganda)"
-      - "Faqat matritsa ko'paytmasi masalasiga"
+      - "Har qanday interval DP'ga, opt'dan qat'i nazar"
+      - "n juda katta bo'lib, O(n^3) sig'may qolganda"
+      - "opt(i, j-1) <= opt(i, j) <= opt(i+1, j) bo'lsa"
+      - "Matritsalar ko'paytmasi ko'rinishidagi masalaga"
     answer: 2
     explain: "Optimizatsiya opt monotonligiga tayanadi: k ni faqat opt(i, j-1) va opt(i+1, j) orasidan qidiramiz, yig'indi yana O(n^2) bo'ladi. Narx funksiyasi shartlarni (quadrangle inequality) bajarmasa, usul noto'g'ri javob beradi. Shuning uchun uni sodda O(n^3) yechimni tekshirib, keyin qo'llash kerak."
 task:

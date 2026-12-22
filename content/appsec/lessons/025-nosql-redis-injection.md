@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Refresh endpoint `sessions.findOne({ refreshToken: req.body.refreshToken })` ni chaqiradi. Hujumchi JSON body'da `{\"refreshToken\": {\"$ne\": null}}` yubordi. Nima bo'ladi?"
     options:
-      - "Hech narsa: token satr emas, shuning uchun xato"
-      - "Filtr 'refreshToken null emas' ga aylanadi va birinchi mavjud session qaytadi"
-      - "Kompilyatsiya xatosi"
-      - "Faqat hujumchining o'z sessioni qaytadi"
+      - "Hech narsa: token satr bo'lmagani uchun drayver xato tashlaydi"
+      - "Shart 'token null emas' bo'lib, birinchi mos sessiya qaytadi"
+      - "Kompilyatsiya xatosi: body turi obyektga mos kelmaydi"
+      - "Hujumchining o'z sessiyalari qaytadi, boshqalarniki emas"
     answer: 1
     explain: "Driver obyektni operator sifatida talqin qiladi, shuning uchun shart 'bo'sh emas' bo'ladi. TypeScript turlari run-time'da yordam bermaydi, chunki body `unknown` yoki `any`."
   - q: "Quyidagilardan qaysi biri NoSQL operator in'ektsiyasini mexanizm darajasida yopadi?"
     options:
-      - "Qiymat uzunligini cheklash"
+      - "Kiritiladigan qiymat uzunligini qisqa chegara bilan cheklash"
       - "Kiritishdagi `'` va `\"` belgilarini olib tashlash"
-      - "Kiritishni klient tomonda tekshirish"
-      - "Server tomonda har maydonning turini tekshirish (satr kutilgan joyda faqat satr qabul qilish)"
+      - "Kiritishni klient formasida tekshirib olish"
+      - "Serverda maydon turini tekshirib, satr o'rnida satr olish"
     answer: 3
     explain: "Operator hujumi qiymat o'rniga obyekt kelishiga tayanadi. Turni qat'iy tekshirish obyektni filtrga yetkazmaydi. Qo'shtirnoq belgilari bu hujumda ishtirok etmaydi, klient tekshiruvi hujumchi uchun mavjud emas."
   - q: "Ilova Redis'ga qo'lda yig'ilgan inline buyruqni yuboradi: `SET key ${value}\\r\\n`. `value` ichida `\\r\\nFLUSHALL` bo'lsa nima bo'ladi va qanday yopiladi?"
     options:
-      - "Hech narsa; Redis faqat birinchi buyruqni o'qiydi"
-      - "Ikkinchi buyruq ham bajariladi; yopish: argumentlarni uzunligi bilan kodlaydigan RESP massivi (klient kutubxonasi shuni qiladi)"
-      - "Ikkinchi buyruq bajariladi; yopish: `\\r\\n` ni bo'sh joyga almashtirish"
-      - "Redis xato beradi va ulanishni yopadi"
+      - "Hech narsa: Redis birinchi qatordan keyingisini tashlaydi"
+      - "Ikkinchi buyruq ham bajariladi; yechim: RESP massivi"
+      - "Bajariladi; yechim: CRLF'ni bo'shliqqa almashtirish"
+      - "Redis sintaksis xatosini qaytarib, ulanishni yopadi"
     answer: 1
     explain: "Inline protokolda qator oxiri buyruq chegarasi, shuning uchun qiymat ichidagi CRLF yangi buyruq boshlaydi. RESP massivida har argument uzunligi bilan beriladi va ichidagi CRLF ma'lumot bo'lib qoladi. Belgini almashtirish bitta ko'rinishni yopadi, uzunlik bilan kodlash esa sababni."
   - q: "Kalit `report:${tenant}:${name}` ko'rinishida, `tenant` sessiyadan, `name` foydalanuvchidan. Foydalanuvchi `name = \"*\"` yuboradi va kod `KEYS report:${tenant}:${name}` bajaradi. Asosiy xavf nima?"
     options:
-      - "Glob naqsh ishlaydi: o'sha tenant'ning hamma hisobotlari qaytadi va `KEYS` butun keyspace'ni skanerlaydi (resurs sarfi)"
-      - "Boshqa tenant kalitlari qaytadi, chunki `*` prefiksni almashtiradi"
-      - "Hech qanday xavf yo'q"
-      - "Redis ulanishni uzadi"
+      - "O'z tenant'ining hamma hisoboti qaytadi, `KEYS` butun keyspace'ni skanerlaydi"
+      - "Boshqa tenant kalitlari ham qaytadi, chunki `*` qattiq yozilgan prefiksni almashtiradi"
+      - "Xavf yo'q: `KEYS` foydalanuvchi qiymatidagi `*` ni oddiy belgi deb oladi"
+      - "Redis `*` belgili so'rovni xavfli deb topib, klient bilan ulanishni darhol uzadi"
     answer: 0
     explain: "Prefiks qattiq turgani uchun boshqa tenant kalitlari qaytmaydi, lekin glob belgilari qiymatda ma'noga ega va `KEYS` O(N) ishlaydi. Production'da `SCAN` va kalitni kodlash yoki aniq kalit bilan GET kerak."
   - q: "Redis `bind 0.0.0.0` bilan, parolsiz, firewall'siz ishga tushirilgan. Ilovada hech qanday injection yo'q. Nima uchun baribir jiddiy xavf?"
     options:
-      - "Xavf yo'q: injection bo'lmasa hujum ham yo'q"
-      - "Faqat xotira sarfi ko'payadi"
-      - "Redis ishonchli klientlar uchun mo'ljallangan; ochiq va autentifikatsiyasiz instansga har kim buyruq yubora oladi"
-      - "Faqat sekinlashadi"
+      - "Xavf yo'q: ilovada injection topilmasa, Redis'ga yetadigan hujum yo'li ham yo'q"
+      - "Xotira sarfi: begona ulanishlar ko'payib, keshdagi joy tezroq tugaydi"
+      - "Ochiq, parolsiz Redis'ga har kim to'g'ridan-to'g'ri buyruq bera oladi"
+      - "Sekinlashish: tashqi tarmoqdagi so'rovlar navbatni band qiladi"
     answer: 2
     explain: "Redis'ning xavfsizlik modeli ishonchli muhitga tayanadi (redis-security). Tarmoqdan ochiq, parolsiz instansda hujumchiga injection kerak emas: buyruqlar to'g'ridan-to'g'ri qabul qilinadi. Tarmoq izolyatsiyasi, autentifikatsiya va ACL kerak."
   - q: "`$where` kabi JavaScript ifodalariga ruxsat beradigan MongoDB so'rovlarida foydalanuvchi kiritishi ifodaga qo'shilsa, qo'shimcha qanday xavf bor?"
     options:
-      - "Xavf yo'q, faqat sekin ishlaydi"
-      - "Kiritish baza ichida kod sifatida bajariladi, ya'ni oddiy filtr in'ektsiyasidan kengroq imkoniyat; shuning uchun server tomonda JS ifodalarni o'chirish yoki ishlatmaslik tavsiya etiladi"
-      - "Faqat o'qish operatsiyalariga ta'sir qiladi"
-      - "Faqat Mongo shell'da ishlaydi"
+      - "Qo'shimcha xavf yo'q: JS ifoda oddiy filtrdan sekinroq ishlaydi"
+      - "Kiritish baza ichida kod sifatida bajarilishi mumkin"
+      - "Ta'sir o'qish amallari bilan cheklanadi, zarar kichik"
+      - "Xavf Mongo shell'ga xos, ilovaga tegmaydi"
     answer: 1
     explain: "Server tomonda JS ifodasi baza ichida bajariladi, shuning uchun ifodaga kiritilgan qiymat filtr emas, kodning bir qismi. Sababiy chora: JS ifodalardan voz kechish (MongoDB serverda JavaScript'ni butunlay o'chirish imkonini beradi) va oddiy so'rov operatorlaridan foydalanish."
 task:

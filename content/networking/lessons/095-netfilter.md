@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Firewall'da default policy drop. Mijoz yopiq portga ulanganda `curl` 3 soniyadan keyin `Connection timed out` (exit 28) bilan tugadi. Xuddi shu qoida `reject with tcp reset` ga almashtirilganda nima o'zgaradi?"
     options:
-      - "Hech narsa o'zgarmaydi: ikkala holatda ham mijoz timeout oladi"
-      - "Mijoz darhol `Connection refused` (exit 7) oladi, chunki reject mijozga RST yuboradi; drop esa jim tashlaydi va mijoz SYN'ni qayta yuborib kutadi"
-      - "Mijoz darhol timeout oladi, chunki reject paketni tezroq tashlaydi"
-      - "Server RST yuboradi, shuning uchun reject faqat serverda ishlaydi"
+      - "Hech narsa: ikkala holatda ham SYN o'tmaydi va mijoz 3 soniyada timeout oladi"
+      - "Mijoz darhol `Connection refused` (exit 7) oladi, chunki reject unga RST yuboradi"
+      - "Mijoz darhol timeout (exit 28) oladi, chunki reject paketni tezroq tashlaydi"
+      - "Mijoz refused oladi, lekin RST'ni portni tinglayotgan server dasturi yuboradi"
     answer: 1
     explain: "drop paketni jimgina tashlaydi: yuboruvchi javob ko'rmaydi va SYN'ni qayta yuborib timeout'gacha kutadi (laboratoriyada 3 soniya). reject firewall'ning o'zi TCP RST yuboradi, shuning uchun mijoz bir necha mikrosekundda 'connection refused' oladi. Timeout va refused farqi diagnostikada eng foydali signal: timeout odatda drop (yoki yo'qolgan yo'l), refused esa portda tinglovchi yo'qligi yoki reject degani."
   - q: "Default policy drop bo'lgan firewall'dan o'tmagan SYN uchun `/proc/net/nf_conntrack` da yozuv yo'q, ruxsat berilgan ulanish uchun esa bor. Sababi nima?"
     options:
-      - "conntrack faqat TCP ulanishlarni kuzatadi va SYN paketni hisobga olmaydi"
-      - "Yozuv 120 soniyada o'chib ketgan"
-      - "Tashlangan paketlar conntrack'ga kirmaydi, chunki root faqat ESTABLISHED yozuvlarni ko'rsatadi"
-      - "Yozuv prerouting'da unconfirmed holatda yaratiladi va faqat paket oxirigacha yetib borsa (confirm bosqichi) jadvalga kiradi; drop qilingan paketning yozuvi yo'qoladi"
+      - "conntrack o'rnatilgan ulanishlarnigina kuzatadi, bitta SYN unga yozuv ochmaydi"
+      - "Yozuv yaratilgan, lekin SYN holatidagi yozuvlar 120 soniyada o'chib ketadi"
+      - "Yozuv jadvalda bor, lekin root'ga ham faqat ESTABLISHED yozuvlar ko'rsatiladi"
+      - "Yozuv paket hook'lardan oxirigacha o'tsagina (confirm bosqichi) jadvalga kiradi"
     answer: 3
     explain: "Kernel paket kelganda yozuvni yaratadi, lekin jadvalga qo'shishni (confirm) paket hook zanjirining oxirida bajaradi. Paket oldin tashlansa, yozuv ham tashlanadi. Shuning uchun drop qilinadigan skanerlash trafigi conntrack'ni to'ldirmaydi. Yozuv 120 soniyadan keyin emas, SYN_SENT holatida ham jadvalga kirmagan edi; root huquqi ko'rinishga ta'sir qilmaydi."
   - q: "Node'da prerouting'da `tcp dport 80 dnat to 10.95.2.2:8080` bor. forward zanjirida ruxsat berish uchun qaysi qoida mos keladi?"
     options:
-      - "`tcp dport 8080 ...`: forward'ga kelganda paket manzili DNAT bilan allaqachon o'zgargan, port 8080"
-      - "`tcp dport 80 ...`: forward zanjiri asl manzilni ko'radi"
-      - "Ikkalasi ham ishlaydi, chunki conntrack asl va yangi manzilni birga saqlaydi"
-      - "forward zanjirida qoida kerak emas, DNAT paketni avtomatik ruxsat qiladi"
+      - "`tcp dport 8080`: forward'da port DNAT bilan allaqachon almashgan"
+      - "`tcp dport 80`: forward zanjiri asl manzil va portni ko'rib tekshiradi"
+      - "Ikkalasi ham: conntrack tufayli paket ikkala portga bir vaqtda mos keladi"
+      - "Qoida kerak emas: DNAT qilingan paket forward'da avtomatik ruxsat oladi"
     answer: 0
     explain: "dstnat priority (-100) filter priority'dan (0) oldin ishlaydi, shuning uchun forward zanjiri allaqachon o'zgargan manzil va portni ko'radi. Asl manzilni tekshirish kerak bo'lsa `ct original proto-dst` yoki `ct status dnat` ishlatiladi. DNAT ruxsat bermaydi: paket baribir forward policy'siga duch keladi."
   - q: "Production'da yangi ulanishlar vaqti-vaqti bilan timeout bo'ladi, mavjud ulanishlar esa ishlayapti. `dmesg` da 'nf_conntrack: table full, dropping packet'. Nima sodir bo'lgan?"
     options:
-      - "Bandwidth tugagan: tarmoq kartasi paketlarni tashlayapti"
-      - "Mavjud yozuvlar o'chiriladi, shuning uchun ularning ulanishlari uziladi"
-      - "Conntrack jadvali `nf_conntrack_max` ga yetgan: yangi yozuv yaratib bo'lmaydigan paketlar (yangi ulanishlar) tashlanadi, mavjud yozuvlar esa ishlashda davom etadi"
-      - "Firewall qoidalari soni limitga yetgan"
+      - "Bandwidth tugagan: tarmoq kartasi navbati to'lib, yangi paketlarni tashlayapti"
+      - "Eski yozuvlar siqib chiqarilyapti, shuning uchun mavjud ulanishlar ham uziladi"
+      - "Conntrack jadvali to'lgan: yangi yozuv kerak bo'lgan paketlar tashlab yuboriladi"
+      - "Firewall qoidalari soni limitga yetgan, yangi ulanishlar tekshirilmay tashlanadi"
     answer: 2
     explain: "Yozuv har yangi flow uchun kerak. Jadval to'lsa, yozuvi yo'q paket yangi yozuv ola olmaydi va tashlanadi; yozuvi bor paketlar o'tadi. Shuning uchun belgisi 'yangi ulanish timeout, eskilari ishlaydi' bo'ladi. `nf_conntrack_count` ni `nf_conntrack_max` bilan solishtirish, `/proc/net/stat/nf_conntrack` da `drop` va `insert_failed` ustunlarini kuzatish kerak."
   - q: "Ikkita base chain bir xil forward hook'da: biri priority 0 va `accept`, ikkinchisi priority 10 va `drop` qoidasiga ega. Paket ikkinchi chain'ning drop qoidasiga mos keladi. Natija nima?"
     options:
-      - "Paket qabul qilinadi: birinchi accept hamma narsani to'xtatadi"
-      - "Paket tashlanadi: accept faqat o'z chain'ida baholashni tugatadi, keyingi priority'dagi chain baribir paketni ko'radi va drop qila oladi"
-      - "Qaysi chain avval yaratilgan bo'lsa, o'sha hal qiladi"
-      - "Ikkala chain'dagi qoidalar ziddiyatda bo'lgani uchun nft ularni yuklamaydi"
+      - "Paket qabul qilinadi: priority 0 dagi accept keyingi barcha chain'larni chetlab o'tadi"
+      - "Paket tashlanadi: accept faqat o'z chain'ini tugatadi, keyingi chain baribir drop qila oladi"
+      - "Natija chain'larning yaratilish tartibiga bog'liq: avval yaratilgani yakunda hal qiladi"
+      - "Ikki chain ziddiyatli bo'lgani uchun `nft` bunday ruleset'ni yuklashdan bosh tortadi"
     answer: 1
     explain: "nft man sahifasiga ko'ra accept faqat joriy chain'dagi baholashni tugatadi, paket keyingi hook va boshqa base chain'lardan ham o'tadi. drop esa hamma joyda yakuniy. Shu sababli bir necha dastur (Docker, kube-proxy, o'zingizning ruleset) bir xil hook'ga zanjir qo'shsa, birining ruxsati boshqasining taqiqini bekor qilmaydi."
   - q: "Shlyuzda ulanish soni sekundiga 1000 ta qisqa TCP so'rov. Har ulanish tugagach conntrack yozuvi TIME_WAIT holatida 120 soniya turadi (default). Barqaror holatda TIME_WAIT yozuvlari soni qancha bo'ladi va `nf_conntrack_max=262144` yetadimi?"
     options:
-      - "120 000 ta atrofida (1000 * 120), yetadi, lekin zaxira ikki martadan kam: ulanish tezligi ikki baravar oshsa jadval to'ladi"
-      - "1000 ta: yozuv ulanish yopilishi bilan o'chadi"
-      - "432 000 000 ta: har yozuv 5 kun turadi"
-      - "60 000 ta: TIME_WAIT 60 soniya"
+      - "Taxminan 120 000 ta (1000 * 120): yetadi, zaxira 2 baravardan ham ko'proq"
+      - "Taxminan 1000 ta: ulanish yopilishi bilan yozuv ham darhol jadvaldan o'chadi"
+      - "Taxminan 432 000 000 ta: har yozuv 5 kun turadi, shuning uchun limit yetmaydi"
+      - "Taxminan 60 000 ta: conntrack TIME_WAIT yozuvini 60 soniyagina saqlaydi"
     answer: 0
     explain: "Yozuv ulanish yopilgandan keyin ham timeout tugaguncha turadi: kelish tezligi * yashash vaqti = 1000 * 120. Laboratoriyada mijoz ulanishni yopgach yozuv 119-120 soniya qiymati bilan TIME_WAIT'da ko'rindi. 432000 soniya faqat ESTABLISHED holatiga tegishli. 60 soniya socket'ning TIME_WAIT'i (Linux), conntrack timeout'i esa alohida sozlama."
 task:

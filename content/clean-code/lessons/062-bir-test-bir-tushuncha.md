@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Test buyurtma yaratadi va natijada `id`, `status`, `total` va `createdAt` maydonlarini tekshiradi (4 ta expect). Bu 'bir test - bir tushuncha' qoidasini buzadimi?"
     options:
-      - "Ha, har maydon uchun alohida test kerak"
-      - "Ha, chunki bitta testda bittadan ortiq expect bo'lmasligi kerak"
-      - "Yo'q, agar to'rttasi ham 'yaratilgan buyurtmaning holati' degan bitta tushunchani tasvirlasa. Ularni `toEqual`/`toMatchObject` bilan bitta tasdiqqa birlashtirish ham mumkin"
-      - "Yo'q, chunki expect soni muhim emas va testda istalgancha tushuncha bo'lishi mumkin"
+      - "Ha, chunki har bir maydon alohida xatti-harakat bo'lib, o'z nomli testiga muhtoj"
+      - "Ha, chunki bitta testda bittadan ortiq `expect` yozilsa, u Assertion Roulette bo'ladi"
+      - "Yo'q, to'rttasi 'yaratilgan buyurtma holati' degan bitta tushuncha bo'lsa"
+      - "Yo'q, chunki `expect` soni muhim emas va testda istalgancha tushuncha bo'lishi mumkin"
     answer: 2
-    explain: "Martin bitta assert qoidasini foydali yo'riqnoma deb biladi, lekin asosiy qoida - bitta tushuncha. Bitta natijaning bir nechta xususiyatini tekshirish bitta tushuncha. Oxirgi variant esa noto'g'ri, chunki tushunchalar sonini cheklash aynan qoidaning mohiyati."
+    explain: "Martin bitta assert qoidasini foydali yo'riqnoma deb biladi, lekin asosiy qoida - bitta tushuncha. Bitta natijaning bir nechta xususiyatini tekshirish bitta tushuncha, ularni `toEqual`/`toMatchObject` bilan bitta tasdiqqa birlashtirish ham mumkin. 'Testda istalgancha tushuncha bo'lishi mumkin' degan fikr esa noto'g'ri, chunki tushunchalar sonini cheklash aynan qoidaning mohiyati."
   - q: "Quyidagi test nomlaridan qaysi biri test yiqilganda eng ko'p ma'lumot beradi?"
     options:
-      - "`it('calculateFee test 2')`"
-      - "`it('should work correctly')`"
-      - "`it('calculateFee returns number')`"
+      - "`it('calculateFee funksiyasi, 2-holat testi')`"
+      - "`it('should work correctly in every case')`"
+      - "`it('calculateFee returns a numeric value')`"
       - "`it('VIP mijoz uchun yetkazib berish narxi 0')`"
     answer: 3
     explain: "Yaxshi nom shart va kutilgan natijani aytadi. Yiqilgan test ro'yxatida 'VIP mijoz uchun yetkazib berish narxi 0' degan qatorni ko'rgan odam kodni ochmasdan qaysi qoida buzilganini biladi. 'returns number' esa tip tekshiruvchi allaqachon beradigan ma'lumot."
   - q: "Meszaros 'Verify One Condition per Test' tamoyilini qanday asoslaydi?"
     options:
-      - "Bitta testda ko'p shart bo'lsa, birinchi yiqilgan tasdiq keyingilarini yashiradi va xato joyini aniqlash qiyinlashadi"
-      - "xUnit freymvorklari bir nechta assert'ni qo'llab-quvvatlamaydi"
-      - "Ko'p shartli testlar coverage'ni kamaytiradi"
-      - "Bir shartli testlar har doim tezroq ishlaydi"
+      - "Birinchi yiqilgan tasdiq keyingilarini yashiradi, xatoni topish qiyinlashadi"
+      - "xUnit freymvorklari bitta test ichida bir nechta `assert` yozilishini qo'llab-quvvatlamaydi"
+      - "Ko'p shartli testlar coverage'da bitta deb sanalib, qamrovni pasaytiradi"
+      - "Ko'p shartli testlar parallel ishlay olmay, to'plamni sekinlashtiradi"
     answer: 0
     explain: "Asosiy sabab diagnostika: tasdiq yiqilganda test to'xtaydi va keyingi shartlarning holati noma'lum qoladi. Meszaros fixture'ni avtomatik tez yaratish mumkinligini, shuning uchun har shart uchun alohida test yozish arzon ekanini ham qo'shadi."
   - q: "Testda: buyurtma yaratiladi, tekshiriladi, keyin bekor qilinadi, tekshiriladi, keyin qayta tiklanadi, tekshiriladi. Bu qaysi smell?"
     options:
-      - "Mystery Guest"
-      - "Eager Test: bitta test bir nechta xatti-harakatni ketma-ket tekshiradi"
-      - "Slow Test"
-      - "Hech qaysi, bu holat mashinasini tekshirishning to'g'ri usuli"
+      - "Mystery Guest: buyurtma ma'lumoti testdan tashqarida tayyorlangan"
+      - "Eager Test: bitta test bir nechta xatti-harakatni tekshiradi"
+      - "Slow Test: uchta o'tish ketma-ketligi test to'plamini sekinlashtiradi"
+      - "Hech qaysi: holat o'tishlari bitta uzun testda tekshirilishi shart"
     answer: 1
     explain: "Bir nechta Act-Assert juftligi bitta testda - Eager Test belgisi. 'Bekor qilish' buzilsa, 'qayta tiklash' haqida hech narsa bilmaysiz. Har bir o'tishni o'z boshlang'ich holatidan boshlanadigan alohida test bilan tekshirish kerak."
   - q: "`it.each` bilan 8 ta kirish qiymatini bitta jadvalda tekshirish 'bir test - bir tushuncha'ga ziddmi?"
     options:
-      - "Ha, chunki bitta test ichida 8 ta holat bor"
-      - "Ha, it.each faqat performance testlar uchun"
-      - "Yo'q, lekin faqat 8 tadan kam bo'lsa"
-      - "Yo'q, it.each har qatorni alohida test sifatida ishga tushiradi va hisobot beradi. Muhimi - jadvaldagi hamma qatorlar bitta qoidaga tegishli bo'lishi"
+      - "Ha, chunki bitta test ichida 8 ta holat bor va birinchi yiqilgani qolganlarini to'xtatadi"
+      - "Ha, chunki `it.each` faqat performance o'lchovlari uchun mo'ljallangan"
+      - "Yo'q, lekin jadvalda 8 tagacha qator bo'lsa, undan ko'pi esa qoidaga zid bo'ladi"
+      - "Yo'q, har qator alohida test; muhimi, qatorlar bitta qoidaga tegishli bo'lsin"
     answer: 3
     explain: "Parametrli testlar har holatni alohida ishga tushiradi, shuning uchun bitta qator yiqilsa, qolganlari baribir tekshiriladi va nomi bilan ko'rinadi. Jadvalda turli qoidalarni aralashtirish esa xato: ularni alohida jadvallarga ajrating."
   - q: "Test nomlari va `describe` bloklari qanday tuzilsa, ular eng yaxshi hujjat vazifasini bajaradi?"
     options:
-      - "Har describe metod nomi bo'lsin, ichida 'test 1', 'test 2'"
-      - "describe - tekshirilayotgan birlik yoki holat, it - xatti-harakat va shart. Hisobot o'qilganda spetsifikatsiya kabi o'qilsin"
-      - "Barcha testlar bitta describe ichida, nomlar qisqa"
-      - "Nomlar ingliz tilida bo'lishi shart, aks holda CI tushunmaydi"
+      - "`describe` metod nomi bo'lsin, ichidagi testlar esa 'test 1', 'test 2' bo'lsin"
+      - "`describe` birlik yoki holatni, `it` esa xatti-harakat va shartni aytsin"
+      - "Hamma test bitta `describe`da tursin, `it` nomlari metod nomlaridan iborat"
+      - "`describe` fayl nomini takrorlasin, `it` esa funksiya va argumentni yozsin"
     answer: 1
     explain: "describe va it ierarxiyasi test hisobotini o'qiladigan spetsifikatsiyaga aylantiradi: 'RefundPolicy > yetkazilganiga 14 kundan oshgan bo'lsa > rad etadi'. Til jamoaning kelishuviga bog'liq, CI uchun farqi yo'q."
 task:

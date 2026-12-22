@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Servis so'rovlarga javob bermayapti, `top` da CPU 0%, jarayon tirik. `/proc/<pid>/task/*/wchan` hamma thread'da `futex_do_wait`. Bu holatning eng aniq tashxisi qaysi?"
     options:
-      - "Hamma thread kerakli ish yo'qligi uchun uxlayapti: normal holat"
-      - "Kernel'ning hung task detector'i bu holatni 120 soniyadan keyin avtomatik xabar qiladi"
-      - "Hamma thread futex'da (mutex yoki condvar) kutmoqda, CPU yo'q: deadlock yoki yo'qolgan uyg'otish gumon qilinadi; `gdb thread apply all bt` bilan kim nimani kutayotganini ko'rish kerak"
-      - "Xotira yetishmayapti va OOM killer kutilmoqda"
+      - "Ish yo'qligi uchun uxlayapti: `futex_do_wait` bo'sh thread pool'ning normal holati, xolos"
+      - "Kernel deadlock'i: hung task detector uni 120 soniyadan keyin `dmesg` ga o'zi yozib beradi"
+      - "Deadlock yoki yo'qolgan uyg'otish: `gdb thread apply all bt` bilan tekshirish"
+      - "Xotira yetishmayapti: thread'lar sahifa kutmoqda va OOM killer hozir ishga tushadi"
     answer: 2
-    explain: "Futex kutish `S` holati: foydalanuvchi mutex deadlock'i hung task detector'ga ko'rinmaydi (u faqat `D` holatdagi task'larni, `hung_task_timeout_secs` = 120 bu muhitda, ko'radi). `gdb` backtrace har thread qaysi lock'ni kutayotganini ko'rsatadi, siklni o'zingiz yig'asiz. Birinchi variant va OOM tashxisi ma'lumotga mos kelmaydi."
+    explain: "Futex kutish `S` holati: foydalanuvchi mutex deadlock'i hung task detector'ga ko'rinmaydi (u faqat `D` holatdagi task'larni, `hung_task_timeout_secs` = 120 bu muhitda, ko'radi). `gdb` backtrace har thread qaysi lock'ni kutayotganini ko'rsatadi, siklni o'zingiz yig'asiz. Bo'sh pool ham futex'da uxlashi mumkin, lekin bu yerda servis so'rovlarga javob bermayapti, shuning uchun tekshirish kerak. OOM tashxisiga dalil yo'q."
   - q: "T0 `A` ni ushlab `B` ni kutadi, T1 `B` ni ushlab `A` ni kutadi. Qaysi Coffman sharti lock tartibini (har doim A keyin B) kiritish bilan buziladi?"
     options:
-      - "O'zaro istisno"
-      - "Circular wait (halqa bo'yicha kutish)"
-      - "No preemption"
-      - "Hold and wait"
+      - "O'zaro istisno (mutual exclusion)"
+      - "Halqali kutish (circular wait)"
+      - "Tortib olmaslik (no preemption)"
+      - "Ushlab turib kutish (hold and wait)"
     answer: 1
     explain: "Hamma oqim lock'larni bir xil global tartibda olsa, kutish grafida sikl bo'la olmaydi: har kutish yuqori tartibli lock'ga qarab yo'nalgan. Laboratoriyada tartibli variantda 2 yo'ldan 0 tasi qotdi. O'zaro istisno lock'ning mohiyati, no preemption lock'ni majburan olib bo'lmasligi, hold and wait esa trylock bilan buziladi."
   - q: "Laboratoriyada `trylock` va orqaga qaytish (ikkinchi lock band bo'lsa birinchisini qaytarish) deadlock'ni yo'q qildi, lekin ayrim yo'llarda ikkala oqim ham `voz kechdi` natijasini berdi. Bu nima?"
     options:
-      - "Livelock: oqimlar harakatlanadi (lock olib qaytaradi), lekin ish oldinga siljimaydi. Tasodifiy kutish (backoff) yoki tartiblash kerak"
-      - "Yana deadlock, faqat boshqa nom bilan"
-      - "Memory ordering xatosi"
-      - "Starvation: bitta oqim doim yutadi"
+      - "Livelock: oqimlar harakatda, lekin ish siljimaydi; backoff yoki tartiblash kerak"
+      - "Yana deadlock: ikkala oqim lock kutib bloklangan, `trylock` uni shunchaki yashirgan"
+      - "Memory ordering xatosi: oqimlar `trylock` natijasining eskirgan qiymatini ko'rmoqda"
+      - "Starvation: bitta oqim lock'ni doim yutib oladi, ikkinchisiga navbat umuman yetmaydi"
     answer: 0
     explain: "Oqimlar qotmaydi, CPU yonadi, lekin ikkalasi ham bir-biriga to'sqinlik qilib urinishlarini tugatadi. Bu livelock. Deadlock'da oqimlar bloklangan. Starvation'da bittasi doim ishlaydi. Davosi: tasodifiy backoff, urinishlar sonini cheklash yoki lock tartibi."
   - q: "ThreadSanitizer `lock-order-inversion (potential deadlock)` xabarini berdi, lekin dastur muvaffaqiyatli tugadi va qotmadi. Bu ogohlantirishga qanday munosabat to'g'ri?"
     options:
-      - "Yolg'on ogohlantirish: dastur tugadi, demak muammo yo'q"
-      - "Ogohlantirishni o'chirib qo'yish"
-      - "Faqat production'da qotsa tuzatish"
-      - "Haqiqiy xato: ikki lock turli oqimlarda teskari tartibda olingan (hatto ketma-ket, orada qotmasdan). Oqimlar bir vaqtda kelganda qotadi; tartibni birlashtirish kerak"
+      - "Yolg'on ogohlantirish: dastur tugadi, demak bu ikki lock hech qachon to'qnashmaydi"
+      - "Ogohlantirishni o'chirish: ketma-ket olingan teskari tartib deadlock bera olmaydi"
+      - "Hozircha qoldirish: production'da qotish kuzatilsa, o'shanda tartibni tuzatish"
+      - "Haqiqiy xato: lock'lar teskari tartibda olinmoqda, tartibni bir xil qilish kerak"
     answer: 3
     explain: "TSan (va kernel'dagi lockdep) lock tartibi grafini qurib, deadlock yuz berishini kutmasdan siklni topadi. Dastur shu safar omadli tartibda ishlagan. Yuklama ostida oqimlar bir vaqtda kelganda aynan shu juft qotadi."
   - q: "PostgreSQL'da ikki tranzaktsiya bir xil ikki qatorni teskari tartibda `UPDATE` qiladi va biri `ERROR: deadlock detected` bilan to'xtadi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "`deadlock_timeout` ni kattalashtirish"
-      - "Tranzaktsiya izolyatsiya darajasini pasaytirish"
-      - "Ma'lumotlar bazasiga ko'proq CPU berish"
-      - "Ilovada barcha tranzaktsiyalar qatorlarni bir xil tartibda (masalan `ORDER BY id`) qulflashi; xato bo'lsa tranzaktsiyani qayta urinish"
+      - "`deadlock_timeout` ni kattalashtirish: tranzaktsiyalar bir-birini kutib o'tib ketadi"
+      - "Izolyatsiya darajasini pasaytirish: shunda `UPDATE` qator lock'ini olmay yozadi"
+      - "Bazaga ko'proq CPU berish: tez bajarilgan tranzaktsiyalar kutish halqasini yasamaydi"
+      - "Barcha joyda qatorlarni bir xil tartibda qulflash va xatoda tranzaktsiyani qayta urinish"
     answer: 3
     explain: "Bu aynan lock tartibi muammosi: ikki tranzaktsiya A->B va B->A tartibda kutadi. DB sikl detektori bittasini bekor qiladi (shuning uchun deadlock tugaydi), ilova esa qayta urinishi kerak. Doimiy yechim tartibni birlashtirish. Timeout, izolyatsiya darajasi va CPU sabab emas."
   - q: "Node.js'da ikki async funksiya o'zingiz yozgan ikkita `Mutex` obyektini teskari tartibda oladi. Skript top-level `await` ichida va jim tugadi, chiqish kodi 13. Nima bo'ldi?"
     options:
-      - "Node.js deadlock'ni aniqladi va jarayonni o'ldirdi"
-      - "Event loop'da bajariladigan ish va timer qolmadi, kutilayotgan promise hech qachon hal bo'lmaydi: Node `unsettled top-level await` ogohlantirishi bilan 13 kod beradi. Server jarayonida esa bu so'rovlar abadiy osilib qolishi bo'lardi"
-      - "Node.js mutex'larni avtomatik bo'shatdi"
-      - "Promise'lar bir vaqtda hal bo'ldi"
+      - "Node.js promise'lar orasidagi deadlock'ni aniqlab, jarayonni majburan to'xtatdi"
+      - "Event loop'da ish qolmadi, promise'lar hal bo'lmaydi: `unsettled top-level await`"
+      - "Node.js uzoq kutilgan mutex'larni avtomatik bo'shatib, skriptni xato bilan yopdi"
+      - "Ikkala promise bir vaqtda hal bo'lib, mutual exclusion buzildi va Node chiqib ketdi"
     answer: 1
     explain: "Bitta oqimli bo'lsa ham deadlock bo'ladi: ikki promise bir-birini kutadi. Skriptda event loop bo'shab, Node 'unsettled top-level await' bilan 13 qaytaradi. HTTP serverda esa loop boshqa ishlar bilan band bo'lib turadi va faqat shu so'rovlar javobsiz qoladi; aniqlash faqat timeout bilan mumkin."
 task:

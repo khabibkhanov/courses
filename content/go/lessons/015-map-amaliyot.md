@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "seen := map[string]bool{}; seen[\"T-1\"] = false. Qaysi ifoda \"T-1\" kalit map'da bor-yo'qligini to'g'ri aniqlaydi?"
     options:
-      - "seen[\"T-1\"]"
+      - "v := seen[\"T-1\"]; v == true"
       - "len(seen[\"T-1\"]) > 0"
       - "_, ok := seen[\"T-1\"]; ok"
-      - "seen[\"T-1\"] != nil"
+      - "v := seen[\"T-1\"]; v != nil"
     answer: 2
-    explain: "Yo'q kalit uchun ham qiymat zero value (false) bo'ladi, shuning uchun bool qiymatining o'zi 'bor' ni bildirmaydi. Faqat ikkinchi qaytarilgan qiymat (ok) kalit mavjudligini aytadi. Oxirgi ikki variant kompilyatsiya ham bo'lmaydi."
+    explain: "Yo'q kalit uchun ham qiymat zero value (false) bo'ladi, shuning uchun bool qiymatining o'zi 'bor' ni bildirmaydi. Faqat ikkinchi qaytarilgan qiymat (ok) kalit mavjudligini aytadi. `len` bilan va `nil` bilan solishtirishga urinishlar kompilyatsiya ham bo'lmaydi, chunki qiymat bool."
   - q: "orig := map[string][]int{\"T-1\": {1, 2}}; cl := maps.Clone(orig); cl[\"T-1\"][0] = 99. orig[\"T-1\"][0] nechaga teng?"
     options:
-      - "1, chunki Clone mustaqil nusxa beradi"
-      - "99, chunki Clone sayoz: slice qiymatlari (header) nusxalanadi, massiv umumiy"
-      - "Panic: Clone slice qiymatlarni qo'llab-quvvatlamaydi"
-      - "0, chunki Clone qiymatlarni nollaydi"
+      - "1, chunki Clone slice'larni ham mustaqil nusxalab beradi"
+      - "99, chunki Clone sayoz: slice'larning massivi umumiy qoladi"
+      - "Panic: Clone qiymati slice bo'lgan map'ni nusxalamaydi"
+      - "0, chunki Clone yangi map'da slice'larni nollab beradi"
     answer: 1
     explain: "pkg.go.dev hujjati: Clone sayoz nusxa, yangi kalit va qiymatlar oddiy assignment bilan o'rnatiladi. Slice header nusxalanadi, lekin massiv umumiy. Bu 12-darsdagi aliasing, faqat map ichida."
   - q: "make(map[int]int, 1000) ifodasidagi 1000 nimani anglatadi?"
     options:
-      - "Taxminiy boshlang'ich hajm: kamida shuncha yozuv uchun joy oldindan ajratiladi, len(m) esa 0 bo'ladi; 1000 dan ko'p yozish mumkin"
-      - "Map'ning maksimal hajmi: 1001-yozuv panic beradi"
-      - "Map 1000 ta zero yozuv bilan boshlanadi, len(m) = 1000"
-      - "GC uchun ustuvorlik darajasi"
+      - "Boshlang'ich hajm ishorasi: joy ajratiladi, len(m) esa 0"
+      - "Map'ning maksimal hajmi: 1001-yozuvni qo'shishda run-time panic chiqadi"
+      - "Map 1000 ta zero yozuv bilan yaratiladi, shuning uchun len(m) = 1000 bo'ladi"
+      - "GC ustuvorligi: shuncha yozuvgacha map xotirasi yig'ib olinmaydi"
     answer: 0
     explain: "Spetsifikatsiya bu argumentni 'capacity hint' deb ataydi: map hajm bilan cheklanmaydi va len 0 dan boshlanadi. Hint o'sishdagi qayta ajratishlarni kamaytiradi. Biz o'lchaganda 1000 yozuv uchun allokatsiyalar 22 dan 6 ga tushdi (Go 1.24.7)."
   - q: "Qaysi tip map kaliti bo'la olmaydi?"
     options:
       - "[2]string"
-      - "struct{ ID int; Tags []string }"
+      - "struct{ Tags []string }"
       - "struct{ A int; B string }"
       - "*Trip"
     answer: 1
     explain: "Kalit turi taqqoslanuvchi bo'lishi kerak. Struct faqat barcha maydonlari taqqoslanuvchi bo'lsa taqqoslanadi; slice maydoni uni taqqoslab bo'lmaydigan qiladi. Massiv, oddiy struct va pointer kalit bo'la oladi (pointer manzil bo'yicha taqqoslanadi)."
   - q: "Go 1.24 da maps.Keys(m) nimani qaytaradi?"
     options:
-      - "Saralangan []K"
-      - "Tartibsiz []K slice"
-      - "map[K]struct{}"
-      - "iter.Seq[K] iteratori; tartibi aniqlanmagan, slice kerak bo'lsa slices.Sorted yoki slices.Collect"
+      - "Kalit bo'yicha saralangan, yangi ajratilgan []K"
+      - "Tasodifiy tartibda to'ldirilgan yangi []K slice"
+      - "Kalitlar to'plami sifatida map[K]struct{} qiymati"
+      - "iter.Seq[K] iteratori, tartibi aniqlanmagan"
     answer: 3
     explain: "Go 1.23 dan maps.Keys iterator qaytaradi, slice emas. Iteratsiya tartibi map kabi aniqlanmagan, saralangan slice uchun slices.Sorted(maps.Keys(m)) ishlatiladi."
   - q: "Nega to'plam (set) uchun map[string]struct{} ba'zan map[string]bool dan afzal?"
     options:
-      - "Qiymat xotira egallamaydi (struct{} o'lchami 0) va 'bor-yo'q' faqat kalit bilan ifodalanadi, false qiymat bilan adashish yo'q"
-      - "struct{} map'ni tezroq saralaydi"
-      - "bool qiymatli map concurrent-safe emas, struct{} esa concurrent-safe"
-      - "bool kalit sifatida ishlamaydi"
+      - "struct{} qiymati 0 bayt va false qiymat bilan adashish yo'q"
+      - "struct{} qiymatli map kalitlarni saralab saqlaydi va tezroq aylanadi"
+      - "bool li map concurrent-safe emas, struct{} li map esa concurrent-safe"
+      - "bool qiymatli map'da false yozilsa, kalit map'dan avtomatik o'chib ketadi"
     answer: 0
     explain: "unsafe.Sizeof(struct{}{}) 0 ni beradi (biz o'lchadik). Bu kichik tejash, asosiy foyda semantikada: qiymat yo'q, faqat kalit bor. Concurrency xavfsizligiga ta'sir qilmaydi, saralashga ham aloqasi yo'q."
 task:

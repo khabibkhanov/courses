@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "OWASP Top 10:2025 hujjati ko'ra, mavjud AppSec dasturi bor jamoa uning etukligini nima bilan baholashi mumkin?"
     options:
-      - "Faqat penetration test"
-      - "OWASP Top 10 ro'yxatining o'zi"
-      - "OWASP SAMM yoki DSOMM kabi etuklik modeli"
-      - "Faqat SAST hisobotlari"
+      - "Yiliga bir marta o'tkaziladigan tashqi penetration test bilan"
+      - "OWASP Top 10 ro'yxatining o'zi bilan solishtirib"
+      - "OWASP SAMM yoki DSOMM kabi etuklik modellari yordamida"
+      - "SAST hisobotlaridagi topilmalar sonining o'zi bilan"
     answer: 2
     explain: "Hujjat: dastur mavjud bo'lsa SAMM yoki DSOMM yordamida etuklikni baholash tavsiya etiladi; ular katta, ularning hammasini bajarish shart emas, ular yo'nalish ko'rsatadi."
   - q: "Zaiflikni faqat severity (CVSS) ball bo'yicha tuzatish navbatiga qo'yish nimaga olib kelishi mumkin?"
     options:
-      - "Ekspluatatsiya qilinayotgan va yetib boriladigan zaiflik, ballari pastroq bo'lgani uchun, navbatda kutib qolishi mumkin"
-      - "Hech qanday muammo"
-      - "Hamma zaiflik bir kunda tuzaladi"
-      - "SBOM kerak bo'lmaydi"
+      - "Ekspluatatsiya qilinayotgan pastroq balli zaiflik navbatda kutib qoladi"
+      - "Muammo bo'lmaydi: yuqori CVSS balli doim yuqori real xavfni ham bildiradi"
+      - "Navbat tezlashadi: hamma zaiflik balli bo'yicha bir kunda tuzaladi"
+      - "SBOM keraksiz bo'ladi: CVSS qaysi servis ta'sirlanganini ko'rsatadi"
     answer: 0
     explain: "Ballar zaiflikning o'zi haqida; yetib borish, ochiqlik va real ekspluatatsiya signalini hisobga olmaydi. Darsdagi misolda B (sev 7.5) ekspluatatsiya qilinayotgan edi, lekin sev bo'yicha to'rtinchi turardi."
   - q: "Zaiflik transitive bog'liqlikda. OWASP Vulnerable Dependency Management cheat sheet qaysi yo'lni tavsiya qiladi?"
     options:
-      - "Transitive paketni qo'lda tahrirlash"
-      - "Hech narsa qilmaslik"
-      - "node_modules'ni o'chirish"
-      - "Amalni to'g'ridan-to'g'ri (direct) bog'liqlik ustida qilish, chunki transitive bog'liqlikka ta'sir qilish ko'pincha barqarorlikni buzadi"
+      - "`node_modules` ichidagi transitive paket kodini qo'lda tahrirlab qo'yish"
+      - "Zaiflikni qabul qilib, direct paket o'zi yangilanguncha hech narsa qilmaslik"
+      - "`node_modules` va lockfile'ni o'chirib, hammasini qaytadan o'rnatish"
+      - "Amalni transitive paket ustida emas, direct bog'liqlikning o'zida bajarish"
     answer: 3
-    explain: "Cheat sheet: transitive bog'liqlik zaif bo'lsa, harakat loyihaning direct bog'liqligida qilinadi; transitive'ga ta'sir qilish uchun jamoa direct'dan zaif paketgacha bo'lgan butun munosabatni tushunishi kerak, bu ko'p vaqt oladi."
+    explain: "Cheat sheet: transitive bog'liqlik zaif bo'lsa, harakat loyihaning direct bog'liqligida qilinadi, chunki transitive'ga ta'sir qilish ko'pincha barqarorlikni buzadi: jamoa direct'dan zaif paketgacha bo'lgan butun munosabatni tushunishi kerak, bu ko'p vaqt oladi."
   - q: "Cheat sheet Case 1 (provayder patch chiqargan) uchun qaysi sharoitni 'ideal' deb ataydi?"
     options:
-      - "Testlar yo'q, shuning uchun to'g'ridan-to'g'ri production'ga"
-      - "Bog'liqlikdan foydalanadigan funksiyalar uchun avtomatik unit, integration, functional yoki security testlar bor"
-      - "Faqat penetration test"
-      - "Patch'ni qo'lda ko'chirish"
+      - "Testlar kerak emas: patch provayderdan kelgani uchun to'g'ri production'ga"
+      - "Bog'liqlikni ishlatadigan funksiyalarni qamragan avtomatik testlar mavjud bo'lsa"
+      - "Yangilashdan oldin har safar tashqi jamoa to'liq penetration test o'tkazadi"
+      - "Jamoa patch kodini o'z loyihasiga qo'lda, qatorma-qator ko'chirib chiqadi"
     answer: 1
     explain: "Case 1: bog'liqlik versiyasi test muhitida yangilanadi, testlar o'tsa production'ga boradi. Buning ideal sharti: bog'liqlikdan foydalanadigan funksiyalarni tekshiruvchi avtomatik testlar mavjud."
   - q: "OWASP hujjati 'paved road' va guardrail haqida nima deydi?"
     options:
-      - "Ular dasturchini sekinlashtiradi, shuning uchun kerak emas"
-      - "Faqat katta kompaniyalar uchun"
-      - "Eng oson yo'lni ayni paytda eng xavfsiz yo'l qilish va texnik to'siqlar bilan xavfsizroq tanlovga yo'naltirish tavsiya etiladi"
-      - "Ular faqat pentest uchun"
+      - "Ular dasturchini sekinlashtiradi, shuning uchun ularni majburlamaslik tavsiya etiladi"
+      - "Ular katta kompaniyalar uchun mo'ljallangan; kichik jamoaga hujjat tavsiya etmaydi"
+      - "Eng oson yo'lni ayni paytda eng xavfsiz qilish va guardrail'lar qo'yish"
+      - "Ular pentest paytida tashqi sinovchi yuradigan hujum ssenariylari"
     answer: 2
     explain: "Hujjat: xavfsiz default'lar va 'paved road' (eng oson yo'l ayni paytda eng xavfsiz) yarating, mumkin bo'lsa guardrail (texnik to'siq) qo'ying."
   - q: "Hujjatga ko'ra operatsiya bosqichida xavfsizlik uchun nima kerak?"
     options:
-      - "Faqat yillik audit"
-      - "Faqat firewall"
-      - "Hech narsa: qurilgan ilova xavfsiz"
-      - "Patch jarayoni, muntazam skanerlash jadvali, xavfsizlik xatolarini tuzatish SLA'lari, hodisaga javob jamoasi va supply chain himoyasi"
+      - "Yiliga bir marta tashqi audit o'tkazish va uning hisobotini arxivga topshirib qo'yish"
+      - "Firewall o'rnatish: qolgan himoya development bosqichida yakunlangan"
+      - "Hech narsa: xavfsiz qurilgan ilova operatsiyada hech qanday qo'shimcha ish talab qilmaydi"
+      - "Patching, muntazam skanerlash, tuzatish SLA'lari va hodisaga javob jarayoni"
     answer: 3
-    explain: "Operatsiya va o'zgarishlarni boshqarish ro'yxatida patching jarayoni, muntazam skanerlash (dinamik, statik, secrets, IaC, SCA), tuzatish SLA'lari, xato haqida xabar berish yo'li, hodisaga javob va supply chain jarayonlari bor."
+    explain: "Operatsiya va o'zgarishlarni boshqarish ro'yxatida patching jarayoni, muntazam skanerlash (dinamik, statik, secrets, IaC, SCA), tuzatish SLA'lari, xato haqida xabar berish yo'li, hodisaga javob jamoasi va supply chain himoyasi bor."
 task:
   title: "Tavakkalga asoslangan ustuvorlik"
   prompt: |

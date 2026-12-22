@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Quyidagi funksiyalardan qaysi biri abstraksiya darajalarini eng ko'p aralashtiradi?"
     options:
-      - "`async function registerDriver(dto) { const driver = validate(dto); await save(driver); await notify(driver); }`"
-      - "`function totalLiters(events) { return events.reduce((s, e) => s + e.liters, 0); }`"
-      - "`function isExpired(license, now) { return license.expiresAt < now; }`"
-      - "`async function closeShift(shiftId) { const shift = await shifts.find(shiftId); if (!/^\\d{4}-\\d{2}$/.test(shift.code)) throw ...; await db.query('UPDATE shifts SET ...'); await mailer.send(...); }`"
+      - "`async function registerDriver(dto) { const driver = validateDriver(dto); await saveDriver(driver); await notifyFleetManager(driver); await audit(driver); return driver; }`"
+      - "`function totalRefuelLiters(events) { return events.filter((e) => e.kind === \"refuel\").reduce((sum, e) => sum + e.liters, 0); }`"
+      - "`function isLicenseInvalid(license, now = new Date()) { return license.revokedAt !== null || license.expiresAt.getTime() < now.getTime(); }`"
+      - "`async function closeShift(id) { const s = await shifts.find(id); if (!/^\\d{4}$/.test(s.code)) throw new Error(); await db.query('UPDATE ...'); await mailer.send(s); }`"
     answer: 3
     explain: "closeShift bir funksiyada biznes qadam (smenani yopish), past darajadagi regex, xom SQL va xabar yuborishni aralashtiradi. registerDriver ham uch qadam qiladi, lekin hammasi bir darajada. Qolgan ikkitasi bir darajali kichik funksiyalar."
   - q: "Martinning stepdown qoidasi nimani talab qiladi?"
     options:
-      - "Har bir funksiya faqat o'zidan pastdagi funksiyalarni chaqirsin va kod yuqoridan pastga, abstraksiya darajasi bir pog'onadan tushib o'qilsin"
-      - "Funksiyalar alifbo tartibida joylashsin"
-      - "Har bir funksiya avvalgisidan qisqaroq bo'lsin"
-      - "Private funksiyalar faylning boshida tursin"
+      - "Funksiyalar faqat pastdagilarni chaqirib, kod yuqoridan pastga bir pog'onadan tushib o'qilsin"
+      - "Funksiyalar faylda alifbo tartibida joylashib, o'quvchi ularni nomi bo'yicha tez topa olsin"
+      - "Har bir funksiya o'zini chaqirgan funksiyadan qisqaroq bo'lib, fayl oxiriga qarab maydalashib borsin"
+      - "Yordamchi private funksiyalar faylning boshida, ularni chaqiradigan ommaviy funksiyalar oxirida tursin"
     answer: 0
     explain: "Stepdown qoidasi faylni hikoya kabi o'qishni maqsad qiladi: yuqorida eng yuqori darajadagi funksiya, uning ostida u chaqiradigan keyingi darajadagilar. Alifbo tartibi yoki uzunlik bu qoidaga aloqasiz."
   - q: "Ousterhoutning \"pass-through method\" deb atagani nima va u nega muammo?"
     options:
-      - "Argumentlarni tekshiradigan metod; u ortiqcha tekshiruv qo'shadi"
-      - "Rekursiv metod; u stack'ni to'ldiradi"
-      - "Argumentlarini deyarli o'zgartirmasdan boshqa metodga uzatadigan metod; u yangi abstraksiya bermasdan interfeys qo'shadi"
-      - "Exception'ni qayta tashlaydigan metod; u stack trace'ni buzadi"
+      - "Argumentlarni tekshirib, keyin uzatadigan metod; u har qatlamda ortiqcha tekshiruv qo'shadi"
+      - "O'zini o'zi rekursiv chaqiradigan metod; chuqur kirishda u stack'ni to'ldirib yuborishi mumkin"
+      - "Argumentlarni deyarli o'zgartirmay uzatadigan metod; u abstraksiya bermay interfeys qo'shadi"
+      - "Exception'ni ushlab, qayta tashlaydigan metod; u asl stack trace'ni yo'qotib, debug'ni qiyinlashtiradi"
     answer: 2
     explain: "Pass-through metod ikki qatlamning bir xil abstraksiyaga ega ekanini ko'rsatadi. Ousterhout har bir qatlam o'zidan yuqori va pastdagidan farqli abstraksiya berishi kerak deydi. Bunday metod faqat sakrash qo'shadi."
   - q: "Funksiya bir nechta qadamni bajaradi: buyurtmani yuklaydi, narxni hisoblaydi, saqlaydi. Martin mezoniga ko'ra u qachon \"bitta ish\" qilgan bo'ladi?"
     options:
-      - "Faqat bitta qadam qolguncha bo'lingan bo'lsa"
-      - "Barcha qadamlar funksiya nomi aytgan darajadan bir pog'ona pastda bo'lsa va ulardan funksiyani takrorlamaydigan nomli bo'lak ajratib bo'lmasa"
-      - "Funksiya 10 qatordan kam bo'lsa"
-      - "Funksiyada faqat bitta await bo'lsa"
+      - "Har bir qadam alohida funksiyaga chiqarilib, unda faqat bitta amal qolgunicha bo'lingan bo'lsa"
+      - "Qadamlar nomdan bir pog'ona past bo'lib, takrorlamaydigan nomli bo'lak ajratib bo'lmasa"
+      - "Funksiya 10 qatordan qisqa bo'lib, barcha qadamlari bitta ekranda ko'rinadigan darajada bo'lsa"
+      - "Funksiyada bitta `await` qolib, qolgan barcha qadamlar sinxron hisob-kitobdan iborat bo'lsa"
     answer: 1
     explain: "Martin uchun bir nechta qadam bitta ishga zid emas, agar ular hammasi nom ostidagi bir darajada bo'lsa. Muammo qadamlar soni emas, balki darajalarning aralashishi. Qatorlar va await soni bu mezonga kirmaydi."
   - q: "Nega \"bitta ish\" qoidasi Ousterhout tomonidan tanqid qilinadi?"
     options:
-      - "Chunki u faqat Java uchun mo'ljallangan"
-      - "Chunki u funksiyalarni juda uzun qiladi"
-      - "Chunki u kommentlarni taqiqlaydi"
-      - "Chunki \"bitta ish\"ning chegarasi noaniq va qoida to'xtash nuqtasini bermaydi, natijada haddan tashqari bo'lishga olib kelishi mumkin"
+      - "Chunki qoida faqat Java kabi klassga asoslangan tillarga mos keladi va TypeScript'dagi funksiyalarda ishlamaydi"
+      - "Chunki qoidaga amal qilinsa, funksiyalar juda uzun bo'lib ketadi va ularning ichki qadamlarini o'qish qiyinlashadi"
+      - "Chunki qoida har bir funksiyani kommentsiz yozishni talab qiladi va muhim kontekst koddan butunlay yo'qolib qoladi"
+      - "Chunki \"bitta ish\" chegarasi noaniq va to'xtash nuqtasi yo'q, bu haddan tashqari bo'lishga olib keladi"
     answer: 3
     explain: "Deyarli har qanday kodni bir nechta \"ish\" sifatida talqin qilish mumkin. Ousterhout shuning uchun qoidani yetarli mezon emas deb hisoblaydi va uning o'rniga interfeys soddaligi va entanglement'ni tekshirishni taklif qiladi."
 task:

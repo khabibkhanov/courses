@@ -14,60 +14,60 @@ sources:
 quiz:
   - q: "Sessiya A mijoz qatorini `UPDATE customers SET last_seen = ... WHERE id = 7` bilan yangilayapti (tranzaksiya ochiq). Sessiya B shu mijozga yangi buyurtma qo'shyapti (`orders.customer_id` tashqi kalit). B kutadimi?"
     options:
-      - "Ha: UPDATE qatorni FOR UPDATE bilan qulflaydi, tashqi kalit tekshiruvi esa qatorni o'qishi kerak"
-      - "Ha: tashqi kalit tekshiruvi FOR SHARE oladi, u UPDATE bilan to'qnashadi"
-      - "Yo'q: kalit bo'lmagan ustunni o'zgartiruvchi UPDATE FOR NO KEY UPDATE oladi, tashqi kalit tekshiruvi esa FOR KEY SHARE; bu ikki rejim to'qnashmaydi"
-      - "Yo'q, chunki qator qulflari faqat bir xil tranzaksiya ichida ishlaydi"
+      - "Ha: UPDATE qatorni FOR UPDATE bilan qulflaydi, tashqi kalit tekshiruvi esa o'shani kutadi"
+      - "Ha: tashqi kalit tekshiruvi ota qatorga FOR SHARE oladi, u esa UPDATE bilan to'qnashadi"
+      - "Yo'q: UPDATE oladigan FOR NO KEY UPDATE tekshiruvning FOR KEY SHARE'iga zid emas"
+      - "Yo'q: qator qulflari faqat bitta tranzaksiyaning o'z so'rovlari orasida amal qiladi"
     answer: 2
     explain: "UPDATE kalit ustunlarga (tashqi kalitda ishlatilishi mumkin bo'lgan unique indeksdagi ustunlarga) tegmasa FOR NO KEY UPDATE oladi. Tashqi kalit tekshiruvi esa ota qatorni FOR KEY SHARE bilan qulflaydi, bu rejim faqat FOR UPDATE bilan to'qnashadi. Aynan shu ajratish tufayli tashqi kalit tekshiruvi kalitga tegmaydigan yangilanishlarni to'smaydi. Agar UPDATE id ustunini o'zgartirsa, u FOR UPDATE olardi va B kutardi."
   - q: "Quyidagilardan qaysi biri qatorda FOR UPDATE darajasidagi qulfni ham to'g'ridan-to'g'ri `FOR UPDATE` yozmasdan oladi?"
     options:
-      - "Har qanday `UPDATE`: u qatorni o'zgartiradi, demak eng kuchli qulf kerak"
-      - "`DELETE` va kalit ustunni (masalan, unique indeksli id'ni) o'zgartiruvchi `UPDATE`"
-      - "`INSERT ... ON CONFLICT DO NOTHING`"
-      - "Tashqi kalit tekshiruvi, chunki u ota qatorning o'chirilishini oldini oladi"
+      - "Har qanday `UPDATE`: qator o'zgargani uchun u eng kuchli qulf oladi"
+      - "`DELETE` va kalit ustunni (masalan, unique id'ni) o'zgartiruvchi `UPDATE`"
+      - "`INSERT ... ON CONFLICT DO NOTHING`: to'qnashgan qatorni qulflaydi"
+      - "Tashqi kalit tekshiruvi: u ota qator o'chirilishining oldini oladi"
     answer: 1
-    explain: "Hujjat: FOR UPDATE rejimini DELETE va kalit ustunlarni o'zgartiruvchi UPDATE oladi. Boshqa UPDATE'lar FOR NO KEY UPDATE oladi (birinchi variant noto'g'ri). Tashqi kalit tekshiruvi eng zaif rejim FOR KEY SHARE'ni oladi: u o'chirish va kalitni o'zgartirishni to'sadi, boshqasini emas."
+    explain: "Hujjat: FOR UPDATE rejimini DELETE va kalit ustunlarni o'zgartiruvchi UPDATE oladi. Boshqa UPDATE'lar FOR NO KEY UPDATE oladi, ya'ni har qanday UPDATE eng kuchli rejimni olmaydi. Tashqi kalit tekshiruvi eng zaif rejim FOR KEY SHARE'ni oladi: u o'chirish va kalitni o'zgartirishni to'sadi, boshqasini emas."
   - q: "`SELECT * FROM events WHERE processed = false FOR UPDATE` 5 million qatorni qulfladi (tranzaksiya hali ochiq). Server uchun bu nimani anglatadi?"
     options:
-      - "Shared memory'dagi lock table 5 million yozuv bilan to'ladi va `out of shared memory` xatosi chiqadi"
-      - "Hech qanday narx yo'q: qator qulflari faqat mantiqiy belgi"
-      - "Har qatorning tuple sarlavhasi o'zgaradi: sahifalar iflos bo'ladi va WAL yoziladi; lock table'ga esa yozuv tushmaydi, shuning uchun qulflar soni cheklanmagan"
-      - "PostgreSQL avtomatik ravishda jadval qulfiga ko'taradi (lock escalation), shunda boshqa yozuvchilar umuman to'xtaydi"
+      - "Shared memory'dagi lock table 5 million yozuvga to'lib, `out of shared memory` xatosi chiqadi"
+      - "Sezilarli narx yo'q: qator qulfi faqat backend xotirasidagi belgi, sahifalar o'zgarmaydi"
+      - "Har tuple sarlavhasi o'zgaradi: sahifalar iflos bo'ladi va WAL yoziladi"
+      - "PostgreSQL qulflarni jadval qulfiga ko'taradi (lock escalation) va boshqa yozuvchilarni to'sadi"
     answer: 2
     explain: "Qator qulfi tuple'ning xmax maydoniga va infomask bitlariga yoziladi. Shuning uchun soni xotira bilan cheklanmaydi, lekin har qulf sahifani o'zgartiradi (dirty buffer va WAL yozuvi). Lock table to'lmaydi, lock escalation PostgreSQL'da yo'q. Bu laboratoriyada ko'rinadi: FOR UPDATE'dan keyin sahifa iflos va WAL oldi."
   - q: "Sessiya A qatorni `FOR UPDATE` bilan qulflagan. Sessiya B shu qatorni `UPDATE` qilishga urinib kutyapti. `pg_locks` da B qanday ko'rinadi?"
     options:
-      - "`locktype = 'tuple'` qatorida A'ni kutayotgan, hamma qator qulflari shu yerda ko'rinadi"
-      - "`locktype = 'transactionid'` bo'yicha A tranzaksiyasining ID'si uchun `ShareLock` ni kutayotgan (`granted = false`)"
-      - "Umuman ko'rinmaydi: kutish ichki, `pg_locks` faqat jadval qulflarini ko'rsatadi"
-      - "`locktype = 'relation'` bo'yicha jadvalga `AccessExclusiveLock` ni kutayotgan"
+      - "`locktype = 'tuple'` qatorida A'ni kutadi, hamma qator qulflari shu yerda saqlanadi"
+      - "`locktype = 'transactionid'`: A tranzaksiyasi ID'siga `ShareLock` kutib turgan holda"
+      - "Umuman ko'rinmaydi: `pg_locks` faqat jadval darajasidagi qulflarni ko'rsatadi"
+      - "`locktype = 'relation'`: jadvalga `AccessExclusiveLock` berilishini kutib turibdi"
     answer: 1
     explain: "Qator qulflari diskda saqlanadi va odatda pg_locks'da ko'rinmaydi. Kutayotgan jarayon esa qator qulfini ushlab turgan tranzaksiyaning ID'siga ShareLock so'raydi: bu tranzaksiya tugaguncha berilmaydi. `tuple` qatori ham ko'rinishi mumkin: bu kutuvchi ushlagan yoki kutayotgan tuple heavyweight lock'i (navbat arbitri), lekin asosiy kutish baribir `transactionid` bo'yicha. Jadval darajasidagi qulf bu yerda ROW EXCLUSIVE, u to'qnashmaydi."
   - q: "`SELECT * FROM jobs WHERE status = 'new' ORDER BY id LIMIT 3 FOR UPDATE` bajarildi. Nechta qator qulflanadi?"
     options:
-      - "Hamma `status = 'new'` qatorlari: qulf WHERE shartiga mos hamma qatorga qo'yiladi"
-      - "Aynan 3 ta: LockRows tugun qatorni natijaga berishdan oldin qulflaydi, LIMIT yetarli qator olgach to'xtaydi"
-      - "Hech qaysi: FOR UPDATE LIMIT bilan birga ishlamaydi"
-      - "Hamma jadval qatorlari, chunki ORDER BY butun jadvalni saralaydi"
+      - "Hamma `status = 'new'` qatorlari: qulf WHERE shartiga mos har bir qatorga qo'yiladi"
+      - "Aynan 3 ta: LIMIT yetarli qator olgach, qulflash ham shu yerda to'xtaydi"
+      - "Hech qaysi: FOR UPDATE LIMIT bilan birga kelsa, qulflash qismi e'tiborsiz qoldiriladi"
+      - "Jadvalning hamma qatori: ORDER BY saralash uchun o'qilganini qulflab chiqadi"
     answer: 1
     explain: "Hujjat: LIMIT bor bo'lsa, yetarli qator qaytarilgach qulflash to'xtaydi (OFFSET bilan o'tkazib yuborilganlar esa qulflanadi). Rejada LockRows tuguni Sort va Limit orasida turadi, shuning uchun faqat Limit so'ragan qatorlar qulflanadi. Read Committed'da ORDER BY bilan birga bu tartibning buzilishiga olib kelishi mumkin (darsda ko'rsatilgan)."
   - q: "`SELECT ... FOR UPDATE NOWAIT` bajarilyapti, qatorlar bo'sh. Lekin jadvalda boshqa sessiya `ALTER TABLE` uchun ACCESS EXCLUSIVE'ni kutyapti (ushlab turgan emas, navbatda turibdi). NOWAIT nima qiladi?"
     options:
-      - "Darhol xato: NOWAIT har qanday kutishni taqiqlaydi, jadval qulfi ham"
-      - "ALTER TABLE'ni bekor qiladi, chunki NOWAIT undan yuqori ustuvorlikka ega"
-      - "NOWAIT'ni e'tiborsiz qoldiradi va jadvaldagi hamma qatorlarni o'tkazib yuboradi"
-      - "Qator qulfi bo'yicha xato bermaydi, lekin jadval qulfini (ROW SHARE) oddiy tartibda, ya'ni kutib oladi: NOWAIT faqat qator qulflariga tegishli"
+      - "Darhol xato beradi: NOWAIT har qanday kutishni, jadval qulfini ham taqiqlaydi"
+      - "Navbatdagi ALTER TABLE'ni bekor qiladi: NOWAIT so'rovi undan yuqori ustuvor"
+      - "Navbatni chetlab o'tadi: faqat kutilayotgan qulf SELECT'ga to'sqinlik qilmaydi"
+      - "Jadval qulfini (ROW SHARE) kutib oladi: NOWAIT faqat qator qulflariga tegishli"
     answer: 3
     explain: "SELECT sahifasida aytilgani: NOWAIT va SKIP LOCKED faqat qator qulflariga tegishli, kerakli ROW SHARE jadval qulfi odatdagidek olinadi. Navbatdagi ACCESS EXCLUSIVE bilan ROW SHARE to'qnashadi, shuning uchun so'rov kutadi. Jadval qulfini ham kutmaslik kerak bo'lsa, avval `LOCK TABLE ... NOWAIT` yoki `lock_timeout` ishlatiladi (70-dars)."
   - q: "Nega tuple qulfini kutish faqat tranzaksiya ID'sini kutish bilan cheklanmaydi, balki yana `LockTuple` heavyweight lock ham ishlatiladi?"
     options:
-      - "Tranzaksiya ID'sini kutish hamma kutuvchilarni bir vaqtda uyg'otadi va qaysi biri qatorni olishi tasodifga bog'liq bo'lib qoladi; tuple lock navbat tartibini beradi va kutuvchilarning ochlikdan o'lishini oldini oladi"
-      - "Tranzaksiya ID'si faqat 32 bit, shuning uchun u hamma qatorlarni ajratib bera olmaydi"
-      - "LockTuple deadlock'ni aniqlash uchun kerak: XactLockTableWait deadlock detector bilan ishlamaydi"
-      - "LockTuple qatorni MultiXact'dan himoya qiladi"
+      - "ID kutish hammani birdan uyg'otadi; tuple lock navbat tartibini beradi"
+      - "Tranzaksiya ID'si 32 bitli, shuning uchun u hamma qatorlarni ajrata olmaydi"
+      - "ID kutish deadlock detector'ga ko'rinmaydi, LockTuple esa siklni aniqlatadi"
+      - "LockTuple qatorga MultiXact yozilishining oldini olib, bitta egaga biriktiradi"
     answer: 0
-    explain: "README.tuplock: XactLockTableWait hamma kutuvchini birdan qo'yib yuboradi, shuning uchun poyga va (ayniqsa shared qulflar oqimida) kutuvchining abadiy kutib qolishi mumkin. Shu sabab kutish protokoli LockTuple, XactLockTableWait, tuple'ni o'zingniki deb belgilash, UnlockTuple tartibida. XactLockTableWait ham deadlock aniqlashga qatnashadi (ikkinchi variant noto'g'ri), MultiXact'ga bu qulfning aloqasi yo'q."
+    explain: "README.tuplock: XactLockTableWait hamma kutuvchini birdan qo'yib yuboradi, shuning uchun poyga va (ayniqsa shared qulflar oqimida) kutuvchining abadiy kutib qolishi mumkin. Shu sabab kutish protokoli LockTuple, XactLockTableWait, tuple'ni o'zingniki deb belgilash, UnlockTuple tartibida. XactLockTableWait ham deadlock aniqlashga qatnashadi, shuning uchun LockTuple deadlock uchun kerak emas; MultiXact'ga bu qulfning aloqasi yo'q."
 task:
   title: "Navbatdagi uchta buyurtmani qulflash"
   prompt: |

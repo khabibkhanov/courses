@@ -14,52 +14,52 @@ sources:
   - id: tini
     note: "tini: signalni bolaga uzatish va zombie'larni yig'ish, docker run --init"
 quiz:
-  - q: "`ingest-api` konteyneri `docker stop` dan keyin har safar roppa-rosa 10 soniya o'tgach `Exited (137)` bilan to'xtaydi. Dockerfile'da `CMD npm start` yozilgan. Eng ehtimolli sabab?"
+  - q: "`ingest-api` konteyneri `docker stop` dan keyin har safar roppa-rosa 10 soniya o'tgach `Exited (137)` bilan to'xtaydi. Dockerfile Debian asosidagi image'da, unda `CMD npm start` yozilgan. Eng ehtimolli sabab?"
     options:
-      - "Docker stop har doim 10 soniya kutadi va keyin SIGKILL yuboradi, bu normal"
-      - "Shell form'da PID 1 sh bo'ladi: u SIGTERM'ni Node.js'ga uzatmaydi, ilova signalni ko'rmaydi va timeout'dan keyin SIGKILL (137) keladi"
-      - "Node.js SIGTERM'ni umuman qo'llamaydi, shuning uchun ilovada handler yozish foydasiz"
-      - "10 soniya ilovaning graceful shutdown vaqti, 137 esa muvaffaqiyatli chiqish kodi"
+      - "Bu normal: `docker stop` har qanday ilovada 10 soniya kutib, keyin SIGKILL yuboradi"
+      - "PID 1 shell bo'ladi, SIGTERM Node.js'ga yetmaydi va timeout'dan keyin SIGKILL keladi"
+      - "Node.js SIGTERM'ni qo'llamaydi, shuning uchun ilovada handler yozish ham yordam bermaydi"
+      - "10 soniya ilovaning graceful shutdown vaqti, 137 esa toza chiqishning odatiy kodi"
     answer: 1
     explain: "Shell form `/bin/sh -c ...` ni PID 1 qiladi; sh signalni bolasiga uzatmaydi. Ilova handler yozilgan bo'lsa ham SIGTERM'ni olmaydi. Yechim: exec form (`CMD [\"node\", \"server.js\"]`), `exec node ...` yoki `--init`. Toza chiqish 0 yoki 143, 137 esa SIGKILL belgisi (128+9)."
   - q: "Node.js ilovasi PID 1 sifatida handler'siz ishlayapti. `docker stop` SIGTERM yuboradi. Nima bo'ladi?"
     options:
-      - "Node.js default'da SIGTERM bilan chiqadi, 143"
-      - "dockerd SIGTERM o'rniga SIGINT yuboradi"
-      - "Docker handler'siz ilovani darhol SIGKILL qiladi"
-      - "Kernel PID 1 uchun handler o'rnatilmagan signalni e'tiborsiz qoldiradi, shuning uchun ilova ishlashda davom etadi va timeout'dan keyin SIGKILL (137) bilan o'ladi"
+      - "Node.js default harakat bilan darhol tugaydi va konteyner 143 kodi bilan chiqadi"
+      - "dockerd handler yo'qligini ko'rib, SIGTERM o'rniga SIGINT yuboradi va ilova tugaydi"
+      - "Docker handler'siz jarayonni aniqlab, darhol SIGKILL yuboradi"
+      - "Handler'siz signal PID 1 da e'tiborsiz qoladi, timeout'dan keyin SIGKILL (137)"
     answer: 3
     explain: "Konteynerdagi PID 1 uchun kernel handler'siz signalning default harakatini (o'ldirish) qo'llamaydi. Node.js SIGTERM uchun handler o'rnatmaydi, shuning uchun signal yo'qoladi. `--init` bilan tini PID 1 bo'ladi va signalni ilovaga uzatadi, ilova default harakat bilan 143 da o'ladi."
   - q: "`--restart on-failure:3` bilan ishga tushgan worker xato bilan chiqmoqda. Restart'lar orasidagi kechikish qanday o'zgaradi?"
     options:
-      - "Doim 1 soniya"
-      - "Doim 100 ms, 3 martadan keyin to'xtaydi"
-      - "100 ms dan boshlab har safar ikki baravar (200, 400...) va 1 daqiqada to'xtaydi; 3 ta restart'dan keyin policy to'xtatadi"
-      - "Tasodifiy jitter bilan 1-5 soniya"
+      - "Har restart oldidan 1 soniyalik doimiy kechikish, 3 martadan keyin to'xtaydi"
+      - "Har restart oldidan 100 ms doimiy kechikish, 3 martadan keyin to'xtaydi"
+      - "100 ms'dan har safar ikki baravar oshadi, 3 restart'dan keyin to'xtaydi"
+      - "1 dan 5 soniyagacha tasodifiy jitter qo'shiladi, 3 martadan keyin to'xtaydi"
     answer: 2
     explain: "moby restartmanager: dastlabki timeout 100 ms, har restart'da x2, yuqori chegara 1 daqiqa. Konteyner 10 soniya yoki undan ko'proq ishlagan bo'lsa timeout qayta 100 ms ga tushadi. `:3` maksimum restart soni."
   - q: "`docker stop` bilan to'xtatilgan konteyner `--restart always` bilan ishlagan. Docker daemon qayta ishga tushganda nima bo'ladi? `unless-stopped` bilan-chi?"
     options:
-      - "Ikkalasi ham qayta ishga tushadi"
-      - "Ikkalasi ham qayta ishga tushmaydi"
-      - "`always` daemon qayta ishga tushganda yana ishga tushiradi, `unless-stopped` qo'lda to'xtatilganini eslab qoladi va ishga tushirmaydi"
-      - "`unless-stopped` ishga tushiradi, `always` ishga tushirmaydi"
+      - "Ikkalasi ham qayta ishga tushadi: daemon restarti `docker stop`ni bekor qiladi"
+      - "Ikkalasi ham to'xtagancha qoladi: ikkala policy ham `docker stop`ni eslab qoladi"
+      - "`always` qayta ishga tushiradi, `unless-stopped` esa to'xtagancha qoldiradi"
+      - "`unless-stopped` qayta ishga tushiradi, `always` esa to'xtagancha qoldiradi"
     answer: 2
     explain: "Hujjat: qo'lda to'xtatilgan `always` konteyner daemon qayta ishga tushganda yoki qo'lda start qilinganda ishga tushadi; `unless-stopped` esa qo'lda to'xtatilsa daemon restartidan keyin ham ishga tushmaydi. Ikkalasi ham `docker stop` dan keyin darhol qayta ishga tushmaydi."
   - q: "Konteyner `--health-cmd` bilan sozlangan va `docker ps` da `(unhealthy)` ko'rsatyapti. Restart policy `always`. Docker nima qiladi?"
     options:
-      - "Hech narsa: holat faqat belgilanadi (status running, health unhealthy), restart'ni exit chiqaradi, healthcheck emas"
-      - "Konteynerni darhol restart qiladi"
-      - "Konteynerni to'xtatadi va exit kod 1 beradi"
-      - "Trafikni boshqa replika'ga yo'naltiradi"
+      - "Hech narsa: holat belgilanadi, restart policy esa exit'ga javob beradi"
+      - "Konteynerni darhol restart qiladi: `always` unhealthy holatni ham qamraydi"
+      - "Konteynerni to'xtatib, exit kod 1 beradi, keyin policy uni ko'taradi"
+      - "Konteyner portiga trafik yuborishni to'xtatib, boshqa replica'ga yo'naltiradi"
     answer: 0
     explain: "Docker Engine healthcheck natijasini faqat holat va event sifatida saqlaydi (`health_status: unhealthy`). Restart yoki traffic qarorini orkestrator qabul qiladi (Kubernetes liveness/readiness, 54-dars). Real o'lchovda ham `State.Status` running, `RestartCount` 0 qoldi."
   - q: "`docker rm -f` va `docker stop` + `docker rm` o'rtasidagi farq production'da nimaga olib keladi?"
     options:
-      - "Farq yo'q, ikkalasi ham SIGTERM yuboradi"
-      - "`stop` konteynerni image'dan ham olib tashlaydi"
-      - "`rm -f` volume'larni ham o'chiradi, `stop` esa o'chirmaydi"
-      - "`rm -f` SIGKILL yuboradi: ilova graceful shutdown qilishga ulgurmaydi, ochiq ulanishlar uziladi"
+      - "Farq yo'q: ikkalasi ham SIGTERM yuborib, timeout kutib, keyin o'chiradi"
+      - "`stop` + `rm` image'ni ham olib tashlaydi, `rm -f` esa uni diskda qoldiradi"
+      - "`rm -f` volume'larni ham o'chiradi, `stop` + `rm` esa ularni saqlab qoladi"
+      - "`rm -f` SIGKILL yuboradi: graceful shutdown bo'lmaydi, ulanishlar uziladi"
     answer: 3
     explain: "`docker rm -f` ishlab turgan konteynerni SIGKILL bilan o'ldiradi. Toza yopish uchun avval `docker stop` (SIGTERM, timeout), keyin `docker rm`. Volume'lar `rm` bilan o'chmaydi (anonim volume'lar faqat `-v` bilan, 16-dars)."
 task:
@@ -161,7 +161,7 @@ Restart orasidagi kechikish moby manbasida (`restartmanager`): dastlab 100 ms, h
 
 Exit kodlar: `0` muvaffaqiyat, `1-125` ilovaning o'z kodi, `126` ijro etib bo'lmaydi, `127` buyruq topilmadi, `128+N` N signalidan o'lim: `137` (SIGKILL, ko'pincha timeout yoki OOM killer, Linux kursi 48 va 96-darslar), `143` (SIGTERM bilan o'lim, ilova handler o'rnatmagan). `143` ni "toza chiqish" deb hisoblash noto'g'ri emas: ilova signalni oldi, lekin tozalash qilmadi. Handler yozilgan ilova odatda `0` bilan chiqadi.
 
-Signal yo'li to'rt xil. (1) Exec form, handler bor: SIGTERM ilovaga yetadi, ilova tugatadi, exit 0, `docker stop` tez qaytadi. (2) Exec form, handler yo'q: signal PID 1 da yo'qoladi, timeout, 137. (3) Shell form: `sh` PID 1, signal uzatilmaydi, timeout, 137. Eslatma: ba'zi shell'lar (dash, busybox) `sh -c "bitta buyruq"` ni avtomatik `exec` qilishi mumkin, shuning uchun bu holat Dockerfile'ga bog'liq; ishonchli yo'l exec form. (4) `--init`: tini PID 1, SIGTERM ilovaga uzatiladi; handler bo'lsa 0, bo'lmasa default harakat bilan 143.
+Signal yo'li to'rt xil. (1) Exec form, handler bor: SIGTERM ilovaga yetadi, ilova tugatadi, exit 0, `docker stop` tez qaytadi. (2) Exec form, handler yo'q: signal PID 1 da yo'qoladi, timeout, 137. (3) Shell form: `sh` PID 1, signal uzatilmaydi, timeout, 137. Eslatma: ba'zi shell'lar (Alpine'dagi busybox ash, bash) `sh -c "bitta buyruq"` ni avtomatik `exec` qiladi, Debian'dagi dash esa yo'q, shuning uchun bu holat base image'ga bog'liq (22-dars); ishonchli yo'l exec form. (4) `--init`: tini PID 1, SIGTERM ilovaga uzatiladi; handler bo'lsa 0, bo'lmasa default harakat bilan 143.
 
 `docker stop` va daemon API: stop `POST /containers/{id}/stop?t=N`. Timeout'ni ilovaning haqiqiy shutdown vaqtiga moslash kerak: 30 soniyalik shutdown talab qiladigan servisga 10 soniyalik default yetmaydi (Kubernetes'da bu `terminationGracePeriodSeconds`, 55-dars).
 

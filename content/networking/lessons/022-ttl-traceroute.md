@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "`mtr` oltinchi hop'da 80% yo'qolish ko'rsatadi, yettinchi va undan keyingi hop'larda 0%. Eng ehtimoliy xulosa nima?"
     options:
-      - "Oltinchi router paketlarning 80 foizini tashlayapti, shuning uchun uni almashtirish kerak"
-      - "Paketlar oltinchi hop'dan keyin boshqa yo'lga o'tib ketgan"
-      - "Yettinchi hop'dan keyingi hamma qurilmalar ICMP javob bermaydi"
-      - "Oltinchi router ICMP time exceeded xabarlarini cheklab yuboryapti (rate limit); transit trafik yo'qolmayapti, aks holda keyingi hop'larda ham yo'qolish ko'rinardi"
+      - "Oltinchi router paketlarning 80 foizini chindan tashlayapti, shuning uchun uni almashtirish kerak"
+      - "Paketlar oltinchi hop'dan keyin boshqa yo'lga o'tib ketgan, shuning uchun yo'qolish ko'rinmaydi"
+      - "Yettinchi hop'dan keyingi qurilmalar ICMP javob bermaydi, shuning uchun 0% yolg'on natija"
+      - "Oltinchi router o'z time exceeded javoblarini cheklayapti (rate limit), transit trafik yo'qolmayapti"
     answer: 3
     explain: "Haqiqiy yo'qolish yo'lda davom etadi: keyingi hop'larning probe'lari ham shu router'dan o'tadi va yo'qolardi. Faqat bir hop'dagi yo'qolish odatda shu router ICMP generatorining cheklovi. Boshqa yo'lga o'tish yoki 'keyingilar javob bermaydi' holatlari 0% natijaga mos kelmaydi."
   - q: "Linux `traceroute` default (UDP) usulida probe manzilga yetganini nimadan bilishadi?"
     options:
-      - "Manzil host ICMP echo reply yuboradi"
+      - "Manzil host probe'ga ICMP echo reply bilan javob beradi"
       - "Manzil host yopiq UDP port uchun ICMP port unreachable yuboradi"
-      - "Oxirgi router TTL=0 bilan ICMP time exceeded yuboradi"
-      - "Manzil host UDP javob datagram'i yuboradi"
+      - "Oxirgi router TTL=0 bo'lganda ICMP time exceeded xabarini yuboradi"
+      - "Manzil host o'sha UDP port'dan javob datagram'i yuboradi"
     answer: 1
     explain: "UDP probe'lar 33434 va undan keyingi 'ehtimoli yo'q' port'larga ketadi: manzilda ularni tinglayotgan servis yo'q, shuning uchun host ICMP port unreachable yuboradi. Echo reply faqat `-I` rejimida. Time exceeded oraliq router'lardan keladi. UDP javob datagram'i yopiq port'dan kelmaydi."
   - q: "`a - r1 - r2 - r3 - b` topologiyada `a` TTL=3 bilan UDP paket yuboradi. Kim javob qaytaradi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "`r1` TTL'ni 3 dan 2 ga, `r2` 2 dan 1 ga kamaytiradi, `r3` esa 1 dan 0 ga tushirishi kerak: nol bo'lgani uchun paketni tashlaydi va time exceeded yuboradi. TTL=n paket n-router'da to'xtaydi. `b` ga yetish uchun TTL kamida 4 kerak (3 ta router va manzil)."
   - q: "`tshark` `traceroute` javoblarining `ip.ttl` qiymatlarini 64, 63, 62, 61 ko'rsatdi (hop 1, 2, 3, 4). Bu nimani bildiradi?"
     options:
-      - "Router'lar o'z TTL'larini har safar bittaga kamaytirib yuboradi"
-      - "Oxirgi hop 61 hop uzoqlikda"
-      - "Har javobni jo'natgan qurilma uni 64 bilan yaratgan; javob qaytishda yana bitta ko'proq router'dan o'tadi, shuning uchun TTL har hop'da bittaga kam"
-      - "Probe TTL'i javobga ko'chirilgan"
+      - "Router'lar o'z TTL boshlang'ich qiymatini har javobda bittaga kamaytirib yuboradi"
+      - "Oxirgi hop 61 hop uzoqlikda: `ip.ttl` manzilgacha qolgan masofani ko'rsatadi"
+      - "Har javob TTL 64 bilan yaratilgan va qaytishda har router uni bittaga kamaytirgan"
+      - "Probe'ning TTL qiymati javobga ko'chirilgan va har hop'da bittadan ayirib borilgan"
     answer: 2
     explain: "ICMP xabar yuborilganda TTL 64 (Linux default) bilan boshlanadi. Birinchi router `a` ga to'g'ridan-to'g'ri yuboradi (64), ikkinchi router xabari `r1` orqali o'tadi (63) va hokazo. Probe'ning TTL'i 1, 2, 3, 4 alohida. Oxirgi hop 4 ta hop uzoqlikda, 61 emas."
   - q: "Traceroute 2-hop'da `* * *` ko'rsatdi, 3 va 4-hop'lar (manzil) normal javob berdi. Qanday xulosa to'g'ri?"
     options:
-      - "Ikkinchi router o'chib qolgan va marshrutni buzgan"
-      - "Ikkinchi router paketlarni uzatyapti, faqat time exceeded yubormayapti (filtr yoki cheklov): xato topilmadi"
-      - "Ikkinchi hop'dan keyingi yo'l soxta, natijaga ishonib bo'lmaydi"
-      - "ICMP butunlay bloklangan"
+      - "Ikkinchi router o'chib qolgan va marshrut uni aylanib o'tayotgani uchun buzilgan"
+      - "Ikkinchi router uzatyapti, faqat time exceeded yubormayapti"
+      - "Ikkinchi hop'dan keyingi yo'l soxta, shuning uchun natijaga ishonib bo'lmaydi"
+      - "Yo'lda ICMP butunlay bloklangan, 3 va 4-hop javoblari keshdan kelgan"
     answer: 1
     explain: "Agar hop paketni uzatmasa, undan keyingi hop'lar javob bera olmasdi. Ular javob berayotgani ikkinchi router transit trafikni o'tkazayotganini ko'rsatadi. ICMP butunlay bloklanganida 3 va 4-hop'lardan ham javob kelmasdi."
   - q: "Traceroute `10.99.1.1` uchun `192.0.2.1`, `198.51.100.2`, `192.0.2.1`, `198.51.100.2` ... deb qaytarilib, 30-hop'gacha davom etdi. Sabab nima?"
     options:
-      - "ECMP'da bir nechta parallel yo'l bor"
-      - "Manzil host har probega javob beryapti"
-      - "Router'lar ICMP javoblarini cheklayapti"
-      - "Ikki router bir-biriga yo'naltiradigan marshrut loop'i: paket TTL tugaguncha aylanadi"
+      - "ECMP sabab bir nechta parallel yo'l navbat bilan javob berayapti"
+      - "Manzil host har probe'ga javob beryapti, lekin trace buni tanimayapti"
+      - "Router'lar ICMP javoblarini cheklayapti, shuning uchun manzillar takrorlanadi"
+      - "Marshrut loop'i: ikki router paketni bir-biriga qaytaryapti"
     answer: 3
     explain: "Ikki manzilning galma-gal takrorlanishi loop'ning klassik alomati. ECMP har hop'da turli (lekin takrorlanmaydigan) router'lar beradi. Manzil host javob bersa trace tugagan bo'lardi. ICMP cheklovi `*` ni beradi, bir xil manzillarning navbatma-navbat qaytishini emas."
 task:

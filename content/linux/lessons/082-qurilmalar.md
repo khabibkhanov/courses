@@ -16,60 +16,60 @@ sources:
 quiz:
 - q: Darsda `mknod l82null c 1 3` bilan `/tmp` ichida fayl yaratildi. U `/dev/null` bilan qanday bog'liq?
   options:
-  - Fayl nomi `null` emas, shuning uchun u oddiy fayl kabi ishlaydi va yozilgan bayt saqlanadi
-  - '`mknod` faqat `/dev` ichida ishlaydi, boshqa katalogda xato beradi'
-  - 'Qurilmani (tur, major, minor) aniqlaydi, nom yoki katalog emas: yangi fayl ham `mem` drayveriga boradi, yozilgan bayt tashlanadi va hajm 0 qoladi'
-  - Yangi fayl `/dev/null` ga qattiq havola (hard link) bo'ladi va uning inode'ini ulashadi
+  - "Bog'liq emas: nomi va joyi boshqa bo'lgani uchun yozilgan bayt faylda saqlanadi"
+  - "Bog'liq emas: `/dev` dan tashqaridagi tugunni kernel ochishda `ENXIO` bilan rad etadi"
+  - "Tur, major, minor bir xil: o'sha drayverga boradi, yozilgan bayt tashlanadi"
+  - "Bu `/dev/null` ga hard link: ikkala nom bitta inode'ni ulashib, birga o'chadi"
   answer: 2
   explain: Qurilma fayli inode'da faqat tur, major va minor saqlaydi; `open()` paytida kernel (tur, major) bo'yicha drayverni topadi. Mashinada `echo salom > l82null` muvaffaqiyatli bo'ldi, hajm 0 qoldi, ikkala tugun jadvalda bir xil `c1:3` identifikatori ostida. `mknod` istalgan katalogda ishlaydi (CAP_MKNOD bo'lsa) va yangi inode yaratadi, hard link emas.
 - q: Bu mashinada udevd ishlamaydi (`pgrep` bo'sh, `/run/udev` yo'q), lekin `LOOP_CTL_ADD 82` dan keyin `/dev/loop82` paydo bo'ldi (mode 0600, major 7, minor 82). Uni kim yaratdi?
   options:
-  - 'Kernelning `devtmpfs` fayl tizimi: qurilma ro''yxatdan o''tganda tugun o''zi yaratiladi; udev bo''lsa nom, ruxsat va symlink''larni keyin sayqallaydi'
-  - '`systemd-udevd` fon rejimida'
-  - Shell `mknod` chaqirdi
-  - '`losetup` buyrug''i'
+  - "Kernelning `devtmpfs` i: qurilma ro'yxatdan o'tganda tugun o'zi paydo bo'ladi"
+  - "Fonda yashirin ishlayotgan `systemd-udevd`: u netlink hodisasidan tugun yaratadi"
+  - "Shell: `LOOP_CTL_ADD` qaytgach, u o'zi `mknod` chaqirib tugunni yaratib qo'yadi"
+  - "`losetup`: u har bir yangi loop raqami uchun tugunni fonda o'zi yaratib beradi"
   answer: 0
   explain: '`/dev` bu `devtmpfs on /dev type devtmpfs` va `CONFIG_DEVTMPFS_MOUNT=y`: kernelning o''z fayl tizimi tugunni qurilma qo''shilganda yaratadi va o''chirilganda olib tashlaydi (`LOOP_CTL_REMOVE` dan keyin `/dev/loop82` yo''qoldi). Hodisalar tinglovchisi `add` va `remove` ni ko''rdi, lekin udev jarayoni yo''q. Udev esa qo''shimcha siyosatni qo''shadi: nomlar, ruxsatlar, tag''lar.'
 - q: '`mknod l82bad c 99 7` muvaffaqiyatli bo''ldi, lekin `cat l82bad` ''No such device or address'' berdi. Sabab nima?'
   options:
-  - Root huquqi yetmadi, `mknod` ruxsat bermadi
-  - Fayl bo'sh bo'lgani uchun `cat` xato beradi
-  - Fayl tizimi faqat o'qish rejimida ulangan
-  - Tugun yaratish faqat inode yozadi; `open()` paytida kernel (character, 99) uchun drayver topmaydi va `ENXIO` qaytaradi, chunki `/proc/devices` da 99 yo'q
+  - "Root huquqi yetmagan: tugun yaratilgan, lekin unga major va minor yozilmagan"
+  - "Tugun bo'sh: unga hali hech narsa yozilmagani uchun `cat` o'qiydigan narsa yo'q"
+  - "`/tmp` `nodev` bilan ulangan: bunday mount'da qurilma ochilsa `ENXIO` qaytadi"
+  - "99 major uchun drayver yo'q: `open()` paytida kernel uni topmay, `ENXIO` qaytaradi"
   answer: 3
   explain: 'open(2): `ENXIO` ... ''The file is a device special file and no corresponding device exists''. Tugun yaratilishi bilan drayver mavjudligi bog''liq emas: `ls -l` da `l82bad` ko''rinib turibdi (muvaffaqiyatli `mknod`). Yaratish huquqi bor edi, aks holda `mknod` o''zi xato berardi; fayl tizimi yozuvga ochiq edi, chunki boshqa tugunlar yaratildi.'
 - q: '`echo change > /sys/block/loop82/uevent` bajarilganda netlink tinglovchisi nimani ko''radi?'
   options:
-  - Qurilma qayta ulanadi va `remove`, `add` hodisalari ketma-ket keladi
-  - 'Kernel yangi `SEQNUM` bilan `change` hodisasini yuboradi va unda `SYNTH_UUID` bor: tinglovchi qoidalarni qayta qo''llashi mumkin, qurilma holati o''zgarmaydi'
-  - '`change` matni faylda saqlanadi va keyingi o''qishda ko''rinadi, hodisa chiqmaydi'
-  - 'Hech narsa: `uevent` fayli faqat o''qiladi, yozish xato beradi'
+  - "Qurilma qayta ulanadi: `remove`, keyin `add` hodisalari ketma-ket keladi"
+  - "Sintetik `change` hodisasi chiqadi, qurilma holati o'zgarmaydi"
+  - "`change` matni `uevent` faylida saqlanadi, netlink'ga esa hodisa chiqmaydi"
+  - "Hech narsa: `uevent` faqat o'qiladi, unga yozish `EPERM` xatosini beradi"
   answer: 1
   explain: Darsdagi tinglovchi shu qadamda `change@/devices/virtual/block/loop82` ni `SEQNUM=1046 SYNTH_UUID=0` bilan oldi. Sysfs `uevent` fayli o'qilganda joriy xususiyatlarni beradi, yozilganda sintetik hodisa chiqaradi. Qurilma qayta ulanmaydi va faylga matn saqlanmaydi.
 - q: 'Qoida: `SUBSYSTEM=="block", KERNEL=="loop[0-9]*", ENV{DEVTYPE}=="disk", TEST!="loop/backing_file", ENV{SYSTEMD_READY}="0"`. U nima qiladi?'
   options:
-  - Har bir block qurilmada `SYSTEMD_READY` ni `loop/backing_file` qiymatiga tenglaydi
-  - '`loop/backing_file` faylini o''chiradi va keyin `SYSTEMD_READY=0` yozadi'
-  - 'Block subsystem, nomi `loop` va raqamdan iborat, `DEVTYPE=disk` hodisada sysfs''da `loop/backing_file` yo''q bo''lsa `SYSTEMD_READY=0` belgilaydi: fayli ulanmagan loop qurilma ''tayyor emas'''
-  - Faqat `remove` hodisasida ishlaydi va qurilmani sistemadan o'chiradi
+  - "Har bir block qurilmada `SYSTEMD_READY` ga `loop/backing_file` qiymatini yozadi"
+  - "`loop` diskida `loop/backing_file` ni o'chirib, so'ng `SYSTEMD_READY=0` qo'yadi"
+  - "Fayli ulanmagan `loop` diskiga `SYSTEMD_READY=0` qo'yib, uni tayyor emas qiladi"
+  - "`loop` disk `remove` bo'lganda `SYSTEMD_READY=0` qo'yib, uni tizimdan chiqaradi"
   answer: 2
   explain: '`==` va `!=` shartlar (hammasi bajarilishi kerak), oxirgi `=` esa qiymat beradi. `TEST!=` sysfs''da fayl yo''qligini tekshiradi. Modelda `add loop82 (fayl ulanmagan)` shu qoidani ishlatib `SYSTEMD_READY=0` berdi, `backing_file` paydo bo''lganda esa qoida mos kelmadi. Qoida fayl o''chirmaydi va `remove` uchun yozilmagan (u uchun alohida `GOTO` bor).'
 - q: Kernel permissive rejimda (`sig_enforce` yo'q), keyin `module.sig_enforce=1` bilan ishga tushdi. Imzosi yo'q modul va imzosi mos kelmagan modul uchun natija qanday?
   options:
-  - 'Permissive: imzosiz modul yuklanadi va taint `E` qo''yiladi; `sig_enforce=1`: rad etiladi. Imzosi mos kelmagan yoki o''qib bo''lmaydigan modul har ikki rejimda rad etiladi'
-  - Ikkala rejimda ham imzosiz modul yuklanadi, faqat `sig_enforce=1` da ogohlantirish chiqadi
-  - Permissive rejimda imzosi mos kelmagan modul ham yuklanadi, chunki faqat imzo yo'qligi tekshiriladi
-  - '`sig_enforce=1` da imzosiz modul yuklanadi, permissive''da esa rad etiladi'
+  - "Imzosizi faqat permissive'da o'tadi, mos kelmagani ikkalasida rad etiladi"
+  - "Ikkala rejimda imzosiz modul yuklanadi, `sig_enforce=1` esa faqat ogohlantiradi"
+  - "Permissive'da mos kelmagan imzo ham o'tadi, chunki faqat imzo borligi qaraladi"
+  - "`sig_enforce=1` da imzosizi taint bilan o'tadi, mos kelmagani esa rad etiladi"
   answer: 0
-  explain: 'module-signing.rst: permissive rejimda kalitsiz yoki imzosiz modul ruxsat etiladi, lekin kernel va modul taint (`E`) oladi; majburiy rejimda faqat kaliti ma''lum va to''g''ri imzolangan modul yuklanadi. ''Kaliti bor, lekin imzo mos kelmaydi'' va ''imzo o''qib bo''lmaydi'' holatlari hujjatga ko''ra har doim rad etiladi. tainted-kernels.rst: `E` bu 13-bit, qiymati 8192.'
+  explain: "module-signing.rst: permissive rejimda kalitsiz yoki imzosiz modul ruxsat etiladi, lekin kernel va modul taint (`E`) oladi; majburiy rejimda faqat kaliti ma'lum va to'g'ri imzolangan modul yuklanadi. 'Kaliti bor, lekin imzo mos kelmaydi' va 'imzo o'qib bo'lmaydi' holatlari hujjatga ko'ra har ikki rejimda ham rad etiladi. tainted-kernels.rst: `E` bu 13-bit, qiymati 8192."
 - q: Bu mashinada `lsmod`, `modprobe` va `/proc/modules` yo'q, lekin `/sys/module/virtio_blk/parameters` mavjud. Nima uchun?
   options:
-  - 'Sysfs xato ko''rsatmoqda: modul yuklanmagan'
-  - '`virtio_blk` yuklangan modul, faqat `lsmod` o''rnatilmagan'
-  - '`/proc/modules` yashirin, root uchun ham ko''rinmaydi'
-  - 'Kernel `CONFIG_MODULES` siz yig''ilgan: `virtio_blk` ichiga qurilgan (built-in), shuning uchun sysfs''da parametrlari ko''rinadi, lekin yuklanadigan modul, `/proc/modules` va `modules.dep` yo''q'
+  - "Sysfs eskirgan yozuvni ko'rsatyapti: modul yuklanmagan va qurilma ishlamaydi"
+  - "`virtio_blk` yuklangan modul, shunchaki `lsmod` paketi o'rnatilmagan, xolos"
+  - "`/proc/modules` xavfsizlik uchun yashirilgan va uni root ham ko'ra olmaydi"
+  - "Kernel `CONFIG_MODULES` siz yig'ilgan: drayver uning ichiga qurilgan (built-in)"
   answer: 3
-  explain: '`zcat /proc/config.gz` da `# CONFIG_MODULES is not set`, `/lib/modules` yo''q, `/sys/module` da 85 ta yozuv (built-in drayverlar parametrlari bilan). Yuklanadigan modul bo''lmaganda `init_module` ham, `/proc/modules` ham ma''nosiz. Sysfs obyekti drayver mavjudligini ko''rsatadi, modul sifatida yuklanganini emas.'
+  explain: "`zcat /proc/config.gz` da `# CONFIG_MODULES is not set`, `/lib/modules` yo'q, `/sys/module` da 85 ta yozuv (built-in drayverlar parametrlari bilan). Yuklanadigan modul bo'lmaganda `init_module` ham, `/proc/modules` va `modules.dep` ham yo'q. Sysfs obyekti drayver mavjudligini ko'rsatadi, modul sifatida yuklanganini emas."
 task:
   title: Modul yuklash tartibi
   prompt: |

@@ -15,10 +15,10 @@
     {
       "q": "Nega tarmoq ustida xabarni fizik jihatdan aniq bir marta yetkazish imkonsiz?",
       "options": [
-        "TCP buni qo'llab-quvvatlamaydi",
-        "Jo'natuvchi tasdiq olmasa, qayta yuborish (dublikat) yoki yubormaslik (yo'qotish) orasida tanlashi kerak - xabar yetganini bilish imkoni yo'q",
-        "Broker'lar juda sekin",
-        "Soatlar sinxron emas"
+        "TCP dublikatlarni ajrata olmaydi va paketni ilovaga qayta-qayta beradi",
+        "Tasdiq kelmasa, xabar yetganini bilib bo'lmaydi: dublikat yoki yo'qotish xavfi",
+        "Broker'lar xabarni diskka yozishga ulgurmasdan consumer'ga uzatib yuboradi",
+        "Tugunlar soatlari sinxron emasligi sabab dublikatni aniqlab bo'lmaydi"
       ],
       "answer": 1,
       "why": "33-darsdagi noaniqlik: javob yo'qolishi va so'rov yo'qolishi bir xil ko'rinadi. Amaliy exactly-once = at-least-once + idempotent qayta ishlash."
@@ -26,10 +26,10 @@
     {
       "q": "Idempotency key qayerda yaratilishi kerak?",
       "options": [
-        "Serverda, birinchi so'rov kelganda",
-        "Klientda, mantiqiy operatsiya boshlanganda, va barcha retry'larda o'zgarmaydi",
-        "Load balancer'da",
-        "Har bir retry'da yangi kalit"
+        "Serverda, so'rov birinchi marta kelganda, keyin klientga javobda qaytarib",
+        "Klientda, operatsiya boshida; retry'larda o'zgarmaydi",
+        "Load balancer'da, har bir kirgan so'rovga noyob request ID qo'shib",
+        "Klientda, har bir retry uchun yangi kalit, urinishlar ajralsin deb"
       ],
       "answer": 1,
       "why": "Klient javobni olmasa, server yaratgan kalitni bilmaydi. Kalit retry'lar orasida bir xil bo'lsagina takrorni tanish mumkin."
@@ -37,10 +37,10 @@
     {
       "q": "Bir xil Idempotency-Key bilan ikkinchi so'rov keldi, lekin summa boshqacha. IETF draft va Stripe amaliyotiga ko'ra server nima qilishi kerak?",
       "options": [
-        "Birinchi javobni qaytarish",
-        "Yangi summa bilan operatsiyani bajarish",
-        "Xato qaytarish (draft bo'yicha 422) - kalit noto'g'ri qayta ishlatilgan",
-        "Hech narsa qaytarmaslik"
+        "Saqlangan birinchi javobni qaytarish, chunki kalit ishlatilgan",
+        "Yangi summani alohida operatsiya sifatida bajarib, kalitni yangilash",
+        "Xato qaytarish (draft'da 422): kalit noto'g'ri qayta ishlatilgan",
+        "Avvalgi operatsiyani bekor qilib, uni yangi summa bilan qayta bajarish"
       ],
       "answer": 2,
       "why": "Server asl parametrlarni saqlab, solishtiradi. Farq bo'lsa, bu klient xatosi va operatsiya bajarilmaydi."
@@ -59,10 +59,10 @@
     {
       "q": "Idempotency kalitlari Redis'da, biznes ma'lumot PostgreSQL'da saqlanadi. Asosiy xavf nima?",
       "options": [
-        "Redis sekin",
-        "Ikki tizim orasida atomiklik yo'q: biriga yozilib, ikkinchisiga yozilmasa, dublikat yoki yo'qolgan operatsiya bo'ladi",
-        "PostgreSQL kalitlarni saqlay olmaydi",
-        "Hech qanday xavf yo'q"
+        "Redis tekshiruvi tarmoq so'rovini qo'shib, latency'ni oshiradi",
+        "Atomiklik yo'q: biriga yozilib, ikkinchisiga yozilmay qolishi mumkin",
+        "Redis'da SET NX atomik emas, ikki parallel so'rov bitta kalitni oladi",
+        "Redis TTL tufayli kalit o'chmay, xotira to'lib, butun baza to'xtaydi"
       ],
       "answer": 1,
       "why": "Kalit yozuvi va biznes o'zgarish birga muvaffaqiyatli yoki birga muvaffaqiyatsiz bo'lishi kerak; eng sodda yo'li - bitta bazada bitta tranzaksiya."
@@ -70,13 +70,13 @@
     {
       "q": "Kafka consumer xabarni qayta ishlab, natijani PostgreSQL'ga yozdi, lekin offset commit qilishdan oldin quladi. Kafka EOS yoqilgan. Natija bazada ikki marta paydo bo'lishi mumkinmi?",
       "options": [
-        "Yo'q, Kafka EOS buni to'liq oldini oladi",
-        "Ha: Kafka transactions tashqi bazaga yozishni qamramaydi; inbox jadvali yoki offset'ni bazada saqlash kerak",
-        "Faqat read_uncommitted bo'lsa",
-        "Faqat producer idempotent bo'lmasa"
+        "Yo'q: Kafka EOS yozuv va offset'ni birga qamrab, takrorni oldini oladi",
+        "Ha: Kafka tranzaksiyasi tashqi bazaga yozishni qamramaydi, inbox kerak",
+        "Ha, lekin faqat consumer `read_uncommitted` rejimida o'qiyotgan bo'lsa",
+        "Ha, lekin faqat manba producer'ida idempotence o'chirilgan bo'lsa"
       ],
       "answer": 1,
-      "why": "Kafka EOS Kafka ichidagi holat uchun. Tashqi side effect'larni ilova o'zi idempotent qilishi kerak."
+      "why": "Kafka EOS Kafka ichidagi holat uchun. Tashqi side effect'larni ilova o'zi idempotent qilishi kerak: masalan, inbox jadvali yoki offset'ni bazada saqlash."
     },
     {
       "q": "Consumer kuniga 50 million xabar qayta ishlaydi, har bir inbox yozuvi ~60 bayt, dedup oynasi 7 kun. Inbox jadvali taxminan qancha joy egallaydi?",
@@ -87,21 +87,21 @@
     {
       "q": "Kafka idempotent producer qaysi dublikatlarni yo'q qiladi?",
       "options": [
-        "Foydalanuvchi tugmani ikki marta bosganda paydo bo'lgan dublikatlarni",
-        "Producer retry'lari tufayli bitta partition'ga takror yozilgan batch'larni (producer ID va ketma-ket raqam bo'yicha)",
-        "Consumer qayta ishlash dublikatlarini",
-        "Turli producer'lar yuborgan bir xil xabarlarni"
+        "Foydalanuvchi tugmani ikki marta bosishidan kelgan takroriy buyruqlarni",
+        "Producer retry'idan bitta partition'ga takror yozilgan batch'larni",
+        "Consumer offset commit qilmay qulagach qayta ishlashdagi dublikatlarni",
+        "Turli producer'lar bir xil kalit va qiymat bilan yuborgan xabarlarni"
       ],
       "answer": 1,
-      "why": "Broker har partition uchun oxirgi raqamni eslab, takroriy batch'ni rad etadi. Ilova darajasidagi dublikatlar boshqa mexanizm talab qiladi."
+      "why": "Broker har partition uchun producer ID va ketma-ket raqamni eslab, takroriy batch'ni rad etadi. Ilova darajasidagi dublikatlar boshqa mexanizm talab qiladi."
     },
     {
       "q": "SMS provayderi request_id ni 24 soat eslaydi. Notification servisi 30 soatlik uzilishdan keyin qayta ishga tushib, eski hodisalarni qayta yuboradi. Qanday himoya kerak?",
       "options": [
-        "Provayderning dedup'iga ishonish yetarli",
-        "O'z bazasida \"yuborildi\" holatini hodisa ID'si bo'yicha saqlash va yuborishdan oldin tekshirish",
-        "Request_id ni har safar yangilash",
-        "Uzilishdan keyin barcha hodisalarni o'chirish"
+        "Provayder dedup'iga tayanish: request_id o'zgarmasa, shu yetarli",
+        "O'z bazasida hodisa ID bo'yicha \"yuborildi\" holatini tekshirish",
+        "Har qayta yuborishda request_id'ni yangilab, provayderga berish",
+        "Uzilishdan keyin to'planib qolgan barcha eski hodisalarni o'chirish"
       ],
       "answer": 1,
       "why": "Tashqi tizimning dedup oynasi cheklangan. Uzunroq uzilishlar uchun o'z holatingiz (outbox yoki sent jadvali) kerak."

@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`/24` subnet'da AWS'da nechta manzildan foydalanish mumkin va nega?"
     options:
-      - "256: hamma manzil foydalanishga yaroqli"
-      - "254: tarmoq va broadcast manzillari band"
-      - "251: AWS birinchi to'rtta va oxirgi manzilni band qiladi (tarmoq, VPC router, DNS, kelajak uchun, broadcast)"
-      - "250: har AZ'da qo'shimcha manzil band"
+      - "256 ta: subnet ichidagi hamma manzilni resurslarga berish mumkin"
+      - "254 ta: AWS'da ham tarmoq va broadcast manzillari band qilinadi"
+      - "251 ta: AWS birinchi to'rtta va oxirgi manzilni o'ziga band qiladi"
+      - "250 ta: broadcast'dan tashqari har AZ uchun ham manzil band"
     answer: 2
     explain: "AWS hujjatiga ko'ra har subnet'da birinchi to'rtta va oxirgi manzil band, shuning uchun 256 - 5 = 251. 254 an'anaviy tarmoqdagi hisob (faqat tarmoq va broadcast), AWS'da u yetarli emas. AZ bo'yicha qo'shimcha band manzil yo'q."
   - q: "`worker` `connect ETIMEDOUT` olmoqda, baza security group'ida worker'ning subnet'idan 5432 ga qoida yo'q. Nega xato `connection refused` emas?"
     options:
-      - "Security group paketni jim tashlaydi, javob kelmaydi, shuning uchun client timeout kutadi"
-      - "PostgreSQL ishlamayapti"
-      - "Security group RST yuboradi"
-      - "NACL har doim ETIMEDOUT beradi"
+      - "Security group paketni jim tashlaydi va client javob kutib timeout oladi"
+      - "PostgreSQL to'xtagan va portni tinglamayotgan host javob qaytarmaydi"
+      - "Security group RST yuboradi, driver esa uni ETIMEDOUT deb ko'rsatadi"
+      - "Bu NACL belgisi: security group rad etsa, doim `refused` qaytadi"
     answer: 0
     explain: "Security group ruxsat etilmagan paketni rad xabarisiz tashlaydi, shuning uchun ulanish timeout bilan tugaydi. `connection refused` portni hech kim tinglamayotgan hostning RST javobi (PostgreSQL to'xtagan holat). Security group RST yubormaydi."
   - q: "Rol policy'sida `Allow s3:*` bor va boshqa policy'da `Deny s3:DeleteObject`. `s3:DeleteObject` so'rovi natijasi?"
     options:
-      - "Ruxsat: `Allow` kengroq"
-      - "Ruxsat: oxirgi o'qilgan policy yutadi"
-      - "Rad: aniq `Deny` har qanday `Allow`dan ustun"
-      - "Rad, lekin faqat bucket policy'si bo'lsa"
+      - "Ruxsat: `s3:*` kengroq qamrovli bo'lib, tor `Deny`ni bosib o'tadi"
+      - "Ruxsat: policy'lar tartib bilan o'qiladi va oxirgi biriktirilgani yutadi"
+      - "Rad etiladi: aniq `Deny` har qanday `Allow`dan ustun turadi"
+      - "Rad, lekin `Deny` bucket policy'sida yozilgan bo'lsagina"
     answer: 2
     explain: "IAM baholashda aniq Deny hamma narsadan ustun. Policy'lar tartibi yoki qamrov kengligi hal qilmaydi. Bucket policy'si bu qoidani o'zgartirmaydi."
   - q: "`aws_eks_cluster` uchun `depends_on = [aws_iam_role_policy_attachment.cluster]` nima uchun yoziladi, agar klaster `role_arn` orqali rolga allaqachon bog'langan bo'lsa?"
     options:
-      - "Terraform `role_arn` ni o'qiy olmaydi"
-      - "`role_arn` rolga bog'laydi, lekin policy biriktirishiga emas: biriktirish yaratishda klasterdan oldin, o'chirishda keyin bo'lishi uchun aniq bog'liqlik kerak"
-      - "Bu faqat modelda talab qilinadi"
-      - "Biriktirish klasterni tezlashtiradi"
+      - "Terraform `role_arn`dagi havoladan bog'liqlikni o'qiy olmaydi, uni qo'lda yozish kerak"
+      - "`role_arn` policy biriktirishiga bog'lamaydi: yaratish va o'chirish tartibi kerak"
+      - "Bu darsdagi modelning talabi: real AWS provider bu bog'liqlikni o'zi qo'shib qo'yadi"
+      - "Biriktirish oldin tugasa, EKS klasteri sezilarli tezroq yaratiladi va ishga tushadi"
     answer: 1
     explain: "Klaster rolning `arn` ini ishlatadi, biriktirishga ishora qilmaydi, shuning uchun graf ularni bog'lamaydi. Biriktirish klasterdan keyin yaratilsa, klaster ruxsatsiz ishga tushadi; o'chirishda biriktirish oldin ketsa, klasterni tozalash ruxsatsiz qoladi. Bunga tezlik aloqasi yo'q."
   - q: "`cidrsubnet(\"10.0.0.0/16\", 8, 10)` nima qaytaradi va bu hosil qilingan subnet'larga qanday foyda beradi?"
     options:
-      - "`10.0.10.0/24`: prefiksga 8 bit qo'shib 10-bo'lakni oladi, turli `netnum` lar kesishmaydigan subnet'lar beradi"
-      - "`10.0.8.0/24`: bo'laklar 8 dan boshlanadi"
-      - "`10.0.0.10/24`: oxirgi oktet 10 bo'ladi"
-      - "`10.10.0.0/16`: ikkinchi oktet o'zgaradi"
+      - "`10.0.10.0/24`: 8 bit qo'shib 10-bo'lakni oladi, ular kesishmaydi"
+      - "`10.0.8.0/24`: sakkizinchi manzildan boshlanadigan bo'lak"
+      - "`10.0.0.10/24`: `netnum` oxirgi oktetga yozib qo'yiladi"
+      - "`10.10.0.0/16`: `netnum` ikkinchi oktetni o'zgartiradi"
     answer: 0
     explain: "`/16` + 8 bit = `/24`, 10-chi bo'lak `10.0.10.0/24`. Har `netnum` boshqa bo'lak, shuning uchun ular kesishmaydi. Boshqa variantlar prefiks arifmetikasiga mos kelmaydi (real `terraform console` shunday natija beradi)."
   - q: "`terraform plan` toza chiqdi, lekin `apply` 'CIDR boshqa subnet bilan to'qnashadi' xatosi bilan yiqildi. Sabab?"
     options:
-      - "Terraform state buzilgan"
-      - "Provider eskirgan"
-      - "Plan resurs sxemasini tekshiradi, lekin CIDR to'qnashuvini bulut API'si apply paytida aniqlaydi"
-      - "`count` ni `for_each` ga almashtirish kerak edi"
+      - "Terraform state buzilgan va subnet'lar ro'yxati noto'g'ri o'qilgan"
+      - "Provider eskirgan: yangi versiyasi buni plan paytida albatta ushlaydi"
+      - "CIDR to'qnashuvini bulut API'sining o'zi faqat apply paytida aniqlaydi"
+      - "`count` ishlatilgani uchun CIDR takrorlangan, `for_each` kerak edi"
     answer: 2
     explain: "Terraform plan'i bulutdagi ichki cheklovlarni (kesishgan CIDR, VPC dan tashqari diapazon) oldindan bilmaydi: ularni bulut `apply` da rad etadi. Shuning uchun bunday tekshiruvlar plan'dan oldin CI'da o'zimiz yozgan yoki lint/policy vositasi bilan qilinadi (92-dars). State yoki provider versiyasi bunga aloqasiz."
   - q: "Nega `worker` uchun `.env` dagi uzoq muddatli access key o'rniga rol afzal?"
     options:
-      - "Rol tezroq ishlaydi"
-      - "Kalit S3 bilan ishlamaydi"
-      - "Rol IAM'siz ishlaydi"
-      - "Rol vaqtinchalik credential beradi, repoga yoki loglarga tushadigan doimiy sir yo'q, ruxsat esa policy bilan boshqariladi"
+      - "Rol bilan S3 so'rovlari imzolanmaydi, shuning uchun ular ancha tezroq ishlaydi"
+      - "Uzoq muddatli access key S3 API'sida ishlamaydi, S3 faqat rolni qabul qiladi"
+      - "Rol IAM policy'larisiz ishlaydi, ruxsatlarni alohida boshqarishga hojat yo'q"
+      - "Rol vaqtinchalik credential beradi, sizib chiqadigan doimiy sir esa qolmaydi"
     answer: 3
     explain: "Rol vaqtinchalik, avtomatik yangilanadigan credential beradi: sizib chiqadigan doimiy kalit yo'q. Kalit ham S3 bilan ishlaydi (tezlik sababi emas) va rol aynan IAM policy'lari orqali boshqariladi."
 task:

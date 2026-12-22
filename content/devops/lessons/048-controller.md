@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "ReplicaSet controller'ning watch ulanishi bir daqiqaga uzildi. Shu vaqt ichida bitta pod o'chdi, `DELETED` xabarini controller hech qachon olmadi. Ulanish tiklangach nima bo'ladi?"
     options:
-      - "Pod abadiy yo'qolgan bo'lib qoladi: voqea o'tib ketgan, uni qayta aytadigan hech kim yo'q"
-      - "Controller `DELETED` xabarini boshqa controller'dan so'raydi"
-      - "Reflector qayta `list` qiladi va keshni yangilaydi, keyingi `sync` keshdan hozirgi pod sonini o'qib kamomadni topadi va yangi pod yaratadi"
-      - "Kubernetes barcha pod'larni qayta ishga tushiradi"
+      - "Pod tiklanmaydi: o'tib ketgan `DELETED` voqeasini hech kim qayta aytmaydi"
+      - "Controller o'tkazib yuborgan voqealarni scheduler'ning lokal navbatidan so'raydi"
+      - "Reflector keshni yangilaydi va `sync` kamomadni ko'rib, yangi pod yaratadi"
+      - "Controller keshga ishonmay, ReplicaSet'ning barcha pod'larini qayta yaratadi"
     answer: 2
-    explain: "Controller voqealar tarixiga emas, hozirgi holatga qaraydi (level-triggered). Uzilgandan keyin Reflector qayta list qiladi, shuning uchun o'tkazib yuborilgan voqea kesh holatida baribir ko'rinadi. Voqeaga tayanadigan (edge-triggered) tizimda bu xato doimiy bo'lardi. Boshqa variantlar mavjud mexanizm emas."
+    explain: "Controller voqealar tarixiga emas, hozirgi holatga qaraydi (level-triggered). Qisqa uzilishdan keyin Reflector odatda watch'ni oxirgi `resourceVersion`dan davom ettiradi va o'tkazib yuborilgan `DELETED` voqeasi qayta yuboriladi; bu imkonsiz bo'lsa (410 Gone), qaytadan `list` qiladi. Ikkala holatda ham kesh hozirgi holatga yetib oladi va `sync` kamomadni ko'radi. Faqat voqeaga tayanadigan (edge-triggered) tizimda yo'qolgan voqea doimiy xatoga aylanardi."
   - q: "Laboratoriyada 6 pod yaratilganda ReplicaSet uchun 27 ta voqea keldi, lekin bitta worker 3 marta `sync` qildi. Voqealar qayerda 'yo'qoldi'?"
     options:
-      - "Voqealar tashlab yuborildi, shuning uchun controller ishonchsiz"
-      - "Event handler faqat kalit (`default/web-cc4df8f46`) qo'yadi, workqueue esa navbatda turgan bir xil kalitni qaytadan qo'shmaydi. Sync har safar keshdan hozirgi holatni o'qiydi, shuning uchun bitta sync ko'p voqeani qoplaydi"
-      - "Har sync 27 ta pod'ni bir vaqtda ishlaydi"
-      - "ReplicaSet controller voqealarning faqat har o'ninchisini oladi"
+      - "Workqueue to'lib, ortiqcha voqealar tashlangan, shuning uchun ular yo'qolgan"
+      - "Navbatdagi bir xil kalit birlashadi, `sync` esa hozirgi holatni keshdan o'qiydi"
+      - "Har `sync` voqealarni 9 tadan to'plab, ularni tartib bilan birma-bir qo'llaydi"
+      - "Informer bir pod'ning birinchi voqeasini uzatib, qolganlarini filtrlab tashlaydi"
     answer: 1
     explain: "Hech narsa yo'qolmadi: har voqea kalitni navbatga qo'yadi, takrorlar birlashadi. Sync voqea mazmuniga emas, obyektning hozirgi holatiga qaraydi, shuning uchun bitta sync 27 ta o'zgarishning natijasini ko'radi. Shu sababli handler'larda 'nima o'zgardi' degan mantiq yozilmaydi."
   - q: "Worker `default/web-rs` kalitini qayta ishlayapti (hali `Done` chaqirilmagan). Shu paytda yana ikki marta `Add(\"default/web-rs\")` bo'ldi. Workqueue nima qiladi?"
     options:
-      - "Ikkinchi worker'ga shu kalitni darhol beradi, parallel ishlash tezroq"
-      - "Ikkala qo'shishni ham navbatga qo'yadi va kalit uch marta ishlanadi"
-      - "Qo'shishlarni tashlab yuboradi, chunki kalit allaqachon ishlanyapti"
-      - "Kalitni `dirty` deb belgilaydi va navbatga qo'ymaydi; `Done` chaqirilgach bitta marta qayta navbatga qo'yadi. Shu tufayli bir kalit bir vaqtda ikki worker'da ishlamaydi va yangi o'zgarish yo'qolmaydi"
+      - "Kalitni ikkinchi worker'ga darhol beradi, parallel ishlash tezroq tugaydi"
+      - "Ikkala qo'shishni alohida saqlab, kalitni jami uch marta ishlatadi"
+      - "Ikkala qo'shishni tashlab yuboradi, chunki kalit allaqachon ishlanyapti"
+      - "Kalitni `dirty` qiladi va `Done` dan keyin bir marta qayta navbatga qo'yadi"
     answer: 3
     explain: "Bu client-go workqueue'ning 'stingy' xossasi: bitta kalit parallel ishlanmaydi, navbatdagi takrorlar birlashadi, ishlanayotgan kalitga kelgan yangi Add esa Done'dan keyin bir marta qayta ishlanadi. Tashlab yuborish yangi o'zgarishni yo'qotardi, parallel ishlash esa bir obyektda ikki sync'ni to'qnashtirardi."
   - q: "Controller'ning `sync` funksiyasi xato qaytardi (masalan, API 409 Conflict). Default rate limiter bilan nima bo'ladi?"
     options:
-      - "Kalit bir zumda qayta ishlanadi va cheksiz tez-tez takrorlanadi"
-      - "Kalit `AddRateLimited` bilan qaytariladi: shu kalit uchun kutish 5 ms dan boshlab har xatoda ikki baravar oshadi (yuqori chegara 1000 s), umumiy qayta urinishlar esa 10 qps token bucket bilan cheklanadi"
-      - "Kalit navbatdan butunlay o'chiriladi va keyingi voqeagacha ishlanmaydi"
-      - "Controller to'xtaydi va qayta ishga tushirishni kutadi"
+      - "Kalit kutishsiz navbatga qaytadi va muvaffaqiyatgacha uzluksiz takrorlanadi"
+      - "Kalit o'sib boruvchi kutish (backoff) bilan qayta navbatga qo'yib turiladi"
+      - "Kalit navbatdan o'chadi va obyektda yangi voqea bo'lmaguncha ishlanmaydi"
+      - "Controller jarayoni xato bilan chiqadi va Kubernetes uni qayta ishga tushiradi"
     answer: 1
     explain: "client-go DefaultControllerRateLimiter ikki limiter'ning maksimumi: kalit bo'yicha eksponensial (5 ms, 1000 s) va umumiy token bucket (10 qps, 100 burst). Muvaffaqiyatli sync'dan keyin `Forget` hisoblagichni nolga tushiradi. Kalit o'chirilmaydi va controller to'xtamaydi."
   - q: "`kubectl delete deployment web --cascade=orphan` dan keyin nima ko'rinadi va keyin xuddi shu selector'li `web` Deployment'ini qayta apply qilsangiz nima bo'ladi?"
     options:
-      - "Hammasi o'chadi, orphan faqat nomi uchun"
-      - "ReplicaSet va pod'lar `ownerReferences`siz qoladi (ular ishlashda davom etadi); yangi Deployment selector va template mosligi bo'yicha ReplicaSet'ni qayta egallaydi (adoption), pod'lar qayta yaratilmaydi"
-      - "Pod'lar qoladi, lekin ReplicaSet o'chadi"
-      - "Yangi Deployment doim yangi ReplicaSet va yangi pod'lar yaratadi, eskilari abadiy qoladi"
+      - "Deployment, ReplicaSet va pod'lar o'chadi, qayta apply hammasini yangidan yaratadi"
+      - "ReplicaSet va pod'lar egasiz qolib ishlaydi, yangi Deployment ularni qayta egallaydi"
+      - "Pod'lar qoladi, ReplicaSet o'chadi, yangi Deployment pod'larni bevosita boshqaradi"
+      - "ReplicaSet qoladi, lekin yangi Deployment yonida ikkinchi pod to'plamini yaratadi"
     answer: 1
     explain: "Orphan rejimida garbage collector dependent'larning owner reference'ini olib tashlaydi, o'zini o'chirmaydi. Adoption selector'ga mos egasiz obyektni controller o'ziga oladi; real klasterda pod'larning yaratilgan vaqti va nomlari o'zgarmadi. Faqat pod'lar qolib ReplicaSet o'chadigan rejim yo'q."
   - q: "ReplicaSet controller `replicas: 5` uchun 5 ta pod yaratish so'rovini yubordi, lekin informer keshi hali ularni ko'rmaydi. Keyingi sync keshdan 0 pod o'qiydi. Expectations bo'lmasa nima bo'lardi?"
     options:
-      - "Controller yana 5 ta pod yaratardi va kesh yetib kelgach 10 ta pod bo'lardi"
-      - "Hech narsa: API server dublikatni rad etadi"
-      - "Controller to'xtab qolardi"
-      - "Pod'lar o'chirilardi"
+      - "Controller yana 5 ta pod yaratardi va kesh yetib kelgach 10 ta bo'lardi"
+      - "Hech narsa: API server bir xil so'rovni dublikat deb rad etardi"
+      - "Controller bo'sh keshni ko'rib, xato bilan butunlay to'xtab qolardi"
+      - "Yangi 5 ta pod darhol ortiqcha deb hisoblanib, o'chirib tashlanardi"
     answer: 0
     explain: "Kesh API'dan biroz orqada (eventual consistency). Expectations controller o'zi yaratgan, lekin hali keshda ko'rinmagan pod'larni hisoblaydi va ular ko'ringuncha (yoki 5 daqiqalik timeout o'tguncha) shu ReplicaSet'ni sync qilmaydi. Pod nomlari `generateName` bilan tasodifiy, shuning uchun server dublikatni rad etmaydi."
   - q: "`kubectl delete deployment web --cascade=foreground` paytida Deployment va ReplicaSet `deletionTimestamp` va `foregroundDeletion` finalizer bilan turibdi, pod'lar hali to'xtayapti. Bu nimani anglatadi?"
     options:
-      - "Deployment qotib qoldi va uni qo'lda o'chirish kerak"
-      - "Finalizer owner'ni API'dan olib tashlashni dependent'lar (`blockOwnerDeletion: true`) o'chguncha to'xtatib turibdi; pod'lar to'liq to'xtagach ReplicaSet, keyin Deployment yo'qoladi"
-      - "Finalizer pod'larni o'chirishdan saqlayapti"
-      - "Foreground rejimida owner dependent'lardan oldin darhol yo'qoladi"
+      - "Deployment qotib qoldi: finalizer'ni qo'lda olib tashlab, uni o'chirish kerak"
+      - "Finalizer dependent'lar o'chguncha owner'larni API'da ushlab turibdi"
+      - "Finalizer pod'larni o'chirishdan himoyalab turibdi, shuning uchun ular hali tirik"
+      - "Foreground rejimida owner darhol yo'qoladi, bu yerda esa o'chirish buyrug'i bajarilmagan"
     answer: 1
     explain: "Foreground'da owner 'o'chirilmoqda' holatiga o'tadi, garbage collector avval dependent'larni o'chiradi, keyin owner'dan finalizer'ni olib tashlaydi. Background rejimi aksincha: owner darhol yo'qoladi, dependent'lar ortidan tozalanadi. Qotib qolish emas, kutish ataylab."
 task:
@@ -177,7 +177,7 @@ Hujjatlar controller'ni "klaster holatini kuzatadigan va kerak bo'lsa o'zgartiri
 
 Controller har safar API'dan o'qisa, yuk katta bo'lardi. Shuning uchun client-go kutubxonasi informer beradi (sample-controller hujjati komponentlarni shunday sanaydi):
 
-- **Reflector** bir turdagi obyektlar ro'yxatini `list` bilan oladi va `watch` bilan o'zgarishlar oqimini ochadi (46-darsda list-then-watch). Watch uzilsa yoki `410 Gone` bo'lsa, qayta `list` qiladi.
+- **Reflector** bir turdagi obyektlar ro'yxatini `list` bilan oladi va `watch` bilan o'zgarishlar oqimini ochadi (46-darsda list-then-watch). Watch uzilsa, uni oxirgi ko'rgan `resourceVersion` dan davom ettiradi; bu versiya tarixdan o'chgan bo'lsa (`410 Gone`), qayta `list` qiladi.
 - Olingan o'zgarishlar **DeltaFIFO** navbatiga tushadi.
 - **Informer** uni navbatdan oladi, obyektni **indexer**ga (xotiradagi `namespace/name` bo'yicha kesh, kerak bo'lsa label kabi qo'shimcha indekslar bilan) yozadi va controller'ning **event handler**larini chaqiradi (`OnAdd`, `OnUpdate`, `OnDelete`).
 
@@ -282,7 +282,7 @@ ops.table([
  level, hamma yo'qoldi, resync bor  | 0              | 3
 ```
 
-Edge-triggered controller bitta voqeani o'tkazib yubordi va 2 pod bilan qoldi: hech narsa uni tuzatmaydi. Level-triggered controller esa keyingi voqea (yoki resync) kelishi bilanoq to'g'ri songa qaytdi. Hamma voqea yo'qolganda (oxirgi qator) voqealardan keyin pod 0 ta, resync esa uni 3 ga qaytardi: bunday holatni faqat resync yoki qayta `list` qutqaradi. Shu sababli Reflector uzilgandan keyin doim qayta `list` qiladi.
+Edge-triggered controller bitta voqeani o'tkazib yubordi va 2 pod bilan qoldi: hech narsa uni tuzatmaydi. Level-triggered controller esa keyingi voqea (yoki resync) kelishi bilanoq to'g'ri songa qaytdi. Hamma voqea yo'qolganda (oxirgi qator) voqealardan keyin pod 0 ta, resync esa uni 3 ga qaytardi: bunday holatni faqat resync yoki qayta `list` qutqaradi. Shu sababli Reflector uzilgan watch'ni oxirgi `resourceVersion` dan davom ettira olmasa, qayta `list` qiladi.
 
 ### Voqealar oqimi va workqueue
 

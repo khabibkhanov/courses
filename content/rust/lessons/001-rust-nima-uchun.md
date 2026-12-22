@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Jamoangizning servisi 2021 edition'da yozilgan, u foydalanadigan tashqi kutubxona esa 2018 edition'da. Joriy kompilyator (Rust 1.100.1) bilan nima bo'ladi?"
     options:
-      - "Kompilyatsiya xato beradi: bir loyihada faqat bitta edition ishlatiladi"
-      - "Ikkala crate ham kompilyatsiya bo'ladi va bir-biri bilan bog'lanadi: edition har bir crate uchun alohida tanlanadi"
+      - "Kompilyatsiya xato beradi: bitta build'da bitta edition bo'lishi shart"
+      - "Ikkalasi kompilyatsiya bo'lib bog'lanadi: edition har crate uchun alohida"
       - "Kutubxonani avval 2021 edition'ga o'tkazish shart, aks holda linker rad etadi"
-      - "Kompilyator ikkala crate'ni ham 2018 edition qoidalari bilan kompilyatsiya qiladi"
+      - "Kompilyator ikkala crate'ni ham eskisi, ya'ni 2018 qoidalarida o'qiydi"
     answer: 1
     explain: "Har bir crate edition'ni o'z Cargo.toml faylida tanlaydi va kompilyator ularni alohida parse qiladi. Edition'lar faqat kodning dastlabki tahliliga ta'sir qiladi, shuning uchun turli edition'dagi crate'lar bemalol birga ishlaydi. Boshqa variantlar edition'lar ekotizimni bo'ladi degan noto'g'ri tasavvurga tayanadi."
   - q: "Rust 1.100.0 2026-11-12 da (Payshanba) chiqqan. Olti haftalik jadvalga ko'ra keyingi minor release (1.101.0) qachon chiqadi?"
@@ -27,45 +27,45 @@ quiz:
       - "2026-12-24"
       - "2027-02-18, chunki edition'lar orasida release'lar siyrak bo'ladi"
     answer: 2
-    explain: "Olti hafta 42 kun: 2026-11-12 dan 42 kun keyin 2026-12-24, ya'ni yana Payshanba. Birinchi variant to'rt hafta, uchinchisi sakkiz hafta, oxirgisi esa noto'g'ri: edition'lar release jadvalini o'zgartirmaydi, ular odatdagi olti haftalik jarayonning bir qismi sifatida chiqadi."
+    explain: "Olti hafta 42 kun: 2026-11-12 dan 42 kun keyin 2026-12-24, ya'ni yana Payshanba. 2026-12-10 to'rt haftalik, 2027-01-07 esa sakkiz haftalik oraliqqa to'g'ri keladi. 2027-02-18 haqidagi izoh ham noto'g'ri: edition'lar release jadvalini o'zgartirmaydi, ular odatdagi olti haftalik jarayonning bir qismi sifatida chiqadi."
   - q: "Quyidagi gap: 'let gen = 3;' Rust 2021 edition'da kompilyatsiya bo'ladi, Rust 2024 da esa yo'q. Bu nimani ko'rsatadi?"
     options:
-      - "Kompilyator 1.85 dan keyin orqaga mosligini buzgan"
-      - "Edition'da yangi kalit so'z ajratilishi mumkin: eski kod eski edition'da ishlayveradi, yangisiga o'tish esa ixtiyoriy va cargo fix yordam beradi"
-      - "gen so'zi barcha edition'larda xato, 2021 faqat ogohlantirishni o'tkazib yuboradi"
-      - "Bu faqat rustc'ga xos, cargo build bilan ikkalasi ham ishlaydi"
+      - "Kompilyator 1.85 dan boshlab hamma edition'larda orqaga moslikni buzgan"
+      - "Yangi kalit so'z edition bilan ajratiladi, eski edition'dagi kod ishlayveradi"
+      - "gen barcha edition'larda xato, 2021 esa uni shunchaki ogohlantirishsiz o'tkazadi"
+      - "Bu faqat to'g'ridan-to'g'ri rustc'ga xos, cargo build ikkalasini ham quradi"
     answer: 1
     explain: "gen 2024 edition'da kelajak uchun zaxiralangan kalit so'z. Aynan shunday buzuvchi o'zgarishlar edition chegarasida to'planadi: kod o'z edition'ida o'zgarishsiz kompilyatsiya bo'laveradi, o'tish esa loyiha tomonidan tanlanadi. Cargo ham xuddi shu edition'ni Cargo.toml dan o'qiydi, shuning uchun ikkala yo'lda natija bir xil."
   - q: "Rust 1.100.0 chiqqandan keyin 1.100.1 chiqdi (hujjatlarda 2026-11-27). Bu nimani bildiradi?"
     options:
-      - "Yangi edition: 2024 dan keyingi 2027 ning dastlabki varianti"
-      - "Beta kanalning ikkinchi nusxasi, stable emas"
-      - "Stable'dagi regressiyani tuzatuvchi point release: yangi imkoniyat qo'shmaydi"
-      - "Faqat Windows uchun yangilanish"
+      - "Bu yangi edition: 2024 dan keyin keladigan 2027 ning dastlabki varianti"
+      - "Bu beta kanaldagi ikkinchi nusxa, u hali stable deb hisoblanmaydi"
+      - "Stable'dagi xatoni tuzatuvchi point release: yangi imkoniyat yo'q"
+      - "Bu faqat Windows platformasidagi toolchain uchun chiqarilgan yangilanish"
     answer: 2
     explain: "1.100.1 kabi uchinchi raqam o'zgargan release'lar point release: ular stable'ga kirib qolgan xatoni tuzatadi. Release notes'ga ko'ra 1.100.1 iteratorlar bilan bog'liq regressiyani tuzatgan. Yangi til imkoniyatlari faqat olti haftalik minor release'larda keladi."
   - q: "Quyidagi kod nima uchun kompilyatsiya bo'lmaydi? let archived = route; println!(\"{}\", route.len());"
     options:
-      - "route o'zgaruvchisi mut emas, shuning uchun uni nusxalab bo'lmaydi"
-      - "Rust bir qiymatga bir vaqtda ikkita nom berishni taqiqlaydi"
-      - "len() metodi Vec uchun mavjud emas"
-      - "Vec qiymati archived'ga ko'chirilgan (move), route endi yaroqsiz va kompilyator undan foydalanishga yo'l qo'ymaydi"
+      - "route o'zgaruvchisi mut emas, shuning uchun uni boshqa nomga berib bo'lmaydi"
+      - "Rust bir Vec qiymatiga bir scope ichida ikkita nom berishni umuman taqiqlaydi"
+      - "len() metodi Vec uchun mavjud emas, u faqat slice va String tiplarida bor"
+      - "Vec qiymati archived'ga ko'chdi (move), shuning uchun route endi yaroqsiz"
     answer: 3
     explain: "Vec heap'dagi ma'lumotga egalik qiladi. Tayinlashda egalik ko'chadi va eski nom ishlatib bo'lmaydi: bu xato E0382 sifatida kompilyatsiya vaqtida tutiladi, runtime'da emas. mut bilan bog'liq emas, len() esa mavjud. Egalik 10-darsda batafsil o'rganiladi."
   - q: "'Rust xavfsiz' degan gap qaysi aniq ma'noda to'g'ri?"
     options:
-      - "Xavfsiz (safe) Rust'da kompilyator xotira xatolarining katta sinfini (use-after-free, data race) dastur ishga tushishidan oldin rad etadi; mantiqiy xatolar va unsafe kod bundan tashqarida"
-      - "Rust dasturlarida hech qachon xato bo'lmaydi va panic ro'y bermaydi"
-      - "Rust runtime'da har bir xotira kirishini tekshiradigan garbage collector ishlatadi"
-      - "Rust faqat tarmoq xavfsizligini (TLS, autentifikatsiya) kafolatlaydi"
+      - "Safe kodda use-after-free va data race kompilyatsiyada rad etiladi"
+      - "Rust dasturlarida mantiqiy xato ham, runtime'dagi panic ham umuman ro'y bermaydi"
+      - "Rust'da runtime garbage collector har bir xotira kirishini tekshirib, xatoni to'sadi"
+      - "Rust tarmoq xavfsizligini, ya'ni TLS va autentifikatsiya to'g'riligini kafolatlaydi"
     answer: 0
     explain: "Kafolat aniq doirada: safe Rust'da xotira va thread xavfsizligi buzilishlari kompilyatsiya vaqtida tutiladi. Mantiqiy xato (noto'g'ri formula) yoki panic bunga kirmaydi, unsafe blok esa mas'uliyatni dasturchiga qaytaradi. Rust'da GC yo'q: tekshiruv kompilyatsiya vaqtida bajariladi, shu sabab runtime xarajati ham yo'q."
   - q: "Rust 2015 edition'da yozilgan va Cargo.toml'ida edition kaliti umuman yo'q crate haqida qaysi gap to'g'ri?"
     options:
-      - "Cargo uni avtomatik eng yangi edition bilan kompilyatsiya qiladi"
-      - "Cargo kompilyatsiyadan bosh tortadi va xato beradi"
-      - "Kalit bo'lmasa edition 2015 deb olinadi (orqaga moslik uchun); cargo new esa yangi loyihaga eng yangi edition'ni yozib qo'yadi"
-      - "Edition kompilyator versiyasidan olinadi"
+      - "Cargo uni o'rnatilgan kompilyator qo'llaydigan eng yangi edition bilan quradi"
+      - "Cargo kompilyatsiyadan bosh tortadi: edition kalitisiz manifest yaroqsiz"
+      - "Edition 2015 deb olinadi, cargo new esa eng yangisini yozadi"
+      - "Edition o'rnatilgan kompilyator versiyasiga qarab avtomatik tanlab olinadi"
     answer: 2
     explain: "Rust Book Appendix E'ga ko'ra kalit bo'lmasa 2015 ishlatiladi: bu eski loyihalar buzilmasligi uchun. cargo new esa eng yangi stable edition'ni yozadi. Edition kompilyator versiyasidan emas, aynan manifest'dan olinadi."
 task:

@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "T(n) = 4T(n/2) + n rekurrenti uchun Master teoremasi bo'yicha natija qanday?"
     options:
-      - "Theta(n log n), chunki bo'linish ikkiga"
-      - "Theta(n), chunki f(n) = n"
-      - "Theta(n^2): n^(log2 4) = n^2 va f(n) = n undan polinomial kichik (1-holat)"
-      - "Theta(n^2 log n)"
+      - "Theta(n log n): masala ikkiga bo'linadi va har darajada ish n"
+      - "Theta(n): f(n) = n rekursiyadan tashqaridagi ish hukmron"
+      - "Theta(n^2): barg ishi n^2, f(n) = n undan polinomial kichik"
+      - "Theta(n^2 log n): barg ishi n^2 va daraxtda log n ta daraja bor"
     answer: 2
     explain: "a = 4, b = 2, shuning uchun n^(log_b a) = n^2. f(n) = n = O(n^(2 - 1)), ya'ni f barg ishidan polinomial kichik: 1-holat, T(n) = Theta(n^2). Daraxtda har keyingi satr ishi ikki baravar ko'payadi (n, 2n, 4n, ...), shuning uchun eng pastki satr (barglar) hukmron. n^2 log n faqat f(n) = n^2 bo'lganda chiqardi, n log n esa a = 2 bo'lganda."
   - q: "T(n) = 2T(n/2) + n^2 rekurrentining yechimi?"
     options:
-      - "Theta(n^2): f(n) = n^2 barg ishi n dan polinomial katta, regulyarlik sharti bajariladi (3-holat)"
-      - "Theta(n^2 log n)"
-      - "Theta(n log n)"
-      - "Theta(n^3)"
+      - "Theta(n^2): f(n) = n^2 barg ishidan polinomial katta (3-holat)"
+      - "Theta(n^2 log n): har darajada n^2 ish va log n daraja bor"
+      - "Theta(n log n): masala ikkiga bo'linib, ikki marta chaqiriladi"
+      - "Theta(n^3): n^2 ish n ta barg soniga ko'paytiriladi"
     answer: 0
     explain: "n^(log2 2) = n va f(n) = n^2 = Omega(n^(1 + 1)). Regulyarlik: 2 * (n/2)^2 = n^2 / 2 <= (1/2) * n^2, c = 1/2 < 1. Demak ildiz ishi hukmron: T(n) = Theta(n^2). Daraxtda satr ishlari n^2, n^2/2, n^2/4, ...: geometrik kamayuvchi qator, yig'indisi 2n^2 dan oshmaydi."
   - q: "T(n) = T(n-1) + n rekurrenti uchun nima to'g'ri?"
     options:
-      - "Master teoremasi bilan Theta(n log n)"
-      - "Theta(n), chunki har qadamda hajm bittaga kamayadi"
-      - "Theta(2^n), chunki rekursiya"
-      - "Master teoremasi qo'llanmaydi (hajm n/b ga emas, n - 1 ga kamayadi); ochib chiqsak n + (n-1) + ... + 1 = n(n+1)/2 = Theta(n^2)"
+      - "Master teoremasi bilan Theta(n log n): a = 1, har qadamda n ta ish"
+      - "Theta(n): har qadamda hajm bittaga kamayadi, demak n ta qadam bor"
+      - "Theta(2^n): rekursiya har qadamda chaqiruvlar sonini ikkilantiradi"
+      - "Master teoremasi qo'llanmaydi; ochib chiqsak n(n+1)/2 = Theta(n^2)"
     answer: 3
     explain: "Master teoremasi T(n) = aT(n/b) + f(n) shakli uchun, bu yerda muammo n/b ga emas, n - 1 ga kamayadi. Rekurrentni ketma-ket ochish yig'indi beradi: n + (n-1) + ... + 1 = n(n+1)/2. Chiziqli deyish har qadamdagi n ishini unutadi, eksponensial esa bitta chaqiruvdan bitta chaqiruv chiqishini hisobga olmaydi."
   - q: "Naive fib(n) chaqiruvlar soni n = 30 da 2 692 537, n = 40 da 331 160 281 bo'ldi (nisbat 123). Nega?"
     options:
-      - "Chaqiruvlar soni n^2 kabi o'sadi: 40^2 / 30^2 = 1.78"
-      - "Chaqiruvlar soni har n ga ikki baravar oshadi: 2^10 = 1024 bo'lardi"
-      - "Chaqiruvlar soni har qadamda oltin kesim phi = 1.618 ga ko'payadi: phi^10 = 123"
-      - "Ko'p chaqiruvlar keshdan olinadi, shuning uchun o'sish sekinlashadi"
+      - "Chaqiruvlar soni n^2 kabi o'sadi, nisbat esa 40^2 / 30^2 bo'ladi"
+      - "Har n da chaqiruvlar soni ikkilanadi, nisbat esa 2^10 = 1024 bo'ladi"
+      - "Har n da chaqiruvlar phi = 1.618 ga ko'payadi: phi^10 = 123"
+      - "Chaqiruvlarning ko'pi keshdan olinadi, shuning uchun o'sish sekinlashadi"
     answer: 2
     explain: "C(n) = C(n-1) + C(n-2) + 1: Fibonacci qoidasi, yechimi phi^n ga mutanosib. 10 qadamda phi^10 = 122.99, ya'ni 123 ga yaqin. Ikki baravar o'sish 1024 beradi, kvadratik o'sish 1.78. Oddiy rekursiyada kesh yo'q (memoization 66-darsda), shuning uchun o'sish sekinlashmaydi."
   - q: "Talaba T(n) = 2T(n/2) + n uchun T(n) <= cn deb faraz qildi: T(n) <= 2c(n/2) + n = (c + 1)n = O(n), demak T(n) = O(n). Xato qayerda?"
     options:
-      - "Xato yo'q: yechim chiziqli"
-      - "Faqat asos holat T(1) tekshirilmagan, induksiya qadami to'g'ri"
-      - "n/2 butun bo'lmasligi mumkin, shuning uchun isbot yaroqsiz"
-      - "Faraz qilingan T(m) <= cm shaklini T(n) uchun ham aynan shu shaklda (cn dan oshmaydigan qilib) isbotlash kerak edi; (c + 1)n > cn, induksiya yopilmadi"
+      - "Xato yo'q: (c + 1)n ham O(n), demak yechim chindan ham chiziqli"
+      - "Faqat asos holat T(1) tekshirilmagan, induksiya qadamining o'zi to'g'ri"
+      - "n/2 butun son bo'lmasligi mumkin, shuning uchun isbot yaroqsiz bo'ladi"
+      - "Aynan T(n) <= cn chiqishi kerak edi, (c + 1)n > cn: induksiya yopilmadi"
     answer: 3
     explain: "Induksiyada isbotlanayotgan tengsizlikning aniq o'zi (T(n) <= cn) kelib chiqishi shart. (c + 1)n ni O(n) deb 'yutish' mumkin emas: har qadamda yana +n qo'shiladi va u yig'ilib ketadi. Haqiqiy javob Theta(n log n), ya'ni T(n) <= cn log n shaklidagi taxmin yopiladi. Butun bo'lmaslik masalasi asimptotikaga ta'sir qilmaydi."
   - q: "T(n) = 2T(n/2) + n log n rekurrenti uchun Master teoremasi (CLRS 4-nashr shakli) nimani beradi?"

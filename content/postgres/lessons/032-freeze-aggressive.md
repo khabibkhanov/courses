@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Jadvalning age(relfrozenxid) qiymati vacuum_freeze_table_age (default 150 million) ga yetdi, lekin hali autovacuum_freeze_max_age (200 million) ga yetmagan. Navbatdagi VACUUM nima qiladi?"
     options:
-      - "Aggressive rejimda ishlaydi: hali all-frozen bo'lmagan hamma sahifani, shu jumladan all-visible sahifalarni ham ko'radi va relfrozenxid ni oldinga suradi"
-      - "Hech narsa o'zgarmaydi: aggressive faqat autovacuum_freeze_max_age'da boshlanadi"
-      - "Failsafe rejimiga o'tadi"
-      - "Jadvalni qayta yozadi (VACUUM FULL kabi)"
+      - "Aggressive bo'ladi: all-frozen bo'lmagan hamma sahifalarni ko'rib chiqadi"
+      - "Odatdagidek ishlaydi: aggressive rejim 200 millionda boshlanadi"
+      - "Failsafe rejimiga o'tib, index tozalash va cost delay'ni o'chiradi"
+      - "VACUUM FULL kabi jadvalni yangi faylga to'liq qayta yozib chiqadi"
     answer: 0
     explain: "vacuum_freeze_table_age VACUUM qachon aggressive bo'lishini belgilaydi. Shuning uchun u autovacuum_freeze_max_age dan kichik (samarali chegara uning 95% idan oshmaydi): shunda majburiy anti-wraparound autovacuum'dan oldin oddiy vacuum o'z ishini qilish imkoniga ega. Failsafe 1.6 milliard yoshda boshlanadi, jadvalni qayta yozish esa VACUUM FULL/REPACK ishi."
   - q: "VACUUM (FREEZE) dan keyin pageinspect'da tuple'ning t_xmin ustuni qanday ko'rinadi?"
     options:
-      - "2 (FrozenTransactionId)"
-      - "NULL"
-      - "Avvalgi xid o'z holicha qoladi; frozen ekani infomask'dagi HEAP_XMIN_FROZEN bayrog'idan bilinadi"
-      - "0"
+      - "2, ya'ni FrozenTransactionId qiymati"
+      - "`NULL`, chunki xid endi kerak emas"
+      - "Freeze'dan oldingi asl xid o'zgarmaydi"
+      - "0, ya'ni InvalidTransactionId"
     answer: 2
     explain: "9.4 dan beri freeze xmin'ni almashtirmaydi, faqat infomask bitlarini o'rnatadi; asl xmin tahlil uchun saqlanadi. xmin = 2 faqat 9.4 dan oldingi versiyadan pg_upgrade qilingan bazalarda uchraydi. Laboratoriyada min t_xmin freeze'dan oldin ham keyin ham 665."
   - q: "Oddiy (non-aggressive) VACUUM tugadi, lekin relfrozenxid o'zgarmadi. Bu qanday bo'lishi mumkin?"
     options:
-      - "VACUUM xato qilgan"
-      - "VACUUM visibility map bo'yicha all-visible sahifalarni o'tkazib yubordi, ularda eski xid qolgan bo'lishi mumkin; relfrozenxid faqat xid saqlashi mumkin bo'lgan har bir sahifa ko'rilgandagina suriladi"
-      - "relfrozenxid faqat autovacuum bilan yangilanadi"
-      - "relfrozenxid faqat pg_upgrade'dan keyin o'zgaradi"
+      - "VACUUM oxirida xatoga uchragan: muvaffaqiyatli tugagan VACUUM relfrozenxid'ni albatta suradi"
+      - "all-visible sahifalar o'tkazib yuborilgan, ularda eski unfrozen xid qolgan bo'lishi mumkin"
+      - "relfrozenxid qiymatini autovacuum yangilaydi, qo'lda chaqirilgan VACUUM unga tegmaydi"
+      - "relfrozenxid jadval yaratilganda o'rnatiladi va keyin faqat pg_upgrade paytida o'zgaradi"
     answer: 1
     explain: "Hujjat: relfrozenxid faqat unfrozen xid bo'lishi mumkin bo'lgan har bir sahifa skanerlangandagina oldinga suriladi. Oddiy VACUUM all-visible sahifalarni o'tkazadi, shuning uchun u relfrozenxid'ni ko'pincha surmaydi; buni aggressive vacuum (yoki FREEZE) qiladi."
   - q: "VACUUM failsafe rejimiga o'tganda nimalar o'chadi?"
     options:
-      - "Faqat logga yozish"
-      - "Faqat cost-based delay"
-      - "Faqat truncate"
-      - "Indekslarni tozalash (index vacuum va cleanup), jadvalni truncate qilish va cost-based delay o'chadi, buffer access strategy ham qo'llanmaydi: vacuum butun shared_buffers'dan foydalanadi"
+      - "Logga yozish: progress va xabarlar o'chadi, qolgan bosqichlar avvalgidek"
+      - "Cost-based delay'ning o'zi: indekslar va truncate avvalgidek bajariladi"
+      - "Truncate va freeze: vacuum faqat dead tuple'larni tezda tozalab chiqadi"
+      - "Index tozalash, truncate, cost delay va buffer access strategy o'chadi"
     answer: 3
     explain: "Failsafe 'oxirgi chora': relfrozenxid yoki relminmxid vacuum_failsafe_age (default 1.6 milliard) dan o'tganda vacuum faqat zarur ishni (freeze) qoldiradi va tezlikni cheklovchi hamma narsani olib tashlaydi. Tekshiruv VACUUM boshida, har 4 GB heap skanida va indekslarni tozalashdan oldin bajariladi."
   - q: "Katta jadvalda (100 000 sahifa) oddiy VACUUM ba'zan all-visible sahifalarni ham o'qiydi va ularni freeze qiladi, garchi aggressive emas. Bu qanday mexanizm va u har jadvalda ishlaydimi?"
     options:
-      - "Eager scanning: vacuum_max_eager_freeze_failure_rate (default 0.03) chegarasigacha all-visible sahifalarni oldindan freeze qiladi; kichik jadvallarda, aggressive vacuum'da va freeze qilinadigan eski xid yo'q jadvallarda ishlamaydi"
-      - "Eager scanning hamma jadvalda doim ishlaydi va o'chirib bo'lmaydi"
-      - "Bu autovacuum_naptime ning xususiyati"
-      - "Bu faqat VACUUM FULL'da bo'ladi"
+      - "Eager scanning: cheklangan tarzda oldindan freeze qiladi, har jadvalda emas"
+      - "Eager scanning: har bir jadvalda doim ishlaydi va uni o'chirib qo'yib bo'lmaydi"
+      - "autovacuum_naptime xususiyati: tanaffuslarda worker qo'shimcha sahifa o'qiydi"
+      - "Bu VACUUM FULL mexanizmi: oddiy VACUUM ba'zan uning rejimiga o'tib ishlaydi"
     answer: 0
     explain: "Eager scanning aggressive vacuum'ning yukini oldindan tarqatadi. Kodga ko'ra u 8192 sahifadan kichik jadvallarda, aggressive vacuum'da va FreezeLimit'dan eski xid bo'lmaganda o'chiq; vacuum_max_eager_freeze_failure_rate = 0 uni butunlay o'chiradi."
   - q: "Log'da 'database must be vacuumed within 99985967 transactions' ogohlantirishi chiqdi. Qaysi qadam to'g'ri?"
     options:
-      - "VACUUM FULL ni butun bazada ishga tushirish: u hamma narsani tozalaydi"
-      - "Postmaster'ni to'xtatib single-user rejimida ishlash"
-      - "Avval eski prepared tranzaksiya, uzoq tranzaksiya va keraksiz replication slot'larni bartaraf etish, so'ng bazada oddiy VACUUM ishga tushirish (VACUUM FULL ham, VACUUM FREEZE ham emas)"
-      - "autovacuum_freeze_max_age ni kamaytirish va kutish"
+      - "Butun bazada VACUUM FULL ishga tushirish: u xid sarflamasdan hammasini freeze qiladi"
+      - "Postmaster'ni to'xtatib, single-user rejimida hamma jadvalni VACUUM FREEZE qilish"
+      - "Ufqni ushlayotgan tranzaksiya va slot'larni bartaraf etib, oddiy VACUUM qilish"
+      - "autovacuum_freeze_max_age qiymatini kamaytirib, autovacuum o'zi tugatishini kutish"
     answer: 2
     explain: "Hujjat tartibi: gorizontni qotirayotgan sabablarni olib tashlash va oddiy VACUUM. VACUUM FULL xid talab qiladi va muvaffaqiyatsiz bo'lishi mumkin, VACUUM FREEZE keragidan ko'p ish qiladi, single-user rejimi 19 hujjatida ko'p holda keraksiz va xavfliroq deb ataladi. Ogohlantirish 19 da 100 million qolganda chiqadi (avval 40 million)."
 task:

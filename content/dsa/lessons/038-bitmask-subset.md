@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "n = 32 elementli to'plam uchun `for (let mask = 0; mask < (1 << n); mask++)` sikli yozildi. Nima bo'ladi?"
     options:
-      - "2^32 ta mask ko'riladi"
-      - "Sikl umuman ishlamaydi: 1 << 32 manfiy son beradi"
-      - "Faqat 1 ta iteratsiya (mask = 0): siljish soni modul 32 olinadi, 1 << 32 === 1"
-      - "TypeError"
+      - "2^32 ta mask ko'riladi: sikl to'g'ri, lekin juda sekin ishlaydi"
+      - "Sikl umuman ishlamaydi: 1 << 32 manfiy son qaytaradi"
+      - "Faqat mask = 0 ko'riladi, chunki 1 << 32 === 1 bo'ladi"
+      - "RangeError tashlanadi: siljish soni 31 dan oshmasligi shart"
     answer: 2
     explain: "JavaScript'da siljish soni modul 32 olinadi, shuning uchun 1 << 32 === 1 va sikl faqat mask = 0 da ishlaydi. n = 31 da esa 1 << 31 manfiy (-2147483648) va sikl hech ishlamaydi. Katta n uchun `2 ** n` ishlating (2 ** n aniq, u siljish emas), lekin amalda 2^n holatni ko'rib chiqish n 25-30 gacha mumkin."
   - q: "mask = 0b1011 uchun submask'larni `sub = (sub - 1) & mask` bilan sanayapmiz. sub = 0b1000 dan keyingi qiymat nima?"
@@ -30,34 +30,34 @@ quiz:
     explain: "sub - 1 = 0b0111. mask bilan AND: 0b0111 & 0b1011 = 0b0011. Mask'da bo'lmagan bit (bit 2) tashlanadi, shuning uchun kelasi submask 0b0011. Bu usul submask'larni kamayish tartibida beradi: 1011, 1010, 1001, 1000, 0011, 0010, 0001, so'ng 0."
   - q: "n = 12 uchun 'har bir mask va uning har bir submask'i' juftliklari soni nechta?"
     options:
-      - "2^12 * 12 = 49 152"
-      - "3^12 = 531 441: har bir element uchta holatdan birida (mask'da yo'q, mask'da bor submask'da yo'q, ikkalasida ham bor)"
-      - "4^12 = 16 777 216"
-      - "2^12 = 4096"
+      - "2^12 * 12 = 49 152: har mask'da o'rtacha 12 ta submask bor"
+      - "3^12 = 531 441: har element uch holatning bittasida bo'ladi"
+      - "4^12 = 16 777 216: har mask uchun 2^12 ta submask mavjud"
+      - "2^12 = 4096: har bir submask faqat bitta mask'ga tegishli"
     answer: 1
     explain: "k ta biti o'rnatilgan mask'ning 2^k submask'i bor. Yig'indi sum_k C(n, k) * 2^k = (1 + 2)^n = 3^n. Ya'ni n = 12 da 531 441. Ikkita ichma-ich sikl (hamma mask uchun hamma sub) 4^n = 16 777 216 beradi: submask'ni (sub - 1) & mask bilan to'g'ridan-to'g'ri sanash 30 baravardan ko'p tejaydi."
   - q: "sum[mask] = sum[mask & (mask - 1)] + w[eng past o'rnatilgan bit indeksi] formulasi bilan jadvalni to'ldirishda mask'larni qaysi tartibda yurish kerak?"
     options:
-      - "Kamayish tartibida, 2^n - 1 dan 0 gacha"
-      - "Tartib muhim emas"
-      - "Faqat toq mask'lar"
-      - "O'sish tartibida, 0 dan: mask & (mask - 1) har doim mask'dan kichik, shuning uchun u oldin hisoblangan bo'ladi"
+      - "Kamayish tartibida: katta mask'lar kichiklarining qiymatini tayyorlaydi"
+      - "Istalgan tartibda: formula har bir mask'ni boshqalardan mustaqil hisoblaydi"
+      - "Avval toq mask'lar, keyin juftlari: juft mask'lar toqlariga tayanadi"
+      - "O'sish tartibida: mask & (mask - 1) mask'dan kichik va oldin hisoblanadi"
     answer: 3
     explain: "mask & (mask - 1) eng past o'rnatilgan bitni o'chiradi, natija mask'dan qat'iy kichik. O'sish tartibida yurilsa, kerakli qiymat jadvalda tayyor turadi. Kamayish tartibida u hali hisoblanmagan bo'ladi. Natijada har mask uchun O(1) ish va jami O(2^n), har safar n bitni aylanib chiqadigan O(n * 2^n) o'rniga."
   - q: "Gray kodi g(i) = i ^ (i >> 1). g(5) = 0b111 va g(6) = 0b101. Bu ikki ketma-ket qiymat qaysi bit bilan farq qiladi va 6 ning qaysi xossasi buni beradi?"
     options:
-      - "Bit 1; 6 = 0b110 ning eng past o'rnatilgan biti (bit 1) aynan o'zgargan bit"
-      - "Bit 0; 6 juft son"
-      - "Bit 2; 6 ning eng yuqori biti"
-      - "Bitta ham: ular teng"
+      - "Bit 1: u 6 = 0b110 ning eng past yoniq biti"
+      - "Bit 0: 6 juft son, shuning uchun eng quyi bit"
+      - "Bit 2: u 6 = 0b110 ning eng yuqori yoniq biti"
+      - "Hech qaysi bit: g(5) va g(6) o'zaro teng"
     answer: 0
     explain: "0b111 ^ 0b101 = 0b010, ya'ni bit 1. Umuman g(i) va g(i - 1) faqat i ning eng past o'rnatilgan biti o'rnidagi bit bilan farq qiladi (i = 6 = 0b110 uchun bit 1). Shuning uchun Gray tartibida yurganda har qadamda bitta element qo'shiladi yoki olinadi, subset yig'indisi O(1) da yangilanadi."
   - q: "40 ta ishchi va 12 ta ko'nikma bor, eng kam ishchi bilan hamma ko'nikmani yopish kerak. Qaysi yondashuv amaliy?"
     options:
-      - "Ishchilarning 2^40 ta subset'ini sanab chiqish"
-      - "Backtracking bilan 2^40 ta subset'ni ko'rish, kesishsiz"
-      - "Tasodifiy tanlash"
-      - "Ko'nikmalar maskasi bo'yicha DP: dp[mask] = mask'ni yopishga kerak eng kam ishchi, 2^12 holat va har holatda 40 ishchi"
+      - "Ishchilarning barcha 2^40 ta subset'ini sanab, eng kichik mosini tanlash"
+      - "Backtracking bilan ishchilarning 2^40 ta subset'ini kesishsiz aylanib chiqish"
+      - "Tasodifiy jamoalarni ko'p marta tanlab, eng kichigini aniq javob deb olish"
+      - "Ko'nikma maskasi bo'yicha DP: 2^12 holat, har birida 40 ta ishchini sinash"
     answer: 3
     explain: "2^40 = 1 099 511 627 776 holat, amaliy emas. Ammo ko'nikmalar 12 ta bo'lsa, ularning subset'lari 2^12 = 4096 ta: dp[mask | worker] = min(dp[mask] + 1) bilan 4096 * 40 amal yetadi. Bu bitmask DP (76-dars): maska ishchilar emas, 'ko'rib chiqilayotgan to'plam' holatini ifodalaydi. Mashqdagi usul esa 20 ishchigacha ishlaydi."
 task:

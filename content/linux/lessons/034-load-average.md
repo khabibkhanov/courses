@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "4 CPU'li mashinada 6 ta hog 100 soniya ishladi. 1 daqiqalik load average qaysi qiymatga intiladi va nega?"
     options:
-      - "4 ga: CPU soni load'ning yuqori chegarasi"
-      - "6 ga: har 5 soniyada nr_running + nr_uninterruptible olinadi, bu yerda 6; CPU soni chegara emas"
-      - "1.5 ga: load har doim CPU soniga bo'linadi"
-      - "100 ga: hog'lar 100 soniya ishlagani uchun"
+      - "4 ga: load CPU sonidan oshib keta olmaydi, ortig'i sanalmaydi"
+      - "6 ga: CPU kutayotganlar ham sanaladi, CPU soni chegara emas"
+      - "1.5 ga: kernel task sonini CPU soniga bo'lib hisoblaydi"
+      - "100 ga: hog ishlagan har soniya load'ga 1 qo'shadi"
     answer: 1
     explain: "Kernel navbatdagi va ishlayotgan task'larni birga sanaydi (calc_load, nr_active = nr_running + nr_uninterruptible). 6 hog bo'lsa nr_active = 6 va eksponensial o'rtacha 6 ga intiladi. O'lchovda 100 soniyadan keyin 1 daqiqalik qiymat 5.25 ga yetdi (2.00 dan boshlab), 5 va 15 daqiqalik sekinroq o'sdi. 1.5 faqat load'ni CPU soniga bo'lib talqin qilishdir, kernel'ning o'zi bunday bo'lmaydi."
   - q: "6 ta dd diskni kutib D holatida turibdi: mpstat %usr 0.1, %iowait 88-94, lekin load average 1.59 dan 3.74 gacha o'sdi. Nima uchun?"
     options:
-      - "dd CPU'ni yashirincha band qilgan"
-      - "iowait load'ga qo'shiladi, D holati esa qo'shilmaydi"
-      - "Load faqat I/O bilan bog'liq"
-      - "Linux load'ga uninterruptible sleep (D) holatidagi task'larni ham qo'shadi: nr_uninterruptible. 6 task D da bo'lsa load 6 ga intiladi"
+      - "`dd` CPU'ni yashirincha band qilgan, `mpstat` buni ko'rsatmaydi"
+      - "iowait load'ga qo'shiladi, D holatidagi task'lar esa qo'shilmaydi"
+      - "Load disk I/O so'rovlari sonidan hisoblanadi, task'lar sanalmaydi"
+      - "Linux load'ga D holatidagi task'larni ham qo'shib sanaydi"
     answer: 3
     explain: "calc_load nr_running + nr_uninterruptible ni sanaydi, shuning uchun disk kutayotgan task'lar ham load'ga kiradi. 40 soniyada 6 - (6 - 1.59) * e^(-40/60) = 3.7 chiqadi, o'lchov 3.74. CPU deyarli bo'sh edi: load CPU band emas, tizimga umumiy talab. Shuning uchun yuqori load'ni ko'rsangiz vmstat'dagi r (runnable) va b (D) ustunlarini ajrating."
   - q: "uptime 'load average: 8.0, 3.0, 2.0' (4 CPU) ko'rsatdi. Bu qanday vaziyat?"
     options:
-      - "Yuk yaqinda keskin oshgan: 1 daqiqalik qiymat 15 daqiqalikdan ancha yuqori"
-      - "Yuk uzoq vaqtdan beri barqaror"
-      - "Yuk kamayib bormoqda"
-      - "Uch raqam bir-biriga bog'liq emas, ularni solishtirib bo'lmaydi"
+      - "Yuk yaqinda keskin oshgan: 1 daqiqalik 15 daqiqalikdan baland"
+      - "Yuk uzoq vaqtdan beri barqaror: 8.0 asosiy, qolgani eski qoldiq"
+      - "Yuk kamayib bormoqda: 15 daqiqalikdan 1 daqiqalikka qarab o'qiladi"
+      - "Uch raqam turli manbadan olinadi, ularni o'zaro solishtirib bo'lmaydi"
     answer: 0
     explain: "Uchala raqam bir xil nr_active oqimining turli tezlikdagi (vaqt doimiysi 1, 5, 15 daqiqa) eksponensial o'rtachasi. 1 daqiqalik tez javob beradi, 15 daqiqalik sekin. 8 > 3 > 2 yaqinda o'sishni bildiradi; teskari tartib (2, 3, 8) yuk kamayayotganini."
   - q: "Laboratoriyada 6 ta CPU task 4 CPU'da ishlaganda 12 namunadan (bir vaqt doimiysi) keyin load 3.79 ga yetdi, 6 ga emas. Nega?"
     options:
-      - "Model xato hisoblaydi"
-      - "Load har doim CPU soniga yaqin to'xtaydi"
-      - "Eksponensial o'rtacha bir vaqt doimiysida maqsadning 63% iga yetadi: 6 * (1 - e^(-1)) = 3.79; to'liq 6 ga yetish uchun bir necha doimiy kerak"
-      - "Task'lar tugab qolgan"
+      - "Model xato: 6 task bo'lsa, load 12 namunada 6.0 ga teng bo'lishi shart"
+      - "Load CPU sonidan oshsa, kernel uni 4 ga yaqin qiymatda ushlab turadi"
+      - "Bir vaqt doimiysida o'rtacha maqsadning atigi 63% iga yetadi"
+      - "12 namuna davomida task'larning bir qismi tugab, o'rtacha 3.79 bo'lgan"
     answer: 2
     explain: "Boshlang'ich load 0, nr_active = 6, 12 namuna = bir vaqt doimiysi: 6 * (1 - e^(-1)) = 3.79 (jadvalda aynan shu). Real o'lchovda ham 1 daqiqalik qiymat 61 soniyada 4.53 edi: 2.00 dan 6 gacha masofaning atigi 63% i. Shuning uchun 1 daqiqalik load 'hozirgi' yukni emas, so'nggi daqiqaning o'rtachasini ko'rsatadi."
   - q: "6 ta hog 4 CPU'da ishlaganda /proc/pressure/cpu 'some' 50% atrofiga intildi (avg10 = 42.89, 20 soniyadan keyin). Nega 100% emas?"
     options:
-      - "PSI 'some' CPU'lar bo'yicha o'rtacha: min(nr_nonidle, nr_cpus) = 4 ta 'oqim' ichida kechikkan task soni 2, ya'ni 2 / 4 = 50%"
-      - "PSI faqat I/O bilan ishlaydi"
-      - "avg10 hali to'lmagan, oxir-oqibat 100% bo'ladi"
-      - "Hog'lardan ikkitasi ishlamagan"
+      - "4 ta CPU'da 6 task'dan 2 tasi kechikib qoladi: 2 / 4 = 50%"
+      - "PSI `cpu` fayli I/O kutishni ham qo'shib, ikkiga bo'ladi"
+      - "`avg10` hali to'lmagan, yetarli kutilsa 100% ga chiqadi"
+      - "Hog'larning yarmi ishlamagan, shuning uchun `some` 50%"
     answer: 0
     explain: "psi.c izohi: threads = min(nr_nonidle_tasks, nr_cpus), SOME = min(nr_delayed_tasks / threads, 1). 6 task, 4 CPU: kechikkan 2 ta, threads 4, SOME = 50%. total (mikrosekund) ham 20 soniyada 10.03 soniyaga o'sdi, ya'ni 50%. avg10 = 42.89 esa 50 * (1 - e^(-2)) = 43.2 ga mos: 20 soniya = ikki vaqt doimiysi."
   - q: "Bu mashinada mpstat 6 ta hog bilan '%steal 0.30' ko'rsatdi, %irq har doim 0.00. Qaysi gap to'g'ri?"
     options:
-      - "Steal faqat konteynerda bo'ladi"
-      - "Steal: vCPU ishlashga tayyor bo'lsa-da hypervisor uni boshqa ish uchun olgan vaqt; %irq=0 esa CONFIG_IRQ_TIME_ACCOUNTING o'rnatilmagani uchun: irq vaqti tick'da sinab olinganda boshqa joyga yoziladi"
-      - "Steal CPU'ning haddan tashqari qizishi"
-      - "Steal va irq bir narsa"
+      - "Steal faqat konteynerda chiqadi; `%irq` 0, chunki interrupt bo'lmagan"
+      - "Steal: hypervisor olgan vaqt; `%irq` 0, chunki u alohida o'lchanmaydi"
+      - "Steal CPU qizib sekinlashgan vaqt; `%irq` 0, chunki u `%sys` ga qo'shiladi"
+      - "Steal boshqa jarayonlar siqib olgan vaqt; `%irq` 0, chunki VM'da irq yo'q"
     answer: 1
     explain: "/proc/stat 8-ustun steal: VM'ning vCPU'si tayyor, lekin host unga fizik CPU bermagan vaqt. Bu mashinada config'da CONFIG_TICK_CPU_ACCOUNTING=y va IRQ_TIME_ACCOUNTING o'rnatilmagan: hisob tick (HZ=250) paytidagi holatga qarab yoziladi, hardirq vaqti alohida o'lchanmaydi. Shuning uchun hi/irq ustuni nol, softirq (si) esa tick shu paytda softirq'da bo'lsa yoziladi."
   - q: "Laboratoriyada B stsenariy: 8 task, har biri 10 ms CPU + 90 ms disk kutish. CPU band 0.208 (21%), load esa 5 dan oshdi. Amaliy xulosa?"
     options:
-      - "CPU yetishmayapti: yangi CPU qo'shish kerak"
-      - "Scheduler noto'g'ri ishlayapti"
-      - "Load yuqori, lekin sababi CPU emas: disk kutayotgan (D) task'lar load'ga kiradi, shuning uchun r va b, iowait va PSI'ni birga ko'rish kerak"
-      - "Load 5 dan oshsa kernel panic bo'ladi"
+      - "CPU yetishmayapti: load CPU sonidan pastga tushguncha yadro qo'shing"
+      - "Scheduler xato: 21% band CPU bilan load 1 dan oshmasligi kerak"
+      - "Sababi CPU emas, D holatidagi task'lar: `r`, `b`, iowait va PSI'ni ko'ring"
+      - "Load 5 dan oshgani tizim nosozligi: servisni qayta ishga tushiring"
     answer: 2
     explain: "Modelda har task vaqtining 90% ini disk kutishda o'tkazadi. Load har namunadagi tirik task sonini (ishlayotgan + navbatda + disk kutayotgan) sanaydi, shuning uchun 8 ga intiladi, CPU esa 21% band. Bu real o'lchovdagi dd (CPU 0.1%, load o'sdi) bilan bir xil naqsh. Qaror: avval yuk turini ajrating (r va b), keyin PSI cpu va io bilan tasdiqlang."
 task:

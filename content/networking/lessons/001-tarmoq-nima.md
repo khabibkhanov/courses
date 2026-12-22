@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ofisdagi 20 ta xodim bitta 100 Mbit/s Internet kanalidan foydalanadi. Har biri vaqtning ko'p qismida hech narsa yubormaydi, ba'zan qisqa muddatga 20 Mbit/s gacha yuklaydi. Nega packet switching bu holatda circuit switching'dan samaraliroq?"
     options:
-      - "Packet switching'da paketlar shifrlanadi, shuning uchun ular kamroq joy egallaydi"
-      - "Circuit switching'da har xodimga 5 Mbit/s doimiy ajratilsa, bo'sh turgan ulush boshqalarga berilmaydi; packet switching'da kanal sig'imi shu daqiqada yuborayotganlar orasida bo'linadi (statistical multiplexing)"
-      - "Circuit switching'da kanal faqat bitta xodimga beriladi, qolganlar navbat kutadi"
-      - "Packet switching'da router'lar paketlarni siqib yuboradi va kanal sig'imi oshadi"
+      - "Packet switching'da paketlar shifrlanadi, shuning uchun har biri kanalda kamroq joy egallaydi"
+      - "Packet switching'da band qilingan bo'sh ulush yo'q: sig'im shu daqiqada yuborayotganlarga bo'linadi"
+      - "Circuit switching'da butun kanal navbat bilan bitta xodimga beriladi, shuning uchun qolganlar uni kutib turadi"
+      - "Packet switching'da router'lar paketlarni yo'lda siqib yuboradi, shuning uchun kanalning haqiqiy sig'imi oshadi"
     answer: 1
-    explain: "Circuit switching resursni oldindan band qiladi: band qilingan ulush ishlatilmasa ham bo'sh turadi. Trafik portlovchi (bursty) bo'lsa, bir vaqtda faol bo'lganlar kam, shuning uchun umumiy kanalni statistik bo'lish ko'proq foydalanuvchiga xizmat qiladi. Narxi: hamma bir vaqtda yuklasa, navbat va yo'qolish paydo bo'ladi. Shifrlash va siqish packet switching'ning xususiyati emas; uchinchi variant circuit switching'ni noto'g'ri tasvirlaydi (u kanalni ulushlarga bo'ladi)."
+    explain: "Circuit switching resursni oldindan band qiladi: band qilingan ulush ishlatilmasa ham bo'sh turadi. Trafik portlovchi (bursty) bo'lsa, bir vaqtda faol bo'lganlar kam, shuning uchun umumiy kanalni statistik bo'lish ko'proq foydalanuvchiga xizmat qiladi. Narxi: hamma bir vaqtda yuklasa, navbat va yo'qolish paydo bo'ladi. Shifrlash va siqish packet switching'ning xususiyati emas; butun kanal navbat bilan bitta xodimga beriladi degan fikr circuit switching'ni noto'g'ri tasvirlaydi (u kanalni ulushlarga bo'ladi)."
   - q: "Router 10 Mbit/s link'dan 1500 baytli paketni qabul qilyapti. Paketning birinchi bayti kelgan zahoti uni keyingi link'ga uzatishni boshlay oladimi?"
     options:
-      - "Yo'q: oddiy router store-and-forward ishlaydi, paket to'liq qabul qilinmaguncha uni uzata olmaydi, shuning uchun har hop paketning uzatish vaqtini (1500 bayt uchun 10 Mbit/s da 1.2 ms) qo'shadi"
-      - "Ha: router baytlarni bevosita chiqishga uzatadi, shuning uchun paket o'lchami kechikishga ta'sir qilmaydi"
-      - "Ha, faqat paket UDP bo'lsa; TCP paketlari to'liq qabul qilinishi kerak"
-      - "Yo'q, chunki router har paketni diskka yozadi"
+      - "Yo'q: store-and-forward router paketni to'liq qabul qilib bo'lmaguncha keyingi link'ga uzatmaydi"
+      - "Ha: router har baytni kelishi bilan chiqishga uzatadi, shuning uchun paket o'lchami kechikishga ta'sir qilmaydi"
+      - "Ha, agar paket UDP bo'lsa: TCP segmentlari tartib saqlanishi uchun router'da to'liq yig'ilishi shart"
+      - "Yo'q, chunki router har bir paketni avval diskka yozib oladi va faqat keyin diskdan o'qib uzatadi"
     answer: 0
     explain: "Store-and-forward'da router avval butun paketni oladi (checksum va manzilni tekshirish uchun ham kerak), keyin uni chiqish link'ida uzatadi. Shuning uchun N hop'li yo'lda bitta paket N marta L/R uzatish vaqtini yig'adi. Cut-through switch'lar mavjud, lekin bu transport protokoliga bog'liq emas, disk esa umuman ishtirok etmaydi."
   - q: "Darsdagi simulyatsiyada 1 MB xabar 1472 baytli payload'lar bilan 827 ms da, 200 baytli payload'lar bilan esa 924 ms da yetib keldi. Kichik paketlarda vaqt nega oshdi?"
     options:
-      - "Kichik paketlar ko'proq yo'qoladi"
-      - "Router kichik paketlarni sekinroq qayta ishlaydi"
-      - "Propagation delay paket o'lchamiga bog'liq"
-      - "Har paketga 28 bayt UDP/IP header qo'shiladi: paket kichraygan sari header'lar ulushi oshadi va sekin link'da ko'proq bayt uzatiladi"
+      - "Kichik paketlar sekin link navbatida ko'proq yo'qoladi va ular qayta yuborilishi kerak bo'ladi"
+      - "Router kichik paketlarni sekinroq qayta ishlaydi, chunki har biri uchun alohida vaqt sarflanadi"
+      - "Kichik paketning propagation delay'i kattaroq, chunki bu kechikish paket o'lchamiga bog'liq"
+      - "Har paketga 28 bayt UDP/IP header qo'shiladi, mayda paketlarda bu ortiqcha yuk ulushi oshadi"
     answer: 3
     explain: "5000 ta paketning har biri 228 bayt bo'lib uzatiladi, ya'ni 1.14 MB: 14% ortiqcha bayt 10 Mbit/s link'da 110 ms atrofida qo'shimcha vaqt beradi. Simulyatsiyada yo'qolish yo'q, router qayta ishlash vaqti nolga teng, propagation esa faqat masofaga (link kechikishiga) bog'liq."
   - q: "Xuddi shu simulyatsiyada xabarni bitta 1 MB paket qilib yuborish (892 ms) 1472 baytli paketlardan (827 ms) sekinroq chiqdi. Asosiy sabab nima?"
     options:
-      - "Katta paket ikkinchi link'da navbatda kutib qoldi, chunki navbat to'lgan edi"
-      - "Bitta katta paket bilan pipelining yo'q: router butun 1 MB ni birinchi link'dan olmaguncha ikkinchisida uzatishni boshlay olmaydi; kichik paketlarda ikki link bir vaqtda ishlaydi"
-      - "Katta paket MTU'dan oshgani uchun fragmentatsiya qilindi"
-      - "Katta paketning checksum'ini hisoblash ko'p vaqt oldi"
+      - "Katta paket ikkinchi link oldidagi to'lgan navbatda boshqa paketlarni uzoq kutdi"
+      - "Pipelining yo'qoladi: router butun 1 MB ni olmaguncha keyingi link'ga uzata olmaydi"
+      - "Katta paket MTU'dan oshgani uchun fragmentatsiya qilindi va fragmentlarni qayta yig'ish vaqt oldi"
+      - "Katta paketning checksum'ini router va server hisoblashi kichik paketlarnikidan ancha uzoq davom etdi"
     answer: 1
     explain: "Store-and-forward'da yagona paket birinchi link'da 80 ms, ikkinchisida 800 ms uzatiladi va bu vaqtlar qo'shiladi. Paketlarga bo'linganda birinchi link keyingi paketni uzatayotganda ikkinchi link oldingisini uzatadi, shuning uchun yig'indiga faqat bitta kichik paketning tez link'dagi vaqti qo'shiladi. Simulyatsiyada fragmentatsiya va checksum vaqti modellashtirilmagan, navbat esa bo'sh edi."
   - q: "Uch host umumiy 1 Mbit/s chiqish link'iga jami 2 Mbit/s yuklama berganda nima bo'ldi va bu qaysi xususiyatning oqibati?"
     options:
-      - "Router yuboruvchilarga 'sekinroq' degan xabar yubordi va yo'qolish bo'lmadi"
-      - "Link avtomatik ravishda 2 Mbit/s ga kengaydi"
-      - "Router navbati to'ldi, kechikish 16 ms dan 115 ms gacha o'sdi, ortiqcha paketlar tashlandi: IP best-effort xizmat, yetkazishni kafolatlamaydi"
-      - "Server paketlarni rad etdi, chunki ular bir vaqtda keldi"
+      - "Router yuboruvchilarga 'sekinroq yuboring' degan xabar jo'natdi va paketlar yo'qolmadi: IP oqimni o'zi boshqaradi"
+      - "Link vaqtincha 2 Mbit/s ga moslashdi va hamma paket yetdi: IP sig'imni o'zi ajratadi"
+      - "Navbat to'ldi, kechikish 16 ms dan 115 ms gacha o'sdi va ortiqchasi tashlandi: IP best-effort xizmat"
+      - "Server bir vaqtda kelgan paketlarni rad etib, ularni qayta yuborishni so'radi: IP yetkazishni kafolatlaydi"
     answer: 2
     explain: "Kirish tezligi chiqish sig'imidan katta bo'lsa, ortiqcha paketlar navbatga tushadi (queuing delay), navbat to'lsa tashlanadi (packet loss). IP bu holatda hech kimga xabar bermaydi va qayta yubormaydi: yo'qolganini sezish va tezlikni pasaytirish transport qatlamining ishi (TCP, 44 va 49-darslar). Link sig'imi o'zgarmaydi, server esa yetib kelmagan paketni ko'rmaydi ham."
   - q: "Laboratoriyadagi simulyator bilan haqiqiy Linux tarmog'i orasidagi to'g'ri munosabat qaysi?"
     options:
-      - "Simulyator deterministik o'quv modeli: mexanizmlarni (navbat, store-and-forward, TCP holatlari) aniq ko'rsatadi, lekin undagi millisekundlar real tarmoq o'lchovi emas, real tafsilotlar alohida asboblar bilan ko'rsatiladi"
-      - "Simulyator brauzerdan haqiqiy paketlar yuboradi, shuning uchun natija real Internet tezligini ko'rsatadi"
-      - "Simulyator Linux kernel kodining WASM nusxasi, natijalari serverdagi bilan bir xil"
-      - "Simulyator tasodifiy: har ishga tushirishda boshqa natija beradi, shuning uchun uni faqat taxmin uchun ishlatish mumkin"
+      - "Deterministik o'quv modeli: mexanizmlarni aniq ko'rsatadi, lekin millisekundlari real o'lchov emas"
+      - "Brauzerdan haqiqiy paketlar yuboradigan vosita, shuning uchun natijasi real Internet tezligidir"
+      - "Linux kernel kodining WASM nusxasi, shuning uchun natijalari haqiqiy serverdagi bilan bir xil"
+      - "Tasodifiy model: seed bir xil bo'lsa ham har ishga tushirishda natija boshqacha chiqadi"
     answer: 0
     explain: "Brauzer kodi haqiqiy socket ochmaydi, simulyator esa o'zining hodisalar navbatida ishlaydi. Seed bir xil bo'lsa natija ham bir xil, shuning uchun mashqlar avtomatik tekshiriladi. Kernel'dagi pacing, TSO kabi ko'p tafsilot modellashtirilmagan: kurs ularni tcpdump, ss va boshqa asboblarning real chiqishi bilan alohida ko'rsatadi."
 task:

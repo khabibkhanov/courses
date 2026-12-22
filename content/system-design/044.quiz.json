@@ -21,10 +21,10 @@
     {
       "q": "Nima uchun replikalardagi hisoblagich qiymatlarini oddiy qo'shib birlashtirish noto'g'ri?",
       "options": [
-        "Qo'shish sekin",
-        "Qo'shish idempotent emas: bir holat ikki marta kelsa, ikki marta sanaladi",
-        "Qo'shish kommutativ emas",
-        "Qo'shish manfiy sonlarni qo'llab-quvvatlamaydi"
+        "Qo'shish katta to'plamlarda sekin ishlab, merge'ni to'xtatib qo'yadi",
+        "Qo'shish idempotent emas: holat qayta kelsa, yana sanaladi",
+        "Qo'shish kommutativ emas: replikalar tartibga qarab farqlanadi",
+        "Qo'shish assotsiativ emas: guruhlash tartibi natijani o'zgartiradi"
       ],
       "answer": 1,
       "why": "Gossip tarmog'ida bir holat bir necha marta kelishi mumkin. Max idempotent, qo'shish esa yo'q."
@@ -32,10 +32,10 @@
     {
       "q": "2P-Set'da \"moy\" elementi o'chirildi. Keyinroq foydalanuvchi uni qayta qo'shdi. Natija?",
       "options": [
-        "Element qaytadan paydo bo'ladi",
-        "Element o'chirilgan holda qoladi - 2P-Set'da tombstone'li elementni qayta qo'shib bo'lmaydi",
-        "Konflikt xatosi",
-        "Ikkita \"moy\" elementi paydo bo'ladi"
+        "Element qaytadan paydo bo'ladi, chunki yangi qo'shish vaqti keyinroq",
+        "Element o'chirilgan qoladi: tombstone'ni bekor qilib bo'lmaydi",
+        "Konflikt xatosi chiqadi va foydalanuvchi bittasini tanlashi kerak",
+        "Ikkita \"moy\" elementi paydo bo'ladi, har biri o'z tag'i bilan"
       ],
       "answer": 1,
       "why": "2P-Set remove-wins va o'chirilganlar to'plami faqat o'sadi. Qayta qo'shish uchun OR-Set kerak."
@@ -43,10 +43,10 @@
     {
       "q": "OR-Set: boshlang'ich {shina:a1}. R1 shinani o'chiradi (a1 tombstone), R2 bir vaqtda shinani qayta qo'shadi (tag c1). Merge natijasi?",
       "options": [
-        "Shina yo'q - o'chirish yutadi",
-        "Shina bor - R1 ning o'chirishi c1 tag'ini ko'rmagan, add-wins",
-        "Konflikt, foydalanuvchi tanlashi kerak",
-        "Natija qaysi replika birinchi sinxronlashga bog'liq"
+        "Shina yo'q: concurrent amallarda o'chirish ustun",
+        "Shina bor: R1 c1 tag'ini ko'rmagan (add-wins)",
+        "Konflikt: ikkala versiya foydalanuvchiga beriladi",
+        "Natija qaysi replika avval sinxronlaganiga bog'liq"
       ],
       "answer": 1,
       "why": "O'chirish faqat ko'rilgan tag'larni o'chiradi. Concurrent yangi qo'shish saqlanadi, va natija tartibga bog'liq emas."
@@ -54,10 +54,10 @@
     {
       "q": "Strong eventual consistency oddiy eventual consistency'dan nimasi bilan kuchliroq?",
       "options": [
-        "U linearizability beradi",
-        "Bir xil yangilanishlar to'plamini olgan replikalar tartibdan qat'i nazar darhol bir xil holatda bo'ladi, qo'shimcha konflikt hal qilish raundisiz",
-        "Replikatsiya sinxron bo'ladi",
-        "Partition paytida yozish taqiqlanadi"
+        "Yangilanishlar linearizable bo'ladi, ya'ni o'qish doim eng yangisini ko'radi",
+        "Bir xil yangilanishlarni olgan replikalar kelishuv raundisiz bir xil bo'ladi",
+        "Replikatsiya sinxron bo'lib, yozuv hamma replikaga yetgach tasdiqlanadi",
+        "Partition paytida yozish taqiqlanib, replikalar ajralib ketishiga yo'l qo'yilmaydi"
       ],
       "answer": 1,
       "why": "Oddiy eventual consistency faqat \"oxir-oqibat\" deydi va qanday birlashishni aytmaydi. SEC convergence'ni matematik kafolatlaydi."
@@ -65,10 +65,10 @@
     {
       "q": "Ikki replikada PN-Counter bilan ombor qoldig'i 1 dona. Ikkala replika bir vaqtda 1 donani sotadi. Birlashtirilgach natija?",
       "options": [
-        "0 - CRDT buni oldini oladi",
-        "-1: CRDT \"qiymat 0 dan past bo'lmasin\" invariantini ta'minlay olmaydi",
-        "Ikkinchi sotuv avtomatik bekor qilinadi",
-        "Konflikt xatosi"
+        "0: PN-Counter ortiqcha kamaytirishni merge'da bekor qiladi",
+        "-1: CRDT \"0 dan past bo'lmasin\" shartini saqlamaydi",
+        "0: merge ikki kamaytirishning max'ini olib, bittasini sanaydi",
+        "1: concurrent kamaytirishlar konflikt bo'lib, ikkalasi tashlanadi"
       ],
       "answer": 1,
       "why": "Global invariantlar koordinatsiya (consensus, linearizable tranzaksiya) yoki escrow talab qiladi."
@@ -82,10 +82,10 @@
     {
       "q": "Figma'ning multiplayer yondashuvi haqida qaysi gap to'g'ri?",
       "options": [
-        "Figma to'liq peer-to-peer CRDT ishlatadi",
-        "Markaziy server avtoritet; konflikt obyekt xususiyati darajasida LWW, tartib uchun fractional indexing",
-        "Figma 2PC ishlatadi",
-        "Figma barcha konfliktlarni foydalanuvchiga ko'rsatadi"
+        "To'liq peer-to-peer CRDT ishlatadi va markaziy server faqat relay qiladi",
+        "Server avtoritet, xususiyat darajasida LWW, tartibda fractional indexing",
+        "Har bir tahrirni barcha klientlar orasida 2PC bilan kelishib commit qiladi",
+        "Har bir concurrent konfliktni foydalanuvchiga ko'rsatib, tanlashni so'raydi"
       ],
       "answer": 1,
       "why": "Markaziy server bo'lgani uchun to'liq CRDT shart emas; CRDT g'oyalaridan ilhomlangan soddaroq tizim."

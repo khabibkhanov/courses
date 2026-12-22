@@ -14,60 +14,60 @@ sources:
 quiz:
   - q: "`strace -f -e trace=openat -o /dev/null dd if=/dev/zero of=/dev/null bs=1 count=200000` 6 soniya ishladi, oddiy `dd` 0.04 s. Faqat `openat` kuzatilgan bo'lsa ham nega shuncha sekin va nima yordam beradi?"
     options:
-      - "strace faqat `openat` ni log qiladi, lekin tracee har syscall'da to'xtaydi; `--seccomp-bpf` filtri kerakli syscall'lardagina to'xtatadi"
-      - "Faqat `-o /dev/null` sekinlashtiradi, uni olib tashlash kerak"
-      - "`-f` flag'i barcha jarayonlarga 100 ms qo'shadi"
-      - "`dd` ning `bs=1` parametri strace bilan ishlamaydi va qayta urinadi"
+      - "Tracee har syscall'da to'xtaydi; `--seccomp-bpf` esa faqat keraklisida to'xtatadi"
+      - "Sekinlik `-o /dev/null` ga yozishdan; chiqishni xotiradagi faylga yo'naltirish kerak"
+      - "`-f` har jarayonni 100 ms kutib ulanadi; uni olib tashlasangiz, sekinlik yo'qoladi"
+      - "`-e trace=` filtri har syscall nomini satr bilan solishtiradi; `-c` qo'shish kerak"
     answer: 0
     explain: "ptrace bilan har syscall'ning kirishida va chiqishida tracee to'xtaydi, tracer uyg'onadi va yana ishga tushiradi: 400 mingdan ortiq syscall, har biri ikki context switch. `-e trace=` faqat chiqarishni filtrlaydi, to'xtashni emas. `--seccomp-bpf` kernel ichida seccomp filtri orqali faqat tanlangan syscall'larda tracer'ni uyg'otadi. Boshqa variantlar sababni noto'g'ri ko'rsatadi."
   - q: "Node.js servisi config fayli yo'qligi haqida hech narsa log qilmaydi. `strace -f -p <pid> -e trace=openat` da `openat(AT_FDCWD, \"/etc/app.json\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)` chiqdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Kernel faylni o'chirgan"
-      - "Servis faylni ochmoqchi bo'ldi va u bu yo'lda yo'q; ilova xatoni yutib yuborgan (masalan `try/catch`), shuning uchun log'da yo'q"
-      - "Bu xato ahamiyatsiz, `ENOENT` har doim normal"
-      - "Fayl bor, lekin ruxsat yo'q, chunki `ENOENT` permission denied degani"
+      - "Kernel faylni ochish paytida o'chirib yuborgan, shuning uchun `ENOENT` qaytgan"
+      - "Fayl bu yo'lda yo'q, ilova esa xatoni yutib yuborgan, shuning uchun log bo'sh"
+      - "`ENOENT` qidiruvda doim uchraydigan normal holat, config'ga aloqasi yo'q"
+      - "Fayl bor, lekin o'qishga ruxsat yo'q: `ENOENT` permission denied degani"
     answer: 1
-    explain: "`ENOENT` - yo'l mavjud emas; ruxsat yo'qligi `EACCES`. strace ilova va kernel chegarasida ishlagani uchun ilova ichida yutilgan xatoni ko'rsatadi. Birinchi variant syscall'ni noto'g'ri tushunadi (kernel hech narsa o'chirmagan), uchinchisi har `ENOENT` normal deb hisoblaydi (qidiruv yo'llari uchun normal bo'lishi mumkin, lekin kutilgan fayl uchun emas), to'rtinchisi errno'ni almashtirgan."
+    explain: "`ENOENT` - yo'l mavjud emas; ruxsat yo'qligi `EACCES`. strace ilova va kernel chegarasida ishlagani uchun ilova ichida yutilgan xatoni (masalan `try/catch`) ko'rsatadi. Kernel faylni o'zi o'chirmaydi. `ENOENT` qidiruv yo'llari uchun normal bo'lishi mumkin, lekin kutilgan config fayl uchun emas."
   - q: "`strace -c -f -p <pid>` da `futex` vaqtning 99.3% ini egallagan (883 us/call), `read` va `writev` esa 0.00-0.08%. Servis 98% CPU'da (`pidstat`). Nima deb xulosa qilasiz?"
     options:
-      - "Servis lock'lar bilan to'silgan, muammo `futex`da"
-      - "`futex` ni almashtirish kerak"
-      - "`-c` jadvalidagi vaqt syscall'larda o'tgan vaqt: worker thread'lar sinxronizatsiyasi (`futex`) jadvalni egallagan, bu ish emas. CPU vaqti user space'da (`pidstat` %usr), shuning uchun tor bo'g'in syscall emas"
-      - "Syscall'lar soni kam, shuning uchun hammasi yaxshi"
+      - "Servis lock'larda to'silgan: CPU'ni `futex` yeyapti, lock'larni kamaytirish kerak"
+      - "`futex` sekin syscall: uni libuv'da boshqa sinxronizatsiya usuliga almashtirish kerak"
+      - "`futex` bu yerda thread'lar sinxronizatsiyasi, CPU esa user space'da: profiling kerak"
+      - "Boshqa syscall'lar 0.1% dan kam, demak servis sog'lom va hech narsa qilish shart emas"
     answer: 2
-    explain: "`-c` default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` bilan devor soati davomiyligini). Ko'p thread'li (`-f`) kuzatuvda `futex` (libuv threadpool thread'larining kutish va uyg'otish sinxronizatsiyasi) jadvalni egallaydi, lekin bu ilovaning ishi emas. Jarayon 98% CPU yeb turgan bo'lsa, bu vaqt user space kodida o'tmoqda va profiling (108-dars) kerak. Birinchi variant bloklangan thread'ni to'siq deb adashadi, ikkinchisida `futex` almashtiriladigan narsa emas, to'rtinchisi syscall sonini tahlil qilmaydi."
+    explain: "`-c` default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` bilan devor soati davomiyligini). Ko'p thread'li (`-f`) kuzatuvda `futex` (libuv threadpool thread'larining kutish va uyg'otish sinxronizatsiyasi) jadvalni egallaydi, lekin bu ilovaning ishi emas. Jarayon 98% CPU yeb turgan bo'lsa (`pidstat` %usr), bu vaqt user space kodida o'tmoqda va profiling (108-dars) kerak. Bloklangan thread'larni to'siq deb bilish yoki `futex` ni almashtirishga urinish xato yo'l."
   - q: "Kubernetes pod'ida `strace -p 1` `Operation not permitted` beradi, jarayon esa o'sha konteynerniki va siz root'siz. Eng ehtimolli sabab?"
     options:
-      - "strace faqat host'da ishlaydi, konteynerda umuman ishlamaydi"
-      - "PID 1 ni kuzatib bo'lmaydi"
-      - "Konteynerda `CAP_SYS_PTRACE` yo'q (va/yoki default seccomp profili `ptrace` ni cheklaydi): ptrace huquqi uchun capability kerak"
-      - "Pod'da strace o'rnatilmagan, shuning uchun bu xabar chiqadi"
+      - "strace host yadrosida ishlaydi, konteyner ichidan `ptrace` umuman chaqirilmaydi"
+      - "PID 1 ni kernel himoya qiladi: unga hech qaysi jarayon `ptrace` qila olmaydi"
+      - "`CAP_SYS_PTRACE` yo'q yoki seccomp profili `ptrace` ni cheklayapti"
+      - "Pod image'ida strace to'liq o'rnatilmagan, shell shu xabarni qaytaradi"
     answer: 2
     explain: "`ptrace(PTRACE_ATTACH)` boshqa jarayonga qilinganda capability yoki oldindan belgilangan munosabat talab qilinadi; konteynerlarda `CAP_SYS_PTRACE` default'da yo'q va runtime'ning seccomp profili ptrace'ni cheklashi mumkin. Yechim: `kubectl debug` bilan ephemeral konteyner (kerakli capability bilan, process namespace'ni ulashib) yoki host'dan kuzatish. strace konteynerda ishlay oladi; o'rnatilmagan bo'lsa `command not found` chiqadi, `Operation not permitted` emas."
   - q: "`strace -T` chiqishida `connect(5<TCP:...>, {sin_port=htons(5432), ...}, 16) = 0 <3.004211>` va undan keyin darhol `read(...)`. Nima haqida aytadi?"
     options:
-      - "`connect` 3 soniya oldi: ulanish o'rnatilishi sekin (SYN yo'qolgan, DNS'dan keyin qayta uringan va h.k.), `<...>` esa syscall ichida o'tgan vaqt"
-      - "`<3.004211>` - fd raqami"
-      - "Server 3 soniya javob yubordi"
-      - "Bu CPU vaqti, ilovaning hisoblashi"
+      - "`connect` 3 soniya olgan: ulanish o'rnatilishi sekin"
+      - "`<3.004211>` qaytgan socket'ning ichki identifikator raqami"
+      - "PostgreSQL so'rov javobini 3 soniya davomida yuborib bo'lgan"
+      - "Ilova `connect` dan oldin 3 soniya CPU'da hisob qilgan"
     answer: 0
     explain: "`-T` har syscall'ning bajarilish vaqtini soniyada ko'rsatadi. Bloklanuvchi `connect` ichidagi 3.0 s ulanish o'rnatilishiga ketgan (3-way handshake'da SYN qayta yuborilishi). Bu CPU vaqti emas (syscall ichida jarayon uxlab turadi) va server javobi ham emas, chunki `read` alohida syscall."
   - q: "`read(3, \"\", 1024) = 0` satrini qanday o'qiysiz?"
     options:
-      - "Xato: 0 bayt o'qildi, fayl bo'sh bo'lmasligi kerak edi"
-      - "fd 3 yopilgan"
-      - "Kernel 1024 baytning hammasini o'qidi"
-      - "EOF: oqim tugadi (fayl oxiri yoki yozuvchi tomon yopildi); 0 qaytishi xato emas, xato `-1` va errno bilan beriladi"
+      - "Xato: fayl bo'sh bo'lmasligi kerak edi, errno o'rniga 0 qaytgan"
+      - "fd 3 allaqachon yopilgan, shuning uchun kernel hech narsa bermagan"
+      - "Ma'lumot hali kelmagan: keyinroq `read` ni qayta chaqirish kerak"
+      - "EOF: oqim tugagan, bu xato emas (xato bo'lsa `-1` va errno qaytadi)"
     answer: 3
     explain: "`read` ning 0 qaytarishi EOF belgisi. Xato holati `= -1 ERRNO`. Yopilgan fd `EBADF` bilan -1 beradi. 1024 - so'ralgan maksimal uzunlik, haqiqatda o'qilgan emas (qiymat `=` dan keyin turadi)."
   - q: "Qaysi buyruq production Node.js jarayonining nima uchun ishlamayotganini tez ko'rsatadi va xavfliligi kamroq: tugallanmagan, faqat xatolarni chiqaradi?"
     options:
-      - "`strace -f -p PID -o /tmp/s.txt` va hammasini yozish"
-      - "`strace -f -p PID -e trace=%file,%network -e status=failed` qisqa vaqt (`timeout 10`), keyin Ctrl+C"
-      - "`strace -c -p PID` va 10 daqiqa kutish"
-      - "`gdb -p PID` bilan to'xtatib qo'yish"
+      - "`strace -f -p PID -o /tmp/s.txt` bilan hamma syscall'ni faylga yozib, keyin qidirish"
+      - "`timeout 10 strace -f -p PID -e trace=%file,%network -e status=failed`"
+      - "`strace -c -f -p PID` ni 10 daqiqa ishlatib, xatolar jadvalini oxirida o'qish"
+      - "`gdb -p PID` bilan jarayonni to'xtatib, `errno` qiymatini qo'lda ko'rib chiqish"
     answer: 1
-    explain: "Production'da strace jarayonni sekinlashtiradi, shuning uchun filtr (`-e trace=` toifalari va `-e status=failed`) va qisqa oyna bilan ishlatiladi. Hammasini yozish (birinchi variant) yuk va disk narxi bilan xavfli. `-c` uzoq vaqt kutish ham sekinlashtiradi va natijani faqat oxirida beradi. `gdb -p` jarayonni to'xtatib qo'yadi."
+    explain: "Production'da strace jarayonni sekinlashtiradi, shuning uchun filtr (`-e trace=` toifalari va `-e status=failed`) va qisqa oyna (`timeout 10`) bilan ishlatiladi. Hammasini faylga yozish yuk va disk narxi bilan xavfli. `-c` ni uzoq ishlatish ham sekinlashtiradi va natijani faqat oxirida, jamlanma holda beradi. `gdb -p` jarayonni to'xtatib qo'yadi."
 task:
   title: "strace -T chiqishidan syscall jadvali"
   prompt: |

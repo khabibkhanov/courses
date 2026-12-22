@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Servis har so'rovga bir xil 21 ms sarflaydi. Bucket'lar 0.01 va 0.05 (undan keyin 0.1 ...). Hamma so'rov (0.01, 0.05] bucket'da. histogram_quantile(0.99, ...) nechani ko'rsatadi va nega?"
     options:
-      - "0.021: histogram haqiqiy qiymatni saqlaydi"
-      - "0.0496: rank bucket'ning 99% ida, 0.01 + 0.04 x 0.99; bucket ichida tekis taqsimot faraz qilinadi, haqiqiy kechikish esa 21 ms"
-      - "0.05: har doim yuqori chegara qaytariladi"
-      - "NaN: bitta bucket'da kvantil hisoblanmaydi"
+      - "0.021: histogram kuzatuvlarning haqiqiy qiymatini saqlab, aniq kvantil beradi"
+      - "0.0496: bucket ichida tekis taqsimot faraz qilinib, 0.01 + 0.04 x 0.99 olinadi"
+      - "0.05: kvantil tushgan bucket'ning yuqori chegarasi interpolyatsiyasiz qaytariladi"
+      - "NaN: kuzatuvlar bitta bucket'da bo'lsa, kvantilni interpolyatsiya qilib bo'lmaydi"
     answer: 1
     explain: "Algoritm bucket ichida kuzatuvlar tekis taqsimlangan deb hisoblaydi: p99 bucket kengligining 99 foizida joylashadi. Haqiqiy qiymat hamma so'rovda 21 ms, shuning uchun baho 2.4 baravar katta. Xato bucket kengligi (0.04) bilan chegaralangan. Bu real Prometheus 3.17 va laboratoriyada bir xil chiqdi."
   - q: "4 pod, p99: 0.2, 0.3, 0.25 va 2.0 soniya. Umumiy p99 uchun eng to'g'ri usul?"
     options:
-      - "To'rtta p99 ning o'rtachasi: 0.69"
-      - "Eng kattasi: 2.0, chunki eng yomon holat muhim"
-      - "Median: 0.275"
-      - "histogram_quantile(0.99, sum by (le) (rate(x_bucket[5m]))): pod'larning bucket sonlari qo'shiladi, keyin umumiy taqsimotdan p99 olinadi"
+      - "To'rtta p99'ning o'rtachasi (0.69): u pod'lar orasidagi farqni tenglashtiradi"
+      - "Eng kattasi (2.0): umumiy p99 doim eng yomon pod'ning p99'iga teng bo'ladi"
+      - "Median (0.275): u bitta sekin pod'ning chetga chiqqan qiymatini hisobdan chiqaradi"
+      - "`sum by (le)` bilan bucket'larni qo'shib, keyin `histogram_quantile` olish"
     answer: 3
     explain: "Bucket sonlari qo'shiladi, percentile'lar emas. O'rtacha va median pod'larning trafik hajmini hisobga olmaydi: kam so'rovli sekin pod ko'p so'rovli tez pod bilan teng vaznga ega bo'lib qoladi. Eng kattasini olish ham noto'g'ri: 2.0 bitta pod'ning dumi, butun taqsimotniki emas."
   - q: "histogram_quantile(0.99, sum by (route) (rate(x_bucket[5m]))) bo'sh natija beradi, ogohlantirish: bucket label \"le\" is missing. Nima qilish kerak?"
     options:
-      - "sum by (le, route) yozish: histogram_quantile bucket chegarasini le label'idan o'qiydi, sum uni saqlashi kerak"
-      - "rate oynasini kattalashtirish"
-      - "Bucket'larni qayta e'lon qilish"
-      - "histogram_quantile'ni quantile_over_time bilan almashtirish"
+      - "`sum by (le, route)` yozish: `le` label'i yig'indida ham saqlanishi kerak"
+      - "`rate` oynasini kattalashtirish: tor oynada `le` label'i yo'qolib qoladi"
+      - "Ilovada bucket'larni qayta e'lon qilish: ularga `le` label'i berilmagan"
+      - "`histogram_quantile`ni `quantile_over_time` funksiyasiga almashtirish"
     answer: 0
     explain: "histogram_quantile har bir bucket chegarasini le label'idan oladi. by (route) le ni olib tashlaydi, natijada chegaralar yo'qoladi va natija bo'sh. to'g'ri shakl: sum by (le, route). Oyna va bucket e'loni bunga aloqasi yo'q."
   - q: "SLO: 95% so'rov 300 ms dan tez. Bucket'lar: 0.1, 0.25, 0.5, 1. Eng ishonchli SLI qanday olinadi?"
     options:
-      - "histogram_quantile(0.95, ...) ni 0.3 bilan solishtirish"
-      - "rate(x_bucket{le=\"0.25\"}) / rate(x_count) va uni 300 ms deb qabul qilish"
-      - "0.3 chegarali bucket qo'shish va rate(x_bucket{le=\"0.3\"}[5m]) / rate(x_count[5m]) ni o'lchash: chegarada hisob interpolyatsiyasiz aniq"
-      - "avg(x_sum / x_count) ni 0.3 bilan solishtirish"
+      - "`histogram_quantile(0.95, ...)` natijasini 0.3 bilan solishtirib borish"
+      - "`le=\"0.25\"` bucket ulushini olib, uni 300 ms natijasi deb qabul qilish"
+      - "0.3 chegarali bucket qo'shib, `rate`ini `rate(x_count)`ga bo'lish"
+      - "`x_sum / x_count` o'rtachasini hisoblab, uni 0.3 bilan solishtirib borish"
     answer: 2
     explain: "SLO chegarasi bucket chegarasi bo'lsa, ulush aniq (interpolyatsiyasiz). Laboratoriyada 0.3 uchun faqat 0.891 (250 ms) va 0.990 (500 ms) oralig'i bor, haqiqat 0.936. p95 ni 0.3 bilan solishtirish baho xatosini oladi, o'rtacha esa dumni ko'rsatmaydi."
   - q: "Grafana'da p99 hamisha 5.0 ko'rsatadi, tekis chiziq. Bucket'lar 0.1 dan 5 gacha. Mijozlar 20 soniya kutayotganini aytadi. Sabab?"
     options:
-      - "Prometheus 5 soniyadan uzoq so'rovlarni tashlab yuboradi"
-      - "Kuzatuvlarning katta qismi +Inf bucket'da; histogram_quantile bunday holda eng katta chekli chegarani (5) qaytaradi. Bucket'larni kechikishning real diapazoniga uzaytirish kerak"
-      - "scrape_timeout 5 soniya"
-      - "p99 faqat 5 soniyagacha o'lchanadi"
+      - "Prometheus 5 soniyadan uzoq davom etgan so'rov kuzatuvlarini tashlab yuboradi"
+      - "Kuzatuvlarning ko'pi `+Inf`da: eng katta chekli chegara qaytadi, bucket qo'shish kerak"
+      - "`scrape_timeout` 5 soniya qilib qo'yilgan va undan uzun kechikishlar kesib tashlanadi"
+      - "`histogram_quantile` 5 soniyagacha hisoblaydi, sekinroq qiymatga summary kerak"
     answer: 1
     explain: "+Inf bucket'ga tushgan kuzatuvlar uchun yuqori chegara noma'lum, shuning uchun Prometheus eng katta chekli chegarani beradi. Laboratoriyada haqiqiy kechikish 7 va 60 soniya bo'lsa ham baho 5. Scrape timeout bunga aloqasi yo'q: u scrape'ni cheklaydi, kuzatuvlarni emas."
   - q: "Dashboard'da o'rtacha kechikish rate(x_sum[5m]) / rate(x_count[5m]) = 0.021 s, lekin p50 = 0.03 s. Qaysi gap to'g'ri?"
     options:
-      - "O'rtacha noto'g'ri hisoblangan"
-      - "p50 o'rtachadan har doim kichik bo'lishi kerak, shuning uchun xato bor"
-      - "Ikkalasi ham to'g'ri hisoblangan, lekin farq bucket interpolyatsiyasining baho xatosi; o'rtacha _sum va _count dan aniq, percentile esa bucket ichida tekis taqsimot farazidan"
-      - "_count qiymati bucket'lardan farqli bo'lishi kerak"
+      - "O'rtacha noto'g'ri hisoblangan: `_sum / _count` bucket'lardagi taqsimotni ko'rmaydi"
+      - "p50 o'rtachadan katta bo'lishi mumkin emas, demak ilovada histogram xato yozilgan"
+      - "Ikkalasi ham to'g'ri hisoblangan: farq p50'ning bucket interpolyatsiyasi xatosidan"
+      - "`_count` bucket'lardan farq qilyapti, shuning uchun o'rtacha kichik chiqib qolgan"
     answer: 2
     explain: "_sum va _count aniq yig'indilar, ularning nisbati xatosiz o'rtacha. Percentile esa bucket'larga bog'liq baho: hamma kuzatuv bitta bucket'da bo'lsa, p50 bucket o'rtasiga tushadi. Real Prometheus'da 21 ms konstanta uchun o'rtacha 0.0206, p50 0.03 chiqdi."
 task:

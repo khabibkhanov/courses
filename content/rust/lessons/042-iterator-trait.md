@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Iterator trait'ida majburiy metod nechta va u qaysi?"
     options:
-      - "Bitta: next(&mut self) -> Option<Self::Item>; qolgan metodlar default amalga oshirilgan"
-      - "Ikkita: next va size_hint"
-      - "Bitta: iter(&self)"
-      - "Uchta: next, map va collect"
+      - "Bitta: `next` metodi, qolgan hamma metodlar default yozilgan"
+      - "Ikkita: `next` va `size_hint`, chunki `collect` uzunlikni so'raydi"
+      - "Bitta: `iter(&self)`, u elementlar ketma-ketligini qaytaradi"
+      - "Uchta: `next`, `map` va `collect`, boshqalari shularga tayanadi"
     answer: 0
     explain: "Iterator'ni amalga oshirish uchun faqat associated type Item va next() kerak. map, filter, sum, collect va boshqa ko'p metodlar trait'da next() asosida tayyor yozilgan. Shuning uchun o'z iterator'ingiz bitta metod bilan yuzlab metod oladi."
   - q: "Kod: `speeds.iter().map(|s| println!(\"{s}\"));` Ekranga nima chiqadi?"
     options:
-      - "Har bir tezlik alohida qatorda chop etiladi"
-      - "Compile xatosi"
-      - "Hech narsa: map lazy, iterator iste'mol qilinmaguncha closure chaqirilmaydi; compiler `unused ... must be used` ogohlantirishini beradi"
-      - "Faqat birinchi element chop etiladi"
+      - "Har bir tezlik alohida qatorda, `map` closure'ni darhol chaqiradi"
+      - "Compile xatosi: `map` closure'i `()` qaytarishi mumkin emas"
+      - "Hech narsa: `map` lazy, bu iterator esa iste'mol qilinmagan"
+      - "Faqat birinchi element: `map` bir marta `next` chaqirib to'xtaydi"
     answer: 2
     explain: "Adapter (map, filter) yangi iterator qaytaradi va hech narsa hisoblamaydi. Hisoblash next() chaqirilganda boshlanadi (for, collect, sum, count va h.k.). Yon ta'sir kerak bo'lsa for_each yoki oddiy for sikli."
   - q: "`let v = vec![1, 2, 3]; for x in v { } println!(\"{}\", v.len());` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "len() faqat slice'da bor"
-      - "`for x in v` IntoIterator::into_iter(v) ni chaqiradi, bu v'ni move qiladi; keyin v'dan foydalanib bo'lmaydi (E0382)"
-      - "for sikli ichi bo'sh bo'lgani uchun"
-      - "x tipi aniqlanmagan"
+      - "`len()` faqat slice'larda bor, `Vec` uchun avval `&v[..]` olish kerak"
+      - "`for x in v` `v`ni move qiladi, shuning uchun uni keyin ishlatolmaysiz (E0382)"
+      - "Sikl tanasi bo'sh bo'lgani uchun compiler `x` tipini aniqlay olmaydi (E0282)"
+      - "`for` sikli `v`ni mutable borrow qiladi va bu borrow sikldan keyin ham qoladi"
     answer: 1
     explain: "`for x in v` v'ni qiymat sifatida beradi, Vec<T> uchun IntoIterator (Item = T) egalikni oladi. Compiler 'moved due to this implicit call to .into_iter()' deydi va &v yozishni tavsiya qiladi. `for x in &v` esa v'ni qarz oladi."
   - q: "`for r in &readings { if *r > 70.0 { readings.push(*r); } }` nega E0502 beradi?"
     options:
-      - "push faqat sikldan tashqarida ishlaydi"
-      - "*r operatori taqiqlangan"
-      - "readings mut emas"
-      - "&readings iterator butun sikl davomida readings'ni qarzga ushlab turadi; push &mut talab qiladi va ikkalasi bir vaqtda mumkin emas (push realloc qilsa iterator osilib qolardi)"
+      - "`push` sikl ichida taqiqlangan metod, u faqat sikldan tashqarida ishlaydi"
+      - "`*r` elementni `Vec`dan move qiladi, shuning uchun `push` bo'shagan joyni talab qiladi"
+      - "`readings` `mut` e'lon qilinmagan bo'lsa, compiler aynan E0502 kodini beradi"
+      - "Iterator `readings`ni borrow qilib turadi, `push` esa `&mut` so'raydi"
     answer: 3
     explain: "Iterator ichida Vec'ga reference bor va u keyingi next()'larda ishlatiladi. Siklda Vec'ni o'zgartirish iterator'ni invalidatsiya qilardi (C++ da UB). Rust compile vaqtida to'xtatadi. Yechim: o'zgarishlarni alohida Vec'ga yig'ish yoki indeks bilan yurish."
   - q: "Quyidagi qaysi chaqiruv `Vec<String>` elementlarini nusxalamasdan, egalikni olib chiqib ketadi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "into_iter() Vec'ni iste'mol qiladi va Item = String (qiymat) beradi: elementlar ko'chiriladi, clone yo'q. iter() &String, iter_mut() &mut String beradi, cloned() esa har elementni nusxalaydi."
   - q: "`let mut it = [1, 2, 3, 4].iter(); let head: Vec<_> = it.by_ref().take(2).collect(); let tail: Vec<_> = it.collect();` natijasi qanday?"
     options:
-      - "head = [1, 2], tail = [] (take butun iterator'ni iste'mol qiladi)"
-      - "Kompilyatsiya bo'lmaydi: it ikki marta ishlatilgan"
-      - "head = [1, 2, 3, 4], tail = []"
-      - "head = [1, 2], tail = [3, 4]: by_ref iterator'ni qarzga beradi, take uni qarz sifatida oladi va tugagach `it` davom ettiriladi"
+      - "`head` = [1, 2], `tail` = []: `take` qolgan elementlarni tashlab yuboradi"
+      - "Kompilyatsiya bo'lmaydi: `by_ref`dan keyin `it` borrow qilingan bo'lib qoladi"
+      - "`head` = [1, 2], `tail` = [1, 2, 3, 4]: `by_ref` nusxa ustida yuradi"
+      - "`head` = [1, 2], `tail` = [3, 4]: `it` to'xtagan joyidan bemalol davom etadi"
     answer: 3
     explain: "by_ref() &mut Self qaytaradi (&mut I ham Iterator). take(2) shu qarzni oladi, collect uni tugatadi, `it` esa yana mavjud va 3-elementdan davom etadi. by_ref'siz take(2) `it`ni move qilib yuborardi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "DAST va SAST orasidagi farq qaysi gapda to'g'ri?"
     options:
-      - "DAST ishlayotgan ilovaga tashqaridan so'rov yuborib javobni baholaydi, SAST kodni ishga tushirmay tahlil qiladi"
-      - "DAST kodni ishga tushirmay o'qiydi, SAST ishlayotgan ilovaga so'rov yuboradi"
-      - "Ikkalasi bir xil, faqat nomi boshqa"
-      - "DAST faqat ma'lumotlar bazasini, SAST faqat frontend'ni tekshiradi"
+      - "DAST ishlayotgan ilovani, SAST kodni ishga tushirmay tekshiradi"
+      - "DAST kodni ishga tushirmay o'qiydi, SAST esa ishlayotgan ilovani sinaydi"
+      - "Ikkalasi bir xil ish qiladi: farqi asbob nomi va hisobot shaklida xolos"
+      - "DAST faqat ma'lumotlar bazasini, SAST esa faqat frontend'ni tekshiradi"
     answer: 0
     explain: "DAST ishlayotgan tizimning tashqi xatti-harakatini ko'radi (konfiguratsiya, autentifikatsiya, javob). SAST esa ishga tushirmay kod strukturasini tahlil qiladi (85-dars)."
   - q: "Fuzz harness'da faqat 'funksiya xato tashlamadimi' tekshiriladi, invariant tekshirilmaydi. Qaysi xatti-harakat o'tib ketadi?"
     options:
-      - "Funksiya xato tashlaydigan kirish"
-      - "Funksiya xato tashlamay, ruxsat etilmagan maydon yoki cheksiz qiymatni qabul qilib qaytaradigan kirish"
-      - "Bo'sh satr kirishi"
-      - "Hech qaysi, crash tekshiruvi hamma narsani ushlaydi"
+      - "Funksiya kutilmagan xato tashlab, butun jarayonni to'xtatadigan kirish"
+      - "Xato tashlamasdan, ruxsat etilmagan qiymat qabul qilib qaytaradigan kirish"
+      - "Bo'sh satrda `TypeError` tashlab, funksiyani qulatadigan kirish"
+      - "Hech biri: crash tekshiruvi barcha turdagi nuqsonlarni ushlaydi"
     answer: 1
     explain: "Crash faqat bir turdagi nuqson. Jimgina noto'g'ri qiymat qabul qilish (masalan, tenant maydoni bo'yicha filtr) xato tashlamaydi, uni faqat invariant ('qabul qilingan natija doim xavfsiz') ushlaydi."
   - q: "Fuzzer bir xil seed bilan har ishga tushganda bir xil kirish ketma-ketligini beradi. Nima uchun bu foydali?"
     options:
-      - "Bu hujumni tezlashtiradi"
-      - "Seed hash qiymatini yashiradi"
-      - "Topilgan crash'ni qayta ishlab chiqarish (reproduce) va tuzatishni regression test sifatida saqlash mumkin"
-      - "Seed bo'lsa, kirishlar soni cheksiz bo'ladi"
+      - "Bir xil ketma-ketlik har ishga tushishda sinovni ancha tezlashtiradi"
+      - "Seed kirishlarni shifrlab, hujum ma'lumotlarini logdan yashiradi"
+      - "Topilgan crash'ni qayta chiqarib, regression test qilish mumkin"
+      - "Seed berilsa, fuzzer barcha mumkin bo'lgan kirishlarni qamrab oladi"
     answer: 2
-    explain: "Qayta ishlab chiqarilmaydigan topilmani tuzatib bo'lmaydi. Seed (yoki saqlangan crash kirishi) topilmani sinov holatiga aylantiradi."
+    explain: "Qayta ishlab chiqarilmaydigan topilmani tuzatib bo'lmaydi. Seed (yoki saqlangan crash kirishi) topilmani reproduce qilish va regression test holatiga aylantirish imkonini beradi."
   - q: "Jamoa DAST skanerini production muhitga, real mijoz ma'lumotlari bilan, ruxsatsiz ishga tushirmoqchi. Nima noto'g'ri?"
     options:
-      - "Hech narsa: skaner zararsiz"
-      - "Faqat skaner sekin ishlaydi"
-      - "Skaner doim yolg'on natija beradi"
-      - "Skaner yaratish, o'zgartirish va o'chirish so'rovlari yuborib real ma'lumot va xizmatga zarar yetkazishi mumkin; sinov alohida muhitda, ruxsat bilan o'tkaziladi"
+      - "Hech narsa: DAST skaneri faqat o'qiydi, tizimdagi ma'lumotni o'zgartirmaydi"
+      - "Faqat tezlik muammosi: production'da skaner sekinroq ishlab, kech tugaydi"
+      - "Faqat aniqlik muammosi: real ma'lumotda skaner doim yolg'on natija beradi"
+      - "Faol sinov so'rovlari real ma'lumot va xizmatga jiddiy zarar yetkazishi mumkin"
     answer: 3
-    explain: "Faol sinov yon ta'sir qiladi: yozuv yaratadi, bildirishnoma jo'natadi, yuklamani oshiradi. Staging'da sinovga tegishli ma'lumot bilan va yozma ruxsat bilan ishlash kerak (9-dars huquqiy chegaralari)."
+    explain: "Faol sinov yon ta'sir qiladi: yozuv yaratadi, o'zgartiradi yoki o'chiradi, bildirishnoma jo'natadi, yuklamani oshiradi. Staging'da sinovga tegishli ma'lumot bilan va yozma ruxsat bilan ishlash kerak (9-dars huquqiy chegaralari)."
   - q: "Fuzz natijasida 2000 kirishdan 0 ta crash chiqdi. To'g'ri xulosa qaysi?"
     options:
-      - "Funksiya xavfsiz"
-      - "Funksiya hech qachon xato tashlamaydi"
-      - "Berilgan kirish taqsimoti va invariantlar bo'yicha 2000 ta sinovda nuqson topilmadi; boshqa kirishlar va boshqa invariantlar sinalmagan"
-      - "Fuzzing kerak emas"
+      - "Funksiya xavfsizligi isbotlandi: 2000 ta kirish yetarli qamrov beradi"
+      - "Funksiya endi hech qanday kirishda xato tashlamasligi aniqlandi"
+      - "Sinalgan kirish va invariantlarda nuqson topilmadi, xolos"
+      - "Fuzzing bu funksiyaga kerak emas ekan: uni pipeline'dan olish mumkin"
     answer: 2
-    explain: "Fuzzing nuqson borligini isbotlashi mumkin, yo'qligini isbotlay olmaydi. Natija generatorning sifatiga va tekshirilgan invariantlarga bog'liq."
+    explain: "Fuzzing nuqson borligini isbotlashi mumkin, yo'qligini isbotlay olmaydi. Natija generatorning sifatiga va tekshirilgan invariantlarga bog'liq; boshqa kirishlar va boshqa invariantlar sinalmagan."
   - q: "Parser kirishning 80% ini darhol rad etadi (format mos kelmaydi), qolgan 20% haqiqiy mantiqqa yetadi. Fuzz generatori sof tasodifiy belgilardan iborat. Nima bo'ladi?"
     options:
-      - "Sinov samarali, chunki hamma yo'l qamrab olinadi"
-      - "Ko'pchilik kirish parser eshigidan o'tmaydi, chuqur mantiq kam sinaladi; generator kirish tuzilmasini hisobga olishi kerak"
-      - "Parser tezlashadi"
-      - "Xato topish ehtimoli oshadi"
+      - "Sinov samarali bo'ladi: tasodifiy belgilar vaqt o'tib hamma yo'lni qamraydi"
+      - "Ko'p kirish parser bosqichidayoq rad etilib, chuqur mantiq juda kam sinaladi"
+      - "Parser rad etishga tez o'rganadi va chuqur mantiq ko'proq sinaladi"
+      - "Xato topish ehtimoli oshadi: buzuq kirishlar chuqur mantiqni ko'p sinaydi"
     answer: 1
     explain: "Tuzilmasiz tasodifiy kirish yuzaki tekshiruvdan o'tmay qoladi. Strukturali generator (format elementlarini tasodifiy aralashtirish) chuqurroq qatlamlarga yetadi."
 task:

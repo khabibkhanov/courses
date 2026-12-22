@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Dockerfile'da `COPY . .` dan keyin `RUN npm install` bor. Lock fayl `package.json` bilan mos emas (kimdir `ms` versiyasini qo'lda o'zgartirgan). Build nima qiladi va `npm ci` bilan nima farq qiladi?"
     options:
-      - "Ikkalasi ham xatosiz o'tadi, farqi faqat tezlikda"
-      - "`npm install` build'ni jimgina o'tkazadi va lock faylni o'zgartirib, boshqa versiyalarni o'rnatishi mumkin; `npm ci` esa `EUSAGE` xatosi bilan to'xtaydi"
-      - "`npm install` xato beradi, `npm ci` jimgina o'tadi"
-      - "Ikkalasi ham lock faylga qarab, `package.json` ni e'tiborsiz qoldiradi"
+      - "Ikkalasi ham xatosiz o'tib, bir xil paketlarni o'rnatadi, farqi ularning tezligida"
+      - "`npm install` lock'ni o'zgartirib o'tadi, `npm ci` xato bilan to'xtaydi"
+      - "`npm install` `EUSAGE` bilan to'xtaydi, `npm ci` esa lock'ni tuzatib o'tadi"
+      - "Ikkalasi ham lock fayldagi versiyani o'rnatib, `package.json`ni e'tiborsiz qoldiradi"
     answer: 1
     explain: "`npm ci` lock fayl va `package.json` sinxron emasligini xato deb hisoblaydi va hech narsa o'rnatmaydi. `npm install` esa nomuvofiqlikni o'zi tuzatadi: image build'dan build'ga boshqa paketlar bilan chiqishi mumkin. Shuning uchun build'da `npm ci`."
   - q: "`NODE_ENV=production` o'rnatilgan holda `npm ci` ishga tushdi. `node_modules` ichida nima bo'ladi?"
@@ -32,42 +32,42 @@ quiz:
     explain: "npm `NODE_ENV=production` bo'lsa dev paketlarni o'tkazib yuboradi, buni darsdagi real o'lchovda ko'rdik (faqat `ms`). Lekin bu yashirin bog'liqlik: build bosqichida `NODE_ENV=production` bo'lsa `tsc` kabi vositalar o'rnatilmaydi. Shuning uchun `--omit=dev` ni ochiq yozish va qaysi bosqichda `ENV` qo'yilishini bilish kerak."
   - q: "`WORKDIR /app` va `COPY package*.json ./` root bilan bajarilgan, keyin `USER node` va `RUN npm ci`. Nima bo'ladi va qanday tuzatiladi?"
     options:
-      - "`npm ci` EACCES (errno -13, exit kod 243) bilan yiqiladi: `/app` ni root yaratgan. `USER` dan oldin papka egasini `node` qiling yoki `npm ci` ni root bilan ishga tushirib, faqat natijani `COPY --chown`/`chown` bilan bering"
-      - "Hech narsa bo'lmaydi, `node` foydalanuvchi har qanday papkaga yozadi"
-      - "Docker `USER` ni e'tiborsiz qoldiradi, chunki `WORKDIR` allaqachon bor"
-      - "`npm ci` o'zi `sudo` bilan qayta urinadi"
+      - "`npm ci` `EACCES` bilan yiqiladi: `/app` egasini `node` qilish kerak"
+      - "Build o'tadi: `USER node`dan keyin `WORKDIR` egasi avtomatik `node` bo'ladi"
+      - "Build o'tadi: `node` user'i root yaratgan `WORKDIR` ichiga erkin yoza oladi"
+      - "`npm ci` `ENOENT` bilan yiqiladi: `USER` almashganda `package.json` yo'qoladi"
     answer: 0
     explain: "Real build'da `npm error errno -13` va `exit code: 243` chiqdi. `WORKDIR` papkani root egaligida yaratadi. Yechim: `USER` dan oldin kerakli joyni tayyorlash, `COPY --chown=node:node`, yoki runtime image'ga faqat tayyor `node_modules` ni olib o'tish (multi-stage)."
   - q: "`FROM node:22-bookworm-slim` bazasida `CMD node server.js` (shell form) bilan konteyner ishga tushdi, ilovada SIGTERM handler bor. `docker stop -t 3` nima beradi?"
     options:
-      - "Toza to'xtash, exit kod 0, 0.1 s ichida"
-      - "3 soniya kutib, exit kod 137 (SIGKILL): PID 1 `/bin/sh -c`, signalni `node` ga uzatmaydi"
-      - "Exit kod 143, chunki sh signalni uzatadi"
-      - "Docker xato beradi, shell form `docker stop` bilan ishlamaydi"
+      - "Toza to'xtash, exit kod 0: shell signalni `node`ga uzatib, tugashini kutadi"
+      - "3 soniyadan keyin exit 137: PID 1 shell, SIGTERM `node` jarayoniga yetmaydi"
+      - "Darhol exit kod 143: shell SIGTERM'dan o'ladi va `node` ham u bilan to'xtaydi"
+      - "3 soniyadan keyin exit 0: handler kechikib ishlaydi, Docker uni kutib turadi"
     answer: 1
     explain: "Darsdagi real o'lchov: `docker top` da PID 1 `/bin/sh -c node server.js`, `docker stop` 3.4 s va 137. dash `sh -c` ni exec qilmaydi, handler esa node'da, sh'da emas. Shuning uchun exec form (`CMD [\"node\", \"server.js\"]`). Alpine'dagi busybox ash esa bitta buyruqni exec qiladi, shuning uchun u yerda shell form tasodifan ishlab ketadi."
   - q: "Ilovada SIGTERM handler yo'q, `CMD [\"node\", \"nohandler.js\"]` (exec form), `docker stop -t 3`. Nega 3 soniya kutiladi va `--init` nimani o'zgartiradi?"
     options:
-      - "Node PID 1 bo'lgani uchun kernel handler'siz signalni unga yetkazmaydi; `--init` bilan PID 1 tini bo'ladi, signalni node'ga uzatadi va node default action bilan o'ladi (143)"
-      - "Node SIGTERM'ni umuman qabul qilmaydi; `--init` Node'ni yangilaydi"
-      - "Docker `-t 3` ni e'tiborsiz qoldiradi; `--init` buni tuzatadi"
-      - "Handler'siz jarayon uchun SIGKILL darhol yuboriladi, kutish yo'q"
+      - "PID 1 ga handler'siz signal yetmaydi; `--init` bilan tini signalni node'ga uzatadi"
+      - "Node SIGTERM'ni qabul qilmaydi; `--init` signalni node uchun SIGINT'ga aylantiradi"
+      - "Docker exec form'da `-t 3`ni kutib turadi; `--init` kutishni 0 soniyaga tushiradi"
+      - "Node ulanishlarni 3 soniya yopadi; `--init` ularni kutmasdan majburan uzib qo'yadi"
     answer: 0
     explain: "PID 1 uchun kernel default signal action'larini qo'llamaydi (Linux kursida PID 1 va signal'lar). Handler yo'q va signal e'tiborsiz: Docker timeout'ni kutib SIGKILL yuboradi (137). tini signalni bola jarayonga uzatadi; bola PID 1 emas, shuning uchun default action ishlaydi va 143 (128 + 15) bilan tugaydi."
   - q: "`CMD [\"npm\", \"start\"]` bilan ishlayotgan konteynerda `docker top` ikkita jarayon ko'rsatdi: `npm start` (PID 1) va `node server.js`. Jamoa 'bu ishlayapti, `docker stop` tez' dedi. Nega baribir exec form'da `node` ni to'g'ridan-to'g'ri ishga tushirish tavsiya etiladi?"
     options:
-      - "`npm start` Node.js'ni sekinlashtiradi"
-      - "npm signal'ni uzatishi npm versiyasi va sozlamasiga bog'liq; qo'shimcha jarayon xotira oladi, exit kodni yashirishi mumkin va xatoni ko'rish qiyinlashadi. Node'ni PID 1 qilish soddaroq va bashorat qilinadi"
-      - "`npm start` faqat root bilan ishlaydi"
-      - "`npm start` `NODE_ENV` ni o'chirib yuboradi"
+      - "`npm start` ilova kodini qo'shimcha qatlam orqali bajarib, Node.js'ni sekinlashtiradi"
+      - "Signal uzatish npm'ga bog'liq, `node` PID 1 bo'lsa uning xulqi oldindan aniq"
+      - "`npm start` script'ni ishga tushirishga root huquqini talab qiladi"
+      - "`npm start` Dockerfile'da berilgan `NODE_ENV`ni o'chirib, development'ga qaytaradi"
     answer: 1
     explain: "Bizning o'lchovda npm 10 SIGTERM'ni uzatdi (stop 0.2 s, exit 0), lekin bu npm'ning xatti-harakati, Docker kafolati emas. Node Docker jamoasi `CMD [\"node\", ...]` ni tavsiya qiladi: jarayonlar kamroq va signal to'g'ridan-to'g'ri ilovaga boradi. Boshqa variantlar noto'g'ri: tezlik, root talabi va `NODE_ENV` bilan bog'liq emas."
   - q: "Laboratoriyada `CMD npm run migrate && node server.js` yozilgan image shell form hisoblanadi. Real Alpine'da `docker exec ps` PID 1 ni `node server.js` deb ko'rsatdi. Bu nimani anglatadi?"
     options:
-      - "Model xato, shell form hech qachon muammo bermaydi"
-      - "Shell form har doim PID 1 muammosini beradi, Alpine istisno emas"
-      - "Alpine'da `sh` busybox ash: u `sh -c` dagi oxirgi buyruqni exec qiladi, shuning uchun PID 1 node bo'ladi. Debian dash bunday qilmaydi. Natija shell'ga bog'liq, shuning uchun ishonchli yo'l: exec form yoki `exec node server.js`"
-      - "Docker shell form'ni avtomatik exec form'ga o'giradi"
+      - "Model xato: shell form'da `sh` PID 1 bo'lishi hech bir image'da kuzatilmaydi"
+      - "`docker exec ps` adashgan: shell form'da PID 1 Alpine'da ham `sh` bo'lib qoladi"
+      - "Alpine'dagi busybox ash oxirgi buyruqni `exec` qiladi: natija shell'ga bog'liq"
+      - "Docker shell form'dagi `CMD`ni Alpine image'larida exec form'ga o'girib ishga tushiradi"
     answer: 2
     explain: "Model klassik holatni (sh PID 1) ko'rsatadi va bu Debian/dash uchun to'g'ri. Alpine'da busybox ash tail-exec qiladi, shuning uchun u yerda tasodifan ishlaydi. Bazani almashtirish (alpine'dan debian-slim'ga) jimgina 10 soniyalik stop va 137 olib kelishi mumkin. Aniq yozilgan exec form bu xavfni yo'q qiladi."
 task:

@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Ikki modul hech qanday import qilmaydi, lekin ikkalasi ham buyurtma holati `status === 3` \"yetkazilgan\" degani ekanini bilib ishlaydi. Bu qanday bog'liqlik?"
     options:
-      - "Bog'liqlik yo'q, chunki import yo'q"
-      - "Data coupling, chunki ikkalasi ham bir xil ma'lumot bilan ishlaydi"
-      - "Semantik (yashirin) coupling: bir modul ikkinchisining ichki qarori haqidagi bilimga tayanadi"
-      - "Temporal cohesion"
+      - "Bog'liqlik yo'q: import bo'lmasa, modullar bir-biridan mustaqil o'zgara oladi"
+      - "Data coupling: ikki modul parametr orqali oddiy qiymat almashadi"
+      - "Semantik (yashirin) coupling: ichki qaror haqidagi bilimga tayanish"
+      - "Temporal cohesion: ikkala modul bir vaqtda bajariladigan ish qiladi"
     answer: 2
     explain: "McConnell semantik coupling'ni eng xavfli tur deb ataydi: kompilyator ham, import grafi ham uni ko'rsatmaydi. Ousterhout buni information leakage deydi: bitta dizayn qarori (3 = yetkazilgan) ikki joyda yashaydi va bittasini o'zgartirsangiz ikkinchisi jim buziladi."
   - q: "`utils.ts` faylida `formatPhone`, `retryFetch`, `calculateFuelCost` va `slugify` funksiyalari bor. Bu faylning cohesion'i qanday?"
     options:
-      - "Coincidental: funksiyalarni faqat \"qayerga qo'yishni bilmadik\" degan sabab birlashtirgan"
-      - "Functional: hammasi yordamchi funksiya"
-      - "Communicational: hammasi bir xil ma'lumot bilan ishlaydi"
-      - "Sequential: biri ikkinchisining natijasini oladi"
+      - "Coincidental: ularni \"qayerga qo'yishni bilmadik\" degan sabab birlashtirgan"
+      - "Functional: hammasi yordamchi funksiya bo'lib, bitta texnik vazifani bajaradi"
+      - "Communicational: funksiyalarning hammasi bir xil ma'lumot ustida ishlaydi"
+      - "Sequential: har bir funksiya oldingisining natijasini kirish sifatida oladi"
     answer: 0
     explain: "Bu funksiyalar birga o'zgarmaydi, bir xil ma'lumot bilan ishlamaydi va bitta maqsadga xizmat qilmaydi. Bu eng past daraja - coincidental cohesion. Natija: fayl hamma joydan import qilinadi va keraksiz coupling hosil qiladi."
   - q: "Quyidagilardan qaysi biri coupling'ni haqiqatan kamaytiradi?"
@@ -38,18 +38,18 @@ quiz:
     explain: "Coupling - bu fayllar yoki importlar soni emas, modullar bir-biri haqida qancha bilishi. Interfeys qo'shish yoki event bus ishlatish bilimni kamaytirmasa, coupling joyida qoladi, faqat ko'rinmas bo'ladi."
   - q: "Ousterhout \"Better Together or Better Apart?\" savolida qaysi holatda ikki kod bo'lagini birlashtirishni tavsiya qiladi?"
     options:
-      - "Har doim, chunki kam fayl yaxshi"
-      - "Ular bir-birini tushunmasdan turib tushunib bo'lmasa yoki ma'lumot ulashsa, yoki birlashtirish interfeysni soddalashtirsa"
-      - "Hech qachon, chunki kichik modul yaxshi"
-      - "Faqat ular bir xil fayl nomiga ega bo'lsa"
+      - "Fayllar soni ko'paysa: kamroq fayl har doim soddaroq tizim degani bo'ladi"
+      - "Ma'lumot ulashsa, alohida tushunilmasa yoki interfeys soddalashsa"
+      - "Birlashtirmaslikni maslahat beradi: kichik modul har doim yaxshiroq bo'ladi"
+      - "Ikkalasi bir xil nomlash qoidasiga ega bo'lib, yonma-yon papkada tursa"
     answer: 1
     explain: "Ousterhout bir nechta belgi sanaydi: ma'lumot ulashish, birgalikda ishlatilish, konseptual bir-biriga tegishlilik, bir-birini tushunmasdan tushunib bo'lmaslik. Bunday holatda ajratish faqat interfeyslarni ko'paytirib, murakkablikni oshiradi."
   - q: "Clean Architecture'dagi Common Closure Principle (CCP) qaysi g'oyaning komponent darajasidagi ko'rinishi?"
     options:
-      - "Dependency Inversion"
-      - "Interface Segregation"
-      - "Single Responsibility: birga o'zgaradigan narsalarni birga yig'ish, turli sabab bilan o'zgaradiganlarni ajratish"
-      - "Liskov Substitution"
+      - "Dependency Inversion: komponentlar konkret kodga emas, abstraksiyaga bog'lanadi"
+      - "Interface Segregation: komponent o'ziga kerak bo'lmagan narsaga bog'lanmaydi"
+      - "Single Responsibility: birga o'zgaradiganlarni yig'ib, qolganlarini ajratish"
+      - "Liskov Substitution: komponentni uning o'rnini bosuvchisi bilan almashtirish"
     answer: 2
     explain: "Martin CCP'ni SRP'ning komponentlar uchun qayta aytilishi deb tushuntiradi. Cohesion'ning amaliy ta'rifi ham shu: birga o'zgaradigan narsalar bitta modulda yashashi kerak."
 task:

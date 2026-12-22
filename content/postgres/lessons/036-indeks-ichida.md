@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Jadvaldagi 50 qator uchun UPDATE faqat indekslangan b ustunini o'zgartirdi. a ustunidagi alohida indeks uchun nima ro'y beradi?"
     options:
-      - "Hech narsa: a ustuni o'zgarmagan, shuning uchun a indeksiga tegilmaydi"
-      - "Eski kalitlar yangi qiymat bilan joyida almashtiriladi, indeks hajmi o'zgarmaydi"
-      - "Indeks yangilangan qatorlarning yangi versiyalari uchun yangi yozuvlar oladi, chunki indeks har tuple versiyasini alohida obyekt deb biladi"
-      - "a indeksi UPDATE paytida to'liq qayta quriladi"
+      - "Hech narsa: a ustuni o'zgarmagani uchun a indeksiga yangi yozuv qo'shilmaydi"
+      - "Eski yozuvlardagi TID yangi versiyaga joyida almashtiriladi, indeks hajmi o'zgarmaydi"
+      - "U yangi tuple versiyalari uchun yangi yozuvlar oladi, chunki bunday UPDATE HOT bo'la olmaydi"
+      - "a indeksi UPDATE paytida eski yozuvlarsiz to'liq qayta quriladi va ixchamlashadi"
     answer: 2
     explain: "Indeks MVCC'ni bilmaydi: har tuple versiyasi uchun alohida yozuv kerak. UPDATE b ustunini o'zgartirgani uchun yangilanish HOT bo'la olmaydi, shuning uchun a indeksi ham yangi versiyalarga yozuv oladi (laboratoriyada 100 dan 150 ga o'sdi). Eski yozuvlarni VACUUM tozalaydi. Joyida almashtirish yo'q, to'liq qayta qurish ham yo'q."
   - q: "pg_am jadvalida 'heap' qatori ham bor, amtype = 't'. Bu nimani bildiradi?"
     options:
-      - "heap table access method (jadval uchun), amtype = 'i' esa indeks access method'lari uchun; ikkalasi ham handler funksiya orqali ulanadi"
-      - "pg_am faqat indeks access method'larini saqlaydi, heap qatori xato"
-      - "heap ham indeks turi, faqat boshqalardan sekinroq"
-      - "amtype ustuni access method'ning versiyasini bildiradi"
+      - "heap jadval access method'i, 'i' turi esa indeks access method'lariga tegishli"
+      - "pg_am indeks access method'lari uchun, heap qatori tarixiy qoldiq va ishlatilmaydi"
+      - "heap ham indeks turi: planner uni indekslar orasida eng sekini sifatida tanlaydi"
+      - "amtype ustuni access method interfeysining versiyasini bildiradi, 't' eng yangisi"
     answer: 0
     explain: "PostgreSQL'da jadval saqlash ham, indeks ham access method interfeysi orqali ulanadi. amtype = 't' table AM, 'i' index AM. Ikkalasida ham amhandler funksiyasi interfeys struct'ini qaytaradi. Boshqa javoblar pg_am mazmunini noto'g'ri tasvirlaydi."
   - q: "Ustunda text_pattern_ops indeksi bor. WHERE status >= 'shipped9998' uchun planner Seq Scan tanladi, = uchun esa Index Scan. Sabab nima?"
     options:
-      - "Planner = ni afzal ko'radi, tengsizlik operatorlari uchun hech qachon indeks ishlatmaydi"
-      - "text_pattern_ops oilasi o'zining ~<~, ~<=~, ~>=~, ~>~ operatorlarini beradi, oddiy >= esa bu oilada yo'q, shuning uchun >= bu indeksga mos kelmaydi"
-      - "Indeks eskirgan, ANALYZE bajarilmagan"
-      - "text_pattern_ops indeksi faqat LIKE bilan ishlaydi, = bilan ham ishlamasligi kerak edi"
+      - "Planner tengsizlik operatorlari uchun indeksni tanlamaydi, faqat = uchun ishlatadi"
+      - "Oddiy `>=` bu indeksning operator family'sida yo'q: unda uning o'rniga `~>=~` turadi"
+      - "Indeks statistikasi eskirgan: ANALYZE bajarilsa, `>=` ham shu indeksdan foydalanadi"
+      - "Bu indeks LIKE uchun mo'ljallangan, = uchun Index Scan chiqishi planner xatosi"
     answer: 1
-    explain: "Planner indeksni so'rovdagi operator indeks ustunining operator family'sida (pg_amop) bo'lsagina ishlatadi. text_pattern_ops oilasida = bor, lekin tartib operatorlari alohida (~<~ va boshqalar), oddiy >= yo'q. Shuning uchun = indeksga mos, >= mos emas. To'rtinchi variant noto'g'ri: = oilada bor."
+    explain: "Planner indeksni so'rovdagi operator indeks ustunining operator family'sida (pg_amop) bo'lsagina ishlatadi. text_pattern_ops oilasida = bor, lekin tartib operatorlari alohida (~<~ va boshqalar), oddiy >= yo'q. Shuning uchun = indeksga mos, >= mos emas. = bilan ham ishlamasligi kerak degan fikr noto'g'ri: = oilada bor."
   - q: "Hash indeks uchun pg_indexam_has_property(..., 'can_order') false chiqdi. Bundan qanday xulosa to'g'ri?"
     options:
-      - "Hash indeks unique bo'la olmaydi, can_order va can_unique bir narsa"
-      - "Hash indeks ustida WHERE x = 5 so'rovi ishlamaydi"
-      - "Hash indeks faqat bitmap scan bilan ishlaydi"
-      - "Hash indeks ORDER BY ni hech qachon indeks orqali bajara olmaydi va CREATE INDEX da ASC/DESC ni qabul qilmaydi"
+      - "Hash indeks unique bo'la olmaydi, chunki can_order bo'lmasa can_unique ham bo'lmaydi"
+      - "Hash indeks ustida `WHERE x = 5` so'rovi Index Scan bilan bajarila olmaydi"
+      - "Hash indeks tartib talab qilmaydigan bitmap scan bilan ishlaydi, boshqasi bilan emas"
+      - "Hash indeks ORDER BY'ni indeks orqali bajara olmaydi va CREATE INDEX'da ASC/DESC'ni qabul qilmaydi"
     answer: 3
-    explain: "can_order access method kalit tartibida qaytara olishini va ASC, DESC kabi kalit so'zlarni qabul qilishini bildiradi. Hash indeks faqat tenglikni biladi, tartib yo'q. Tenglik so'rovi esa ishlaydi, shuning uchun WHERE x = 5 ishlamaydi degan javob xato. Hash indeks bitmap scan'ni ham, oddiy Index Scan'ni ham qo'llaydi, shuning uchun uchinchi variant ham noto'g'ri. can_unique alohida xossa va can_order'dan kelib chiqmaydi."
+    explain: "can_order access method kalit tartibida qaytara olishini va ASC, DESC kabi kalit so'zlarni qabul qilishini bildiradi. Hash indeks faqat tenglikni biladi, tartib yo'q. Tenglik so'rovi esa ishlaydi, shuning uchun WHERE x = 5 ishlamaydi degan javob xato. Hash indeks bitmap scan'ni ham, oddiy Index Scan'ni ham qo'llaydi, shuning uchun faqat bitmap scan bilan ishlaydi degan javob ham noto'g'ri. can_unique alohida xossa va can_order'dan kelib chiqmaydi."
   - q: "Planner bitta indeks bo'yicha ikki usulda ishlay oladi: Index Scan va Bitmap Index Scan. Interfeys darajasida bu farq nimadan?"
     options:
-      - "Ular bir xil funksiyani chaqiradi, farq faqat EXPLAIN'dagi nomda"
-      - "Index Scan amgettuple'ni (TID'larni birma-bir, tartib bilan), Bitmap Index Scan amgetbitmap'ni (barcha TID'larni bir chaqiruvda, tartibsiz bitmap sifatida) ishlatadi"
-      - "Index Scan faqat unique indekslarda, bitmap esa faqat unique bo'lmaganlarda ishlaydi"
-      - "Bitmap Index Scan indeksni o'qimaydi, u faqat heap sahifalarini o'qiydi"
+      - "Ikkalasi bir xil AM funksiyasini chaqiradi, farq EXPLAIN'dagi nomda va heap o'qishda"
+      - "Birinchisi `amgettuple` (TID birma-bir), ikkinchisi `amgetbitmap` (hammasi birdan)"
+      - "Index Scan unique indekslar uchun, Bitmap Index Scan esa unique bo'lmaganlari uchun"
+      - "Bitmap Index Scan indeksni o'qimaydi, bitmap'ni heap sahifalarini skanlab tuzadi"
     answer: 1
     explain: "amgettuple har chaqiruvda bitta TID qaytaradi va tartib hamda scan yo'nalishini qo'llaydi; amgetbitmap barcha mos TID'larni bir chaqiruvda bitmap'ga yig'adi, tartib va index-only scan yo'q, lekin indeks sahifalari qulfini kamroq almashtiradi. Access method ikkalasini ham, bittasini ham amalga oshirishi mumkin: BRIN va GIN faqat amgetbitmap'ni beradi."
   - q: "Quyidagilardan qaysi biri operator class va operator family farqini to'g'ri aytadi?"
     options:
-      - "Operator class bitta tur uchun operatorlar va support function'lar to'plami; operator family bir necha class'ni va ular orasidagi tur-aro operatorlarni (masalan int4 = int8) birlashtiradi"
-      - "Operator family indeks turini (btree, hash) belgilaydi, operator class esa saralash tartibini"
-      - "Ular sinonim: ikkalasi ham pg_opclass jadvalida saqlanadi"
-      - "Operator class faqat C tilidagi kengaytmalar uchun, oddiy turlarda family ishlatiladi"
+      - "Class bitta tur uchun to'plam, family esa bir necha class va tur-aro operatorlarni birlashtiradi"
+      - "Family indeks turini (btree, hash) belgilaydi, class esa shu indeksdagi saralash yo'nalishini"
+      - "Ular sinonim: ikkalasi ham `pg_opclass` jadvalidagi bitta yozuvning ikki xil nomlanishidir"
+      - "Class C tilidagi kengaytma turlari uchun, family esa o'rnatilgan oddiy turlar uchun ishlatiladi"
     answer: 0
     explain: "pg_opclass har bir (access method, tur) uchun class'ni saqlaydi, pg_opfamily esa ularni guruhlaydi: integer_ops oilasida int2, int4 va int8 class'lari va ular orasidagi < <= = >= > operatorlari bor (laboratoriyada integer = bigint kabi qatorlar ko'rindi). Shu sababli planner WHERE int4col = 5::int8 uchun ham indeksni ishlata oladi."
   - q: "Jamoadagi dasturchi 'barcha text ustunlarga text_pattern_ops indeks qo'yaylik, LIKE tez bo'ladi' dedi. Eng muhim qarshi dalil qaysi?"
     options:
-      - "text_pattern_ops indeksi har doim ikki baravar katta bo'ladi"
-      - "PostgreSQL bunday indeksni yaratishga ruxsat bermaydi"
-      - "Bunday indeks oddiy <, <=, >=, > va ORDER BY uchun ishlatilmaydi, shuning uchun diapazon va saralash so'rovlari uchun alohida default class indeksi baribir kerak bo'ladi"
-      - "text_pattern_ops indeksi faqat bir marta, jadval bo'sh paytida yaratiladi"
+      - "Bunday indeks har doim taxminan ikki baravar katta bo'ladi, chunki matnni ikki tartibda saqlaydi"
+      - "Bitta ustunda default indeks bilan yonma-yon bunday indeks yaratishga PostgreSQL ruxsat bermaydi"
+      - "U oddiy `<`, `>` va ORDER BY'ga yaramaydi, ular uchun default indeks baribir kerak"
+      - "Bunday indeks keyingi INSERT'larda yangilanmaydi, shuning uchun uni muntazam qayta qurish kerak"
     answer: 2
     explain: "Pattern class'lari oddiy tartib operatorlarini bermaydi, shuning uchun diapazon so'rovlari va ORDER BY ularni ishlatmaydi. Hajm bo'yicha farq yo'q (ikkalasi ham text kalitlarini saqlaydi), yaratish ham cheklanmagan. Kerak bo'lsa ikkala indeks yaratiladi, lekin har biri yozuvlarni sekinlashtiradi (48-darsda). Bu dars laboratoriyasida >= misolida ko'rinadi."
 task:

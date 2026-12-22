@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Tranzaksiya BEGIN ISOLATION LEVEL REPEATABLE READ bilan ochildi. Uning snapshot'i qachon olinadi va qachongacha amal qiladi?"
     options:
-      - "BEGIN buyrug'i bajarilganda olinadi va COMMIT gacha amal qiladi"
-      - "Tranzaksiyaning birinchi so'rovida (tranzaksiyani boshqarish buyruqlaridan tashqari birinchi SELECT, INSERT, UPDATE, DELETE yoki MERGE) olinadi va tranzaksiya oxirigacha o'zgarmaydi"
-      - "Har bir buyruq oldidan yangi snapshot olinadi, shuning uchun Read Committed bilan farqi yo'q"
-      - "COMMIT paytida olinadi: shunda tranzaksiya eng yangi holatni ko'radi"
+      - "BEGIN buyrug'i bajarilganda olinadi va COMMIT gacha o'zgarmaydi"
+      - "Birinchi so'rov boshida olinadi va tranzaksiya oxirigacha o'zgarmaydi"
+      - "Har bir buyruq boshida yangidan olinadi va shu buyruq tugaguncha"
+      - "Birinchi yozuv buyrug'ida olinadi va COMMIT gacha o'zgarmaydi"
     answer: 1
     explain: "Hujjatga ko'ra snapshot birinchi tranzaksiya-boshqaruvsiz buyruq boshida olinadi, shuning uchun BEGIN dan keyin so'rovsiz o'tgan vaqt snapshot'ga kirmaydi. Laboratoriyadagi SET TRANSACTION ISOLATION LEVEL xatosi ham shundan: birinchi so'rovdan keyin darajani o'zgartirib bo'lmaydi. Har buyruqqa yangi snapshot olish Read Committed xususiyati (22-darsda)."
   - q: "Ikkala tranzaksiya Repeatable Read'da. A qator 1 ni yangiladi (hali commit yo'q). B shu qatorni yangilamoqchi. Keyin A commit qiladi. B'da nima bo'ladi?"
     options:
-      - "B A'ning qiymatini ko'rib, uni asos qilib yangilashni davom ettiradi (EvalPlanQual), xuddi Read Committed'dagidek"
-      - "B kutmaydi: darhol 40001 xatosi chiqadi, chunki qator band"
-      - "B A'ning o'zgarishini jimgina ustidan yozadi: lost update"
-      - "B avval A tugashini kutadi; A commit qilgach B 'could not serialize access due to concurrent update' xatosi bilan tugaydi"
+      - "B A'ning yangi qiymatini asos qilib davom etadi (EvalPlanQual), Read Committed'dagidek"
+      - "B kutmaydi: qator band bo'lgani uchun unga darhol 40001 serialization xatosi qaytariladi"
+      - "B A'ni kutadi va commit'dan keyin o'z eski qiymatini jimgina ustidan yozadi (lost update)"
+      - "B avval A tugashini kutadi; A commit qilgach `could not serialize access` xatosi bilan tugaydi"
     answer: 3
     explain: "Birinchi o'zgartiruvchi hali ishlayotgan bo'lsa, ikkinchisi kutadi. Birinchisi rollback qilsa, ikkinchi davom etadi. Birinchisi commit qilsa, ikkinchining snapshot'i uni ko'rmaydi va qatorni o'zgartirish uchun 'yangi versiyani asos qilish' mumkin emas: xato. EvalPlanQual Read Committed'da ishlaydi, Repeatable Read'da emas. Darhol xato faqat kutish kerak bo'lmagan holat, ya'ni A allaqachon commit qilgan bo'lsa."
   - q: "Quyidagilardan qaysi biri Repeatable Read'da 40001 xatosi bilan tugashi mumkin?"
     options:
       - "O'z snapshot'idan keyin boshqa tranzaksiya commit qilgan qatorni UPDATE qiluvchi tranzaksiya"
-      - "Faqat SELECT'lardan iborat READ ONLY tranzaksiya: uzoq ishlasa, snapshot eskirib qoladi"
-      - "Boshqa jadvalga yangi qator INSERT qiluvchi tranzaksiya"
-      - "Boshqa tranzaksiya o'qiyotgan qatorni SELECT qiluvchi tranzaksiya"
+      - "Uzoq ishlagan READ ONLY tranzaksiya, chunki uning SELECT'lari uchun snapshot eskirib qoladi"
+      - "Snapshot'idan keyin boshqalar yozgan jadvalga yangi, kalitsiz qator INSERT qiluvchi tranzaksiya"
+      - "Boshqa tranzaksiya yangilayotgan qatorni oddiy SELECT bilan o'qiyotgan tranzaksiya"
     answer: 0
     explain: "Hujjat: faqat o'qiydigan tranzaksiyalar Repeatable Read'da serialization conflict olmaydi. Xato snapshot'dan keyin commit qilingan, ya'ni tranzaksiya ko'rmaydigan versiyasi bor qatorni o'zgartirishga (yoki qulflashga) urinishda chiqadi. Boshqa jadvalga INSERT yoki oddiy SELECT bunga olib kelmaydi."
   - q: "Ikki shifokor Repeatable Read'da bir vaqtda tekshirdi: navbatchilar soni 2, demak o'zimni olib tashlasam bo'ladi. Har biri o'z qatorini on_call = false qildi, ikkalasi commit qildi, navbatchi qolmadi. Nega xato chiqmadi?"
     options:
-      - "PostgreSQL'ning xatosi: Repeatable Read bunday holatda 40001 berishi kerak edi"
-      - "Repeatable Read'da phantom bor: yangi qator paydo bo'lib, hisobni buzgan"
-      - "Ular turli qatorlarni yangiladi, shuning uchun yozuv-yozuv to'qnashuvi yo'q; ikkalasi ham eski snapshot'ga tayanib qaror qildi. Bu write skew, Repeatable Read uni ushlamaydi"
-      - "Chunki tranzaksiyalar READ ONLY emas edi"
+      - "Bu PostgreSQL'dagi bug: Repeatable Read ikkinchi COMMIT'da 40001 berishi kerak edi"
+      - "Repeatable Read phantom'ga yo'l qo'yadi: yangi qator paydo bo'lib hisobni buzgan"
+      - "Turli qatorlar yangilandi, yozuv to'qnashuvi yo'q: bu write skew"
+      - "Tranzaksiyalar READ ONLY emas edi, 40001 esa faqat o'qishlar ziddiyatida chiqadi"
     answer: 2
     explain: "Birinchi o'zgartiruvchi yutadi qoidasi faqat bir xil qatorni o'zgartirish bo'lganda ishlaydi. Bu yerda qatorlar har xil, o'qilgan ma'lumot (hisob) esa ikkala tranzaksiyada ham eski snapshot'dan. Bu snapshot isolation'ning klassik anomaliyasi. Phantom bu yerda sabab emas: Repeatable Read'da phantom ko'rinmaydi. Yechim: Serializable (24-dars) yoki umumiy qatorni FOR UPDATE bilan qulflash."
   - q: "Repeatable Read tranzaksiyada UPDATE 40001 bilan yiqildi. Dasturchi SAVEPOINT qo'ygan edi va ROLLBACK TO SAVEPOINT qilib, faqat o'sha UPDATE'ni qaytadan yuboradi. Nima bo'ladi?"
     options:
-      - "Muvaffaqiyatli bo'ladi: savepoint'ga qaytish yangi snapshot oladi"
-      - "Yana xuddi shu xato chiqadi: snapshot tranzaksiya bo'yicha bitta, savepoint uni yangilamaydi, shuning uchun qator hamon 'snapshot'dan keyin o'zgargan' bo'lib qoladi"
-      - "Qator avtomatik qulflanadi va UPDATE kutadi"
-      - "Tranzaksiya Read Committed'ga tushadi"
+      - "Muvaffaqiyatli bo'ladi: savepoint'ga qaytish tranzaksiyaga yangi snapshot beradi"
+      - "Yana shu xato chiqadi: snapshot tranzaksiyaga bitta, savepoint uni yangilamaydi"
+      - "Qator avtomatik qulflanadi va UPDATE boshqa sessiya tugashini kutib bajariladi"
+      - "Tranzaksiya Read Committed'ga tushadi va UPDATE yangi versiyaga qo'llanadi"
     answer: 1
     explain: "Snapshot butun tranzaksiya uchun bitta. ROLLBACK TO SAVEPOINT faqat savepoint'dan keyingi o'zgarishlarni bekor qiladi, snapshot qolaveradi, demak o'sha qator hamon ko'rinmaydigan versiyaga ega. Qayta urinish faqat tranzaksiyani boshidan boshlash orqali ishlaydi: yangi snapshot yangi versiyani ko'radi."
   - q: "Servis 40001 xatosini ushlab, faqat oxirgi INSERT'ni qayta yuboradi, oldingi SELECT natijalarini saqlab qoladi. Nima uchun bu noto'g'ri?"
     options:
-      - "INSERT qayta yuborilmaydi, chunki unique indeks xato beradi"
-      - "PostgreSQL xato qaytargan tranzaksiyani qayta ochish uchun maxsus buyruq (RETRY) beradi, undan foydalanish kerak"
-      - "Xato 40001 bo'lsa retry umuman kerak emas, ilova foydalanuvchiga xato ko'rsatishi shart"
-      - "Hujjat tavsiyasiga ko'ra butun tranzaksiya, qaror qabul qiluvchi mantiq bilan birga, boshidan bajarilishi kerak: eski o'qishlar eski snapshot'ga tegishli va endi yaroqsiz bo'lishi mumkin"
+      - "Snapshot'idan keyin o'zgargan jadvalga INSERT'ni qayta yuborsa, unique indeks albatta xato beradi"
+      - "PostgreSQL bunday holat uchun maxsus RETRY buyrug'ini beradi, qo'lda qayta yuborish o'rniga o'sha kerak"
+      - "40001 da retry foydasiz: xato takrorlanadi, shuning uchun uni foydalanuvchiga ko'rsatish kerak"
+      - "Qaror qabul qiluvchi mantiq bilan butun tranzaksiya boshidan bajarilishi kerak: eski o'qishlar yaroqsiz"
     answer: 3
     explain: "Xato tranzaksiya qarorlari eskirganini bildiradi: SELECT natijalari eski snapshot'dan. Shuning uchun qayta urinish SQL'ni, qiymat tanlovini va shartlarni ham boshidan bajarishi kerak. PostgreSQL avtomatik retry yoki RETRY buyrug'ini taklif qilmaydi, chunki to'g'riligini kafolatlay olmaydi."
   - q: "Hisobot job'i bir necha jadvaldan ketma-ket yig'adi va natijalar bir-biriga mos kelishi kerak. Faqat o'qiydi, hech narsa yozmaydi. Qaysi daraja mantiqli?"
     options:
-      - "Repeatable Read (kerak bo'lsa READ ONLY bilan): hamma so'rov bitta snapshot'ni ko'radi va yozmagani uchun serialization failure olmaydi"
-      - "Serializable, chunki faqat u izchil ko'rinish beradi"
-      - "Read Committed: har so'rov eng yangi ma'lumotni ko'radi, bu eng to'g'ri"
-      - "Daraja farq qilmaydi: bitta so'rovlar ketma-ketligi har doim izchil"
+      - "Repeatable Read (READ ONLY bilan): bitta snapshot, yozuvsiz 40001 ham yo'q"
+      - "Serializable: bir necha so'rovga izchil ko'rinishni faqat shu daraja beradi"
+      - "Read Committed: har so'rov eng yangi ma'lumotni ko'radi va natija aniqroq"
+      - "Farqi yo'q: bitta tranzaksiyadagi so'rovlar har qanday darajada izchil"
     answer: 0
     explain: "Bu Repeatable Read'ning asosiy foydali holati: bitta qotirilgan ko'rinish, yozuv yo'qligi uchun 40001 xavfi yo'q. Read Committed'da ikkinchi so'rov birinchisidan keyin commit bo'lgan o'zgarishlarni ham ko'rishi mumkin va yig'indilar mos kelmay qoladi. Serializable ham ishlaydi, lekin bu holatda ortiqcha."
 task:

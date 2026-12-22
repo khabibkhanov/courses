@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Policy `deployments` resursiga yozilgan: replicas 2 dan kam bo'lsa rad etadi. `kubectl patch` bilan replicas 1 qilish rad etildi, lekin `kubectl scale --replicas=1` o'tib ketdi. Nega?"
     options:
-      - "`kubectl scale` admission'dan o'tmaydi, chunki u faqat controller'larga murojaat qiladi"
-      - "Binding'da `Warn` rejimi yoqilgan edi"
-      - "`scale` boshqa resursga (`deployments/scale` subresource) so'rov yuboradi, policy esa faqat `deployments` ga moslangan"
-      - "CEL ifodasi `scale` so'rovlarida xato beradi va `failurePolicy: Ignore` ularni o'tkazadi"
+      - "`kubectl scale` admission'dan o'tmay, to'g'ridan-to'g'ri controller'ga boradi"
+      - "Binding'da `Warn` rejimi turgan, shuning uchun `patch` ham, `scale` ham o'tishi mumkin"
+      - "`scale` so'rovi boshqa resursga, ya'ni `deployments/scale` ga boradi, policy esa uni qamramaydi"
+      - "CEL ifodasi `scale` da xato bergan va `failurePolicy: Ignore` uni o'tkazgan"
     answer: 2
-    explain: "Admission so'rovni resurs va subresource bo'yicha moslaydi. `deployments/scale` alohida tur (Scale obyekti), unda `spec.template` ham, `object.spec.replicas` ham Deployment shaklida emas. Real klasterda aynan shu kuzatildi. Aylanib o'tishni yopish uchun `deployments/scale` ni alohida qoida bilan qamrab olish kerak. Admission `scale` ni o'tkazib yubormaydi (A), binding Deny edi (B), xato bo'lmagan (D)."
+    explain: "Admission so'rovni resurs va subresource bo'yicha moslaydi. `deployments/scale` alohida tur (Scale obyekti) bo'lib, Deployment shaklida emas: unda `spec.template` yo'q. Real klasterda aynan shu kuzatildi. Aylanib o'tishni yopish uchun `deployments/scale` ni alohida qoida bilan qamrab olish kerak. `kubectl scale` ham admission'dan o'tadi, binding esa `Deny` rejimida edi (`patch` rad etilgan) va CEL ifodasi xato bermagan."
   - q: "Kyverno'da bir policy konteynerga `allowPrivilegeEscalation: false` ni mutate bilan qo'shadi, boshqa policy esa shu maydon `false` ekanini validate qiladi. Foydalanuvchi maydonni yozmagan. Natija?"
     options:
-      - "Validate rad etadi, chunki foydalanuvchi maydonni yozmagan"
-      - "Tartib belgilanmagan, natija tasodifiy"
-      - "Ikkala policy bir vaqtda ishlaydi va natija yo'q"
-      - "Obyekt o'tadi: avval barcha mutate qoidalar ishlaydi, validating bosqich o'zgargan obyektni ko'radi"
+      - "Validate rad etadi, chunki u foydalanuvchi yuborgan asl obyektni tekshiradi"
+      - "Natija tasodifiy, chunki mutate va validate tartibi belgilanmagan"
+      - "Ikkala policy bir maydonga tegishi konflikt beradi va so'rov rad etiladi"
+      - "Obyekt o'tadi: avval mutate ishlaydi, validate esa o'zgargan obyektni ko'radi"
     answer: 3
     explain: "Kubernetes admission'da mutating bosqich validating bosqichdan oldin keladi, shuning uchun validate mutate natijasini ko'radi. Laboratoriyadagi model ham shu tartibda ishlaydi va natijada `securityContext.allowPrivilegeEscalation: false` paydo bo'ladi. Tartib belgilangan, tasodifiy emas."
   - q: "Validating webhook `failurePolicy: Fail`, webhook pod'lari esa o'sha webhook tekshiradigan namespace'da joylashgan. Webhook pod'lari yiqildi. Nima bo'ladi?"
     options:
-      - "Yangi pod'lar (webhook pod'larining o'zi ham) yaratilmaydi: API server webhook'ga yetolmaydi va so'rovni rad etadi, klaster o'zini tiklay olmaydi"
-      - "Hamma so'rovlar o'tadi, chunki webhook javob bermasa admission o'tkazib yuboriladi"
-      - "Faqat yangi Deployment'lar rad etiladi, pod'lar yaratilishi davom etadi"
-      - "API server webhook'ni avtomatik o'chiradi"
+      - "Yangi pod'lar, webhook'niki ham, rad etiladi va u o'zini tiklay olmaydi"
+      - "So'rovlar o'taveradi, chunki javob bermagan webhook admission'da o'tkazib yuboriladi"
+      - "Faqat yangi Deployment'lar rad etiladi, mavjud ReplicaSet'lar pod yaratishda davom etadi"
+      - "API server bir necha xatodan keyin webhook konfiguratsiyasini avtomatik o'chirib qo'yadi"
     answer: 0
     explain: "`Fail` bo'lganda webhook'ga yetib bo'lmasa so'rov rad etiladi. Webhook'ni ishga tushiradigan pod ham shu tekshiruvdan o'tishi kerak bo'lsa, aylana hosil bo'ladi. Shu sababli webhook o'z namespace'ini va `kube-system` ni `namespaceSelector` bilan chiqarib qo'yadi, `timeoutSeconds` ni qisqa tutadi va 2-3 replika ishlatadi. `Ignore` ga o'tkazish xavfsizlikni susaytiradi, lekin klaster qulamaydi."
   - q: "Yangi policy'ni production'ga joriy qilyapsiz va mavjud yuzlab Deployment'lar uni buzishi mumkin. `ValidatingAdmissionPolicyBinding` uchun eng xavfsiz birinchi qadam?"
     options:
-      - "`validationActions: [Warn, Audit]`: hech narsa rad etilmaydi, buzilishlar ogohlantirish va audit logda ko'rinadi; keyin `Deny` ga o'tiladi"
-      - "`validationActions: [Deny, Warn]`: ham rad etadi, ham ogohlantiradi"
-      - "Policy'ni `failurePolicy: Ignore` qiling, shunda u hech qachon ishlamaydi"
-      - "Avval `Deny` yoqing, shikoyat bo'lsa o'chirasiz"
+      - "`validationActions: [Warn, Audit]` bilan kuzatib, keyin `Deny` qilish"
+      - "`validationActions: [Deny, Warn]` bilan boshlab, xabarlarni o'qish"
+      - "`failurePolicy: Ignore` qo'yib, buzilishlarni jimgina o'tkazib yuborish"
+      - "Darhol `Deny` yoqib, shikoyat kelgan jamoalar uchun o'chirib turish"
     answer: 0
     explain: "Hujjatga ko'ra `Deny` va `Warn` birga ishlatilmaydi (ikkalasi bir xil xabarni takrorlaydi). `[Warn, Audit]` rejimi API javobini o'zgartirmaydi, lekin kim nimani buzayotganini ko'rsatadi. `failurePolicy` esa policy'ning o'z xatolari (masalan CEL xatosi) uchun, ifoda `false` bo'lganda emas."
   - q: "Policy faqat registry nomini va image'da `@sha256:` borligini tekshiradi. Bu qaysi hujumni yopmaydi?"
     options:
-      - "Noma'lum registry'dan image tortishni"
-      - "Mutable tag (`:1.8`) bilan image'ni almashtirib qo'yishni"
-      - "Ishonchli registry'ga hujumchi o'zi yuklagan, lekin imzolanmagan image'ni digest bilan ko'rsatishni"
-      - "`:latest` dan foydalanishni"
+      - "Ro'yxatda yo'q, noma'lum registry'dan image tortib ishga tushirishni"
+      - "Mutable tag (`:1.8`) ortidagi image'ni keyinchalik almashtirib qo'yishni"
+      - "Ishonchli registry'ga yuklangan imzosiz image'ni digest bilan ishlatishni"
+      - "`:latest` tag'i bilan har safar boshqa image tortilib qolishini"
     answer: 2
     explain: "Registry va digest tekshiruvi image nimadan kelishini va o'zgarmasligini ta'minlaydi, lekin uni kim yaratganini emas. Imzo (cosign va Sigstore) aynan shuni isbotlaydi: shu digest ma'lum CI identity (OIDC issuer va subject) tomonidan imzolangan. Laboratoriyadagi `verifyImages` modeli imzoni tekshirmaydi, faqat registry va digest."
   - q: "Gatekeeper'da yangi Constraint'ni `enforcementAction: dryrun` bilan yaratdingiz. Nima kuzatiladi?"
     options:
-      - "Buzgan obyektlar rad etiladi, lekin faqat 10 daqiqa"
-      - "Hech narsa tekshirilmaydi, constraint o'chirilgan hisoblanadi"
-      - "Constraint faqat yangi obyektlarda ishlaydi, mavjudlariga tegmaydi"
-      - "Obyektlar rad etilmaydi, buzganlar Constraint'ning `status` maydonida violation sifatida ro'yxatlanadi"
+      - "Buzgan obyektlar dastlabki 10 daqiqada o'tadi, keyin `deny` kuchga kiradi"
+      - "Hech narsa tekshirilmaydi: `dryrun` constraint'ni butunlay o'chirib qo'yadi"
+      - "Foydalanuvchi har buzilishda darhol `kubectl` ogohlantirishini oladi"
+      - "Obyektlar rad etilmaydi, buzganlari Constraint'ning `status` maydonida ko'rinadi"
     answer: 3
     explain: "Gatekeeper hujjatiga ko'ra `dryrun` o'zgartirishsiz qo'yiladi va ta'sir qiladigan resurslar `status` da ko'rinadi (audit shu ro'yxatni to'ldiradi). `warn` foydalanuvchiga darhol ogohlantirish beradi, `deny` (default) rad etadi. Bu VAP'dagi `Audit` va `Warn` rejimlariga o'xshash rollout yo'li."
   - q: "`cosign verify` keyless imzoda `--certificate-identity` va `--certificate-oidc-issuer` nima uchun majburiy?"
     options:
-      - "Ular imzo faylining joylashuvini ko'rsatadi"
-      - "Keyless sertifikat har kimga beriladi: tekshiruv imzo haqiqiyligini emas, aynan kutilgan CI identity imzolaganini ham tasdiqlashi kerak"
-      - "Ular Rekor jurnalini o'chiradi"
-      - "Ular faqat tezlik uchun, tekshiruvga ta'sir qilmaydi"
+      - "Ular registry'dagi imzo fayli va sertifikat joylashgan manzilni ko'rsatadi"
+      - "Imzo har qanday kalitdan emas, aynan kutilgan CI identity'dan ekanini tasdiqlash uchun"
+      - "Ular Rekor jurnaliga so'rov yubormay, imzoni offline tekshirishni yoqadi"
+      - "Ular tekshiruv natijasiga ta'sir qilmaydi, faqat audit log'ga yozib qo'yiladi"
     answer: 1
     explain: "Fulcio OIDC token bergan istalgan identity'ga qisqa muddatli sertifikat beradi. Faqat imzo kriptografik to'g'ri ekanini tekshirish yetmaydi: hujumchi ham o'z identity'si bilan imzolay oladi. Identity (masalan sizning workflow'ingiz) va issuer (masalan GitHub OIDC) kutilganga mos kelishi shart."
 task:

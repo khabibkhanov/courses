@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "`kubectl apply -f cm.yaml -v=6` birinchi marta `GET .../configmaps/ingest-cfg 404 Not Found`, keyin `POST .../configmaps 201 Created` ko'rsatdi. Bu xato emasmi?"
     options:
-      - "Xato: kubectl noto'g'ri URL'ga murojaat qildi"
-      - "Normal: client-side apply avval obyekt bormi deb so'raydi (GET). Yo'q bo'lsa yaratadi (POST), bor bo'lsa farqni hisoblab PATCH yuboradi"
-      - "Normal: har `apply` doim avval o'chirib, keyin yaratadi"
-      - "Xato: ConfigMap uchun POST emas, PUT ishlatilishi kerak"
+      - "Xato: kubectl noto'g'ri URL'ga borgan, 404 ConfigMap API yo'qligini bildiradi"
+      - "Normal: avval GET bilan tekshiradi, obyekt yo'q bo'lsa POST bilan yaratadi"
+      - "Normal: `apply` har safar avval o'chirishga urinadi, keyin qaytadan yaratadi"
+      - "Xato: yaratish PUT bilan bo'ladi, POST 201 esa nusxa obyekt paydo bo'lganini bildiradi"
     answer: 1
     explain: "Client-side apply mantig'i kubectl ichida: obyektni o'qiydi, `last-applied-configuration` bilan taqqoslaydi va POST yoki PATCH tanlaydi. 404 bu yerda oddiy 'hali yo'q' javobi. O'chirib-yaratish `apply` ning ishi emas, yaratish uchun POST to'g'ri."
   - q: "Informer `list` qildi (resourceVersion 5471), keyin `watch?resourceVersion=5471` ochdi, lekin server `410 Expired: too old resource version` qaytardi (masalan, mijoz uzoq vaqt uzilgan edi). Mijoz nima qilishi kerak?"
     options:
-      - "Watch'ni o'sha resourceVersion bilan qayta-qayta ochish"
-      - "resourceVersion'ni 1 ga tushirib qayta watch qilish"
-      - "Hech narsa: mijoz xatoni e'tiborsiz qoldirishi mumkin"
-      - "Lokal keshni tashlab, yangi `list` qilish va watch'ni yangi `resourceVersion` bilan boshlash: server eski tarixni saqlamaydi (compaction)"
+      - "O'sha `resourceVersion=5471` bilan watch'ni muvaffaqiyatgacha qayta ochish"
+      - "`resourceVersion=1` bilan watch ochib, butun o'zgarishlar tarixini boshidan o'qib chiqish"
+      - "410 ni e'tiborsiz qoldirib, eski keshga tayanib keyingi voqealarni kutish"
+      - "Yangi `list` qilib keshni yangilash va yangi `resourceVersion` dan watch ochish"
     answer: 3
     explain: "Server cheklangan muddat tarix saqlaydi (etcd 3 da default 5 daqiqa). Eski versiyadan watch ochib bo'lmaydi, uni qayta urinish yordam bermaydi. To'g'ri yo'l: relist, keshni qayta qurish, yangi versiyadan watch. Client-go Reflector buni avtomatik bajaradi."
   - q: "Nega `kubectl get pods -A` so'rovida URL oxirida `?limit=500` bor?"
     options:
-      - "kubectl katta ro'yxatlarni bo'laklab (chunk) oladi: server 500 tagacha obyekt va davom ettirish tokenini (`continue`) qaytaradi, shu tufayli server va mijoz xotirasi bitta ulkan javob bilan yuklanmaydi"
-      - "Kubernetes bir namespace'da 500 tadan ortiq pod'ga ruxsat bermaydi"
-      - "Bu foydalanuvchi bergan filtr"
-      - "500 millisekund timeout"
+      - "kubectl ro'yxatni 500 talik bo'laklarda `continue` token bilan oladi"
+      - "Klaster bir namespace'dan ko'pi bilan 500 ta pod qaytarishga ruxsat beradi"
+      - "kubectl eng yangi 500 ta pod'ni ko'rsatib, qolganini chiqishdan tashlab yuboradi"
+      - "Bu so'rov timeout'i: server 500 millisekundda ulgurganini qaytaradi"
     answer: 0
     explain: "`limit` va `continue` bilan sahifalash katta klasterlarda zarur. `kubectl --chunk-size` bilan o'zgartiriladi. Bu cheklov emas, shunchaki sahifa o'lchami: ro'yxat baribir to'liq olinadi."
   - q: "CI `kubectl apply --server-side --field-manager=ci` bilan Deployment'ni `replicas: 3` bilan qo'lladi. Keyin HPA yoki kimdir `kubectl scale --replicas=5` qildi. CI keyingi deploy'da conflict xatosini oldi. Nima uchun va qanday to'g'rilanadi?"
     options:
-      - "Server xato qildi, qayta urinish kerak"
-      - "Manifest sintaksisi noto'g'ri"
-      - "`replicas` maydoniga boshqa manager (`kubectl`, `scale` subresource) egalik qilyapti. To'g'ri yechim: manifest'dan `replicas` ni olib tashlash (HPA bilan boshqariladigan maydonni CI egallamasin), yoki ataylab ustidan yozish kerak bo'lsa `--force-conflicts`"
-      - "`--field-manager` bayrog'i server-side apply'da ishlamaydi"
+      - "CI eski `resourceVersion` yuborgan: run'ni qayta ishga tushirishning o'zi yetadi"
+      - "Server-side apply mavjud obyektni yangilamaydi: ikkinchi deploy'da `replace` kerak"
+      - "`replicas` ga boshqa manager egalik qilyapti: maydonni manifest'dan olib tashlang"
+      - "`--field-manager=ci` har run'da yangi nom bo'lishi kerak, aks holda o'zi bilan to'qnashadi"
     answer: 2
     explain: "Server-side apply maydon egaligini kuzatadi. Boshqa manager o'zgartirgan maydonni sizning qiymatingiz bilan jimgina ustidan yozmaydi: conflict beradi. Bu 43-darsdagi 'maydonga bitta ega' qoidasi, API darajasida. `--force-conflicts` egalikni o'zingizga oladi, shuning uchun uni ataylab ishlating."
   - q: "Rolga `deployments` uchun `get`, `patch` ruxsati berilgan, lekin `kubectl scale deploy web --replicas=2` `Forbidden` xatosini qaytaradi. Nima uchun?"
     options:
-      - "`scale` alohida subresource (`deployments/scale`) orqali PATCH qiladi, RBAC'da subresource uchun alohida ruxsat kerak"
-      - "scale buyrug'i faqat cluster-admin uchun"
-      - "Rolga `create` ruxsati yetishmayapti"
-      - "RBAC verb'larni tekshirmaydi"
+      - "`scale` `deployments/scale` subresource'iga boradi, unga alohida ruxsat kerak"
+      - "`scale` ni RBAC bilan berib bo'lmaydi, u faqat `cluster-admin` roliga ochiq"
+      - "`scale` yangi pod yaratgani uchun rolda `deployments` ga `create` ham bo'lishi kerak"
+      - "`scale` butun obyektni PUT bilan yozadi, shuning uchun `update` verb'i yetishmayapti"
     answer: 0
     explain: "Yuqorida ko'rilgan so'rov: `PATCH /apis/apps/v1/namespaces/<ns>/deployments/web/scale`. Subresource (`scale`, `status`, `log`, `exec`) uchun RBAC'da `deployments/scale` kabi alohida resurs yoziladi (116-darsda). `create` bu holat bilan bog'liq emas."
   - q: "`kubectl get cm tracker-cfg -v=8` da `Accept: application/json;as=Table;v=v1;g=meta.k8s.io` sarlavhasi bor. Bu nimani anglatadi?"
     options:
-      - "kubectl javobni jadval formatida chop etish uchun o'zi hisoblaydi, server esa faqat JSON beradi"
-      - "Server jadval (Table) ko'rinishida ustunlar va qatorlarni o'zi tayyorlab qaytaradi: `get` chiqishidagi ustunlarni (`NAME`, `DATA`, `AGE`) server aniqlaydi, shuning uchun kubectl CRD'larning ustunlarini ham bilmasdan ko'rsata oladi"
-      - "Faqat ConfigMap uchun maxsus format"
-      - "Mijoz serverga jadval yuboryapti"
+      - "kubectl to'liq JSON olib, jadval ustunlarini mijoz tomonida o'zi hisoblaydi"
+      - "Server ustun va qatorlarni o'zi tayyorlab, Table ko'rinishida qaytaradi"
+      - "ConfigMap uchun maxsus format: `data` kalitlari alohida jadval qilib olinadi"
+      - "kubectl serverga Table yuborib, undan ConfigMap'ni yangilashni so'rayapti"
     answer: 1
     explain: "Server-side printing: `get` ustunlari resurs turi bilan serverda aniqlanadi (CRD'da `additionalPrinterColumns`). kubectl faqat Table'ni chizadi. `-o yaml` yoki `-o json` so'ralganda esa to'liq obyekt keladi."
   - q: "Ikki xil Pod'ning `resourceVersion` qiymatlari: `5472` va `5495`. Ularni solishtirish haqida to'g'ri gap?"
     options:
-      - "Solishtirish mumkin emas, ular har doim shaffof bo'lmagan satr"
-      - "Faqat bir xil namespace'dagi obyektlarni solishtirish mumkin"
-      - "5495 doim 5472 dan 23 ta o'zgarish keyin degani, o'rtadagi har qiymat shu obyektniki"
-      - "Bir turdagi obyektlar (ikkalasi Pod) uchun Kubernetes 1.35+ da bu butun sonlar sifatida tartiblanadi: 5495 keyinroq o'zgargan. Lekin qiymatni o'zgartirmasdan serverga qaytarish va turli turlar orasida solishtirmaslik kerak"
+      - "Solishtirib bo'lmaydi: 1.35+ da ham bu tartibsiz, ichi yopiq satr"
+      - "Faqat bitta namespace ichida solishtiriladi, chunki har namespace'ning o'z hisoblagichi bor"
+      - "5495 bitta Pod'ning 5472 dan keyingi 23-o'zgarishi ekanini bildiradi"
+      - "1.35+ da bir tur ichida butun son sifatida solishtiriladi: 5495 keyinroq"
     answer: 3
     explain: "Hujjat: resourceVersion bir tur ichida monoton oshuvchi butun son sifatida tartiblanadi (1.35 dan conformance talabi) va namespace'lar orasida ham solishtiriladi. Qiymatni o'zgartirmasdan qaytarish shart. Oradagi sonlar boshqa obyektlarning o'zgarishlariga ham tegishli bo'lishi mumkin, ular global hisoblagichdan keladi."
 task:

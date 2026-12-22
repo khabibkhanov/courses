@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Lug'atda n ta so'z bor. Uzunligi L bo'lgan so'z trie'da bor-yo'qligini tekshirish murakkabligi?"
     options:
-      - "O(n), hamma so'z bilan solishtiriladi"
-      - "O(L log n): har bir belgi uchun binary search"
-      - "O(L): har belgi uchun bitta tugundan o'tamiz, n ga bog'liq emas"
-      - "O(1): hash kabi"
+      - "O(n): so'z lug'atdagi har bir so'z bilan navbatma-navbat solishtiriladi"
+      - "O(L log n): har bir belgi uchun so'zlar orasida binary search qilinadi"
+      - "O(L): har belgiga bitta tugun o'tiladi, n ga bog'liq emas"
+      - "O(1): trie so'zni hash jadvaldagi kabi bitta murojaatda topadi"
     answer: 2
     explain: "Trie'da so'zning har bir belgisi bitta tugundan bolaga o'tishga mos keladi, qadamlar soni L. n ning ahamiyati yo'q: lug'at katta bo'lsa tugunlar ko'p, lekin yo'l uzunligi L. O(1) bo'lmaydi, chunki so'zni o'qish uchun L qadam kerak (hash table ham hash hisoblashda L qadam sarflaydi)."
   - q: "Trie'ga faqat \"card\" qo'shildi. search(\"car\") va startsWith(\"car\") natijalari?"
     options:
-      - "false va true: 'car' yo'li bor, lekin 'r' tugunida so'z tugaganlik belgisi yo'q"
-      - "true va true"
-      - "false va false"
-      - "true va false"
+      - "false va true: yo'l bor, lekin 'r' da so'z oxiri belgisi yo'q"
+      - "true va true: yo'l mavjud bo'lgani uchun ikkalasi ham topiladi"
+      - "false va false: 'car' alohida so'z sifatida hech qachon qo'shilmagan"
+      - "true va false: search yo'lni, startsWith esa oxir belgisini tekshiradi"
     answer: 0
     explain: "'car' yo'li mavjud (c, a, r tugunlari bor), shuning uchun startsWith true. Lekin so'z sifatida 'car' qo'shilmagan, shuning uchun 'r' tugunida isEnd belgisi o'rnatilmagan va search false. Aynan shu belgi to'liq so'z bilan prefiksni farqlaydi: u bo'lmasa har qanday prefiks so'z bo'lib qolardi."
   - q: "26 ta kichik harfli alfavit, har bir tugunda 26 elementli massiv (R-way trie). Lug'atda jami 10^6 belgi bor, prefikslar kam umumiy. Xotira haqida qaysi gap to'g'ri?"
     options:
-      - "Xotira so'zlar soniga bog'liq emas"
-      - "Tugunlar 26 baravar kam bo'ladi"
-      - "Xotira faqat eng uzun so'zga bog'liq"
-      - "10^6 tugungacha bo'lishi mumkin, har birida 26 ta slot: 26 * 10^6 ga yaqin slot, ularning ko'pchiligi bo'sh; Map yoki siyrak ko'rinish buni qisqartiradi"
+      - "Xotira lug'atdagi so'zlar va belgilar soniga deyarli bog'liq bo'lmaydi"
+      - "Umumiy prefikslar tufayli tugunlar belgilardan 26 baravar kam bo'ladi"
+      - "Xotira faqat eng uzun so'z uzunligiga, ya'ni daraxt chuqurligiga bog'liq"
+      - "Tugunlar 10^6 gacha yetib, 26 * 10^6 slotning ko'pi bo'sh qolishi mumkin"
     answer: 3
     explain: "Eng yomon holatda har bir belgi alohida tugun, shuning uchun tugunlar soni jami belgilar soniga teng. Massiv ko'rinishida har tugun 26 slot egallaydi va ularning ko'pi bo'sh. Map (yoki faqat mavjud bolalar ro'yxati) xotirani tugun soniga mutanosib qiladi, lekin har bir kirish sekinroq va qo'shimcha narxga ega."
   - q: "Trie'da \"car\" va \"card\" bor. \"car\" ni o'chirish kerak. To'g'ri amal?"
     options:
-      - "'c', 'a', 'r' tugunlarini daraxtdan olib tashlash"
-      - "Faqat 'r' tugunidagi isEnd belgisini o'chirish; 'r' tuguni 'card' uchun kerak, shuning uchun tugun qoladi"
-      - "'r' tugunini va uning bolalarini o'chirish"
-      - "Butun trie'ni qayta qurish"
+      - "'c', 'a', 'r' tugunlarining uchalasini ham daraxtdan olib tashlash"
+      - "Faqat 'r' tugunidagi isEnd belgisini olib, tugunning o'zini qoldirish"
+      - "'r' tugunini uning barcha bolalari bilan birga daraxtdan o'chirish"
+      - "Butun trie'ni 'car' so'zisiz, boshidan boshlab qaytadan qurib chiqish"
     answer: 1
     explain: "'r' tugunining 'd' bolasi bor: u 'card' yo'lining qismi. Tugunni o'chirsak 'card' yo'qoladi. Faqat belgi olinadi. Tugunni haqiqatan o'chirish faqat uning bolalari yo'q va u boshqa so'zning oxiri bo'lmaganda to'g'ri (pastdan yuqoriga kesish)."
   - q: "search(\"c.r\") ('.' istalgan bitta harf) wildcard qidiruvi trie'da qanday ishlaydi va narxi qanday?"
     options:
-      - "O(L): '.' belgisi ham bitta tugun deb olinadi"
-      - "Hash bilan O(1)"
-      - "'.' o'rnida barcha bolalarga rekursiv tushiladi: eng yomon holatda ko'p shoxlanadi, narx tugunlar soniga yaqin bo'lishi mumkin, lekin faqat mos yo'llar kuzatiladi"
-      - "O(n log n): avval saralash kerak"
+      - "O(L): '.' oddiy belgi kabi bitta tugunga o'tadi, shoxlanish yo'q"
+      - "O(1): '.' bor so'z hash qilinib, to'g'ridan-to'g'ri jadvaldan topiladi"
+      - "'.' da barcha bolalarga tushiladi; narx tugunlar soniga yetishi mumkin"
+      - "O(n log n): avval so'zlar saralanib, keyin '.' o'rni binary search qilinadi"
     answer: 2
     explain: "Wildcard o'rnida aniq belgi yo'q, shuning uchun hamma bolalarni sinab ko'rish kerak. Har '.' bilan shoxlanish 26 martagacha ko'payishi mumkin, eng yomon holat 26^(wildcardlar soni) tartibida cheklanadi, lekin tugunlar sonidan oshmaydi. Aniq harflar yo'lni kesadi. Oddiy O(L) faqat wildcard yo'q holatga tegishli."
   - q: "Faqat `Set<string>` bilan startsWith(prefix) so'rovlariga javob berish nega qiyin?"
     options:
-      - "Set faqat sonlarni saqlay oladi"
-      - "Set hash bo'yicha ishlaydi: yaqin hash'lar yaqin satrlar degani emas, prefiks bo'yicha qidirish uchun hamma elementni ko'rishga to'g'ri keladi: O(n * L)"
-      - "Set elementlarni saralangan holda saqlaydi, shuning uchun hammasi tez"
-      - "Set'da startsWith metodi bor, lekin sekin"
+      - "Set faqat sonlarni prefiks bo'yicha solishtira oladi, satrlarni solishtira olmaydi"
+      - "Set aniq moslikni topadi xolos, prefiks uchun hamma elementni ko'rish kerak"
+      - "Set satrlarni saralab saqlaydi, shuning uchun prefiks oralig'i yo'qoladi"
+      - "Set'ning o'z startsWith metodi har chaqiruvda yangi trie qurishi kerak"
     answer: 1
     explain: "Hash table aniq tenglikni tezlatadi, tartib yoki yaqinlik haqida ma'lumot saqlamaydi. Prefiksni topish uchun hamma elementni tekshirish kerak: O(n * L). Trie yoki tartiblangan massiv va binary search shu savol uchun yaratilgan. Set sonlardan boshqa narsani ham saqlaydi va tartibni saqlamaydi."
 task:

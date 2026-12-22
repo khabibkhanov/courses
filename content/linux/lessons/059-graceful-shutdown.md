@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Konteynerda `CMD node server.js` (exec shakli) bor, `docker stop` hamisha aniq 10 soniya oladi va exit code 137. Ilovada `process.on('SIGTERM')` yo'q. Nega 137?"
     options:
-      - "Docker SIGTERM'ni yubormaydi, faqat SIGKILL yuboradi"
-      - "Node.js SIGTERM'ni ushlamaydi, shuning uchun jarayon darhol o'ladi va kod 143 bo'ladi"
-      - "Ilova PID 1: handler'siz SIGTERM kernel tomonidan tashlab yuboriladi, 10 soniyadan keyin SIGKILL (128+9=137) yuboriladi"
-      - "SIGTERM yetib bordi, ammo ilova xotira yetishmasligidan OOMKilled bo'ldi"
+      - "Docker SIGTERM yubormaydi, `docker stop` 10 soniya kutib, faqat SIGKILL yuboradi"
+      - "Node.js PID'dan qat'i nazar SIGTERM'ni e'tiborsiz qoldiradigan qilib ishga tushadi"
+      - "PID 1: handler'siz SIGTERM tashlanadi, 10 soniyadan keyin SIGKILL (128+9) keladi"
+      - "SIGTERM yetib bordi, lekin yopilish paytida xotira tugab, ilova OOMKilled bo'ldi"
     answer: 2
     explain: "PID 1 ga faqat u o'zi handler o'rnatgan signal'lar yetkaziladi. Handler yo'q, SIGTERM e'tiborsiz qoladi (real tajribada Node.js PID 1 sifatida TERM ga ham, INT ga ham javob bermadi), runtime kutish muddatidan keyin SIGKILL yuboradi. Xuddi shu ilova PID 1 bo'lmasa, SIGTERM'dan darhol o'lardi (143). OOM bo'lsa Reason `OOMKilled` ko'rinardi va 10 s kutish bo'lmasdi."
   - q: "Dockerfile'da `CMD npm start`. Pod o'chirilganda ilovaning shutdown handler'i hech qachon log yozmaydi. Eng ehtimolli sabab?"
     options:
-      - "npm va ichki `sh -c` signal'ni ilovaga uzatmaydi: PID 1 (npm) o'ladi yoki signal o'rtada qoladi, ilova esa SIGKILL oladi"
-      - "Kubernetes SIGTERM'ni faqat Deployment o'chirilganda yuboradi, pod o'chirilganda emas"
-      - "Node.js handler'lari faqat `process.exit()` bilan ishlaydi"
-      - "SIGTERM faqat oxirgi konteynerga yuboriladi"
+      - "`npm` va `sh -c` o'rtada turadi: SIGTERM ilovaga yetmaydi, keyin SIGKILL keladi"
+      - "Kubernetes SIGTERM'ni Deployment o'chirilganda yuboradi, bitta pod uchun yubormaydi"
+      - "Node.js handler'lari `npm start` ostida faqat `process.exit()` bilan ro'yxatdan o'tadi"
+      - "SIGTERM pod'dagi oxirgi ishga tushgan konteynerga yuboriladi, ilovangizga yetmaydi"
     answer: 0
     explain: "`npm start` va `sh -c` o'rtada turadigan jarayonlar. Real tajribada npm PID 1 bo'lganda ilova 'SIGTERM keldi' deb yozmadi: PID 1 chiqib ketgach namespace ichidagi hamma jarayon SIGKILL oladi. Yechim: `CMD [\"node\", \"server.js\"]` (to'g'ridan-to'g'ri), shell kerak bo'lsa `exec node ...`, yoki tini kabi init."
   - q: "`terminationGracePeriodSeconds: 30`, `preStop: sleep 20`, ilovaning SIGTERM'dan keyingi drain vaqti 15 soniya. Natija?"
     options:
-      - "Graceful: preStop va drain alohida hisoblanadi, har biriga 30 soniya"
-      - "Graceful: 20 soniyalik preStop grace period'ga kirmaydi"
-      - "Ilova 15 soniyada chiqadi va 0 qaytaradi, chunki SIGTERM darhol yuboriladi"
-      - "SIGKILL: grace period preStop bilan birga sanaladi, SIGTERM 20-soniyada yuboriladi va 10 soniya qoladi, 15 soniya drain sig'maydi (exit 137)"
+      - "Graceful: `preStop` va drain'ning har biriga alohida 30 soniyalik muddat beriladi"
+      - "Graceful: 20 soniyalik `preStop` grace period'ga kirmaydi, drain'ga 30 soniya qoladi"
+      - "Graceful: SIGTERM `preStop` bilan parallel yuboriladi va drain 15 soniyada tugaydi"
+      - "SIGKILL: `preStop` grace period ichida sanaladi, drain'ga 10 soniya qoladi va sig'maydi"
     answer: 3
     explain: "Kubernetes hujjati bo'yicha preStop avval ishlaydi va SIGTERM undan keyin yuboriladi; umumiy kutish muddati bitta. 20 + 15 = 35 > 30, shuning uchun 30-soniyada SIGKILL. Yechim: `terminationGracePeriodSeconds` ni oshirish yoki preStop/drain'ni qisqartirish."
   - q: "Node.js serverida SIGTERM handler'ida `server.close()` chaqirildi, lekin jarayon tugamayapti va 30 soniyadan keyin SIGKILL oladi. Eng ehtimolli sabab?"
     options:
-      - "`server.close()` faqat SIGINT bilan ishlaydi"
-      - "Hali tugamagan ulanishlar, intervallar yoki ochiq resurslar (DB pool, queue consumer) event loop'ni tirik ushlab turibdi"
-      - "Kernel SIGTERM'ni ikkinchi marta yuborishni talab qiladi"
-      - "`server.close()` jarayonni darhol o'ldiradi, shuning uchun muammo boshqa joyda"
+      - "`server.close()` SIGINT uchun mo'ljallangan, SIGTERM handler'ida u ishlamaydi"
+      - "So'rovlar, intervallar yoki DB pool kabi resurslar event loop'ni ushlab turibdi"
+      - "Kernel jarayonni tugatish uchun SIGTERM'ni ikkinchi marta yuborishni kutmoqda"
+      - "`server.close()` jarayonni darhol o'ldiradi, sabab esa handler chaqirilmaganida"
     answer: 1
     explain: "Node.js event loop'da faol handle bor ekan chiqmaydi. `server.close()` yangi ulanishni to'xtatadi va (Node 19+) idle keep-alive ulanishlarni yopadi, lekin ishlayotgan so'rovlar, `setInterval`, DB pool va queue consumer'lar alohida yopilishi kerak. Qolgan handle'larni `why-is-node-running` kabi vosita yoki `process.getActiveResourcesInfo()` ko'rsatadi; kutish muddati uchun `unref()` qilingan taymer ham kerak."
   - q: "Kubernetes'da pod o'chirilmoqda. Load balancer bir necha soniya hali ham yangi so'rovlarni shu pod'ga yuboryapti, ilova esa SIGTERM'dan keyin darhol ulanishlarni rad qilmoqda va 502 chiqmoqda. Nima sodir bo'lyapti va nima qilish kerak?"
     options:
-      - "Pod'ni endpoint'lardan olib tashlash SIGTERM yuborish bilan bir vaqtda boshlanadi va tarmoqqa tarqalishi vaqt oladi: preStop'da qisqa kutish (yoki handler'da kichik pauza) yangi so'rovlar to'xtaguncha pod'ni tirik ushlaydi"
-      - "Kubernetes noto'g'ri ishlayapti, bu bug"
-      - "SIGTERM'ni umuman ushlamaslik kerak"
-      - "`terminationGracePeriodSeconds: 0` qo'yish kerak"
+      - "Endpoint'dan olib tashlash kechroq tarqaladi: `preStop` da qisqa kutish kerak"
+      - "Bu Kubernetes bug'i: SIGTERM'dan oldin trafik to'liq to'xtashi kafolatlangan"
+      - "Bu readiness probe xatosi: SIGTERM'ni ushlamaslik kerak, shunda 502 yo'qoladi"
+      - "Grace period xalaqit beryapti: `terminationGracePeriodSeconds: 0` qo'yish kerak"
     answer: 0
     explain: "Control plane pod'ni EndpointSlice'dan olib tashlashni kubelet shutdown boshlagan bir paytda boshlaydi, lekin balansirovshchiklar va kube-proxy buni biroz keyin ko'radi (hujjat ikkalasi bir vaqtda ketishini aytadi). Natijada SIGTERM'dan keyin ham so'rov kelishi mumkin. Odatiy yechim: preStop'da qisqa `sleep`, so'ng drain. Grace 0 esa darhol SIGKILL degani."
   - q: "systemd unit `Type=simple`, `KillMode=control-group` (default), `TimeoutStopSec` berilmagan. `systemctl stop` qanday ishlaydi?"
     options:
-      - "Faqat asosiy jarayonga SIGKILL yuboriladi"
-      - "Unit'ning hamma jarayonlariga SIGTERM yuboriladi, `TimeoutStopSec` (default 90 s, DefaultTimeoutStopSec) ichida chiqmaganlariga SIGKILL"
-      - "Hech narsa yuborilmaydi, systemd faqat unit holatini o'zgartiradi"
-      - "SIGHUP yuboriladi va jarayon konfiguratsiyani qayta o'qiydi"
+      - "Unit'ning asosiy jarayoniga darhol SIGKILL yuboriladi, qolganlariga tegilmaydi"
+      - "Hamma jarayonga SIGTERM, `DefaultTimeoutStopSec` (90 s) dan keyin SIGKILL"
+      - "Asosiy jarayonga SIGTERM, qolganlari esa unit to'xtagandan keyin ishlayveradi"
+      - "Hamma jarayonga SIGHUP yuboriladi, ular konfiguratsiyani qayta o'qib chiqadi"
     answer: 1
     explain: "systemd.kill(5): avval KillSignal (default SIGTERM), keyin muddat tugasa SIGKILL (SendSIGKILL=yes). `control-group` rejimida unit cgroup'idagi hamma jarayon nishon. Timeout ko'rsatilmasa DefaultTimeoutStopSec (systemd-system.conf'da 90 s) ishlatiladi. Docker (10 s) va Kubernetes (30 s) bilan bir xil sxema, faqat default muddatlar farq qiladi."
 task:

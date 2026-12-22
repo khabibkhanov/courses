@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Fayl serverida (`FS01$`) unconstrained delegation yoqilgan. Eng to'g'ri xavf tavsifi qaysi?"
     options:
-      - "Server faqat o'z xizmatlariga kira oladi"
-      - "Server faqat ro'yxatdagi xizmatlarga foydalanuvchi nomidan kiradi"
-      - "Serverga Kerberos bilan ulangan foydalanuvchining TGT'si serverga yetib keladi; server egallansa, shu foydalanuvchi nomidan istalgan xizmatga kirish mumkin bo'lib qoladi"
-      - "Delegatsiya faqat NTLM'ga ta'sir qiladi"
+      - "Server faqat o'z xizmatlariga foydalanuvchi nomidan murojaat qila oladi"
+      - "Server faqat ro'yxatda ko'rsatilgan xizmatlarga foydalanuvchi nomidan kiradi"
+      - "Server egallansa, ulanganlar TGT'si bilan istalgan xizmatga kirish mumkin"
+      - "Delegatsiya NTLM bilan ulanganlarga ta'sir qiladi, Kerberos TGT'si DC'da qoladi"
     answer: 2
     explain: "Unconstrained delegation'da foydalanuvchining forward qilingan TGT'si xizmat xotirasida qoladi. Cheklov yo'q, shuning uchun u eng keng turdagi delegatsiya. Ro'yxatli cheklov constrained delegation'da bo'ladi."
   - q: "Resource-based constrained delegation (RBCD) da ruxsat qayerda yoziladi?"
     options:
-      - "Domen obyektida, barcha xizmatlar uchun"
+      - "Domen obyektining atributida, ro'yxat barcha xizmatlar uchun umumiy bo'ladi"
       - "Frontend xizmat akkauntining `msDS-AllowedToDelegateTo` atributida"
-      - "KDC'ning alohida konfiguratsiya faylida"
-      - "Resurs (backend) obyektining `msDS-AllowedToActOnBehalfOfOtherIdentity` atributida"
+      - "KDC'ning har bir DC'da alohida saqlanadigan konfiguratsiya faylida"
+      - "Backend obyektining `msDS-AllowedToActOnBehalfOfOtherIdentity` atributida"
     answer: 3
     explain: "Classic constrained delegation'da ro'yxat frontendda, RBCD'da resursning o'zida. Shuning uchun kompyuter obyektiga yozish huquqi RBCD uchun xavfli."
   - q: "`svc_web` akkauntida `TRUSTED_TO_AUTH_FOR_DELEGATION` biti va `msDS-AllowedToDelegateTo` bor. Bu nimani qo'shimcha anglatadi?"
     options:
-      - "Protocol transition: xizmat foydalanuvchi Kerberos bilan kirmagan bo'lsa ham uning nomidan ticket olishi mumkin"
-      - "Delegatsiya o'chirilgan"
-      - "Akkaunt Protected Users a'zosi"
-      - "Faqat RC4 ishlatiladi"
+      - "Protocol transition: Kerberos'siz kirgan foydalanuvchi nomidan ham ticket olinadi"
+      - "Delegatsiya vaqtincha o'chirilgan: ro'yxat saqlanadi, lekin KDC uni e'tiborga olmaydi"
+      - "Akkaunt Protected Users a'zosi: uning o'z ticket'i boshqalarga delegatsiya qilinmaydi"
+      - "Unconstrained delegation: xizmat ro'yxatdan tashqaridagi xizmatlarga ham kira oladi"
     answer: 0
     explain: "Protocol transition bilan akkauntning egallanishi ta'siri kengayadi: hujumchi foydalanuvchidan hech qanday Kerberos isbotini kutishi shart emas. Shu sababli laboratoriya uni high deb baholaydi."
   - q: "Domain Admin akkauntini delegatsiyadan himoya qilishning to'g'ri usuli qaysi?"
     options:
-      - "Parolini qisqartirish"
-      - "`Account is sensitive and cannot be delegated` belgisi yoki (sinovdan keyin) Protected Users a'zoligi"
-      - "Akkauntni barcha serverlarda lokal admin qilish"
-      - "NTLM'ni yoqish"
+      - "Parolini qisqartirib, tez-tez almashtirish: shunda eski ticket darhol yaroqsiz bo'ladi"
+      - "`Account is sensitive and cannot be delegated` yoki sinalgan Protected Users a'zoligi"
+      - "Akkauntni barcha serverlarda lokal admin qilish: shunda delegatsiyaga ehtiyoj qolmaydi"
+      - "Domenda uning uchun NTLM'ni yoqish: NTLM bilan kirishda TGT serverga yuborilmaydi"
     answer: 1
     explain: "Belgilangan akkaunt ticket'i delegatsiya qilinmaydi. Protected Users a'zoligi ham delegatsiyani to'sadi, lekin boshqa cheklovlar ham qo'yadi, shuning uchun avval sinaladi."
   - q: "Kompyuter akkauntining delegatsiya ro'yxati o'zgardi. Qaysi hodisa buni ko'rsatishi mumkin (tegishli audit yoqilgan bo'lsa)?"
     options:
-      - "`4625`"
-      - "`4771`"
-      - "`4742` (`AllowedToDelegateTo` maydoni) yoki `5136`"
-      - "`4776`"
+      - "`4625` yoki `4624`"
+      - "`4771` yoki `4768`"
+      - "`4742` yoki `5136`"
+      - "`4776` yoki `4769`"
     answer: 2
     explain: "`4742` computer akkaunti o'zgarishini, `4738` foydalanuvchi akkaunti o'zgarishini yozadi; atribut yozilishining o'zi `5136` da ko'rinadi (SACL kerak)."
   - q: "RBCD yozuvi `WS-102$` obyektida turibdi. `svc_web` akkauntida delegatsiya o'chirilsa, nima bo'ladi?"
     options:
-      - "RBCD yozuvi qoladi: u resurs obyektida, uni ham alohida tozalash kerak"
-      - "RBCD avtomatik o'chadi"
-      - "Akkaunt o'chiriladi"
-      - "Constrained delegation RBCD'ga aylanadi"
+      - "RBCD yozuvi qoladi: u resursda, alohida tozalanadi"
+      - "RBCD yozuvi frontend bilan birga avtomatik o'chadi"
+      - "`WS-102$` akkaunti domenda avtomatik o'chirib qo'yiladi"
+      - "RBCD o'rniga constrained delegation yozuvi paydo bo'ladi"
     answer: 0
     explain: "RBCD atributi resursda saqlanadi. Frontend akkauntni o'zgartirish resursdagi ruxsatni olib tashlamaydi."
 task:

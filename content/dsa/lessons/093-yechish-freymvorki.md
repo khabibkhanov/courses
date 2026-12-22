@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "longestStreak da seriyani faqat x - 1 to'plamda bo'lmasa boshlaymiz. Bu nega umumiy vaqtni O(n) qiladi?"
     options:
-      - "Chunki to'plamdan qidirish O(log n)"
-      - "Har bir qiymat ko'pi bilan bitta seriyaning ichida bosib o'tiladi, shuning uchun ichki sikllarning umumiy qadamlari n dan oshmaydi"
-      - "Chunki massiv oldindan saralanadi"
-      - "Chunki seriya uzunligi doim 1 ga teng bo'ladi"
+      - "Chunki Set'dan qidirish O(log n) oladi va bu saralashning n log n narxidan ancha arzonroq"
+      - "Har qiymat ko'pi bilan bitta seriyada bosib o'tiladi: ichki qadamlar n dan oshmaydi"
+      - "Chunki Set qiymatlarni tartiblangan holda saqlaydi va seriyalar ketma-ket o'qiladi"
+      - "Chunki har bir seriyaning uzunligi o'rtacha o'zgarmas, ichki sikl O(1) marta aylanadi"
     answer: 1
     explain: "x - 1 to'plamda bo'lsa, x seriyaning o'rtasi yoki oxiri, uni tashqi sikl o'tkazib yuboradi. Faqat seriya boshlaridan yuqoriga yuramiz va har bir qiymat aynan bitta seriyaga tegishli, shuning uchun ichki sikl jami n dan ko'p qadam qilmaydi. Har bir boshdan boshlash esa n(n-1)/2 qadam beradi. To'plamdan qidirish O(1) o'rtacha, O(log n) emas."
   - q: "Saralash asosidagi yechim [1, 2, 2, 3] ni 2 deb hisobladi (to'g'risi 3). Xato qayerda?"
     options:
-      - "Saralash tartibni buzgan"
-      - "Massiv juda qisqa"
-      - "Teng qo'shni qiymat seriyani nolga qaytaradi; takrorlarni o'tkazib yuborish yoki dedublikatsiya kerak"
-      - "Saralashda taqqoslash funksiyasi manfiy sonlarni ishlamaydi"
+      - "Saralash asl tartibni buzib, seriyani uzib qo'ygan"
+      - "Massiv juda qisqa, oxirgi seriya hisobga kirmay qolgan"
+      - "Teng qo'shni qiymat seriyani uzib yuborgan"
+      - "Komparatorsiz sort 1, 2, 2, 3 ni satr sifatida chalkashtirgan"
     answer: 2
     explain: "sorted[i] === sorted[i-1] + 1 sharti 2 va 2 uchun yolg'on, shuning uchun else shoxchasi run ni 1 ga tushiradi. Takror qiymat seriyani uzmasligi kerak: teng bo'lsa run o'zgarmaydi. Bu klassik chekka holat (takrorlar), uni qo'lda misol tuzishda topish mumkin."
   - q: "Polya'ning 'orqaga qarab tekshirish' bosqichi intervyuda nimaga mos keladi?"
     options:
-      - "Masalani qayta o'qish"
-      - "Interviewerdan natijani so'rash"
-      - "Brute force'ni o'chirib tashlash"
-      - "Kodni test misollari bilan yurgizish, murakkablikni qayta aytish va yechimni boshqa yo'l bilan tekshirish yoki umumlashtirish"
+      - "Kod yozishdan oldin masalani qayta o'qib, kirish va chiqishni aniqlashtirishga"
+      - "Yechim to'g'ri yoki noto'g'riligini interviewerdan so'rab, tasdig'ini olishga"
+      - "Optimal yechim yozilgach, brute force variantini kod ichidan o'chirib tashlashga"
+      - "Kodni misollarda yurgizib, yechimni boshqa yo'l bilan ham tekshirishga"
     answer: 3
     explain: "To'rtinchi bosqich: natijani tekshirish, boshqa yo'l bilan olish mumkinmi, usulni boshqa masalaga qo'llab bo'ladimi. Intervyuda bu kodni misol va chekka holatlar bilan yurgizish, murakkablikni qayta aytish va trade-off'larni muhokama qilishga to'g'ri keladi. Masalani qayta o'qish birinchi bosqich, interviewerdan javob so'rash esa yechim emas."
   - q: "Tartibsiz massivdagi eng uzun ketma-ket seriyani topish uchun O(n) dan tezroq yechim bo'lishi mumkinmi?"
     options:
-      - "Ha, O(log n): binary search ishlatiladi"
-      - "Ha, O(1): javob massivning birinchi elementida"
-      - "Yo'q: har bir element natijaga ta'sir qilishi mumkin, shuning uchun kamida n ta elementni ko'rish kerak"
-      - "Ha, O(sqrt n)"
+      - "Ha, O(log n): binary search seriya chegaralarini elementlarni o'qimay topadi"
+      - "Ha, O(1): Set qurilgach, eng uzun seriya uzunligi to'g'ridan-to'g'ri o'qiladi"
+      - "Yo'q: istalgan element javobga ta'sir qilishi mumkin, barchasini ko'rish shart"
+      - "Ha, O(sqrt n): tasodifiy tanlangan elementlar atrofini tekshirish yetarli bo'ladi"
     answer: 2
     explain: "Best Theoretical Time Complexity: biz yengib bo'lmaydigan pastki chegara. Massiv tartibsiz, bitta o'qilmagan element seriyani uzaytirishi mumkin, shuning uchun hamma elementni ko'rish shart: Omega(n). Binary search saralangan kirishda ishlaydi (saralangan massivda son qidirish O(log n)), bu yerda esa kirish tartibsiz."
   - q: "Qo'lda yechib bo'lmaydigan (yo'l topilmayotgan) masalada Tech Interview Handbook tavsiya qilgan usullardan qaysi biri to'g'ri tartibda boshlanadi?"
     options:
-      - "Darhol eng murakkab tuzilma (trie) bilan kodlashni boshlash"
-      - "Masalani o'tkazib yuborish"
-      - "Interviewerdan to'g'ridan-to'g'ri yechimni so'rash"
-      - "Misolni chizish va qo'lda yechish, yana misollar tuzish, masalani qismlarga bo'lish, keyin mos ma'lumotlar tuzilmalarini birma-bir sinash"
+      - "Darhol trie kabi kuchli tuzilmani tanlab kodlash, keyin misollar bilan moslashtirish"
+      - "Masalani o'tkazib yuborib, vaqt qolsa oxirida yana qaytib, noldan boshlab o'ylash"
+      - "Interviewerdan yechim g'oyasini to'g'ridan-to'g'ri so'rab, so'ng uni kodga aylantirish"
+      - "Misolni chizib qo'lda yechish, qismlarga bo'lish, so'ng tuzilmalarni birma-bir sinash"
     answer: 3
     explain: "Handbook usullari: masalani chizish, qo'lda yechish, ko'proq misol keltirish, mustaqil qismlarga ajratish va keyin keng tarqalgan ma'lumotlar tuzilmalarini (hash map, graf, stack va queue, heap, trie) birma-bir sinash. Qo'lda yechilgan jarayon ko'pincha kodga aylanadigan reja bo'ladi."
   - q: "Brute force'da har bir x uchun yuqoriga qarab seriyani sanash n(n-1)/2 qadam berdi (n = 4000 da 7 998 000), optimal yechim 8000 qadam qildi. Ortiqcha ish nimada?"
     options:
-      - "Seriyaning o'rtasidan boshlangan sanashlar boshidan boshlanganida allaqachon bajarilgan ishni takrorlaydi"
-      - "To'plam juda katta"
-      - "Qiymatlar saralanmagan"
-      - "Xotira yetishmaydi"
+      - "O'rtadan boshlangan sanashlar boshidan sanashdagi ishni qayta takrorlaydi"
+      - "Set'dagi qiymatlar ko'payib, har bir qidiruv O(n) vaqt ola boshlaydi"
+      - "Qiymatlar saralanmagani uchun har bir sanash butun massivni qayta o'qiydi"
+      - "Har bir sanash yangi Set yaratadi va vaqt asosan xotira ajratishga ketadi"
     answer: 0
     explain: "Seriya 0..n-1 bo'lsa, x dan boshlangan sanash n - x qadam qiladi va u 0 dan boshlangan sanashning bir qismi. Takroriy ishni topish (Handbook texnikasi: overlapping and repeated computation) yaxshilash yo'lini ko'rsatadi: faqat seriyaning boshidan boshlang. Xotira yoki saralanganlik bu yerda sabab emas."
 task:

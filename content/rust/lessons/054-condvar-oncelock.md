@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega Condvar::wait har doim sikl ichida (yoki wait_while bilan) chaqirilishi kerak?"
     options:
-      - "Aks holda kod kompilyatsiya bo'lmaydi"
-      - "wait faqat siklda ishlaydi"
-      - "wait spurious wakeup bilan (hech kim notify qilmasa ham) uyg'onishi mumkin va notify kelganda shart allaqachon boshqa thread tomonidan o'zgartirilgan bo'lishi mumkin; shartni har uyg'onishda qayta tekshirish kerak"
-      - "Siklsiz wait Mutex'ni qayta lock qilmaydi"
+      - "Siklsiz `wait` chaqirilsa, compiler kodni kompilyatsiya qilmaydi"
+      - "`wait` bir marta chaqirilsa uxlamaydi, uni sikl o'zi uxlatib turadi"
+      - "Spurious wakeup bo'lishi mumkin, shartni qayta tekshirish shart"
+      - "Siklsiz `wait` uyg'onganda Mutex'ni qayta lock qilmasdan qaytadi"
     answer: 2
     explain: "std hujjati: wait spurious wakeup'larga moyil, shuning uchun shart qaytganda tekshiriladi. Sikl (yoki wait_while) buni avtomatlashtiradi. Kompilyator siklni talab qilmaydi va wait Mutex'ni qaytib kelganda har doim qayta lock qilib qaytaradi."
   - q: "Quyidagi kod nima uchun xato? `let guard = m.lock().unwrap(); cv.wait(guard).unwrap(); println!(\"{}\", *guard);`"
     options:
-      - "Condvar Mutex bilan ishlatilmaydi"
-      - "wait guard'ni egalik bilan oladi (lock'ni ochish uchun) va yangi guard qaytaradi; eski guard ko'chirilgan, uni ishlatish E0382. Natijani qayta o'zgaruvchiga olish kerak: `let guard = cv.wait(guard).unwrap();`"
-      - "unwrap() Condvar'da ishlamaydi"
-      - "println! guard bilan ishlamaydi"
+      - "Condvar Mutex bilan emas, faqat RwLock guard'i bilan ishlatiladi"
+      - "`wait` guard'ni egalik bilan oladi, eski `guard` ko'chgan (E0382)"
+      - "`wait` Result qaytarmaydi, shuning uchun unga `unwrap()` chaqirib bo'lmaydi"
+      - "MutexGuard Display emas, shuning uchun `println!` uni chiqara olmaydi"
     answer: 1
-    explain: "wait(guard) guard'ni iste'mol qiladi: ichkarida lock ochiladi, thread uxlaydi, uyg'onganda lock qayta olinib, yangi guard qaytariladi. Kod `borrow of moved value: guard` (E0382) beradi. Bu tip tizimining shartni lock ostida tekshirishni majburlashi: lock'siz wait qilib bo'lmaydi."
+    explain: "wait(guard) guard'ni iste'mol qiladi: ichkarida lock ochiladi, thread uxlaydi, uyg'onganda lock qayta olinib, yangi guard qaytariladi. Kod `borrow of moved value: guard` (E0382) beradi, shuning uchun natijani qayta o'zgaruvchiga olish kerak: `let guard = cv.wait(guard).unwrap();`. Lock'siz wait qilib bo'lmaydi: shart lock ostida tekshiriladi."
   - q: "Producer `cv.notify_one()` ni chaqirdi, lekin consumer hali `wait`ga kirmagan edi. Shart Mutex ichidagi holatda saqlanmagan (faqat notify). Nima bo'ladi?"
     options:
-      - "Notify yo'qoladi: kutayotgan thread bo'lmasa notify hech narsa qilmaydi va keyin kelgan consumer abadiy kutadi (lost wakeup). Shart (bool yoki navbat) Mutex ichida saqlanishi shart"
-      - "Notify navbatda turadi va keyingi wait'ni uyg'otadi"
-      - "Panic"
-      - "Condvar xabarni Mutex ichida saqlaydi"
+      - "Notify yo'qoladi va keyin `wait` ga kirgan consumer abadiy kutib qolishi mumkin"
+      - "Notify navbatda saqlanib turadi va consumer'ning keyingi wait'ini uyg'otadi"
+      - "`notify_one` kutayotgan thread topolmasa, producer thread'da panic beradi"
+      - "Condvar signalni Mutex ichiga yozib qo'yadi va consumer uni o'shandan o'qiydi"
     answer: 0
-    explain: "Condvar holatni saqlamaydi, u faqat 'uyg'otish' signali. Kutayotgan yo'q bo'lsa notify yo'qoladi. Shuning uchun haqiqiy holat (bool, navbat) Mutex ichida turadi, consumer avval shartni tekshiradi, kerak bo'lsagina wait qiladi (wait_while shuni qiladi)."
+    explain: "Condvar holatni saqlamaydi, u faqat 'uyg'otish' signali. Kutayotgan yo'q bo'lsa notify yo'qoladi (lost wakeup). Shuning uchun haqiqiy holat (bool, navbat) Mutex ichida turadi, consumer avval shartni tekshiradi, kerak bo'lsagina wait qiladi (wait_while shuni qiladi)."
   - q: "`static CONFIG: OnceCell<u32> = OnceCell::new();` nima uchun kompilyatsiya bo'lmaydi va nima bilan almashtiriladi?"
     options:
-      - "OnceCell faqat String uchun; OnceLock<u32>"
-      - "static'da hech narsa bo'lmaydi; thread_local"
-      - "OnceCell Send emas; Rc"
-      - "OnceCell Sync emas va static Sync talab qiladi (E0277); thread-safe varianti OnceLock"
+      - "OnceCell faqat String saqlaydi; u32 uchun `OnceLock<u32>` olinadi"
+      - "static ichida `new()` chaqirib bo'lmaydi; `thread_local!` kerak"
+      - "OnceCell Send emas; uni `Rc<OnceCell<u32>>` bilan o'rash kerak"
+      - "OnceCell Sync emas, static esa Sync talab qiladi; OnceLock kerak"
     answer: 3
     explain: "static o'zgaruvchi hamma thread'lardan ko'rinadi, shuning uchun tipi Sync bo'lishi kerak. std::cell::OnceCell Sync emas (ichki o'zgaruvchanlik sinxronlashtirilmagan); compiler aynan OnceLock'ni taklif qiladi. OnceCell o'zi Send, shuning uchun 'Send emas' noto'g'ri."
   - q: "8 thread bir vaqtda birinchi marta `static TABLE: LazyLock<Vec<u32>> = LazyLock::new(|| load())` ga murojaat qiladi. `load()` necha marta chaqiriladi?"
     options:
-      - "8 marta, har thread uchun bir marta"
-      - "Aniq 1 marta: LazyLock bitta thread'ga initsializatsiyani bajartiradi, qolganlari tugashini kutadi"
-      - "Noma'lum, race bor"
-      - "0 marta, LazyLock faqat bir thread'da ishlaydi"
+      - "8 marta: har bir thread o'z nusxasini o'zi initsializatsiya qiladi"
+      - "Aniq 1 marta: bitta thread bajaradi, qolganlari uni kutib turishadi"
+      - "Noma'lum: thread'lar poygasiga qarab 1 dan 8 martagacha chaqiriladi"
+      - "0 marta: LazyLock faqat bitta thread murojaat qilganda ishlaydi"
     answer: 1
     explain: "LazyLock (Rust 1.80 dan) thread-safe: init closure aniq bir marta ishlaydi, boshqa thread'lar kutadi. Agar closure panic qilsa, LazyLock poisoned bo'ladi va keyingi barcha murojaatlar panic qiladi (Mutex'dan farqli, qutqarib bo'lmaydi)."
   - q: "`Barrier::new(4)` va to'rtta thread `barrier.wait()` chaqirdi. Nima bo'ladi va BarrierWaitResult::is_leader() nechta thread'da true?"
     options:
-      - "Hamma thread'lar bir vaqtda davom etadi; is_leader() to'rttasida ham true"
-      - "Faqat birinchi kelgan davom etadi"
-      - "To'rtinchi thread kelguncha uchtasi bloklanadi; to'rtinchi kelishi bilan hammasi davom etadi va is_leader() aynan bitta thread'da true"
-      - "Barrier faqat ikki thread uchun"
+      - "Hech kim kutmay darhol davom etadi va `is_leader()` to'rttasida true bo'ladi"
+      - "Birinchi kelgan davom etadi, qolganlari esa uning tugashini kutib turadi"
+      - "Hammasi to'rtinchisini kutadi, `is_leader()` aynan bittasida true"
+      - "Barrier ikkitadan juftlab qo'yib yuboradi, `is_leader()` ikkitasida true"
     answer: 2
     explain: "Barrier n ta thread uchrashguncha hammasini kutdiradi, so'ng birdaniga qo'yib yuboradi. Aynan bitta thread 'leader' deb belgilanadi (qaysi biri ekani belgilanmagan), bu bir martalik ishlar (masalan faza natijasini chop etish) uchun qulay."
 task:

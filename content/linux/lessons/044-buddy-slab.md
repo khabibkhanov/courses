@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Serverda `free` 8 GB bo'sh xotira ko'rsatadi, lekin dmesg'da `page allocation failure: order:9` chiqdi. `/proc/buddyinfo` da Normal zone'ning order 0-3 ustunlarida minglab blok, order 9 va 10 ustunlarida 0 turibdi. Bu nima?"
     options:
-      - "RAM yetishmayapti, sahifalar swap'ga chiqishi kerak"
-      - "Kernel xotirani noto'g'ri hisoblagan, `free` yolg'on aytyapti"
-      - "Tashqi fragmentatsiya: bo'sh sahifalar ko'p, lekin 2 MiB uzluksiz blok yo'q"
-      - "Ichki fragmentatsiya: har blokning oxiri ishlatilmay qolgan"
+      - "RAM yetishmayapti: order 9 so'rov uchun sahifalar swap'ga chiqishi shart"
+      - "`free` noto'g'ri sanayapti: order 9 da 0 bo'lsa, bo'sh xotira ham yo'q"
+      - "Tashqi fragmentatsiya: sahifa ko'p, lekin 2 MiB uzluksiz blok qolmagan"
+      - "Ichki fragmentatsiya: ajratilgan bloklar ichida joy isrof bo'lyapti"
     answer: 2
     explain: "Order 9 bu 512 ta uzluksiz sahifa (2 MiB). Bo'sh xotira jami katta bo'lsa ham u mayda bloklarga bo'lingan bo'lishi mumkin, shunda katta uzluksiz so'rov bajarilmaydi. Bu RAM tanqisligi emas (swap yordam bermaydi), `free` ham to'g'ri: u jami hisobni ko'rsatadi, uzluksizlikni emas. Ichki fragmentatsiya boshqa narsa: ajratilgan blok ichidagi ishlatilmagan qism."
   - q: "Buddy allocator'da order 2 (4 sahifalik) blok, boshlang'ich sahifasi 12, bo'shatildi. Birlashish uchun qaysi blok bo'sh bo'lishi kerak?"
@@ -32,10 +32,10 @@ quiz:
     explain: "Buddy manzili `blok XOR 2^order` bilan topiladi: 12 XOR 4 = 8. Faqat shu juft birlashib, 8-sahifadan boshlanadigan order 3 blok beradi. 16 hizalanishni buzadi (order 3 blok 8 ga karrali joydan boshlanishi kerak), ixtiyoriy qo'shni ishlamaydi, chunki birlashgan blok o'z o'lchamiga hizalangan bo'lishi shart."
   - q: "Kechasi `find /` ishlagandan keyin `Slab: 3 GB`, `SReclaimable` esa deyarli shuncha. Monitoring 'xotira oqishi' deb signal berdi. To'g'ri baho?"
     options:
-      - "Kernel oqishi: `echo 3 > /proc/sys/vm/drop_caches` har soatda bajarilsin"
-      - "`vm.vfs_cache_pressure` ni 0 ga tushirib dentry cache'ni saqlab qolish kerak"
-      - "Kernel yangilanishi kerak: slab hech qachon bo'shamaydi"
-      - "Normal holat: dentry va inode cache qayta ishlatiladigan kesh, xotira kerak bo'lsa reclaim qilinadi"
+      - "Kernel oqishi: `drop_caches` ni har soatda cron orqali bajarib turish kerak"
+      - "Xavfli holat: `vfs_cache_pressure=0` bilan slab o'sishini to'xtatish kerak"
+      - "Kernel xatosi: bir marta o'sgan slab keyin reboot'gacha bo'shamaydi"
+      - "Normal holat: dentry va inode keshi, kerak bo'lsa reclaim qilinadi"
     answer: 3
     explain: "`SReclaimable` kernel qaytarib olishi mumkin bo'lgan slab (dentry, inode). U `MemAvailable` hisobiga qisman kiradi. Ogohlantirishni `SUnreclaim` o'sishiga qo'yish kerak. `drop_caches` ni doimiy ishlatish keshni yo'qotib disk yukini oshiradi, `vfs_cache_pressure=0` esa hujjatda yozilganidek OOM'ga olib kelishi mumkin."
   - q: "`/proc/slabinfo` da `task_struct`: objsize 5952, objperslab 5, pagesperslab 8. Sahifa o'lchami 4096. Har slab'da obyektlar sig'magan qoldiq necha bayt?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Slab 8 * 4096 = 32768 bayt, ichida 5 * 5952 = 29760 bayt obyekt, qoldiq 3008 bayt (9% atrofida). Qoldiq oltinchi obyektga yetmaydi (5952 > 3008). Slab order'i shu qoldiqni kamaytirishga qarab tanlanadi: kerak bo'lsa bir necha sahifa birlashtiriladi."
   - q: "Nima uchun 64 baytlik obyekt uchun kernel buddy allocator'dan bevosita sahifa olmaydi, balki slab ishlatadi?"
     options:
-      - "Buddy allocator faqat user space uchun ishlaydi"
-      - "Buddy allocator 64 baytga bo'la olmaydi, chunki bloklari faqat 1 MiB dan boshlanadi"
-      - "Kamida 4096 baytlik sahifa beradi: 64 baytli obyekt uchun 98% isrof bo'lardi, slab esa bitta sahifadan 64 ta obyekt kesadi"
-      - "Slab tezroq, chunki disk bilan ishlaydi"
+      - "Buddy faqat user space sahifalari uchun, kernel obyektlariga slab majburiy"
+      - "Buddy'ning eng kichik bloki 1 MiB, undan mayda so'rovni qabul qila olmaydi"
+      - "Buddy kamida 4 KiB beradi (98% isrof), slab esa sahifani 64 obyektga bo'ladi"
+      - "Slab obyektlarni diskda keshlaydi, shuning uchun buddy'dan ancha tezroq"
     answer: 2
     explain: "Buddy'ning eng kichik birligi sahifa (order 0, 4 KiB). 64 baytli obyektga butun sahifa berish 4032 baytni (98.4%) isrof qiladi. Slab sahifani bir xil o'lchamli obyektlarga bo'lib, bo'sh obyektlar ro'yxatini yuritadi: ajratish va bo'shatish tez, isrof minimal. Slab diskka tegmaydi, buddy esa kernel ichida ham ishlaydi."
   - q: "Kernel kodida `GFP_ATOMIC` bilan order-4 sahifa so'ralganda ba'zan muvaffaqiyatsiz bo'ladi, `GFP_KERNEL` bilan esa odatda kutib bo'lsa ham muvaffaqiyatli bo'ladi. Sabab?"
     options:
-      - "`GFP_ATOMIC` faqat order 0 ni qo'llaydi"
-      - "`GFP_ATOMIC` uxlay olmaydi: direct reclaim va compaction qilolmaydi, faqat zaxira sahifalardan foydalanadi"
-      - "`GFP_KERNEL` zaxira sahifalardan ham foydalanadi, shuning uchun hamisha muvaffaqiyatli"
-      - "`GFP_ATOMIC` user space uchun ajratadi, shuning uchun cheklangan"
+      - "`GFP_ATOMIC` faqat order 0 ni qo'llaydi, order-4 so'rov rad etiladi"
+      - "`GFP_ATOMIC` uxlay olmaydi: direct reclaim va compaction qila olmaydi"
+      - "`GFP_KERNEL` zaxirani to'liq ishlatadi, `GFP_ATOMIC` ga u yopiq"
+      - "`GFP_ATOMIC` user space zonasidan oladi, u yerda blok kam bo'ladi"
     answer: 1
     explain: "Interrupt kontekstida kod uxlay olmaydi, shuning uchun allocator xotira bo'shatish yoki bo'laklarni siqish uchun kuta olmaydi va tezkor yo'lda yoki zaxirada topilmasa xato qaytaradi. `GFP_KERNEL` uxlashi va reclaim qilishi mumkin. Zaxiradan foydalanish `GFP_ATOMIC` ning xususiyati, `GFP_KERNEL` ning emas."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Handler `async fn get_plate(...) -> Result<String, String>` va `Err(\"qurilma topilmadi\".to_string())` qaytaradi. Mijoz qanday status oladi?"
     options:
-      - "404 Not Found, chunki `Err` xato holatini bildiradi"
-      - "200 OK: `String` ham `IntoResponse`, `Result<T, E>` esa ikki tomon ham `IntoResponse` bo'lsa ishlaydi va statusni o'zgartirmaydi"
-      - "500 Internal Server Error, chunki `Err` kutilmagan xato"
-      - "Kompilyatsiya xatosi: `E` `std::error::Error` bo'lishi shart"
+      - "404 Not Found: axum `Err` variantini resurs topilmadi holati deb talqin qiladi"
+      - "200 OK: `Err` ichidagi `String` ham statusni o'zgartirmaydigan oddiy javobga aylanadi"
+      - "500 Internal Server Error: har qanday `Err` kutilmagan server xatosi hisoblanadi"
+      - "Javob yo'q: `E` `std::error::Error` bo'lmagani uchun kompilyatsiya xatosi chiqadi"
     answer: 1
     explain: "`Result<T, E>` `IntoResponse` ni `T: IntoResponse, E: IntoResponse` bo'lganda amalga oshiradi va ichidagi qiymatning o'z `into_response`ini chaqiradi. `String` uchun status 200. Xato matni 200 bilan qaytadi: mijoz uni muvaffaqiyat deb o'qiydi. Shu sababli handler xatosi uchun status aniq belgilovchi tip (`AppError`) kerak."
   - q: "`Router::new().route(\"/hits\", get(hits))` dagi `hits` `State<AppState>` oladi, lekin `.with_state(...)` yozilmagan. Nima bo'ladi?"
     options:
-      - "Kompilyatsiya xatosi: `Router<AppState>` `axum::serve` talab qiladigan `Service` emas (state berilmagan)"
-      - "Runtime'da birinchi so'rovda 500 qaytadi"
-      - "Handler `AppState::default()` bilan ishlaydi"
-      - "Dastur ishga tushadi, lekin handler hech qachon chaqirilmaydi"
+      - "Kompilyatsiya xatosi: `Router<AppState>` `serve` uchun `Service` emas"
+      - "Runtime'da birinchi `/hits` so'rovida state topilmay, mijozga 500 qaytadi"
+      - "Handler `AppState::default()` bo'sh state bilan ishlaydi"
+      - "Server ishga tushadi, lekin `/hits` marshruti o'chiriladi va 404 qaytaradi"
     answer: 0
-    explain: "`Router<S>` dagi `S` hali berilmagan state tipini bildiradi. `with_state` uni `Router<()>`ga aylantiradi, faqat shunisi `serve` bilan ishlatiladi. Shu sababli state yo'qligi kompilyatsiya bosqichida ushlanadi (xato matni `Router<AppState>: Service<...> is not satisfied`)."
+    explain: "`Router<S>` dagi `S` hali berilmagan state tipini bildiradi. `with_state` uni `Router<()>`ga aylantiradi, faqat shunisi `axum::serve` bilan ishlatiladi. Shu sababli state yo'qligi kompilyatsiya bosqichida ushlanadi (xato matni `Router<AppState>: Service<...> is not satisfied`)."
   - q: "Handler ichida `let mut hits = state.hits.lock().unwrap(); *hits += 1; tokio::time::sleep(...).await;` yozildi (`std::sync::Mutex`). Natija?"
     options:
-      - "Ishlaydi, lekin sekin"
-      - "Runtime'da deadlock, kompilyator jim"
-      - "Kompilyatsiya xatosi: future `Send` emas, chunki `MutexGuard` `.await` orqali o'tadi"
-      - "Kompilyatsiya xatosi: `lock()` async funksiyada ishlatilmaydi"
+      - "Kompilyatsiya bo'ladi va ishlaydi, faqat so'rovlar lock navbatida biroz sekinlashadi"
+      - "Kompilyatsiya bo'ladi, lekin runtime'da albatta deadlock: kompilyator buni sezmaydi"
+      - "Kompilyatsiya xatosi: `MutexGuard` `.await` dan o'tadi, future `Send` bo'lmaydi"
+      - "Kompilyatsiya xatosi: `std` `Mutex::lock()` ni `async fn` ichida chaqirish taqiqlangan"
     answer: 2
     explain: "axum handler future'i `Send` bo'lishi kerak, chunki tokio task'ni boshqa thread'ga ko'chirishi mumkin. `std::sync::MutexGuard` `Send` emas va `.await` oralig'ida tirik. Yechim: guard'ni `.await` dan oldin tugatish (alohida blok) yoki guard await orqali o'tishi kerak bo'lsa `tokio::sync::Mutex`."
   - q: "`AppState` ichida `Arc<Metrics>` bor. Handler `State<Arc<Metrics>>` olishi uchun nima qilish kerak?"
     options:
-      - "`impl FromRef<AppState> for Arc<Metrics>` yozish: `State<T>` argumenti state'dan `T` ni shu orqali oladi"
-      - "`Router`ni `Router<Arc<Metrics>>` qilib qayta e'lon qilish"
-      - "`Extension<Arc<Metrics>>` ga o'tish shart, `State` faqat bitta tip bilan ishlaydi"
-      - "Hech narsa: `State<T>` istalgan ichki maydonni nomi bo'yicha topadi"
+      - "`impl FromRef<AppState> for Arc<Metrics>` yozish kerak"
+      - "Router tipini `Router<Arc<Metrics>>` qilib qayta e'lon qilish"
+      - "`Extension<Arc<Metrics>>` ga o'tish: `State` bitta tip beradi"
+      - "Hech narsa: `State<T>` mos tipli maydonni struct'dan o'zi topadi"
     answer: 0
-    explain: "`State<T>` extractor'i `T: FromRef<S>` bo'lganda ishlaydi (S - router state'i). O'z tipi uchun `FromRef` implementatsiyasi (yoki `macros` feature bilan derive) handler'ga faqat kerakli qismni beradi. Qo'shimcha foyda: handler butun `AppState`ga bog'lanib qolmaydi."
+    explain: "`State<T>` extractor'i `T: FromRef<S>` bo'lganda ishlaydi (S - router state'i). O'z tipi uchun `FromRef` implementatsiyasi (yoki `macros` feature bilan derive) handler argumentiga state'dan faqat kerakli qismni beradi. Qo'shimcha foyda: handler butun `AppState`ga bog'lanib qolmaydi."
   - q: "`AppError::Internal(anyhow::Error)` uchun `into_response` ichida nima qilish to'g'ri?"
     options:
-      - "Xato matnini JSON ichida mijozga qaytarish: debug uchun qulay"
-      - "Tafsilotni (zanjir bilan) log'ga yozib, mijozga 500 va umumiy xabar qaytarish"
-      - "Panic qilish, tokio task'ni to'xtatish"
-      - "400 qaytarish, chunki xatoning sababi so'rovda"
+      - "Xato matnini zanjiri bilan JSON'da mijozga qaytarish, shunda muammoni debug qilish oson bo'ladi"
+      - "Tafsilotni log'ga yozib, mijozga esa faqat 500 status va umumiy xabarni qaytarish"
+      - "`panic!` qilib tokio task'ni to'xtatish, shunda buzilgan holatdagi so'rov davom etmay qoladi"
+      - "400 Bad Request qaytarish, chunki ichki xatoning sababi odatda mijoz yuborgan so'rovda bo'ladi"
     answer: 1
     explain: "Ichki xato matnlari fayl yo'llari, SQL parchalari, ichki tip nomlarini ochib qo'yishi mumkin (xavfsizlik) va mijoz ularni baribir tuzata olmaydi. Log'da tafsilot, javobda umumiy kod va xabar. Status esa xato kimning aybi ekanini aytadi: ichki muammo 5xx, so'rov muammosi 4xx."
   - q: "`#[error(\"ichki xato\")] Internal(#[from] std::io::Error)` bor. Handler `Result<String, AppError>` qaytaradi va ichida `std::fs::read_to_string(path)?` bor. `?` nima qiladi?"
     options:
-      - "`io::Error`ni to'g'ridan-to'g'ri `IntoResponse` qiladi"
-      - "Dasturni to'xtatadi (panic)"
-      - "Xatoni jimgina yutib, bo'sh matn qaytaradi"
-      - "`io::Error`ni `From` orqali `AppError::Internal` ga o'giradi va handler'dan qaytadi; keyin `AppError::into_response` mijozga 500 beradi"
+      - "`io::Error` ni o'zicha `IntoResponse` qilib, mijozga xato matni bilan qaytaradi"
+      - "`?` xato bo'lsa `unwrap` kabi panic qiladi va axum so'rovni javobsiz uzib qo'yadi"
+      - "Xatoni jimgina yutib, o'qilmagan fayl o'rniga bo'sh `String` beradi"
+      - "`From` orqali `AppError::Internal` ga o'girib qaytaradi, mijoz esa 500 oladi"
     answer: 3
     explain: "`?` xatoni `From::from` bilan handler'ning xato tipiga aylantiradi (32-dars). `#[from]` shu `From` implementatsiyasini hosil qiladi. Handler `Err(AppError)` qaytaradi, `Result<T, E>: IntoResponse` esa uni javobga o'giradi."
 task:

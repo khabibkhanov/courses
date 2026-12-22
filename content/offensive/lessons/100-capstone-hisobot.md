@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Executive summary'ning birinchi abzasida nima turishi kerak?"
     options:
-      - "Ishlatilgan vositalar ro'yxati"
-      - "Maqsadlarga javob: nima mumkin bo'ldi, biznesga ta'siri qanday va eng shoshilinch nima"
-      - "Barcha topilmalarning CVSS vektorlari"
-      - "Portlar ro'yxati"
+      - "Sinovda ishlatilgan barcha vositalar, ularning versiyalari va sozlamalari ro'yxati"
+      - "Maqsadlarga javob: nima mumkin bo'ldi, biznesga qanday ta'sir qildi va eng shoshilinch ish"
+      - "Barcha topilmalarning to'liq CVSS vektorlari va har bir metrikaning izohi"
+      - "Skan qilingan hostlar, ochiq portlar va aniqlangan xizmatlarning to'liq jadvali"
     answer: 1
     explain: "PTES executive summary'ni dasturni boshqaradiganlar uchun yozishni aytadi. Vositalar, vektorlar va portlar texnik qism yoki ilovaga tegishli."
   - q: "Mijoz \"tuzatdik\" deb xat yubordi, lekin dalil yo'q. Retest jadvalida nima yoziladi?"
     options:
       - "Tekshirilmagan: dalil yoki qayta tekshiruvsiz yopilmaydi"
-      - "fixed: mijozga ishonamiz"
-      - "risk-accepted"
-      - "Topilma o'chiriladi"
+      - "fixed: mijozning yozma xati yetarli dalil hisoblanadi"
+      - "risk-accepted: mijoz xat bilan xavfni o'ziga olgan"
+      - "Topilma reestr va hisobotdan butunlay o'chiriladi"
     answer: 0
     explain: "Yopish dalil talab qiladi (93-dars). Qabul qilingan risk esa egasi imzolagan alohida qaror, \"tuzatdik\" degan xat emas."
   - q: "CVSS bali o'rta bo'lgan authorization xatosini hisobotda \"yuqori\" deb qo'ymoqchisiz. Qaysi yondashuv to'g'ri?"
     options:
-      - "Ball o'zgartiriladi"
-      - "CVSS'ni hisobotdan olib tashlash"
-      - "Hech qachon farq qo'yilmaydi"
-      - "Ball vektor bo'yicha qoladi, jiddiylik biznes konteksti bilan alohida va sababi yozilgan holda belgilanadi"
+      - "CVSS ballining o'zini yuqori diapazonga tushadigan qilib qo'lda o'zgartirib qo'yish"
+      - "Ziddiyat ko'rinmasligi uchun CVSS vektori va ballini hisobotdan butunlay olib tashlash"
+      - "Jiddiylikni doim ballga teng qoldirish: CVSS'dan farq qiladigan baho qo'yib bo'lmaydi"
+      - "Ball vektor bo'yicha qoladi, jiddiylik esa biznes konteksti va yozilgan sababi bilan belgilanadi"
     answer: 3
     explain: "CVSS texnik jiddiylikni o'lchaydi, risk esa mijoz kontekstiga bog'liq (90-dars). Ballni qo'lda o'zgartirish takrorlanmaydigan natija beradi."
   - q: "Hisobotda \"Sinov davomida boshqa zaiflik yo'q\" degan gap nega xato?"
     options:
-      - "Uslub jihatdan qisqa"
-      - "Faqat auditor bunday yozishi mumkin"
-      - "Vaqt, scope va usul cheklangan: topilmaslik yo'qlikni isbotlamaydi"
-      - "Zaiflik so'zi ishlatilmasligi kerak"
+      - "Jumla juda qisqa: unga sinalgan hostlarning nomi va manzili qo'shilishi kerak"
+      - "Bunday xulosani pentester emas, mustaqil tashqi auditor yoza oladi"
+      - "Vaqt, scope va usul cheklangan: topilmaslik zaiflik yo'qligini isbotlamaydi"
+      - "Hisobotda \"zaiflik\" so'zi o'rniga doim \"risk\" atamasi ishlatilishi kerak"
     answer: 2
     explain: "To'g'risi: kelishilgan scope va muddatda, shu usullar bilan shular topildi, shular sinalmadi."
   - q: "Hisobot faylini mijozga yuborishda qaysi amal to'g'ri?"
     options:
-      - "Kelishilgan xavfsiz kanal orqali, cheklangan qabul qiluvchilarga, sirlar niqoblangan holda"
-      - "Ochiq email ilovasi sifatida barcha xodimlarga"
-      - "Ochiq repo'ga, shaffoflik uchun"
-      - "Umumiy chatga skrinshot sifatida"
+      - "Kelishilgan xavfsiz kanalda, cheklangan odamlarga, sirlarni niqoblab yuborish"
+      - "Barcha xodimlar xabardor bo'lishi uchun oddiy email ilovasi qilib tarqatish"
+      - "Shaffoflik va keyingi audit qulayligi uchun ochiq repository'ga joylab qo'yish"
+      - "Tez ko'rinishi uchun sahifalarni skrinshot qilib, umumiy ish chatiga tashlash"
     answer: 0
     explain: "Hisobot zaifliklar xaritasi. Uzatish va saqlash RoE'dagi ma'lumot bilan ishlash bandiga bo'ysunadi (8 va 91-darslar)."
   - q: "Kursni tugatgan mutaxassis tanishining saytida zaiflik borligini sezdi. Eng to'g'ri harakat qaysi?"
     options:
-      - "Kurs usullari bilan to'liq sinab ko'rsatish"
-      - "Zaiflikni ijtimoiy tarmoqda e'lon qilish"
-      - "Ma'lumotni yuklab, dalil sifatida yuborish"
-      - "Sinamasdan egasiga xabar berish va sinash uchun yozma ruxsat so'rash"
+      - "Kursda o'rgangan usullar bilan saytni to'liq sinab, natijani egasiga ko'rsatish"
+      - "Egasi tezroq tuzatishi uchun zaiflikni ijtimoiy tarmoqda ochiq e'lon qilib qo'yish"
+      - "Zaiflik haqiqiyligini isbotlash uchun ma'lumot yuklab olib, egasiga dalil yuborish"
+      - "Sinamasdan egasiga xabar berib, sinov uchun yozma ruxsat so'rash"
     answer: 3
     explain: "Kurs tugashi ruxsat bermaydi. Ruxsatsiz sinov va ma'lumot yuklash 2-darsdagi moddalar doirasiga tushishi mumkin, oshkor qilish esa jarayon bilan bo'ladi (94-dars)."
 task:

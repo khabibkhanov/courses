@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Ilovada 200 ta ulanish, har so'rovda uchta sort va bitta hash join. work_mem = 64MB qilindi. Eng yomon holatda xotira sarfi haqida qaysi gap to'g'ri?"
     options:
-      - "64MB: work_mem butun serverga umumiy chegara"
-      - "200 x 64MB = 12,8GB: chegara har ulanishga alohida, lekin ichkarida operatsiya soniga ko'paytirilmaydi"
-      - "Sarf ulanishlar soniga, har so'rovdagi operatsiyalar soniga va work_mem ga ko'paytiriladi, hash operatsiyalari esa hash_mem_multiplier tufayli work_mem dan ham ko'p olishi mumkin"
-      - "work_mem faqat sort uchun, hash join xotirasi shared_buffers'dan olinadi"
+      - "64MB: work_mem butun serverdagi hamma sessiyalar uchun umumiy chegara"
+      - "200 x 64MB = 12,8GB: chegara ulanishga, operatsiyalar soniga ko'paymaydi"
+      - "Ulanish va operatsiya soniga ko'payadi, hash esa ko'proq olishi mumkin"
+      - "work_mem sort uchun, hash join xotirasi esa shared_buffers'dan olinadi"
     answer: 2
     explain: "work_mem sort yoki hash operatsiyasi boshiga chegara: murakkab so'rovda bir nechtasi bir vaqtda xotira oladi, ko'p sessiya esa buni ko'paytiradi, hash'lar uchun chegara work_mem * hash_mem_multiplier. Umumiy chegara emas, shuning uchun global oshirish OOM xavfini yaratadi. Hash join xotirasi ham lokal, shared_buffers'dan olinmaydi."
   - q: "EXPLAIN ANALYZE'da 'Sort Method: external merge  Disk: 960kB' chiqdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Sort tuple'larning hammasini work_mem ga sig'dira olmadi, tartiblangan bo'laklarni (run) vaqtincha fayllarga yozdi va keyin birlashtirdi; so'rov sekinlashishi mumkin, lekin natija to'g'ri"
-      - "Indeks yo'qligi sababli jadval diskdan o'qildi"
-      - "Planner xato qildi: sort xotirada bajarilishi kerak edi"
-      - "960kB jadvalning hajmi"
+      - "Sort work_mem ga sig'may vaqtinchalik fayllarga to'kilgan; natija esa baribir to'g'ri"
+      - "Sort ustunida indeks yo'qligi sababli jadval shared_buffers'ni chetlab diskdan o'qildi"
+      - "Planner xato qildi: sort xotirada bajarilishi shart edi va natija ham chala bo'lishi mumkin"
+      - "960kB saralanayotgan jadvalning diskdagi hajmi, demak sort ortiqcha xotira olmagan"
     answer: 0
     explain: "tuplesort.c: xotira yetmasa tuple'lar tartiblangan run'lar sifatida vaqtinchalik tape'larga yoziladi, keyin k-yo'nalishli birlashtirish qilinadi. Disk raqami temp fayl hajmi, jadval hajmi emas. Planner natijani xato qilmadi: sort hajmi bahosi yoki work_mem yetmasligi sababchi."
   - q: "SELECT ... ORDER BY created_at DESC LIMIT 10 jadvalning millionlab qatorini sort qiladi, lekin 64kB work_mem bilan ham 'Sort Method: top-N heapsort  Memory: 25kB' chiqdi. Nega spill bo'lmadi?"
     options:
-      - "LIMIT work_mem ni avtomatik oshiradi"
-      - "Postgres avval hamma qatorni diskka yozadi, keyin birinchi 10 tasini oladi"
-      - "Sort faqat birinchi 10 qatorni o'qiydi, qolganini tashlab ketadi"
-      - "Sort faqat eng yaxshi 10 ta tuple'ni heap'da saqlaydi: har kelgan tuple heap'dagi eng yomoni bilan solishtiriladi, shuning uchun xotira 10 qatorga bog'liq, jadval hajmiga emas"
+      - "LIMIT bor so'rovda work_mem avtomatik ravishda kerakli hajmgacha oshiriladi"
+      - "Postgres avval hamma qatorni siqilgan holda saqlaydi, keyin birinchi 10 tasini oladi"
+      - "Sort jadvalning dastlabki 10 qatorini o'qiydi va qolganini umuman o'qimay tashlaydi"
+      - "Sort heap'da faqat eng yaxshi 10 tuple'ni saqlaydi, qolganlarini tashlaydi"
     answer: 3
     explain: "top-N heapsort LIMIT va ORDER BY birga bo'lganda ishlatiladi: faqat N ta tuple'ni ushlaydi, shuning uchun work_mem 64kB bo'lsa ham spill bo'lmaydi. Sort hamma kirish qatorini o'qiydi (Seq Scan actual rows to'liq), lekin ularni saqlamaydi. LIMIT xotira sozlamasini o'zgartirmaydi."
   - q: "work_mem = 4MB da planner HashAggregate tanlagan so'rov, work_mem = 64kB qilinganda GroupAggregate + Sort bo'ldi. Sabab nima?"
     options:
-      - "enable_hashagg avtomatik o'chdi"
-      - "Planner baholangan guruhlar hash jadvali xotiraga sig'masligini hisoblab, hash agregatsiya narxini oshirdi va sort asosidagi variant arzonroq chiqdi"
-      - "Hash agregatsiya 64kB da ishlay olmaydi"
-      - "GroupAggregate doim HashAggregate'dan tezroq, 4MB da faqat tasodif tanlangan"
+      - "enable_hashagg avtomatik o'chdi: work_mem juda kichik bo'lsa server uni off qiladi"
+      - "Baholangan hash jadval xotiraga sig'masligi sabab hash agregatsiya qimmatroq chiqdi"
+      - "Hash agregatsiya diskka to'ka olmaydi, shuning uchun 64kB xotirada umuman ishlamaydi"
+      - "GroupAggregate doim HashAggregate'dan tez, 4MB da esa planner tasodifan adashgan"
     answer: 1
     explain: "Planner work_mem va hash_mem_multiplier bo'yicha hash jadval hajmini baholaydi, katta bo'lsa spill narxini qo'shadi. Laboratoriyada ayni shu ko'rindi: kichik xotirada GroupAggregate (Sort ichida external merge), hash_mem_multiplier = 8 bilan esa HashAggregate qaytdi (Batches 5, Disk Usage bilan). Hash agregatsiya kichik xotirada ham ishlaydi (diskka to'kib), enable_hashagg o'zgarmaydi."
   - q: "HashAggregate'da 'Batches: 5  Memory Usage: 529kB  Disk Usage: 712kB' chiqdi. Bu nimani bildiradi va nimani o'zgartirish mantiqiy?"
     options:
-      - "Agregatsiya 5 marta qayta ishga tushdi, chunki so'rov xato bilan to'xtagan"
-      - "Hash jadvali limitga yetgach, yangi guruh ochadigan tuple'lar partition'larga bo'linib diskka yozildi va keyin batch'lar bo'yicha qayta ishlandi; guruhlar soni hash xotirasiga sig'maydi: hash_mem_multiplier yoki shu so'rov uchun work_mem ni oshirish yoki guruhlar sonini kamaytirish mumkin"
-      - "5 ta parallel worker ishladi"
-      - "529kB diskka yozilgan hajm, 712kB esa xotira"
+      - "So'rov xato bilan 5 marta to'xtab qayta ishga tushgan; statement_timeout'ni oshirish kerak"
+      - "Guruhlar hash xotirasiga sig'may diskka to'kilgan; work_mem yoki hash_mem_multiplier'ni oshirish mumkin"
+      - "Agregatsiyada 5 ta parallel worker qatnashgan; max_parallel_workers_per_gather'ni kamaytirish kerak"
+      - "529kB diskka yozilgan, 712kB esa xotiradagi hajm; diskni tezrog'iga almashtirish kifoya qiladi"
     answer: 1
     explain: "nodeAgg.c: hash jadval chegaradan oshganda mavjud guruhlar xotirada yangilanadi, yangi guruh ochadigan tuple'lar esa partition qilinib diskka yoziladi va keyin batch'lar sifatida qayta o'qiladi. Memory Usage - xotiradagi hajm, Disk Usage - diskdagi spill hajmi. Parallel worker'lar EXPLAIN'da Workers Launched bilan ko'rinadi."
   - q: "Hisobot so'rovi spill qilmoqda, lekin u kuniga bir marta ishlaydi va 2 daqiqa oladi. Eng oqilona qaror qaysi?"
     options:
-      - "Server bo'yicha work_mem ni 1GB ga ko'tarish: har kim foyda ko'radi"
-      - "enable_sort = off qo'yish"
-      - "Hech narsa qilmaslik: spill hech qachon zarar qilmaydi"
-      - "Hisobot sessiyasi uchun SET LOCAL work_mem (yoki hisobot roliga ALTER ROLE ... SET work_mem) qo'yish va log_temp_files / pg_stat_statements orqali boshqa so'rovlar spill qilayotganini kuzatib borish"
+      - "Server bo'yicha work_mem ni 1GB ga ko'tarish: har bir so'rov bundan foyda ko'radi"
+      - "enable_sort = off qo'yish: shunda planner sort'ni olib tashlaydi va spill yo'qoladi"
+      - "Hech narsa qilmaslik va kuzatmaslik: vaqtinchalik fayllarga spill zarar keltirmaydi"
+      - "Hisobot sessiyasi yoki roli uchun work_mem ni oshirib, boshqa spill'larni kuzatish"
     answer: 3
     explain: "Spill xato emas, narx: u disk I/O qo'shadi. Kam uchraydigan og'ir so'rov uchun xotirani lokal oshirish bahosi past. Global oshirish ko'p ulanishda OOM'ga olib kelishi mumkin. enable_sort = off sort'ni yo'qotmaydi, rejani yomonlashtiradi. 'Spill hech qachon zarar qilmaydi' ham noto'g'ri: tez-tez ishlaydigan so'rovda u sekinlashtiradi va temp_file_limit ga urilishi mumkin."
   - q: "Index Scan orqali user_id bo'yicha tartiblangan ma'lumot bor, so'rov esa ORDER BY user_id, id. 64kB work_mem'da ham spill bo'lmadi, EXPLAIN'da 'Incremental Sort', 'Presorted Key: user_id' chiqdi. Mexanizm nima?"
     options:
-      - "Sort faqat user_id bo'yicha tartiblaydi, id ni e'tiborsiz qoldiradi"
-      - "Hamma qator xotiraga yuklanib bitta katta sort bajariladi"
-      - "Kirish allaqachon user_id bo'yicha tartiblangan, shuning uchun sort har bir user_id guruhini alohida, kichik partiyada tartiblaydi: xotira bir guruhga yetadi, butun jadvalga emas"
-      - "Planner ORDER BY ni LIMIT bilan almashtiradi"
+      - "Sort user_id bo'yicha tartibni yetarli deb, ORDER BY dagi id ustunini e'tiborsiz qoldiradi"
+      - "Hamma qator avval xotiraga yuklanib, (user_id, id) bo'yicha siqilgan bitta katta sort bajariladi"
+      - "Har bir user_id guruhi alohida sort qilinadi, xotira bir guruhga yetsa bas"
+      - "Planner ORDER BY ni ichki LIMIT'larga bo'ladi va har bo'lakdan indeks tartibida o'qib chiqadi"
     answer: 2
     explain: "Incremental Sort kirish qisman (prefiks bo'yicha) tartiblangan bo'lsa ishlaydi: har bir bir xil prefiksli guruh alohida sort qilinadi (Full-sort Groups), shuning uchun xotira talabi eng katta guruhga bog'liq. id e'tiborsiz qoldirilmaydi, natija to'liq tartiblangan bo'ladi."
 task:

@@ -12,52 +12,52 @@ sources:
 quiz:
   - q: "Log4Shell mexanizmini umumiy model tilida qanday tasvirlash to'g'ri?"
     options:
-      - "Buffer overflow: log xabari xotira chegarasidan oshadi"
-      - "Injection: mijoz nazorat qiladigan ma'lumot log xabari ichida ifoda sifatida talqin qilinib, lookup orqali tashqi manzildan kod yuklanishiga olib keladi"
-      - "Parol brute force: log fayli parolni oshkor qiladi"
-      - "CSRF: brauzer foydalanuvchi nomidan so'rov yuboradi"
+      - "Buffer overflow: uzun log xabari xotira chegarasidan oshib, kodni bosib ketadi"
+      - "Injection: mijoz ma'lumoti lookup ifodasi deb talqin qilinib, tashqi kod yuklanadi"
+      - "Brute force: hujumchi log fayliga yozilgan parollarni ketma-ket sinab ko'radi"
+      - "CSRF: brauzer foydalanuvchi nomidan log serveriga soxta so'rov yuboradi"
     answer: 1
-    explain: "Apache yozuvi: log xabari yoki parametrlaridagi JNDI lookup attacker nazorat qiladigan LDAP va boshqa endpoint'larga qarshi himoyalanmagan. Bu ma'lumot va kod chegarasining buzilishi, ya'ni injection (22-dars). Xotira buzilishi yoki CSRF bilan aloqasi yo'q."
+    explain: "Apache yozuvi: log xabari yoki parametrlaridagi JNDI lookup hujumchi nazorat qiladigan LDAP va boshqa endpoint'larga qarshi himoyalanmagan, shu orqali tashqi manzildan kod yuklanadi. Bu ma'lumot va kod chegarasining buzilishi, ya'ni injection (22-dars). Xotira buzilishi yoki CSRF bilan aloqasi yo'q."
   - q: "Tizimingizda log4j-api bor, log4j-core yo'q. Apache yozuviga ko'ra CVE-2021-44228 ga munosabat qanday?"
     options:
-      - "Ta'sirlangan: api ham zaif"
-      - "Aniqlab bo'lmaydi"
-      - "Faqat Java 6 da ta'sirlangan"
-      - "Ta'sirlanmagan: yozuvda faqat log4j-core JAR ta'sirlangani aytilgan"
+      - "Ta'sirlangan: log4j-api ham o'sha lookup kodini o'z ichiga oladi"
+      - "Aniqlab bo'lmaydi: Apache yozuvida JAR'lar farqlanmagan"
+      - "Faqat Java 6'da ta'sirlangan, yangiroq Java versiyalarida esa bunday emas"
+      - "Ta'sirlanmagan: yozuvda faqat log4j-core JAR ko'rsatilgan"
     answer: 3
     explain: "Apache yozuvi faqat log4j-core JAR ta'sirlangan, log4j-api'ni alohida ishlatgan ilovalar ta'sirlanmaganini aniq aytadi. Lekin buni tasdiqlash uchun transitiv bog'liqliklar ham tekshirilishi kerak (84-dars)."
   - q: "2.15.0 versiyasiga o'tgan jamoa 'tugadi' deb hisobladi. Keyin nima bo'ldi va saboq nima?"
     options:
-      - "Apache yozuviga ko'ra 2.15.0 dagi tuzatish ayrim nodefault konfiguratsiyalarda to'liq emas edi (CVE-2021-45046, 2.16.0 da tuzatilgan), keyin yana CVE-2021-45105 (2.17.0). Birinchi tuzatishga to'xtab qolmay, advisory'ni kuzatib borish kerak"
-      - "Hech narsa: 2.15.0 yakuniy tuzatish"
-      - "2.15.0 yangi zaiflik qo'shgan, shuning uchun eski versiyaga qaytish kerak"
-      - "Tuzatishlar faqat Java 6 uchun"
+      - "Tuzatish to'liq emas edi: advisory'ni kuzatib borish kerak"
+      - "Hech narsa bo'lmadi: 2.15.0 yakuniy tuzatish bo'lib qoldi"
+      - "2.15.0 og'irroq zaiflik qo'shgani uchun eskisiga qaytildi"
+      - "Keyingi relizlar faqat Java 6 uchun edi: qolganlarga shart emas"
     answer: 0
-    explain: "Birinchi tuzatish to'liq bo'lmagan; CVE-2021-45046 va CVE-2021-45105 ketma-ket paydo bo'ldi. Incident response'da 'patch qo'lladik' tugal holat emas: advisory yangilanishlari kuzatiladi."
+    explain: "Apache yozuviga ko'ra 2.15.0 dagi tuzatish ayrim nodefault konfiguratsiyalarda to'liq emas edi (CVE-2021-45046, 2.16.0 da tuzatilgan), keyin yana CVE-2021-45105 (2.17.0) paydo bo'ldi. Incident response'da 'patch qo'lladik' tugal holat emas: advisory yangilanishlari kuzatiladi."
   - q: "CISA tavsiyalariga ko'ra ta'sirlangan aktivlarga qanday munosabat qilish kerak?"
     options:
-      - "Faqat patch qo'llash yetarli, boshqa narsa kerak emas"
-      - "Aktivlarni inventarizatsiya qilish shart emas"
-      - "Ma'lum va gumon qilingan zaif aktivlarni kompromet qilingan deb hisoblash, mitigation va tekshiruv tugaguncha ajratib qo'yish, threat hunting boshlash"
-      - "Hamma serverlarni o'chirib, qayta o'rnatish"
+      - "Patch qo'llash kifoya: u oldin bo'lgan ekspluatatsiyani ham bartaraf etadi"
+      - "Inventarizatsiya shart emas: skaner topmagan aktivlarni xavfsiz deb hisoblash"
+      - "Kompromet qilingan deb hisoblab, ajratib qo'yish, tekshirish va threat hunting"
+      - "Barcha serverlarni darhol o'chirib, loglarsiz noldan qayta o'rnatib chiqish"
     answer: 2
-    explain: "CISA advisory'si ta'sirlangan va gumon qilingan aktivlarni kompromet qilingan deb hisoblash va mitigatsiya tasdiqlangunga qadar izolyatsiya qilishni tavsiya etadi; inventarizatsiya birinchi qadam. Faqat patch ekspluatatsiya allaqachon bo'lib o'tganini aniqlamaydi."
+    explain: "CISA advisory'si ta'sirlangan va gumon qilingan aktivlarni kompromet qilingan deb hisoblash va mitigatsiya tasdiqlanguncha izolyatsiya qilishni tavsiya etadi; inventarizatsiya birinchi qadam. Faqat patch ekspluatatsiya allaqachon bo'lib o'tganini aniqlamaydi."
   - q: "Versiya tekshiruvi: `\"2.9.0\" < \"2.15.0\"` JavaScript'da (satr solishtirish) nima beradi va nima uchun xavfli?"
     options:
-      - "false: satrlar belgima-belgi solishtiriladi ('9' > '1'), shuning uchun 2.9.0 yangiroq deb qaraladi va zaif versiya inventarizatsiyadan tushib qolishi mumkin"
-      - "true: to'g'ri natija"
-      - "Xato tashlaydi"
-      - "undefined"
+      - "`false`: belgilar solishtiriladi ('9' > '1'), zaif versiya inventardan tushib qolishi mumkin"
+      - "`true`: JavaScript nuqtali satrlarni versiya raqami sifatida to'g'ri solishtiradi"
+      - "`TypeError` tashlaydi: ikki nuqtali satrlarni `<` bilan solishtirib bo'lmaydi"
+      - "`undefined`: ikkala satr ham songa aylanmaydi, natija aniqlanmay qoladi"
     answer: 0
-    explain: "Satr solishtirishda '2.9.0' va '2.15.0' birinchi farqli belgida ('9' va '1') hal bo'ladi, natija false. Versiyani raqamli qismlarga ajratib solishtirish kerak."
+    explain: "Satr solishtirishda '2.9.0' va '2.15.0' birinchi farqli belgida ('9' va '1') hal bo'ladi, natija false: 2.9.0 yangiroq deb qaraladi va zaif versiya inventarizatsiyadan tushib qolishi mumkin. Versiyani raqamli qismlarga ajratib solishtirish kerak."
   - q: "Quyidagi chaqiruv orqali foydalanuvchi nomi log'ga yoziladi: `logger.info(\"failed login: \" + username)`. Log kutubxonasi xabar ichidagi `${...}` ni ifoda sifatida kengaytiradi. Eng mustahkam tuzatish qaysi?"
     options:
-      - "`username` ni kichik harfga o'tkazish"
-      - "Faqat firewall"
-      - "`${` ni qidirib, o'chirib tashlovchi regex yozish"
-      - "Xabar shablonini o'zgarmas qilib, ma'lumotni alohida parametr sifatida uzatish va kutubxonada lookup'larni o'chirish yoki allowlist qilish, shuningdek kutubxonani yangilash"
+      - "`username` ni kichik harfga o'tkazib, xabarga biriktirish"
+      - "Firewall'da chiquvchi trafikni cheklab, ilova kodini o'zgarishsiz qoldirish"
+      - "`${` belgilarini regex bilan qidirib, satrdan butunlay o'chirib tashlash"
+      - "O'zgarmas xabar shabloni, alohida parametr va lookup'larni o'chirish"
     answer: 3
-    explain: "Ma'lumotni xabar shabloniga biriktirmaslik chegarani to'g'ri tiklaydi; lookup'larni cheklash va kutubxonani yangilash ikkinchi qatlam. Regex bilan 'yomon belgi' qidirish aylanib o'tiladigan yo'l, bu qoidaga tayanmang."
+    explain: "Ma'lumotni xabar shabloniga biriktirmaslik chegarani to'g'ri tiklaydi; lookup'larni o'chirish yoki allowlist qilish va kutubxonani yangilash ikkinchi qatlam. Regex bilan 'yomon belgi' qidirish aylanib o'tiladigan yo'l, bu qoidaga tayanmang."
 task:
   title: "Log4j inventarizatsiyasi: versiya solishtirish xatosini tuzatish"
   prompt: |

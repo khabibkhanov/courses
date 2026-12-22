@@ -19,21 +19,21 @@ quiz:
       - "t_xmax UPDATE bajargan tranzaksiyaning raqami, t_ctid = (0,2): u yangi versiyaga ishora qiladi"
       - "Eski tuple darhol o'chiriladi va lp 1 bo'sh uyaga aylanadi"
     answer: 2
-    explain: "UPDATE eski tuple'ni o'zgartirib yozmaydi: unga t_xmax qo'yadi va t_ctid ni yangi versiyaning manziliga yo'naltiradi, yangi tuple esa alohida uyaga (o'z t_xmin'i bilan) yoziladi. Eski tuple'ni keyin VACUUM yoki sahifani tozalash o'chiradi (29-darsda). Birinchi variant (t_xmax = 0) tuple tirik ekanini bildiradi."
+    explain: "UPDATE eski tuple'ni o'zgartirib yozmaydi: unga t_xmax qo'yadi va t_ctid ni yangi versiyaning manziliga yo'naltiradi, yangi tuple esa alohida uyaga (o'z t_xmin'i bilan) yoziladi. Eski tuple'ni keyin VACUUM yoki sahifani tozalash o'chiradi (29-darsda). t_xmax = 0 bo'lsa, bu tuple hali tirik ekanini bildirardi."
   - q: "Katta ma'lumot yuklagandan keyin birinchi SELECT count(*) sekin ishladi va diskka yozuv ham yaratdi, garchi so'rov hech narsani o'zgartirmaydi. Nega?"
     options:
-      - "SELECT har safar jadvalni indekslarini qayta quradi"
-      - "SELECT tuple'larning t_infomask ida hint bit'larni (masalan HEAP_XMIN_COMMITTED) o'rnatadi: sahifa iflos bo'ladi va keyin yoziladi"
-      - "SELECT xmin ni nolga tushiradi, shuning uchun hamma tuple qayta yoziladi"
-      - "PostgreSQL SELECT natijasini jadvalga keshlash uchun yozadi"
+      - "SELECT katta yuklamadan keyingi birinchi o'qishda jadval indekslarini qaytadan quradi"
+      - "SELECT tuple'larga hint bit'larni o'rnatadi, shu sababli sahifalar iflos bo'lib yoziladi"
+      - "SELECT xmin qiymatlarini muzlatib nolga tushiradi, shuning uchun har bir tuple qayta yoziladi"
+      - "SELECT natijasi keyingi so'rovlar uchun jadval fayliga kesh sifatida yozib qo'yiladi"
     answer: 1
     explain: "Tuple'ning ko'rinishini aniqlash uchun xmin tranzaksiyasining commit holatini pg_xact dan so'rash kerak. Birinchi o'quvchi buni bajarib, natijani tuple header'idagi hint bit'ga yozadi, keyingilar so'ramaydi. Bu bit'lar o'rnatilgan sahifa iflos bo'ladi. Laboratoriyada SELECT dan oldin HEAP_XMIN_COMMITTED yo'q edi, keyin paydo bo'ldi."
   - q: "10 ustunli jadvalda bitta qatorda bitta ustun NULL, boshqasida hammasi to'ldirilgan. Ustunlar int. NULL'li qator (lp_len = 68) NULL'sizdan (lp_len = 64) kattaroq chiqdi. Nega?"
     options:
-      - "Null bitmap ning 2 baytli bo'lishi t_hoff ni 24 dan 32 ga oshiradi, bitta int tushib qolishi esa faqat 4 bayt tejaydi: sof natija +4"
-      - "NULL qiymat har doim 4 bayt joy oladi va bitmap ustiga qo'shiladi"
-      - "NULL'li qatorlar TOAST'ga ko'chiriladi"
-      - "NULL'li qatorda t_xmax ham saqlanadi, NULL'siz qatorda saqlanmaydi"
+      - "Null bitmap t_hoff ni 24 dan 32 baytga oshiradi, tushib qolgan int esa atigi 4 baytni tejab qoladi"
+      - "NULL qiymat ham int kabi 4 bayt joy oladi va uning ustiga null bitmap alohida qo'shib yoziladi"
+      - "NULL'li qatorni PostgreSQL TOAST mexanizmiga yuboradi, pointer esa int'dan kattaroq joy oladi"
+      - "NULL'li qator header'ida t_xmax maydoni ham saqlanadi, NULL'siz qator header'ida esa u bo'lmaydi"
     answer: 0
     explain: "NULL qiymat ma'lumot qismida joy olmaydi, uning izi faqat null bitmap'dagi bit. Lekin bitmap 8 dan ortiq ustun uchun 2 bayt bo'ladi: 23 + 2 = 25, MAXALIGN bilan 32. Header 8 baytga kengayadi, tushib qolgan int esa 4 bayt tejaydi: 64 - 4 + 8 = 68. 8 tagacha ustunli jadvalda NULL'li qator doim kichik bo'ladi."
   - q: "SELECT xmin, xmax FROM orders natijasida bitta tirik qator xmax = 665 qaytardi. Qator ko'rinib turibdi. Quyidagilardan qaysi biri bunga sabab bo'la OLMAYDI?"
@@ -46,26 +46,26 @@ quiz:
     explain: "VACUUM tuple'ni yo'q qilsa, qator mavjud emas va SELECT uni qaytarmaydi, shuning uchun bu sabab bo'la olmaydi. Qolgan uchtasi real: xmax qulflovchi bo'lishi mumkin (FOR UPDATE lock-only xmax qoldiradi), rollback bo'lgan o'chirish xmax'ni qoldiradi (bit bekor deb hisoblanadi), snapshot hali commit'ni ko'rmasa, o'chirilgan tuple hanuz ko'rinadi (19-darsda)."
   - q: "Tuple'ning t_ctid maydoni o'zining manziliga teng (masalan lp 3 da t_ctid = (0,3)) va t_xmax = 0. Bu nimani bildiradi?"
     options:
-      - "Tuple buzilgan: t_ctid hech qachon o'ziga ishora qilmaydi"
-      - "Bu qatorning eng yangi (hozirgi) versiyasi: undan keyingi versiya yo'q"
-      - "Tuple boshqa jadvalga ko'chirilgan"
-      - "Qator ikki marta INSERT qilingan"
+      - "Tuple buzilgan: sog'lom sahifada t_ctid boshqa versiyaga ishora qilishi shart"
+      - "Bu qatorning eng yangi, hozirgi versiyasi: undan keyingi versiyasi yozilmagan"
+      - "Tuple boshqa sahifaga ko'chirilgan, bu yerda uning eski manzili qolgan"
+      - "Qator ikki marta INSERT qilingan va ikkinchi nusxa shu uyaga tushgan"
     answer: 1
     explain: "Yangi tuple yozilganda t_ctid o'z manziliga o'rnatiladi. UPDATE bo'lsa, eski tuple'ning t_ctid i yangisiga yo'naltiriladi, yangi tuple'niki esa o'zida qoladi. Demak t_ctid o'ziga teng va xmax = 0 bo'lsa, bu zanjirning oxiri. (t_ctid o'ziga teng va xmax nolga teng bo'lmasa, tuple o'chirilgan yoki qulflangan.) Zanjirni kuzatishda keyingi tuple'ning xmin'i oldingisining xmax'iga teng ekanini tekshirish kerak."
   - q: "50 ustunli jadvalda hech bir qatorda NULL yo'q. Har tuple'ning t_hoff qiymati qanday?"
     options:
-      - "32: har ustun uchun bitmap kerak, 50 bit = 7 bayt, 23 + 7 = 30, MAXALIGN bilan 32"
-      - "40: 50 ustun uchun har biriga 1 bayt"
-      - "24: null bitmap faqat HEAP_HASNULL o'rnatilgan tuple'da bo'ladi, shuning uchun ustunlar soni header hajmiga ta'sir qilmaydi"
-      - "23: header MAXALIGN qilinmaydi"
+      - "32: bitmap har ustunga bit ajratadi, 23 + 7 = 30 va MAXALIGN bilan 32"
+      - "40: har ustun uchun belgi saqlanib, header 40 baytgacha kengayadi"
+      - "24: NULL'siz tuple'da null bitmap yo'q, ustunlar soni ta'sir qilmaydi"
+      - "23: header qat'iy o'lchamli va MAXALIGN bilan to'ldirilmaydi"
     answer: 2
     explain: "Null bitmap tuple'da faqat kamida bitta NULL bo'lsa mavjud (HEAP_HASNULL). NULL yo'q bo'lsa header 23 bayt, MAXALIGN bilan 24, ustunlar soniga bog'liq emas. Bitta NULL paydo bo'lishi bilan bitmap qo'shiladi va t_hoff 50 ustun uchun 32 bo'ladi (23 + 7 = 30 dan MAXALIGN). Header MAXALIGN'ga to'ldiriladi (t_hoff 8 ga karrali), shuning uchun 23 xato."
   - q: "Bir tranzaksiya ichida ikkita INSERT bajarilsa va SELECT cmin chiqarilsa, qiymatlar 0 va 1 bo'ladi. Bu qaysi maydon va nega kerak?"
     options:
-      - "t_cid (command ID): tranzaksiya ichidagi buyruq tartibi, shu tranzaksiyaning o'z o'zgarishlarini ko'rinish qoidasida to'g'ri hal qilish uchun"
-      - "t_hoff: tuple ichidagi ma'lumot offseti"
-      - "t_xvac: VACUUM'ning tuple'ni ko'chirgan buyrug'i"
-      - "t_ctid: tuple'ning sahifadagi raqami"
+      - "t_cid (command ID): u tranzaksiya ichidagi buyruqlar tartibini saqlaydi"
+      - "t_hoff: tuple ichidagi offset, qaysi INSERT oldin yozilganini ajratish uchun"
+      - "t_xvac: VACUUM har buyruqqa beradigan raqam, versiyalarni saralash uchun"
+      - "t_ctid: tuple'ning sahifadagi raqami, u 0 dan boshlab buyruqlarni sanaydi"
     answer: 0
     explain: "Tranzaksiya o'z buyruqlarining natijasini ko'rishi kerak, lekin hali bajarilmagan keyingi buyruqniki emas (masalan kursor ochilgandan keyingi INSERT). Shu uchun har buyruqning tartib raqami (command ID) tuple'ga yoziladi. t_cid va t_xvac bitta maydonni bo'lishadi (t_xvac faqat eski VACUUM FULL uchun). Tranzaksiyada o'zi qo'shgan va o'chirgan qatorda combo command ID ishlatiladi."
 task:

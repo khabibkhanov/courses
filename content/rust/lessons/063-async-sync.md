@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Tokio hujjatiga ko'ra async kodda umumiy ma'lumot (oddiy `HashMap`, hisoblagich) uchun qaysi Mutex odatda afzal?"
     options:
-      - "Har doim `tokio::sync::Mutex`: async kodda std Mutex taqiqlangan"
-      - "std::sync::Mutex (yoki parking_lot): qulf `.await` orqali ushlanmasa, u arzonroq va to'g'ri; tokio Mutex faqat `.await` orqali ushlash kerak bo'lganda"
-      - "Mutex kerak emas: async kodda data race bo'lmaydi"
-      - "RwLock har doim Mutex'dan tezroq"
+      - "Doim `tokio::sync::Mutex`: async kodda std Mutex ishlatish taqiqlangan"
+      - "`std::sync::Mutex`, agar qulf `.await` orqali ushlanmasa"
+      - "Mutex shart emas: async task'lar orasida data race bo'lishi mumkin emas"
+      - "`RwLock`: u har qanday yuklamada ikkala Mutex'dan ham tezroq ishlaydi"
     answer: 1
-    explain: "Hujjat to'g'ridan-to'g'ri aytadi: oddiy std Mutex'ni async kodda ishlatish mumkin va ko'pincha afzal. Tokio Mutex'ning ustunligi guard'ni `.await` orqali ushlab turish imkoni, lekin u qimmatroq. Asosiy ishlatilishi: baza ulanishi kabi IO resursiga ketma-ket kirish. Multi-thread runtime'da task'lar parallel ishlaydi, shuning uchun Mutex kerak."
+    explain: "Hujjat to'g'ridan-to'g'ri aytadi: oddiy std Mutex'ni (yoki parking_lot) async kodda ishlatish mumkin va ko'pincha afzal, chunki u arzonroq. Tokio Mutex'ning ustunligi guard'ni `.await` orqali ushlab turish imkoni, lekin u qimmatroq. Asosiy ishlatilishi: baza ulanishi kabi IO resursiga ketma-ket kirish. Multi-thread runtime'da task'lar parallel ishlaydi, shuning uchun Mutex kerak."
   - q: "Nima uchun `let g = std_mutex.lock().unwrap(); sleep(..).await; *g += 1;` ni `tokio::spawn` ichida yozish kompilyatsiya bo'lmaydi?"
     options:
-      - "`MutexGuard` Send emas, await orqali yashasa future ham Send bo'lmaydi, spawn esa Send talab qiladi"
-      - "`lock()` async emas, shuning uchun await bilan aralashtirib bo'lmaydi"
-      - "Mutex faqat bitta task'da ishlatilishi mumkin"
-      - "`sleep` Mutex ushlab turilganda ishlamaydi"
+      - "`MutexGuard` Send emas, shuning uchun uni ushlagan future ham Send bo'lmaydi"
+      - "`std_mutex.lock()` async emas, uni `.await` bilan aralashtirib bo'lmaydi"
+      - "std Mutex bitta task'ga tegishli, spawn qilingan task uni ko'ra olmaydi"
+      - "Qulf ushlab turilganda `sleep(..).await` chaqirish sintaktik taqiqlangan"
     answer: 0
     explain: "std MutexGuard'ni boshqa thread'dan qo'yib yuborish mumkin emas (qulf egasi thread bilan bog'liq), shuning uchun guard Send emas. Multi-thread runtime task'ni await'dan keyin boshqa thread'ga ko'chirishi mumkin, demak await orqali yashaydigan guard future'ni !Send qiladi. Yechim: guard'ni await'dan oldin drop qilish (qisqa blok) yoki tokio Mutex."
   - q: "`mpsc::channel(2)` yaratildi. Uchta qiymat ketma-ket `tx.send(x).await` bilan yuboriladi, qabul qiluvchi hali ishga tushmagan. Nima bo'ladi?"
     options:
-      - "Uchinchi send panic qiladi"
-      - "Uchinchi send Err(Full) qaytaradi"
-      - "Uchinchi qiymat tashlab yuboriladi"
-      - "Uchinchi send joy bo'shaguncha kutib turadi (backpressure); `try_send` esa kutmasdan Err(Full) qaytarardi"
+      - "Uchinchi `send` bufer to'lgani uchun task ichida panic qiladi"
+      - "Uchinchi `send` kutmasdan darhol `Err(Full)` qiymatini qaytaradi"
+      - "Uchinchi qiymat jimgina tashlab yuboriladi va `Ok` qaytadi"
+      - "Uchinchi `send` joy bo'shaguncha kutib turadi (backpressure ishlaydi)"
     answer: 3
     explain: "Bounded kanal to'lganda `send().await` chaqiruvchi task'ni to'xtatib qo'yadi: ishlab chiqaruvchi sekinlashadi (backpressure). `try_send` kutmaydi, `TrySendError::Full(qiymat)` qaytaradi. Bu kanalning sig'imi ishlab chiqaruvchi tezligini iste'molchi tezligiga moslaydi. Unbounded kanalda esa bunday to'xtatish yo'q."
   - q: "`broadcast::channel(2)` da sekin qabul qiluvchi ikkitadan ko'p xabar orqada qoldi. Uning keyingi `recv().await`i nima qaytaradi?"
     options:
-      - "`Err(RecvError::Lagged(n))`: n ta xabar o'tkazib yuborilgan; keyingi recv eng eski saqlanib qolgan xabarni beradi, qabul qiluvchi yopilmaydi"
-      - "`Err(RecvError::Closed)`: kanal yopiladi"
-      - "Yuboruvchi qabul qiluvchini kutib turadi"
-      - "Barcha xabarlar xotirada saqlanib, tartib bilan qaytariladi"
+      - "`Err(RecvError::Lagged(n))`, keyin o'qishni davom ettirsa bo'ladi"
+      - "`Err(RecvError::Closed)`: orqada qolgan qabul qiluvchi uchun kanal yopiladi"
+      - "Hech qanday xato emas: yuboruvchi sekin qabul qiluvchini kutib turgan bo'ladi"
+      - "Eng birinchi xabar: hammasi xotirada saqlanib, tartib bilan qaytariladi"
     answer: 0
     explain: "broadcast ichki halqa bufer ishlatadi: to'lganda eng eski qiymat ustiga yoziladi, yuboruvchi hech qachon kutmaydi. Sekin qabul qiluvchi Lagged(n) xatosini oladi va xohlasa davom ettiradi. Closed faqat hamma Sender drop bo'lganda keladi."
   - q: "Tizimda konfiguratsiya (namuna olish davri) vaqti-vaqti bilan yangilanadi va har bir task faqat eng oxirgi qiymatga qiziqadi. Qaysi kanal mos?"
     options:
-      - "`mpsc`: har bir yangilanish navbatda saqlanadi va tartib bilan qayta ishlanadi"
-      - "`oneshot`: har yangilanishda yangi kanal yaratiladi"
-      - "`watch`: faqat oxirgi qiymat saqlanadi, qabul qiluvchilar `changed()` bilan o'zgarishni kutadi"
-      - "`Semaphore`: ruxsatnoma sanagich"
+      - "`mpsc`: har bir yangilanish navbatda turadi va tartib bilan olinadi"
+      - "`oneshot`: har yangilanishda har bir task uchun yangi kanal ochiladi"
+      - "`watch`: faqat oxirgi qiymat saqlanadi, `changed()` bilan kuzatiladi"
+      - "`Semaphore`: yangi qiymat ruxsatnomalar soni sifatida uzatiladi"
     answer: 2
     explain: "watch kanali bitta qiymat saqlaydi: yangi send eskisini almashtiradi, qabul qiluvchilar oxirgi qiymatni oladi va oraliq qiymatlarni ko'rmaydi. Bu konfiguratsiya va holat uchun to'g'ri. mpsc/broadcast'da har xabar muhim bo'lganda ishlatiladi."
   - q: "Quyidagi yondashuvlardan qaysi biri \"umumiy holatni task'ga berish, boshqalar unga xabar yuboradi\" (actor) uslubiga mos va nega tokio hujjati uni tavsiya qiladi?"
     options:
-      - "Har task `Arc<Mutex<Baza>>`ni ushlab, qulfni uzoq ushlab turadi: oddiyroq va tezroq"
-      - "Bitta task ma'lumotga egalik qiladi va mpsc'dan buyruqlarni oladi; javob oneshot orqali: qulf yo'q, ketma-ketlik kafolatlangan, IO resursi bitta joyda"
-      - "Global `static mut` o'zgaruvchi"
-      - "Har so'rovga yangi nusxa"
+      - "Har task `Arc<Mutex<Baza>>` oladi: qulf uzoq ushlansa ham tezroq ishlaydi"
+      - "Bitta task egalik qiladi, mpsc'dan buyruq oladi: qulf kerak bo'lmaydi"
+      - "Global `static mut` o'zgaruvchi: task'lar unga to'g'ridan-to'g'ri yozadi"
+      - "Har so'rovga holatning yangi nusxasi: o'zgarishlar o'zi birlashib qoladi"
     answer: 1
     explain: "Hujjat IO resursiga umumiy kirish kerak bo'lganda, resursni boshqaradigan task yaratib, u bilan xabar almashishni tavsiya qiladi. Task ma'lumotga yagona egasi bo'lgani uchun qulf kerak emas, buyruqlar tartib bilan bajariladi, `oneshot` esa so'rovchiga javob qaytaradi. Kamchilik: har amal kanal orqali o'tadi, kichik ishlar uchun Mutex yengilroq."
 task:

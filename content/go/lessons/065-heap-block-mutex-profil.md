@@ -28,42 +28,42 @@ quiz:
     explain: "Leak - tirik qolib ketgan obyektlar, shuning uchun inuse_* kerak. alloc_* ko'rsatkichlari dastur boshidan beri jami ajratilganni sanaydi, GC bo'shatgan obyektlarni ham. alloc_* esa GC bosimi va allocation tezligini tahlil qilish uchun, ya'ni CPU/GC xarajati uchun foydali."
   - q: "`pprof.Lookup(\"mutex\").Count() == 0`, holbuki kod lock uchun kuchli bahs ko'rsatyapti. Birinchi tekshiriladigan narsa?"
     options:
-      - "GOMAXPROCS 1 ga teng emasligini"
-      - "runtime.SetMutexProfileFraction chaqirilganini: mutex profili standart holatda o'chiq"
-      - "Dasturda sync.RWMutex ishlatilganini"
-      - "Heap profil yoqilganini"
+      - "GOMAXPROCS qiymati 1 ga teng bo'lib, goroutine'lar parallel ishlamayotganini"
+      - "`runtime.SetMutexProfileFraction` chaqirilganini: profil default o'chiq"
+      - "Dasturda `sync.RWMutex` ishlatilganini, chunki mutex profili uni umuman ko'rmaydi"
+      - "`runtime.MemProfileRate` sozlanganini, chunki mutex profili unga bog'liq bo'ladi"
     answer: 1
     explain: "Diagnostics hujjati mutex va block profillari standart holatda yoqilmaganini aytadi. Mutex uchun SetMutexProfileFraction, block uchun SetBlockProfileRate chaqiriladi. Sozlamasiz profil bo'sh qaytadi, bu bahs yo'qligini isbotlamaydi."
   - q: "Mutex profilida `sync.(*Mutex).Unlock` yuqorida turibdi. Bu nimani bildiradi?"
     options:
-      - "Unlock sekin ishlaydi va uni optimallashtirish kerak"
-      - "Lock'ni kutgan goroutine'lar yo'qotgan vaqt Unlock stack'iga, ya'ni lock'ni ushlab turgan kod bo'limiga nisbat beriladi; chaqiruvchi funksiya (main.(*counter).Inc) kritik bo'limni topishga yordam beradi"
-      - "Unlock chaqirilmagan lock bor (deadlock)"
-      - "Goroutine'lar Unlock'ni kutmoqda"
+      - "`Unlock` metodining o'zi sekin bajarilyapti va uni tezroq primitiv bilan almashtirish kerak"
+      - "Lock'ni ushlab, boshqalarni kuttirgan kod bor: kutish vaqti `Unlock` stack'iga yoziladi"
+      - "Dasturda `Unlock` chaqirilmay qolgan joy bor va goroutine'lar deadlock holatiga tushib qolgan"
+      - "Goroutine'lar `Unlock` chaqiruvining ichida bir-birini kutib bloklanmoqda va navbat o'smoqda"
     answer: 1
     explain: "Mutex profili 'kim lock'ni ushlab turib boshqalarni kuttirdi' savoliga javob beradi: kechikish lock'ni bo'shatgan nuqtaga yoziladi. Shuning uchun Unlock'ning o'zi emas, uni chaqirgan funksiya va kritik bo'lim ichidagi ish muhim. Block profili esa kutuvchi tomonni (Lock, chanrecv) ko'rsatadi."
   - q: "Mutex profilida jami 8.47s delay ko'rsatilgan, lock uchun kurashgan sakkizta goroutine esa bor-yo'g'i 1.22s ishlagan. Bu xatomi?"
     options:
-      - "Ha, profil buzilgan, qayta oling"
-      - "Ha, SetBlockProfileRate noto'g'ri qiymatda"
-      - "Yo'q, delay barcha goroutine'larning kutish vaqtini qo'shadi: yetti goroutine har biri deyarli butun davr kutsa, jami wall time'dan ancha katta bo'ladi"
-      - "Yo'q, bu faqat time.Sleep ta'siri"
+      - "Ha, profil buzilgan: delay hech qachon goroutine'lar ishlagan wall vaqtdan oshmasligi kerak"
+      - "Ha, `SetBlockProfileRate` noto'g'ri qiymatda bo'lgani uchun delay ko'payib ko'rsatilgan"
+      - "Yo'q, delay barcha goroutine'larning kutishlarini qo'shadi va wall vaqtdan ham oshib ketadi"
+      - "Yo'q, mutex profili lock kutishidan tashqari `time.Sleep` vaqtini ham delay'ga qo'shadi"
     answer: 2
     explain: "Block va mutex profillaridagi delay goroutine-sekundlarda yig'iladi, shuning uchun wall-clock vaqtdan oshishi normal. Sakkizta goroutine bitta lock uchun kurashsa, yettitasi doim kutadi: 7 x 1.22s = 8.54s, o'lchangan 8.47s ga yaqin. Qiymatlarni solishtirish uchun nisbat va stack muhim, mutlaq son emas."
   - q: "`runtime.MemProfileRate` standart qiymati bilan heap profilda 1 KiB'lik bitta obyektning ajratilishi har doim ko'rinadimi?"
     options:
-      - "Ha, har allocation yoziladi"
-      - "Faqat GC dan keyin"
-      - "Faqat bitta goroutine'dan ajratilgan bo'lsa"
-      - "Yo'q: profil namuna oladi (standart o'rtacha har 512 KiB uchun bitta), shuning uchun kichik va kam allocation'lar yo'qolishi mumkin, qiymatlar esa baholanadi"
+      - "Ha, heap profil har bir allocation'ni hajmidan qat'i nazar aniq yozib boradi"
+      - "Ha, lekin faqat profil olishdan oldin `runtime.GC()` chaqirilgan bo'lsagina"
+      - "Ha, 1 KiB'lik obyektlar kichik size class'ga kirgani uchun alohida to'liq sanaladi"
+      - "Yo'q: profil namuna oladi (o'rtacha 512 KiB'ga bitta), mayda obyekt tushib qoladi"
     answer: 3
     explain: "MemProfileRate standart 512*1024 bayt: profiler o'rtacha shuncha bayt ajratilganda bitta allocation'ni namuna qiladi. Katta umumiy hajm statistik jihatdan to'g'ri baholanadi, lekin noyob kichik allocation ko'rinmasligi mumkin. Aniq hisob uchun benchmark'dagi allocs/op (63-dars) ishlatiladi."
   - q: "Production servisida `/debug/pprof/heap?seconds=30` so'rovi nima qaytaradi?"
     options:
-      - "Servisni 30 soniyaga to'xtatadi"
-      - "30 soniyadan keyin GC ni majburan ishga tushiradi"
-      - "Heap profilning delta varianti: 30 soniya ichidagi o'zgarish"
-      - "30 soniya yig'ilgan CPU profili"
+      - "Servisni 30 soniyaga to'xtatib, shu lahzadagi heap holatini yozib beradi"
+      - "30 soniyadan keyin GC'ni majburan ishga tushirib, heap profilni qaytaradi"
+      - "Delta profil: shu 30 soniya ichida heap'da bo'lgan o'zgarishni qaytaradi"
+      - "Heap profil emas, 30 soniya davomida yig'ilgan CPU profilini qaytaradi"
     answer: 2
     explain: "net/http/pprof hujjatiga ko'ra seconds=N parametri allocs, block, goroutine, heap, mutex va threadcreate profillari uchun delta profil qaytaradi. CPU profil va trace uchun seconds davomiylikni bildiradi. Delta profil leak'ni 'o'sayotgan' stack'lar bo'yicha topishda qulay."
 task:

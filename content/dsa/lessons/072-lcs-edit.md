@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "LCS jadvalida a[i - 1] != b[j - 1] bo'lsa dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]). Nega?"
     options:
-      - "Ikkala belgi ham umumiy qism ketma-ketlikka kirmaydi"
-      - "Belgilar teng emas, shuning uchun javob nolga tushadi"
-      - "Chunki tengsiz belgilar 1 ni qo'shishni talab qiladi"
-      - "Ikkala oxirgi belgi bir vaqtda juftlana olmaydi: a ning oxirgi belgisini yoki b ning oxirgi belgisini tashlab yuborish kerak, ikkala variantdan kattasi olinadi"
+      - "Ikkala oxirgi belgi ham LCS'ga kirmaydi, shuning uchun ikkalasi tashlanadi"
+      - "Belgilar teng bo'lmasa umumiy qism uziladi va uzunlik noldan sanaladi"
+      - "Teng bo'lmagan belgilar 1 qo'shishni talab qiladi, max shuni tanlaydi"
+      - "Ikkala oxirgi belgi bir-biriga juftlanmaydi: ulardan biri tashlab ko'riladi"
     answer: 3
     explain: "Oxirgi belgilar teng emas, demak ular juftlashmaydi. Optimal umumiy qism ketma-ketlik a ning oxirgi belgisini ishlatmaydi (dp[i-1][j]) yoki b ning oxirgi belgisini ishlatmaydi (dp[i][j-1]), ba'zan ikkalasini ham: bu ikki holatda qamrab olinadi. Javob nolga tushmaydi, oldingi prefikslardagi natijani saqlaydi."
   - q: "x = 'ABCDEFGHIJKL' va y = 'LKJIHGFEDCBA' uchun sodda rekursiya 1 412 911 marta chaqirildi, jadval esa 169 katak to'ldirdi. Jadvalning vaqt murakkabligi qancha?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Holat (i, j), i = 0..m, j = 0..n: (m + 1)(n + 1) = 13 * 13 = 169. Har bir katak faqat uchta qo'shni katakdan O(1) da hisoblanadi. Sodda rekursiya bir xil (i, j) juftlarini juda ko'p marta qayta hisoblaydi, shuning uchun eksponensial."
   - q: "Edit distance jadvalida dp[0][j] = j nimani bildiradi?"
     options:
-      - "a ning birinchi j belgisini o'chirish"
-      - "Bo'sh satrni b ning birinchi j belgisiga aylantirish uchun j ta qo'shish kerak"
-      - "Bo'sh satr bilan b ning umumiy qism ketma-ketligi j"
-      - "j ta almashtirish kerak"
+      - "a ning birinchi j ta belgisini birma-bir o'chirish kerak"
+      - "Bo'sh satrdan b ning j belgisiga j ta qo'shish kerak"
+      - "Bo'sh satr va b ning umumiy qism ketma-ketligi j ga teng"
+      - "b ning birinchi j belgisida j ta almashtirish kerak"
     answer: 1
     explain: "dp[0][j] - bo'sh prefiks va b ning birinchi j belgisi orasidagi masofa. Bo'shdan j belgili satr hosil qilishning yagona yo'li j ta qo'shish (insert). Xuddi shunday dp[i][0] = i ta o'chirish. Bu asos qatorlarisiz o'tish indeksdan tashqariga chiqib ketadi."
   - q: "'LOGIN' va 'LOGOUT' uchun edit distance 3, LCS 3. Faqat qo'shish va o'chirish (almashtirishsiz) ruxsat bo'lsa masofa qancha va qaysi formula bilan?"
     options:
-      - "3, LCS bilan bir xil"
-      - "6, uzunliklarning yig'indisi"
-      - "5 = 5 + 6 - 2 * 3 (m + n - 2 * LCS)"
-      - "1"
+      - "3: edit distance ham, LCS ham 3 ga teng"
+      - "6: ikkinchi so'z uzunligi, hammasi yoziladi"
+      - "5: m + n - 2 * LCS = 5 + 6 - 2 * 3"
+      - "1: uzunliklar farqi, n - m = 6 - 5"
     answer: 2
     explain: "Almashtirishsiz faqat LCS'ga kirmagan belgilar o'chiriladi (a dan m - LCS ta) va qo'shiladi (b ga n - LCS ta): m + n - 2 * LCS = 5 + 6 - 6 = 5. Almashtirish bir amalda o'chirish va qo'shishni birlashtiradi, shuning uchun to'liq edit distance (3) kichikroq."
   - q: "Edit distance jadvalida a[i - 1] != b[j - 1] bo'lsa dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]). Uchta ikkinchi hadlar qaysi amallarga mos?"
     options:
-      - "Almashtirish, o'chirish, qo'shish tartibida"
-      - "O'chirish (a ning oxirgi belgisi), qo'shish (b ning oxirgi belgisi), almashtirish: tartibda dp[i-1][j], dp[i][j-1], dp[i-1][j-1]"
-      - "Hammasi almashtirish"
-      - "Qo'shish, qo'shish, o'chirish"
+      - "Almashtirish, o'chirish, qo'shish (shu tartibda)"
+      - "O'chirish, qo'shish, almashtirish tartibida"
+      - "Uchalasi ham almashtirish, farqi faqat indeksda"
+      - "Qo'shish, almashtirish, o'chirish (shu tartibda)"
     answer: 1
     explain: "dp[i-1][j]: a ning oxirgi belgisini o'chirsak, qolgan a[0..i-1) va b[0..j) orasidagi masofa. dp[i][j-1]: b ning oxirgi belgisini a ga qo'shamiz (a[0..i) va b[0..j-1) orasidagi masofa). dp[i-1][j-1]: ikkala oxirgi belgini almashtirib moslaymiz. Uchala holat barcha mumkin bo'lgan oxirgi amallarni qamraydi."
   - q: "a = \"a\" + emoji (U+1F600) + \"b\" satrini \"ab\" ga aylantirishda foydalanuvchi uchun masofa 1 (emoji'ni o'chirish), a[i] bilan indekslovchi DP esa 2 beradi. Nega?"
     options:
-      - "Emoji saralanmagan, DP ishlamaydi"
-      - "Edit distance emoji'ni hisobga olmaydi"
-      - "DP faqat lotin harflarida ishlaydi"
-      - "JavaScript satri UTF-16 code unit'lardan iborat: emoji ikkita code unit, indeks bilan ikkalasi alohida 'belgi' sifatida o'chiriladi"
+      - "DP satrlar saralangan bo'lishini talab qiladi, emoji tartibni buzadi"
+      - "Edit distance ta'rifi emoji'ni ikkita amal deb sanashni belgilaydi"
+      - "DP jadvali lotin harflariga mo'ljallangan, boshqasi 2 birlik turadi"
+      - "Emoji UTF-16 da ikkita code unit, indeks ularni alohida ko'radi"
     answer: 3
     explain: "Emoji surrogate juftlik: ikkita code unit. a[i] ularni alohida ko'radi, shuning uchun ikkita o'chirish kerak bo'ladi (masofa 2). Array.from(satr) code point'larga ajratadi va emoji bitta element bo'ladi (masofa 1, 13-dars). DP o'zi har qanday element turida ishlaydi: muammo indekslashda, algoritmda emas."
 task:

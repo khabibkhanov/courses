@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "1 dan 10 gacha sonlardan k = 4 ta element tanlanadi (kombinatsiya, tartib muhim emas). path da 2 ta element bor, demak yana 2 ta kerak. Sikl bu chaqiruvda eng ko'pi bilan qaysi i gacha yurishi kerak (qolganlar boshiga o'tmaydi)?"
     options:
-      - "10: hamma qolgan elementlar"
-      - "8: n - k"
-      - "9: n - 2 + 1, chunki i dan keyin kamida 1 ta element qolishi kerak"
-      - "7: n - 3"
+      - "10 gacha: qolgan hamma son nomzod bo'la oladi"
+      - "8 gacha: chegara n - k + 2 = 8 bo'lib chiqadi"
+      - "9 gacha: i dan keyin 1 ta son qolishi shart"
+      - "7 gacha: chegara doimo n - k + 1 ga teng bo'ladi"
     answer: 2
     explain: "i ni tanlagach yana bitta element kerak (jami 2 ta kerak edi), u i dan keyingi sonlardan olinadi. Shuning uchun i + (need - 1) <= n, ya'ni i <= n - need + 1 = 9. i = 10 da keyin element qolmaydi va bu shox hech qachon to'liq yechimga yetmaydi. Bu 'qolgan elementlar yetarlimi' tekshiruvi: javobni yo'qotmaydigan xavfsiz kesish."
   - q: "Takroriy elementli [1, 1, 2] massivdan yig'indisi 2 bo'lgan noyob kombinatsiyalar qidirilmoqda (saralangan, har element bir marta). Dublikatni o'tkazib yuborish sharti `i > 0 && a[i] === a[i - 1]` bilan yozildi (i > start emas). Natija?"
     options:
-      - "[[1,1],[2]]: to'g'ri"
-      - "[[1],[2]]: xato natija"
-      - "[[1,1]]"
-      - "[[2]]: [1,1] yo'qoladi, chunki ikkinchi 1 har doim o'tkazib yuboriladi"
+      - "[[1,1],[2]]: to'g'ri, chunki shart dublikatni kesadi"
+      - "[[1],[2]]: yig'indisi 2 bo'lmagan [1] ham qo'shiladi"
+      - "[[1,1]]: [2] yo'qoladi, chunki 2 o'tkazib yuboriladi"
+      - "[[2]]: ikkinchi 1 doim o'tkazilib, [1,1] yo'qoladi"
     answer: 3
     explain: "Shart i > 0 bo'lsa, ikkinchi 1 (i = 1) har doim o'tkaziladi, hatto birinchi 1 allaqachon yo'lda bo'lganda ham. Shuning uchun [1,1] hech qachon qurilmaydi va faqat [2] qoladi. To'g'ri shart i > start: o'tkazish faqat shu darajada (bir xil start bilan) oldin ishlatilgan bir xil qiymat uchun. Chuqurroq darajada (start = 1) ikkinchi 1 ruxsat etiladi va [1,1] hosil bo'ladi."
   - q: "Pruning (yig'indi target dan oshsa to'xtash) darsda tugunlar sonini 8 388 607 dan 111 473 gacha tushirdi. Bu eng yomon holat murakkabligi haqida nimani bildiradi?"
     options:
-      - "Murakkablik polinomial bo'ldi"
-      - "Eng yomon holat o'zgarmaydi: kesish ishlamaydigan kirishlar bor (masalan, target katta va deyarli hamma subset yig'indisi undan kichik), u yerda daraxt yana eksponensial"
-      - "Murakkablik O(n log n) ga tushdi"
-      - "Pruning faqat saralangan kirishda ishlaydi, shuning uchun hisobga olinmaydi"
+      - "Murakkablik eksponensialdan polinomialga tushdi, chunki tugunlar 75 baravar kamaydi"
+      - "Eng yomon holat o'zgarmaydi: kesish deyarli ishlamaydigan kirishlar mavjud"
+      - "Murakkablik O(n log n) ga tushdi, chunki har shox o'rtacha erta to'xtaydi"
+      - "Hech narsani: pruning faqat saralangan kirishda to'g'ri ishlaydigan hiyla"
     answer: 1
     explain: "Kesish daraxtning bir qismini tashlaydi, lekin eng yomon kirishda hamma shoxlar 'umidli' ko'rinadi va daraxt deyarli to'liq qoladi. Darsdagi ikkinchi sinov (target = 250, jami yig'indi 253) shuni ko'rsatadi: faqat 'oshib ketdi' sharti bu kirishda hech narsa kesmaydi, 8 388 607 tugunning hammasi qoladi. Pruning amaliy tezlashtirish, asimptotik kafolat emas."
   - q: "n = 20 elementdan k = 3 kombinatsiya. Include/exclude daraxtini to'liq yurib, oxirida path.length === 3 ni filtrlash 2 097 151 tugun ko'radi. start indeksi bilan k ta tanlangach to'xtash 1351 tugun ko'radi. Asosiy sabab nima?"
     options:
-      - "Ikkinchi yondashuv k ta element tanlangach shoxni to'xtatadi va takroriy tartiblarni (start) hosil qilmaydi; tugunlar soni C(n, k) ga yaqin bo'ladi"
-      - "Ikkinchi yondashuv sort ishlatadi"
-      - "Ikkinchi yondashuv rekursiyadan foydalanmaydi"
-      - "Birinchi yondashuv noto'g'ri javob beradi"
+      - "Ikkinchisi k ta tanlangach to'xtaydi va tartiblarni takrorlamaydi"
+      - "Ikkinchisi avval massivni saralaydi, saralash shoxlarni yo'q qiladi"
+      - "Ikkinchisi rekursiyani siklga almashtirib, tugun hosil qilmaydi"
+      - "Birinchisi dublikat javoblarni ham sanaydi, shuning uchun sekin"
     answer: 0
     explain: "Birinchisi hamma 2^n qaror daraxtini yuradi va k dan uzun yo'llarni oxirigacha davom ettiradi. Ikkinchisi yo'l uzunligi k ga yetishi bilan to'xtaydi va start tufayli [1,2] va [2,1] ni takrorlamaydi: yaxshi bo'lmagan shoxlarga umuman kirmaydi. C(20,3) = 1140 ta javob, 1351 tugun. Ikkala yondashuv ham to'g'ri javob beradi, farq faqat ishlagan ish miqdorida."
   - q: "Include/exclude yig'indi masalasida ikkita kesish bor: (a) sum > target bo'lsa to'xtash; (b) sum + qolgan_hammasi_yig'indisi < target bo'lsa to'xtash. 1..22 sonlari uchun target = 250 (jami 253) da qaysi kesish ko'proq yordam beradi?"
     options:
-      - "(a): u hamma holatda eng kuchli"
-      - "Ikkalasi bir xil"
-      - "Hech biri"
-      - "(b): target jami yig'indiga yaqin, shuning uchun ko'p shoxda 'qolganlar yetmaydi' degan xulosa erta chiqadi; (a) hech narsa kesmaydi"
+      - "(a): yig'indi target'dan tez-tez oshgani uchun ko'p shox erta kesiladi"
+      - "Ikkalasi bir xil: ular bitta shartning ikki tomondan yozilgan shakli"
+      - "Hech biri: target katta bo'lsa kesishlarning birontasi ham ishga tushmaydi"
+      - "(b): target jamiga yaqin, 'qolganlar yetmaydi' sharti ko'p shoxni kesadi"
     answer: 3
-    explain: "Target 250 bo'lganda yig'indi kamdan-kam oshib ketadi (jami bor-yo'g'i 253), shuning uchun (a) kam kesadi. (b) esa ko'p elementni tashlagan shoxlarni darhol rad etadi, chunki qolganlar yig'indisi yetmaydi. Kichik target (40) da esa aksincha: (a) ishlaydi, (b) deyarli yordam bermaydi. Qaysi kesish samarali ekani kirishning shakliga bog'liq."
+    explain: "Target 250 bo'lganda yig'indi kamdan-kam oshib ketadi (jami bor-yo'g'i 253), shuning uchun 'sum > target' kesishi deyarli ishlamaydi. 'Qolganlar yetmaydi' kesishi esa ko'p elementni tashlagan shoxlarni darhol rad etadi. Kichik target (40) da aksincha: 'sum > target' ishlaydi, ikkinchisi deyarli yordam bermaydi. Qaysi kesish samarali ekani kirishning shakliga bog'liq."
   - q: "Combination Sum turidagi masalada har bir son cheksiz marta ishlatilishi mumkin. Rekursiv chaqiruvda start qanday uzatiladi?"
     options:
-      - "walk(i + 1, ...): chunki keyingi element"
-      - "walk(0, ...): har safar boshidan"
-      - "walk(i, ...): shu elementni yana ishlatish mumkin, lekin oldingi indekslarga qaytmaymiz"
-      - "walk(i - 1, ...)"
+      - "walk(i + 1, ...): keyingi qadam keyingi sondan boshlanadi"
+      - "walk(0, ...): har safar massiv boshidan qayta tanlanadi"
+      - "walk(i, ...): shu son yana olinadi, oldingilari yo'q"
+      - "walk(i - 1, ...): oldingi indeksdan boshlab qayta tanlanadi"
     answer: 2
     explain: "walk(i) shu elementni yana tanlashga ruxsat beradi, indeks o'smaydi, lekin kichikroq indekslarga qaytilmaydi, shuning uchun [2,3] va [3,2] bir marta, [2,3] shaklida chiqadi. walk(i + 1) har elementni ko'pi bilan bir marta ishlatadi. walk(0) tartiblarni takrorlaydi ([2,3] va [3,2] alohida), ya'ni kombinatsiya emas permutatsiya (ketma-ketlik) bo'ladi."
 task:

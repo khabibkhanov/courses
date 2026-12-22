@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Bo'sh jadvalda indeks yaratib, keyin 50000 qator qo'shdingiz (50 xil qiymat, har biri 1000 marta). Posting list tuple'lar qachon paydo bo'ladi?"
     options:
-      - "Har INSERT paytida: yangi dublikat darhol mavjud yozuvga qo'shiladi"
-      - "Darhol emas: leaf sahifa to'lib, bo'linishi kerak bo'lganda va simple deletion joy ocha olmaganda dedup o'tishi ishlaydi"
-      - "Faqat VACUUM paytida"
-      - "Faqat CREATE INDEX yoki REINDEX paytida, oddiy INSERT hech qachon posting list yaratmaydi"
+      - "Har INSERT paytida: yangi dublikat darhol mavjud posting list'ga qo'shiladi"
+      - "Leaf sahifa to'lib, split oldidan simple deletion joy ocha olmaganda"
+      - "VACUUM paytida: u dead yozuvlarni tozalab, qolgan dublikatlarni yig'adi"
+      - "CREATE INDEX yoki REINDEX paytida, INSERT esa posting list yaratmaydi"
     answer: 1
     explain: "Dedup lazy: u sahifa bo'linishidan oldingi oxirgi himoya chizig'i. Laboratoriyada bo'sh jadvalga qo'shilgandan keyin indeksda 214 ta posting tuple va 6053 ta oddiy tuple bor edi. CREATE INDEX va REINDEX esa boshqacha: kalitlar saralangan holda keladi va posting list'lar sahifaga yozilishidan oldin yig'iladi. VACUUM dedup qilmaydi."
   - q: "bt_page_items leaf sahifada ctid = (16,8324), itemlen = 808, tids massivi 132 ta element. 8324 va 16 nimani bildiradi?"
     options:
-      - "Yozuv 16-blokdagi 8324-qatorga ishora qiladi"
-      - "8324 yozuvning bayt hajmi, 16 esa sahifa raqami"
-      - "Bu pivot tuple, 16 downlink bloki"
-      - "8324 = 8192 + 132: BT_IS_POSTING bayrog'i (0x2000) va TID'lar soni; 16 esa posting list tuple ichidagi boshlanish offset'i (sarlavha va kalitdan keyin)"
+      - "Yozuv heap'ning 16-blokidagi 8324-raqamli line pointer'ga ishora qiladi"
+      - "8324 yozuvning baytlardagi hajmi, 16 esa birinchi TID turgan heap sahifasi"
+      - "Bu pivot tuple: 16 downlink bloki, 8324 esa undagi heap TID'ning offset'i"
+      - "8324 = bayroq 8192 + 132 ta TID, 16 esa posting list boshlanadigan offset"
     answer: 3
     explain: "Posting tuple'da t_tid maydoni heap TID emas, boshqa ma'noda ishlatiladi: blok qismida posting list'ning tuple ichidagi offset'i (16 bayt: 8 bayt sarlavha va 8 bayt kalit), offset qismida esa BT_IS_POSTING (0x2000 = 8192) va TID'lar soni. 16 + 132 * 6 = 808, itemlen aynan shu. Haqiqiy TID'lar tids massivida."
   - q: "Quyidagi indekslardan qaysi birida deduplication ishlamaydi (bt_metap da allequalimage = f)?"
@@ -38,34 +38,34 @@ quiz:
     explain: "numeric da 1.0 va 1.00 teng deb hisoblanadi, lekin ularning ko'rinishi (display scale) boshqa. Dedup tengliklarni bitta nusxaga birlashtirgani uchun u ko'rinishni yo'qotadi, shuning uchun numeric (va undan foydalanadigan jsonb), float4 va float8 (-0 va 0), bpchar, nondeterministic collation, container turlari va INCLUDE indekslari dedup qilinmaydi. int va deterministik collation'dagi text uchun dedup xavfsiz."
   - q: "Leaf sahifa to'ldi va yangi yozuv sig'maydi. Backend qaysi tartibda urinadi?"
     options:
-      - "Simple deletion (LP_DEAD yozuvlarni o'chirish), keyin bottom-up deletion, keyin dedup, oxirida split"
-      - "Avval sahifani bo'ladi, keyin dedup'ni ishlatadi"
-      - "Dedup, keyin bottom-up deletion, keyin simple deletion, oxirida split"
-      - "Faqat bottom-up deletion, dedup indeks yaratilganda bir marta ishlaydi"
+      - "Simple deletion, keyin bottom-up deletion, keyin dedup, oxirida split"
+      - "Avval page split, keyin yangi sahifalarda dedup, oxirida simple deletion"
+      - "Avval dedup, keyin bottom-up deletion, keyin simple deletion, so'ng split"
+      - "Simple deletion, keyin bottom-up, so'ng split: dedup CREATE INDEX'dagina"
     answer: 0
     explain: "_bt_delete_or_dedup_one_page har doim avval simple deletion'ni ko'radi. Joy yetmasa, executor 'indeks mantiqan o'zgarmagan' degan hint bergan bo'lsa (yoki unique indeksda dublikat ko'rilgan bo'lsa), bottom-up deletion o'tishi ishlaydi. Va faqat shundan keyin, indeks dedup'ni qo'llab-quvvatlasa, dedup o'tishi. Bularning hammasi yordam bermasagina sahifa bo'linadi."
   - q: "UPDATE accounts SET balance = balance + 1 jadvalda ikki indeks bor: accounts_pkey (id) va accounts_bal_idx (balance). UPDATE HOT bo'lmadi. Bottom-up deletion qaysi indeksga ta'sir qiladi?"
     options:
-      - "Ikkalasiga ham bir xil"
-      - "Hech qaysisiga: bottom-up faqat VACUUM bilan birga ishlaydi"
-      - "Faqat accounts_bal_idx ga, chunki u o'zgargan"
-      - "Faqat accounts_pkey ga: u mantiqan o'zgarmagan, shuning uchun executor 'indexUnchanged' hint'ini beradi; accounts_bal_idx da kalit o'zgaradi, bu dublikat emas"
+      - "Ikkalasiga bir xil, chunki HOT bo'lmagan UPDATE ikkisiga ham yozuv qo'shadi"
+      - "Hech qaysisiga: bottom-up deletion VACUUM ishlagan paytdagina bajariladi"
+      - "accounts_bal_idx ga: kaliti o'zgargan indeksda eski versiyalar to'planadi"
+      - "accounts_pkey ga: unda kalit o'zgarmagan, executor `indexUnchanged` beradi"
     answer: 3
     explain: "Hint faqat yangi yozuv eski versiyaning mantiqiy dublikati bo'lganda beriladi. Laboratoriyada 30 marta commit bilan UPDATE qilgandan keyin pkey 57 dan 68 sahifagacha o'sdi, balance indeksi esa 134 sahifagacha: har yangi qiymat yangi kalit, eski yozuvlar VACUUM'gacha qoladi. Bitta tranzaksiyada 30 UPDATE bo'lsa, eski versiyalar hali hamma uchun o'lik emas va pkey ham 134 sahifaga o'sadi."
   - q: "Indeks ALTER INDEX ... SET (deduplicate_items = off) bilan o'zgartirildi. Nima o'zgaradi?"
     options:
-      - "Mavjud posting list tuple'lar darhol oddiy yozuvlarga ajraladi va indeks kattalashadi"
-      - "Keyingi INSERT'lar dedup o'tishini ishga tushirmaydi, lekin mavjud posting list tuple'lar o'zgarmaydi; ularni oddiy ko'rinishga qaytarish uchun REINDEX kerak"
-      - "Indeks yaroqsiz bo'lib qoladi va qayta yaratilishi shart"
-      - "Hech narsa o'zgarmaydi: parametr faqat CREATE INDEX da o'qiladi"
+      - "Mavjud posting list'lar darhol oddiy yozuvlarga ajraladi va indeks kattalashadi"
+      - "Keyingi dedup to'xtaydi, mavjud posting list'lar esa REINDEX'gacha qoladi"
+      - "Indeks yaroqsiz bo'lib qoladi va ishlatilishi uchun qayta yaratilishi shart"
+      - "Hech narsa o'zgarmaydi: bu parametr CREATE INDEX paytidagina o'qiladi"
     answer: 1
     explain: "Hujjat shunday deydi: ALTER INDEX orqali o'chirish kelajakdagi insertlarda dedup'ni to'xtatadi, lekin mavjud posting list tuple'larni standart ko'rinishga qaytarmaydi. Parametr indeks meta ma'lumotida saqlanadi va har insertda o'qiladi, shuning uchun ALTER ta'sir qiladi. Qayta qurish uchun REINDEX (47-darsda)."
   - q: "Unique indeksda (birlamchi kalitda) dedup nima uchun foydali, agar kalitlar noyob bo'lsa?"
     options:
-      - "Unique indeksda dedup umuman ishlamaydi"
-      - "Joy tejash uchun: unique indekslar ham dublikatlarga to'la"
-      - "Maqsad joy tejash emas: UPDATE'lardan kelgan vaqtinchalik versiya dublikatlarini sahifa ichida sig'dirib, VACUUM va bottom-up deletion ishga tushguncha sahifa bo'linishini kechiktiradi"
-      - "Dedup unique tekshiruvni tezlashtiradi"
+      - "Foydasi yo'q: unique indeksda dedup o'tishi hech qanday holatda ishga tushmaydi"
+      - "Uzoq muddatli joy tejash: unique indekslar ham doimiy dublikatlarga to'lib boradi"
+      - "Versiya dublikatlarini sig'dirib, VACUUM yetib kelguncha split'ni kechiktirish"
+      - "Dedup dublikatlarni posting list'ga yig'ib, unique tekshiruvning o'zini tezlashtiradi"
     answer: 2
     explain: "README: unique indekslarda dedup uzoq muddatda dublikat qolmasligini hisobga oladi, shuning uchun maqsad boshqa. Sahifani versiya dublikatlari uchun bo'lish 'soxta tejash', chunki indeks tuzilishi doimiy buziladi. Unique indeksda dedup o'tishi faqat insert paytida sahifada dublikat ko'rilganda ishga tushadi, buning uchun alohida evristika bor."
 task:

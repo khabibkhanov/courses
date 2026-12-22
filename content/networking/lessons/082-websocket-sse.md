@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Mijoz serverga `81 85 70 62 65 36 18 07 09 5a 1f` yubordi. Bu nima?"
     options:
-      - "Binary frame, 133 baytli payload: 0x85 uzunlik"
-      - "FIN=1 matn (text) frame'i, MASK=1, uzunligi 5; mask kaliti `70626536`, payload XOR bilan ochilgach `hello`"
-      - "Ping frame'i, payload `18 07 09 5a 1f`"
-      - "Fragmentlangan xabarning davomi (continuation), 5 ta bo'lakdan biri"
+      - "Binary frame, payload 133 bayt: `85` baytining o'zi uzunlikni bildiradi"
+      - "FIN=1 matn frame'i, MASK=1, uzunlik 5; maska ochilgach payload `hello` bo'ladi"
+      - "Ping frame'i: keyingi to'rt bayt ping identifikatori, `18 07 09 5a 1f` esa payload"
+      - "Continuation frame'i: fragmentlangan xabar 5 bo'lakdan iborat, bu ulardan biri"
     answer: 1
     explain: "Birinchi bayt 0x81: FIN=1, RSV=000, opcode 1 (text). Ikkinchi bayt 0x85: yuqori bit MASK=1, past 7 bit 5 (uzunlik). Keyingi 4 bayt mask kaliti, undan keyin 5 bayt maskalangan payload: `18 ^ 70 = 68 ('h')`, `07 ^ 62 = 65 ('e')` va hokazo. Binary opcode 2, ping 9, continuation 0 bo'lardi; 0x85 uzunlik emas, MASK bitini ham ichiga oladi."
   - q: "WebSocket serveri mijozdan maskalanmagan (MASK=0) frame oldi. RFC 6455 bo'yicha u nima qilishi kerak?"
     options:
-      - "Frame'ni qabul qiladi: maskalash ixtiyoriy, faqat TLS bo'lmaganda kerak"
-      - "Frame'ni e'tiborsiz qoldirib, keyingisini kutadi"
-      - "Mijozdan qayta yuborishni so'raydi"
-      - "Ulanishni yopishi shart; 1002 (protocol error) kodli Close yuborishi mumkin"
+      - "Frame'ni qabul qiladi: TLS ustida maskalash ixtiyoriy, chunki baytlar shifrlangan"
+      - "Frame'ni e'tiborsiz tashlab, ulanishni ochiq qoldiradi va keyingisini kutadi"
+      - "Mijozga 1003 kodli Ping yuborib, o'sha frame'ni maska bilan qayta so'raydi"
+      - "Ulanishni yopadi, 1002 (protocol error) kodli Close yuborishi mumkin"
     answer: 3
     explain: "Mijoz barcha frame'larini maskalashi shart (TLS bo'lsa ham), server esa maskalanmagan frame olsa ulanishni yopishi kerak. Server o'z frame'larini maskalamaydi, mijoz maskalangan frame ko'rsa u ham ulanishni yopadi. Maska maxfiylik uchun emas: oraliq proxy'lar yuboruvchi tanlay oladigan baytlarni HTTP deb tushunib, kesh buzilishiga yo'l qo'ymaslik uchun."
   - q: "Server frame'i `82 7e 01 2c ...` bilan boshlanadi. Payload necha bayt va nega?"
     options:
-      - "300 bayt: ikkinchi bayt 0x7e = 126 'uzunlik keyingi 2 baytda' degani, `01 2c` = 300 (MASK=0, shuning uchun mask kaliti yo'q)"
-      - "126 bayt: ikkinchi bayt uzunlikning o'zi"
-      - "0x7e01 bayt: ikkinchi va uchinchi bayt birga uzunlik"
-      - "300 bayt, lekin oldin 4 bayt mask kaliti keladi"
+      - "300 bayt: `7e` (126) uzunlik keyingi 2 baytda ekanini aytadi, ya'ni `01 2c`"
+      - "126 bayt: `7e` uzunlikning o'zi, `01 2c` esa payload'ning dastlabki baytlari"
+      - "32257 bayt: `7e 01` birgalikda 16 bitli uzunlik, `2c` payload boshlanishi"
+      - "300 bayt, lekin `01 2c` dan keyin avval 4 baytli mask kaliti keladi"
     answer: 0
     explain: "7 bitli uzunlik 0-125 bo'lsa o'sha payload uzunligi. 126 qiymati 16 bitli uzunlik keyingi ikki baytda ekanini bildiradi (`01 2c` = 300), 127 esa 8 baytli uzunlikni. Minimal kodlash shart: 300 ni 127 bilan yozish mumkin emas. Mask kaliti faqat MASK=1 bo'lganda (mijozdan serverga) keladi, serverdan kelgan frame'da yo'q."
   - q: "SSE ulanishi uzildi. Brauzerning EventSource'i qayta ulanganda serverga nima yuboradi va qancha kutadi?"
     options:
-      - "Hech narsa: server qaysi voqeani yuborganini o'zi eslab turadi"
-      - "Har doim 1 soniya kutadi va boshidan boshlaydi"
-      - "Oxirgi qabul qilingan `id:` qiymati bilan `Last-Event-ID` header'ini; kutish vaqti serverning `retry:` maydoni (millisekund) yoki mijoz default'i"
-      - "`Sec-WebSocket-Key` header'ini, chunki SSE ham upgrade qiladi"
+      - "Hech narsa: server har bir mijozga qaysi voqeani yuborganini o'zi eslab turadi"
+      - "`Range` header'ida olingan baytlar sonini; har doim 1 soniya kutib ulanadi"
+      - "`Last-Event-ID` header'ida oxirgi `id:` ni; `retry:` yoki default vaqt kutadi"
+      - "`Sec-WebSocket-Key` header'ini, chunki SSE ham upgrade qiladi; darhol ulanadi"
     answer: 2
     explain: "SSE'da holatni mijoz tomonida `id` saqlaydi: `id:` bilan kelgan oxirgi qiymat qayta ulanishda `Last-Event-ID` header'iga qo'yiladi, server undan keyingi voqealarni qayta yuboradi. `retry:` maydoni kutish vaqtini (faqat raqamlar, millisekund) belgilaydi. Server holat saqlamaydi, SSE esa upgrade qilmaydi: u oddiy HTTP javobi."
   - q: "Load balancer 60 soniya jim turgan ulanishni uzadi, WebSocket'ingiz esa vaqti-vaqti bilan uziladi. Eng to'g'ri yechim qaysi?"
     options:
-      - "Mijozni har uzilganda qayta ulanishga qoldirib, hech narsani o'zgartirmaslik"
-      - "Server vaqti-vaqti bilan (idle timeout'dan qisqa intervalda) Ping frame yuboradi, mijoz Pong bilan javob beradi; trafik ulanishni 'faol' qiladi va javob kelmasa ulanish o'lik hisoblanadi"
-      - "Frame o'lchamini oshirish"
-      - "Mask kalitini har frame'da almashtirish"
+      - "Hech narsani o'zgartirmaslik: mijoz har uzilganda qayta ulanishi yetarli bo'ladi"
+      - "Server idle timeout'dan qisqaroq oraliqda Ping yuboradi, mijoz esa Pong qaytaradi"
+      - "Data frame o'lchamini oshirish: katta frame ulanishni uzoqroq faol ushlab turadi"
+      - "Mask kalitini har frame'da almashtirish: balanslagich buni yangi faollik deb biladi"
     answer: 1
     explain: "Idle timeout oraliq qurilma'ning sozlamasi: ulanishda trafik bo'lmasa u uziladi. Ping (opcode 9) va Pong (opcode 10, payload'ni aynan qaytaradi) heartbeat vazifasini bajaradi: trafik hosil qiladi va ikkinchi uchi tirikligini tekshiradi. Interval timeout'dan qisqa bo'lishi kerak. Frame o'lchami yoki mask kaliti idle timeout'ga ta'sir qilmaydi."
   - q: "Serverdan mijozga faqat telemetriya voqealari oqadi, mijoz hech narsa yubormaydi, qayta ulanish va yo'qolgan voqealarni tiklash kerak, trafik oddiy HTTP proxy'lardan o'tadi. Qaysi texnologiya mosroq?"
     options:
-      - "Har soniyada polling"
-      - "Hech biri: faqat gRPC"
-      - "WebSocket: u har doim eng yaxshisi"
-      - "SSE: bir tomonlama oqim, `id` va `Last-Event-ID` bilan tiklash va avtomatik qayta ulanish brauzerning o'zida, oddiy HTTP javobi sifatida"
+      - "Har soniyada polling: qayta ulanish muammosi yo'q, eski voqealar o'zi tiklanadi"
+      - "gRPC server streaming: brauzerning o'zidan proxy'siz to'g'ridan-to'g'ri ishlaydi"
+      - "WebSocket: uzilgan joydan tiklash va qayta ulanish protokolning o'ziga kiritilgan"
+      - "SSE: oddiy HTTP javobi, avtomatik qayta ulanish va `Last-Event-ID` o'zida tayyor"
     answer: 3
     explain: "Bir tomonlama oqimda SSE soddaroq: upgrade yo'q, oddiy HTTP javobi, qayta ulanish va `Last-Event-ID` EventSource ichida. WebSocket ikki tomonlama kanal kerak bo'lganda (chat, o'yin, bir so'rovda ham, javobda ham oqim) mos, lekin qayta ulanish va tiklashni o'zingiz yozasiz. Polling samarasiz, gRPC (83-dars) brauzerdan to'g'ridan-to'g'ri ishlamaydi."
   - q: "Brauzer kiritilgan `Origin: https://evil.example.org` bilan `wss://api.example.com/telemetry` ga handshake yubordi. Serveringiz faqat `https://app.example.com` ga mo'ljallangan. Nima qilish kerak?"
     options:
-      - "Cookie bor bo'lsa ulanishga ruxsat berish"
-      - "Origin'ni e'tiborsiz qoldirish: WebSocket'da bu header ma'nosiz"
-      - "Origin'ni tekshirish va kutilmagan bo'lsa handshake'ga 403 Forbidden bilan javob berish"
-      - "101 Switching Protocols qaytarib, keyin Close yuborish"
+      - "Cookie to'g'ri bo'lsa ruxsat berish: u foydalanuvchi niyatini isbotlaydi"
+      - "Origin'ni e'tiborsiz qoldirish: WebSocket'ga same-origin policy o'zi qo'llanadi"
+      - "Origin'ni tekshirib, kutilmagan bo'lsa handshake'ga 403 bilan javob berish"
+      - "101 qaytarib, CORS header'lari orqali brauzerning o'zi bloklashini kutish"
     answer: 2
     explain: "RFC 6455 10.2: faqat ma'lum saytlar uchun mo'ljallangan server `Origin` ni tekshirishi va yoqmasa 403 qaytarishi kerak. Brauzer cookie'lari WebSocket handshake'iga ham ketadi, shuning uchun begona sayt JavaScript'i foydalanuvchi nomidan ulana oladi. `Origin` brauzerlarni himoya qiladi (JavaScript uni soxtalashtira olmaydi), bu boshqa mijozlarning ulanishini taqiqlamaydi."
 task:

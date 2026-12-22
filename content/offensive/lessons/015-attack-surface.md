@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Inventarda `promo.avtopark.test` CNAME orqali provayderga ishora qiladi, provayder nomi esa NXDOMAIN. Bu yozuvni qanday holatda va kimga topshirasiz?"
     options:
-      - "O'lik yozuv, xavfi yo'q, e'tiborsiz qoldiriladi"
-      - "Uchinchi tomonga tegishli, shuning uchun hisobotga yozilmaydi"
-      - "Dangling CNAME: DNS egasiga o'chirish yoki xizmatni tiklash uchun topshiriladi; provayderda nomni egallab ko'rilmaydi"
-      - "Pentester provayderda shu nomni ro'yxatdan o'tkazib, xavfni isbotlaydi"
+      - "O'lik yozuv: maqsad nom yo'qligi uchun xavfi ham yo'q, e'tiborsiz qoldiriladi"
+      - "Provayder uchinchi tomon bo'lgani uchun bu yozuv mijoz hisobotiga kiritilmaydi"
+      - "Dangling CNAME: DNS egasiga topshiriladi, provayderda nom egallanmaydi"
+      - "Pentester provayderda shu nomni ro'yxatdan o'tkazib, xavfni isbotlab topshiradi"
     answer: 2
     explain: "Yozuv mijozning zonasida turibdi, ya'ni mijozning xavfi. Nomni egallash uchinchi tomon tizimida amal bo'lib, alohida ruxsatsiz bajarilmaydi. E'tiborsiz qoldirish yoki yashirish esa subdomain takeover xavfini ochiq qoldiradi."
   - q: "CT logida `old-staging.avtopark.test` bor, lekin DNS javob bermaydi. Inventarda nima deb yozasiz?"
     options:
-      - "Tarixiy iz: sertifikat berilgan, hozir ochiq DNS'da yo'q; egasidan tasdiq so'raladi"
-      - "Faol aktiv"
-      - "Hech qachon mavjud bo'lmagan nom"
-      - "Uchinchi tomon aktivi"
+      - "Tarixiy iz: hozir DNS'da yo'q, egasidan tasdiq so'raladi"
+      - "Faol aktiv: sertifikat borligi xizmat ishlayotganini bildiradi"
+      - "Mavjud bo'lmagan nom: DNS javobsiz, inventardan o'chiriladi"
+      - "Uchinchi tomon aktivi: sertifikatni tashqi CA bergan"
     answer: 0
     explain: "CT sertifikat berilganini ko'rsatadi, xizmatning hozir borligini emas. Server boshqa nom yoki IP orqali hali ishlayotgan bo'lishi mumkin, shuning uchun o'chirib tashlamasdan, holatini egasi bilan aniqlashtiriladi."
   - q: "Inventarda CMDB'da yo'q, lekin DNS'da javob beradigan host chiqdi. Bu nimani bildiradi?"
     options:
-      - "Skaner xatosi, CMDB har doim to'g'ri"
-      - "Boshqaruvdan tashqari aktiv bo'lishi mumkin: egasi aniqlanmaguncha patch va monitoring kafolatlanmaydi"
-      - "Albatta buzilgan server"
-      - "Uni darhol o'chirish kerak"
+      - "Skaner xatosi: rasmiy CMDB ro'yxatida yo'q host mavjud emas"
+      - "Boshqaruvdan tashqari qolgan aktiv bo'lishi mumkin"
+      - "Buzilgan server: ro'yxatsiz host'ni hujumchi o'rnatgan bo'ladi"
+      - "Ortiqcha host: xavfni yopish uchun uni darhol o'chirish kerak"
     answer: 1
     explain: "Inventarda yo'q aktivni hech kim yangilamaydi va kuzatmaydi. Bu buzilganlik dalili emas va darhol o'chirish ishlab turgan xizmatni to'xtatishi mumkin: avval egasi topiladi."
   - q: "CISA BOD 23-01 asset discovery'ni qanchalik tez-tez talab qiladi va bu kimga majburiy?"
     options:
-      - "Har yili, barcha kompaniyalarga"
-      - "Har 30 kunda, faqat banklarga"
-      - "Faqat incident'dan keyin"
-      - "Har 7 kunda, AQSh federal fuqarolik agentliklariga; boshqalar uchun mo'ljal sifatida ishlatilishi mumkin"
+      - "Har yili; AQShda ham, boshqa davlatda ham barcha kompaniyalarga"
+      - "Har 30 kunda; faqat banklar va to'lov tashkilotlariga majburiy"
+      - "Faqat incident'dan keyin; zarar ko'rgan federal agentliklarga"
+      - "Har 7 kunda; AQSh federal fuqarolik agentliklariga"
     answer: 3
     explain: "Direktiva federal fuqarolik agentliklari uchun: discovery har 7 kunda, zaiflik enumeratsiyasi har 14 kunda. O'zbekistondagi tashkilotga u qonun emas, lekin davriylikni belgilashda o'lchov bo'la oladi."
   - q: "Passiv discovery (trafik kuzatuvi) haqida qaysi fikr to'g'ri?"
     options:
-      - "Probe yubormaydi, lekin kuzatuv davomida trafik qilmagan host'ni ko'rmasligi mumkin"
-      - "Barcha host'larni aniq topadi"
-      - "Ruxsat talab qilmaydi"
-      - "Aktiv skandan tezroq"
+      - "Probe yubormaydi, lekin jim turgan host'ni ko'rmasligi mumkin"
+      - "Tarmoqdagi barcha host'larni, jim turganlarini ham aniq topadi"
+      - "Paket yubormagani uchun trafik egasining ruxsatini talab qilmaydi"
+      - "Aktiv skandan tezroq tugaydi, chunki javob kutishi shart emas"
     answer: 0
     explain: "NIST SP 800-115 passiv usul paket yubormasligini, ammo ko'proq vaqt olishini va jim host'larni o'tkazib yuborishini aytadi. Trafikni tinglash o'zi ham ruxsat va maxfiylik qoidalariga bo'ysunadi."
   - q: "Kimdir \"attack surface faqat ochiq portlar ro'yxati\" dedi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "To'g'ri, boshqa narsa kirmaydi"
-      - "Faqat web sahifalar kiradi"
-      - "Unga kirish va chiqishning barcha yo'llari, qimmatli ma'lumot va ularni himoya qiladigan kod ham kiradi"
-      - "Faqat xodimlar kiradi"
+      - "To'g'ri: hujumchi faqat ochiq port orqali kiradi, boshqa narsa kirmaydi"
+      - "Portlar emas, faqat web sahifalar va ularning kirish formalari kiradi"
+      - "Kirish-chiqishning barcha yo'llari, qimmatli ma'lumot va himoya kodi ham"
+      - "Texnik qismlar emas, faqat xodimlar va ularni aldash usullari kiradi"
     answer: 2
     explain: "OWASP cheat sheet attack surface'ni ma'lumot va buyruqlarning kirish-chiqish yo'llari, qimmatli ma'lumot va ularni himoya qiluvchi kod yig'indisi deb beradi. Portlar faqat bir qismi."
 task:

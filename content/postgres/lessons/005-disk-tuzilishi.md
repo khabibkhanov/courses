@@ -8,56 +8,56 @@ sources:
   - id: pg-file-layout
     note: "Database File Layout bo'limi: PGDATA tarkibi, base/<baza OID>, relfilenode nomlari, _fsm, _vm va _init fork'lari, 1 GB segmentlar (N.1, N.2), tablespace'lar (pg_tblspc va versiyaga bog'liq katalog), temporary fayl nomlari, pg_relation_filepath ishlatilishi"
   - id: pg-storage
-    note: "Database Physical Storage bobi: FSM va VM tavsifi (har heap va indeks FSM'ga ega, hash indeksdan tashqari; VM faqat heap'da, bitlarni faqat vacuum qo'yadi), initialization fork, sahifa tuzilishining qisqa ko'rinishi"
+    note: "Database Physical Storage bobi: FSM va VM tavsifi (har heap va indeks FSM'ga ega, hash indeksdan tashqari; VM faqat heap'da, bitlarni vacuum qo'yadi), initialization fork, sahifa tuzilishining qisqa ko'rinishi"
   - id: suzuki
     note: "Database cluster, baza va jadval fayllari haqidagi bo'lim: fayl nomlari va forks'ning umumiy tushunchasi; hamma tafsilot 19 hujjati, storage/smgr README, relmapper.c va laboratoriya bilan qayta tekshirilgan"
 quiz:
   - q: "Jadvalning fayli `base/5/16385`. `VACUUM` dan keyin shu katalogda yana qaysi fayllarni kutish mumkin va ular nima saqlaydi?"
     options:
-      - "`16385_fsm` va `16385_vm`: birinchisida har sahifadagi bo'sh joy (free space map), ikkinchisida har sahifa uchun all-visible va all-frozen bitlari (visibility map)"
-      - "`16385_wal`: jadvalning WAL yozuvlari va `16385_toast`: katta qiymatlar"
-      - "`16385.idx`: jadvalning indekslari va `16385.log`: o'zgarishlar jurnali"
-      - "Hech narsa: hamma ma'lumot bitta faylda, FSM va VM xotirada turadi"
+      - "`16385_fsm` (sahifalardagi bo'sh joy xaritasi) va `16385_vm` (all-visible va all-frozen bitlari)"
+      - "`16385_wal` (jadvalning alohida WAL yozuvlari) va `16385_toast` (katta qiymatlar ombori)"
+      - "`16385.idx` (jadvalning hamma indekslari) va `16385.log` (o'zgarishlarning alohida jurnali)"
+      - "Yangi fayl paydo bo'lmaydi: ma'lumot bitta faylda, FSM va VM esa xotirada ushlab turiladi"
     answer: 0
-    explain: "Heap jadval main fork (`16385`), free space map (`_fsm`) va visibility map (`_vm`) fork'lariga ega. Laboratoriyada VACUUM'dan keyin aynan `16385`, `16385_fsm`, `16385_vm` fayllari ko'rindi. Indekslar alohida relation: o'z relfilenode'i bor. WAL esa `pg_wal` da umumiy, per-table emas. FSM va VM diskda saqlanadi va jadvalning o'zi kabi WAL va checkpoint orqali boshqariladi."
+    explain: "Heap jadval main fork (`16385`), free space map (`_fsm`) va visibility map (`_vm`) fork'lariga ega. Laboratoriyada VACUUM'dan keyin aynan `16385`, `16385_fsm`, `16385_vm` fayllari ko'rindi. Indekslar alohida relation: o'z relfilenode'i bor. WAL esa `pg_wal` da umumiy, per-table emas. FSM va VM ham diskda saqlanadi. VM o'zgarishlari WAL bilan himoyalanadi, FSM'ning oddiy yangilanishlari esa WAL'ga yozilmaydi: u taxminiy ma'lumot va VACUUM uni to'g'rilab boradi."
   - q: "`TRUNCATE orders` dan keyin `pg_relation_filepath('orders')` boshqa raqam qaytardi, jadvalning OID'i esa o'zgarmadi. Bundan nima kelib chiqadi?"
     options:
-      - "Jadval qayta yaratildi va unga bog'liq view'lar hamda foreign key'lar uzildi"
-      - "TRUNCATE ma'lumotni joyida o'chiradi, fayl nomi shunchaki ko'rsatkich, uning o'zgarishi hech narsani anglatmaydi"
-      - "Fayl nomi OID bilan doim bir xil bo'lishi kerak edi, bu holat korrupsiya belgisi"
-      - "TRUNCATE yangi bo'sh fayl (yangi relfilenode) yaratib, eski faylni almashtiradi; OID (ob'ektning shaxsi) saqlanadi, shuning uchun bog'lanishlar buzilmaydi. Fayl nomini OID bilan bir deb o'ylash xato"
+      - "Jadval qaytadan yaratildi, shuning uchun unga bog'liq view'lar va foreign key'lar uzildi"
+      - "TRUNCATE ma'lumotni eski faylda joyida o'chiradi: yangi raqam vaqtinchalik ko'rsatkich xolos"
+      - "Fayl nomi OID bilan bir xil bo'lishi shart edi, demak bu farq korrupsiya boshlanganini bildiradi"
+      - "Yangi bo'sh fayl ulandi, OID esa saqlandi, shuning uchun bog'lanishlar buzilmaydi"
     answer: 3
     explain: "Hujjat TRUNCATE, REINDEX, CLUSTER va ba'zi ALTER TABLE shakllari OID'ni saqlab filenode'ni almashtirishini va ularni bir deb faraz qilmaslikni aytadi. TRUNCATE tezligi ham shundan: DELETE kabi qatorma-qator emas, yangi bo'sh fayl bilan almashtiradi. Laboratoriyada VACUUM FULL ham filenode'ni o'zgartirdi."
   - q: "`select relfilenode from pg_class where relname = 'pg_class'` nol qaytardi. Qayerdan fayl nomini olish mumkin?"
     options:
-      - "Bu jadvalning fayli yo'q, u faqat xotirada yashaydi"
-      - "`pg_relation_filenode('pg_class')` yoki `pg_relation_filepath('pg_class')` funksiyalaridan: ba'zi tizim kataloglari (mapped catalog'lar) uchun haqiqiy nom alohida map faylida turadi, pg_class'da nol"
-      - "Nol standart qiymat: har jadval relfilenode = 0 bilan boshlanadi va keyin to'ldiriladi"
-      - "Bu xato: pg_class buzilgan, `REINDEX` kerak"
+      - "Bu katalogning fayli yo'q: u server ishga tushganda xotirada quriladi va diskka yozilmaydi"
+      - "`pg_relation_filepath('pg_class')` dan: mapped catalog nomi alohida map faylida turadi"
+      - "Nol vaqtinchalik qiymat: relfilenode birinchi VACUUM'dan keyin pg_class'ga yozib qo'yiladi"
+      - "Bu pg_class buzilganini bildiradi: avval `REINDEX` qilib, keyin so'rovni takrorlash kerak"
     answer: 1
     explain: "pg_class o'zi pg_class qatoriga ega emas, shuning uchun uning fayl nomini pg_class ichida saqlab bo'lmaydi (tovuq va tuxum muammosi). Bunday mapped catalog'lar uchun nom relation mapper fayliga yoziladi va pg_class.relfilenode nol bo'ladi. Haqiqiy nomni pg_relation_filenode() beradi (laboratoriyada u nolga teng emas)."
   - q: "Jadvalning main fork hajmi 3.5 GB (standart segment o'lchami). Diskda main fork nechta fayldan iborat va `pg_relation_filepath` nimani qaytaradi?"
     options:
-      - "Bitta katta fayl: segmentlash faqat indekslar uchun"
-      - "To'rtta fayl: `N`, `N.1`, `N.2`, `N.3`; `pg_relation_filepath` faqat birinchisini (`N`) ko'rsatadi, `pg_relation_size` esa fork'ning hamma segmentlari yig'indisini beradi"
-      - "Uchta fayl: `N`, `N.1`, `N.2`, har biri 1.2 GB"
-      - "Ikkita fayl: asosiy `N` va tuzilma uchun `N.meta`"
+      - "Bitta 3.5 GB fayl: segmentlash indekslarga xos, funksiya shu yagona faylni qaytaradi"
+      - "To'rtta fayl (`N`, `N.1`, `N.2`, `N.3`); funksiya birinchi segment `N` ni qaytaradi"
+      - "Uchta fayl (`N`, `N.1`, `N.2`), har biri 1.2 GB; funksiya ularning uchalasini qaytaradi"
+      - "Ikkita fayl: `N` va tuzilmaviy `N.meta`; funksiya `N.meta` orqali yo'lni ko'rsatadi"
     answer: 1
     explain: "1 GB dan oshgan fork segmentlarga bo'linadi: birinchi segment relfilenode nomida, keyingilari N.1, N.2 va hokazo. 3.5 GB uchun 1+1+1+0.5 GB, ya'ni to'rt fayl. Funksiya hujjatga ko'ra faqat birinchi segmentning yo'lini beradi. Segment hajmi `segment_size` (laboratoriyada 1GB), uni faqat PostgreSQL'ni kompilyatsiya qilishda o'zgartirish mumkin."
   - q: "Quyidagi gaplardan qaysi biri forks haqida to'g'ri?"
     options:
-      - "Visibility map har indeksda ham bor, free space map esa faqat jadvalda"
-      - "Visibility map bitlarini har UPDATE qo'yadi, VACUUM esa ularni tozalaydi"
-      - "Unlogged jadvalda qo'shimcha `_init` fork bor: server crash'dan keyin u asosiy fork ustiga nusxalanib, jadvalni bo'shatadi"
-      - "Hamma fork'lar yagona faylga yoziladi, ular faqat xotirada ajratiladi"
+      - "Visibility map har bir indeksda ham bor, free space map esa jadvalning o'zida bo'ladi"
+      - "Visibility map bitlarini har bir UPDATE qo'yadi, VACUUM esa keyinroq ularni tozalab chiqadi"
+      - "Unlogged jadvalda `_init` fork bor: crash'dan keyin u jadvalni bo'shatadi"
+      - "Hamma fork bitta umumiy faylga yoziladi, alohida bo'lish faqat xotira ichida amalga oshadi"
     answer: 2
-    explain: "Initialization fork unlogged relation'larga xos: u bo'sh jadval yoki indeks, crash'dan keyin main fork ustiga nusxalanadi va qolgan fork'lar o'chiriladi. Visibility map faqat heap'da (indeksda yo'q) va bitlarni faqat vacuum qo'yadi, ma'lumotni o'zgartiruvchi har amal esa ularni tozalaydi, birinchi va ikkinchi variantlar teskari. FSM esa har heap va indeksda (hash indeksdan tashqari)."
+    explain: "Initialization fork unlogged relation'larga xos: u bo'sh jadval yoki indeks, crash'dan keyin main fork ustiga nusxalanadi va qolgan fork'lar o'chiriladi. Visibility map faqat heap'da (indeksda yo'q) va bitlarni asosan vacuum qo'yadi (PG 19 da oddiy skan ham qo'yishi mumkin), ma'lumotni o'zgartiruvchi har amal esa ularni tozalaydi, shuning uchun 'VM indeksda ham bor' va 'bitlarni UPDATE qo'yadi' degan gaplar teskari. FSM esa har heap va indeksda (hash indeksdan tashqari)."
   - q: "Production serverda disk to'lib borayapti. `du` PGDATA/base/16384 ichida `16397`, `16397_fsm`, `16397_vm` va ko'p `.1`, `.2` fayllarni ko'rsatdi. Bu fayllarning qaysi relation'ga tegishli ekanini qanday aniqlash mumkin?"
     options:
-      - "Fayl nomi jadval nomi bilan bir xil bo'lgani uchun `ls` yetarli"
-      - "`select oid::regclass from pg_class where oid = 16397` (har doim ishlaydi, chunki filenode = OID)"
-      - "Faqat `pg_dump` yordamida"
-      - "`select pg_filenode_relation(0, 16397)` yoki `select relname from pg_class where relfilenode = 16397` (bazaga ulanib): fayl nomi relfilenode, OID emas"
+      - "Fayl nomi jadval nomidan yasaladi, shuning uchun katalogda `ls` chiqishini o'qish yetarli"
+      - "`select oid::regclass from pg_class where oid = 16397` bilan, chunki filenode doim OID'ga teng"
+      - "Bazani `pg_dump` qilib, dump ichidagi jadval tartib raqamlarini fayllarga moslab chiqish bilan"
+      - "`pg_filenode_relation(0, 16397)` bilan qidirib: nom relfilenode'dan olinadi, OID'dan emas"
     answer: 3
     explain: "Fayl nomlari relfilenode asosida, jadval nomi bilan emas. Teskari qidirish: pg_filenode_relation(tablespace, filenode) yoki pg_class.relfilenode bo'yicha filtr (mapped catalog'larda relfilenode nol ekanini unutmang). Filenode = OID deb faraz qilish rewrite'dan keyin xato natija beradi."
 task:
@@ -185,7 +185,7 @@ Bitta relation bir nechta jismoniy faylga ega bo'lishi mumkin. Ularni fork deyil
 
 - **main**: asosiy ma'lumot, nomi `N`. Har relation'da bor;
 - **free space map** (`N_fsm`): har sahifadagi bo'sh joy haqida bir baytlik ma'lumot. Har heap va indeksda bor, hash indeksdan tashqari (12-darsda);
-- **visibility map** (`N_vm`): faqat heap jadvallarda, har sahifa uchun ikki bit: sahifa hamma uchun ko'rinadimi (all-visible) va hamma tuple muzlatilganmi (all-frozen). Bitlarni faqat vacuum qo'yadi, ma'lumotni o'zgartiruvchi har amal tozalaydi (12 va 41-darslarda);
+- **visibility map** (`N_vm`): faqat heap jadvallarda, har sahifa uchun ikki bit: sahifa hamma uchun ko'rinadimi (all-visible) va hamma tuple muzlatilganmi (all-frozen). Bitlarni asosan vacuum qo'yadi (PostgreSQL 19 da oddiy skan ham qo'yishi mumkin), ma'lumotni o'zgartiruvchi har amal tozalaydi (12 va 41-darslarda);
 - **initialization** (`N_init`): faqat unlogged jadval va indekslarda: bo'sh jadvalning nusxasi. Crash'dan keyin u main fork ustiga ko'chiriladi, qolgan fork'lar o'chiriladi, shu tufayli unlogged jadval bo'sh holatga qaytadi (80-darsda).
 
 TOAST jadvali (11-darsda) va uning indeksi esa alohida relation'lar: ularning o'z filenode'lari va fork'lari bor.

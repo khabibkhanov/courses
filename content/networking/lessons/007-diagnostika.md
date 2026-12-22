@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Mijozda `curl --connect-timeout 3 http://198.51.100.20:8080/` 3002 ms dan keyin `Timeout was reached` (exit 28) bilan tugadi. Shu vaqtda `ss -tan state syn-sent` bitta ulanishni ko'rsatadi, `ping` esa 0% yo'qolish bilan ishlayapti. Eng to'g'ri xulosa qaysi?"
     options:
-      - "Server 8080 portda tinglamayapti: u bo'lganida ulanish darhol rad etilardi, shuning uchun bu connection refused"
-      - "Server o'chiq, chunki timeout bo'ldi"
-      - "Host ICMP bilan yetib boriladi, lekin 8080 portga yuborilgan SYN'ga hech qanday javob kelmayapti: yo'lda yoki serverda bu TCP portni jim tashlayotgan filtr bo'lishi mumkin"
-      - "DNS xatosi: curl nomni resolve qila olmadi"
+      - "Server 8080 portda tinglamayapti: kernel RST yuborgan va bu odatdagi connection refused holati"
+      - "Server butunlay o'chiq: ulanish timeout bo'ldi va `ping` javoblarini yo'ldagi router qaytaryapti"
+      - "Host ping'ga javob beryapti, lekin 8080 ga SYN javobsiz: filtr bo'lishi mumkin"
+      - "DNS xatosi: curl nomni 3 soniya ichida resolve qila olmadi va so'rovni yubormasdan to'xtadi"
     answer: 2
     explain: "SYN-SENT ulanish bir javobsiz SYN yuborganini bildiradi. Refused holatida RST darhol qaytardi va exit 7 bo'lardi, DNS xatosida exit 6. Ping ICMP yo'lining ishlashini tasdiqlaydi, TCP port haqida esa hech narsa demaydi: filtrlar protokol va portga qarab ishlaydi. Shuning uchun keyingi qadam TCP probe (`traceroute -T -p 8080`) yoki ikki uchda tcpdump."
   - q: "`curl http://198.51.100.20:9/` 'Failed to connect ... after 0 ms: Couldn't connect to server' (exit 7) bilan tugadi, 8080 portga so'rov esa 3 soniyadan keyin exit 28. Ikki natija farqi nimani bildiradi?"
     options:
-      - "Exit 7 tez keldi: host javob berdi va port ochilmagan (RST), exit 28 esa sukut: SYN'ga javob umuman kelmadi"
-      - "Ikkalasi bir xil muammo, farq faqat portda"
-      - "Exit 7 DNS muammosi, exit 28 TCP muammosi"
-      - "Exit 28 tezroq, chunki timeout qisqa so'z"
+      - "Exit 7 tez javob (RST), ya'ni port yopiq; exit 28 esa SYN javobsiz qolgani"
+      - "Bir xil muammo: ikki portda ham tinglovchi yo'q, kutish har xil"
+      - "Exit 7 nom resolve bo'lmaganini, exit 28 esa TCP ulanish RST bilan rad etilganini bildiradi"
+      - "Exit 7 tarmoq butunlay uzilganini, exit 28 esa server ulanib bo'lgach sekin javob berganini bildiradi"
     answer: 0
     explain: "Refused tez keladi, chunki host o'zi RST yuboradi: ulanish tarmoq darajasida yetdi, port esa tinglanmayapti. Timeout javobning yo'qligi: paket tashlangan yoki yo'l uzilgan. DNS xatosining kodi 6 (`Could not resolve host`)."
   - q: "`mtr` hisobotida 3-hop'da 40% loss, lekin 4-hop va oxirgi hop'da 0% loss. Qaysi xulosa mantiqiy?"
     options:
-      - "Yo'lda 40% paket yo'qolmoqda, ilova ham shuncha yo'qotadi"
-      - "3-hop router'i o'chiq"
-      - "Oxirgi hop noto'g'ri hisoblagan"
-      - "3-hop'ning o'z ICMP javoblari kamaytirilgan (yoki ustuvorligi past), lekin u orqali o'tuvchi trafik keyingi hop'larga yetib boryapti: haqiqiy yo'qolish emas"
+      - "Yo'lda paketlarning 40% i yo'qolmoqda va ilova trafigi ham aynan shuncha yo'qotishga uchraydi"
+      - "3-hop router'i o'chiq, keyingi hop'larga esa paketlar uni aylanib boshqa yo'ldan yetib boryapti"
+      - "Oxirgi hop statistikani noto'g'ri hisoblagan: 40% yo'qotish unda ham ko'rinishi shart edi"
+      - "3-hop o'z ICMP javoblarini cheklayapti; u orqali o'tuvchi trafik yo'qolmayapti"
     answer: 3
     explain: "Probe paketlari 3-hop'dan o'tib 4-hop va oxirgisiga yetgan: demak trafik yo'qolmagan. 3-hop'ning probe'ga o'zi javob berishi (control plane) esa uning ish tartibi. Haqiqiy yo'qolish o'sha hop'dan boshlab keyingi hamma hop'larda ko'rinadi."
   - q: "`dig api.example.com AAAA` javobida `status: NOERROR`, `ANSWER: 0`. `dig nope.example.com` da esa `status: NXDOMAIN`. Farqi nima?"
     options:
-      - "Ikkalasi bir xil: nom mavjud emas"
-      - "NOERROR bo'sh javob: nom mavjud, lekin so'ralgan tur (AAAA) bo'yicha yozuv yo'q (NODATA). NXDOMAIN: nomning o'zi mavjud emas"
-      - "NOERROR server xatosi, NXDOMAIN esa to'g'ri javob"
-      - "NXDOMAIN faqat tarmoq uzilganda chiqadi"
+      - "Ikkalasi ham nom mavjud emasligini bildiradi, farq faqat so'ralgan yozuv turida"
+      - "NOERROR: nom bor, lekin AAAA yozuvi yo'q (NODATA); NXDOMAIN: so'ralgan nomning o'zi mavjud emas"
+      - "NOERROR bo'sh javob server ichki xatosi, NXDOMAIN esa nom to'g'ri topilganini bildiradi"
+      - "NXDOMAIN resolver DNS serverga tarmoq orqali umuman yeta olmaganida qaytariladi"
     answer: 1
     explain: "NODATA (NOERROR va bo'sh javob) nom mavjudligini, faqat shu turdagi record yo'qligini bildiradi: IPv4 manzili bor, IPv6 yo'q. NXDOMAIN nomning o'zi yo'qligi. Resolver ikkalasini ham keshlaydi, lekin farqi ilova xatti-harakatiga ta'sir qiladi (masalan A bor, AAAA yo'q bo'lsa ulanish IPv4 bilan o'tadi)."
   - q: "HTTPS so'rov uchun `curl -w` natijasi: namelookup 0.0008 s, connect 0.0009 s, appconnect 0.0046 s, pretransfer 0.0047 s, starttransfer 0.3061 s, total 0.3062 s. Sekinlik qayerda?"
     options:
-      - "DNS'da, chunki u birinchi o'lchangan"
-      - "TLS handshake'da, chunki appconnect eng katta qiymatlardan biri"
-      - "Serverning javob tayyorlashida: starttransfer va pretransfer farqi (301 ms atrofida) deyarli butun vaqt, tarmoq bosqichlari esa millisekundlar"
-      - "Javobni yuklab olishda, chunki total oxirgi"
+      - "DNS'da: namelookup birinchi o'lchangan bosqich, shuning uchun qolgan hamma vaqt unga bog'liq"
+      - "TLS handshake'da: appconnect TCP ulanishdan 5 baravar katta, demak asosiy vaqt TLS'ga ketgan"
+      - "Server javobni tayyorlashida: starttransfer bilan pretransfer orasi 301 ms atrofida, ya'ni deyarli butun vaqt"
+      - "Javobni yuklab olishda: total 0.3062 s eng katta qiymat, demak vaqt body'ni ko'chirishga ketgan"
     answer: 2
-    explain: "Vaqt o'zgaruvchilari kumulyativ: bosqich davomiyligi ikki qo'shni qiymat farqi. DNS 0.8 ms, TCP 0.1 ms, TLS 3.7 ms, yuklab olish 0.08 ms, lekin so'rov yuborilgandan birinchi bayt kelgunicha 301 ms o'tgan. Bu server tomonidagi ish (yoki uning ostidagi servislar), tarmoq emas. Kumulyativ qiymatlarni o'zini bosqich deb o'qish (birinchi ikki variant) tipik xato."
+    explain: "Vaqt o'zgaruvchilari kumulyativ: bosqich davomiyligi ikki qo'shni qiymat farqi. DNS 0.8 ms, TCP 0.1 ms, TLS 3.7 ms, yuklab olish 0.08 ms, lekin so'rov yuborilgandan birinchi bayt kelgunicha 301 ms o'tgan. Bu server tomonidagi ish (yoki uning ostidagi servislar), tarmoq emas. Kumulyativ qiymatlarni o'zini bosqich deb o'qish (DNS yoki TLS'ni ayblash) tipik xato."
   - q: "`ip route get 198.51.100.20` natijasi: `198.51.100.20 via 192.0.2.1 dev v7ca src 192.0.2.10`. Bu nimani ko'rsatadi?"
     options:
-      - "Paket birinchi hop sifatida 192.0.2.1 router'ga, v7ca interfeysi orqali ketadi va manba IP 192.0.2.10 bo'ladi"
-      - "198.51.100.20 bevosita shu tarmoqda, router kerak emas"
-      - "198.51.100.20 ga ping ishlaydi"
-      - "192.0.2.1 oxirgi manzil"
+      - "Birinchi hop 192.0.2.1 router, interfeys v7ca, manba IP esa 192.0.2.10"
+      - "198.51.100.20 shu link'da bevosita ulangan, `via` dagi manzil esa uning o'z MAC manzili o'rnida"
+      - "198.51.100.20 ga `ping` ishlashi tasdiqlandi: route topilgan bo'lsa, host albatta javob beradi"
+      - "192.0.2.1 yakuniy manzil, 198.51.100.20 esa interfeys nomi"
     answer: 0
     explain: "`via` birinchi hop (gateway), `dev` chiqish interfeysi, `src` tanlangan manba manzili. Bevosita ulangan manzilda `via` bo'lmaydi. Route bo'lishi ping ishlashini kafolatlamaydi: u faqat kernel qaror qabul qilganini ko'rsatadi."
 task:

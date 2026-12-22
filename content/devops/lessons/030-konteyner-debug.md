@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "`docker compose ps -a` da `hog` servisi `Exited (137) 5 seconds ago`. Logda oxirgi qator `hog: held 50 MB`, hech qanday xato yo'q. `docker inspect l30-hog-1 --format '{{.State.OOMKilled}} {{.HostConfig.Memory}}'` esa `true 67108864` ni berdi. Nima bo'lgan?"
     options:
-      - "Ilova `process.exit(137)` chaqirgan"
-      - "Kimdir `docker stop` qilgan, shuning uchun 137"
-      - "Konteyner 64 MiB xotira limitiga yetdi, kernel OOM killer uni SIGKILL bilan o'ldirdi: ilovaga log yozishga fursat berilmadi"
-      - "Disk to'lib qolgan"
+      - "Ilova heap to'lganini sezib, o'zi hech narsa log qilmasdan `process.exit(137)` chaqirgan"
+      - "Kimdir `docker stop` qilgan va Node timeout'dan keyin SIGKILL bilan yopilgan"
+      - "Konteyner 64 MiB limitga yetib, kernel OOM killer jarayonni SIGKILL bilan o'ldirgan"
+      - "Konteyner qatlami 64 MiB diskni to'ldirib, Docker uni majburan to'xtatgan"
     answer: 2
     explain: "137 = 128 + 9 (SIGKILL), `OOMKilled: true` va `HostConfig.Memory` limit (67108864 bayt = 64 MiB) sababni aniq ko'rsatadi. SIGKILL ilova tomonidan ushlanmaydi, shuning uchun logda xato yo'q. Yechim: limitni oshirish yoki xotira sarfini (oqish, katta massiv) kamaytirish. Shuningdek `docker events` da `oom` hodisasi `die` dan oldin chiqadi."
   - q: "Ilova loglarni `/app/logs/app.log` fayliga yozadi. Konteyner ishlayapti, lekin `docker logs` bo'sh. Nega?"
     options:
-      - "`docker logs` faqat konteyner asosiy jarayonining stdout va stderr'ini ko'rsatadi; faylga yozilgan matn u yerga tushmaydi (faylni `exec` yoki `cp` bilan o'qish yoki stdout'ga yozish kerak)"
-      - "`docker logs` faqat `-f` bilan ishlaydi"
-      - "Log fayl `.dockerignore` da"
-      - "Docker loglarni faqat konteyner to'xtagandan keyin yig'adi"
+      - "`docker logs` faqat asosiy jarayonning stdout va stderr'ini ko'rsatadi"
+      - "`docker logs` eski yozuvlarni ko'rsatmaydi, u faqat `-f` bilan birga ishlaydi"
+      - "Log fayl `.dockerignore` ga kiritilgani uchun logging driver uni o'qiy olmaydi"
+      - "Docker log'ni konteyner to'xtagandan keyingina fayldan yig'ib ko'rsatadi"
     answer: 0
     explain: "Logging driver (bu muhitda `json-file`) konteyner PID 1 ning stdout va stderr oqimlarini oladi. Konteynerda log faylga yozish 12-factor'ga zid (loglar oqim), ular konteyner qatlamida to'planadi va `docker logs` da ko'rinmaydi. Eng sodda yechim: stdout'ga yozish."
   - q: "`ingest-api` distroless image'da ishlayapti. `docker exec -it l30-ingest-api-1 sh` `exec: \"sh\": executable file not found in $PATH` xatosini berdi. Tarmoq muammosini tekshirish uchun nima qilish kerak?"
     options:
-      - "Image'ni debian bilan qayta yig'ish va `sh` qo'shish shart"
-      - "`docker exec` ni `--privileged` bilan ishga tushirish"
-      - "Mumkin emas: distroless konteynerni tekshirib bo'lmaydi"
-      - "Shell'i bor alohida konteyner ishga tushirib, uni nishonning namespace'lariga ulash: `docker run --rm --pid=container:l30-ingest-api-1 --network=container:l30-ingest-api-1 alpine:3.22 sh ...`"
+      - "Image'ni debian asosida `sh` bilan qayta yig'ib, production'ga deploy qilish"
+      - "`docker exec --privileged` bilan kirib, yetishmayotgan `sh` ni ochib olish"
+      - "Hech narsa qilib bo'lmaydi: distroless konteyner tarmog'i tashqaridan yopiq"
+      - "Uning PID va network namespace'iga `alpine` sidecar konteyner ulash"
     answer: 3
     explain: "Namespace'lar konteynerga bog'langan (7-dars), shuning uchun yangi konteyner nishonning PID va tarmoq namespace'ini qo'shilib olishi mumkin. Real tajribada sidecar `ps` da nishonning PID 1 `/nodejs/bin/node server.js` ni ko'rdi va `wget localhost:3000` ishladi. Production image shell'siz qoladi, tekshiruv alohida konteyner orqali."
   - q: "Ikki servis `docker stop` qilindi. Birinchisi `Exited (137)` bo'lib 10.3 soniyada, ikkinchisi `Exited (143)` bo'lib 0.2 soniyada to'xtadi (`--init` bilan). Ikkalasida ham Node.js SIGTERM handler'i yo'q. Farq nimadan?"
     options:
-      - "Ikkinchisi tezroq mashinada ishlagan"
-      - "Birinchisida Node PID 1: kernel handler'siz signalni PID 1 ga yetkazmaydi, Docker 10 soniya kutib SIGKILL (137) yuboradi. `--init` bilan PID 1 tini: signalni Node'ga uzatadi, Node default amal bilan SIGTERM'dan (128+15=143) chiqadi"
-      - "137 xato, 143 muvaffaqiyat kodi"
-      - "`--init` Node'ni SIGKILL bilan o'ldiradi, shuning uchun tez"
+      - "Ikkinchi servis tezroq mashinada ishlagan, shuning uchun signalni ertaroq bajargan"
+      - "Birinchisida Node PID 1 bo'lib SIGTERM'ni tutmagan, ikkinchisida tini uni Node'ga uzatgan"
+      - "137 ilova ichidagi xatoni bildiradi, 143 esa handler muvaffaqiyatli tugaganini"
+      - "`--init` `docker stop` da SIGTERM o'rniga darhol SIGKILL yuboradi, shuning uchun tez"
     answer: 1
     explain: "Exit kod 128+n: 137 = SIGKILL (9), 143 = SIGTERM (15). SIGTERM handler yozilsa 0 bilan 0.1 soniyada chiqadi (o'lchandi). PID 1 qoidasi 14 va 22-darslarda, `docker stop` default timeout'i 10 soniya."
   - q: "`docker ps -a` da servis `Restarting (1) 2 seconds ago` holatida turibdi. Birinchi qadam nima?"
     options:
-      - "`docker exec` bilan ichkariga kirib tekshirish"
-      - "`docker logs --tail 20` va `docker inspect` (exit kodi, `RestartCount`, `OOMKilled`) ni ko'rish: konteyner yashamayapti, `exec` ishlamaydi"
-      - "`docker stats` bilan CPU ni ko'rish"
-      - "`docker system prune` qilish"
+      - "`docker exec -it` bilan ichkariga kirib, jarayon va fayllarni tekshirish"
+      - "`docker logs --tail` va `docker inspect` orqali chiqish sababini ko'rish"
+      - "`docker stats --no-stream` bilan CPU va xotira sarfini o'lchab ko'rish"
+      - "`docker system prune` bilan eski keshni tozalab, servisni qayta yaratish"
     answer: 1
     explain: "`Restarting` konteyner crash loop'da: ishga tushadi, chiqadi, Docker backoff bilan qayta ishga tushiradi (100 ms dan boshlab ikki baravar, 60 soniyagacha). Ichkariga kirib bo'lmaydi, shuning uchun chiqish sababi log va `inspect` dan olinadi. Real tajribada log `getaddrinfo ENOTFOUND dbb` ni ko'rsatdi: servis nomida xato."
   - q: "Servis kutilmaganda yo'q bo'ldi, logda hech narsa yo'q, keyin `docker compose ps -a` da `Exited (137)`. Vaqt bo'yicha nima bo'lganini qaysi buyruq ko'rsatadi?"
     options:
-      - "`docker logs -f`: u o'tmishdagi hodisalarni qayta o'ynaydi"
-      - "`docker stats --no-stream`: u o'chgan konteyner uchun ham tarixni beradi"
-      - "`docker top`: u o'tgan jarayonlarni ko'rsatadi"
-      - "`docker events --since <vaqt> --filter container=<nom>`: `oom`, `kill`, `die` (exitCode) va `restart` hodisalarini vaqt belgisi bilan beradi"
+      - "`docker logs -f`: u konteynerning o'tmishdagi daemon hodisalarini qayta o'ynaydi"
+      - "`docker stats --no-stream`: u o'chgan konteyner uchun ham xotira tarixini beradi"
+      - "`docker top`: u tugagan jarayonlarning signal va chiqish vaqtlarini ko'rsatadi"
+      - "`docker events --since <vaqt> --filter container=<nom>` buyrug'i"
     answer: 3
     explain: "`docker events` daemon hodisalarining oqimi: `--since` va `--until` bilan o'tgan davrni ham o'qiydi (daemon xotirasida cheklangan miqdorda). Real tajribada `oom` hodisasi `die` (`exitCode=137`) dan oldin ko'rindi. `stats` va `top` faqat ishlayotgan konteynerni, `logs` esa ilova yozgan qatorlarni beradi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Production serverga pg_stat_statements qo'shish uchun nima kerak?"
     options:
-      - "Faqat CREATE EXTENSION pg_stat_statements; server qayta ishga tushmaydi"
-      - "log_min_duration_statement = 0 qilish"
-      - "pg_stat_statements ni shared_preload_libraries ga qo'shish va serverni qayta ishga tushirish, so'ng CREATE EXTENSION bilan view'larni o'rnatish (query ID hisoblash compute_query_id default'ida avtomatik yoqiladi)"
-      - "Alohida server o'rnatish"
+      - "CREATE EXTENSION pg_stat_statements yetarli: modul restartsiz darhol statistika yig'adi"
+      - "log_min_duration_statement = 0 qilish: statistika server log'idan olinadi"
+      - "shared_preload_libraries ga qo'shib restart qilish, keyin CREATE EXTENSION bajarish"
+      - "compute_query_id = off qilib reload berish: query ID'ni shundan keyin modul o'zi hisoblaydi"
     answer: 2
     explain: "Modul umumiy xotira ishlatadi, shuning uchun shared_preload_libraries orqali yuklanadi va restart talab qiladi. CREATE EXTENSION faqat view va funksiyalarni o'sha bazada o'rnatadi. compute_query_id default'i auto, modul yuklanganda query ID hisoblanadi."
   - q: "Ikki so'rov: SELECT * FROM orders WHERE customer_id = 5 va WHERE customer_id = 77. pg_stat_statements ularni qanday hisoblaydi?"
     options:
-      - "Bitta yozuv sifatida: so'rov normallashtiriladi (konstantalar $1 ga almashtiriladi), shuning uchun ikkala chaqiruv bitta queryid ostida yig'iladi"
-      - "Ikki alohida yozuv"
-      - "Faqat birinchisini hisoblaydi"
-      - "Faqat sekin so'rovlarni hisoblaydi"
+      - "Bitta yozuv: konstantalar $1 ga almashib, ikkalasi bir queryid oladi"
+      - "Ikki alohida yozuv: matn bir belgiga farq qilsa ham queryid boshqa bo'ladi"
+      - "Bitta yozuv, lekin unda birinchi kelgan so'rovning vaqti saqlanadi"
+      - "Yozilmaydi: modul besh martadan ko'p takrorlanganlarni hisoblaydi"
     answer: 0
     explain: "queryid so'rov daraxtidan konstantalarni hisobga olmay hisoblanadi, shuning uchun faqat konstantasi farq qiladigan so'rovlar bir xil queryid oladi (laboratoriyada ko'rdik). Shartlar tuzilishi, jadval yoki ustun farq qilsa queryid ham boshqa."
   - q: "Eng sekin so'rovni topish uchun avval qaysi tartiblash mantiqiy?"
     options:
-      - "mean_exec_time bo'yicha: eng yuqori o'rtacha vaqt har doim eng ko'p yuklama beradi"
-      - "total_exec_time bo'yicha: serverga jami eng ko'p vaqt sarflaydigan so'rovlar (calls x mean) birinchi o'rinda; keyin mean_exec_time bilan alohida sekin so'rovlar"
-      - "queryid bo'yicha"
-      - "rows bo'yicha"
+      - "mean_exec_time bo'yicha: o'rtacha vaqti eng yuqori so'rov doim ko'p yuklama beradi"
+      - "total_exec_time bo'yicha: serverdan jami eng ko'p vaqt oladiganlar yuqorida"
+      - "calls bo'yicha: eng ko'p chaqirilgan so'rov albatta eng ko'p vaqt sarflaydi"
+      - "rows bo'yicha: eng ko'p qator qaytargan so'rov eng qimmat bo'ladi"
     answer: 1
     explain: "Yuklamaga eng ko'p hissa qo'shadigan so'rov odatda total_exec_time bo'yicha yuqorida: millisekund so'rov millionlab chaqirilishi mumkin. Bitta kamdan-kam ishlaydigan, lekin juda sekin so'rovni esa mean_exec_time va max_exec_time bilan topasiz. Ikkala ro'yxatni ham ko'rish kerak."
   - q: "pg_stat_statements da bir so'rovning temp_blks_written ustuni katta. Bu nimani bildiradi va qaysi dars bilan bog'liq?"
     options:
-      - "so'rov indeksni noto'g'ri tanlagan"
-      - "WAL ko'p yozilgan"
-      - "Ma'lumot keshdan o'qilmagan"
-      - "so'rov (Sort, Hash Join yoki HashAggregate) work_mem ga sig'masdan vaqtinchalik fayllarga to'kilgan; 59-darsdagi spill, work_mem va hash_mem_multiplier bilan bog'liq"
+      - "So'rov noto'g'ri indeks tanlagan: ortiqcha o'qilgan indeks bloklari temp sanaladi"
+      - "So'rov WAL'ni ko'p yozgan: tranzaksiya log'i bloklari shu ustunda to'planadi"
+      - "Ma'lumot shared_buffers'da topilmay, diskdan o'qilgan (buffer kesh bilan bog'liq)"
+      - "So'rov work_mem ga sig'may vaqtinchalik fayllarga to'kilgan (59-darsdagi spill)"
     answer: 3
     explain: "temp_blks_read va temp_blks_written vaqtinchalik fayllarga yozilgan bloklar: operatsiya work_mem ga sig'magan. Yechim: so'rovni o'zgartirish, work_mem ni mos so'rov yoki rol uchun oshirish. Kesh miss'i shared_blks_read, WAL esa wal_bytes ustunlarida."
   - q: "auto_explain.log_min_duration = 250ms, auto_explain.log_analyze = on. Production'da bu sozlamaning xavfi nima?"
     options:
-      - "Xavfi yo'q: faqat 250ms dan sekin so'rovlarga ta'sir qiladi"
-      - "Log juda katta bo'ladi, boshqa ta'sir yo'q"
-      - "Per-node timing hamma statement'lar uchun o'lchanadi, ular log'ga tushmasa ham (log faqat sekinlarini yozadi): bu ishlashga jiddiy ta'sir qilishi mumkin; log_timing = off yoki sample_rate yordam beradi"
-      - "Faqat superuser so'rovlari sekinlashadi"
+      - "Xavfi yo'q: timing ham, log yozuvi ham faqat 250ms dan sekin so'rovlarga ta'sir qiladi"
+      - "Log fayli tez kattalashadi, ammo tez so'rovlarning ishlash vaqtiga hech qanday ta'sir bo'lmaydi"
+      - "Timing hamma statement'da o'lchanadi, tez so'rovlarda ham: bu serverni sezilarli sekinlashtiradi"
+      - "auto_explain har sekin so'rovni qayta bajaradi, shuning uchun yozuvlar ikki marta o'zgaradi"
     answer: 2
     explain: "Hujjat: log_analyze yoqilsa per-plan-node timing hamma statement'lar uchun amalga oshadi, ular log'ga yozilishga yetadimi yoki yo'qmi, va bu ishlashga juda salbiy ta'sir qilishi mumkin. log_timing o'chirilsa narx kamayadi (aniq vaqt o'rniga faqat qator soni), sample_rate esa statement'larning bir qismini tanlaydi."
   - q: "Sekin so'rov topildi (queryid bo'yicha). Keyingi mantiqiy qadam?"
     options:
-      - "So'rovni haqiqiy parametr qiymatlari bilan EXPLAIN (ANALYZE, BUFFERS) bilan qayta ishga tushirib, rejani ko'rish: qayerda vaqt va qator farqi, qaysi tugunda Rows Removed by Filter, qayerda temp yoki shared read"
-      - "work_mem ni 10 baravar oshirish"
-      - "Barcha indekslarni qayta qurish"
-      - "Serverni qayta ishga tushirish"
+      - "Haqiqiy parametrlar bilan EXPLAIN (ANALYZE, BUFFERS) qilib, rejani o'rganish"
+      - "work_mem ni server bo'yicha 10 baravar oshirib, o'rtacha vaqtni kuzatish"
+      - "So'rov tegadigan jadvallardagi barcha indekslarni REINDEX bilan qayta qurish"
+      - "Serverni qayta ishga tushirib, kesh tozalangach pg_stat_statements'ni kuzatish"
     answer: 0
     explain: "pg_stat_statements qaysi so'rov aybdorligini aytadi, nega ekanini emas. Sababni reja ko'rsatadi: kutilgan va haqiqiy qator soni farqi (51 va 53-darslar), skan turi, join tartibi, spill. Keyin bitta narsani o'zgartirib qayta o'lchang."
 task:

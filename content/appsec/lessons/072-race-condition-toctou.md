@@ -26,50 +26,50 @@ sources:
 quiz:
   - q: "Kod `if (balance >= amount) { balance -= amount; }` ketma-ket yozilgan, lekin balans bazadan o'qiladi va keyin yoziladi. Ikki parallel so'rov nima uchun ikkalasi ham o'tishi mumkin?"
     options:
-      - "Chunki JavaScript ko'p oqimli"
-      - "Chunki balans manfiy bo'lishi mumkin emas"
-      - "Chunki ikkalasi ham tekshiruv payti eski balansni o'qiydi, yozish esa keyin bo'ladi; tekshirish va yangilash orasida oraliq bor"
-      - "Chunki baza xato qiladi"
+      - "JavaScript so'rovlarni ko'p oqimda bajaradi va ikkalasi bitta o'zgaruvchini yozadi"
+      - "`if` sharti manfiy balansni tekshirmaydi, shuning uchun ikkinchi so'rov ham o'tadi"
+      - "Ikkalasi eski balansni o'qiydi: tekshirish va yozish orasida oraliq bor"
+      - "Baza parallel `UPDATE`larda tranzaksiya qoidasini buzib, bitta yozuvni yo'qotadi"
     answer: 2
     explain: "Cheat sheet: o'qib, qaror qilib, yozadigan har operatsiya poyga ehtimoliga ega. Ikkala so'rov eski qiymatni o'qiydi, bir xil qaror qiladi va ikkalasi yozadi."
   - q: "Quyidagilardan qaysi biri cheat sheet'dagi 'conditional update' naqshiga mos?"
     options:
-      - "`UPDATE accounts SET balance = balance - 80 WHERE id = $1 AND balance >= 80` va ta'sirlangan qatorlar sonini tekshirish"
-      - "`SELECT balance` keyin ilovada hisoblash"
-      - "Dasturda `sleep(100)` qo'yish"
-      - "Klientda tugmani bir marta bosishga ruxsat berish"
+      - "`UPDATE accounts SET balance = balance - 80 WHERE id = $1 AND balance >= 80`"
+      - "`SELECT balance FROM accounts WHERE id = $1`, keyin ilovada `if` va `UPDATE`"
+      - "`UPDATE` oldidan `await sleep(100)` qo'yib, parallel so'rovlarni navbatlash"
+      - "Klientda to'lov tugmasini birinchi bosishdan keyin `disabled` qilib qo'yish"
     answer: 0
     explain: "Shart yozish paytida ham tekshiriladi, ta'sirlangan qatorlar soni nolga teng bo'lsa tekshiruv muvaffaqiyatsiz bo'lgan va chaqiruvchi xato oladi."
   - q: "Hujumchi bitta HTTP/2 ulanishida bir necha so'rovni deyarli bir vaqtda yuboradi. Dasturchi 'oraliq mikrosekund, hech kim ekspluatatsiya qila olmaydi' deydi. Cheat sheet nima deydi?"
     options:
-      - "Oraliq juda qisqa bo'lsa xavfsiz"
-      - "Faqat bulutda muammo"
-      - "Faqat bitta serverli muhitda muammo"
-      - "Oraliq mavjud bo'lsa, ekspluatatsiya qilish mumkin deb hisoblang; zamonaviy vositalar bitta multiplekslangan HTTP/2 so'rovda ko'plab so'rovni deyarli bir vaqtda yetkazadi"
+      - "Oraliq mikrosekund bo'lsa xavfsiz: tarmoq kechikishi so'rovlarni baribir uzoqqa suradi"
+      - "Xavf faqat bulutli muhitda: u yerda serverlar soati bir-biridan sezilarli farq qilib turadi"
+      - "Xavf faqat HTTP/1.1'da: HTTP/2 multiplexing so'rovlarni ketma-ket bajarishga majburlaydi"
+      - "Oraliq bormi, ekspluatatsiya mumkin deb hisoblang: HTTP/2 so'rovni deyarli birga yetkazadi"
     answer: 3
     explain: "Cheat sheet 'Don't Assume Fast Enough' bo'limida shuni aytadi: parallel so'rov vositalari bir necha so'rovni millisekund ichida jo'natadi, oraliq bo'lsa uni ekspluatatsiya qilish mumkin deb faraz qiling."
   - q: "'Har foydalanuvchiga bir martalik bonus' qoidasi ilovada `if (!hasBonus(user)) giveBonus(user)` bilan yozilgan. Cheat sheet'ning pattern reference jadvali nimani tavsiya qiladi?"
     options:
-      - "Ilovada ikki marta tekshirish"
-      - "(user_id, bonus_type) bo'yicha unique constraint va dublikatni bazaga rad ettirish"
-      - "Bonus tugmasini yashirish"
-      - "Log yozish"
+      - "Tekshiruvni ilovada ikki marta ketma-ket bajarib, keyin bonus berish"
+      - "`(user_id, bonus_type)` bo'yicha unique constraint, dublikatni baza rad etadi"
+      - "Bonus tugmasini birinchi bosishdan keyin frontendda yashirib qo'yish"
+      - "Har bir bonus berilishini logga yozib, dublikatlarni keyin ko'rib chiqish"
     answer: 1
     explain: "Cheat sheet jadvali: 'One-per-user bonus' uchun unique constraint va dublikatlarni baza rad etishi. Qoida ma'lumotlar qatlamida kodlanadi, shuning uchun poyga uni buza olmaydi."
   - q: "Pul o'tkazmasi: ikkita hisobning balansi birgalikda o'zgaradi. Cheat sheet'ning 'cross-row consistency' uchun tavsiyasi qaysi?"
     options:
-      - "Har qator uchun alohida so'rov va umid"
-      - "Faqat klientda tekshirish"
-      - "Serializable tranzaksiya, qayta urinish mantig'i bilan"
-      - "Cron job bilan tuzatish"
+      - "Har bir hisobga alohida `UPDATE` yuborib, ikkalasi o'tadi deb hisoblash"
+      - "Balanslar yig'indisini o'tkazmadan oldin klient tomonida tekshirish"
+      - "Serializable tranzaksiya, qayta urinish mantig'i bilan birga"
+      - "Tunda ishlaydigan cron job bilan nomuvofiq balanslarni tuzatib chiqish"
     answer: 2
     explain: "Jadvalda cross-row consistency uchun explicit retry mantig'i bilan serializable tranzaksiya ko'rsatilgan: baza konfliktni topib, raqobatlashayotgan tranzaksiyalardan birini bekor qiladi."
   - q: "Tashqi to'lov provayderiga so'rov yuborgan tarmoq uzilib, javob kelmadi, ilova qayta urindi va ikki marta pul yechildi. Cheat sheet qaysi chorani ko'rsatadi?"
     options:
-      - "Provayderning idempotency mexanizmidan foydalanish va bir xil operatsiya qayta urinishida bir xil kalitni ishlatish"
-      - "Qayta urinishni umuman o'chirish"
-      - "Lokal tranzaksiyaning o'zi tashqi amalni atomik qiladi"
-      - "Tasodifiy yangi kalit har urinishda"
+      - "Provayderning idempotency mexanizmi: qayta urinishda ham aynan bir xil kalit yuboriladi"
+      - "Qayta urinishni o'chirish: javob kelmasa, to'lov bajarilmagan deb hisoblanadi"
+      - "Lokal tranzaksiyaga o'rash: rollback tashqi to'lovni ham atomik bekor qiladi"
+      - "Idempotency kaliti: har urinishda yangi tasodifiy kalit yaratib yuboriladi"
     answer: 0
     explain: "Cheat sheet: tashqi amallar uchun provayderning idempotency mexanizmi va bir operatsiyaning qayta urinishida bir xil kalit. Lokal tranzaksiyaning o'zi tashqi yon ta'sirni saqlash bilan atomik qila olmaydi."
 task:

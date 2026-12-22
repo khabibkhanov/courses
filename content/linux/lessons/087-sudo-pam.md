@@ -12,12 +12,12 @@ sources:
 quiz:
   - q: "`ali ALL=(root) NOPASSWD: /usr/bin/cat /var/log/app/*` qoidasi bor. Ali `sudo cat /var/log/app/../../../etc/shadow` ni bajara oladimi va nega?"
     options:
-      - "Yo'q: sudo yo'lni normallashtirib, qoida doirasidan chiqqanini aniqlaydi"
-      - "Yo'q: wildcard faqat fayl nomiga mos keladi"
-      - "Ha: argumentlarda `*` slash'ni ham, `..` ni ham o'z ichiga oladi, shuning uchun `/var/log/app/../../../etc/shadow` shablonga mos keladi"
-      - "Faqat parol kiritsa"
+      - "Yo'q: sudo `..` larni ochib, yo'l qoida doirasidan chiqqanini aniqlaydi"
+      - "Yo'q: argumentdagi `*` slash'ga mos kelmaydi, faqat fayl nomini qamraydi"
+      - "Ha: argumentdagi `*` slash va `..` ni ham qamraydi, yo'l shablonga mos"
+      - "Ha, lekin parol bilan: `NOPASSWD` wildcard mos kelgan yo'lga qo'llanmaydi"
     answer: 2
-    explain: "sudoers argumentlarni shablon bilan matn sifatida solishtiradi, yo'lni normallashtirmaydi; argumentlarda `*` slash'ga ham mos. Real tekshiruvda aynan shu ishladi va `cat` `/etc/shadow` ni chiqardi. Yechim: wildcard o'rniga aniq buyruq, yoki `sudoedit`, yoki alohida o'qish huquqi (guruh, ACL) bering."
+    explain: "sudoers argumentlarni shablon bilan matn sifatida solishtiradi, yo'lni normallashtirmaydi; argumentlarda `*` slash'ga ham mos, shuning uchun `/var/log/app/../../../etc/shadow` shablonga tushadi. Real tekshiruvda aynan shu ishladi va `cat` `/etc/shadow` ni chiqardi. Yechim: wildcard o'rniga aniq buyruq, yoki `sudoedit`, yoki alohida o'qish huquqi (guruh, ACL) bering."
   - q: "`/etc/sudoers.d/` da ikki fayl: birinchisida `ali ALL=(root) NOPASSWD: /usr/bin/id`, ikkinchisida (alifbo tartibida keyin) `ali ALL=(root) /usr/bin/id`. `sudo id` ali uchun nima qiladi?"
     options:
       - "Parolsiz ishlaydi: NOPASSWD kuchliroq"
@@ -28,34 +28,34 @@ quiz:
     explain: "sudoers qoidalarni tartib bilan o'qiydi va buyruqqa mos kelgan oxirgisi hal qiladi (real sinovda ikki tartib ham sinaldi: tartib o'zgarsa natija o'zgardi). Shu sababli umumiy guruh qoidalarini (`%sudo ALL=(ALL) ALL`) fayl boshida, istisnolarni oxirida yozish kerak, aksincha emas. Fayl nomlari alifbo tartibida o'qiladi."
   - q: "`/etc/pam.d/` dagi stek: `auth [success=1 default=ignore] pam_unix.so`, keyin `auth requisite pam_deny.so`, keyin `auth required pam_permit.so`. Parol noto'g'ri kiritilsa nima bo'ladi?"
     options:
-      - "`pam_unix` ning muvaffaqiyatsizligi `ignore` qilinadi, keyingi `pam_deny` (requisite) muvaffaqiyatsiz bo'lib, stekni darhol rad etish bilan tugatadi"
-      - "`pam_permit` oxirida baribir kiritadi"
-      - "`success=1` noto'g'ri parolda ham keyingi modulni o'tkazib yuboradi"
-      - "Stek `pam_unix` da to'xtaydi va rad etadi"
+      - "`pam_unix` xatosi `ignore` bo'ladi, `pam_deny` esa stekni darhol rad etib tugatadi"
+      - "`pam_unix` xatosi `ignore` bo'lgani uchun `pam_permit` stek oxirida kiritib yuboradi"
+      - "`success=1` noto'g'ri parolda ham `pam_deny` ni o'tkazib, `permit` ga tushadi"
+      - "Stek `pam_unix` ning o'zida to'xtab rad etadi, qolgan ikkisi umuman ishlamaydi"
     answer: 0
     explain: "Muvaffaqiyat bo'lsa `success=1` bitta modulni (deny) sakrab o'tadi va `pam_permit` ga tushadi. Muvaffaqiyatsizlikda `default=ignore` hech narsa qilmaydi va navbatdagi `pam_deny` ishlaydi: u doim xato qaytaradi va `requisite` stekni shu zahoti rad etish bilan tugatadi. `pam_permit` bajarilmaydi. Bu aynan Ubuntu `common-auth` ning tuzilishi."
   - q: "Stekda birinchi modul `required` va muvaffaqiyatsiz, ikkinchisi `sufficient` va muvaffaqiyatli. Natija?"
     options:
-      - "Muvaffaqiyat: sufficient muvaffaqiyat darhol qabul qiladi"
-      - "Stek noaniq natija beradi"
-      - "Bu stek xatolik bilan to'xtaydi (config error)"
-      - "Rad etish: oldingi required xatosi saqlanadi va sufficient muvaffaqiyati uni bekor qila olmaydi"
+      - "Muvaffaqiyat: `sufficient` o'tsa, undan oldingi xatolar bekor qilinadi"
+      - "Muvaffaqiyat: oxirgi ishlagan modulning javobi stek natijasi bo'ladi"
+      - "Config xatosi: `required` dan keyin `sufficient` qo'yish taqiqlangan"
+      - "Rad etish: `required` xatosini `sufficient` bekor qila olmaydi"
     answer: 3
     explain: "`required` muvaffaqiyatsiz bo'lsa stek oxirigacha davom etadi, lekin natija rad bo'ladi. `sufficient` esa faqat oldin hech bir required muvaffaqiyatsiz bo'lmaganda stekni muvaffaqiyat bilan tugatadi. Shuning uchun parol tekshiruvi `sufficient` ga qo'yilsa, undan oldingi `required` cheklovlar (masalan hisob bloklangan) chetlab o'tilmaydi."
   - q: "Oddiy foydalanuvchi `sudo -n whoami` qilganda `sudo: a password is required` chiqdi, `sudo -l` esa unga hech narsa ko'rsatmaydi. Eng ehtimolli sabab?"
     options:
-      - "PAM modullari yuklanmagan"
-      - "sudo setuid biti olib tashlangan"
-      - "Foydalanuvchi uchun hech qanday mos sudoers qoidasi yo'q (yoki mos qoida parol talab qiladi va `-n` rejimi so'rashga ruxsat bermaydi)"
-      - "`secure_path` noto'g'ri sozlangan"
+      - "PAM modullari yuklanmagan, shuning uchun `sudo` parolni tekshira olmayapti"
+      - "`sudo` faylining setuid biti olib tashlangan va u parolni qayta so'rayapti"
+      - "Mos sudoers qoidasi yo'q; `-n` da buni ham parol so'rovi yashiradi"
+      - "`secure_path` noto'g'ri, shuning uchun `whoami` topilmay, parol so'ralyapti"
     answer: 2
     explain: "`-n` (non-interactive) parol so'ramaydi, shuning uchun parol kerak bo'lgan har qanday holat shu xabar bilan tugaydi, shu jumladan qoida umuman yo'q holat ham (sudo ruxsatsizlikni parol so'ragandan keyin aytadi). `sudo -l` qoidalarni ko'rsatadi, shuni tekshiring. Setuid biti olib tashlansa xabar boshqacha: sudo root huquqini ololmaydi."
   - q: "Foydalanuvchi `APP_MODE=dev sudo -u deploy env` qildi, chiqishda `APP_MODE` yo'q, `HOME` esa `/home/deploy`, `SUDO_USER` mavjud. Bu qaysi sozlama tufayli?"
     options:
-      - "`Defaults env_reset`: sudo muhitni tozalab, faqat xavfsiz o'zgaruvchilarni qoldiradi va `HOME`, `USER`, `LOGNAME`, `SUDO_*` ni o'zi o'rnatadi"
-      - "`secure_path`: u hamma o'zgaruvchilarni o'chiradi"
-      - "PAM `pam_env` moduli o'zgaruvchilarni o'chirgan"
-      - "`use_pty` muhitni tozalaydi"
+      - "`Defaults env_reset`: muhit tozalanadi, asosiy o'zgaruvchilar qayta o'rnatiladi"
+      - "`Defaults secure_path`: `PATH` dan tashqari barcha o'zgaruvchi o'chiriladi"
+      - "PAM `pam_env`: u chaqiruvchidan kelgan har bir o'zgaruvchini o'chiradi"
+      - "`Defaults use_pty`: yangi terminal ochilgani uchun muhit meros o'tmaydi"
     answer: 0
     explain: "`env_reset` (default) sudo'ni chaqiruvchi muhitidan faqat ruxsat etilganlarini (va `env_keep` dagilarni) saqlaydi, qolganlarini tashlaydi. Bu `LD_PRELOAD`, `PATH` kabi o'zgaruvchilar orqali huquqni oshirishga yo'l qo'ymaydi. `secure_path` alohida `PATH` ni belgilaydi."
 task:

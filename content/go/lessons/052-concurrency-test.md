@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Test `go test` bilan o'tadi, `go test -race` bilan yiqiladi. Bu nimani anglatadi?"
     options:
-      - "Race detector xato qildi, kod to'g'ri"
-      - "Kodda data race bor: oddiy ishga tushirishda natija tasodifan to'g'ri chiqqan"
-      - "Test juda sekin"
-      - "Faqat testning o'zi noto'g'ri yozilgan"
+      - "Race detector yolg'on signal berdi: oddiy test o'tgani uchun kod to'g'ri"
+      - "Kodda data race bor: oddiy testda natija tasodifan to'g'ri chiqqan"
+      - "`-race` testni sekinlashtiradi, demak bu faqat test timeout'iga yetgani"
+      - "Muammo faqat testning o'zida: detektor sinaladigan paket kodini kuzatmaydi"
     answer: 1
     explain: "Data race natijani har doim buzmaydi, shuning uchun oddiy testlar o'tib ketishi mumkin. Race detector xotiraga kirishlarning sinxronlanishini kuzatadi va happens-before bo'lmagan juftlarni topadi (45-dars)."
   - q: "Race detector toza o'tdi. Bundan nima xulosa to'g'ri?"
     options:
-      - "Kodda data race yo'q"
-      - "Ishga tushirish paytida bajarilgan kod yo'llarida race topilmadi; bajarilmagan yo'llar haqida hech narsa deyilmaydi"
-      - "Deadlock ham yo'q"
-      - "Goroutine leak ham yo'q"
+      - "Kodda data race yo'q: detektor barcha mumkin bo'lgan yo'llarni tekshiradi"
+      - "Faqat bajarilgan kod yo'llarida race topilmagan, boshqasi noma'lum"
+      - "Data race ham, deadlock ham yo'q: detektor ikkalasini birga qidiradi"
+      - "Goroutine leak yo'q: detektor tugamagan goroutine'larni ham tekshiradi"
     answer: 1
     explain: "Hujjat ochiq aytadi: detektor faqat run time'da sodir bo'lgan race'larni topadi. Shuning uchun testlar parallel yo'llarni haqiqatan bajarishi, kerak bo'lsa -count bilan takrorlanishi lozim."
   - q: "`synctest.Test` bubble ichida `time.Sleep(time.Hour)` chaqirildi. Test qancha real vaqt oladi?"
     options:
-      - "Bir soat"
-      - "Bir daqiqa"
-      - "Deyarli nol: bubble ichidagi hamma goroutine durably blocked bo'lganda soxta soat oldinga suriladi"
-      - "Test panic qiladi, chunki Sleep taqiqlangan"
+      - "Bir soat: bubble ham `time.Sleep` uchun haqiqiy soatni kutadi"
+      - "Taxminan bir daqiqa: bubble ichida soat 60 baravar tezlashadi"
+      - "Deyarli nol: hamma bloklansa, soxta soat oldinga suriladi"
+      - "Nol: bubble ichida Sleep taqiqlangan va test panic bo'ladi"
     answer: 2
     explain: "Bubble'dagi soat soxta. Hamma goroutine faqat bubble ichidan uyg'ota oladigan holatda bloklanganda, soat keyingi uyg'otish momentigacha sakraydi. Dars misolidagi test 1 soniyalik interval uchun 0.00s oldi."
   - q: "Quyidagilardan qaysi biri bubble'da 'durably blocked' hisoblanadi?"
     options:
-      - "`sync.Mutex.Lock` da kutish"
-      - "Tarmoq soketidan o'qish"
-      - "Faqat `runtime.Gosched()`"
-      - "Bubble ichida yaratilgan kanaldan qabul qilish"
+      - "`sync.Mutex.Lock` chaqiruvida qulf bo'shashini kutish"
+      - "Ochiq tarmoq soketidan ma'lumot kelishini kutib o'qish"
+      - "`runtime.Gosched()` chaqirib, protsessorni bo'shatib berish"
+      - "Bubble ichida yaratilgan kanaldan qiymat qabulini kutish"
     answer: 3
     explain: "Bubble ichida yaratilgan kanal operatsiyalari, select (hamma holat bubble kanallari bo'lsa), sync.Cond.Wait, time.Sleep durably blocked. Mutex va tarmoq I/O bunday emas, chunki ularni bubble'dan tashqari narsa ham uyg'ota oladi."
   - q: "TTL keshini sinash uchun `time.Now` ni to'g'ridan-to'g'ri chaqirish o'rniga `now func() time.Time` maydonini kiritdik. Asosiy foyda?"
     options:
-      - "Test `Sleep` siz, tez va deterministik bo'ladi: soat qo'lda suriladi"
-      - "Kesh tezroq ishlaydi"
-      - "Data race yo'qoladi"
-      - "Kod qisqaroq bo'ladi"
+      - "Test `Sleep` siz, tez va deterministik: soat qo'lda suriladi"
+      - "Kesh ishlash paytida tezroq: `time.Now` ga system call qilinmaydi"
+      - "Keshdagi data race yo'qoladi: vaqtni funksiya orqali o'qish xavfsiz"
+      - "Production kodi qisqaroq bo'ladi: `time` paketi import qilinmaydi"
     answer: 0
     explain: "Soatni qaram sifatida berish testga vaqtni boshqarish imkonini beradi, shu jumladan chegara holatlarini (aynan TTL) tekshirish. Bu synctest bo'lmagan versiyalarda ham ishlaydi."
   - q: "`synctest.Test` (Go 1.25) bilan `synctest.Run` (Go 1.24 eksperimental) o'rtasidagi asosiy farq?"
     options:
-      - "Farq yo'q, faqat nomi o'zgargan"
-      - "Test GOEXPERIMENT talab qiladi, Run talab qilmaydi"
-      - "Test `*testing.T` ni qabul qiladi va bubble'ni testga bog'laydi; GA bo'lgani uchun eksperiment bayrog'i kerak emas"
-      - "Run Go 1.25 da ham asosiy API"
+      - "Faqat nomi o'zgargan: imzosi va yoqish usuli mutlaqo bir xil qolgan"
+      - "Test uchun GOEXPERIMENT bayrog'i kerak, Run esa bayroqsiz ishlayveradi"
+      - "Test `*testing.T` oladi, GA bo'lgani uchun GOEXPERIMENT kerak emas"
+      - "Run Go 1.25 da ham asosiy API, Test esa uning eskirgan qobig'i xolos"
     answer: 2
     explain: "Release notes: Go 1.25 da synctest GA, Test va Wait mavjud. Go 1.24 da u GOEXPERIMENT=synctest ostidagi eksperimental paket edi (Run bilan); eski API 1.25 da eksperiment ostida qoladi va 1.26 da olib tashlanishi aytilgan."
 task:

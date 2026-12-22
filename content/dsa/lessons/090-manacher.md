@@ -19,47 +19,47 @@ quiz:
       - "s da jami uchta palindrom bor"
       - "s[2] markazli uzunligi 7 bo'lgan palindrom bor: t da 2 * 3 + 1 belgi"
     answer: 1
-    explain: "p[i] - t da i markazli eng katta palindromning radiusi, bu esa asl satrdagi palindrom uzunligiga teng. t[5] = 'a' (s[2]) markazli palindrom s[1..3] = \"bab\" va uning uzunligi 3. To'rtinchi variant t dagi uzunlikni (2p + 1) asl satrdagi uzunlik bilan adashtiradi: asl satrda palindrom uzunligi aynan p. Bitta markazdagi palindromlar soni esa ceil(p / 2)."
+    explain: "p[i] - t da i markazli eng katta palindromning radiusi, bu esa asl satrdagi palindrom uzunligiga teng. t[5] = 'a' (s[2]) markazli palindrom s[1..3] = \"bab\" va uning uzunligi 3. Uzunlik 7 degan talqin t dagi uzunlikni (2p + 1) asl satrdagi uzunlik bilan adashtiradi: asl satrda palindrom uzunligi aynan p. Bitta markazdagi palindromlar soni esa ceil(p / 2)."
   - q: "Nega Manacher algoritmida asl satr belgilari orasiga separator qo'yamiz (yoki toq va juft palindromlar uchun ikkita massiv saqlaymiz)?"
     options:
-      - "Separator xotirani kamaytiradi"
-      - "Separator tasodifiy moslikni oldini oladi va qidiruvni tezlashtiradi"
-      - "Juft uzunlikdagi palindromning markazi belgi emas, ikki belgi orasida: separator uni ham belgi markaziga aylantiradi, toq va juftni bitta algoritm hal qiladi"
-      - "Palindromlarni alifbo tartibida saqlash uchun"
+      - "Separator ishlatilsa p massivi qisqaradi va algoritm kamroq xotira sarflaydi"
+      - "Separator tasodifiy belgi mosliklarini to'sib, kengaytirishni tezlashtiradi"
+      - "Juft palindrom markazi belgilar orasida: separator uni belgiga aylantiradi"
+      - "Separator har bir palindromni alifbo tartibida saqlashga imkon yaratib beradi"
     answer: 2
     explain: "\"abba\" ning markazi ikkita b orasida, ya'ni biror belgi emas. Separatorlar bilan \"#a#b#b#a#\" da markaz '#' belgisi bo'lib qoladi va juft palindromlar toq palindromlar kabi ko'riladi. Satr uzunligi 2n + 1 ga ortadi, shuning uchun xotira kamaymaydi, qidiruv ham tezlashmaydi: bu faqat soddalashtirish."
   - q: "Katta palindrom markazi c = 5, o'ng chegarasi r = 8 (t uzunligi 9). i = 7 uchun ko'zgu j = 2c - i = 3, p[3] = 3. p[7] nechaga teng bo'ladi (qo'shimcha taqqoslash kerak emas)?"
     options:
-      - "1: r - i = 1, j atrofidagi palindrom r dan chiqib ketadi, shuning uchun p[7] aynan r - i"
-      - "3: p[7] = p[3]"
-      - "0: chunki i = 7 qutining ichida"
-      - "4: p[3] + 1"
+      - "1: r - i = 1, ko'zgu palindromi chegaradan chiqadi"
+      - "3: p[7] ko'zgudagi p[3] dan aynan nusxa olinadi"
+      - "0: i = 7 quti ichida, yangi radius 0 dan boshlanadi"
+      - "4: p[3] + 1, chunki chegara yana bitta belgi beradi"
     answer: 0
     explain: "Ko'zgu faqat katta palindrom ichida ishonchli. p[3] = 3 > r - i = 1, ya'ni j atrofidagi palindrom katta palindromning chap chegarasidan chiqib ketadi. Katta palindromning maksimalligi (t[L - 1] != t[r + 1]) bilan birga bu p[i] = r - i ni beradi. Oddiy p[i] = p[j] nusxalash 3 beradi va xato: t[7] atrofida r dan keyin belgi yo'q."
   - q: "Manacher'ning umumiy vaqti nega O(n), holbuki har i uchun while kengaytirish sikli bor?"
     options:
-      - "Chunki p massivi tartiblangan"
-      - "Chunki kengaytirish faqat bir marta ishlaydi"
-      - "Har bir muvaffaqiyatli kengaytirish o'ng chegara r ni oshiradi (r kamaymaydi va |t| dan oshmaydi), muvaffaqiyatsiz taqqoslash har i da ko'pi bilan bitta: jami taqqoslashlar 2|t| ga yetmaydi"
-      - "Chunki ko'zgu hamma vaqt aniq javob beradi"
+      - "Chunki p massivi o'sib boradi va while sikli oldingi qiymatdan davom etib, tez tugaydi"
+      - "Chunki while kengaytirish butun satr bo'yicha jami atigi bir necha marta ishga tushadi"
+      - "Chunki har muvaffaqiyatli kengaytirish r ni suradi, muvaffaqiyatsizi har i da bittadan"
+      - "Chunki ko'zgu qiymati har doim aniq javob berib, kengaytirishga amalda ehtiyoj qolmaydi"
     answer: 2
     explain: "Kengaytirish r dan boshlanadi yoki hech narsa topmaydi, shuning uchun har bir muvaffaqiyatli qadam r ni bittaga suradi. r 0 dan |t| = 2n + 1 gacha o'sishi mumkin. Boshqa variantlar noto'g'ri: ko'zgu har doim aniq emas (chekka holatda kengaytirish kerak), p tartiblanmagan. Bu amortizatsiya (5-dars), Z-function (89-dars) bilan bir xil argument."
   - q: "s = \"aaa\" ning barcha palindromik substring'lari (pozitsiya bo'yicha, takrorlar bilan) soni nechta? (t = \"#a#a#a#\", p = [0, 1, 2, 3, 2, 1, 0])"
     options:
-      - "3: faqat bir belgili"
-      - "4: a, aa, aaa va bo'sh satr"
-      - "9: 3 * 3"
-      - "6: a (3 marta), aa (2 marta), aaa (1 marta); har markazda ceil(p / 2) ta"
+      - "3: faqat bir belgili palindromlar sanaladi"
+      - "4: a, aa, aaa va bo'sh satr ham sanaladi"
+      - "9: p massividagi radiuslar yig'indisiga teng"
+      - "6: a (3 marta), aa (2 marta), aaa (1 marta)"
     answer: 3
     explain: "Markaz i da p[i] radiusli palindrom bo'lsa, shu markazda ceil(p[i] / 2) ta palindrom bor (uzunliklari p, p - 2, ... gacha). Yig'indi: 0 + 1 + 1 + 2 + 1 + 1 + 0 = 6. Bu 3 + 2 + 1 = n(n + 1)/2. Darsda a^n da n(n + 1)/2 ta palindromik substring chiqdi."
   - q: "Manacher eng uzun palindromik substring'ni topadi. Eng uzun palindromik subsequence (ketma-ket bo'lishi shart emas) uchun u mos keladimi?"
     options:
-      - "Ha, chunki subsequence substring'ning umumlashmasi"
-      - "Yo'q: Manacher faqat ketma-ket (substring) palindromlarni topadi, subsequence masalasi boshqa (dinamik dasturlash, O(n^2)) usul talab qiladi"
-      - "Ha, agar separator '#' o'rniga bo'sh joy olinsa"
-      - "Yo'q, chunki subsequence palindrom bo'lmaydi"
+      - "Ha: subsequence substring'ning umumlashmasi, shuning uchun radiuslar unga ham yetadi"
+      - "Yo'q: u faqat ketma-ket belgilarni ko'radi, subsequence uchun esa O(n^2) DP kerak bo'ladi"
+      - "Ha: '#' separator o'rniga bo'sh joy olinsa, tashlab ketiladigan belgilar ham qamraladi"
+      - "Yo'q: subsequence ta'rifi bo'yicha palindrom bo'la olmaydi, shuning uchun masala yo'q"
     answer: 1
-    explain: "Manacher markaz atrofida ketma-ket belgilar mosligini kengaytiradi. Subsequence'da belgilar orasidan o'tkazib yuborish mumkin, shuning uchun markaz tushunchasi ishlamaydi va masala DP bilan (satr va uning teskarisining eng uzun umumiy subsequence'i) yechiladi. Birinchi va uchinchi variant substring va subsequence'ni adashtiradi, to'rtinchisi esa noto'g'ri: subsequence palindrom bo'lishi mumkin."
+    explain: "Manacher markaz atrofida ketma-ket belgilar mosligini kengaytiradi. Subsequence'da belgilar orasidan o'tkazib yuborish mumkin, shuning uchun markaz tushunchasi ishlamaydi va masala DP bilan (satr va uning teskarisining eng uzun umumiy subsequence'i) yechiladi. 'Ha' javoblari substring va subsequence'ni adashtiradi. Subsequence palindrom bo'la olmaydi degan fikr ham noto'g'ri."
 task:
   title: "Palindromik substring'lar soni"
   prompt: |

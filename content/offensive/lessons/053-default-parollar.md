@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ichki sinov paneli 198.51.100.40 da ochiq. Siz hujjatdagi standart parol bilan bir marta kirishingiz mumkinmi?"
     options:
-      - "Ha, har qanday ochiq panelda standart parolni sinash ruxsatsiz hisoblanmaydi"
-      - "Faqat panel egasi mijoz ekani tasdiqlangan va RoE autentifikatsiya sinovini qamrab olgan bo'lsa; keyin kirish dalilini yozib, panel ichida hech narsa o'zgartirmaysiz"
-      - "Yo'q, standart parolni hech qachon sinamaslik kerak"
-      - "Ha, agar keyin barcha sozlamalarni ko'rib chiqsangiz"
+      - "Ha: ochiq turgan panelga hujjatdagi standart parol bilan kirish ruxsatsiz hisoblanmaydi, chunki parol ommaviy"
+      - "Ha, faqat egasi mijozligi tasdiqlangan va RoE bunday sinovni qamrasa: dalil yozib, hech narsani o'zgartirmaysiz"
+      - "Yo'q: RoE autentifikatsiya sinovini qamrasa ham, standart parolni pentest davomida sinash taqiqlanadi"
+      - "Ha, keyin barcha sozlamalarni ko'rib chiqib, ta'sirni to'liq isbotlasangiz, buning uchun RoE shart emas"
     answer: 1
     explain: "Standart parol bilan kirish ham tizimga kirishdir va ruxsat talab qiladi. Ruxsat bo'lsa, bitta urinish va minimal dalil yetarli; ichida yurish scope va zarurat doirasidan tashqari."
   - q: "Ikki akkauntning NT hash qiymati bir xil. Bundan nima xulosa qilinadi?"
     options:
-      - "Ikkalasining paroli bir xil: NT hash tuzsiz, bir xil parol bir xil qiymat beradi"
-      - "Ikkala akkaunt bitta foydalanuvchiniki"
-      - "Hash funksiyasida to'qnashuv bor"
-      - "Parollar zaif, lekin har xil"
+      - "Parollari bir xil: NT hash tuzsiz"
+      - "Egasi bir xil: bitta foydalanuvchi"
+      - "Hash funksiyasida to'qnashuv bo'lgan"
+      - "Parollar zaif, lekin ular har xil"
     answer: 0
     explain: "Tuzsiz sxemada bir xil kirish bir xil chiqish beradi. Bu kimga tegishli ekanini yoki zaifligini isbotlamaydi, faqat tenglikni ko'rsatadi."
   - q: "Nima uchun AD dagi NT hash va panel dagi MD5 ni solishtirib takrorni topib bo'lmaydi?"
     options:
-      - "MD5 tuzli, NT hash tuzsiz"
-      - "AD hash'larini o'qib bo'lmaydi"
-      - "Takroriy parol faqat bitta tizim ichida mumkin"
-      - "Ikkalasi turli algoritm: bir xil parol turli qiymat beradi, takror faqat parol ma'lum bo'lganda yoki parol almashtirish paytida tekshiriladi"
+      - "MD5 panelda tuz bilan, NT hash esa AD da tuzsiz saqlanadi, farq faqat shu tuzda, xolos"
+      - "AD hash'larini audit paytida ham o'qib bo'lmaydi, shuning uchun solishtirishga qiymat yo'q"
+      - "Takroriy parol bitta tizim ichida ma'noga ega, ikki tizim orasida u xavf tug'dirmaydi"
+      - "Algoritmlar turli: bir parol turli qiymat beradi, takror parol ma'lum bo'lsa ko'rinadi"
     answer: 3
     explain: "Turli algoritm natijalari solishtirilmaydi. Takrorni password manager, yagona kirish (SSO) va yangi parol o'rnatishda blocklist bilan oldini olish osonroq."
   - q: "Barcha ish stansiyalarida mahalliy administrator paroli bir xil. Eng mos tavsiya qaysi?"
     options:
-      - "Parolni uzunroq qilib, hammasiga qayta yozish"
-      - "Mahalliy adminni nomini o'zgartirish"
-      - "Windows LAPS: har qurilmaga alohida, avtomatik almashtiriladigan parol, o'qish huquqi cheklangan"
-      - "Parolni jadvalda saqlash"
+      - "Parolni ancha uzunroq va murakkabroq qilib, hamma stansiyaga qayta yozish"
+      - "Mahalliy administrator akkaunti nomini barcha stansiyada o'zgartirish"
+      - "Windows LAPS: har qurilmaga alohida, avtomatik almashadigan, cheklangan parol"
+      - "Yagona parolni himoyalangan jadvalda saqlab, uni har chorakda yangilash"
     answer: 2
     explain: "Muammo uzunlikda emas, umumiylikda: bitta qurilma buzilsa, qolganlari ochiladi. LAPS har qurilmaga alohida parol beradi va kirishni boshqaradi."
   - q: "Standart parol topilgan panel bo'yicha hisobotda nima yozilishi KERAK EMAS?"
     options:
-      - "Panel manzili va versiyasi"
-      - "Kirilgan vaqt va manba"
-      - "Tuzatish va retest mezoni"
-      - "Ochiq matnli parol va panel ichidagi mijoz ma'lumotlari nusxasi"
+      - "Panel manzili, mahsulot nomi va versiyasi"
+      - "Kirilgan vaqt, manba manzili va akkaunt nomi"
+      - "Tuzatish tavsiyasi va retest o'tish mezoni"
+      - "Ochiq matnli parol va mijoz ma'lumotlari"
     answer: 3
     explain: "Dalil parolni yoki shaxsiy ma'lumotni ko'paytirmasligi kerak. Vendor hujjatida yozilgan standart qiymatga havola yetarli."
   - q: "Service akkaunt paroli 6 yildan beri o'zgarmagan va uch serverda ishlatiladi. Qaysi yo'l to'g'ri?"
     options:
-      - "gMSA'ga o'tish yoki vault'dan boshqariladigan uzun tasodifiy sir, har xizmatga alohida, egasi yozilgan"
-      - "Har 30 kunda odam qo'lda almashtirsin"
-      - "Akkauntni domain admin qilib, parolini yashirish"
-      - "O'zgartirmaslik, chunki xizmat to'xtaydi"
+      - "gMSA yoki vault boshqaradigan uzun tasodifiy sir, har xizmatga alohida va egasi bilan"
+      - "Mas'ul xodim parolni har 30 kunda qo'lda almashtirib, uch serverga o'zi yozib chiqsin"
+      - "Akkauntni domain admin qilib, parolini faqat ikki kishi biladigan qilib yashirish"
+      - "O'zgartirmaslik: xizmat to'xtashi mumkin, eski parol esa ishlashini allaqachon isbotlagan"
     answer: 0
     explain: "Xizmat paroli odam eslashi shart emas: avtomatik boshqaruv (gMSA yoki vault) eng kam xato. Imtiyozni oshirish xavfni kattalashtiradi."
 task:

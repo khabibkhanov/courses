@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Kommentga olingan kod (commented-out code) nega zararli?"
     options:
-      - "Chunki u fayl hajmini oshiradi"
-      - "Chunki u kompilyatsiyani buzadi"
-      - "Chunki u ESLint qoidasini buzadi"
-      - "Chunki o'quvchi uni muhim deb o'ylab o'chirishdan qo'rqadi, u tez eskiradi va git uni allaqachon saqlaydi"
+      - "Chunki u fayl hajmini va bundle'ni oshirib, ilovaning yuklanishini sekinlashtiradi"
+      - "Chunki u ichidagi eskirgan sintaksis tufayli kompilyatsiyani buzib qo'yishi mumkin"
+      - "Chunki u ESLint'ning standart qoidalarini buzadi va CI bosqichi qizil bo'lib qoladi"
+      - "Chunki uni o'chirishga qo'rqishadi, u eskirib boradi, git esa uni baribir saqlaydi"
     answer: 3
     explain: "Martin bu holatni alohida ta'kidlaydi: boshqalar kommentga olingan kodni o'chirishga jur'at etmaydi, chunki u biror sabab bilan qoldirilgan deb o'ylaydi. Natijada u to'planadi va atrofidagi kod o'zgargani sababli ishlamaydigan holga keladi. Versiya nazorati eski kodni allaqachon saqlaydi."
   - q: "Qaysi komment eng xavfli?"
     options:
-      - "`// hisoblagich`"
-      - "`/** @param id - id */`"
+      - "`// hisoblagich` - `let count = 0` e'lonining ustida turibdi"
+      - "`/** @param id - id */` - parametr nomini takrorlaydi xolos"
       - "`// Kesh 5 daqiqa saqlanadi` - lekin kodda TTL 3600 soniya"
-      - "`// ===== Helpers =====`"
+      - "`// ===== Helpers =====` - fayl ichida bo'lim ajratib turibdi"
     answer: 2
     explain: "Shovqin kommentlar vaqt yo'qotadi, lekin chalg'ituvchi komment noto'g'ri qarorga olib keladi. O'quvchi kommentga ishonib 5 daqiqalik eskirish bilan rejalashtiradi, haqiqatda esa ma'lumot 1 soat eskiradi."
   - q: "Fayl boshidagi o'zgarishlar jurnali (\"2023-01-05 Aziz: validatsiya qo'shildi...\") bilan nima qilish kerak?"
     options:
-      - "O'chirish: bu ma'lumot git log va blame'da aniqroq saqlanadi"
-      - "Yangi yozuvlar bilan to'ldirib borish"
-      - "Faylning oxiriga ko'chirish"
-      - "README'ga ko'chirish"
+      - "O'chirish: bu ma'lumot git log va git blame'da ancha aniqroq saqlanadi"
+      - "Saqlab, har o'zgarishda yangi sana va ism bilan to'ldirib borish"
+      - "Faylning oxiriga ko'chirish: tarix qoladi, o'qishga xalaqit bermaydi"
+      - "README'ga ko'chirish: loyiha tarixi bitta joyda ko'rinib turadi"
     answer: 0
     explain: "Jurnal kommentlari versiya nazorati tizimlari keng tarqalmagan davrdan qolgan. Git har bir qatorning muallifini, sanasini va sababini (commit xabari) avtomatik saqlaydi. Qo'lda yuritiladigan jurnal tezda to'liqsiz va noto'g'ri bo'lib qoladi."
   - q: "Jamoada \"har bir metodga JSDoc majburiy\" qoidasi bor. Natijada `/** Gets the user. @param id The id. @returns The user. */` kabi kommentlar ko'paydi. Eng yaxshi yechim?"
     options:
-      - "Qoidani saqlash, chunki hujjat har doim foydali"
-      - "Qoidani public API bilan cheklash va u yerda ham faqat nom va tipdan chiqmaydigan ma'lumotni talab qilish"
-      - "Barcha kommentlarni taqiqlash"
-      - "Kommentlarni AI bilan avtomatik yaratish"
+      - "Qoidani saqlash: har qanday hujjat, hatto takroriysi ham, yo'q hujjatdan foydaliroq"
+      - "Uni public API bilan cheklab, nom va tipda yo'q ma'lumotni talab qilish"
+      - "Barcha kommentlarni, jumladan public API JSDoc'larini ham butunlay taqiqlab qo'yish"
+      - "Qoidani saqlab, JSDoc'larni AI yordamida avtomatik yaratib chiqishni yo'lga qo'yish"
     answer: 1
     explain: "Majburiy kommentlar (mandated comments) Martin ro'yxatidagi yomon kommentlardan biri: ular hech narsa qo'shmaydi va eskiradi. Ammo public API hujjati qiymatli, shuning uchun to'liq taqiq ham xato. AI bilan yaratilgan takror kommentlar ham xuddi shu shovqin."
   - q: "`} // end for` kabi yopuvchi qavs kommenti nimaning belgisi?"
     options:
-      - "Yaxshi hujjatlashning"
-      - "Prettier sozlanmaganining"
-      - "Funksiya juda uzun yoki ichma-ich, uni qisqartirish kerakligining"
-      - "TypeScript xatosining"
+      - "Kod yaxshi hujjatlanganining: har bir blok chegarasi aniq ko'rsatilgan"
+      - "Prettier sozlanmaganining: qavslar fayl bo'ylab to'g'ri tekislanmay qolgan"
+      - "Funksiya juda uzun yoki ichma-ich: uni qisqartirish kerakligining"
+      - "TypeScript blok chegaralarini noto'g'ri aniqlayotganining belgisi"
     answer: 2
     explain: "Martin ta'kidlaydi: yopuvchi qavs kommentlari uzun, ichma-ich funksiyalarda paydo bo'ladi. Kichik funksiyalarda ular kerak emas. Komment emas, funksiyani qisqartirish yoki early return (25-dars) to'g'ri yechim."
   - q: "Code review'da kommentga olingan 30 qatorli blok ko'rdingiz, muallif \"keyin kerak bo'lishi mumkin\" deydi. Eng to'g'ri javob?"
     options:
-      - "Uni o'chirishni so'rash; kerak bo'lsa git'dan tiklanadi. Agar haqiqatan rejalashtirilgan bo'lsa, tiket va feature flag yaxshiroq"
-      - "Qoldirish, chunki muallif yaxshiroq biladi"
-      - "Uni boshqa faylga ko'chirish"
-      - "Uni `if (false)` ichiga o'rash"
+      - "O'chirishni so'rash: git'dan tiklasa bo'ladi; reja bo'lsa, tiket va feature flag yaxshiroq"
+      - "Qoldirish: muallif kodning kelajakda kerak bo'lish-bo'lmasligini boshqalardan yaxshi biladi"
+      - "Blokni `old-code.ts` degan alohida faylga ko'chirishni so'rash: asosiy fayl toza bo'ladi"
+      - "Blokni `if (false)` ichiga o'rashni so'rash: kod kompilyatsiyada tekshirilib turaveradi"
     answer: 0
     explain: "Git tarixi kodni saqlaydi. Agar kod haqiqatan kerak bo'lsa, u ishlaydigan holda feature flag orqasida bo'lishi kerak, aks holda tiket yetarli. `if (false)` esa kommentga olingan kodning yanada yomon shakli: u kompilyatsiya bo'ladi, lekin o'lik."
 task:

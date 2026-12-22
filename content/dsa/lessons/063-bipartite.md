@@ -22,26 +22,26 @@ quiz:
     explain: "Bipartite graf toq uzunlikdagi sikl saqlamaydi. 5 tugunli sikl toq (uzunlik 5), uni ranglashga urinsak: A=0, B=1, C=0, D=1, E=0, lekin E va A qo'shni va ikkalasi 0. 6 tugunli sikl juft, yo'l va yulduz esa daraxt, daraxt har doim bipartite."
   - q: "BFS bilan 2-ranglashda tugun u (rangi 0) ning qo'shnisi v ham rang 0 ekan. Bu nimani bildiradi?"
     options:
-      - "Graf albatta bipartite emas: u va v orasidagi qirra bilan BFS daraxtidagi yo'llar toq uzunlikdagi sikl hosil qiladi"
-      - "BFS xato bajarilgan"
-      - "v ni qayta bo'yash kerak"
-      - "Graf bog'lanmagan"
+      - "Graf bipartite emas: unda toq uzunlikdagi sikl mavjud"
+      - "BFS xato yozilgan: u qo'shnilarga bir xil rang bermaydi"
+      - "v ni 1 ga qayta bo'yash kerak, so'ng graf bipartite"
+      - "Graf bog'lanmagan: u va v boshqa-boshqa komponentda"
     answer: 0
     explain: "BFS'da rang tugunning daraxt chuqurligi juftligiga teng. u va v ning chuqurligi bir xil juftlikda, ularning umumiy ajdodigacha masofalari ham bir xil juftlikda, demak daraxt yo'llari va (u, v) qirrasi birgalikda toq uzunlikdagi sikl. Qayta bo'yash yordam bermaydi: rang u dan v ga majburiy qilib uzatilgan."
   - q: "Bipartite tekshiruvining vaqt murakkabligi qancha va nega?"
     options:
-      - "O(V^2), chunki har juft tugun tekshiriladi"
-      - "O(2^V), chunki ranglashlar sinab ko'riladi"
-      - "O(V * E), chunki har tugundan BFS"
-      - "O(V + E): har tugun va har qirra bir marta ko'riladi, rang majburiy uzatiladi, tanlov yo'q"
+      - "O(V^2): har bir tugun juftining ranglari alohida tekshirib chiqiladi"
+      - "O(2^V): tugunlarni ikki rangga bo'yashning hamma varianti sinab ko'riladi"
+      - "O(V * E): rang mos kelishi uchun har bir tugundan alohida BFS qilinadi"
+      - "O(V + E): rang majburiy uzatiladi, har tugun va qirra ko'riladi"
     answer: 3
     explain: "Sodda yechim 2^V ranglashni sinar edi. Kuzatish: bitta tugun rangi berilsa, bog'langan komponentdagi hammasining rangi majburiy aniqlanadi (qo'shni qarama-qarshi bo'ladi). Shuning uchun faqat tekshirish qoladi: BFS/DFS O(V + E). O(V * E) har tugundan alohida BFS'ga to'g'ri keladi, bunga hojat yo'q."
   - q: "Ranglash faqat 0-tugundan BFS bilan boshlansa va qolgan tugunlar uchun hech narsa qilinmasa, qaysi kirishda xato javob chiqadi?"
     options:
-      - "Bog'langan toq siklli graf"
-      - "Bog'lanmagan graf, unda toq sikl 0-tugun komponentidan tashqarida"
-      - "Daraxt"
-      - "Bo'sh graf (qirrasiz)"
+      - "Bog'langan va ichida toq uzunlikdagi sikli bor graf"
+      - "Toq sikli 0 turgan komponentdan tashqaridagi graf"
+      - "Ildizi 0 bo'lmagan, chuqur va shoxlangan daraxt"
+      - "Qirrasi umuman yo'q, tugunlardan iborat bo'sh graf"
     answer: 1
     explain: "BFS faqat 0-tugun komponentini ko'radi. Boshqa komponentdagi toq sikl e'tibordan chetda qoladi va 'bipartite' deb noto'g'ri javob chiqadi. Hamma tugun uchun, ranglanmaganlardan yangi BFS boshlash kerak. Bog'langan graf va daraxtda bitta BFS yetadi, qirrasiz grafda esa javob (bipartite) to'g'ri."
   - q: "n ta tugunli bipartite grafda c ta bog'langan komponent bor (izolyatsiyalangan tugun ham komponent). Nechta to'g'ri 2-ranglash bor (ranglar 0 va 1, qo'shnilar farqli)?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Har komponentda bitta tugun rangini tanlasak, qolgani majburiy. Komponentlar mustaqil, shuning uchun har birida 2 ta tanlov: 2^c. Bog'langan graf uchun c = 1 va javob 2. Izolyatsiyalangan tugun alohida komponent va u ham ikkita rang olishi mumkin."
   - q: "Bipartite graf (chap: ishchilar, o'ng: vazifalar). Kuhn algoritmida yangi ishchi uchun vazifa band bo'lsa nima qilinadi?"
     options:
-      - "Ishchi tashlab ketiladi"
-      - "Vazifa egasi (oldingi ishchi) boshqa bo'sh vazifaga ko'chirib ko'riladi (rekursiv); ko'chsa, vazifa yangi ishchiga beriladi - bu 'augmenting path'"
-      - "Vazifa egasidan tortib olinadi"
-      - "Hamma juftlashtirish nolidan qayta boshlanadi"
+      - "Ishchi tashlab ketiladi: band vazifa boshqa ko'rib chiqilmaydi"
+      - "Egasini boshqaga ko'chirib ko'riladi (augmenting path)"
+      - "Vazifa egasidan tortib olinadi va eski egasi vazifasiz qoladi"
+      - "Hamma juftlik bekor qilinib, juftlashtirish noldan boshlanadi"
     answer: 1
     explain: "Augmenting path: yangi ishchi -> band vazifa -> uning egasi -> egasi uchun boshqa vazifa -> ... bo'sh vazifagacha. Zanjir bo'ylab hammani siljitsak juftlashtirish kattaligi 1 ga oshadi, avvalgi juftlar saqlanib qoladi (faqat qayta taqsimlanadi). Tashlab ketish yoki tortib olish maksimal natijani kafolatlamaydi."
 task:

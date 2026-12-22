@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Yo'nalishsiz graf: 50 000 tugun, 200 000 qirra. Adjacency list'ning ichki ro'yxatlarida jami nechta yozuv saqlanadi (har bir qirra ikkala uchidan yozilgan)?"
     options:
-      - "200 000: har bir qirra bir marta saqlanadi"
-      - "400 000: har bir qirra ikkala uchining ro'yxatiga yoziladi (daraja yig'indisi 2E)"
-      - "2 500 000 000: 50 000 * 50 000"
-      - "250 000: qirralar va tugunlar yig'indisi"
+      - "200 000: har bir qirra ro'yxatlarda bir marta saqlanadi"
+      - "400 000: har bir qirra ikkala uchida yoziladi (2E)"
+      - "2 500 000 000: har juft tugun uchun bitta yozuv (V * V)"
+      - "250 000: har bir qirra va har bir tugunga bittadan (V + E)"
     answer: 1
-    explain: "Yo'nalishsiz qirra (u, v) ham u ning, ham v ning qo'shnilar ro'yxatiga kiradi, shuning uchun yozuvlar soni 2E = 400 000. Birinchi variant yo'nalishli graf uchun to'g'ri bo'lardi. Uchinchisi matritsa kataklari soni, to'rtinchisi esa V + E: bu massivning o'zi va qirralar sonini aralashtirib yuboradi."
+    explain: "Yo'nalishsiz qirra (u, v) ham u ning, ham v ning qo'shnilar ro'yxatiga kiradi, shuning uchun yozuvlar soni 2E = 400 000 (daraja yig'indisi). 200 000 javobi yo'nalishli graf uchun to'g'ri bo'lardi. 2 500 000 000 matritsa kataklari soni, 250 000 esa V + E: bu massivning o'zi va qirralar sonini aralashtirib yuboradi."
   - q: "Tugunlari 2000 ta, qirralari atigi 3000 ta graf adjacency matrix bilan saqlangan. Barcha tugunlarning qo'shnilarini bir marta aylanib chiqish (masalan BFS ichida) qancha ish talab qiladi?"
     options:
-      - "Theta(V + E) = 5000 qadam atrofida, chunki qirralar kam"
-      - "Theta(E), chunki matritsa faqat mavjud qirralarni ko'rsatadi"
-      - "Theta(V * log V)"
-      - "Theta(V^2) = 4 000 000 katak: har bir tugun uchun butun qatorni ko'rib chiqish kerak, qirra kam bo'lsa ham"
+      - "Theta(V + E), ya'ni 5000 qadam atrofida: qirralar kam"
+      - "Theta(E): matritsa faqat mavjud qirralarni ko'rsatib beradi"
+      - "Theta(V * log V): har qatordan qo'shnilar binary search bilan"
+      - "Theta(V^2) = 4 000 000: har tugun uchun butun qator ko'riladi"
     answer: 3
     explain: "Matritsada u ning qo'shnilarini topish uchun u qatoridagi V ta katakni tekshirish kerak, deg(u) qanchaligidan qat'i nazar. V ta tugun uchun V^2. Adjacency list'da esa faqat mavjud qo'shnilar ko'riladi: yig'indi 2E. Shuning uchun siyrak graflarda matritsa BFS/DFS ni sekinlashtiradi."
   - q: "Oddiy yo'nalishsiz grafda 6 ta tugunning darajalari 3, 3, 2, 2, 1 va noma'lum x. x uchun qaysi qiymat mumkin?"
     options:
-      - "3: darajalar yig'indisi juft (2E) bo'lishi shart, 11 + x juft bo'ladigan variant shu"
-      - "2: yig'indi 13 bo'ladi, bu mumkin"
-      - "4: eng ko'p ulanishi mumkin bo'lgan tugun"
-      - "0: izolyatsiyalangan tugun"
+      - "3: darajalar yig'indisi juft bo'lishi shart"
+      - "2: yig'indi 13 chiqsa ham bo'ladi"
+      - "4: eng katta darajadan yuqori bo'lsin"
+      - "0: tugun izolyatsiyalangan bo'la oladi"
     answer: 0
     explain: "Daraja yig'indisi 2E, ya'ni juft (qo'l siqish lemmasi). 3 + 3 + 2 + 2 + 1 = 11, demak x toq bo'lishi kerak. Variantlardan faqat 3 toq. x = 2, 4 yoki 0 bo'lsa yig'indi 13, 15 yoki 11 (toq) chiqadi va E = yig'indi / 2 butun son bo'lmay qoladi."
   - q: "Kirish: n = 6 va qirralar ro'yxati [[0,1],[1,2],[3,4]]. Dastur adjacency list'ni uzunligini edge list'dagi eng katta tugun raqami + 1 deb oladi. Nima xato bo'ladi?"
     options:
-      - "Hech narsa: tugun raqamlari baribir 0 dan 4 gacha"
-      - "Qirralar soni noto'g'ri sanaladi"
-      - "5-tugun (izolyatsiyalangan) graf'da yo'qdek bo'lib qoladi: tugunlar soni 5 chiqadi, komponentlar soni 1 ga kam"
-      - "Dastur adjacency list'ni qurolmaydi va to'xtaydi"
+      - "Hech narsa: tugun raqamlari baribir 0 dan 4 gacha, hammasi sig'adi"
+      - "Qirralar soni noto'g'ri sanaladi: 5-tugun sabab bittasi yo'qoladi"
+      - "5-tugun graf'da yo'qdek bo'lib qoladi: komponentlar 1 ga kam chiqadi"
+      - "Dastur adjacency list'ni qura olmaydi: `push` chaqiruvida TypeError chiqadi"
     answer: 2
-    explain: "Edge list izolyatsiyalangan tugunlarni saqlamaydi: ularda qirra yo'q. Tugunlar sonini alohida (n) berish kerak. Aks holda 5-tugun ham, undan keyingi tugunlar ham yo'qoladi va ularga murojaat massivdan tashqariga chiqadi yoki natija noto'g'ri bo'ladi. Qirralar soni esa o'zgarmaydi, shuning uchun ikkinchi variant ham noto'g'ri."
+    explain: "Edge list izolyatsiyalangan tugunlarni saqlamaydi: ularda qirra yo'q. Tugunlar sonini alohida (n) berish kerak. Aks holda 5-tugun (tugunlar soni 6 o'rniga 5) yo'qoladi va unga murojaat massivdan tashqariga chiqadi yoki natija noto'g'ri bo'ladi. Qirralar soni esa o'zgarmaydi: uchala qirra ham ro'yxatga yoziladi."
   - q: "Qaysi vaziyatda adjacency matrix adjacency list'dan yaxshiroq tanlov?"
     options:
-      - "Millionlab tugun, har birida o'nlab qo'shni"
-      - "V = 500, qirralar V^2 ga yaqin va 'u va v orasida qirra bormi?' so'rovi juda ko'p beriladi"
-      - "Tugunlar soni noma'lum va doim o'sib boradi"
-      - "Faqat qo'shnilarni aylanish kerak, qirra mavjudligi so'ralmaydi"
+      - "Millionlab tugun bor va har birining o'nlab qo'shnisi bor"
+      - "V = 500, E V^2 ga yaqin va 'qirra bormi?' so'rovi juda ko'p"
+      - "Tugunlar soni oldindan noma'lum va ish davomida doim o'sib boradi"
+      - "Faqat qo'shnilar aylanib chiqiladi, qirra bor-yo'qligi so'ralmaydi"
     answer: 1
     explain: "Zich grafda matritsa xotirasi (V^2) qirralar soniga teng tartibda, hasEdge esa O(1). Birinchi va to'rtinchi holat siyrak va aylanishga yo'naltirilgan, list yutadi. Uchinchi holatda matritsani o'stirish qimmat: har safar V^2 ni qayta qurish kerak."
   - q: "Yo'nalishsiz grafni adjacency list bilan to'ldiruvchi kod: for (const [u, v] of edges) { adj[u].push(v); adj[v].push(u); }. Kirishda [2, 2] qirra (o'ziga halqa) bor. Natija qanday?"
     options:
-      - "adj[2] da 2 bir marta paydo bo'ladi, daraja 1"
-      - "Kod xato beradi: o'ziga halqani push qilib bo'lmaydi"
-      - "adj[2] da 2 hech qachon yozilmaydi"
-      - "adj[2] da 2 ikki marta yoziladi: bu daraja ta'rifiga mos keladi (halqa ikkala uchini ham 2 ga qo'shadi, daraja 2 ga oshadi)"
+      - "adj[2] da 2 bir marta paydo bo'ladi: u = v bo'lsa ikkinchi push takrorlanmaydi"
+      - "Kod xato beradi: massivga o'z indeksining raqamini push qilib bo'lmaydi"
+      - "adj[2] da 2 umuman yozilmaydi: destructuring bir xil ikki qiymatni tashlaydi"
+      - "adj[2] da 2 ikki marta yoziladi: halqa darajaga 2 qo'shadi"
     answer: 3
     explain: "u = v bo'lganda ikkala push ham adj[2] ga tushadi, ro'yxatda 2 ikki marta bo'ladi. Yo'nalishsiz grafda halqa darajaga 2 qo'shadi, shuning uchun qo'l siqish lemmasi (yig'indi = 2E) saqlanadi. Agar masalada halqalar bo'lmasligi kafolatlanmasa, bu holatni ongli hal qiling: tashlab yuborish yoki bir marta saqlash ham mumkin, lekin tanlov dastur boshqa qismlari (daraja, komponent) bilan mos bo'lsin."
 task:

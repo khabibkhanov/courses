@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Mijoz buxgalteriya web ilovasini sinatmoqchi. Qaysi kombinatsiya eng mos?"
     options:
-      - "Faqat OSSTMM, chunki u barcha kanallarni qamraydi"
-      - "Faqat NIST 800-115, chunki u rasmiy davlat hujjati"
-      - "Umumiy jarayon uchun PTES yoki NIST 800-115, ilova sinovlari uchun WSTG toifalari"
-      - "Faqat WSTG, chunki pentest jarayoni kerak emas"
+      - "Faqat OSSTMM, chunki u barcha kanallarni qamraydi va ilova testlarini ham beradi"
+      - "Faqat NIST 800-115, chunki u rasmiy davlat hujjati va web ilova test-keyslarini to'liq sanaydi"
+      - "Jarayon uchun PTES yoki NIST 800-115, ilovaning o'z sinovlari uchun esa WSTG toifalari"
+      - "Faqat WSTG, chunki ilova sinovida ruxsat, scope va hisobot kabi jarayon bosqichlari kerak emas"
     answer: 2
     explain: "WSTG ilovada nimani sinashni batafsil beradi, lekin engagement jarayoni (ruxsat, scope, hisobot) PTES yoki NIST bilan to'ldiriladi. OSSTMM ham ishlaydi, lekin yakka o'zi ilova test-keyslari ro'yxati emas."
   - q: "NIST SP 800-115 ning pentest modelidagi discovery va attack bosqichlari orasidagi bog'lanish qanday?"
     options:
-      - "Chiziqli: discovery tugagach, unga qaytilmaydi"
-      - "Attack paytida yangi ma'lumot topilsa, qo'shimcha discovery qilinadi"
-      - "Attack discovery'dan oldin keladi"
-      - "Ular alohida shartnomalar"
+      - "Chiziqli: discovery tugagach, unga qaytilmaydi va attack yakunlanadi"
+      - "Attack paytida yangi ma'lumot chiqsa, yana discovery qilinadi"
+      - "Teskari: avval attack bajariladi, discovery uning natijasini tekshiradi"
+      - "Mustaqil: ikkalasi alohida shartnoma bo'yicha turli jamoalarga beriladi"
     answer: 1
     explain: "5.2.1-bo'limdagi rasmda attack'dan discovery'ga qaytuvchi yo'l bor: kirish yangi tizimlarni ko'rsatadi va razvedka takrorlanadi."
   - q: "OSSTMM bo'yicha nishon jamoasi test haqida (doira, kanal va vektorlar) oldindan xabardor qilinmaydigan va tahlilchi ham himoya haqida oldindan bilmaydigan tur qaysi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "OSSTMM da Blind da nishon audit tafsilotlarini oldindan biladi, Double Blind da esa bilmaydi. Tandem da ikkala tomon hammasini biladi; Reversal da tahlilchi biladi, nishon bilmaydi."
   - q: "Hisobotda WSTG'ning 19 ta input validation testidan 6 tasi bajarilgan va natija \"zaiflik topilmadi\" deb yozilgan. Muammo nimada?"
     options:
-      - "Muammo yo'q, topilmasa toza"
-      - "WSTG toifalari eskirgan"
-      - "Faqat kritik topilmalar yoziladi"
-      - "Qamrov ko'rsatilmagan: bajarilmagan testlar va sababi yozilmasa, mijoz hamma narsa sinalgan deb o'ylaydi"
+      - "Muammo yo'q: zaiflik topilmagan bo'lsa, ilova toza deb yozish to'g'ri"
+      - "WSTG toifalari eskirgan, shuning uchun 19 ta testni sanash noto'g'ri"
+      - "Ortiqcha yozilgan: hisobotda faqat kritik topilmalar ko'rsatilishi kerak"
+      - "Qamrov ko'rsatilmagan: bajarilmagan testlar va sababi yozilmagan"
     answer: 3
     explain: "\"Topilmadi\" faqat bajarilgan testlarga tegishli. Sinalmagan bandlar va sababi (scope, vaqt, muhit) alohida yoziladi."
   - q: "OSSTMM dagi 4PP ga qaysi to'rtlik kiradi?"
     options:
-      - "Planning, discovery, attack, reporting"
+      - "Planning, discovery, exploitation, reporting"
       - "Induction, inquest, interaction, intervention"
-      - "Recon, exploit, persist, exfiltrate"
-      - "Scope, scan, report, retest"
+      - "Reconnaissance, exploitation, persistence, exfiltration"
+      - "Preparation, identification, reporting, retesting"
     answer: 1
-    explain: "Four Point Process: Induction (muhit qonuniyatlari), Inquest (nishon chiqaradigan izlarni o'rganish), Interaction (javob chaqiradigan o'zaro ta'sir), Intervention (resurslarni o'zgartirib chegaralarni topish). Birinchi variant NIST pentest bosqichlari."
+    explain: "Four Point Process: Induction (muhit qonuniyatlari), Inquest (nishon chiqaradigan izlarni o'rganish), Interaction (javob chaqiradigan o'zaro ta'sir), Intervention (resurslarni o'zgartirib chegaralarni topish). Planning, discovery, attack va reporting esa NIST pentest bosqichlari."
   - q: "Metodologiyaga amal qilingani nimani kafolatlaydi?"
     options:
-      - "Barcha zaifliklar topilganini"
-      - "Mijoz xavfsiz ekanini"
-      - "Ishning takrorlanadigan, izchil va hujjatlanadigan bo'lishiga yordam beradi, lekin topilmalar to'liqligini kafolatlamaydi"
-      - "Qonuniy ruxsatni"
+      - "Barcha zaifliklar topilganini va qamrovdan tashqarida hech narsa qolmaganini"
+      - "Mijoz tizimi xavfsiz ekanini va keyingi sinovgacha ham shunday qolishini"
+      - "Ish izchil va takrorlanadigan bo'lishini, lekin topilmalar to'liqligini emas"
+      - "Sinov uchun qonuniy ruxsat bor deb hisoblanishini va scope to'g'riligini"
     answer: 2
     explain: "NIST 800-115 ta'kidlagan foyda izchillik va tuzilish; u to'liqlik ham, ruxsat ham bermaydi."
 task:

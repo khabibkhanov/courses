@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Dependency Rule aynan nimani cheklaydi?"
     options:
-      - "Ichki doiradagi kod tashqi doirada e'lon qilingan hech narsani nomlamasligi kerak: source code bog'liqliklari faqat ichkariga yo'naladi"
-      - "Runtime'da chaqiruvlar faqat tashqaridan ichkariga borishi kerak"
-      - "Har bir doira faqat o'zidan bitta pastdagi doirani chaqira oladi"
-      - "Ma'lumotlar bazasi faqat use case qatlamidan chaqirilishi kerak"
+      - "Ichki doira tashqi doirada e'lon qilingan hech narsani nomlamasligi kerak"
+      - "Runtime'dagi chaqiruvlar faqat tashqi doiradan ichki doiraga qarab borishi kerak"
+      - "Har bir doira faqat o'zidan bitta ichkaridagi doiraga bog'liq bo'lishi mumkin"
+      - "Ma'lumotlar bazasini faqat use case doirasidagi kodning o'zi chaqirishi kerak"
     answer: 0
     explain: "Qoida source code bog'liqliklari haqida. Boshqaruv oqimi (control flow) tashqariga ham borishi mumkin: use case presenter'ni chaqiradi. Qatlam o'tkazib yuborish yoki baza qayerdan chaqirilishi qoidaning o'zi emas, undan kelib chiqadigan oqibatlar."
   - q: "Use case natijani presenter'ga uzatishi kerak, lekin presenter tashqi doirada. Dependency Rule'ni buzmaslik uchun nima qilinadi?"
     options:
-      - "Use case presenter klassini to'g'ridan-to'g'ri import qiladi, chunki bu faqat bitta import"
-      - "Presenter use case doirasiga ko'chiriladi"
-      - "Use case o'z doirasida output port interfeysini e'lon qiladi, presenter esa uni implement qiladi"
-      - "Natija global event bus orqali yuboriladi, shunda hech kim hech kimga bog'liq emas"
+      - "Use case presenter klassini to'g'ridan-to'g'ri import qiladi, bu bitta import xolos"
+      - "Presenter use case doirasiga ko'chirilib, formatlash biznes mantig'iga qo'shiladi"
+      - "Use case output port interfeysini e'lon qiladi, presenter esa uni implement qiladi"
+      - "Natija global event bus orqali yuboriladi, shunda bog'liqlik butunlay yo'qoladi"
     answer: 2
     explain: "Bu Dependency Inversion: interfeys ichki doirada, implementatsiya tashqarida. Control flow tashqariga ketadi, source dependency esa ichkariga qaraydi. Global event bus bog'liqlikni yo'qotmaydi, faqat yashiradi."
   - q: "Repository metodi Prisma'ning generatsiya qilingan `Vehicle` tipini qaytaradi va use case uni to'g'ridan-to'g'ri ishlatadi. Bu nimaning buzilishi?"
     options:
-      - "Hech narsaning, chunki tip faqat compile vaqtida mavjud"
-      - "Chegaradan baza qatori shaklidagi ma'lumot o'tdi: ichki doira endi ORM sxemasiga source code darajasida bog'liq"
-      - "Faqat nomlash qoidasining"
-      - "Single Responsibility'ning, chunki repository ikki ish qiladi"
+      - "Hech narsaning, chunki tip faqat compile vaqtida mavjud bo'lib, bog'liqlik yaratmaydi"
+      - "Chegaradan baza qatori shaklidagi ma'lumot o'tdi: ichki doira ORM sxemasiga bog'lanib qoldi"
+      - "Faqat nomlash qoidasining: tipni `VehicleEntity` deb qayta export qilish muammoni yopadi"
+      - "Single Responsibility'ning: repository ham so'rov yuboradi, ham natija tipini belgilaydi"
     answer: 1
     explain: "Type import ham source code bog'liqligi. Prisma sxemasi o'zgarsa, use case qayta kompilyatsiya qilinadi va ehtimol o'zgaradi. Postda aynan baza qatorlarini chegaradan o'tkazmaslik aytiladi."
   - q: "Quyidagilardan qaysi biri Clean Architecture'da \"detail\" hisoblanadi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Martin baza, web va framework'larni detail deb ataydi: ular biznes qoidalarini yetkazish mexanizmi. Narx, biriktirish va qaytarish qoidalari esa policy, ular ichki doiraga tegishli."
   - q: "Kichik CRUD admin panelda har bir jadval uchun Entity, UseCase, InputPort, OutputPort, Presenter, Gateway va Mapper yaratilgan. Eng to'g'ri baho qaysi?"
     options:
-      - "To'g'ri, Clean Architecture har doim to'liq qo'llanishi kerak"
-      - "Biznes qoidasi deyarli yo'q joyda chegara narxi foydadan oshib ketgan; kamroq qatlam bilan ham dependency yo'nalishini saqlash mumkin"
-      - "Faqat Presenter ortiqcha, qolgani zarur"
-      - "Muammo yo'q, faqat fayllar soni ko'p"
+      - "To'g'ri: Clean Architecture loyiha hajmidan qat'i nazar har doim to'liq qo'llanadi"
+      - "Chegara narxi foydadan oshgan: kamroq qatlam ham dependency yo'nalishini saqlaydi"
+      - "Faqat Presenter va Mapper ortiqcha, qolgan qatlamlar har qanday CRUD uchun zarur"
+      - "Muammo yo'q: fayllar ko'p bo'lishi kelajakdagi har qanday o'zgarishni arzonlashtiradi"
     answer: 1
     explain: "Doiralar sxematik, ularning soni qat'iy emas. Himoya qilinadigan policy bo'lmasa, har bir chegara faqat xarajat. Muhim narsa - yo'nalish, qatlamlar soni emas (90-dars)."
   - q: "Nima uchun Martin `main` komponentini \"eng iflos\" joy deb biladi va bu yaxshi narsa?"
     options:
-      - "Chunki u barcha konkret klasslarni yaratib, bir-biriga ulaydi; shu iflos ish bir joyga yig'ilsa, qolgan kod toza qoladi"
-      - "Chunki unda testlar yozilmaydi"
-      - "Chunki u faqat dev muhitida ishlaydi"
-      - "Chunki unda biznes qoidalari jamlangan"
+      - "Chunki konkret klasslarni yaratib ulash shu yerga yig'ilib, qolgani toza qoladi"
+      - "Chunki unda test yozilmaydi, shu sababli qolgan qismlarni test qilish yetarli bo'ladi"
+      - "Chunki u faqat dev muhitida ishlaydi va production kodiga hech qanday ta'sir qilmaydi"
+      - "Chunki biznes qoidalari shu yerda jamlanib, ichki doiralar undan ularni so'rab oladi"
     answer: 0
     explain: "Main - eng tashqi plugin: konfiguratsiyani o'qiydi, adapterlarni yaratadi va ichki qismga uzatadi. NestJS'da bu vazifani asosan DI konteyner va modul konfiguratsiyasi bajaradi."
 task:

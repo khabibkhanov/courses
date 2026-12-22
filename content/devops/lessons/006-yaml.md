@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "GitHub Actions matrix'ida `python-version: [3.9, 3.10]` yozilgan. Ikkinchi job'da Python 3.1 so'ralyapti. Nega va qanday tuzatiladi?"
     options:
-      - "Actions ikki xonali minor'ni qabul qilmaydi, `3.10.0` yozish shart"
-      - "YAML ro'yxat elementlarini kesib tashlaydi"
-      - "`3.10` qo'shtirnoqsiz o'qilganda son (float) bo'ladi va nol tashlab yuboriladi: 3.1. Versiyalar satr bo'lishi uchun qo'shtirnoq kerak: `\"3.10\"`"
-      - "Python 3.10 hali mavjud emas"
+      - "Actions `3.10` ko'rinishini qabul qilmaydi, patch bilan `3.10.0` deb yozish shart"
+      - "YAML flow ro'yxatida oxirgi belgi kesilib ketadi, elementlarni alohida qatorga yozish kerak"
+      - "`3.10` qo'shtirnoqsiz son (float) bo'lib `3.1`ga aylanadi: `\"3.10\"` deb yozish kerak"
+      - "Matrix Python 3.10'ni topolmasa, 3.1 ga tushadi: `setup-python` versiyasini yangilash kerak"
     answer: 2
     explain: "Ko'rinishi songa o'xshagan har qiymat son deb o'qiladi: `3.10` va `3.1` bir xil float. Laboratoriyadagi `22.10` -> `22.1` va `3.10` -> `3.1` shu tuzoq. Versiya, kod, telefon raqami kabi ma'nosi satr bo'lgan qiymatlarni doim qo'shtirnoqqa oling."
   - q: "`kubectl apply -f` ConfigMap'ni `cannot unmarshal bool into Go struct field ConfigMap.data of type string` xatosi bilan rad etdi. Manifestda `COUNTRY: NO` yozilgan. Nima qilish kerak?"
     options:
-      - "Qiymatni qo'shtirnoqqa olish: `COUNTRY: \"NO\"`. ConfigMap `data` qiymatlari satr bo'lishi shart, qo'shtirnoqsiz `NO` bu parserda bool bo'ladi"
-      - "ConfigMap o'rniga Secret ishlatish"
-      - "`kubectl`ni yangilash, bu uning xatosi"
-      - "Kalit nomini kichik harfga o'zgartirish"
+      - "Qiymatni qo'shtirnoqqa olish: `COUNTRY: \"NO\"`"
+      - "ConfigMap o'rniga Secret'ning `data` maydoniga `NO` yozish"
+      - "`kubectl`ni yangilash: bu eski parser'ning xatosi"
+      - "Kalit nomini kichik harfga o'zgartirish: `country: NO`"
     answer: 0
     explain: "Real chiqishda `NO`, `yes`, `on` bool deb o'qildi, `8080`, `0755`, `1e3` son deb o'qildi va `data` ga (map[string]string) joylashmadi. `1:30` va `2026-12-16` satr bo'lib qoldi. Hamma ConfigMap qiymatlarini qo'shtirnoqqa olish eng ishonchli."
   - q: "Deployment'da `spec.replica: 3` (to'g'ri nom `replicas`) yozilgan. `kubectl apply --dry-run=server` va `--validate=false` natijalari qanday va nega bu muhim?"
     options:
-      - "Ikkalasi ham muvaffaqiyatli, chunki YAML tuzilishi to'g'ri"
-      - "Ikkalasi ham xato beradi"
-      - "Birinchisi muvaffaqiyatli, ikkinchisi xato"
-      - "Birinchisi `unknown field \"spec.replica\"` xatosini beradi, ikkinchisi (validatsiyasiz) maydonni jim tashlab, Deployment'ni default 1 replika bilan yaratadi; shuning uchun strict validation CI'da yoqilgan bo'lishi kerak"
+      - "Ikkalasi ham muvaffaqiyatli: YAML tuzilishi to'g'ri, noma'lum maydon server'da e'tiborsiz qoladi"
+      - "Ikkalasi ham `unknown field` xatosini beradi: sxemani API server baribir qat'iy tekshiradi"
+      - "Birinchisi o'tib ketadi, ikkinchisi xato beradi: validatsiyasiz server maydonni taniy olmaydi"
+      - "Birinchisi noma'lum maydonni rad etadi, ikkinchisi uni jim tashlab, 1 replika bilan yaratadi"
     answer: 3
     explain: "YAML sintaksis jihatdan to'g'ri, xato sxema darajasida. Real kubectl 1.37 strict field validation bilan noma'lum maydonni rad etdi, `--validate=false` esa uni e'tiborsiz qoldirib yaratdi. Shu sabab validatsiyani o'chirmang, manifestlarni CI'da `--dry-run=server` yoki kubeconform bilan tekshiring."
   - q: "Manifestda `replicas: 2` va keyin `replicas: 5` takroriy kalit yozilgan. Real kubectl 1.37 va PyYAML buni qabul qildi, npm `yaml` va laboratoriya xato berdi. Qanday xulosa to'g'ri?"
     options:
-      - "Takroriy kalit YAML'da ruxsat etilgan, oxirgisi yutadi"
-      - "Spetsifikatsiya kalitlar yagona bo'lishini talab qiladi, lekin parserlar buni turlicha bajaradi: ba'zilari jim oxirgisini oladi. Takroriy kalitni CI'dagi lint (yoki qat'iy parser) bilan ushlash kerak, aks holda birinchi qiymat jimgina yo'qoladi"
-      - "Faqat Kubernetes takroriy kalitlarni taqiqlaydi"
-      - "Takroriy kalit hech qachon muammo emas, chunki qiymatlar birlashtiriladi"
+      - "Takroriy kalit YAML spetsifikatsiyasida ruxsat etilgan va oxirgi qiymat yutishi kafolatlangan"
+      - "Spetsifikatsiya kalit yagonaligini talab qiladi, lekin ba'zi parserlar jim o'tadi: lint kerak"
+      - "Takroriy kalitni Kubernetes API taqiqlaydi, boshqa tizimlarda u to'g'ri YAML hisoblanadi"
+      - "Takroriy kalit zararsiz: parserlar ikkala qiymatni birlashtiradi va hech biri yo'qolmaydi"
     answer: 1
     explain: "YAML 1.2 mapping kalitlari yagona bo'lishini talab qiladi, lekin jim oxirgisini qabul qiladigan parser (PyYAML, kubectl) xatoni yashiradi: ikki kishi birlashtirgan config'da bittasining qiymati yo'qoladi. Lint (`yamllint` key-duplicates) yoki xato beradigan parser shuni ushlaydi."
   - q: "Fayl `spec:\\n\\treplicas: 3` ko'rinishida (ikkinchi qator tab bilan boshlanadi) va parser xato beradi. Nega?"
     options:
-      - "YAML'da indentatsiya faqat bo'shliq (space) bilan; tab ruxsat etilmagan. Muharrirni bo'shliqqa sozlang (`.editorconfig`)"
-      - "Tab ikki bo'shliqqa teng, parser xatosi tasodif"
-      - "`replicas` kalit emas, shuning uchun"
-      - "Fayl `---` bilan boshlanishi kerak"
+      - "YAML'da indentatsiya bo'shliq bilan qilinadi, tab belgisi ruxsat etilmagan"
+      - "Parser tab'ni 8 bo'shliq deb sanaydi va `replicas` juda chuqur darajaga tushib qoladi"
+      - "Tab `replicas` kalitining nomiga qo'shilib, u noma'lum maydonga aylanadi"
+      - "Fayl `---` bilan boshlanmagani uchun parser indentatsiyani aniqlay olmaydi"
     answer: 0
     explain: "YAML spetsifikatsiyasi (6.1) indentatsiyada tab'ni taqiqlaydi. Laboratoriya va PyYAML ikkalasi ham tab'ni rad etdi (qator raqami bilan). `.editorconfig` va CI lint tab'ni muharrir darajasida ushlaydi."
   - q: "Ingest servisi config'ida `logLevel: verbose` yozilgan, ruxsat etilgan qiymatlar `debug|info|warn|error`. YAML sintaksis jihatdan to'g'ri. Buni qaysi qatlam ushlaydi?"
     options:
-      - "YAML parser, chunki `verbose` noma'lum so'z"
-      - "`kubectl apply`, chunki u hamma YAML'ni tekshiradi"
-      - "Sxema tekshiruvi (JSON Schema `enum`): parser faqat sintaksisni biladi, ilova config'ining ma'nosi sxemada tavsiflanadi va CI'da tekshiriladi"
-      - "Hech qaysi qatlam, faqat ishga tushganda ilovaning o'zi"
+      - "YAML parser: `verbose` qo'shtirnoqsiz yozilgan noma'lum so'z bo'lib, rad etiladi"
+      - "`kubectl apply`: u repository'dagi ilova config fayllarining qiymatlarini ham tekshiradi"
+      - "Sxema tekshiruvi (JSON Schema `enum`), u CI'da config faylga qarshi ishga tushiriladi"
+      - "Hech qaysi qatlam: xato production'da ilova ishga tushganda log orqali bilinadi"
     answer: 2
     explain: "Parser `verbose`ni oddiy satr deb qabul qiladi. kubectl esa ilova config faylini umuman bilmaydi (u Kubernetes obyektlarini tekshiradi). ajv bilan real tekshiruvda `.logLevel should be equal to one of the allowed values` chiqdi. Ilovaning o'zi ham ishga tushganda tekshirishi mumkin (2-dars), lekin sxema xatoni PR'da ushlaydi."
   - q: "CI workflow'ida `run:` ostida uch qatorli shell skripti yozilishi kerak. Qaysi yozuv uchta buyruqni alohida bajaradi?"
     options:
-      - "`run: >` va keyingi qatorlar: qatorlar bir qatorga birlashadi"
-      - "`run: \"npm ci npm test\"`"
-      - "Har buyruq orasida vergul qo'yib bitta qator"
-      - "`run: |` va keyingi chekinilgan qatorlar: literal block, qator uzilishlari saqlanadi"
+      - "`run: >` va keyingi chekinilgan qatorlar: folded block qatorlarni alohida saqlaydi"
+      - "`run: \"npm ci npm test\"`: shell bo'shliqlar bo'yicha buyruqlarni ajratadi"
+      - "`run: npm ci, npm test`: vergul shell'da buyruqlar orasidagi ajratuvchi"
+      - "`run: |` va keyingi chekinilgan qatorlar: literal block, uzilishlar saqlanadi"
     answer: 3
     explain: "`|` (literal) qator uzilishlarini saqlaydi, shuning uchun har buyruq alohida qatorda qoladi (laboratoriyada `\"set -e\\nnpm ci\\nnpm test\\n\"`). `>` (folded) qatorlarni bo'shliq bilan birlashtiradi: uchta buyruq bitta uzun buyruqqa aylanadi."
 task:

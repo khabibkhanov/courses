@@ -10,10 +10,10 @@
     {
       "q": "Servis 10 000 QPS da sog'lom, 11 000 QPS da yiqildi. Yuklama 9 000 QPS ga tushdi, lekin servis tiklanmadi. Bunga nima sabab?",
       "options": [
-        "Monitoring xatosi",
-        "Gisterezis: crash bo'lgan serverlar qaytganda kam sonli sog'lom serverlar butun yuklamani olib yana yiqiladi",
-        "9 000 QPS hali ham capacity dan ko'p",
-        "Retry'lar faqat 11 000 QPS da ishlaydi"
+        "Monitoring eskirgan ma'lumot ko'rsatyapti, aslida servis allaqachon tiklangan",
+        "Gisterezis: qaytgan oz sonli serverlar yuklama ostida yana yiqiladi",
+        "9 000 QPS hamon capacity'dan yuqori: asl sig'im 9 000 QPS dan past bo'lgan",
+        "Retry'lar 11 000 QPS dagi so'rovlarni saqlab, serverda muzlatib qo'ygan"
       ],
       "answer": 1,
       "why": "Yiqitgan yuklama va tiklash uchun kerakli yuklama bir xil emas. Barqarorlashish uchun yuklamani ancha pastga tushirish kerak bo'lishi mumkin."
@@ -21,10 +21,10 @@
     {
       "q": "Metastable failure maqolasiga ko'ra uzilishning asosiy sababi sifatida nima tuzatilishi kerak?",
       "options": [
-        "Trigger (masalan, deploy)",
-        "Sustaining effect, ya'ni tizimni yomon holatda ushlab turuvchi teskari aloqa",
-        "Monitoring tizimi",
-        "Eng sekin server"
+        "Trigger, ya'ni deploy kabi boshlang'ich turtki",
+        "Sustaining effect: yomon holatda ushlovchi feedback",
+        "Uzilishni kech sezgan monitoring tizimi",
+        "Klasterdagi eng sekin ishlayotgan server"
       ],
       "answer": 1,
       "why": "Bir xil teskari aloqaga ko'p xil trigger olib kelishi mumkin. Teskari aloqani buzish kelajakdagi barcha trigger'lardan himoya qiladi."
@@ -32,10 +32,10 @@
     {
       "q": "Kubernetes liveness probe har safar PostgreSQL ga SELECT 1 yuboradi. Baza 2 daqiqaga o'chsa nima bo'ladi?",
       "options": [
-        "Hech narsa, probe faqat ma'lumot uchun",
-        "Barcha pod'lar restart bo'ladi, baza qaytganda ular cold start da bo'ladi va bu tiklanishni sekinlashtiradi",
-        "Faqat trafik to'xtaydi, restart yo'q",
-        "Kubernetes avtomatik yangi baza yaratadi"
+        "Hech narsa: liveness natijasi faqat ma'lumot uchun yozib boriladi",
+        "Pod'lar restart bo'ladi, cold start tiklanishni sekinlatadi",
+        "Pod'lar faqat trafikdan chiqariladi, lekin restart qilinmaydi",
+        "Kubernetes bazani nosog'lom deb topib, uni o'zi qayta yaratadi"
       ],
       "answer": 1,
       "why": "Liveness muvaffaqiyatsizligi restart ga olib keladi. Downstream tekshiruvi readiness da (yoki umuman yo'q) bo'lishi kerak."
@@ -43,10 +43,10 @@
     {
       "q": "Graceful degradation va AWS tanqid qilgan fallback ning asosiy farqi nima?",
       "options": [
-        "Farq yo'q",
-        "Degradation kamroq ish qiladi va yuklamani kamaytiradi; xavfli fallback bir xil natijani boshqa, kamdan-kam ishlaydigan yo'l bilan oladi va yuklamani oshirishi mumkin",
-        "Fallback har doim tezroq",
-        "Degradation faqat frontend da ishlaydi"
+        "Farqi yo'q: ikkalasi ham xato paytida bir xil zaxira yo'lni bildiradi",
+        "Degradation kam ish qiladi, fallback yuklamani oshira oladi",
+        "Fallback xavfsizroq: zaxira yo'l doim sinalgan va asosiysidan tezroq",
+        "Degradation faqat frontend'da, fallback esa faqat backend'da ishlaydi"
       ],
       "answer": 1,
       "why": "Masalan, tavsiyalar blokini yashirish - degradation; cache o'chganda bazaga to'g'ridan-to'g'ri borish - xavfli fallback."
@@ -54,10 +54,10 @@
     {
       "q": "Cascade paytida Google SRE tavsiyasiga ko'ra trafikni keskin tashlagandan keyin qanday qilish kerak?",
       "options": [
-        "Barcha trafikni darhol qaytarish",
-        "Avval asl sababni tuzatib, keyin trafikni bosqichma-bosqich oshirish",
-        "Trafikni hech qachon qaytarmaslik",
-        "Faqat serverlarni restart qilish"
+        "Serverlar ko'tarilishi bilan barcha trafikni darhol to'liq qaytarish",
+        "Avval asl sababni tuzatib, trafikni bosqichma-bosqich oshirish",
+        "Trafikni tiklamay, cascade takrorlanmasligi uchun uni yopiq qoldirish",
+        "Barcha serverlarni bir vaqtda restart qilib, trafikni birdan ochish"
       ],
       "answer": 1,
       "why": "Sababsiz va birdan qaytarilgan trafik cascade ni qaytaradi. Facebook 2021 da ham tiklash bosqichma-bosqich qilingan."
@@ -65,10 +65,10 @@
     {
       "q": "AWS 2021 yil 7 dekabr hodisasida tirbandlikni nima ushlab turgan?",
       "options": [
-        "Disk nosozligi",
-        "Client'larning retry qilishi va to'g'ri backoff qilmasligi",
-        "DDoS hujumi",
-        "Noto'g'ri DNS yozuvi"
+        "Storage serverlaridagi ommaviy disk nosozligi",
+        "Client retry'lari, backoff yetarsizligi",
+        "Tashqaridan uyushtirilgan yirik DDoS hujumi",
+        "Ichki servisdagi noto'g'ri DNS yozuvi"
       ],
       "answer": 1,
       "why": "Trigger - avtomatik capacity kengaytirish; sustaining effect - xato va kechikishga javoban retry. AWS backoff dagi yashirin muammoni tuzatishni e'lon qilgan."
@@ -76,10 +76,10 @@
     {
       "q": "Mahsulot sahifasidagi tavsiyalar servisi ishlamay qoldi. Qaysi yondashuv uni soft dependency ga aylantiradi?",
       "options": [
-        "Tavsiyalar servisi tiklanguncha sahifani 503 bilan qaytarish",
-        "Qisqa timeout, xato bo'lsa blokni yashirish yoki cache dagi eski tavsiyalarni ko'rsatish",
-        "Tavsiyalar chaqiruviga 10 ta retry qo'shish",
-        "Timeout ni 60 s ga oshirish"
+        "Tavsiyalar servisi tiklanguncha butun sahifaga 503 qaytarish",
+        "Qisqa timeout, xatoda blokni yashirish yoki cache",
+        "Sahifa so'rovida tavsiyalar chaqiruviga 10 ta retry qo'shish",
+        "Tavsiyalar chaqiruvining timeout'ini 60 s gacha oshirish"
       ],
       "answer": 1,
       "why": "Soft dependency usiz ham javob foydali bo'ladi. Timeout va degradation uni serial availability formulasidan chiqaradi."
@@ -87,10 +87,10 @@
     {
       "q": "Fleet tizimida Kafka consumer lag 8 daqiqaga yetdi. Alert servisi minglab 'mashina signal bermayapti' ogohlantirishlarini yuborishni boshladi. Bu nima?",
       "options": [
-        "To'g'ri ishlayotgan monitoring",
-        "Tizim o'z ichki kechikishini tashqi nosozlik deb talqin qilishi, qo'shimcha yuklama yaratadigan teskari aloqa",
-        "Trekerlardagi haqiqiy nosozlik",
-        "Kafka bug i"
+        "Monitoring to'g'ri ishlayapti: minglab mashina haqiqatan ham jim bo'lib qolgan",
+        "Ichki lag tashqi nosozlik deb o'qilib, ortiqcha yuklama yaratadigan feedback",
+        "Trekerlar proshivkasidagi nosozlik tufayli signal yuborish to'xtab qolgan",
+        "Kafka offset'larni yo'qotib, xabarlarni o'chirgani uchun signallar yo'qolgan"
       ],
       "answer": 1,
       "why": "Lag paytida bunday ogohlantirishlar o'chirilishi kerak: ular soxta va SMS provayder hamda dispetcherlarga keraksiz yuklama qo'shadi."
@@ -98,10 +98,10 @@
     {
       "q": "Load balancer barcha backend'larni bir vaqtda nosog'lom deb topdi. Fail-open xatti-harakat nima qiladi va nima uchun?",
       "options": [
-        "Trafikni to'liq to'xtatadi, chunki xavfsizroq",
-        "Trafikni baribir barcha backend'larga yuboradi, chunki hammasi birdan o'lganidan ko'ra health check ning o'zi xato ishlayotgani ehtimolroq",
-        "Trafikni boshqa regionga yo'naltiradi",
-        "Backend'larni restart qiladi"
+        "Trafikni to'liq to'xtatadi, chunki nosog'lom backend'ga yubormaslik xavfsizroq",
+        "Baribir hammasiga yuboradi: health check'ning o'zi xato bo'lishi ehtimolroq",
+        "Trafikni avtomatik boshqa regionga o'tkazadi, chunki bu region butunlay o'lgan",
+        "Barcha backend'larni restart qiladi, chunki ular bir vaqtda osilib qolgan"
       ],
       "answer": 1,
       "why": "Fail-open noto'g'ri health check tufayli to'liq uzilishning oldini oladi."

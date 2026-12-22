@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`var x any = \"gps\"` berilgan. Quyidagilardan qaysi biri to'g'ri?"
     options:
-      - "`n := x.(int)` nol qiymat qaytaradi, panic bermaydi"
-      - "`n, ok := x.(int)` panic beradi, chunki tip mos emas"
-      - "`n := x.(int)` panic beradi (`interface conversion: interface {} is string, not int`), `n, ok := x.(int)` esa `0, false` qaytaradi"
-      - "Ikkala shakl ham kompilyatsiya xatosi beradi, chunki `any` dan `int`ga o'tib bo'lmaydi"
+      - "`x.(int)` nol qiymat qaytaradi va panic bermaydi, `ok` shakli ham shunday"
+      - "`n, ok := x.(int)` ham panic beradi, chunki tip mos kelmaydi"
+      - "`x.(int)` panic beradi, `n, ok := x.(int)` esa `0, false` qaytaradi"
+      - "Ikkalasi ham kompilyatsiya xatosi: `any` dan `int` ga o'tilmaydi"
     answer: 2
     explain: "Spetsifikatsiya: assertion bajarilmasa va comma-ok shakli ishlatilmasa, run-time panic; comma-ok shaklda panic yo'q, `v` T ning nol qiymati, `ok` false. Kompilyatsiya xatosi faqat T interface'ning type set'iga kira olmaydigan bo'lsa chiqadi, `any` uchun har qanday T mumkin."
   - q: "`switch v := x.(type) { case int, int64: ... }` (x - `any`). Shu case ichida `v` ning statik tipi nima?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Spetsifikatsiya: aynan bitta tip ko'rsatilgan case'da o'zgaruvchi shu tipga ega, aks holda (ko'p tip yoki default) o'zgaruvchi guard ifodasining tipiga ega. Shuning uchun ko'p tipli case'da `v` hamon `any` va `int` operatsiyalarini bajarib bo'lmaydi."
   - q: "`type Event interface{ isEvent() }`, `func (*Offline) isEvent() {}`. `var e Event = &Offline{}; switch e.(type) { case Offline: }` nima beradi?"
     options:
-      - "Run-time'da `case Offline` hech qachon tanlanmaydi, lekin kompilyatsiya bo'ladi"
-      - "`case Offline` tanlanadi, chunki Go pointerni avtomatik ochadi"
-      - "Run-time panic"
-      - "Kompilyatsiya xatosi: `impossible type switch case`, chunki `Offline` qiymat tipi `Event`ni implement qilmaydi (metod pointer receiver'li)"
+      - "Kompilyatsiya bo'ladi, ammo `case Offline` run-time'da tanlanmaydi"
+      - "`case Offline` tanlanadi, chunki Go pointerni avtomatik dereference qiladi"
+      - "Run-time panic: pointer qiymatni `Offline` ga o'girib bo'lmaydi"
+      - "Kompilyatsiya xatosi: `Offline` qiymat tipi `Event` ni implement qilmaydi"
     answer: 3
     explain: "Type switch'dagi har bir non-interface tip guard ifodasi tipini implement qilishi shart. `Offline` qiymatining method set'ida `isEvent` yo'q, kompilyator 'impossible type switch case' xatosini beradi. Kerakli case `*Offline`."
   - q: "Kutubxona `Event` interface'ini unexported `isEvent()` metodi bilan e'lon qildi. Tashqi paket `Custom` tipi uchun `func (Custom) isEvent() {}` yozdi. Nima bo'ladi?"
     options:
-      - "Ishlaydi: metod nomi bir xil bo'lsa yetarli"
-      - "Kompilyatsiya xatosi: `Custom does not implement event.Event (unexported method isEvent)`; unexported metod boshqa paketdagi metod bilan mos kelmaydi"
-      - "Run-time panic type assertion paytida"
-      - "Ishlaydi, lekin faqat `go vet` ogohlantiradi"
+      - "Ishlaydi: interface uchun metod nomi va imzosi bir xil bo'lsa kifoya, paket muhim emas"
+      - "`Custom` `Event` ni implement qilmaydi: `Event` deb berilsa, kompilyatsiya xatosi"
+      - "Metodning o'zi kompilyatsiya bo'lmaydi: unexported nomni boshqa paketda yozish taqiqlangan"
+      - "Ishlaydi, faqat `go vet` unexported metodni boshqa paketda yozish haqida ogohlantiradi"
     answer: 1
     explain: "Unexported metod nomi paketga bog'langan, boshqa paketdagi bir xil yozilgan nom boshqa nom hisoblanadi. Shu sababli interface 'yopiq' bo'ladi: uni faqat e'lon qilingan paket ichidagi tiplar implement qila oladi. Bu yopiq bo'lgan tiplar to'plamini (sum type'ga o'xshash) kuzatish imkonini beradi."
   - q: "`var e Event` (nil interface) bo'yicha `switch e.(type)` da faqat `case fmt.Stringer` va `default` shoxlari bor. Nil `e` qaysi shoxga tushadi?"
     options:
-      - "`case fmt.Stringer`, chunki nil har qanday interface'ga mos"
-      - "Run-time panic, chunki nil'ni type switch'ga berib bo'lmaydi"
-      - "`default`, chunki nil interface hech qaysi tipli case'ga mos kelmaydi"
-      - "Hech qaysi shoxga, switch o'tkazib yuboriladi"
+      - "`case fmt.Stringer`: nil har qanday interface'ga mos keladi"
+      - "Run-time panic: nil qiymatni type switch'ga berib bo'lmaydi"
+      - "`default`: nil interface hech qaysi tipli case'ga mos kelmaydi"
+      - "Hech qaysi shoxga: nil bo'lsa butun switch o'tkazib yuboriladi"
     answer: 2
     explain: "Spetsifikatsiya: `nil` case guard nil interface bo'lganda tanlanadi. `case nil` yo'q bo'lsa va boshqa case'larga tip mos kelmasa, `default` ishlaydi. `nil` shoxini aniq yozish ma'qul."
   - q: "`json.Unmarshal` natijasidagi `map[string]any` da `\"fuel\": 54` bor. `m[\"fuel\"].(int)` nima qaytaradi?"
     options:
-      - "`54, true`"
-      - "`0, false`: JSON raqamlari `any`ga `float64` sifatida joylanadi"
-      - "`54, false`"
-      - "Panic: `int` bo'lmagan tipga assertion mumkin emas"
+      - "`54, true`: butun son `int` bo'ladi"
+      - "`ok` bilan `0, false`: tip `float64`"
+      - "`54, false`: qiymat bor, tip boshqa"
+      - "Kompilyatsiya xatosi: tip mos emas"
     answer: 1
     explain: "`encoding/json` hujjati: JSON raqami `any`ga `float64` bo'lib dekodlanadi. Dynamic tip `float64`, shuning uchun `.(int)` comma-ok shaklda `0, false` beradi; yagona shaklda esa panic bo'lardi."
 task:

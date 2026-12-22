@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`exec(`tar -czf out.tgz clips/${name}`)` kodida `name = \"a.mp4; id\"`. Nima uchun ikkinchi buyruq bajariladi?"
     options:
-      - "`tar` o'zi `;` ni tushunadi"
-      - "Node.js `;` ni ikkita chaqiruvga ajratadi"
-      - "`exec` buyruq matnini shell'ga beradi va shell `;` ni buyruq ajratkichi sifatida o'qiydi"
-      - "`name` juda uzun"
+      - "`tar` `;` ni ko'rib, keyingi qismni o'zi ishga tushiradi"
+      - "Node.js satrni `;` bo'yicha bo'lib, ikkita jarayon ochadi"
+      - "`exec` satrni shell'ga beradi, shell esa `;` ni ajratkich deb o'qiydi"
+      - "Uzun `name` buferdan oshib, ortiqchasi buyruq bo'lib qoladi"
     answer: 2
     explain: "`exec` shell (masalan, /bin/sh) orqali ishlaydi; shell butun satrni tahlil qiladi va `;`, `&&`, `|`, `$()` kabi belgilarni sintaksis deb biladi. `tar` va Node bu belgilarni ko'rmaydi."
   - q: "`execFile(\"tar\", [\"-czf\", \"out.tgz\", name])` ga o'tilganda `name = \"a.mp4; id\"` bilan nima bo'ladi?"
     options:
-      - "Shell bo'lmagani uchun `;` oddiy belgi: `tar` bitta argument olib, shu nomli fayl topilmasligi haqida xato beradi"
-      - "Hujum baribir ishlaydi"
-      - "Node xato tashlaydi"
-      - "`tar` `;` dan keyingi qismni buyruq sifatida bajaradi"
+      - "`;` oddiy belgi: `tar` shunday nomli faylni topolmay xato beradi"
+      - "Hujum baribir ishlaydi: `execFile` ham buyruqni shell'ga beradi"
+      - "Node argumentdagi `;` ni ko'rib, jarayonni ochmay xato tashlaydi"
+      - "`tar` `;` dan keyingi qismni alohida buyruq qilib bajaradi"
     answer: 0
     explain: "`execFile` shell ishga tushirmaydi: argumentlar massivi to'g'ridan-to'g'ri jarayonga uzatiladi. `;` shell sintaksisi, `tar` uchun esa fayl nomidagi oddiy belgi."
   - q: "`execFile(\"grep\", [\"-c\", term, \"log.txt\"])`, `term = \"--file=/etc/hosts\"`. Shell yo'q. Nega bu hali ham muammo?"
     options:
-      - "Muammo yo'q: shell yo'q"
-      - "`grep` `-` bilan boshlanuvchi argumentni qiymat emas, opsiya deb o'qiydi (argument injection)"
-      - "`grep` hech narsani o'qimaydi"
-      - "Faqat Windows'da muammo"
+      - "Muammo yo'q: shell ishlatilmagani uchun `term` shunchaki qidiriladi"
+      - "`grep` `-` bilan boshlangan argumentni opsiya deb o'qiydi"
+      - "`grep` bunday qiymatda ishlamay, bo'sh natija bilan jimgina tugaydi"
+      - "Muammo Windows'da chiqadi: u argumentlarni bitta satrga yig'adi"
     answer: 1
     explain: "Argument injection: kiritish shell sintaksisini emas, dasturning o'z opsiyalar sintaksisini boshqaradi. Yopish: opsiyani aniq qiymat bilan berish (`-e term`), `--` terminatori yoki `-` bilan boshlanadigan qiymatlarni rad etish."
   - q: "`exec(cmd)` o'rniga `spawn(cmd, args, { shell: true })` yozildi. Xavfsizlik uchun nimani anglatadi?"
     options:
-      - "Xavfsizroq: spawn ishlatilgan"
-      - "Xavfsizroq: args massivi bor"
-      - "Faqat Linux'da xavfli"
-      - "`shell: true` shell'ni qaytaradi: massiv shell qatoriga birlashtiriladi va injection yana mumkin"
+      - "Xavfsizroq: `spawn` `exec` dan farqli, shell'ni chetlab o'tadi"
+      - "Xavfsizroq: `args` massivi har argumentni avtomatik escape qiladi"
+      - "Xavf Linux'da paydo bo'ladi, Windows'da massiv himoya qiladi"
+      - "`shell: true` shell'ni qaytaradi: injection yana mumkin"
     answer: 3
     explain: "`shell: true` bilan spawn ham shell orqali ishlaydi. Massiv ko'rinishi yolg'on xavfsizlik hissini beradi: bu holda argumentlar shell qatoriga yig'iladi. Xavfsiz shakl `shell: false` (default)."
   - q: "Fayl nomi sifatida `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$` allow-list ishlatiladi va natija `execFile` ga uzatiladi. Qaysi hujum yopilmaydi?"
     options:
-      - "`;` va `|` bilan buyruq qo'shish"
-      - "`-x` kabi opsiya sifatida o'qilish"
-      - "Boshqa foydalanuvchining fayli nomini berish (`b-secret.mp4`): ruxsat tekshiruvi hal qilinmagan"
-      - "Bo'sh joy bilan argument ajratish"
+      - "`;` yoki `|` yordamida ikkinchi shell buyrug'ini qo'shib yuborish"
+      - "`-x` kabi nom berib, uni dasturga opsiya sifatida o'qittirish"
+      - "Boshqa foydalanuvchining fayl nomini berish (`b-secret.mp4`)"
+      - "Nomga bo'sh joy qo'yib, uni ikkita alohida argumentga ajratish"
     answer: 2
     explain: "Regex shell belgilari va `-` bilan boshlanishni yopadi, lekin nom boshqa tenant faylini ko'rsatsa, bu authorization (63-70-darslar) va fayl yo'li (27-dars) masalasi."
   - q: "Quyidagilardan qaysi biri command injection'ga eng ishonchli yechim?"
     options:
-      - "Buyruq satridagi `;` va `&` belgilarini o'chirish"
-      - "Kerakli ishni shell chaqirmaydigan kutubxona yoki API bilan bajarish; imkon bo'lmasa `execFile` + massiv + allow-list"
-      - "Faqat kichik harflarga o'tkazish"
-      - "Buyruqni `try/catch` ichiga olish"
+      - "Buyruq satridagi `;`, `&` va `|` belgilarini o'chirib tashlash"
+      - "Shell'siz API; bo'lmasa `execFile`, massiv va allow-list"
+      - "Kirishni kichik harfga o'tkazib, keyin `exec` qatoriga qo'shish"
+      - "Buyruqni `try/catch` ichiga olib, xatosini logga yozib borish"
     answer: 1
     explain: "Eng yaxshi yo'l - tashqi jarayonni umuman chaqirmaslik. Chaqirish kerak bo'lsa, shell'siz massiv bilan va kirishni toraytirib. Belgi o'chirish to'liq ro'yxatni talab qiladi (shell'da juda ko'p ajratkichlar bor), try/catch esa mexanizmga ta'sir qilmaydi."
 task:

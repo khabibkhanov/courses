@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Yangi ulangan noutbuk DHCPDISCOVER yuboradi. Uning IP manzili hali yo'q. Paket qanday manzillar bilan chiqadi va nega?"
     options:
-      - "Manba 0.0.0.0, manzil 255.255.255.255 (broadcast): client serverning manzilini ham, o'zining manzilini ham bilmaydi"
-      - "Manba 169.254.0.1, manzil DNS serverning manzili"
-      - "Manba MAC manzildan hosil qilingan IP, manzil default gateway"
-      - "Paket IP'siz, faqat Ethernet frame sifatida yuboriladi, chunki DHCP link qatlamida ishlaydi"
+      - "Manba 0.0.0.0, manzil 255.255.255.255: client o'z va server manzilini hali bilmaydi"
+      - "Manba 169.254.0.1, manzil DNS server: client avval link-local manzil olib oladi"
+      - "Manba MAC'dan hosil qilingan IP, manzil gateway: router so'rovni serverga beradi"
+      - "Paket IP'siz, oddiy Ethernet frame: DHCP to'liq link qatlamida ishlaydigan protokol"
     answer: 0
     explain: "DHCP UDP ustida (client 68, server 67) va oddiy IP paket. Manba 0.0.0.0, chunki manzil hali yo'q, manzil 255.255.255.255, chunki serverni bilmaydi. Gateway va DNS ham shu javobdan keyin ma'lum bo'ladi. 169.254.x.x (18-dars) DHCP muvaffaqiyatsiz bo'lgandagina paydo bo'ladi."
   - q: "OFFER dump'ida `flags = 0x8000` va `ciaddr = 0.0.0.0`, `yiaddr = 10.25.0.100`. Server javobni nega unicast qila olmayapti va yiaddr ni qayerdan o'qish kerak?"
     options:
-      - "Server unicast qila oladi, flags ahamiyatsiz; yiaddr ni option 50 dan o'qiladi"
-      - "Client BROADCAST bayrog'ini qo'ygan: manzili yo'qligi sabab unicast IP paketni qabul qila olmaydi, shuning uchun server 255.255.255.255 ga yuboradi; taklif qilinayotgan manzil `yiaddr` maydonida"
-      - "0x8000 shifrlangan xabar degani; yiaddr ni faqat DNS orqali olish mumkin"
-      - "Server manzilni `ciaddr` ga yozadi, yiaddr faqat NAK'da ishlatiladi"
+      - "Server unicast qila oladi, flags ahamiyatsiz; manzil option 50 ichidan o'qiladi"
+      - "Client BROADCAST bayrog'ini qo'ygan; taklif qilingan manzil `yiaddr` maydonida"
+      - "0x8000 xabar shifrlanganini bildiradi; `yiaddr` qiymatini DNS orqali olish kerak"
+      - "Server relay ortida ekanini 0x8000 bildiradi; taklif manzili `ciaddr` maydonida"
     answer: 1
     explain: "`flags` maydonining chap biti BROADCAST bayrog'i. Server taklif qilayotgan manzil `yiaddr` (your address) maydonida; `ciaddr` faqat client o'zida manzil bor paytda (RENEW, REBIND) to'ldiriladi. Option 50 (requested IP) esa clientning REQUEST xabarida bo'ladi."
   - q: "Lease 8 soat, T1 va T2 default qiymatlarda. Client RENEWING holatiga qachon o'tadi va REQUEST'ni qayerga yuboradi?"
     options:
-      - "2 soatda; broadcast bilan, istalgan serverga"
-      - "7 soatda; faqat birinchi manzilga unicast"
-      - "4 soatda, ya'ni 0.5 * lease; manzilni bergan serverga unicast, ciaddr to'ldirilgan"
-      - "Lease tugagach; yangidan DISCOVER yuboradi"
+      - "2 soatda; broadcast bilan, tarmoqdagi javob bera oladigan istalgan serverga"
+      - "7 soatda; lease bergan serverga unicast, `ciaddr` maydoni to'ldirilgan holda"
+      - "4 soatda; lease bergan serverga unicast, `ciaddr` maydoni to'ldirilgan holda"
+      - "8 soatda, lease tugagach; broadcast bilan yangidan DISCOVER xabarini yuboradi"
     answer: 2
     explain: "T1 = 0.5 * lease: RENEWING'da REQUEST serverga unicast, ciaddr joriy manzil, server identifier option'i yo'q. T2 = 0.875 * lease (7 soat): javob kelmasa REBINDING, broadcast REQUEST, istalgan server javob bera oladi. Lease tugashini kutib INIT'ga tushish hamma ulanishni uzib qo'yadi."
   - q: "Mehmon Wi-Fi'da 200 manzilli pool, lease 8 soat. Tushlik vaqtida yangi qurilmalar IP ola olmayapti, garchi hozir ofisda 40 ta qurilma bor. Eng arzon to'g'ri tuzatish?"
     options:
-      - "Poolni /23 ga kengaytirish yagona yechim: lease uzunligi ta'sir qilmaydi"
+      - "Poolni /23 ga kengaytirish: lease uzunligi pool bandligiga deyarli ta'sir qilmaydi"
       - "DHCP serverni qayta ishga tushirish: ketgan qurilmalarning lease'lari shunda o'chadi"
-      - "Pool o'lchamini 40 ga qisqartirish"
-      - "Lease'ni 30 daqiqaga tushirish: ketgan qurilma RELEASE yubormaydi, uning manzili lease tugaguncha band, qisqa lease bandlikni kamaytiradi"
+      - "Pool'ni 40 manzilga qisqartirish: server bo'sh manzillarni tezroq qayta taqsimlaydi"
+      - "Lease'ni 30 daqiqaga tushirish: ketganlarning manzili tezroq bo'shaydi"
     answer: 3
     explain: "Pool bandligi lease uzunligi va kelish tezligiga bog'liq (Little qonuni). Laboratoriya modelida bir xil yuklamada 8 soatlik lease 200 manzilni to'ldirdi (368 rad), 30 daqiqalik esa cho'qqisi 40 bo'ldi. Poolni kengaytirish ishlaydi, lekin sabab lease'da. Qayta ishga tushirish odatda lease bazasini saqlaydi. Pool'ni qisqartirish muammoni kuchaytiradi."
   - q: "Client REBINDING holatida. Qaysi xabar to'g'ri?"
     options:
-      - "Original serverga unicast REQUEST, server identifier bilan"
-      - "255.255.255.255 ga broadcast REQUEST: `ciaddr` joriy manzil, server identifier option'i yo'q; original server javob bermagani uchun boshqa server ham javob berishi mumkin"
-      - "DHCPDISCOVER, chunki REBINDING INIT bilan bir xil"
-      - "DHCPRELEASE, so'ng yangi manzil so'rash"
+      - "Lease bergan serverga unicast REQUEST, server identifier option'i bilan"
+      - "Broadcast REQUEST: `ciaddr` to'ldirilgan, server identifier yo'q"
+      - "Broadcast DHCPDISCOVER, chunki REBINDING holati INIT bilan bir xil ishlaydi"
+      - "Avval DHCPRELEASE, so'ng broadcast REQUEST bilan yangi manzil so'raladi"
     answer: 1
     explain: "RENEWING (T1) unicast va faqat original server bilan, REBINDING (T2) esa original server bilan aloqa tiklanmaganda broadcast: shu tarmoqdagi istalgan server lease'ni uzaytira oladi. RELEASE manzilni qaytarish uchun, DISCOVER esa lease tugagandan keyin."
   - q: "Ofis tarmog'iga kimdir uy routerini ulab qo'ydi, uning DHCP serveri yoqilgan. Bir qancha noutbuk 192.168.1.x manzil va noto'g'ri gateway oldi. Nega bu mumkin va nima himoya qiladi?"
     options:
-      - "DHCP client OFFER'larning birinchisini qabul qiladi va serverni autentifikatsiya qilmaydi; switch'dagi DHCP snooping server portlarini (trusted) cheklaydi"
-      - "DHCP faqat xabar imzosi to'g'ri bo'lsa ishlaydi, shuning uchun bu mumkin emas"
-      - "Client barcha OFFER'lardan eng kichik manzilni tanlaydi, shuning uchun ofis serveri doim yutadi"
-      - "Bu faqat DHCPv6'da mumkin"
+      - "Client birinchi kelgan OFFER'ni serverni tekshirmay qabul qiladi; himoya: switch'da DHCP snooping"
+      - "DHCP faqat imzolangan OFFER'ni qabul qiladi, demak ofis serveri kaliti o'g'irlangan; himoya: kalitni almashtirish"
+      - "Client OFFER'lardan eng kichik manzillisini tanlaydi; himoya: ofis pool'ini kichik manzillarga surish"
+      - "Bu DHCP emas, ARP muammosi: gateway'ni ARP javobi almashtiradi; himoya: switch'da port security"
     answer: 0
     explain: "DHCPv4'da server autentifikatsiyasi yo'q: client odatda birinchi (yoki o'zi tanlagan) OFFER bilan davom etadi. Himoya tarmoq qurilmasida: DHCP snooping faqat ishonchli portlardan kelgan OFFER/ACK'ni o'tkazadi. Yolg'on server gateway va DNS'ni almashtirib trafikni o'ziga burishi mumkin."
 task:

@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Bitta IP:443 da api.example.com va static.example.com ishlaydi. Server qaysi sertifikatni yuborishni TLS qaysi bosqichida va nimaga qarab hal qiladi?"
     options:
-      - "HTTP so'rovdagi Host header'iga qarab, chunki sertifikat HTTP javobi bilan birga yuboriladi"
-      - "ClientHello ichidagi server_name extension'iga qarab: u handshake boshida, sertifikatdan oldin keladi"
-      - "Mijozning IP manziliga qarab, chunki har mijozga alohida sertifikat tayinlanadi"
-      - "ServerHello'dan keyin mijoz alohida so'rov yuborib sertifikat nomini aytadi"
+      - "HTTP so'rovdagi Host header'iga qarab: sertifikat birinchi javob bilan yuboriladi"
+      - "ClientHello'dagi server_name (SNI) ga qarab, sertifikat yuborilishidan oldinroq"
+      - "Mijozning IP manziliga qarab: har manzilga oldindan bitta sertifikat tayinlanadi"
+      - "Handshake tugagach, mijoz shifrlangan alohida so'rovda aytgan domen nomiga qarab"
     answer: 1
     explain: "Sertifikat HTTP'dan oldin, handshake paytida yuboriladi, shuning uchun Host header hali yo'q. Nom ClientHello'dagi SNI'da keladi va server shu bo'yicha sertifikat tanlaydi. IP manzil ikkala domen uchun bir xil, qo'shimcha so'rov esa handshake'ni uzaytirgan bo'lardi."
   - q: "openssl s_client -connect 127.0.0.1:18801 -servername other.example.org chiqishida 'Verification: OK' va sertifikat CN = api.example.com ko'rindi. Bu nimani anglatadi?"
     options:
-      - "Server standart (birinchi) sertifikatni berdi, s_client esa ism mosligini default tekshirmaydi: tekshirish uchun -verify_hostname kerak"
-      - "Server other.example.org uchun sertifikat topdi va u api.example.com bilan bir xil ekan"
-      - "SNI noto'g'ri bo'lsa, TLS ulanishi har doim uziladi, demak chiqish soxta"
-      - "s_client SNI'ni e'tiborsiz qoldirdi va hostname'ni 127.0.0.1 deb oldi"
+      - "Server default sertifikatni bergan, s_client esa ism mosligini tekshirmagan"
+      - "Server other.example.org uchun alohida, CN'i api.example.com sertifikat topgan"
+      - "Ulanish aslida uzilgan: noto'g'ri SNI'da TLS doim uziladi, chiqish esa eski kesh"
+      - "s_client -servername ni e'tiborsiz qoldirib, 127.0.0.1 ni sertifikatda tekshirgan"
     answer: 0
     explain: "Nom tanilmasa server ulanishni davom ettirib default sertifikatni berishi mumkin (RFC 6066 buni ruxsat etadi). openssl s_client sertifikat zanjirini tekshiradi, lekin hostname mosligini faqat -verify_hostname bilan tekshiradi; brauzer va HTTP klientlar esa har doim tekshiradi."
   - q: "Mijoz ALPN'da faqat h2 yubordi, server esa faqat http/1.1 biladi. Nima bo'ladi?"
@@ -38,34 +38,34 @@ quiz:
     explain: "Server faqat mijoz taklif qilgan ro'yxatdan tanlay oladi. Kesishma bo'sh bo'lsa RFC 7301 fatal no_application_protocol(120) alert'ini talab qiladi (darsdagi s_client chiqishida 'SSL alert number 120'). Mijoz o'zi ro'yxatda yo'q protokolga o'tmaydi, qayta urinish esa ilova qatlamining ishi."
   - q: "Provayder tarmog'ida passiv kuzatuvchi TLS 1.3 trafigini ko'ryapti. ECH bo'lmasa u ClientHello'dan nimani ko'ra oladi va ECH nimani yashiradi?"
     options:
-      - "Faqat IP manzilni; SNI TLS 1.3 da doim shifrlangan"
-      - "SNI, ALPN ro'yxati va boshqa extension'larni ochiq; ECH ichki ClientHello'ni (haqiqiy SNI, ALPN) shifrlaydi, tashqarida public_name qoladi"
-      - "HTTP so'rov yo'lini (path); ECH uni yashiradi"
-      - "Sertifikatning private key'ini; ECH uni himoyalaydi"
+      - "Faqat IP manzilni ko'radi; SNI TLS 1.3 da shifrlangan, ECH esa IP ni yashiradi"
+      - "SNI va ALPN ochiq ko'rinadi; ECH haqiqiy SNI turgan ichki ClientHello'ni butunlay shifrlaydi"
+      - "HTTP so'rov yo'li (path) va header'larini ko'radi; ECH aynan ularni yashiradi"
+      - "Server sertifikatini ochiq ko'radi; ECH sertifikatni HPKE bilan shifrlab yashiradi"
     answer: 1
     explain: "TLS 1.3 sertifikatni shifrlaydi, lekin ClientHello hali hech qanday kalit bo'lmaganida yuboriladi va ochiq. ECH ichki ClientHello'ni HPKE bilan shifrlaydi; tashqi ClientHello'da faqat client-facing server'ning public_name'i va ECH payload'i ko'rinadi. Destination IP manzil va trafik hajmi baribir ko'rinadi."
   - q: "Nega ALPN alohida HTTP-darajadagi 'Upgrade' emas, ClientHello ichida taklif qilinadi?"
     options:
-      - "Chunki Upgrade header TLS 1.3 da taqiqlangan"
-      - "Chunki ALPN shifrlashni tezlashtiradi"
-      - "Protokol tanlovi handshake ichida, qo'shimcha round-trip'siz hal bo'ladi va server protokolga qarab sertifikat yoki sozlama tanlay oladi"
-      - "Chunki ClientHello'da joy ko'p, HTTP header'larda kam"
+      - "Chunki `Upgrade` header'i TLS 1.3 ustidagi har qanday HTTP versiyasida taqiqlangan"
+      - "Chunki ALPN ro'yxati keyingi trafik uchun tezroq cipher suite tanlashga imkon beradi"
+      - "Protokol handshake ichida, qo'shimcha round-trip sarflamasdan darhol hal bo'ladi"
+      - "Chunki ClientHello shifrlanadi va protokol tanlovi kuzatuvchidan yashirin qoladi"
     answer: 2
     explain: "RFC 7301 protokol ro'yxati va tanlovi mavjud ClientHello va ServerHello (TLS 1.3 da EncryptedExtensions) ichida ketishini, ya'ni round-trip qo'shilmasligini asosiy sabab qiladi. Boshqa variantlar ALPN maqsadiga aloqasiz."
   - q: "Darsdagi sintetik ECH misolida tashqi ClientHello'da SNI = front.example.net, ichki ClientHello'da esa api.example.com. Server ECH'ni qabul qilsa, handshake'da sertifikat qaysi nom uchun bo'ladi?"
     options:
-      - "front.example.net uchun, chunki tashqi SNI ustun"
-      - "api.example.com uchun: backend server ichki ClientHello'ni ochadi va shu nom bo'yicha sertifikat tanlaydi"
-      - "Ikkala nom uchun alohida ikki sertifikat yuboriladi"
-      - "Sertifikat yuborilmaydi, ECH sertifikatni almashtiradi"
+      - "front.example.net uchun: sertifikat doim tashqi, ochiq ko'rinadigan SNI'ga qaraydi"
+      - "api.example.com uchun: backend server ichki ClientHello bo'yicha davom etadi"
+      - "Ikkala nom uchun: server ketma-ket ikkita sertifikat zanjirini yuboradi"
+      - "Sertifikat yuborilmaydi: ECH kaliti serverning shaxsini o'zi isbotlab beradi"
     answer: 1
     explain: "Qabul qilingan ECH'da handshake ichki ClientHello bo'yicha davom etadi, shuning uchun sertifikat haqiqiy nom (api.example.com) uchun. public_name faqat ECH rad etilganda ishlatiladi: server tashqi hello bilan javob beradi va public_name uchun sertifikat ko'rsatib, retry_configs yuborishi mumkin."
   - q: "Production'da ingress'dagi sertifikat noto'g'ri chiqyapti: curl https://api.example.com to'g'ri, lekin IP bo'yicha curl -k https://192.0.2.10/ boshqa (default) sertifikat beryapti. Sabab nima?"
     options:
-      - "Ingress buzilgan, ikkala holatda bir xil bo'lishi kerak"
-      - "IP bo'yicha ulanishda SNI yuborilmaydi (IP literal SNI'da taqiqlangan), shuning uchun server default sertifikatni beradi"
-      - "-k bayrog'i sertifikatni almashtiradi"
-      - "curl IP uchun TLS 1.2 ga tushadi va u boshqa sertifikatdan foydalanadi"
+      - "Ingress nosoz: nom bilan ham, IP bilan ham bir xil sertifikat qaytishi shart edi"
+      - "IP bo'yicha ulanishda SNI yuborilmaydi, shunda server default sertifikatni beradi"
+      - "-k bayrog'i mijozning SNI'sini almashtiradi va boshqa sertifikatni so'ratadi"
+      - "curl IP manzil uchun TLS 1.2 ga tushadi, unda server default sertifikat ishlatadi"
     answer: 1
     explain: "RFC 6066 SNI'da literal IP manzilni taqiqlaydi: IP bilan ulanganda server nomni bilmaydi va default virtual host'ni beradi. Tekshirish uchun IP bilan ulanib ham nom berish kerak: curl --resolve api.example.com:443:192.0.2.10 yoki s_client -servername. Bu nosozlik emas, SNI'ning ishlash qoidasi."
 task:

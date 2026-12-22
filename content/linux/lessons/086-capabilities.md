@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Konteyner ichida `id -u` 0 chiqadi, lekin `chown` va `mount` `Operation not permitted` beradi. Eng ehtimolli sabab?"
     options:
-      - "Konteynerda root UID'i aslida 0 emas"
-      - "Fayl tizimi faqat o'qish uchun ochilgan, boshqa sabab bo'lishi mumkin emas"
-      - "Docker root'ni har chaqiruvda qayta tekshiradi"
-      - "UID 0 o'zi yetarli emas: huquq capability'larda, konteyner runtime bounding set'dan `CAP_CHOWN` va `CAP_SYS_ADMIN` ni olib tashlagan"
+      - "Konteynerdagi root aslida host'dagi 1000-UID, `id` esa noto'g'ri ko'rsatadi"
+      - "Konteyner fayl tizimi read-only ulangan, shu sabab ikkala amal ham rad etiladi"
+      - "Docker daemon har bir syscall'ni to'xtatib, root'dan qaytadan ruxsat so'raydi"
+      - "UID 0 yetarli emas: `CAP_CHOWN` va `CAP_SYS_ADMIN` olib tashlangan"
     answer: 3
     explain: "Kernel imtiyozli amallarni UID 0 ga emas, mos capability'ga bog'laydi. Bounding set capability yuqori chegarasi: u yerda yo'q capability hech qachon qaytib kelmaydi, hatto root uchun ham. Real mashinada `capsh --drop=cap_chown` qilingan UID 0 jarayon `chown` da `Operation not permitted` oldi."
   - q: "Non-root foydalanuvchi sifatida ishlaydigan Node.js 80-portni tinglashi kerak. Eng kam huquq beradigan to'g'ri yo'l qaysi?"
     options:
-      - "Servisni root sifatida ishga tushirish"
-      - "`chmod u+s` bilan `node` ga setuid qo'yish"
-      - "`CAP_NET_BIND_SERVICE` ni berish: ambient capability (systemd `AmbientCapabilities=`) yoki `setcap cap_net_bind_service=+ep` bilan fayl capability'si"
-      - "`CAP_SYS_ADMIN` ni berish: u barcha tarmoq huquqlarini o'z ichiga oladi"
+      - "Servisni root sifatida ishga tushirib, port ochilgach ham shunday qoldirish"
+      - "`node` faylini `root` egaligiga o'tkazib, `chmod u+s` bilan setuid qo'yish"
+      - "`CAP_NET_BIND_SERVICE` berish: ambient yoki fayl capability'si ko'rinishida"
+      - "`CAP_SYS_ADMIN` berish: barcha tarmoq huquqlari aynan shuning ichiga kiradi"
     answer: 2
     explain: "80-port uchun yagona kerakli huquq `CAP_NET_BIND_SERVICE`. Root yoki setuid hamma narsani ochadi, `CAP_SYS_ADMIN` esa 'yangi root' deyiladigan juda katta capability. Real mashinada `setcap` qilingan node nusxasi non-root bilan 80-portni ochdi, oddiy nusxa `EACCES` berdi. Yana bir yo'l: `net.ipv4.ip_unprivileged_port_start` sysctl, lekin u butun tizimga ta'sir qiladi."
   - q: "Jarayonda `CapPrm: 0000000000000400` va `CapEff: 0000000000000000`. Bu jarayon 80-portni tinglay oladimi (`0x400` = `CAP_NET_BIND_SERVICE`)?"
     options:
-      - "Ha: permitted to'plamda bor, demak ishlatsa bo'ladi"
-      - "Hozir yo'q: tekshiruv effective to'plam bo'yicha; jarayon capability'ni `capset` bilan permitted'dan effective'ga ko'chirishi (yoqishi) kerak"
-      - "Yo'q va hech qachon: permitted faqat ko'rsatish uchun"
-      - "Ha, chunki bounding set to'la"
+      - "Ha: permitted'da bor capability'ni kernel `bind` paytida o'zi ishlatadi"
+      - "Hozircha yo'q: effective'da emas, avval uni `capset` bilan yoqish kerak"
+      - "Yo'q va keyin ham yo'q: permitted faqat ma'lumot uchun ko'rsatiladi"
+      - "Ha: bounding set'da bo'lsa, effective'ning nol bo'lishi ahamiyatsiz"
     answer: 1
     explain: "Permitted - jarayon yoqishi mumkin bo'lgan huquqlar chegarasi, effective - kernel haqiqatda tekshiradigan to'plam. Dastur kerak bo'lganda capability'ni effective'ga yoqadi va ishi tugagach o'chiradi (setuid'dagi saved UID mantig'iga o'xshash). Fayl capability'sida `e` (effective) bayrog'i bo'lsa, exec shu qadamni avtomatik bajaradi."
   - q: "`setcap cap_net_bind_service=+ep node` qilingan, lekin uni `setpriv --no-new-privs node` orqali ishga tushirganda port ochilmadi. Nima uchun?"
     options:
-      - "`no_new_privs` execve'da fayl capability'lari orqali permitted to'plam kengayishini taqiqlaydi, shuning uchun fayl capability'si ishlamaydi"
-      - "`setcap` faqat root jarayonlar uchun ishlaydi"
-      - "`no_new_privs` bounding set'ni to'ldiradi"
-      - "Fayl capability'lari bitta ishga tushirishdan keyin o'chadi"
+      - "`no_new_privs` execve'da fayl capability'lari orqali huquq qo'shilishini taqiqlaydi"
+      - "`setcap` bergan capability faqat root ishga tushirgan jarayonlarda kuchga kiradi"
+      - "`no_new_privs` bounding set'ni tozalab, hamma capability'ni butunlay o'chiradi"
+      - "`setpriv` faylni nusxalab ishga tushiradi va nusxada `xattr` saqlanib qolmaydi"
     answer: 0
     explain: "no_new_privs execve'ning yangi huquq berishini taqiqlaydi: setuid/setgid biti effective UID'ni o'zgartirmaydi, fayl capability'lari permitted'ni oshirmaydi (kernel hujjati). Real tekshiruvda non-root jarayon `no_new_privs` bilan `node` ni ishga tushirganda `CapPrm` nol bo'lib qoldi va `listen EACCES`. Konteynerlarda `no-new-privileges` bayrog'i shuning uchun fayl capability'siga tayangan imidjlarni buzishi mumkin."
   - q: "Servis `CAP_NET_BIND_SERVICE` ni *ambient* sifatida oldi. Servis `/usr/bin/node` ni exec qiladi (fayl capability'si yo'q). Natija?"
     options:
-      - "Capability yo'qoladi: exec'da permitted to'plam har doim nolga tushadi"
-      - "Faqat root uchun saqlanadi"
-      - "Capability faqat bola jarayonlarda qoladi, o'zida yo'qoladi"
-      - "Capability saqlanadi: ambient to'plam fayl capability'sidan mustaqil bo'lgan non-privileged fayl exec'ida permitted va effective'ga o'tadi"
+      - "Yo'qoladi: har qanday exec'da permitted va effective to'plamlar nolga tushadi"
+      - "Faqat root'da saqlanadi: non-root exec qilganda ambient to'plam tozalanadi"
+      - "Faqat bola jarayonlarga o'tadi: exec qilgan dasturning o'zida esa yo'qoladi"
+      - "Saqlanadi: oddiy faylni exec qilganda u permitted va effective'ga ham o'tadi"
     answer: 3
     explain: "Ambient capability'lar aynan shu uchun ixtiro qilingan: oddiy (setuid/fayl capability'siz) dasturga exec qilinganda ham saqlanadi. Formula: `P'(ambient) = P(ambient)` (fayl privileged bo'lmasa), `P'(permitted) = ... | P'(ambient)`, `P'(effective) = F(effective) ? P'(permitted) : P'(ambient)`. Real mashinada ambient bilan ishga tushirilgan `node` da `CapPrm`, `CapEff` va `CapAmb` hammasi `0x400` bo'ldi. Ambient ga ko'tarish uchun capability permitted va inheritable'da bo'lishi kerak."
   - q: "`CapBnd: 000001fffeffffff` ko'rsatilgan root jarayonda `0x...feffffff` ning bitta biti yo'q. Bu nimani bildiradi?"
     options:
-      - "Bitta capability bounding set'dan olib tashlangan: bu mashinada `CAP_SYS_RESOURCE` (bit 24), hech qanday exec uni qaytarib bermaydi"
-      - "Bu jarayon barcha 41 capability'ga ega"
-      - "Bu xato qiymat, kernel bunday maskani yaratmaydi"
-      - "Bitta capability ambient'ga o'tgan"
+      - "`CAP_SYS_RESOURCE` (bit 24) olib tashlangan, exec uni qaytarmaydi"
+      - "Jarayonda barcha 41 capability bor: `fe` faqat hizalash uchun nol bit"
+      - "Buzuq qiymat: kernel bounding set'ni faqat to'liq maska shaklida beradi"
+      - "Bitta capability ambient'ga ko'chgan va shu sabab bounding'da ko'rinmaydi"
     answer: 0
     explain: "`01ffffffffff` hamma 41 bitni bildiradi (0 dan 40 gacha). Berilgan qiymatda 24-bit nol: `CAP_SYS_RESOURCE`. Bounding set faqat kamayadi: undan olingan capability keyingi hamma exec'lar uchun yo'qoladi. `capsh --decode` yoki `os.caps.missing` bilan nomini topish mumkin."
 task:

@@ -22,42 +22,42 @@ quiz:
     explain: "match to'liq (exhaustive) bo'lishi shart: u32 ning barcha qiymatlari qaysidir arm bilan qoplanishi kerak. Kompilyator aniq aytadi: `111_u32..=u32::MAX not covered`. _ har doim shart emas: agar barcha holatlarni aniq sanasangiz (masalan 111..=u32::MAX arm'i bilan), u kerak emas."
   - q: "let Ok(speed) = raw.parse::<u32>(); nima uchun xato (E0005), va qanday tuzatiladi?"
     options:
-      - "let faqat irrefutable pattern qabul qiladi, Ok(_) esa Err bo'lganda mos kelmaydi: let-else yoki match ishlating"
-      - "parse::<u32> let bilan ishlatib bo'lmaydi"
-      - "Pattern'da speed nomi oldindan e'lon qilingan bo'lishi kerak"
-      - "Result ni faqat unwrap() bilan ochish mumkin"
+      - "let irrefutable pattern talab qiladi, Ok esa Err ga mos emas"
+      - "parse::<u32> natijasini let bilan olib bo'lmaydi, faqat match bilan"
+      - "Pattern'dagi speed nomi let dan oldin e'lon qilingan bo'lishi kerak"
+      - "Result qiymatini faqat unwrap() yoki expect() bilan ochish mumkin"
     answer: 0
     explain: "Oddiy let doim ishlashi kerak, shuning uchun uning pattern'i irrefutable (har qanday qiymatga mos). Ok(speed) esa Err uchun mos emas, ya'ni refutable. Kompilyator o'zi taklif qiladi: let Ok(speed) = ... else { ... }. unwrap() ham ishlaydi, lekin xatoda panic."
   - q: "let Ok(speed) = raw.parse::<u32>() else { println!(\"noto'g'ri\"); }; nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "else bloki let-else'da yozilmaydi"
-      - "else bloki diverge qilishi shart (return, continue, break, panic!): u () qaytarib, davom etib bo'lmaydi"
-      - "println! let-else ichida taqiqlangan"
-      - "speed nomi else blokida ham ko'rinishi kerak"
+      - "let-else'da pattern faqat Option bo'la oladi, Result uchun match yoziladi"
+      - "else bloki diverge qilishi shart (return, panic!), u esa () qaytaryapti"
+      - "else bloki ichida println! kabi makrolarni chaqirish umuman taqiqlangan"
+      - "else blokida speed uchun zaxira qiymat berilmagan: blok u32 qaytarishi kerak"
     answer: 1
     explain: "let-else'da pattern mos kelmasa else bloki ishlaydi va undan keyin kod speed bog'lanmagan holda davom etmasligi kerak. Shuning uchun blok hech qachon normal tugamaydigan (! tipli) bo'lishi shart: return, break, continue yoki panic!. Kompilyator: expected `!`, found `()`."
   - q: "match x { 0..=100 => \"A\", 50 => \"B\", _ => \"C\" } da x = 50 bo'lsa natija nima va kompilyator nima deydi?"
     options:
-      - "\"B\", chunki aniqroq pattern ustun"
-      - "\"A\": birinchi mos kelgan arm ishlaydi; 50 arm'i hech qachon bajarilmaydi, kompilyator 'unreachable pattern' deb ogohlantiradi"
-      - "Kompilyatsiya xatosi: ikki arm bir qiymatga mos keladi"
-      - "\"A\" va \"B\" ikkalasi bajariladi"
+      - "\"B\": aniq literal pattern range pattern'dan ustun turadi, ogohlantirish yo'q"
+      - "\"A\": birinchi mos arm ishlaydi, 50 arm'i 'unreachable pattern' deb belgilanadi"
+      - "Kompilyatsiya xatosi: ikkita arm bitta qiymatga mos kelishi taqiqlangan"
+      - "\"A\" va \"B\" ketma-ket bajariladi, kompilyator ustma-ust pattern'ni bildirmaydi"
     answer: 1
     explain: "Arm'lar yuqoridan pastga tekshiriladi va birinchi mos kelgani ishlaydi. Aniqlik hisobga olinmaydi. 50 arm'ini 0..=100 butunlay qoplaydi, shuning uchun kompilyator unreachable_patterns ogohlantirishini beradi (xato emas). Fall-through yo'q: ikkita arm bajarilmaydi."
   - q: "fn f(r: &[f64]) { match r { [] => ..., [only] => ..., [first, .., last] => ... } } da [first, .., last] pattern'i qaysi slice'lar bilan mos?"
     options:
-      - "Faqat uzunligi aniq 3 bo'lgan slice'lar"
-      - "Istalgan slice, shu jumladan bo'sh va bitta elementli"
-      - "Kamida ikki elementli slice'lar: birinchi va oxirgi elementlar bog'lanadi, o'rtadagilar (..) tashlab ketiladi"
-      - "Faqat uzunligi juft bo'lgan slice'lar"
+      - "Uzunligi aniq uchta bo'lgan slice'lar: first, o'rta element va last"
+      - "Istalgan slice, chunki `..` bo'sh va bitta elementli holatni ham qoplaydi"
+      - "Kamida ikki elementli slice'lar, o'rtadagilari tashlab ketiladi"
+      - "Uzunligi juft slice'lar, chunki first va last juft bo'lib bog'lanadi"
     answer: 2
     explain: ".. rest pattern'i nol yoki undan ko'p elementga mos keladi, lekin first va last ikki alohida element, shuning uchun kamida ikkita kerak. Bo'sh va bitta elementli slice oldingi arm'larga tushadi. Uchala arm birga barcha uzunliklarni qoplaydi, shuning uchun match to'liq."
   - q: "match arm'larida guard (n if n < 100 => ...) ishlatilganda to'liqlik tekshiruvi qanday ishlaydi?"
     options:
-      - "Kompilyator guard shartini hisoblab, to'liq yoki yo'qligini aniqlaydi"
-      - "Guard'li arm'lar to'liqlik hisobiga kirmaydi: n if n < 100 va n if n >= 100 ikkalasi bo'lsa ham, wildcard kerak"
-      - "Guard'li match har doim to'liq hisoblanadi"
-      - "Guard faqat if let bilan ishlatiladi"
+      - "Kompilyator guard shartlarini tahlil qilib, ular hammasini qoplashini aniqlaydi"
+      - "Guard'li arm'lar to'liqlik hisobiga kirmaydi: guard'siz arm kerak"
+      - "Guard ishlatilgan match to'liq deb qabul qilinadi va wildcard talab qilinmaydi"
+      - "Guard match arm'ida emas, faqat if let va while let shartlarida ishlatiladi"
     answer: 1
     explain: "Kompilyator ixtiyoriy bool ifodani tahlil qila olmaydi, shuning uchun 'match arms with guards don't count towards exhaustivity'. Mantiqan to'liq ko'ringan ikki guard ham E0004 beradi. Guard'siz range yoki wildcard kerak."
 task:

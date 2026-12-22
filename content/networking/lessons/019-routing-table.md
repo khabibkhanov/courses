@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Jadval: `default via A`, `10.0.0.0/8 via B`, `10.20.0.0/16 via C`. `10.20.5.5` ga paket qaysi next hop'ga ketadi?"
     options:
-      - "A, chunki default route birinchi yozilgan"
-      - "B, chunki /8 jadvalda keyingisidan oldin kelgan"
-      - "C, chunki mos kelganlar (default, /8, /16) ichidan eng uzun prefix tanlanadi"
-      - "Uchalasiga ham ketadi (yuk taqsimlanadi)"
+      - "A: default route jadvalda birinchi yozilgani uchun birinchi bo'lib mos keladi"
+      - "B: /8 yozuvi /16 dan oldin kiritilgan va u manzilni allaqachon qamrab oladi"
+      - "C: mos kelgan uchta yozuv ichidan prefix'i eng uzuni, ya'ni /16 yozuvi tanlanadi"
+      - "A, B va C: uchala yozuv mos kelgani uchun trafik ular orasida taqsimlanadi"
     answer: 2
     explain: "Uchala yozuv ham 10.20.5.5 ga mos keladi. RFC 1812 5.2.4.3 avval mos kelmaganlarni tashlaydi, keyin eng uzun prefix'ni (bu yerda /16) qoldiradi. Jadvaldagi tartib ma'noga ega emas: `ip route` chiqishi ham specifiklik bo'yicha saralanmagan. Yuk taqsimlash faqat teng prefix'li bir nechta (ECMP) marshrut bo'lganda mumkin (34-dars)."
   - q: "Bir xil `203.0.113.0/24` prefix uchun ikki marshrut bor: `via 192.0.2.1 metric 100` va `via 198.51.100.1 metric 50`. Qaysi biri ishlatiladi?"
     options:
-      - "metric 50, chunki prefix teng bo'lganda kichik metric afzal"
-      - "metric 100, chunki katta metric ishonchliroq"
-      - "Birinchi qo'shilgani"
-      - "Ikkalasi navbat bilan"
+      - "metric 50: prefix teng bo'lsa, kichigi afzal"
+      - "metric 100: katta metric ishonchliroq yo'l"
+      - "birinchi qo'shilgani: metric hisobga olinmaydi"
+      - "ikkalasi navbat bilan: paketlar teng bo'linadi"
     answer: 0
     explain: "Longest match prefix'larni ajratolmasa, tie-break metric bilan (RFC 1812 'Best Metric'; ip-route(8): kichik qiymat afzal). Laboratoriyada `ip route get` 198.51.100.1 ni ko'rsatdi. Navbat bilan yuborish ECMP'ga xos va u alohida sozlanadi."
   - q: "Jadvalda `10.0.0.0/8 via R1 metric 1` va `10.20.0.0/16 via R2 metric 900`. Nishon `10.20.5.5`. Qaysi marshrut?"
     options:
-      - "R1, chunki metric 1 kichikroq"
-      - "Ikkalasi mos, yutuvchi tasodifiy"
-      - "R1, chunki /8 qamrovi kengroq va ishonchliroq"
-      - "R2: metric faqat teng uzunlikdagi prefix'lar orasida hal qiladi, uzunroq prefix metric'dan ustun"
+      - "R1: metric 1 ancha kichik, metric esa prefix uzunligidan oldin solishtiriladi"
+      - "Ikkala marshrut ham mos keladi, shuning uchun kernel ulardan birini tasodifiy tanlaydi"
+      - "R1: /8 qamrovi kengroq, keng prefix esa aniqrog'idan ishonchliroq hisoblanadi"
+      - "R2: avval eng uzun prefix tanlanadi, metric faqat teng prefix'lar orasida hal qiladi"
     answer: 3
     explain: "Tanlash tartibi: avval longest match, faqat undan keyin metric. RFC 1812 buni 'longest match'ning daxlsizligi (sanctity) deydi: protokoldan kelgan aniq marshrut, hatto metric'i yomon bo'lsa ham, default yoki kengroq prefix'dan afzal. Shuning uchun noto'g'ri e'lon qilingan aniq prefix trafikni olib ketishi mumkin (33-dars)."
   - q: "Ikki router o'zaro default route bilan ko'rsatilgan: `r1: default via r2`, `r2: default via r1`. Ikkalasida ham `203.0.113.5` uchun aniq marshrut yo'q. Mijoz u manzilga ping qilsa nima bo'ladi?"
     options:
-      - "Router darhol 'unreachable' qaytaradi"
-      - "Paket r1 va r2 orasida aylanadi, har uzatishda TTL 1 ga kamayadi va nolga yetganda router ICMP 'time exceeded' yuboradi"
-      - "Paket tashlanadi, hech narsa qaytmaydi"
-      - "Router ARP bilan nishonni qidiradi"
+      - "Birinchi router darhol 'destination unreachable' qaytaradi: unda aniq marshrut yo'q"
+      - "Paket r1 va r2 orasida aylanadi, TTL tugagach 'time exceeded' qaytadi"
+      - "r2 loop'ni sezib, paketni jim tashlaydi va javob qaytmaydi"
+      - "r2 nishonni ARP bilan qidiradi va 'host unreachable' qaytaradi"
     answer: 1
     explain: "Default route 'hamma narsa' ga mos, shuning uchun 'marshrut topilmadi' holati yo'q va har router paketni boshqasiga uzatadi. Sirtmoqni faqat TTL to'xtatadi (16-dars): laboratoriyada aynan shunday paket TTL tugaguncha aylanib, 'time-exceeded' bilan tugadi. Default route'ni ikki tomonga ham qo'yish klassik xato."
   - q: "`ip route add blackhole 10.20.30.0/24` va `ip route add unreachable 10.20.40.0/24` qo'yildi. Ikkalasidan tashqariga uzatiladigan paketlar uchun farq nima?"
     options:
-      - "blackhole paketni jim tashlaydi, unreachable tashlaydi va yuboruvchiga ICMP host unreachable yuboradi"
-      - "Farq yo'q, ikkalasi ham ICMP xabari yuboradi"
-      - "blackhole ICMP yuboradi, unreachable jim"
-      - "Ikkalasi ham paketni keyingi router'ga uzatadi"
+      - "blackhole jim tashlaydi, unreachable esa ICMP xabari ham qaytaradi"
+      - "Farq yo'q: ikkalasi ham paketni tashlaydi va ICMP host unreachable qaytaradi"
+      - "blackhole ICMP host unreachable qaytaradi, unreachable esa paketni jim tashlaydi"
+      - "Ikkalasi ham paketni default gateway'ga uzatadi, farq faqat log yozuvida"
     answer: 0
     explain: "ip-route(8): blackhole paketni jim tashlaydi (mahalliy jo'natuvchi EINVAL oladi), unreachable esa tashlaydi va ICMP host unreachable hosil qiladi (mahalliy jo'natuvchi EHOSTUNREACH). Laboratoriyada ping shu xatolarni ko'rsatdi. Blackhole trafikni jim yutish yoki DDoS paytida shu prefiksni uzib qo'yish uchun qulay."
   - q: "Host'da faqat `10.0.0.0/24 dev eth0 scope link` bor, default route yo'q. U `203.0.113.5` ga ulanishga harakat qildi. Xato nima?"
     options:
-      - "ETIMEDOUT: paket yuboriladi va javob kelmaydi"
-      - "ECONNREFUSED"
-      - "ENETUNREACH ('Network is unreachable'): hech bir marshrut mos kelmaydi, paket yuborilmaydi"
-      - "EHOSTUNREACH: ARP javobi kelmadi"
+      - "ETIMEDOUT: SYN ketadi, lekin javob kelmay vaqt tugaydi"
+      - "ECONNREFUSED: marshrut yo'q, kernel o'ziga RST qaytaradi"
+      - "ENETUNREACH: mos keladigan marshrut yo'q va paket yuborilmaydi"
+      - "EHOSTUNREACH: nishon uchun eth0 da ARP so'raladi, lekin javob kelmaydi"
     answer: 2
     explain: "Mos marshrut yo'q: pruning to'plam bo'shaydi va yadro ulanishni hatto boshlamaydi, shuning uchun xato darhol qaytadi (laboratoriyada `Network is unreachable`). ETIMEDOUT paket yuborilganda, javob kelmaganda bo'ladi; ECONNREFUSED esa nishon host RST yuborganda."
 task:

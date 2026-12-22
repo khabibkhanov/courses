@@ -4,10 +4,10 @@
     {
       "q": "Sayt brute force'ga qarshi 'ketma-ket 5 xatodan keyin akkaunt butunlay bloklanadi' qoidasini qo'ydi. Foydalanuvchi nomlari ochiq. CIA nuqtai nazaridan asosiy yangi xavf qaysi?",
       "options": [
-        "Maxfiylik buziladi: bloklash xabari parolni oshkor qiladi",
-        "Yaxlitlik buziladi: bloklangan akkaunt ma'lumotlari o'zgaradi",
-        "Mavjudlik buziladi: har kim istalgan foydalanuvchini 5 ta xato urinish bilan tizimdan chiqarib qo'ya oladi",
-        "Hech qanday yangi xavf yo'q, bu NIST tavsiya qilgan aniq qiymat"
+        "Maxfiylik buziladi: bloklash haqidagi xabar parolni oshkor qiladi",
+        "Yaxlitlik buziladi: bloklangan akkauntdagi ma'lumotlar o'zgarib ketadi",
+        "Mavjudlik buziladi: har kim istalgan akkauntni bloklab qo'ya oladi",
+        "Yangi xavf yo'q: NIST aynan 5 urinishdan keyin bloklashni talab qiladi"
       ],
       "answer": 2,
       "why": "Butunlay bloklovchi lockout hujumchiga xizmatni to'xtatish quroli beradi (Availability). Eksponensial kechikish va IP bo'yicha chegaralar yaxshiroq."
@@ -15,8 +15,8 @@
     {
       "q": "Hujumchi bitta sizib chiqqan bazadagi 1 million email:parol juftligini boshqa saytning login sahifasida sinab ko'ryapti. Bu qaysi hujum va eng samarali himoya nima?",
       "options": [
-        "Credential stuffing; har saytga noyob parol (parol menejeri) va MFA",
-        "Password spraying; parolga murakkablik qoidasi qo'shish",
+        "Credential stuffing; noyob parol va MFA",
+        "Password spraying; parolga murakkablik qoidasi",
         "Brute force; parolni 90 kunda almashtirish",
         "Phishing; HTTPS sertifikatini yangilash"
       ],
@@ -26,10 +26,10 @@
     {
       "q": "Qaysi o'zgarish tasodifiy parolni ko'proq kuchaytiradi: 8 belgili kichik harfli parolga (26 belgi) alifboni 94 belgiga kengaytirish yoki uzunlikni 12 belgiga oshirish (alifbo 26 bo'lib qoladi)?",
       "options": [
-        "Alifboni kengaytirish: 8 · 6,55 = 52,4 bit",
-        "Ikkalasi bir xil, chunki ikkalasida 4 ta belgi turi qo'shiladi",
-        "Uzunlikni oshirish: 12 · 4,70 = 56,4 bit, alifbo esa 52,4 bit beradi",
-        "Hech biri, entropiya faqat maxsus belgilarga bog'liq"
+        "Alifboni kengaytirish: taxminan 52 bit, uzunlik esa undan kam beradi",
+        "Ikkalasi bir xil: har ikki holatda ham qidiruv fazosi 4 birlikka o'sadi",
+        "Uzunlikni oshirish: taxminan 56 bit, alifbo esa 52 bit beradi",
+        "Hech biri, chunki entropiyani asosan maxsus belgilar borligi belgilaydi"
       ],
       "answer": 2,
       "why": "Uzunlik har belgida butun log2(N) bitni qo'shadi: 56,4 bit 52,4 bitdan 16 marta kuchliroq. Shuning uchun NIST uzunlikni talab qiladi, murakkablikni emas."
@@ -37,10 +37,10 @@
     {
       "q": "NIST SP 800-63B-4 (2025) bo'yicha qaysi talab TO'G'RI?",
       "options": [
-        "Parolda kamida bitta katta harf, raqam va maxsus belgi bo'lishi shart",
-        "Parol har 90 kunda almashtirilishi shart",
-        "Parolni maydonga paste qilishni bloklash kerak, chunki bu xavfli",
-        "Yagona faktor sifatida ishlatiladigan parol kamida 15 belgi, va u keng tarqalgan yoki buzilgan parollar blocklist'i bilan tekshiriladi"
+        "Parolda kamida bitta katta harf, raqam va maxsus belgi bo'lishi talab qilinadi",
+        "Parol buzilganidan qat'i nazar, har 90 kunda yangisiga almashtirilishi kerak",
+        "Parol maydoniga paste qilish bloklanishi kerak, chunki bufer xavfli joy",
+        "Yakka faktor bo'lgan parol kamida 15 belgi bo'lib, blocklist'da tekshiriladi"
       ],
       "answer": 3,
       "why": "SP 800-63B-4 murakkablik qoidalari va davriy almashtirishni taqiqlaydi, paste'ga ruxsat berishni tavsiya qiladi; uzunlik (15, MFA bilan 8) va blocklist talab qilinadi."
@@ -48,10 +48,10 @@
     {
       "q": "TOTP tekshiruvini yozgan dasturchi kodni int ga aylantirib, str(code) ni foydalanuvchi kiritgani bilan == orqali solishtiradi. Qaysi ikki muammo bor?",
       "options": [
-        "Boshidagi nollar yo'qoladi (07081804 -> 7081804) va == solishtirish vaqti mos kelgan belgilar soniga bog'liq bo'lishi mumkin",
-        "int juda kichik tip, 6 xonali son sig'maydi",
-        "== Python'da satrlarni solishtira olmaydi",
-        "Muammo yo'q, faqat sekinroq ishlaydi"
+        "Boshidagi nollar yo'qoladi va == vaqt farqini sizdirishi mumkin",
+        "int 6 xonali kodni sig'dira olmaydi va str() uni eksponenta qilib yozadi",
+        "== ikki satr obyektini manzili bo'yicha solishtiradi va to'g'ri kodni rad etadi",
+        "Xavfsizlik muammosi yo'q, faqat int va str o'girishlari ishni sekinlashtiradi"
       ],
       "answer": 0,
       "why": "Kod satr sifatida, zfill bilan kerakli uzunlikda saqlanishi va sirlar kabi hmac.compare_digest bilan solishtirilishi kerak (59-darsdagi timing attack)."
@@ -59,10 +59,10 @@
     {
       "q": "TOTP kodi nima uchun real vaqtdagi phishing'dan (reverse proxy) himoya qilmaydi, passkey esa qiladi?",
       "options": [
-        "TOTP SHA-1 ishlatadi, SHA-1 esa buzilgan",
-        "TOTP kodi qaysi saytga kiritilayotganiga bog'lanmagan: foydalanuvchi uni soxta sahifaga yozadi va u asl saytga uzatiladi; passkey imzosi esa brauzer yozgan origin va RP ID'ga bog'langan",
-        "TOTP kodi 30 sekund yashaydi, passkey esa umrbod",
-        "Passkey biometrikani serverga yuboradi va server yuzni tekshiradi"
+        "TOTP SHA-1 ga tayanadi va proxy kodni hisoblaydi, passkey esa SHA-256 ishlatadi",
+        "TOTP kodi saytga bog'lanmagan, passkey imzosi esa origin va RP ID'ga bog'langan",
+        "TOTP kodi 30 soniya yashaydi, passkey imzosi esa bir millisoniyada eskirib qoladi",
+        "Passkey biometrikani serverga yuboradi va server soxta sayt foydalanuvchisini rad etadi"
       ],
       "answer": 1,
       "why": "Qayta ishlatiladigan qiymat (kod) kimga berilsa, u ishlatadi. Passkey'da imzoga origin va rpIdHash kiradi, soxta domen uchun esa kalit umuman yo'q."
@@ -70,10 +70,10 @@
     {
       "q": "Passkey ishlatadigan saytning foydalanuvchilar bazasi to'liq o'g'irlandi. Hujumchi nima oladi?",
       "options": [
-        "Faqat ochiq kalitlar: ular bilan imzoni tekshirish mumkin, lekin kirish uchun imzo yaratib bo'lmaydi",
-        "Barmoq izlari shablonlari",
-        "Barcha yopiq kalitlar, ular bilan har qanday foydalanuvchi sifatida kira oladi",
-        "Sekin hash bilan saqlangan parollar, ularni offline buzish mumkin"
+        "Faqat ochiq kalitlar: ular bilan kirish uchun imzo yasab bo'lmaydi",
+        "Barmoq izi shablonlari: ulardan yangi qurilmada yopiq kalit tiklanadi",
+        "Yopiq kalitlar: ular bilan istalgan foydalanuvchi nomidan kira oladi",
+        "Sekin hash bilan saqlangan parollar: ularni offline buzish mumkin"
       ],
       "answer": 0,
       "why": "Yopiq kalit qurilmadan chiqmaydi, biometrika faqat qurilmada kalitni ochadi. Serverda faqat ochiq kalit bor va u sir emas."
@@ -81,10 +81,10 @@
     {
       "q": "Hujumchi bitta keng tarqalgan parolni (masalan, `Qwerty123!`) 10 000 ta turli akkauntga bittadan sinaydi. Har akkauntga bir urinish bo'lgani uchun akkaunt bo'yicha lockout ishlamaydi. Bu qaysi hujum va qaysi himoya yordam beradi?",
       "options": [
-        "Brute force; uzunroq parol",
-        "Password spraying; blocklist, IP va umumiy urinishlar sonini kuzatish, MFA",
-        "Credential stuffing; faqat CAPTCHA",
-        "Phishing; parol menejeri"
+        "Brute force; har bir akkauntga uzunroq parol talab qilish",
+        "Password spraying; blocklist, umumiy urinishlar kuzatuvi, MFA",
+        "Credential stuffing; login sahifasiga faqat CAPTCHA qo'shish",
+        "Phishing; foydalanuvchilarga parol menejerini tavsiya qilish"
       ],
       "answer": 1,
       "why": "Spraying'da bitta parol ko'p akkauntga sinaladi va har akkaunt chegarasidan pastda qoladi. Himoya: keng tarqalgan parollarni rad etish, umumiy va IP bo'yicha kuzatuv, MFA."
@@ -92,10 +92,10 @@
     {
       "q": "Parolni bilgan hujumchi foydalanuvchining telefoniga ketma-ket 30 ta push-tasdiq yubordi, charchagan foydalanuvchi bittasini bosdi. OWASP tavsiya qilgan eng aniq himoya qaysi?",
       "options": [
-        "Push o'rniga SMS ishlatish",
-        "Parolni har oy almashtirish",
-        "Number matching (ekrandagi raqamni kiritish), push sonini cheklash va g'ayritabiiy faollikni kuzatish",
-        "Foydalanuvchiga qattiqroq ogohlantirish yuborish"
+        "Push o'rniga SMS kod yuborish, chunki uni tasodifan tasdiqlab bo'lmaydi",
+        "Parolni har oy majburiy almashtirib, o'g'irlangan parolni eskirtirish",
+        "Number matching qo'llash, push sonini cheklash va faollikni kuzatib borish",
+        "Har bir push xabariga kattaroq va qattiqroq ogohlantirish matni qo'shish"
       ],
       "answer": 2,
       "why": "MFA fatigue'da muammo ko'r-ko'rona tasdiqlash. Number matching tasdiqlashni ongli amalga aylantiradi, limit va monitoring esa hujum hajmini kamaytiradi."
@@ -103,10 +103,10 @@
     {
       "q": "Sayt passkey'ni joriy qildi, lekin akkauntni tiklash SMS kod bilan qoldi. Bu qanday ta'sir qiladi?",
       "options": [
-        "Hech qanday ta'sir yo'q: passkey baribir himoya qiladi",
-        "Himoya eng zaif yo'l darajasiga tushadi: hujumchi SIM swap yoki SMS orqali tiklashdan o'tadi",
-        "Passkey ishlamay qoladi",
-        "Faqat foydalanuvchi qulayligi kamayadi"
+        "Ta'sir yo'q: passkey bor akkauntda SMS tiklash xavf tug'dirmaydi",
+        "Himoya eng zaif yo'lga, ya'ni SMS tiklash darajasiga tushadi",
+        "Passkey ishlamay qoladi, chunki SMS tiklash unga zid keladi",
+        "Faqat qulaylik kamayadi, chunki tiklashda kod kutishga to'g'ri keladi"
       ],
       "answer": 1,
       "why": "Hujumchi eng zaif yo'lni tanlaydi. Tiklash yo'li passkey bilan teng kuchda bo'lishi kerak (qo'shimcha passkey, hardware key, zaxira kodlar)."

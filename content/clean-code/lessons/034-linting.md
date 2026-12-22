@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "ESLint flat config'da bir faylga bir nechta konfiguratsiya obyekti mos kelsa nima bo'ladi?"
     options:
-      - "Faqat birinchi mos kelgani qo'llanadi"
-      - "Xato beradi"
-      - "Ular tartib bo'yicha birlashtiriladi va to'qnashuvda keyingi obyekt oldingisini bekor qiladi"
-      - "Faqat oxirgisi qo'llanadi, qolganlari e'tiborsiz"
+      - "Birinchi mos kelgan obyekt qo'llanadi, keyingi mos obyektlar shu fayl uchun hisobga olinmaydi"
+      - "ESLint xato beradi: har bir faylga faqat bitta konfiguratsiya obyekti mos kelishi shart bo'ladi"
+      - "Ular tartib bo'yicha birlashadi, to'qnashuvda keyingi obyekt oldingisini bekor qiladi"
+      - "Oxirgi mos obyekt qo'llanadi, oldingilarining sozlamalari butunlay tashlab yuboriladi"
     answer: 2
     explain: "Flat config massividagi mos keluvchi barcha obyektlar birlashtiriladi, ziddiyat bo'lsa keyingisi ustun. Shuning uchun `eslint-config-prettier` kabi \"o'chiruvchi\" konfiguratsiyalar massiv oxiriga qo'yiladi."
   - q: "Faqat `ignores` kalitiga ega obyekt qanday ishlaydi?"
     options:
-      - "Global ignore sifatida: barcha konfiguratsiya obyektlari uchun bu fayllar e'tiborsiz qoldiriladi"
-      - "Faqat o'zidan oldingi obyektga ta'sir qiladi"
-      - "Hech narsa qilmaydi"
-      - "Faqat `node_modules` uchun ishlaydi"
+      - "Global ignore bo'ladi: bu fayllar barcha konfiguratsiya obyektlari uchun chetlanadi"
+      - "Massivda o'zidan oldin turgan bitta obyektga qo'shilib, faqat unga ta'sir qiladi"
+      - "Hech narsa qilmaydi, chunki `files` yoki `rules` kaliti bo'lmasa obyekt tashlanadi"
+      - "`node_modules` ichidagi yo'llar uchun ishlaydi, boshqa pattern'lar e'tiborga olinmaydi"
     answer: 0
     explain: "ESLint hujjatiga ko'ra faqat `ignores`dan iborat obyekt global ignore bo'ladi. Agar unda boshqa kalitlar (masalan, `rules`) ham bo'lsa, ignores faqat shu obyektga tegishli. Niyatni aniq ko'rsatish uchun `globalIgnores()` yordamchisi bor."
   - q: "typescript-eslint'ning `no-floating-promises` qoidasini ishlatish uchun nima kerak?"
     options:
-      - "Hech narsa, u `recommended`da bor"
-      - "Typed linting: `recommendedTypeChecked` (yoki shu qoidani alohida) va `parserOptions.projectService`"
-      - "Prettier"
-      - "`strict: false` tsconfig"
+      - "Hech narsa: u `recommended` to'plamida tayyor holda yoqilgan va tip talab qilmaydi"
+      - "Typed linting: `recommendedTypeChecked` yoki shu qoida va `parserOptions.projectService`"
+      - "Prettier: u floating promise joylarini formatlash paytida aniqlab, ESLint'ga uzatadi"
+      - "tsconfig'da `strict: false`: shunda ESLint Promise tiplarini o'zi mustaqil aniqlaydi"
     answer: 1
     explain: "Bu qoida Promise qaytaradigan ifodani aniqlash uchun tip ma'lumotini talab qiladi. U `recommendedTypeChecked`ga kiradi va typed linting yoqilgan bo'lishi kerak. Oddiy `recommended` faqat sintaksis asosidagi qoidalarni beradi."
   - q: "Jamoa `strictTypeChecked`ni yoqmoqchi. typescript-eslint hujjati bu haqda qaysi ogohlantirishni beradi?"
     options:
-      - "U faqat JS fayllari uchun"
-      - "U Prettier bilan ishlamaydi"
-      - "U eskirgan"
-      - "`strict` konfiguratsiyalari semver bo'yicha barqaror hisoblanmaydi: minor versiyalarda yangi qoidalar qo'shilishi mumkin"
+      - "U TypeScript fayllarida ishlamaydi: tip ma'lumotisiz oddiy JavaScript kodiga mo'ljallangan"
+      - "U Prettier bilan ishlamaydi: uning stil qoidalari formatlash natijasi bilan to'qnashadi"
+      - "U eskirgan deb belgilangan: uning o'rniga `recommendedTypeChecked`ni yoqish talab qilinadi"
+      - "`strict` to'plamlari semver bo'yicha barqaror emas: minor'da qoida qo'shilishi mumkin"
     answer: 3
     explain: "Hujjat `strict` va `strictTypeChecked` semver bo'yicha barqaror emasligini aytadi. Ya'ni yangilanishdan keyin yangi xatolar paydo bo'lishi mumkin. Bu ularni ishlatmaslikka sabab emas, lekin yangilashni rejalashtirish kerak."
   - q: "Next.js 16 loyihasida `next lint` buyrug'i ishlamay qoldi. Nima sabab?"
     options:
-      - "ESLint o'rnatilmagan"
-      - "Next.js 16'da `next lint` olib tashlangan; ESLint CLI to'g'ridan-to'g'ri ishlatiladi (`eslint .`)"
-      - "Next.js linting'ni qo'llab-quvvatlamaydi"
-      - "`next lint` faqat Pages Router'da ishlaydi"
+      - "ESLint paketi o'rnatilmagan: `next lint` uni o'zi bilan birga olib kelmay qo'ygan"
+      - "Next.js 16'da `next lint` olib tashlangan: ESLint CLI bevosita ishlatiladi (`eslint .`)"
+      - "Next.js 16 linting'ni qo'llab-quvvatlamaydi: tekshiruvni `next build` o'zi bajaradi"
+      - "`next lint` Pages Router uchun qolgan, App Router loyihalarida esa o'chirib qo'yilgan"
     answer: 1
     explain: "Next.js hujjatiga ko'ra 16-versiyadan `next lint` va `next.config`dagi `eslint` opsiyasi olib tashlangan. Migratsiya uchun codemod bor. Lint endi oddiy `eslint .` bilan ishga tushiriladi."
   - q: "Kodda `// eslint-disable-next-line` kommentlari ko'payib ketdi va ularning ba'zilari endi kerak emas. Qaysi sozlama ularni topadi?"
     options:
       - "`linterOptions.reportUnusedDisableDirectives`"
-      - "`languageOptions.ecmaVersion`"
-      - "`settings.react.version`"
-      - "`files: [\"**/*\"]`"
+      - "`linterOptions.reportUnusedInlineConfigs`"
+      - "`linterOptions.noInlineConfig`"
+      - "`languageOptions.globals`"
     answer: 0
     explain: "`linterOptions.reportUnusedDisableDirectives` hech qanday xatoni bostirmayotgan disable kommentlarini xabar qiladi. Bu eskirgan \"o'lik\" kommentlarni avtomatik tozalashga yordam beradi (30-dars)."
 task:

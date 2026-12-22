@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "To'liq TLS 1.3 handshake o'rniga PSK bilan resumption ishlatilganda aynan nima tejaladi?"
     options:
-      - "Bitta round-trip: resumption 0-RTT bilan bir xil, ma'lumotni darhol yuboradi"
-      - "TCP handshake: resumption mavjud TCP ulanishni qayta ishlatadi"
-      - "Shifrlash: resumption'dan keyingi trafik shifrlanmaydi"
-      - "Certificate va CertificateVerify yuborish hamda imzoni tekshirish; round-trip soni (1-RTT) o'zgarmaydi"
+      - "Bitta round-trip: resumption'ning o'zi ma'lumotni 0-RTT'da darhol yuborishga o'tadi"
+      - "TCP handshake: ticket oldingi TCP ulanishning holatini tiklab, uni qayta ishlatadi"
+      - "Trafikni shifrlash: PSK bilan tiklangan sessiyada record'lar faqat imzolanadi"
+      - "Certificate, CertificateVerify yuborish va imzoni tekshirish; RTT soni esa o'zgarmaydi"
     answer: 3
     explain: "Server PSK orqali autentifikatsiya qilinadi, shuning uchun Certificate va CertificateVerify yuborilmaydi (RFC 8446, 2.2). Natijada trafik hajmi va CPU kamayadi: darsdagi o'lchovda mijoz 1207 bayt o'rniga 241 bayt o'qidi. Round-trip soni 1-RTT qoladi; faqat 0-RTT first flight'da ma'lumot yuboradi. TCP handshake alohida, shifrlash esa saqlanadi."
   - q: "Mijoz psk_key_exchange_modes ichida faqat psk_dhe_ke (1) yubordi. Bu nimani anglatadi?"
     options:
-      - "Har resumption yangi (EC)DHE kalit almashuvini ham bajaradi, shuning uchun yangi ulanish trafigi ticket o'g'irlansa ham oldingi ulanishlardan mustaqil forward secrecy oladi"
-      - "Server faqat PSK bilan ishlaydi va key_share yubormaydi"
-      - "Resumption o'chirilgan, har safar to'liq handshake bo'ladi"
-      - "0-RTT ma'lumot ham forward secrecy bilan himoyalangan"
+      - "Resumption'da ham yangi (EC)DHE bajarilib, forward secrecy saqlanib qolaveradi"
+      - "Server resumption'da faqat PSK ishlatadi va ServerHello'da key_share yubormaydi"
+      - "Resumption o'chirilgan: mijoz har safar sertifikatli to'liq handshake talab qiladi"
+      - "Shu rejimda 0-RTT ma'lumot ham yangi DHE kaliti bilan forward secret bo'ladi"
     answer: 0
     explain: "psk_dhe_ke - PSK va (EC)DHE birgalikda: key_share bor va yangi umumiy sir paydo bo'ladi. psk_ke'da server key_share yubormaydi va forward secrecy yo'qoladi. Lekin 0-RTT ma'lumot faqat PSK'dan olingan kalit bilan shifrlanadi, shuning uchun u har doim forward secret emas (RFC 8446, 2.3)."
   - q: "Mijoz POST /pay ni 0-RTT'da yubordi. Hujumchi ClientHello va early data'ni yozib olib, uch serverli klasterga qayta yuboryapti. Har server instance'i faqat o'zi ko'rgan ClientHello'larni eslab qoladi. Eng yomon holatda to'lov necha marta bajariladi?"
     options:
-      - "Bir marta: TLS replay'ni hamma instance'da bloklaydi"
-      - "Hech qachon: 0-RTT ma'lumotini serverlar rad etadi"
-      - "Uch marta (har instance'da bir marta): har instance 'ko'pi bilan bir marta' kafolatini beradi, lekin umumiy kafolat yo'q"
-      - "Cheksiz marta: bunday himoya umuman bo'lmaydi"
+      - "Bir marta: TLS 1.3 takroriy ClientHello'ni barcha instance'larda o'zi bloklaydi"
+      - "Bir marta ham emas: anti-replay'li server 0-RTT'dagi POST'ni har doim rad etadi"
+      - "Uch marta: har instance o'zida bir martadan qabul qiladi, umumiy kafolat esa yo'q"
+      - "Cheklanmagan marta: eslab qolish shu holatda takror soniga hech qanday chek qo'ymaydi"
     answer: 2
     explain: "RFC 8446, 8: har instance 0-RTT'ni ko'pi bilan bir marta qabul qilishi shart, bu replay sonini instance soniga chegaralaydi. Umumiy ombor (yoki bitta authoritative zona) bo'lsa bir marta. Darsdagi modelda shu natija chiqdi (3 va 1). Baribir ilova qatlamidagi retry'lar duplikatga olib keladi, shuning uchun 0-RTT'ga faqat takrorlanishi xavfsiz so'rovlar yuboriladi."
   - q: "openssl s_client -sess_in sess.pem -early_data early.txt birinchi marta 'Reused ... Early data was accepted', xuddi shu komanda ikkinchi marta 'New ... Early data was rejected' berdi. Server anti-replay yoqilgan. Sabab nima?"
     options:
-      - "Server buzilgan"
-      - "Birinchi ishlatishda ticket 'sarflandi': bir martalik ticket takror ishlatilganda server resumption'ni qabul qilmadi va to'liq handshake'ga tushdi; early data qayta yuborilishi kerak"
-      - "Ticket muddati 1 soniyada tugadi"
-      - "Mijoz early data hajmi limitidan oshdi"
+      - "Server birinchi ulanishdan keyin anti-replay'ni yoqib, 0-RTT'ni butunlay o'chirgan"
+      - "Ticket bir martalik: takroriy urinishda server to'liq handshake'ga tushgan"
+      - "Ticket'ning lifetime'i ikki ishga tushirish orasida tugab, sess.pem yaroqsiz bo'lgan"
+      - "early.txt ikkinchi urinishda server belgilagan max_early_data_size dan oshib ketgan"
     answer: 1
     explain: "Anti-replay yoqilganda server bitta ticket bilan 0-RTT'ni faqat bir marta qabul qiladi. Ikkinchi urinishda u PSK'ni qabul qilmadi, mijoz to'liq handshake bilan ('New') davom etdi va early data rad etildi. Server logida POST faqat bir marta chiqdi. Demak mijoz kutubxonasi rad etilgan early data'ni 1-RTT sifatida qayta yuborishi kerak (RFC 8470, 4)."
   - q: "CDN (oraliq tugun) 0-RTT bilan kelgan so'rovni origin serverga HTTP orqali uzatadi. Origin bu so'rov replay qilinishi mumkin ekanini qanday biladi va nima qila oladi?"
     options:
-      - "CDN so'rovga Early-Data: 1 header qo'shadi; origin xavfli so'rovni 425 (Too Early) bilan rad etadi, mijoz handshake tugagach qayta yuboradi"
-      - "Origin buni bila olmaydi, shuning uchun CDN 0-RTT'ni hech qachon ishlatmasligi kerak"
-      - "CDN so'rovni shifrlaydi va origin uni deshifrlay olmasa rad etadi"
-      - "Origin har so'rovda TLS versiyasini so'raydi"
+      - "CDN `Early-Data: 1` header qo'shadi; origin 425 (Too Early) bilan rad eta oladi"
+      - "Origin buni bila olmaydi, shuning uchun CDN 0-RTT so'rovni uzatmasligi kerak"
+      - "CDN so'rovni early data kaliti bilan shifrlangan holda uzatadi, origin uni taniydi"
+      - "Origin TLS'dagi ClientHello'ni o'qib, replay belgisini o'zi aniqlab, ulanishni uzadi"
     answer: 0
     explain: "RFC 8470: handshake tugamasidan oldin qabul qilingan so'rovlarga oraliq tugun Early-Data: 1 qo'shadi (olib tashlay olmaydi). Server qayta ishlash xavfli deb hisoblasa 425 qaytaradi, mijoz (yoki oraliq) esa so'rovni early data'siz qayta yuboradi. Bu mexanizm origin'ga qaror qabul qilishga imkon beradi."
   - q: "pre_shared_key extension'idagi obfuscated_ticket_age nega ticket yoshining o'zi emas, unga ticket_age_add qo'shilgan qiymat?"
     options:
-      - "Server vaqtini mijozdan yashirish uchun"
-      - "Hajmni kamaytirish uchun"
-      - "Passiv kuzatuvchi bir ticket qayta ishlatilmasa, turli ulanishlarni yosh orqali bog'lay olmasligi uchun; server esa ticket_age_add'ni bilgani uchun haqiqiy yoshni tiklaydi"
-      - "Binder hisoblash uchun"
+      - "Mijoz soatining aniq vaqtini serverdan yashirib, mijozni anonim qoldirish uchun"
+      - "Yosh qiymatini kamroq baytga siqib, ClientHello hajmini kichraytirish uchun"
+      - "Kuzatuvchi turli ulanishlarni ticket yoshi orqali o'zaro bog'lay olmasligi uchun"
+      - "PSK binder'ni hisoblashda ticket'ning maxfiy kaliti sifatida ishlatish uchun"
     answer: 2
     explain: "Yosh ms hisobida bo'lib, ticket_age_add (ticket'ga xos tasodifiy 32 bit) qo'shilib 2^32 moduli bo'yicha uzatiladi. Kuzatuvchi uni ajrata olmaydi, server esa ayirib, freshness tekshiruvida (8.3) kutilgan kelish vaqtini hisoblaydi. Server soati yashirilmaydi, hajm o'zgarmaydi, binder alohida mexanizm."
   - q: "Mijozda 6 kunlik ticket bor, server esa ticket shifrlash kalitini bugun almashtirdi va eski ticket'ni ochib bo'lmaydi. Mijoz ulanganda nima ko'rinadi?"
     options:
-      - "Ulanish xato bilan tugaydi va foydalanuvchi qayta urinishi kerak"
-      - "Server mijozga ticket yaroqsiz degan fatal alert yuboradi"
-      - "TLS yangilanishini tasdiqlaguncha ulanish kutadi"
-      - "Server PSK'ni rad etadi va to'liq handshake bajariladi: xato yo'q, faqat resumption foydasi yo'qoladi va yangi ticket beriladi"
+      - "Ulanish decrypt_error bilan uziladi va mijoz eski ticket'ni o'chirib qayta urinadi"
+      - "Server fatal alert bilan ticket muddati tugaganini aytib, yangi ulanishni so'raydi"
+      - "Server ticket'ni mijoz yuborgan lifetime'ga ishonib, ochmasdan qabul qiladi"
+      - "Server PSK'ni rad etib, to'liq handshake qiladi: foydalanuvchiga xato ko'rinmaydi"
     answer: 3
     explain: "pre_shared_key'ni qabul qilmaslik server uchun oddiy fallback: RFC mijozga resumption'da ham key_share yuborishni tavsiya etadi (8446, 2.2), shuning uchun server to'liq handshake bilan davom etadi. Shuning uchun ticket kalitini aylantirish xavfsiz, lekin ko'p instance'li klasterda kalit hammada sinxron bo'lmasa resumption ulushi (hit rate) tushadi."
 task:

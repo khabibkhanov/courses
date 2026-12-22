@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Nuqtalar jadvalida GiST indeks bor. Kichik to'rtburchak ichidagi nuqtalarni qidirishda ba'zan indeksning bir necha shoxiga tushish kerak bo'ladi. Nega?"
     options:
-      - "GiST muvozanatsiz daraxt, shuning uchun yo'l har safar boshqacha"
-      - "Ichki tugunlardagi qamrab oluvchi predikatlar (bounding box) bir-biri bilan kesishishi mumkin, shuning uchun nuqta bir necha bolaning ichida bo'lishi ehtimoli bor"
-      - "GiST har nuqtani ikki marta saqlaydi"
-      - "Indeks lossy bo'lgani uchun har so'rovda butun daraxt aylanadi"
+      - "GiST muvozanatsiz daraxt, shuning uchun har qidiruvda yo'l uzunligi turlicha bo'ladi"
+      - "Ichki tugunlardagi bounding box'lar o'zaro kesishib, nuqta bir nechtasiga tushishi mumkin"
+      - "GiST chegaradagi nuqtani ikkala qo'shni bo'lakka yozib, ikki marta saqlaydi"
+      - "Indeks lossy bo'lgani uchun har so'rovda daraxtning barcha shoxlari aylanadi"
     answer: 1
     explain: "GiST balanced, lekin bolalar predikatlari (laboratoriyada root'dagi uch box) bir-biriga kirib turadi, shuning uchun so'rov shartiga mos keladigan har bola tekshiriladi. SP-GiST'da esa bo'laklar kesishmaydi. GiST'ni muvozanatsiz deyish noto'g'ri (muvozanatsiz bu SP-GiST), indeks butun daraxtni aylanmaydi va qiymatlar ikki marta saqlanmaydi."
   - q: "places(loc point) ustida GiST indeks bor. ORDER BY loc <-> point(5000, 5000) LIMIT 5 laboratoriyada Index Scan va 8 buffer, indekssiz Sort + Seq Scan va yuzlab buffer berdi. Indeks buni nega qila oladi?"
     options:
-      - "GiST barcha nuqtalarni masofa bo'yicha tartiblab saqlaydi"
-      - "Planner LIMIT 5 ni indeksdan oldin qo'llaydi"
-      - "GiST ordering operatorni (amcanorderbyop) qo'llaydi: daraxtni masofaning pastki chegarasi bo'yicha ustuvor navbat bilan aylanib, nuqtalarni masofa o'sish tartibida qaytaradi"
-      - "Index Scan har doim LIMIT bilan tezlashadi"
+      - "GiST nuqtalarni har qanday so'rov nuqtasiga masofa bo'yicha tartiblab saqlaydi"
+      - "Planner LIMIT 5 ni indeksdan oldin qo'llab, beshta qator topilishi bilan to'xtaydi"
+      - "GiST ordering operatorni qo'llaydi: nuqtalarni masofa tartibida qaytaradi (KNN)"
+      - "Index Scan LIMIT bilan istalgan indeks turida saralashsiz eng yaqinlarini beradi"
     answer: 2
     explain: "GiST va SP-GiST ordering operatorlarni (amcanorderbyop) qo'llaydi: distance metodi bo'yicha eng yaqin shoxdan boshlab nuqtalar masofa tartibida chiqadi (KNN). Indeksda nuqtalar masofa bo'yicha tartiblanmagan, masofa so'rov nuqtasiga bog'liq. GIN va BRIN bunday xizmat bermaydi."
   - q: "bookings jadvalida EXCLUDE USING gist (room WITH =, during WITH &&) cheklovi bor. Qaysi INSERT rad etiladi?"
@@ -38,10 +38,10 @@ quiz:
     explain: "Cheklov: xona teng va oraliqlar kesishsa (&&) ziddiyat. Shu xonada [11:30, 12:30) va [10:00, 12:00) kesishadi. Chegarasi yarim ochiq [) oraliqlarda [12:00, 13:00) va [9:00, 10:00) oldingi oraliq bilan umumiy nuqtaga ega emas. Boshqa xonadagi qator xona sharti (=) bo'yicha farqlanadi. Laboratoriyada aynan shu ziddiyat xatosi chiqdi."
   - q: "Exclusion constraint'ni (room integer WITH =, during tstzrange WITH &&) GiST bilan yaratish uchun nima kerak bo'ladi?"
     options:
-      - "Hech narsa: GiST integer tenglik operatorini o'zi biladi"
-      - "btree_gist extension'i: u integer va boshqa skalyar tiplar uchun GiST opclass beradi, shunda = operatori GiST indeksida ishlaydi"
-      - "pg_trgm extension'i"
-      - "Jadvalni partitsiyalash"
+      - "Hech narsa: core GiST integer uchun = opclass'ini o'zi biladi"
+      - "btree_gist extension'i: integer = uchun GiST opclass beradi"
+      - "pg_trgm extension'i: integer qiymatlarga GiST opclass qo'shadi"
+      - "Jadvalni room bo'yicha partitsiyalab, during'ni GiST'ga qo'yish"
     answer: 1
     explain: "Range tiplari uchun GiST opclass core'da bor, lekin integer uchun yo'q: = operatorini GiST indeksida ishlatish uchun btree_gist kerak. Shuning uchun xona ID (=) va vaqt oralig'i (&&) aralash cheklovlarda odatda btree_gist o'rnatiladi. pg_trgm matn o'xshashligi uchun."
   - q: "path ustida spgist (text_ops) indeks bor. Qaysi so'rov undan foydalana olmaydi?"
@@ -54,18 +54,18 @@ quiz:
     explain: "Radix tree matnni prefiks bo'yicha bo'ladi, shuning uchun prefiks (^@ va u orqali LIKE 'prefiks%') va tenglik tez. Oxiri bo'yicha LIKE '%abc' daraxtning bo'linish qoidasiga mos kelmaydi va laboratoriyada Seq Scan chiqdi. Bunday qidiruv uchun pg_trgm (49-darsda)."
   - q: "PostgreSQL 19 ga ko'tarilgandan keyin inet ustidagi GiST indeksi haqida nima to'g'ri?"
     options:
-      - "Core'da inet uchun GiST opclass yo'q, btree_gist kerak"
-      - "GiST inet uchun umuman olib tashlangan"
-      - "inet uchun default GiST opclass endi core'dagi inet_ops; btree_gist'ning inet/cidr opclass'lari noto'g'ri qator tashlab yuborishi mumkin va pg_upgrade ularni ishlatadigan klasterni ko'tarishga ruxsat bermaydi"
-      - "Hech narsa o'zgarmagan"
+      - "Core'da inet uchun GiST opclass yo'q, shuning uchun btree_gist hamon shart"
+      - "GiST'ning inet qo'llovi olib tashlangan, o'rniga B-tree yoki SP-GiST kerak"
+      - "Default opclass endi core'dagi inet_ops, btree_gist'niki esa xatoli"
+      - "Hech narsa o'zgarmagan: default opclass hamon btree_gist'ning gist_inet_ops"
     answer: 2
-    explain: "Release notes: inet va cidr uchun default opclass btree_gist'dan core GiST'ga o'tkazildi, chunki btree_gist opclass'lari kerakli qatorlarni chiqarib yubora olardi. Laboratoriyada btree_gist'siz `CREATE INDEX ... USING gist (ip)` inet_ops bilan yaratiladi va `<<=` so'rovi indeksdan o'tadi."
+    explain: "Release notes: inet va cidr uchun default opclass btree_gist'dan core GiST'ga (inet_ops) o'tkazildi, chunki btree_gist opclass'lari kerakli qatorlarni chiqarib yubora olardi; ularni ishlatadigan indeksli klasterni pg_upgrade ko'tarmaydi. Laboratoriyada btree_gist'siz `CREATE INDEX ... USING gist (ip)` inet_ops bilan yaratiladi va `<<=` so'rovi indeksdan o'tadi."
   - q: "UNIQUE (emp, during WITHOUT OVERLAPS) cheklovi (temporal key) ichkarida qanday ishlaydi?"
     options:
-      - "Oddiy B-tree UNIQUE indeksi bilan"
-      - "Triggerlar bilan, indekssiz"
-      - "Hash indeks bilan"
-      - "GiST asosidagi exclusion constraint sifatida: emp tenglik, during esa kesishmaslik (&&) bo'yicha tekshiriladi"
+      - "Oddiy B-tree UNIQUE indeksi bilan: (emp, during) juftligi tengligi tekshiriladi"
+      - "Ichki triggerlar bilan, indekssiz: har INSERT mavjud oraliqlarni o'qib chiqadi"
+      - "Hash indeks bilan: emp va during qiymatlari bitta hash kodga birlashtiriladi"
+      - "GiST asosidagi exclusion constraint sifatida: emp uchun =, during uchun &&"
     answer: 3
     explain: "Hujjatga ko'ra WITHOUT OVERLAPS cheklovi EXCLUDE USING GIST (emp WITH =, during WITH &&) kabi ishlaydi. Laboratoriyada xato xabari ham 'violates exclusion constraint' deydi. B-tree va hash oraliq kesishishini tekshira olmaydi, triggerlar esa parallel tranzaksiyalarda ishonchsiz."
 task:

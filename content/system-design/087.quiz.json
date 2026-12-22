@@ -4,10 +4,10 @@
     {
       "q": "GPS treker har 10 soniyada nuqta yuboradi. Gorilla uslubidagi delta-of-delta kodlashda vaqt belgilari nega juda yaxshi siqiladi?",
       "options": [
-        "Vaqt belgilari ZSTD bilan siqilgani uchun",
-        "Qo'shni nuqtalar orasidagi farq deyarli doim bir xil, shuning uchun farqlar farqi deyarli doim 0 va bitta bit bilan kodlanadi",
-        "Vaqt belgilari 32 bitga qisqartirilgani uchun",
-        "Vaqt belgilari faqat har 1000-nuqtada saqlangani uchun"
+        "Vaqt belgilari blok bo'lib yig'ilib, umumiy ZSTD kompressor bilan siqilgani uchun",
+        "Farq deyarli o'zgarmaydi, farqlar farqi ko'pincha 0 bo'lib, 1 bit oladi",
+        "Har bir vaqt belgisi 64 bitdan 32 bitga qisqartirib saqlangani uchun",
+        "Faqat har 1000-nuqtaning vaqti saqlanib, qolganlari tashlab yuborilgani uchun"
       ],
       "answer": 1,
       "why": "Davriy ma'lumotda delta doimiy, delta-of-delta esa 0 ga yaqin. Gorilla maqolasida vaqt belgilarining taxminan 96 foizi bitta bitga siqilgan."
@@ -15,10 +15,10 @@
     {
       "q": "90 kundan eski telemetriyani o'chirishning eng to'g'ri usuli qaysi?",
       "options": [
-        "Har kecha DELETE FROM gps WHERE ts < now() - 90 kun",
-        "Vaqt bo'yicha partition/chunk qilib, eski bo'lakni butunlay tashlash (drop_chunks, DROP PARTITION yoki TTL)",
-        "Jadvalni har 90 kunda TRUNCATE qilish",
-        "Eski qatorlarni UPDATE bilan NULL ga aylantirish"
+        "Har kecha `DELETE FROM gps WHERE ts < now() - interval '90 days'`",
+        "Vaqt bo'yicha partition/chunk qilib, eski bo'lakni butunlay tashlash",
+        "Jadvalni har 90 kunda bir marta `TRUNCATE` bilan to'liq tozalab turish",
+        "Eski qatorlarni `UPDATE` bilan NULL ga aylantirib, joyni bo'shatish"
       ],
       "answer": 1,
       "why": "Bo'lakni tashlash metadata amali va deyarli bepul. Katta DELETE esa vacuum, bloat va IO yuklamasini keltiradi."
@@ -26,21 +26,21 @@
     {
       "q": "Soatlik rollup jadvalida har soat uchun faqat avg(speed) saqlangan. Kunlik o'rtacha tezlikni shu 24 ta avg ning o'rtachasi sifatida olish nimaga olib keladi?",
       "options": [
-        "Aniq natija, chunki har soat teng og'irlikda",
-        "Noto'g'ri natija bo'lishi mumkin, chunki soatlarda nuqtalar soni har xil; sum va count saqlash kerak edi",
-        "Faqat yaxlitlash xatosi, amalda farq yo'q",
-        "ClickHouse bunday so'rovga ruxsat bermaydi"
+        "Aniq natija, chunki har bir soat kun ichida teng og'irlikka ega bo'ladi",
+        "Noto'g'ri bo'lishi mumkin: nuqtalar soni har xil, sum va count kerak",
+        "Faqat mayda yaxlitlash xatosi chiqadi, amalda esa natijada farq bo'lmaydi",
+        "ClickHouse o'rtachalarning o'rtachasini hisoblaydigan so'rovni rad etadi"
       ],
       "answer": 1,
       "why": "O'rtachalarning o'rtachasi faqat har bir guruh hajmi teng bo'lsa to'g'ri. Rollupda sum va count yoki agregat state saqlanadi."
     },
     {
-      "q": "ClickHouse ga 1 000 ta qurilmadan kelgan har bir GPS nuqtani alohida INSERT qilish (soniyasiga 1 000 insert) nimaga olib keladi?",
+      "q": "ClickHouse ga 1 000 ta qurilmadan kelgan har bir GPS nuqtani sinxron rejimda (`async_insert = 0`) alohida INSERT qilish (soniyasiga 1 000 insert) nimaga olib keladi?",
       "options": [
-        "Muammo yo'q, ClickHouse har bir insertni xotirada buferlaydi",
-        "Har bir insert yangi part yaratadi, merge'lar ulgurmaydi va oxir-oqibat Too many parts xatosi chiqadi",
-        "Faqat replication sekinlashadi",
-        "Sparse index har bir qator uchun yozuv qo'shib, xotira to'ladi"
+        "Muammo yo'q, chunki bu rejimda ham server insertlarni xotirada buferlaydi",
+        "Har insert yangi part yaratadi va Too many parts xatosi chiqadi",
+        "Faqat replication sekinlashadi, asosiy node dagi yozish esa ta'sirlanmaydi",
+        "Sparse index har qatorga alohida yozuv qo'shib, xotirani to'ldirib yuboradi"
       ],
       "answer": 1,
       "why": "Sinxron insert har safar diskda part hosil qiladi. Tavsiya: 10 000 - 100 000 qatorli batch, soniyasiga taxminan bitta insert yoki async_insert."
@@ -48,10 +48,10 @@
     {
       "q": "Asosiy so'rov - 'bitta qurilmaning tanlangan kundagi marshruti'. ClickHouse jadvali uchun qaysi ORDER BY eng mos?",
       "options": [
-        "ORDER BY (ts)",
-        "ORDER BY (ts, device_id)",
-        "ORDER BY (tenant_id, device_id, ts)",
-        "ORDER BY (lat, lon)"
+        "`ORDER BY (ts, device_id)`",
+        "`ORDER BY (tenant_id, ts, device_id)`",
+        "`ORDER BY (tenant_id, device_id, ts)`",
+        "`ORDER BY (tenant_id, lat, lon)`"
       ],
       "answer": 2,
       "why": "Shunda bitta qurilmaning nuqtalari diskda ketma-ket yotadi va sparse index orqali bir necha granule o'qiladi. (ts, device_id) da qurilma nuqtalari butun kun bo'ylab sochiladi."
@@ -81,10 +81,10 @@
     {
       "q": "Qurilma 3 kun aloqasiz bo'lib, keyin eski nuqtalarni yubordi. TimescaleDB continuous aggregate bilan nima bo'ladi?",
       "options": [
-        "Eski nuqtalar agregatga hech qachon tushmaydi",
-        "O'zgarish invalidation log'iga yoziladi va keyingi refresh paytida tegishli bucket'lar qayta hisoblanadi",
-        "Butun agregat noldan qayta quriladi",
-        "Insert rad etiladi, chunk allaqachon yopilgan"
+        "Eski nuqtalar xom jadvalga tushadi, lekin agregatga hech qachon kirmaydi",
+        "O'zgarish log'ga yozilib, keyingi refresh da bucket'lar qayta hisoblanadi",
+        "Kechikkan bitta nuqta kelishi bilan butun agregat noldan qayta quriladi",
+        "Insert rad etiladi, chunki o'sha kunlarning chunk'i allaqachon yopilgan"
       ],
       "answer": 1,
       "why": "Continuous aggregate eski vaqtdagi o'zgarishlarni log qiladi va refresh faqat ta'sirlangan bucket'larni qayta hisoblaydi. Refresh oynasi bu vaqtni qamrashi kerak."
@@ -92,10 +92,10 @@
     {
       "q": "ClickHouse da TTL ts + INTERVAL 90 DAY DELETE qo'yilgan. Muddati o'tgan qator nega yana bir necha soat so'rovda ko'rinishi mumkin?",
       "options": [
-        "TTL faqat server qayta ishga tushganda ishlaydi",
-        "TTL faqat merge paytida qo'llanadi, merge_with_ttl_timeout standart 4 soat",
-        "TTL faqat ClickHouse Cloud da ishlaydi",
-        "Bu bug, TTL darhol ishlashi kerak"
+        "TTL faqat ClickHouse server qayta ishga tushganda qo'llanadi",
+        "TTL fon merge paytida qo'llanadi, `merge_with_ttl_timeout` esa 4 soat",
+        "TTL faqat ClickHouse Cloud da ishlaydi, boshqa joyda e'tiborsiz",
+        "Bu bug, chunki TTL qatorlarni muddati tugagan zahoti o'chiradi"
       ],
       "answer": 1,
       "why": "ClickHouse eskirgan qatorlarni fon merge paytida olib tashlaydi. Zarur bo'lsa so'rovda ts filtri qo'shiladi yoki OPTIMIZE ... FINAL ishlatiladi."

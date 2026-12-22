@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Martinning \"Screaming Architecture\" g'oyasi papka tuzilishiga qanday qo'llanadi?"
     options:
-      - "Papkalar framework nomi bilan atalishi kerak"
-      - "Papka tuzilishiga qarab tizim nima ish qilishi (domen va use case'lar) ko'rinishi kerak, qaysi framework ishlatilgani emas"
-      - "Barcha fayllar bitta papkada bo'lishi kerak"
-      - "Papka nomlari katta harflarda bo'lishi kerak"
+      - "Yuqori darajadagi papkalar framework va uning tushunchalari nomi bilan atalsin"
+      - "Papkalarga qarab tizim nima qilishi (domen, use case'lar) ko'rinib tursin"
+      - "Barcha fayllar bitta tekis papkada tursin, qidiruv IDE orqali bajarilsin"
+      - "Papka nomlari katta harflar bilan yozilsin, shunda ular uzoqdan ko'rinadi"
     answer: 1
     explain: "Martin binoning chizmasiga qarab uning uy yoki kutubxona ekanini bilish mumkinligi kabi, kod tuzilmasiga qarab ham tizim nima qilishi ko'rinishi kerak deydi. `controllers/`, `services/`, `models/` faqat \"bu NestJS ilovasi\" deydi, `vehicles/`, `billing/`, `fuel/` esa \"bu transport parki tizimi\" deydi."
   - q: "Next.js App Router'da `app/vehicles/_components/VehicleCard.tsx` fayli haqida qaysi gap to'g'ri?"
     options:
-      - "U `/vehicles/_components` URL'iga aylanadi"
-      - "Uni `app` ichida saqlab bo'lmaydi"
-      - "`_` bilan boshlangan private folder routing tizimidan chiqariladi. Lekin `page` yoki `route` fayli bo'lmasa, colocated fayllar baribir public bo'lmaydi"
-      - "U faqat Pages Router'da ishlaydi"
+      - "U brauzerda `/vehicles/_components/VehicleCard` manzili bo'yicha ochiladi"
+      - "Bunday faylni `app` ichida saqlab bo'lmaydi: u yerda `page` va `route` turadi"
+      - "U private folder'da: routing tizimidan butunlay chiqariladi"
+      - "Pastki chiziqli papkalar Pages Router qoidasi: App Router uni oddiy segment deydi"
     answer: 2
     explain: "Next.js hujjatiga ko'ra segment faqat `page` yoki `route` fayli bo'lganda public bo'ladi, shuning uchun boshqa fayllarni `app` ichida xavfsiz colocate qilish mumkin. Private folder bunga qo'shimcha ravishda papkani routing'dan butunlay chiqaradi va niyatni aniq ko'rsatadi."
   - q: "NestJS'da `@Global()` modullarini ko'p ishlatish nega tavsiya etilmaydi?"
     options:
-      - "Ular ishlamaydi"
-      - "Ular sekinroq"
-      - "Ular faqat test muhitida ishlaydi"
-      - "Ular bog'liqliklarni yashiradi: modul nima ishlatishini `imports`dan ko'rib bo'lmaydi. NestJS hujjati aniq import'larni afzal ko'radi"
+      - "Global modul provider'lari boshqa modullarga ko'rinmay qoladi va DI xato beradi"
+      - "Har bir global modul so'rov kelganda qayta yaratilib, ilovani sekinlashtiradi"
+      - "Ular test muhiti uchun mo'ljallangan, production'da esa o'chirib qo'yiladi"
+      - "Ular bog'liqlikni yashiradi: modul nima ishlatishi `imports`da ko'rinmaydi"
     answer: 3
     explain: "NestJS hujjati hamma narsani global qilish tavsiya etilgan dizayn amaliyoti emasligini aytadi: aniq import'lar bog'liqliklarni nazorat ostida va ko'rinadigan qiladi. Global modulni odatda bir marta, root yoki core modulda ro'yxatdan o'tkazish kerak."
   - q: "Barrel fayl (`index.ts` bilan qayta eksport) ning qaysi kamchiligi eng ko'p real muammoga sabab bo'ladi?"
     options:
-      - "Fayl nomlari uzunlashadi"
-      - "Aylanma import'lar va keraksiz modullarni yuklash: bitta funksiya uchun import butun papkani tortib keladi, bu test va dev server'ni sekinlashtiradi va circular dependency xavfini oshiradi"
-      - "TypeScript barrel fayllarni qo'llab-quvvatlamaydi"
-      - "Prettier ularni formatlay olmaydi"
+      - "Fayl nomlari va import yo'llari uzayib, kodni o'qish qiyinlashib ketadi"
+      - "Aylanma import'lar va ortiqcha modullar yuklanishi: butun papka tortiladi"
+      - "TypeScript `export *`ni tip darajasida qo'llamaydi va tiplar `any` bo'ladi"
+      - "Prettier va ESLint qayta eksport qatorlarini tekshira ham, formatlay ham olmaydi"
     answer: 1
     explain: "Barrel ichki modul uchun ochiq API yaratadi, lekin `export *` hamma narsani bitta nuqtaga yig'adi. Natijada import grafi kattalashadi, bundler va test runner ko'proq fayl yuklaydi, va papkalar bir-birining barrel'idan import qilsa, aylanma bog'liqlik paydo bo'ladi."
   - q: "Qaysi holatda layer bo'yicha (controllers/, services/, repositories/) tuzilma o'rinli bo'lishi mumkin?"
     options:
-      - "Kichik, bitta domenli servis yoki CRUD API, unda feature'lar kam va ular bir-biri bilan chambarchas"
-      - "100 ta modulli monolit"
-      - "Bir nechta jamoa ishlaydigan loyiha"
-      - "Hech qachon"
+      - "Kichik, bitta domenli CRUD servis: feature'lar kam va o'zaro chambarchas"
+      - "100 ta modulli katta monolit: bir xil turdagi fayllar birga turadi"
+      - "Bir nechta jamoa ishlaydigan loyiha: har jamoa o'z qatlamini oladi"
+      - "O'rinli holat yo'q: feature tuzilmasi har qanday hajmda afzal"
     answer: 0
     explain: "Feature bo'yicha tuzilmaning foydasi feature'lar soni va mustaqilligi bilan o'sadi. 5-6 ta endpoint'li kichik servisda layer tuzilmasi oddiy va tushunarli. Muammo loyiha o'sganda boshlanadi: bitta o'zgarish uchun 4 ta papkaga borish kerak bo'ladi."
 task:

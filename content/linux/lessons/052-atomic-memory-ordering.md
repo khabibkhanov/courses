@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Ikki oqim har biri o'z hisoblagichini 50 000 000 marta atomik oshiradi. Hisoblagichlar massivda qo'shni (4 bayt farq bilan). Bitta cache line ichida bo'lgani uchun dastur 7-9 barobar sekin ishladi. Bu qanday hodisa va nima qilish kerak?"
     options:
-      - "Data race: hisoblagichlarni mutex bilan o'rash kerak"
-      - "Kernel scheduler oqimlarni bitta yadroga bog'lagan: `taskset` bilan ajratish kerak"
-      - "False sharing: mantiqan mustaqil o'zgaruvchilar bitta cache line'da bo'lgani uchun yozuv har safar line'ni boshqa yadrodan tortib oladi. Hisoblagichlarni 64 bayt chegarasiga to'ldirib (padding) ajratish kerak"
-      - "Atomik amallar o'zi sekin: oddiy `++` ga qaytish kerak"
+      - "Data race: ikki oqim bitta line'ga yozmoqda, hisoblagichlarni umumiy mutex bilan o'rash"
+      - "Scheduler ikkala oqimni bitta yadroga bog'lagan: `taskset` bilan ikkiga ajratish kerak"
+      - "False sharing: hisoblagichlarni 64 baytlik padding bilan alohida line'larga ajratish"
+      - "Atomik amalning o'zi shunchalik sekin: tezlik uchun oddiy `++` amaliga qaytish kerak"
     answer: 2
     explain: "Hisoblagichlar ham mustaqil, data race ham yo'q, lekin MESI protokoli yozuvchi yadroga line'ning yagona egaligini (Modified) beradi va boshqasidagi nusxani Invalid qiladi. Natijada line yadrolar orasida ping-pong qiladi. Padding bilan o'lchovda 1800-2300 ms dan 240 ms ga tushdi. Mutex yanada sekinlashtiradi, oddiy `++` esa race qo'shadi."
   - q: "x86 protsessorida store buffering (SB) testi: T0 `x=1; r1=y`, T1 `y=1; r2=x`. Real C dasturida `memory_order_relaxed` bilan 2 000 000 urinishda `r1=0, r2=0` bir necha ming marta chiqdi. seq_cst bilan 0 marta. Nega?"
     options:
-      - "Relaxed rejimda kompilyator yozuvlarni tashlab yuboradi"
-      - "Har yadroning store buffer'i yozuvni hali umumiy keshga chiqarmagan, load esa shu paytda eski qiymatni o'qiydi. seq_cst store `xchg` ga aylanib buferni bo'shatadi va load'dan keyin bajariladi"
-      - "x86 load'larni load'lar bilan qayta tartiblaydi"
-      - "seq_cst yadrolarni bitta CPU'ga bog'laydi"
+      - "Relaxed rejimda kompilyator `x` va `y` ga yozuvlarni keraksiz deb topib, tashlab yuboradi"
+      - "Store buffer'dagi yozuv hali umumiy keshga chiqmasidan, keyingi load eski qiymatni o'qiydi"
+      - "x86 bitta yadroning ikkita load amalini o'zaro qayta tartiblaydi, seq_cst buni taqiqlaydi"
+      - "seq_cst ikkala oqimni bitta CPU'da navbat bilan bajaradi, shunda poyga umuman bo'lmaydi"
     answer: 1
     explain: "x86-TSO'da store o'z buferida kutadi, keyingi load esa boshqa manzildan o'qiy oladi: 'load store'dan o'zib ketadi'. Bu x86'da ruxsat etilgan yagona qayta tartiblash turi. seq_cst store `xchg` yoki mfence bilan buferni bo'shatadi. Kompilyator yozuvni tashlamaydi, load-load qayta tartiblash x86'da yo'q, yadro bog'lash yo'q."
   - q: "Message passing: T0 `data=42; flag=1`, T1 `if (flag==1) read(data)`. x86'da bu hech qachon `flag=1` va eski `data` ko'rinishini bermaydi, lekin ARM'da berishi mumkin. Portativ C kodida nima qilish kerak?"
     options:
-      - "Hech narsa: x86'da ishladi, demak to'g'ri"
-      - "`flag`ni `volatile` qilish"
-      - "Ikkala o'zgaruvchini ham `memory_order_seq_cst` bilan yozish va o'qish"
-      - "`flag`ga release store va acquire load qo'yish: data yozuvi flag yozuvidan oldin, data o'qish flag o'qishdan keyin ko'rinishi kafolatlanadi"
+      - "Hech narsa qilish shart emas: x86'da sinov o'tgan bo'lsa, C kodi boshqa CPU'da ham to'g'ri"
+      - "`flag`ni `volatile` qilish: kompilyator ham, ARM protsessori ham tartibni saqlab qoladi"
+      - "`data` yozuvi va o'qishini `relaxed` atomic qilish, `flag`ni esa oddiy o'zgaruvchi qoldirish"
+      - "`flag`ga release store va acquire load: `data` `flag`dan oldin ko'rinishi kafolatlanadi"
     answer: 3
     explain: "x86 store-store va load-load tartibini saqlaydi, shuning uchun xato x86'da ko'rinmaydi, lekin C11 modeli bunga kafolat bermaydi: kompilyator yoki ARM almashtirishi mumkin. Release/acquire juftligi aynan kerakli kafolatni beradi va x86'da qo'shimcha buyruqsiz (oddiy `mov`) kompilyatsiya bo'ladi. Seq_cst ham ishlaydi, lekin keraksiz qimmat. `volatile` C'da tartib bermaydi."
   - q: "`atomic_fetch_add(&n, 1)` x86-64'da qaysi buyruqqa aylandi va nima uchun u bo'linmas?"
     options:
-      - "`lock xadd`: lock prefiksi protsessorga cache line'ni butun amal davomida eksklyuziv ushlashni buyuradi"
-      - "Oddiy `add` va keyin `mfence`"
-      - "`syscall`: kernel o'zi bo'linmaslikni ta'minlaydi"
-      - "`mov` va `inc`, chunki x86'da hamma narsa atomik"
+      - "`lock xadd`: `lock` prefiksi cache line'ni butun amal davomida eksklyuziv ushlab turadi"
+      - "Oddiy `add` va keyin `mfence`: fence o'qish, qo'shish va yozishni bitta amalga aylantiradi"
+      - "`syscall` orqali: kernel amal davomida uzilishlarni o'chirib, bo'linmaslikni ta'minlaydi"
+      - "`mov` va `inc`: x86'da tekislangan xotiraga har qanday buyruqlar ketma-ketligi atomik"
     answer: 0
     explain: "Kompilyator chiqishida `lock xadd` ko'rindi. `lock` prefiksi amal davomida line'ni Modified holatda ushlab turadi, boshqa yadro bu paytda unga tega olmaydi. Atomic uchun system call kerak emas. Oddiy `add` + `mfence` read-modify-write'ni bo'linmas qilmaydi."
   - q: "Laboratoriyada `SB+mfence` TSO modelida `r1=0, r2=0` natijasini bermadi. Real kod uchun bundan qanday xulosa to'g'ri?"
     options:
-      - "mfence hamma xotira murojaatini sekinlashtiradi: uni doim ishlatish kerak"
-      - "mfence faqat modelda ishlaydi, real protsessorda yo'q"
-      - "store'dan keyin fence buferni bo'shatadi va load buferdagi yozuv umumiy ko'rinishga chiqquncha kutadi; fence faqat store keyin load tartibi muhim joylarga kerak (masalan Dekker/Peterson), qolgan joyda ortiqcha"
-      - "Fence faqat ARM'da kerak, x86'da bu test har doim to'g'ri"
+      - "mfence hamma xotira murojaatini tezlashtiradi: uni har bir store'dan keyin qo'yish kerak"
+      - "mfence TSO modelidagina ta'sir qiladi, real x86 protsessorda u hech narsani o'zgartirmaydi"
+      - "Fence store-load tartibi muhim joyga kerak (masalan Dekker), qolgan joyda u ortiqcha"
+      - "Fence faqat ARM'ga kerak: x86'da `SB` testi fence'siz ham doim to'g'ri natija beradi"
     answer: 2
-    explain: "Real x86 dasturida ham seq_cst variantida 0 marta chiqdi. Fence narxli: u store buffer'ni bo'shatishga majbur qiladi. x86'da barcha boshqa tartiblar bepul saqlanadi, shuning uchun faqat store-load talab qiladigan algoritmlarda kerak. Birinchi variant ortiqcha ehtiyotkorlik, ikkinchi va to'rtinchisi xato (fence real x86'da ishlaydi, va aynan x86'da SB sinaldi)."
+    explain: "Real x86 dasturida ham seq_cst variantida 0 marta chiqdi. Fence narxli: u store buffer'ni bo'shatishga majbur qiladi. x86'da qolgan tartiblar bepul saqlanadi, shuning uchun fence faqat store-load tartibini talab qiladigan algoritmlarda kerak. Uni har joyga qo'yish ortiqcha ehtiyotkorlik. Fence real x86'da ishlaydi, SB testi ham aynan x86'da fence'siz (0, 0) berishi mumkin."
   - q: "Node.js `SharedArrayBuffer` ustida ikki worker `Atomics.store(v, 0, 1)` va `Atomics.load(v, 1)` ni ishlatadi (Dekker kabi). JavaScript xotira modeli bu amallar uchun nima kafolatlaydi?"
     options:
-      - "Kafolat yo'q: x86'da `r1=0, r2=0` chiqishi mumkin"
-      - "Atomics amallari sequentially consistent: ular orasida yagona umumiy tartib bor va store-load qayta tartiblash bo'lmaydi"
-      - "Faqat `Atomics.add` atomik, `store` va `load` oddiy"
-      - "Kafolat yaratish uchun har safar `Atomics.wait` chaqirish kerak"
+      - "Kafolat yo'q: x86'ning store buffer'i sabab `r1=0, r2=0` natijasi chiqishi mumkin"
+      - "Atomics amallari sequentially consistent: yagona umumiy tartib bor, `r1=0, r2=0` chiqmaydi"
+      - "Faqat `Atomics.add` kabi read-modify-write atomik, `store` va `load` esa oddiy murojaat"
+      - "Kafolat uchun har `Atomics.store` dan keyin `Atomics.wait` chaqirib, tartib o'rnatish kerak"
     answer: 1
-    explain: "ECMAScript'da Atomics amallari seq_cst: ular uchun yagona umumiy tartib bor, shuning uchun SB natijasi (`r1=0, r2=0`) chiqmaydi. Birinchi va uchinchi variant Atomics.store va load'ni oddiy xotira murojaati bilan adashtiradi. `Atomics.wait` kutish uchun, tartib uchun emas."
+    explain: "ECMAScript'da Atomics amallari seq_cst: ular uchun yagona umumiy tartib bor, shuning uchun SB natijasi (`r1=0, r2=0`) chiqmaydi. `Atomics.store` va `load` oddiy xotira murojaati emas, shuning uchun x86 store buffer'i haqidagi mulohaza ularga taalluqli emas. `Atomics.wait` kutish uchun, tartib uchun emas."
 task:
   title: "Fence qaysi natijani yopadi"
   prompt: |

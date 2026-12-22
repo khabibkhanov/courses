@@ -12,18 +12,18 @@ sources:
 quiz:
   - q: "`worker` pod'i `/data` ga yozadi. Deployment'ni yangilashda pod qayta yaratildi va fayllar yo'qoldi. `/data` `volumes` da `emptyDir` sifatida berilgan edi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "`terminationGracePeriodSeconds` ni oshirish"
-      - "`emptyDir` ni `medium: Memory` ga almashtirish"
-      - "`/data` ni PVC'ga bog'lash: PVC pod'dan alohida obyekt, pod o'chsa ham qoladi"
-      - "Image ichiga `/data` katalogini COPY qilish"
+      - "`terminationGracePeriodSeconds`ni oshirib, fayllar saqlanishiga vaqt berish"
+      - "`emptyDir`ga `medium: Memory` qo'yib, fayllarni node xotirasida saqlash"
+      - "`/data`ni PVC'ga bog'lash: PVC pod'dan alohida obyekt, shuning uchun pod o'chsa ham qoladi"
+      - "Image'ga `/data` katalogini `COPY` qilib, fayllarni qatlamda saqlash"
     answer: 2
     explain: "`emptyDir` pod bilan birga yaratiladi va o'chadi (Memory varianti ham). PVC namespace'dagi alohida obyekt, uning hayoti pod'ga bog'liq emas: yangi pod xuddi shu claim'ni mount qilib eski fayllarni ko'radi. Grace period va image'ga COPY ma'lumot saqlanishiga ta'sir qilmaydi."
   - q: "Klasterda default StorageClass `local-path` (`WaitForFirstConsumer`). `kubectl apply` bilan PVC yaratildi, lekin pod hali yo'q. `kubectl get pvc` nima ko'rsatadi va nega?"
     options:
-      - "`Bound`: provisioner darhol volume yaratadi"
-      - "`Pending` va event `waiting for first consumer to be created before binding`: volume qaysi node'da yaratilishini scheduler pod'ni joylashtirgach hal qiladi"
-      - "`Lost`: pod yo'qligi uchun volume yo'qolgan"
-      - "`Pending`, chunki provisioner ishlamayapti, uni qayta ishga tushirish kerak"
+      - "`Bound`: provisioner PVC yaratilishi bilan darhol volume ochadi"
+      - "`Pending`: volume birinchi pod node'ga joylashtirilgandan keyingina yaratiladi"
+      - "`Lost`: PVC'ga mos pod topilmagani uchun volume yo'qolgan deb yoziladi"
+      - "`Pending`: provisioner ishlamayapti, uni qayta ishga tushirish kerak"
     answer: 1
     explain: "`WaitForFirstConsumer` binding va provisioning'ni birinchi pod joylashguncha kechiktiradi, shunda volume pod uchun mos node/zona'da yaratiladi. Bu xato emas, mo'ljallangan holat. `Lost` bound PV yo'qolganda bo'ladi. Provisioner ishlamasa event boshqacha bo'ladi (`ProvisioningFailed`)."
   - q: "PVC 2Gi so'radi, klasterda faqat 5Gi hajmli Available PV bor va sinf/access mode mos. Natija?"
@@ -36,28 +36,28 @@ quiz:
     explain: "Claim uchun hajm kamida so'ralgancha bo'lishi kerak, ko'pi mumkin: claim butun PV'ni oladi (1:1 bog'lanish) va `CAPACITY` PV'ning hajmini ko'rsatadi. PV bo'linmaydi va kichraymaydi. Real k3s'da ham 2Gi so'rov 5Gi PV'ga shunday bog'landi."
   - q: "`reclaimPolicy: Retain` PV'ga bog'langan PVC o'chirildi. PV holati va keyingi qadam?"
     options:
-      - "PV ham o'chadi, ma'lumot yo'qoladi"
-      - "PV `Available` bo'ladi va yangi claim darhol uni oladi"
-      - "PV `Failed` bo'ladi, uni faqat qayta yaratish mumkin"
-      - "PV `Released` bo'ladi: ma'lumot saqlanadi, lekin `claimRef` eski claim'ga ishora qilgani uchun yangi claim uni olmaydi; ma'lumotni olib, `claimRef`ni qo'lda tozalash kerak"
+      - "PV ham o'chadi va diskdagi ma'lumot tozalanib, joy bo'shatiladi"
+      - "PV `Available` bo'ladi va navbatdagi mos claim uni darhol oladi"
+      - "PV `Failed` bo'ladi: uni o'chirib, qayta yaratishdan boshqa yo'l yo'q"
+      - "PV `Released` bo'ladi: yangi claim uni avtomatik olmaydi"
     answer: 3
     explain: "`Retain` PV va undagi ma'lumotni saqlaydi. `Released` PV avvalgi claimant ma'lumotlarini ushlab turadi, shuning uchun avtomatik qayta ishlatilmaydi. Real k3s'da yangi PVC alohida yangi PV oldi, eski PV `Released` qolib ketdi. `Delete` esa PV va storage'ni o'chiradi."
   - q: "PVC'ni pod hali ishlatayotgan paytda `kubectl delete pvc` qilindi. Nima bo'ladi?"
     options:
-      - "PVC `Terminating` holatida qoladi (finalizer `kubernetes.io/pvc-protection`) va pod uni ishlatmay qo'ygach o'chadi"
-      - "PVC darhol o'chadi, pod esa ma'lumotsiz qoladi"
-      - "Pod avtomatik o'chiriladi"
-      - "Delete buyrug'i xato bilan rad etiladi"
+      - "PVC pod uni ishlatmay qo'yguncha `Terminating`da qoladi"
+      - "PVC darhol o'chadi, ishlayotgan pod esa ma'lumotsiz qoladi"
+      - "Pod avtomatik o'chiriladi, keyin PVC ham o'chib ketadi"
+      - "Buyruq xato bilan rad etiladi va PVC `Bound`da qoladi"
     answer: 0
     explain: "Storage object in use protection: PVC'da `pvc-protection` finalizer'i bor, shuning uchun uni ishlatayotgan pod bor ekan o'chirish kechiktiriladi. Shu bilan ishlayotgan pod ostidan volume tortib olinmaydi. Real k3s'da PVC `Terminating` ko'rinishida turdi va pod o'chgach yo'qoldi."
   - q: "`StatefulSet` 3 replika va `volumeClaimTemplates` bilan yaratilgan. `kubectl delete statefulset pg` dan keyin PVC'lar nima bo'ladi (default holatda)?"
     options:
-      - "Hammasi o'chadi, chunki PVC'lar StatefulSet'ning bolalari"
-      - "PVC'lar qoladi: StatefulSet ularni o'chirmaydi (retention policy default `Retain`), pod'lar qayta yaratilsa o'sha ma'lumotni topadi"
-      - "PVC'lar `Released` bo'ladi"
-      - "Faqat oxirgi replika PVC'si qoladi"
+      - "Hammasi o'chadi: PVC'lar StatefulSet'ga `ownerReferences` bilan bog'langan"
+      - "PVC'lar qoladi: PVC retention policy'si default holatda `Retain`"
+      - "PVC'lar `Released` holatiga o'tib, yangi claim kutib turadi"
+      - "`pg-0` PVC'si qoladi, qolgan ikkitasi scale tartibida o'chadi"
     answer: 1
-    explain: "StatefulSet'ning `persistentVolumeClaimRetentionPolicy` default'i `Retain` (59-dars): PVC'lar sale/delete'da o'chirilmaydi. Shu sababli ma'lumot tasodifan yo'qolmaydi, lekin foydalanilmayotgan PVC'lar hisob-kitobda qoladi va qo'lda tozalash kerak."
+    explain: "StatefulSet'ning `persistentVolumeClaimRetentionPolicy` default'i `Retain` (59-dars): PVC'lar scale/delete'da o'chirilmaydi. Shu sababli ma'lumot tasodifan yo'qolmaydi, lekin foydalanilmayotgan PVC'lar hisob-kitobda qoladi va qo'lda tozalash kerak."
 task:
   title: "Statik PV tanlash"
   prompt: |

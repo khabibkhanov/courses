@@ -20,60 +20,60 @@ sources:
 quiz:
   - q: "Node.js serveri `listen({ port, backlog: 10000 })` bilan ishga tushdi, lekin `ss -ltn` Send-Q ustunida 4096 ko'rsatdi (`net.core.somaxconn = 4096`). Nega?"
     options:
-      - "`ss` Send-Q ni 4096 gacha yaxlitlaydi"
-      - "Node.js backlog'ni o'zi 4096 ga kesadi"
-      - "Kernel backlog'ni 4096 gacha o'zgartirishni rad etib, jarayonni to'xtatadi"
-      - "Kernel `listen()` ga berilgan backlog'ni `net.core.somaxconn` bilan cheklaydi: `min(10000, 4096)`"
+      - "`ss` Send-Q ustunida qiymatni eng yaqin 2 ning darajasi 4096 ga yaxlitlaydi"
+      - "Node.js o'z ichida backlog'ni 4096 dan oshirmaydigan qat'iy chegara qo'yadi"
+      - "Kernel katta backlog'da `listen()` xato qaytaradi va Node default 4096 bilan uradi"
+      - "Kernel backlog'ni jimgina `somaxconn` qiymatigacha kesadi: `min(10000, 4096)`"
     answer: 3
     explain: "`listen(fd, backlog)` ning backlog argumenti `net.core.somaxconn` dan oshsa, kernel uni jimgina shu qiymatga kesadi. Shu mashinada real tajriba: backlog berilmasa Node 511 oladi (Send-Q 511), 64 bersangiz 64, 10000 bersangiz 4096. Xato yoki to'xtash yo'q, ilova qaysi qiymat amal qilayotganini faqat `ss -ltn` dan biladi."
   - q: "`/etc/sysctl.d/10-map-count.conf` da `vm.max_map_count=1048576` yozilgan, lekin `sysctl vm.max_map_count` 65530 ko'rsatadi. Eng to'g'ri tushuntirish?"
     options:
-      - "Fayl faqat yuklanganda (boot'da `systemd-sysctl` yoki qo'lda `sysctl --system` / `-p` bilan) qo'llanadi; bu mashinada hech narsa uni yuklamagan, shuning uchun amaldagi qiymat default. Ishlayotgan qiymatni har doim `sysctl` bilan tekshirish kerak"
-      - "Kernel 1048576 ni rad etgan, chunki u juda katta"
-      - "`sysctl` buyrug'i faqat default qiymatlarni ko'rsatadi"
-      - "Fayl nomi `10-` bilan boshlangani uchun e'tiborga olinmaydi"
+      - "Fayl hali yuklanmagan: `sysctl --system` yoki boot'dagi yuklash bajarilishi kerak"
+      - "Kernel 1048576 ni juda katta deb rad etgan va jimgina default'ni qoldirgan"
+      - "`sysctl` buyrug'i kompilyatsiyadagi default'ni o'qiydi, joriy qiymatni emas"
+      - "`10-` prefiksli fayllar o'qilmaydi, nom `99-` bilan boshlanishi shart edi"
     answer: 0
     explain: "`/etc/sysctl.d` fayllari o'z-o'zidan kernel'ga yozilmaydi: ularni boot'da `systemd-sysctl.service` yoki qo'lda `sysctl --system` o'qiydi. Bu VM'da PID 1 systemd emas va qiymatlar default holatda (`kernel.pid_max` ham `/usr/lib/sysctl.d/50-pid-max.conf` dagi 4194304 emas, 32768). `sysctl` esa `/proc/sys` dagi joriy qiymatni o'qiydi, defaultni emas. `10-` prefiksi faqat tartibni belgilaydi."
   - q: "`/usr/lib/sysctl.d/50-app.conf` va `/etc/sysctl.d/50-app.conf` bor, hamda `/usr/lib/sysctl.d/60-tune.conf` bir xil kalitni boshqacha qiymat bilan o'rnatadi. Qaysi qiymat amalda bo'ladi?"
     options:
-      - "`/usr/lib/sysctl.d/50-app.conf` dagi, chunki `/usr/lib` kernel'ga yaqin"
-      - "`/etc/sysctl.d/50-app.conf` dagi, chunki `/etc` yuqori ustuvorlikka ega"
-      - "`60-tune.conf` dagi: bir xil nomli `50-app.conf` dan faqat `/etc` dagisi qoladi, ammo barcha fayllar nom bo'yicha tartiblanadi va nomi keyin turgani (`60-...`) yutadi"
-      - "Ikkalasi ham yozilmaydi, chunki konflikt"
+      - "`/usr/lib` dagi `50-app.conf`: paket fayli kernel default'iga yaqin va ustun"
+      - "`/etc` dagi `50-app.conf`: `/etc` katalogi hamma boshqa fayldan ustun turadi"
+      - "`60-tune.conf` niki: fayllar nom bo'yicha tartiblanadi, oxirgisi yutadi"
+      - "Hech biri: kalit konflikti bo'lsa, systemd uni yozmay, default qoladi"
     answer: 2
-    explain: "sysctl.d(5): bir xil nomli fayllardan faqat eng yuqori ustuvorlikdagi katalogniki (`/etc` > `/run` > `/usr/local/lib` > `/usr/lib`) o'qiladi, so'ng hamma fayl katalogdan qat'i nazar nomi bo'yicha leksikografik tartiblanadi va oxirgi qiymat yutadi. Shuning uchun `60-tune.conf` `50-app.conf` dan keyin keladi va yutadi. Birinchi variant ustuvorlikni teskari qiladi, ikkinchi variant tartiblashni unutadi."
+    explain: "sysctl.d(5): bir xil nomli fayllardan faqat eng yuqori ustuvorlikdagi katalogniki (`/etc` > `/run` > `/usr/local/lib` > `/usr/lib`) o'qiladi, so'ng hamma fayl katalogdan qat'i nazar nomi bo'yicha leksikografik tartiblanadi va oxirgi qiymat yutadi. Shuning uchun `60-tune.conf` `50-app.conf` dan keyin keladi va yutadi. `/etc` ustuvorligi faqat bir xil nomli fayllar orasida ishlaydi, `/usr/lib` esa eng past ustuvorlikka ega."
   - q: "`ulimit -n 32` bilan Node.js 12 ta fayl ochgach `EMFILE` berdi, vaholanki `/proc/sys/fs/file-nr` `590 0 1644179` edi. Muammo qayerda?"
     options:
-      - "`fs.file-max` ni oshirish kerak"
-      - "`fs.nr_open` ni kamaytirish kerak"
-      - "Jarayonning o'z `RLIMIT_NOFILE` chegarasi (`ulimit -n`) tugagan; tizim bo'yicha `fs.file-max` ga hali uzoq (590 / 1644179)"
-      - "Disk to'lgan"
+      - "Tizim bo'yicha ochiq fayllar tugagan: `fs.file-max` ni oshirish kerak"
+      - "`fs.nr_open` juda katta: uni kamaytirsa, limit to'g'ri taqsimlanadi"
+      - "Jarayonning `RLIMIT_NOFILE` chegarasi tugagan, `fs.file-max` esa hali uzoq"
+      - "Diskda inode tugagan: `file-nr` dagi `0` bo'sh joy qolmaganini bildiradi"
     answer: 2
     explain: "Uch qavat: `RLIMIT_NOFILE` (jarayonga), `fs.nr_open` (RLIMIT_NOFILE ko'tarilishi mumkin bo'lgan eng yuqori qiymat) va `fs.file-max` (butun tizim, `file-nr` ning uchinchi soni). Bu yerda birinchi qavat tugadi: Node'ning o'zi allaqachon 20 ta deskriptor ushlab turadi, 32 dan 12 tasi qoldi. `file-max` yoki `nr_open` ni o'zgartirish bu `EMFILE` ni tuzatmaydi."
   - q: "`unshare -n` bilan yangi network namespace'da `sysctl -w net.core.somaxconn=1000` bajarildi, namespace ichida 1000 chiqdi, host'da esa 4096 qoldi. Bundan qanday xulosa kelib chiqadi?"
     options:
-      - "`sysctl -w` faqat vaqtinchalik ishlaydi va darhol qaytariladi"
-      - "`net.core.somaxconn` har network namespace uchun alohida: konteyner o'z qiymatiga ega bo'la oladi va host'ga ta'sir qilmaydi"
-      - "Namespace ichida `sysctl` yozishga ruxsat yo'q, 1000 faqat ko'rsatilgan"
-      - "`somaxconn` faqat root namespace'da o'zgaradi"
+      - "`sysctl -w` vaqtinchalik: host qiymati darhol namespace'ga ham qaytadi"
+      - "`somaxconn` har network namespace'da alohida, host'ga esa ta'sir qilmaydi"
+      - "Namespace ichida yozish kuchga kirmaydi, 1000 esa keshdagi ko'rinish"
+      - "`somaxconn` global, lekin host uni keyingi reboot'dan so'ng ko'radi"
     answer: 1
     explain: "Ko'p `net.*` parametrlar network namespace bo'yicha: yangi namespace default (4096) bilan boshlanadi, ichidagi o'zgarish tashqariga ta'sir qilmaydi. Shuning uchun Docker `--sysctl net.core.somaxconn=...` va Kubernetes pod sysctl'lari konteynerga alohida qiymat beradi. Hamma sysctl bunday emas: `vm.*` va `kernel.*` ning ko'pi butun tizim uchun umumiy."
   - q: "`ss -ltn` da listening socket uchun `Recv-Q 5, Send-Q 4` chiqdi (backlog 4, `nstat` da `TcpExtListenOverflows` o'sib bormoqda). Bu nimani anglatadi va nima qilish kerak?"
     options:
-      - "Accept queue to'lgan: ilova `accept()` qilishga ulgurmayapti (masalan event loop bloklangan); backlog'ni oshirish faqat navbatni uzaytiradi, asosiy yechim ilovani tezlashtirish"
-      - "5 ta ulanish ochiq, 4 tasi yopilgan"
-      - "Tarmoq kartasi buferi to'lgan, MTU ni oshirish kerak"
-      - "Server 5 bayt qabul qilgan, 4 bayt yuborgan"
+      - "Accept navbati to'lgan: ilova `accept()` ga ulgurmayapti, uni tezlashtirish kerak"
+      - "5 ta ulanish `ESTABLISHED`, 4 tasi yopilgan: ulanishlar oqimi normal ishlayapti"
+      - "Tarmoq kartasining RX buferi to'lib, paket tashlayapti: MTU'ni oshirish kerak"
+      - "Socket'da 5 bayt o'qilmagan, 4 bayt yuborilmagan: socket buferlarini kattalashtirish"
     answer: 0
     explain: "Listening socket uchun Recv-Q - accept navbatidagi hozirgi ulanishlar, Send-Q - backlog chegarasi. Recv-Q chegaraga yetgan (backlog 4 da navbat 5 gacha to'ldi) va `ListenOverflows` o'sadi: yangi SYN'lar tushib ketadi, mijoz qayta uradi. Bu holatda sekinlik ilovada: event loop bloklangan. `somaxconn`/backlog'ni oshirish portlashlarni yutadi, lekin barqaror past `accept` tezligini tuzatmaydi."
   - q: "`net.ipv4.ip_local_port_range = 32768 60999` va TIME_WAIT 60 soniya (`ss` da `timewait,59sec`). Bitta (manba IP, manzil IP, manzil port) uchun, ulanishni o'zi yopadigan mijoz doimiy qancha yangi ulanish/s ocha oladi (reuse'siz)?"
     options:
-      - "28232 ulanish/s"
-      - "470.5 ulanish/s: (60999 - 32768 + 1) = 28232 ta port, har biri TIME_WAIT da 60 s band, 28232 / 60"
-      - "60999 ulanish/s"
-      - "1 ulanish/s"
+      - "Taxminan 28232 ulanish/s: port oralig'ining hajmi tezlik chegarasi"
+      - "Taxminan 470 ulanish/s: 28232 ta port, har biri 60 s band bo'ladi"
+      - "Taxminan 1016 ulanish/s: 60999 ta port, har biri 60 s band bo'ladi"
+      - "Taxminan 1 ulanish/s: bitta manzilga TIME_WAIT bittadan o'tkazadi"
     answer: 1
-    explain: "Port oralig'ida 28232 ta port bor. Ulanishni birinchi yopgan tomon TIME_WAIT'da 60 soniya portni band qiladi. Doimiy tezlik chegarasi 28232 / 60 = 470.5 ulanish/s; undan oshsa `connect()` `EADDRNOTAVAIL` beradi. Yechim: keep-alive va ulanish pool'i (asosiy), kerak bo'lsa portlar oralig'ini kengaytirish. Birinchi variant vaqt omilini unutadi."
+    explain: "Port oralig'ida 60999 - 32768 + 1 = 28232 ta port bor. Ulanishni birinchi yopgan tomon TIME_WAIT'da portni 60 soniya band qiladi. Doimiy tezlik chegarasi 28232 / 60 = 470.5 ulanish/s; undan oshsa `connect()` `EADDRNOTAVAIL` beradi. Yechim: keep-alive va ulanish pool'i (asosiy), kerak bo'lsa port oralig'ini kengaytirish. 28232 ulanish/s degan javob TIME_WAIT vaqtini unutadi."
 task:
   title: "sysctl.d qoidalarini hisoblash"
   prompt: |

@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "`v.par_iter().for_each(|x| total += x)` (bunda `let mut total = 0;`) nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "rayon for_each'ni qo'llab-quvvatlamaydi"
-      - "total i32 emas"
-      - "par_iter faqat Vec<String> uchun"
-      - "rayon closure'ni bir vaqtda ko'p thread'dan chaqiradi, shuning uchun u `Fn + Sync` bo'lishi kerak va tashqi o'zgaruvchini o'zgartira olmaydi (E0596); yig'indi uchun sum() yoki reduce() ishlating"
+      - "rayon'da for_each yo'q, parallel iterator faqat `map` va `sum` beradi"
+      - "`total` uchun tip yozilmagan, parallel kodda compiler uni aniqlay olmaydi"
+      - "par_iter qiymatlarni ko'chirib oladi, keyin `v` qarzda qololmaydi"
+      - "Closure `Fn + Sync` bo'lishi shart, u tashqi `total` ni o'zgartira olmaydi"
     answer: 3
     explain: "Parallel iterator closure'lari bir vaqtda ko'p thread'dan chaqiriladi, shuning uchun FnMut emas, Fn va Send/Sync talab qilinadi. Umumiy o'zgaruvchiga yozish data race bo'lardi, compiler uni E0596 bilan to'xtatadi. Yig'ish uchun sum, reduce yoki fold+reduce: har bo'lak o'z qiymatini yig'adi."
   - q: "`par_iter().reduce(|| identity, op)` natijasi to'g'ri va deterministik bo'lishi uchun `op` qanday xususiyatga ega bo'lishi kerak?"
     options:
-      - "Komutativ emas, faqat tez"
-      - "Assotsiativ (guruhlash tartibi natijaga ta'sir qilmaydi), identity esa haqiqiy neytral element bo'lishi kerak"
-      - "Faqat butun sonlar uchun"
-      - "Hech qanday talab yo'q, rayon o'zi tuzatadi"
+      - "Komutativ bo'lishi yetarli: guruhlash tartibi natijaga baribir ta'sir qilmaydi"
+      - "Assotsiativ bo'lishi, identity esa haqiqiy neytral element bo'lishi shart"
+      - "Butun sonlar bilan ishlashi kifoya: identity istalgan boshlang'ich qiymat"
+      - "Maxsus talab yo'q: rayon bo'laklarni kirish tartibida ketma-ket birlashtiradi"
     answer: 1
     explain: "Rayon ishni bo'laklarga bo'ladi va natijalarni daraxt shaklida birlashtiradi: bo'laklash har ishga tushirishda farq qilishi mumkin. Shuning uchun op assotsiativ bo'lishi kerak (hujjat: aks holda natija noaniq), identity() esa har bo'lak uchun boshlang'ich qiymat va haqiqiy identity bo'lishi shart. f64 qo'shish aniq assotsiativ emas, shuning uchun suzuvchi nuqtali yig'indi ishga tushirishlar orasida biroz farq qilishi mumkin."
   - q: "`rayon::join(|| a(), || b())` nima qiladi?"
     options:
-      - "Har chaqiruvda ikkita yangi OS thread yaratadi"
-      - "Ikkala closure'ni doim ketma-ket bajaradi"
-      - "Ikkala closure'ni bajaradi va ikkala natijani qaytaradi; ikkinchisini boshqa bo'sh worker o'g'irlashi (work stealing) mumkin, bo'sh CPU bo'lmasa esa ketma-ket bajariladi"
-      - "Faqat birinchisini bajaradi"
+      - "Har chaqiruvda ikkita yangi OS thread yaratib, ularni join qiladi"
+      - "Doim avval `a`, keyin `b` ni joriy thread'da ketma-ket bajaradi"
+      - "Ikkalasini bajaradi; bo'sh worker ikkinchisini o'g'irlashi mumkin"
+      - "Ikkalasini poygaga qo'yib, birinchi tugaganining natijasini qaytaradi"
     answer: 2
-    explain: "join pool'ning tayyor worker thread'laridan foydalanadi: birinchi closure joriy thread'da, ikkinchisi boshqa bo'sh worker tomonidan olinishi mumkin; bo'sh worker bo'lmasa joriy thread o'zi bajaradi. Yangi OS thread yaratilmaydi, shuning uchun xarajat kam. Natija har ikki closure tugagach qaytadi."
+    explain: "join pool'ning tayyor worker thread'laridan foydalanadi: birinchi closure joriy thread'da, ikkinchisi boshqa bo'sh worker tomonidan olinishi mumkin (work stealing); bo'sh worker bo'lmasa joriy thread o'zi ketma-ket bajaradi. Yangi OS thread yaratilmaydi, shuning uchun xarajat kam. Ikkala closure tugagach ikkala natija qaytadi."
   - q: "Servisda har so'rov uchun 50 ta elementlik ro'yxat `par_iter().map(oddiy_hisob).sum()` bilan hisoblanadi va tezlik pasaydi. Nega?"
     options:
-      - "Rayon sekin kutubxona"
-      - "50 ta element uchun parallel xarajat (ishni bo'lish, worker'larni uyg'otish, natijalarni birlashtirish) foydadan ko'p: ish juda kichik va ketma-ket versiya tezroq"
-      - "sum() parallel ishlamaydi"
-      - "par_iter faqat release rejimda ishlaydi"
+      - "Rayon umuman sekin kutubxona: u oddiy iteratordan hech qachon o'zolmaydi"
+      - "Ish juda kichik: parallel xarajat foydadan ko'proq bo'lib qoladi"
+      - "`sum()` parallel ishlamaydi: elementlarni lock bilan bittalab qo'shadi"
+      - "par_iter har so'rovda yadrolar soniga teng yangi OS thread yaratadi"
     answer: 1
-    explain: "Parallelizm ish miqdori yetarlicha katta bo'lgandagina foyda beradi. Darsdagi o'lchovda 100 elementli oddiy yig'indi ketma-ket 50 ns, parallel 10 204 ns oldi (4 yadroli mashina, --release). Kichik kirishlarda ketma-ket iterator ishlating va avval o'lchang."
+    explain: "Parallelizm ish miqdori yetarlicha katta bo'lgandagina foyda beradi: ishni bo'lish, worker'larni uyg'otish va natijalarni birlashtirish xarajati bor. Darsdagi o'lchovda 100 elementli oddiy yig'indi ketma-ket 50 ns, parallel 10 204 ns oldi (4 yadroli mashina, --release). Kichik kirishlarda ketma-ket iterator ishlating va avval o'lchang."
   - q: "`par_iter().map(f).collect::<Vec<_>>()` natijasidagi elementlar tartibi qanday?"
     options:
-      - "Tasodifiy: qaysi thread birinchi tugasa shu birinchi"
-      - "Kirish tartibi saqlanadi: har element o'z indeksiga yoziladi (indexed iterator)"
-      - "Teskari tartibda"
-      - "Faqat sort() dan keyin tartiblanadi"
+      - "Tasodifiy: qaysi thread oldin tugatsa, o'sha natija oldinga tushadi"
+      - "Kirish tartibi saqlanadi: natija elementlari o'z indeksi bo'yicha yig'iladi"
+      - "Teskari: work stealing bo'laklarni oxiridan boshlab `Vec` ga qo'shadi"
+      - "Tartib kafolatlanmaydi, uni tiklash uchun keyin `sort()` chaqirish kerak"
     answer: 1
     explain: "Rayon'ning indexed iterator'lari (slice, Vec, range) natijani kirish tartibida yig'adi: darsdagi dastlabki besh element asl tartibda chiqadi. Lekin `for_each` bajarilish tartibi, `par_bridge` va `find_any` kabi amallar tartibni kafolatlamaydi."
   - q: "Quyidagilardan qaysi vazifa uchun rayon mos EMAS?"
     options:
-      - "Million elementli massivdagi hisob-kitob (CPU-bound)"
-      - "Katta ro'yxatni parallel saralash (par_sort)"
-      - "Ko'p fayl tarkibini parallel qayta ishlash (har fayl uchun og'ir hisob)"
-      - "Minglab tarmoq so'rovlarini kutish (I/O-bound): worker thread'lari kutishda band bo'ladi, async ko'proq mos"
+      - "Million elementli massivdagi og'ir matematik hisob-kitob"
+      - "Katta ro'yxatni `par_sort` yordamida parallel saralash"
+      - "Ko'p faylni parallel qayta ishlash, har biriga og'ir hisob"
+      - "Minglab tarmoq so'rovlari javobini kutish (I/O-bound ish)"
     answer: 3
-    explain: "Rayon CPU-bound ish uchun: pool o'lchami yadro soniga teng. I/O kutadigan vazifalar worker'larni bloklaydi va pool boshqa ishni bajara olmay qoladi. Tarmoq I/O uchun async (57-66 darslar) mos."
+    explain: "Rayon CPU-bound ish uchun: pool o'lchami yadro soniga teng. I/O kutadigan vazifalar worker'larni kutishda band qiladi va pool boshqa ishni bajara olmay qoladi. Tarmoq I/O uchun async (57-66 darslar) mos."
 task:
   title: "Parallel statistika: reduce uchun identity va assotsiativ birlashtirish"
   prompt: |

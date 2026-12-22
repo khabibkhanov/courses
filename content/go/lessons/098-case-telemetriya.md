@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Mijoz 500 nuqta yubordi, pipeline'da faqat 300 joy bor. Servis birinchi 300 tasini qabul qilib, qolganini rad etsa, qanday muammo tug'iladi?"
     options:
-      - "Hech qanday muammo: mijoz faqat rad etilganlarini qayta yuboradi"
-      - "Mijoz qaysi nuqtalar qabul qilinganini bilmaydi va butun so'rovni qayta yuboradi; qabul qilingan 300 ta ikkinchi marta yoziladi. Shuning uchun so'rov to'liq qabul qilinadi yoki to'liq rad etiladi"
-      - "Servis panic qiladi"
-      - "HTTP bunday javobni qaytarishga ruxsat bermaydi"
+      - "Muammo yo'q: mijoz rad etilgan 200 tasini javobsiz ham aniqlay oladi"
+      - "Mijoz hammasini qayta yuborib, qabul qilingan 300 tasini takrorlaydi"
+      - "Pipeline to'lgani uchun servis panic qilib, 300 nuqtani ham yo'qotadi"
+      - "HTTP so'rovga qisman muvaffaqiyat javobini qaytarishni taqiqlaydi"
     answer: 1
     explain: "Qisman qabul qilish mijoz uchun noaniq holat yaratadi. To'liq qabul yoki to'liq rad (503 + Retry-After) semantikasi oddiy va idempotent yozuv bilan birga xavfsiz. Namunadagi `Submit` shuni CAS bilan amalga oshiradi."
   - q: "`Pipeline.Submit` navbatga `p.queue <- pt` bilan yozadi, lekin u hech qachon bloklanmaydi. Nima uchun?"
     options:
-      - "Kanal buferi cheksiz"
-      - "Go kanalga yozishni hech qachon bloklamaydi"
-      - "Yozish alohida goroutine'da bajariladi"
-      - "pending hisoblagichi Limit dan oshmaydi (CAS bilan band qilingan), kanal sig'imi esa Limit ga teng, ya'ni band qilingan joylar soni sig'imdan ko'p bo'la olmaydi"
+      - "Kanal buferi to'lganda runtime uni o'zi kengaytirib, yozishni davom ettiradi"
+      - "Buferli kanalga yozish bufer to'lgan taqdirda ham yuboruvchini bloklamaydi"
+      - "`p.queue <- pt` alohida goroutine'da bajarilgani uchun handler kutib qolmaydi"
+      - "`pending` Limit'dan oshmaydi (CAS bilan), kanal sig'imi esa aynan Limit'ga teng"
     answer: 3
     explain: "Invariant: navbatdagi va hali flush tugamagan nuqtalar soni <= Limit == cap(queue). Hisoblagichni worker flush tugagach kamaytiradi, shuning uchun yozilayotgan batchdagi nuqtalar ham hisobga kiradi. Bu qadar qat'iy invariant bo'lmasa, yuborish bloklanib, HTTP handler'ni ushlab qolardi."
   - q: "Servis to'xtatilganda `srv.Shutdown`dan keyin `pl.Close` chaqiriladi. Teskari tartib (avval Close, keyin Shutdown) nima qiladi?"
     options:
-      - "Hech narsa o'zgarmaydi"
-      - "Close'dan keyin ham ishlayotgan handler'lar Submit chaqiradi va ErrClosed oladi (503), ya'ni qabul qilingan so'rovlar rad etiladi; to'g'ri tartibda avval yangi so'rovlar to'xtaydi, keyin navbat bo'shatiladi"
-      - "Pipeline'dagi nuqtalar yo'qolmaydi, lekin server yopilmaydi"
-      - "Dastur deadlock bo'ladi"
+      - "Hech narsa o'zgarmaydi: Close handler'lar tugaguncha o'zi kutib turadi"
+      - "Ishlayotgan handler'lar ErrClosed oladi va so'rov rad etiladi"
+      - "Navbat saqlanadi, lekin Shutdown yopiq pipeline'ni kutib, yopilmaydi"
+      - "`Submit` yopiq navbatni kutib qoladi va dasturda deadlock yuz beradi"
     answer: 1
     explain: "Ishlab chiqaruvchilar (HTTP) avval to'xtashi kerak, so'ng iste'molchi (pipeline) navbatni tugatadi. Teskari tartibda hali jarayondagi so'rovlar yopilgan pipeline'ga uriladi. `Shutdown` ishlayotgan so'rovlar tugashini kutadi."
   - q: "Handler muvaffaqiyatda 202 Accepted qaytaradi. Bu mijozga nimani bildiradi?"
     options:
-      - "Nuqtalar bazaga yozilgan va commit qilingan"
-      - "Nuqtalar mijozga qaytarilgan"
-      - "So'rov qabul qilindi va qayta ishlanadi, lekin ishlov hali tugamagan bo'lishi mumkin"
-      - "So'rov noto'g'ri, qayta yuboring"
+      - "Nuqtalar bazaga yozilgan va tranzaksiya commit qilingan"
+      - "Yangi resurs yaratilgan va u javob tanasida qaytariladi"
+      - "So'rov qabul qilindi, ishlov hali tugamagan bo'lishi mumkin"
+      - "Pipeline band, mijoz shu so'rovni keyinroq qayta yuborsin"
     answer: 2
     explain: "202 'qabul qilindi, qayta ishlash tugamagan' degani. Bu halol status: nuqtalar bufer va batch navbatida, jarayon yiqilsa yo'qolishi mumkin. 200/201 yozuv amalga oshganini anglatadi; bu servis uni va'da qilmaydi."
   - q: "`http.MaxBytesReader` 1 MiB bilan o'rnatilgan. Mijoz 5 MiB tana yubordi. Dekoder qanday xato oladi va handler qaysi statusni qaytaradi?"
     options:
-      - "io.EOF, 400"
-      - "*http.MaxBytesError, 413 (Request Entity Too Large)"
-      - "context.DeadlineExceeded, 504"
-      - "Xato yo'q, tana kesilib o'qiladi"
+      - "`io.EOF` keladi va handler 400 (Bad Request) qaytaradi"
+      - "`*http.MaxBytesError` keladi va handler 413 qaytaradi"
+      - "`context.DeadlineExceeded` keladi va handler 504 qaytaradi"
+      - "Xato kelmaydi: tana 1 MiB da kesiladi va handler 202 beradi"
     answer: 1
     explain: "MaxBytesReader limitdan oshganda `*http.MaxBytesError` qaytaradi (`errors.As` bilan ajratiladi), handler 413 beradi. Bu servisni xotirani to'ldiradigan katta tanalardan himoya qiladi. `io.LimitReader` esa jimgina kesadi va xato bermaydi."
   - q: "Sink uch urinishdan keyin ham xato qaytardi. Namunadagi pipeline nima qiladi va production'da bu yetarlimi?"
     options:
-      - "Batchni `dropped` hisoblagichiga qo'shib, xato logini yozadi; production'da ma'lumot yo'qotilgani uchun dead-letter yoki bardoshli navbat kerak"
-      - "Servisni to'xtatadi"
-      - "Batchni cheksiz qayta urinadi"
-      - "Batchni mijozga qaytaradi"
+      - "Batchni `dropped` ga sanaydi; production'da dead-letter kerak"
+      - "Servisni to'xtatadi; production'da orkestrator qayta ishga tushiradi"
+      - "Batchni muvaffaqiyatgacha qayta uradi; production uchun shu yetarli"
+      - "Mijozga 503 qaytaradi; production'da mijozning qayta urinishi yetarli"
     answer: 0
     explain: "Mijozga 202 allaqachon qaytgan, shuning uchun endi uni xabardor qilib bo'lmaydi. Namuna halol yo'qotadi va hisoblaydi (dropped). Yo'qotish qabul qilinmasa, tashlangan batch diskka, outbox jadvaliga yoki navbatga yoziladi (84 va 100-darslar)."
 task:

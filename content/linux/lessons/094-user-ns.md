@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Rootless Podman'da konteyner ichidagi `root` (UID 0) bind mount qilingan katalogda fayl yaratdi. Hostda bu faylning egasi kim?"
     options:
-      - "Hostdagi root (UID 0)"
-      - "`nobody` (65534)"
-      - "Konteynerni ishga tushirgan foydalanuvchi (masalan, UID 1000): xaritada 0 shu UID'ga map qilingan"
-      - "Tasodifiy UID, har konteynerda har xil"
+      - "Hostdagi haqiqiy root (UID 0), chunki faylni ichkaridagi root yaratgan"
+      - "`nobody` (65534), chunki bind mount'da konteyner UID'lari xaritalanmaydi"
+      - "Konteynerni ishga tushirgan user (masalan, UID 1000): 0 aynan shunga map qilingan"
+      - "`/etc/subuid` oralig'idan har bir konteyner uchun tasodifiy tanlab olinadigan UID"
     answer: 2
     explain: "uid_map birinchi qatori odatda `0 <foydalanuvchi UID> 1`: ichkaridagi 0 hostdagi shu foydalanuvchiga to'g'ri keladi. Kernel fayl yaratganda ichkaridagi UID'ni hostning initial namespace'iga aylantirib yozadi, shuning uchun fayl egasi UID 1000 bo'ladi. Haqiqiy root (0) esa umuman ishtirok etmaydi. Bu rootless konteynerning asosiy foydasi."
   - q: "`setpriv --reuid=65534 unshare --user --map-root-user bash` ichida `id` `uid=0(root)` beradi va `CapEff` to'liq. Lekin `hostname yangi` `you must be root to change the host name` bilan tugaydi. Sabab?"
     options:
-      - "Hostname UTS namespace obyekti hostning user namespace'iga tegishli; ichkaridagi capability faqat shu yangi user namespace boshqaradigan resurslarga amal qiladi"
-      - "Bash ichida `hostname` buyrug'i ishlamaydi"
-      - "`--map-root-user` capability bermaydi, faqat UID'ni o'zgartiradi"
-      - "Kernel sethostname'ni rootless rejimda butunlay taqiqlaydi"
+      - "UTS namespace host user namespace'iga tegishli, capability unga yetmaydi"
+      - "Bash ichida `hostname` buyrug'i ishlamaydi, uni alohida jarayonda chaqirish kerak"
+      - "`--map-root-user` capability bermaydi, `CapEff` faqat ko'rsatish uchun to'ladi"
+      - "Kernel `sethostname` ni har qanday user namespace ichida butunlay taqiqlab qo'yadi"
     answer: 0
     explain: "Capability har doim ma'lum user namespace'ga nisbatan tekshiriladi. UTS namespace hali hostniki bo'lgani uchun uni boshqaruvchi user namespace boshqa: ichkaridagi CAP_SYS_ADMIN unga yetmaydi. `--uts` qo'shilsa, yangi UTS namespace yangi user namespace'ga tegishli bo'ladi va `hostname` ishlaydi. Capability'lar to'liq edi, qamrovi cheklangan."
   - q: "Konteynerda `ls -l /etc/hostname` fayl egasini `nobody nogroup` (65534) deb ko'rsatdi, lekin hostda egasi `root`. Bu nimani bildiradi?"
     options:
-      - "Fayl buzilgan, egasi noto'g'ri yozilgan"
-      - "Konteyner image'i faylni nobody nomidan yaratgan"
-      - "Docker egalikni qayta yozgan"
-      - "Hostdagi UID 0 konteynerning uid_map'ida yo'q; kernel xaritalanmagan UID'ni overflow qiymatiga (65534) aylantirib ko'rsatadi"
+      - "Fayl metadata'si buzilgan, inode'da egasi noto'g'ri yozilib qolgan"
+      - "Konteyner image'i bu faylni build paytida `nobody` nomidan yaratgan"
+      - "Docker konteyner start'ida fayl egaligini diskda `nobody` ga qayta yozgan"
+      - "Hostdagi UID 0 uid_map'da yo'q, shu sababli u 65534 deb ko'rsatiladi"
     answer: 3
     explain: "Fayl egasi hostning initial namespace'ida UID 0. Konteyner user namespace'ida 0 ga xarita yo'q (ichkaridagi 0 hostdagi 1000 ga bog'langan), shuning uchun `stat` natijasi `overflowuid` ga (default 65534) aylanadi. Faylga o'zgartirish ham mumkin emas: egalik ham, `chown` ham ruxsat bermaydi."
   - q: "`/proc/<pid>/uid_map` ga ikkinchi marta yozishga urindingiz va `EPERM` oldingiz. Mapping'ni qayta o'zgartirish yo'li?"
     options:
-      - "Fayl `chmod` bilan ochiladi"
-      - "Yo'q: har user namespace uchun xarita faqat bir marta yoziladi; kerak bo'lsa yangi user namespace yaratiladi"
-      - "`echo 0 > /proc/<pid>/uid_map` bilan tozalab, qayta yoziladi"
-      - "Faqat reboot qilgandan keyin"
+      - "Fayl faqat o'qish uchun ochiq: `chmod u+w` qilinsa, xaritani qayta yozsa bo'ladi"
+      - "Iloji yo'q: xarita bir marta yoziladi, buning uchun yangi user namespace kerak"
+      - "`echo 0 > /proc/<pid>/uid_map` bilan eski xaritani tozalab, keyin qayta yoziladi"
+      - "Namespace ichidagi barcha jarayonlar to'xtatilgach, xaritani qayta yozsa bo'ladi"
     answer: 1
-    explain: "uid_map va gid_map har namespace uchun bir marta yoziladi (bir yozuvda ko'pi bilan 340 qator, Linux 4.15 dan). Qayta yozish `EPERM` beradi. Shuning uchun runtime xaritani namespace yaratilgandan keyin, birinchi jarayon ishga tushguncha yozadi."
+    explain: "uid_map va gid_map har user namespace uchun faqat bir marta yoziladi (bir yozuvda ko'pi bilan 340 qator, Linux 4.15 dan). Qayta yozish `EPERM` beradi. Boshqa xarita kerak bo'lsa, yangi user namespace yaratiladi. Shuning uchun runtime xaritani namespace yaratilgandan keyin, birinchi jarayon ishga tushguncha yozadi."
   - q: "Oddiy foydalanuvchi `unshare --user` bilan namespace yaratdi va `/proc/<pid>/uid_map` ga o'zi `0 1000 65536` yozishga urindi: `EPERM`. Nega, va rootless konteyner runtime'lari buni qanday hal qiladi?"
     options:
-      - "Xarita qatori noto'g'ri, `0 1000 1` bo'lishi kerak edi; baribir bir kishi o'zi hal qilaveradi"
-      - "Faqat root fayl yoza oladi, oddiy foydalanuvchi uchun hech qanday yo'l yo'q"
-      - "Imtiyozsiz jarayon faqat bitta qatorda o'z UID'ini map qila oladi; kengroq oraliq uchun `/etc/subuid` ni o'qib, setuid `newuidmap` yordamchisi (CAP_SETUID bilan) yozadi"
-      - "Kerakli xarita kernel tomonidan avtomatik yoziladi"
+      - "Qator formati xato, `1000 0 65536` yozilsa, runtime ham o'zi shunday yozadi"
+      - "Xarita faylini faqat root yozadi, shuning uchun rootless runtime `sudo` so'raydi"
+      - "O'zi faqat o'z UID'ini yozadi, oraliqni setuid `newuidmap` yozadi"
+      - "Kernel `/etc/subuid` ni o'zi o'qiydi, runtime xaritani umuman yozishi shart emas"
     answer: 2
     explain: "Imtiyozsiz yozuvchi faqat o'z effective UID'ini bitta qatorda xaritalay oladi. 65536 ta UID'ni xaritalash `CAP_SETUID` talab qiladi, shuning uchun `newuidmap` va `newgidmap` setuid yordamchilari `/etc/subuid` va `/etc/subgid` dagi ruxsat etilgan oraliqni tekshirib, xaritani yozadi."
   - q: "Xavfsizlik jamoasi 'Ichkaridagi UID 0 xavfsiz, chunki u hostda root emas' deydi. Rootless konteynerni baribir ishonchsiz kod uchun yetarli himoya deb hisoblash noto'g'ri bo'lishining asosiy sababi?"
     options:
-      - "Ichkarida to'liq capability to'plami bo'ladi va kernel'ning ko'p kodiga (mount, netfilter, namespace) imtiyozsiz foydalanuvchi uchun murojaat qilish yo'li ochiladi; bu hujum yuzasini kengaytiradi"
-      - "User namespace kernel'ni sekinlashtiradi"
-      - "User namespace UID'lari xaritalamaydi"
-      - "Rootless konteyner faylga yoza olmaydi"
+      - "Ichki capability'lar ko'p kernel kodini ochib, hujum yuzasini oshiradi"
+      - "User namespace syscall'larni sekinlashtirib, hujumni aniqlashni qiyinlashtiradi"
+      - "Ichkaridagi UID 0 hostda baribir UID 0 bo'lib yozadi, xarita faqat ko'rinishda"
+      - "User namespace seccomp va MAC siyosatlarini ichkarida avtomatik o'chirib qo'yadi"
     answer: 0
     explain: "User namespace root'ni cheklaydi, lekin ichkarida CAP_SYS_ADMIN va boshqalarni beradi, shu bilan kernel'ning ilgari faqat root ochiq bo'lgan qismlari (mount, tarmoq stack'i, namespace mexanizmi) imtiyozsiz foydalanuvchi uchun yetib boriladigan bo'ladi. Ularning har birida zaiflik topilgan va ba'zi tizimlar shuning uchun `user.max_user_namespaces=0` qo'yadi. Himoya qatlamli bo'lishi kerak: seccomp, MAC, kam capability."
 task:

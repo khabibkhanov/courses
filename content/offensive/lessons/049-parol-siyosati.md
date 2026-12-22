@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Siyosat: kamida 8 belgi, katta harf, raqam va belgi majburiy, 90 kunda almashtirish, MFA yo'q. SP 800-63B-4 bo'yicha qaysi baho to'g'ri?"
     options:
-      - "Uzunlik yetarli emas (yagona faktorda 15), kompozitsiya va davriy almashtirish esa talab qilinmasligi kerak"
-      - "Hammasi mos, faqat belgilar turi yetmaydi"
-      - "Faqat 90 kunni 30 kunga tushirish kerak"
-      - "MFA yo'qligi parol uzunligiga ta'sir qilmaydi"
+      - "Uzunlik yetarli emas (15 kerak), kompozitsiya va 90 kunlik muddat ortiqcha"
+      - "Uzunlik va muddat mos, faqat majburiy belgi turlariga kichik harfni qo'shish kerak"
+      - "Uzunlik va kompozitsiya mos, faqat almashtirish muddatini 30 kunga tushirish kerak"
+      - "MFA yo'qligi talabga ta'sir qilmaydi: 8 belgi yagona faktor uchun ham yetarli"
     answer: 0
     explain: "3.1.1.2: parol yagona faktor bo'lsa kamida 15 belgi (SHALL), boshqa kompozitsiya qoidalari va davriy almashtirish talab qilinmaydi (SHALL NOT). MFA ichida esa 8 dan qisqa bo'lmasligi kerak."
   - q: "`Toshkent2026!` uchun hisoblagich 85 bit ko'rsatdi. Nega bu parol baribir zaif?"
     options:
-      - "Chunki 85 bit juda kam son"
-      - "Chunki formula har belgi tasodifiy tanlangan deb hisoblaydi, odam esa so'z, yil va belgi naqshini ishlatadi va u lug'at bilan qoidada tez topiladi"
-      - "Chunki belgi (!) entropiyani pasaytiradi"
-      - "Chunki 13 belgidan uzun parol hisoblanmaydi"
+      - "85 bit juda kam: xavfsiz parol uchun kamida 256 bit entropiya talab qilinadi"
+      - "Formula tasodifiylikni faraz qiladi, so'z-yil naqshi tez topiladi"
+      - "Oxiridagi `!` belgisi entropiyani pasaytiradi, hisoblagich buni sezmagan"
+      - "Hisoblagich 12 belgidan uzun parolni noto'g'ri sanaydi, natija ishonchsiz"
     answer: 1
     explain: "Uzunlik x log2(alifbo) faqat tasodifiy tanlov uchun yuqori chegara. NIST ilovasi ham foydalanuvchi tanlagan parol entropiyasini baholash qiyinligini aytadi va uzunlik va blocklist'ga tayanadi."
   - q: "Mijoz: \"Foydalanuvchilar parol menejeridan qo'yib yuborishi (paste) xavfli, biz uni taqiqlaganmiz.\" Nima deysiz?"
     options:
-      - "To'g'ri, paste taqiqlanishi kerak"
-      - "Farqi yo'q"
-      - "NIST password manager va autofill'ga ruxsat berishni talab qiladi, paste'ga ruxsat tavsiya etiladi: taqiq kuchli parollardan qochishga undaydi"
-      - "Faqat administratorlar uchun paste yoqilsin"
+      - "To'g'ri: paste taqiqlansa, parol clipboard orqali umuman sizib chiqmaydi"
+      - "Farqi yo'q: paste sozlamasi foydalanuvchi tanlaydigan parol kuchiga ta'sir qilmaydi"
+      - "NIST autofill'ga ruxsatni talab qiladi, paste'ni ham tavsiya etadi"
+      - "Paste faqat administratorlarga yoqilsin, oddiy foydalanuvchi parolni qo'lda yozsin"
     answer: 2
     explain: "3.1.1.2 verifier password manager va autofill'ga ruxsat berishi kerakligini (SHALL), paste'ga esa autofill bo'lmaganda ruxsat berish tavsiyasini (SHOULD) aytadi."
   - q: "Qaysi holatda parolni majburiy almashtirish talab qilinadi?"
     options:
-      - "Har 90 kunda"
-      - "Xodim lavozimi o'zgarganda"
-      - "Foydalanuvchi parolni bir yil ishlatsa"
+      - "Har 90 kunda, parol buzilgani ma'lum bo'lmasa ham"
+      - "Xodimning lavozimi yoki bo'limi o'zgargan har bir holatda"
+      - "Foydalanuvchi bitta parolni bir yildan beri ishlatayotganda"
       - "Parol (authenticator) buzilgani haqida dalil bo'lsa"
     answer: 3
     explain: "NIST davriy almashtirishni talab qilmaslikni, lekin buzilish dalili bo'lsa majburan almashtirishni talab qiladi. Lavozim o'zgarishi ruxsatlarni qayta ko'rib chiqishni talab qiladi, parolni emas."
   - q: "Active Directory'da mijoz 15 belgilik minimum qo'ymoqchi, lekin GPO oynasi 14 dan oshirmayapti. Nimani tekshirasiz?"
     options:
-      - "AD'da 14 dan uzun parol mumkin emas"
-      - "Parolni shifrlash sozlamasini"
-      - "Windows versiyasini va \"Relax minimum password length limits\" sozlamasini, shuningdek domain controller'lar mosligini"
-      - "DNS yozuvlarini"
+      - "AD'da 14 dan uzun parol mumkin emas, shuning uchun boshqa katalog tanlanadi"
+      - "Parolni qaytariladigan shifrlashda saqlash sozlamasi yoqilgan yoki yoqilmaganini"
+      - "Windows versiyasi, \"Relax minimum password length limits\" va DC mosligini"
+      - "DNS yozuvlarini: GPO chegarasi domain controller nomini topishga bog'liq"
     answer: 2
     explain: "Microsoft hujjatiga ko'ra 14 dan yuqori minimum Windows Server 2004 va undan keyingi versiyalarda, Relax sozlamasi yoqilganda qo'llanadi (128 gacha). Aks holda domen 14 ni qo'llaydi."
   - q: "Blocklist qanday solishtiriladi?"
     options:
-      - "Butun parol ro'yxatdagi qiymatlar bilan solishtiriladi, ro'yxat sizgan va kutiladigan parollar hamda kontekst so'zlarini o'z ichiga oladi"
-      - "Parolning ichida taqiqlangan so'z uchrasa rad etiladi"
-      - "Faqat lug'atdagi bitta so'zli parollar tekshiriladi"
-      - "Faqat administratorlar parollari tekshiriladi"
+      - "Butun parol sizgan, kutiladigan qiymatlar va kontekst so'zlari bilan solishtiriladi"
+      - "Parol ichida taqiqlangan so'zning istalgan bir qismi uchrasa, u darhol rad etiladi"
+      - "Faqat lug'atdagi bitta so'zdan iborat parollar ro'yxat bilan solishtiriladi"
+      - "Faqat administratorlar tanlagan parollar ro'yxat bilan solishtirib chiqiladi"
     answer: 0
     explain: "3.1.1.2: butun parol solishtiriladi, qism satrlar emas. Xizmat nomi, foydalanuvchi nomi va ulardan hosil bo'lganlar kontekst so'zlari sifatida ro'yxatga kiradi."
 task:

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Servis `BinaryPathName` qo'shtirnoqsiz va bo'sh joyli, lekin yo'ldagi barcha kataloglarga faqat administratorlar yoza oladi. Hisobotda eng to'g'ri baho qaysi?"
     options:
-      - "Past daraja: hozir amaliy yo'l yo'q, lekin ruxsat o'zgarsa zaiflikka aylanadi, shuning uchun qo'shtirnoqqa olish tavsiya qilinadi"
-      - "Kritik: qo'shtirnoqsiz yo'l har doim imtiyoz oshirishga olib boradi"
-      - "Topilma emas: hisobotga kiritilmaydi"
-      - "Yuqori: servis LocalSystem bo'lgani uchun har qanday kamchilik yuqori"
+      - "Past daraja: hozir amaliy yo'l yo'q, ruxsat o'zgarsa zaiflik; qo'shtirnoqqa olinadi"
+      - "Kritik: qo'shtirnoqsiz va bo'sh joyli yo'lning o'zi imtiyoz oshirishni ta'minlaydi"
+      - "Topilma emas: kataloglar himoyalangan bo'lsa, uni hisobotga kiritish kerak emas"
+      - "Yuqori: servis `LocalSystem` da ishlasa, undagi har qanday kamchilik yuqori bo'ladi"
     answer: 0
     explain: "Qo'shtirnoqsiz yo'lning o'zi yetarli emas: xavf oraliq katalogga imtiyozsiz akkaunt yoza olganda paydo bo'ladi. Gigiena kamchiligi sifatida past daraja bilan yoziladi."
   - q: "Servis yo'li qo'shtirnoqda, binar faqat administratorlarga yoziladi, lekin servis DACL'ida `Authenticated Users` uchun `SERVICE_CHANGE_CONFIG` bor. Nega bu jiddiy?"
     options:
-      - "Chunki har kim servisni to'xtata oladi"
-      - "Chunki servis Auto rejimida ishga tushadi"
-      - "Chunki bu huquq servis qaysi faylni va qaysi akkaunt bilan ishga tushirishini o'zgartirishga imkon beradi"
-      - "Chunki `Authenticated Users` domen administratorlarini ham o'z ichiga oladi"
+      - "Chunki har qanday foydalanuvchi shu huquq bilan servisni istalgan payt to'xtata oladi"
+      - "Chunki servis Auto rejimida bo'lsa, DACL tekshirilmasdan har kimga ochiq bo'ladi"
+      - "Chunki bu huquq servis ishga tushiradigan faylni va akkauntni o'zgartirishga imkon beradi"
+      - "Chunki `Authenticated Users` domen administratorlarini ham o'z ichiga oladi, xolos"
     answer: 2
     explain: "Microsoft hujjatiga ko'ra bu huquq tizim ishga tushiradigan bajariladigan faylni o'zgartirishga imkon beradi, shuning uchun faqat administratorlarga berilishi kerak. To'xtatish huquqi alohida: SERVICE_STOP."
   - q: "`icacls` chiqishida `BUILTIN\\Users:(OI)(CI)(M)` ko'rindi. Bu nimani anglatadi?"
     options:
-      - "Users katalogni faqat o'qiy oladi"
-      - "Users katalogning o'zida va ichidagi fayl hamda kichik kataloglarda o'zgartirish huquqiga ega"
-      - "Users to'liq egalik huquqiga ega va ACL'ni o'zgartiradi"
-      - "Huquq faqat ichki fayllarga tegishli, katalogning o'ziga emas"
+      - "Users katalog va ichidagilarni o'qiy hamda ishga tushira oladi, o'zgartira olmaydi"
+      - "Users katalogda, ichidagi fayl va kataloglarda o'zgartirish huquqiga ega"
+      - "Users to'liq egalik huquqiga ega: fayllarni o'zgartiradi va ACL'ni ham qayta yozadi"
+      - "Huquq ichki fayl va kataloglarga meros bo'ladi, shu katalogning o'ziga esa tegishli emas"
     answer: 1
     explain: "M modify degani. (OI) fayllar, (CI) kataloglar merosini bildiradi. (IO) bo'lmagani uchun katalogning o'ziga ham qo'llanadi. To'liq huquq F bilan yoziladi."
   - q: "Kimdir mavjud servisning `ImagePath` qiymatini o'zgartirdi. Qaysi yozuv buni ko'rsatishi mumkin?"
     options:
-      - "`4697`, chunki har qanday servis o'zgarishida yoziladi"
-      - "`4624`, chunki bu tizimga kirish"
-      - "Hech qanday: Windows registry o'zgarishini yoza olmaydi"
-      - "Kalitga `Set Value` SACL qo'yilgan bo'lsa `4657`, yoki Sysmon Event ID 13"
+      - "`4697`: u servis o'rnatilganda ham, mavjud sozlamasi o'zgarganda ham yoziladi"
+      - "`4624`: registry qiymatini o'zgartirgan akkaunt logonida qiymat ham qayd etiladi"
+      - "Hech qanday: Windows registry qiymati o'zgarishini hodisa sifatida yoza olmaydi"
+      - "SACL qo'yilgan kalitda `4657`, yoki Sysmon'ning Event ID 13 yozuvi"
     answer: 3
     explain: "`4697` servis o'rnatilganda yoziladi. Mavjud servis sozlamasi registry'da, shuning uchun uni registry auditi (`4657`, SACL shart) yoki Sysmon'ning registry qiymati hodisasi ko'rsatadi."
   - q: "Servis akkaunti `LocalSystem` emas, `CORP\\svc_backup`. Binarga Users yoza olsa, baho qanday o'zgaradi?"
     options:
-      - "Xavf yo'qoladi, chunki akkaunt tizim emas"
-      - "Xavf qoladi: kod shu akkaunt huquqida ishlaydi, domen akkaunti bo'lgani uchun ta'sir boshqa hostlarga ham yetishi mumkin"
-      - "Xavf faqat servis to'xtatilganda paydo bo'ladi"
-      - "Bu holat faqat qo'shtirnoqsiz yo'lda ahamiyatli"
+      - "Xavf yo'qoladi: akkaunt `LocalSystem` emas, demak imtiyoz oshirish mumkin emas"
+      - "Xavf qoladi: kod shu domen akkaunti huquqida ishlaydi va boshqa hostlarga yetishi mumkin"
+      - "Xavf servis to'xtatilganda paydo bo'ladi: ishlayotgan binarni keyin almashtirib bo'lmaydi"
+      - "Bu yo'l qo'shtirnoqsiz bo'lsagina ahamiyatli, domen akkaunti bahoni o'zgartirmaydi"
     answer: 1
     explain: "Daraja ishga tushirish akkauntining huquqiga bog'liq. Domen service akkaunti host chegarasidan tashqariga chiqadi, shuning uchun uni alohida tekshirish kerak."
   - q: "Auditda xavfli ACL topdingiz. Uni \"isbotlash\" uchun nima qilasiz?"
     options:
-      - "Faylni o'zgartirib, servisni qayta ishga tushirasiz va natijani skrinshot qilasiz"
-      - "Test faylini tizim katalogiga yozib qo'yasiz"
-      - "ACL va servis sozlamasini o'qib, dalil sifatida yozasiz; kuchliroq isbot kerak bo'lsa mijoz bilan alohida kelishasiz"
-      - "Topilmani tasdiqlab bo'lmagani uchun hisobotdan olib tashlaysiz"
+      - "Binarni zararsiz fayl bilan almashtirib, servisni qayta ishga tushirib, skrinshot olasiz"
+      - "Ruxsatni tasdiqlash uchun tizim katalogiga kichik test fayl yozib, keyin o'chirasiz"
+      - "ACL va servis sozlamasini dalil qilib yozasiz; kuchliroq isbot mijoz bilan kelishiladi"
+      - "Amalda sinalmagan ACL tasdiqlanmagan hisoblanadi, uni hisobotdan olib tashlaysiz"
     answer: 2
     explain: "Konfiguratsiya auditida ruxsat yozuvining o'zi dalil. Production hostda faylni almashtirish yoki servisni qayta ishga tushirish holatni o'zgartiradi va ishni buzishi mumkin."
 task:

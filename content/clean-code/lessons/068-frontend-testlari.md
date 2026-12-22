@@ -12,26 +12,26 @@ sources:
 quiz:
   - q: "Accordion testi komponent state'idagi `openIndex` qiymatini tekshiradi. Dasturchi state'ni `openIndexes` massiviga o'zgartirdi, komponent avvalgidek ishlaydi, test yiqildi. Bu qanday natija?"
     options:
-      - "Yolg'on ijobiy (false positive)"
-      - "To'g'ri natija, chunki kod o'zgardi"
-      - "Yolg'on salbiy (false negative): kod to'g'ri, lekin test yiqildi, chunki u implementatsiya detaliga bog'langan"
-      - "Flaky test"
+      - "Yolg'on ijobiy (false positive): buzilgan komponentni test o'tkazib yubordi"
+      - "To'g'ri natija (true positive): state shakli o'zgargani regressiya sanaladi"
+      - "Yolg'on salbiy (false negative): kod to'g'ri, test esa yiqildi"
+      - "Flaky test: natija kodga bog'liq bo'lmay, ishga tushirishdan tushirishga o'zgaradi"
     answer: 2
     explain: "Dodds bu holatni refaktoringdagi yolg'on salbiy natija deb ataydi. Foydalanuvchi uchun hech narsa o'zgarmagan, lekin test ichki state nomiga tayangan. Bunday testlar refaktoringni qimmatlashtiradi."
   - q: "Dodds bo'yicha React komponentining 'foydalanuvchilari' kimlar?"
     options:
-      - "Faqat end-user"
-      - "End-user (ekranni ko'radi va bosadi) va developer-user (komponentga props beradi). Test ikkalasi kabi ishlashi kerak"
-      - "Faqat QA muhandisi"
-      - "End-user, developer-user va test"
+      - "Faqat end-user: test props'ni ham bilmay, ekrandagi narsani ko'rsin"
+      - "End-user va developer-user: biri ekranni ishlatadi, biri props beradi"
+      - "Faqat QA muhandisi: testlar uning qo'lda ssenariylarini takrorlaydi"
+      - "End-user, developer-user va test: test state'ni ham bevosita ishlatsin"
     answer: 1
     explain: "Dodds ikki foydalanuvchini ajratadi. State yoki instance metodlariga kiradigan test uchinchi 'foydalanuvchi'ni yaratadi - testning o'zi, va Dodds ta'kidlaydiki, uni hech kim qadrlamaydi."
   - q: "Testing Library hujjatidagi query ustuvorligi bo'yicha qaysi query birinchi tanlanishi kerak?"
     options:
-      - "`getByRole` va boshqa hamma uchun ochiq query'lar (label, text)"
-      - "`getByTestId`"
-      - "`container.querySelector('.btn-primary')`"
-      - "`getByTitle`"
+      - "`getByRole` va label, text kabi ochiq query'lar"
+      - "`getByTestId`, chunki u matn o'zgarsa ham buzilmaydi"
+      - "`container.querySelector('.btn-primary')` selektori"
+      - "`getByTitle`, chunki `title` hamma foydalanuvchiga ko'rinadi"
     answer: 0
     explain: "Ustuvorlik: avval hamma uchun ochiq query'lar (getByRole, getByLabelText, getByPlaceholderText, getByText, getByDisplayValue), keyin semantik (getByAltText, getByTitle), oxirida getByTestId. CSS selektorlari ro'yxatda umuman yo'q, chunki foydalanuvchi klass nomlarini ko'rmaydi."
   - q: "Forma yuborilgandan keyin server javobi kelgach 'Saqlandi' xabari chiqadi. Uni qanday kutish kerak?"
@@ -44,18 +44,18 @@ quiz:
     explain: "findBy query'lari elementni kutadi (standart 1000 ms) va topilganda resolve qiladi. getBy darhol tekshiradi va hali paydo bo'lmagan elementda yiqiladi. Qat'iy setTimeout esa sekin va beqaror, queryBy faqat element yo'qligini tekshirish uchun."
   - q: "Nega `fireEvent.click` o'rniga `user-event` tavsiya qilinadi?"
     options:
-      - "fireEvent React 18'da ishlamaydi"
-      - "user-event to'liq o'zaro ta'sirni simulyatsiya qiladi: bir nechta hodisalar va brauzerdagi kabi tekshiruvlar (masalan, yashirin elementni bosmaydi, disabled maydonga yozmaydi)"
-      - "user-event tezroq"
-      - "fireEvent faqat Enzyme bilan ishlaydi"
+      - "`fireEvent` React 18 concurrent rejimida hodisalarni komponentga umuman yetkaza olmay qolgan"
+      - "`user-event` real o'zaro ta'sirni, hodisalar ketma-ketligini simulyatsiya qiladi"
+      - "`user-event` bitta hodisani sinxron yuborgani uchun tezroq ishlaydi"
+      - "`fireEvent` faqat class komponentlar bilan ishlaydi, hook'li komponentlarda `user-event` shart"
     answer: 1
     explain: "fireEvent bitta DOM hodisasini yuboradi. user-event esa real foydalanuvchi harakatiga yaqin ketma-ketlikni beradi va brauzer ruxsat bermaydigan harakatlarni rad etadi. Bu testni foydalanuvchi tajribasiga yaqinlashtiradi."
   - q: "Komponent ichidagi `useVehicleFilter` hook'ini `vi.mock` bilan almashtirib, komponent faqat hook qaytargan qiymatni render qilishini tekshirish - bu qanday yondashuv?"
     options:
-      - "Implementatsiya detalini test qilish: komponent qaysi hook'dan foydalanishi ichki qaror, hook o'zgarsa yoki inline qilinsa test buziladi"
-      - "Eng to'g'ri yondashuv, chunki izolyatsiya maksimal"
-      - "Testing Library tavsiya qilgan usul"
-      - "Bu integratsion test"
+      - "Implementatsiya detalini test qilish: hook tanlovi komponentning ichki qarori"
+      - "Bu eng to'g'ri yondashuv: hook mock qilinsa, izolyatsiya maksimal bo'ladi"
+      - "Bu Testing Library tavsiyasi: har bir custom hook'ni `vi.mock` bilan almashtirish"
+      - "Bu integratsion test: komponent va hook ulanishi shu yo'l bilan tekshiriladi"
     answer: 0
     explain: "Komponent qaysi hook bilan tuzilgani foydalanuvchiga ko'rinmaydi. Bunday mock testni ichki tuzilmaga bog'laydi. Odatda tashqi chegarani (tarmoq so'rovi) almashtirib, komponent va hook'ni birga test qilish yaxshiroq. Hook murakkab umumiy kutubxona bo'lsa, uni alohida renderHook bilan testlash mumkin."
 task:

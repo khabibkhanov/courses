@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Klasterda hech qanday NetworkPolicy yo'q. `ingest-api` pod'iga `staging` namespace'idagi sinov pod'i `curl` qila oladimi?"
     options:
-      - "Yo'q: boshqa namespace'dan trafik default holatda yopiq"
-      - "Yo'q, agar Service `ClusterIP` turida bo'lsa"
-      - "Ha: siyosat bo'lmasa pod'lar izolyatsiya qilinmagan va namespace chegarasi tarmoq chegarasi emas"
-      - "Faqat bitta node'da bo'lsa"
+      - "Yo'q: boshqa namespace'dan kiruvchi trafik default holatda bloklangan"
+      - "Yo'q: `ClusterIP` Service o'z namespace'idan kelgan trafikni oladi"
+      - "Ha: NetworkPolicy bo'lmasa pod'lar izolyatsiya qilinmagan bo'ladi"
+      - "Ha, lekin ikkala pod ham bitta node'da joylashgan bo'lsagina"
     answer: 2
     explain: "Kubernetes tarmoq modeli pod'lar orasida hamma bilan aloqani beradi (62-dars). Namespace nomlar va RBAC uchun chegara, tarmoq uchun emas. Izolyatsiya faqat pod NetworkPolicy tomonidan tanlanganda boshlanadi. ClusterIP yoki node joylashuvi buni o'zgartirmaydi."
   - q: "Namespace'da faqat bitta siyosat bor: `podSelector: {}` va `policyTypes: [Ingress]`, `ingress` qoidasi yo'q. Nima bo'ladi?"
     options:
-      - "Siyosat bo'sh bo'lgani uchun hech narsa o'zgarmaydi"
-      - "Namespace'dagi hamma pod'ga kiruvchi trafik yopiladi (default deny ingress), chiquvchi trafik esa ochiq qoladi"
-      - "Hamma pod'dan chiquvchi va kiruvchi trafik yopiladi"
-      - "Faqat shu namespace ichidagi pod'lar bir-biriga kira oladi"
+      - "Hech narsa o'zgarmaydi: qoidasi yo'q siyosat umuman e'tiborga olinmaydi"
+      - "Hamma pod'ga kiruvchi trafik yopiladi, chiquvchi trafik ochiq qoladi"
+      - "Hamma pod'ning kiruvchi va chiquvchi trafigi birgalikda yopiladi"
+      - "Namespace ichidagi pod'lar ochiq qoladi, tashqaridan kirish esa yopiladi"
     answer: 1
     explain: "`podSelector: {}` namespace'dagi barcha pod'larni tanlaydi, `policyTypes` faqat Ingress'ni nomlaydi va ruxsat beruvchi qoida yo'q. Natija: kiruvchi trafik yopiq. Egress `policyTypes` da yo'q, shuning uchun izolyatsiya qilinmaydi. Namespace ichidagi trafik ham ruxsat olmaguncha yopiq."
   - q: "Quyidagi `ingress.from` ro'yxatida ikkita element bor: birinchisida `namespaceSelector: {matchLabels: {team: other}}`, ikkinchisida `podSelector: {matchLabels: {app: dashboard}}` (ikkalasi alohida `-` bilan). Kimga ruxsat beriladi?"
     options:
-      - "Faqat `team=other` namespace'idagi `app=dashboard` pod'larga"
-      - "Hech kimga: ikkita selector bir-birini bekor qiladi"
-      - "Siyosat namespace'idagi hamma pod'ga"
-      - "`team=other` namespace'idagi hamma pod'ga VA siyosat namespace'idagi `app=dashboard` pod'larga"
+      - "`team=other` namespace'idagi `app=dashboard` label'li pod'larning o'ziga"
+      - "Hech kimga: ikki xil selector bir-birining natijasini butunlay bekor qiladi"
+      - "Faqat siyosat namespace'idagi hamma pod'ga, label'idan qat'i nazar"
+      - "`team=other`dagi hamma pod va siyosat namespace'idagi `app=dashboard`ga"
     answer: 3
     explain: "Alohida `-` elementlari OR bilan birlashadi: biri namespace'ni, ikkinchisi siyosat namespace'idagi pod'larni tanlaydi. AND uchun ikkala selector bitta elementda (bitta `-` ostida) bo'lishi kerak. Bu real k3s'da ham o'lchandi: OR da `l67-ext/tester` ham, `l67/dashboard` ham o'tdi."
   - q: "Jamoa `dashboard` pod'iga default deny egress qo'ydi va `ingest-api:80` ga ruxsat berdi. Endi `wget http://ingest-api` `bad address` xatosi beradi. Nega?"
     options:
-      - "Egress siyosati DNS so'rovini (CoreDNS, port 53) ham yopdi: nom hal bo'lmaydi, garchi `ingest-api:80` ga yo'l ochiq bo'lsa ham"
-      - "Service nomlari faqat ingress siyosati bilan ishlaydi"
-      - "`ingest-api` pod'i o'chib qolgan"
-      - "NetworkPolicy faqat TCP'ni yopadi, shuning uchun DNS ishlashi kerak edi"
+      - "Egress siyosati CoreDNS'ga ketadigan 53-port so'rovini ham yopgan"
+      - "Service nomlari ingress siyosatida ruxsat berilgandagina hal bo'ladi"
+      - "`ingest-api` pod'i o'chgan, shuning uchun Service nomi DNS'dan olingan"
+      - "NetworkPolicy TCP'ni yopadi, DNS UDP'da ishlaydi, demak sabab CNI'da"
     answer: 0
     explain: "Default deny egress har qanday chiquvchi trafikni, jumladan kube-dns'ga UDP/TCP 53 ni ham yopadi. `bad address` aynan nom hal bo'lmaganini bildiradi. Yechim: `kube-system`dagi `k8s-app=kube-dns` pod'lariga 53 portga alohida egress qoidasi. UDP ham, TCP ham yopiladi."
   - q: "`ingest-api` ni `dashboard` ga ochish uchun nima to'g'ri: faqat `ingest-api` tomonida ingress qoidasi yozish yoki `dashboard` tomonida ham egress siyosati bo'lsa u yerda ham ruxsat kerakmi?"
     options:
-      - "Faqat maqsad tomonidagi ingress yetadi, egress hech qachon hisobga olinmaydi"
-      - "Faqat manba tomonidagi egress yetadi"
-      - "Har ikkala tomon alohida tekshiriladi: manbada egress izolyatsiyasi bo'lsa u ham ruxsat berishi kerak, maqsadda ingress izolyatsiyasi bo'lsa u ham"
-      - "Ikkala tomonda ham qoida bo'lishi shart, qoida bo'lmasa trafik yopiq"
+      - "Maqsaddagi ingress qoidasi yetadi: egress siyosati javob trafigiga tegishli"
+      - "Manbadagi egress qoidasi yetadi: maqsad ingress'i avtomatik ochiladi"
+      - "Ikkalasi alohida tekshiriladi: izolyatsiyali tomonda ruxsat kerak"
+      - "Ikkala tomonda qoida yozish shart: siyosati yo'q yo'nalish ham yopiq bo'ladi"
     answer: 2
-    explain: "Ulanish ikki joyda tekshiriladi. Pod yo'nalish bo'yicha siyosat tomonidan tanlanmagan bo'lsa u yo'nalish ochiq. Shuning uchun faqat ingress izolyatsiyalangan klasterda egress qoidasi kerak emas. Oxirgi variant xato: tanlanmagan yo'nalishga qoida yozish shart emas."
+    explain: "Ulanish ikki joyda tekshiriladi: manbada egress, maqsadda ingress. Pod biror yo'nalish bo'yicha siyosat tomonidan tanlanmagan bo'lsa, u yo'nalish ochiq. Shuning uchun faqat ingress izolyatsiyalangan klasterda egress qoidasi kerak emas. Tanlanmagan yo'nalishga qoida yozish shart emas va u yopiq hisoblanmaydi."
   - q: "Klaster kubeadm bilan, CNI sifatida faqat oddiy `bridge` plugin'i o'rnatilgan va networkpolicy controller yo'q. `kubectl apply` bilan default-deny siyosat yaratildi, API xatosiz qabul qildi. Trafik yopildimi?"
     options:
-      - "Ha: API server siyosatni o'zi ijro etadi"
-      - "Yo'q: API faqat obyektni saqlaydi, uni ijro etuvchi CNI yoki controller bo'lmasa siyosat hech narsa qilmaydi"
-      - "Ha, kube-proxy iptables qoidalarini yozadi"
-      - "Faqat egress yopiladi"
+      - "Ha: API server siyosatni qabul qilgach, uni o'zi node'larda ijro etadi"
+      - "Yo'q: ijro etuvchi CNI yoki controller bo'lmasa, siyosat ishlamaydi"
+      - "Ha: kube-proxy siyosatni o'qib, kerakli iptables qoidalarini yozadi"
+      - "Qisman: egress yopiladi, ingress uchun esa controller talab qilinadi"
     answer: 1
     explain: "NetworkPolicy API'si ijro mexanizmini o'z ichiga olmaydi: obyektni controller kuzatadi va dataplane qoidalariga aylantiradi (k3s'da embedded kube-router netpol kutubxonasi, Calico va Cilium'da o'zlari). Enforcement yo'q bo'lsa siyosat jim yaratiladi va himoya yo'q. kube-proxy Service uchun, siyosat uchun emas."
 task:

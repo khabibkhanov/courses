@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "for (i = 0; i < n; i++) swap(a[i], a[randInt(0, n - 1)]) usuli n = 3 uchun nega tekis aralashtirish bermaydi?"
     options:
-      - "Chunki swap xotirani buzadi"
-      - "Chunki 3^3 = 27 teng ehtimolli tanlov bor, 3! = 6 ta permutatsiyaga teng bo'linmaydi (27 / 6 butun emas), shuning uchun ba'zi permutatsiyalar boshqalariga qaraganda ko'proq chiqadi"
-      - "Chunki birinchi element hech qachon o'rnidan qo'zg'almaydi"
-      - "Chunki randInt 0 ni qaytara olmaydi"
+      - "Chunki ketma-ket swap'lar oldingilarini bekor qilib, massivni asliga qaytaradi"
+      - "Chunki 3^3 = 27 teng ehtimolli tanlov 6 ta permutatsiyaga teng bo'linmaydi"
+      - "Chunki birinchi element i = 0 qadamidan keyin boshqa hech qachon qo'zg'almaydi"
+      - "Chunki randInt(0, n - 1) chegaralari sabab 0-indeks hech qachon tanlanmaydi"
     answer: 1
     explain: "Har qadamda n ta teng ehtimolli j, jami n^n ta tanlov ketma-ketligi, ularning har biri aynan bitta permutatsiya beradi. n^n ni n! ga bo'lganda butun son chiqmasa, tekislik mumkin emas. n = 3: 27 va 6. Fisher-Yates'da tanlovlar soni n * (n - 1) * ... * 2 = n!, har permutatsiya aynan bitta ketma-ketlikdan chiqadi. Birinchi element ham qo'zg'ala oladi, randInt 0 ni qaytaradi."
   - q: "Fisher-Yates sikli for (i = n - 1; i >= 1; i--) da j = floor(rand() * i) (j oralig'i [0, i - 1]) yozilsa nima bo'ladi?"
     options:
-      - "Hech narsa o'zgarmaydi"
-      - "Dastur xato beradi"
-      - "Faqat oxirgi element o'z joyida qoladi"
-      - "Hech bir element o'z joyida qolmaydi: faqat bitta siklli permutatsiyalar hosil bo'ladi, tekis aralashtirish emas"
+      - "Hech narsa o'zgarmaydi: [0, i - 1] va [0, i] bir xil tekis taqsimot beradi"
+      - "Dastur i = 1 qadamida xato beradi, chunki tasodifiy oraliq bo'sh qoladi"
+      - "Faqat 0-element o'z joyida qoladi, qolganlari tekis aralashtirilib chiqadi"
+      - "Hech bir element joyida qolmaydi: faqat bitta siklli permutatsiyalar chiqadi"
     answer: 3
     explain: "i-pozitsiyaga [0, i - 1] dagi element tushadi, ya'ni i-pozitsiya hech qachon o'z qiymatini saqlamaydi. Hosil bo'lgan permutatsiyalar bitta uzun siklga ega (bunday algoritm Sattolo algoritmi deyiladi) va n! ta permutatsiyadan faqat (n - 1)! tasi chiqadi: masalan n = 3 da 6 emas, 2 ta permutatsiya. To'g'ri chegara j = floor(rand() * (i + 1)), ya'ni [0, i]: element o'z joyida qolishi ham mumkin."
   - q: "5 elementli oqimda (k = 1) reservoir sampling'da 3-elementning (1 dan hisoblasak) yakuniy javob bo'lish ehtimoli?"
     options:
-      - "1/5: u 1/3 ehtimol bilan kiradi, so'ng 4- va 5-qadamlarda siqib chiqarilmaydi (3/4 * 4/5 = 3/5)"
-      - "1/3: oxirgi ko'rilgan element ehtimoli"
-      - "3/5"
-      - "1/15"
+      - "1/5: 1/3 bilan kiradi va keyin siqib chiqarilmaydi"
+      - "1/3: u faqat o'z qadamidagi kirish ehtimoliga teng"
+      - "3/5: 4- va 5-qadamlarda saqlanib qolish ehtimoli"
+      - "1/15: 1/3 kirish ehtimoli 1/5 ga yana ko'paytiriladi"
     answer: 0
     explain: "i-qadamda element 1/i ehtimol bilan javobga kiradi. 3-element: 1/3. 4-qadamda u almashtirilmaydi: 1 - 1/4 = 3/4, 5-qadamda 1 - 1/5 = 4/5. Ko'paytma 1/3 * 3/4 * 4/5 = 1/5. Hamma elementlar uchun natija 1/n: teleskopik ko'paytma. 1/3 faqat 3-qadamdan keyingi vaqtinchalik ehtimol. 3/5 shu element 'saqlanib qolish' ehtimoli, kirish ehtimolini hisobga olmagan."
   - q: "arr.sort(() => Math.random() - 0.5) nega tekis aralashtirish uchun yaramaydi?"
     options:
-      - "Sort juda sekin, shuning uchun yaramaydi, natija esa tekis"
-      - "Math.random 0.5 ni qaytara olmaydi"
-      - "Komparator nomuvofiq (bir juftlik uchun har chaqiruvda har xil javob beradi): MDN izchil komparator talab qiladi, aks holda tartib ishonchsiz va tekis bo'lmaydi; natija saralash algoritmiga bog'liq"
-      - "Chunki sort massivni o'zgartirmaydi"
+      - "Sort O(n log n) bo'lgani uchun juda sekin, natija esa baribir to'liq tekis chiqadi"
+      - "Math.random() - 0.5 hech qachon 0 bermaydi, shuning uchun elementlar joyida qolmaydi"
+      - "Komparator nomuvofiq: tartib ishonchsiz va saralash algoritmiga bog'liq bo'lib qoladi"
+      - "sort massivning nusxasini saralaydi, shuning uchun asl massiv aralashmasdan qoladi"
     answer: 2
     explain: "Saralash algoritmlari taqqoslash natijasi izchil (tranzitiv, antisimmetrik) deb faraz qiladi. Tasodifiy komparatorda shu faraz buziladi: har bir algoritm (insertion, merge, TimSort) turlicha taqsimot beradi va natija tekis emas. MDN izchil komparator xossalarini (pure, stable, reflexive, anti-symmetric, transitive) sanaydi. To'g'ri yo'l: Fisher-Yates (O(n)) yoki har elementga tasodifiy kalit berib shu kalit bo'yicha saralash (O(n log n))."
   - q: "Nega testlarda Math.random() o'rniga mulberry32 kabi seed'li generator ishlatiladi?"
     options:
-      - "Math.random sekin"
-      - "Math.random tasodifiy emas"
-      - "Seed bir xil bo'lsa ketma-ketlik har ishga tushirishda bir xil: natija takrorlanadi va xatoni qayta chiqarish mumkin. Math.random'ga seed berib bo'lmaydi"
-      - "Seed'li generator kriptografik jihatdan xavfsiz"
+      - "Chunki seed'li generator Math.random'dan tezroq bo'lib, testlar vaqtini qisqartiradi"
+      - "Chunki Math.random tasodifiy emas: u har ishga tushirishda bir xil ketma-ketlik beradi"
+      - "Chunki bir xil seed bir xil ketma-ketlik beradi va xatoni qayta chiqarish mumkin"
+      - "Chunki seed'li generator kriptografik xavfsiz va natijani oldindan aytib bo'lmaydi"
     answer: 2
     explain: "ECMA-262 Math.random uchun aniq algoritm belgilamaydi (implementatsiyaga bog'liq) va seed berish imkonini bermaydi. V8'da u xorshift128+ asosida: yaxshi statistik sifatli, lekin kriptografik xavfsiz emas. Testda xato topilsa, uni takrorlash va avtomatik tekshirish kerak: shuning uchun seed'li generator. mulberry32 ham kriptografik xavfsiz emas: parol yoki token uchun crypto.getRandomValues kerak. Tezlik sababi emas."
   - q: "k = 2 va n = 5 uchun rezervuar algoritmi randInt ni 2 + 3 qadamda m = 3, 4, 5 bilan chaqiradi. Teng ehtimolli tanlovlar nechta va har element necha holatda javobda bo'ladi?"
     options:
-      - "3 * 4 * 5 = 60 ta; har element 24 holatda (60 * 2 / 5)"
-      - "5 ta; har element 2 holatda"
-      - "60 ta; har element 12 holatda"
-      - "10 ta; har element 4 holatda"
+      - "3 * 4 * 5 = 60 ta; har biri 24 holatda"
+      - "3 + 4 + 5 = 12 ta; har biri 2 holatda"
+      - "3 * 4 * 5 = 60 ta; har element 12 holatda"
+      - "C(5, 2) = 10 ta; har element 4 holatda"
     answer: 0
     explain: "i = 2, 3, 4 (0 dan hisoblasak) qadamlarda randInt(i + 1) chaqiriladi: m = 3, 4, 5, jami 3 * 4 * 5 = 60 teng ehtimolli ketma-ketlik. Tekis tanlovda har element javobda k/n = 2/5 ehtimol bilan bo'lishi kerak: 60 * 2/5 = 24 holat. Mashq testi shu sanashni to'liq bajaradi. 10 = C(5, 2) javob to'plamlari soni, lekin tasodif ketma-ketliklari soni emas."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Multi-stage Dockerfile'da build stage'i 300 MB (kompilyator, devDependencies, manba), runtime stage'iga faqat `COPY --from=build /app/dist ./dist` qilingan. Yakuniy image'da nima bor?"
     options:
-      - "Build stage'ning hamma layer'lari, chunki ular bitta image tarixida"
-      - "Build stage'ning hamma layer'lari, lekin `docker history` da ko'rinmaydi"
-      - "Runtime stage'ning base image'i va uning o'z instruksiyalari; build stage'dan faqat `COPY --from` ko'chirgan fayllar (`dist`)"
-      - "Faqat runtime stage'ning `CMD` qatori"
+      - "Build stage'ning hamma layer'lari ham, chunki stage'lar bitta image tarixida"
+      - "Build stage layer'lari ham bor, lekin ular `docker history`da yashirib qo'yilgan"
+      - "Runtime stage'ning base'i va instruksiyalari, build'dan faqat ko'chirilgan `dist`"
+      - "Ko'chirilgan `dist` va `CMD`, runtime stage'ning base image'i esa tashlab yuboriladi"
     answer: 2
     explain: "Har stage alohida fayl tizimi. Yakuniy image'ni oxirgi (yoki `--target` bilan tanlangan) stage'ning layer'lari tashkil qiladi; boshqa stage'lardan faqat `COPY --from` olingan fayllar yangi layer sifatida qo'shiladi. Real `docker history` da faqat runtime stage'dagi buyruqlar chiqdi, `npm run build` yo'q."
   - q: "Dockerfile'da to'rtinchi stage `FROM base AS test` bor, lekin yakuniy `runtime` stage unga `COPY --from=test` qilmaydi. `docker build .` ni ishga tushirsangiz `test` stage'dagi `RUN sleep 100` bajariladimi?"
     options:
-      - "Yo'q: BuildKit yakuniy stage bog'liq bo'lmagan stage'larni aniqlab o'tkazib yuboradi (real build chiqishida `test` qatorlari umuman ko'rinmadi)"
-      - "Ha, hamma stage tartib bilan bajariladi"
-      - "Ha, lekin natijasi tashlab yuboriladi"
-      - "Faqat `--target test` bo'lsa"
+      - "Yo'q: yakuniy stage unga bog'liq emas, BuildKit uni o'tkazib yuboradi"
+      - "Ha: stage'lar Dockerfile'da yozilgan tartibda ketma-ket bajariladi"
+      - "Ha: u parallel bajariladi, lekin natijasi yakuniy image'ga kirmaydi"
+      - "Ha: `FROM base` dan boshlangan har stage `base` bilan birga bajariladi"
     answer: 0
     explain: "BuildKit LLB grafini yakuniy stage'dan orqaga qarab quradi va unga bog'liq bo'lmagan qadamlarni bajarmaydi (eski builder hamma stage'ni ketma-ket bajargan). Laboratoriya modelida ham `test:o'tkazildi` chiqdi. `--target test` esa aynan shu stage'ni yakuniy qiladi."
   - q: "`build` stage'i `node:22-alpine` da `npm ci` qiladi, runtime esa `gcr.io/distroless/nodejs22-debian12`. Servis `bcrypt` yoki `sharp` kabi native addon ishlatadi va `node_modules` ni `COPY --from=build` qiladi. Konteyner ishga tushganda nima bo'lishi mumkin?"
     options:
-      - "Hammasi ishlaydi, `node_modules` doim portativ"
-      - "Docker `COPY` paytida xato beradi"
-      - "Xato faqat birinchi so'rovda, keyin o'zi tuzaladi"
-      - "Addon alpine (musl) uchun yig'ilgan, distroless esa glibc: modul yuklanmaydi (`Error loading shared library` yoki `invalid ELF`). Build va runtime bir libc oilasida bo'lishi kerak"
+      - "Ishlaydi: `node_modules` JavaScript, u libc'ga bog'liq emas"
+      - "Docker `COPY --from` paytida libc mos emasligini aniqlab, build'ni to'xtatadi"
+      - "Distroless addon'ni birinchi ishga tushishda o'z glibc'siga moslab qayta yig'adi"
+      - "musl uchun yig'ilgan addon glibc'li distroless'da yuklanmaydi"
     answer: 3
     explain: "Native `.node` fayllar libc'ga bog'langan. Alpine musl, Debian va distroless glibc ishlatadi (21-dars). Yechim: build stage'ni ham `node:22-bookworm-slim` kabi glibc image'da yig'ish yoki runtime'ni ham alpine qilish."
   - q: "Multi-stage Dockerfile (base, deps, build, runtime). Faqat `src/server.ts` o'zgardi. Qaysi stage'lardagi `npm ci` qayta ishlaydi?"
     options:
-      - "Ikkalasi ham: stage'lar orasidagi cache umumiy emas"
-      - "Hech qaysisi: `package.json` va lock o'zgarmagan, `COPY src` esa `npm ci` dan keyin turibdi, shuning uchun ikkala `npm ci` ham `CACHED`"
-      - "Faqat `deps` stage'idagisi"
-      - "Faqat `build` stage'idagisi"
+      - "Ikkalasi ham: `src` o'zgarsa, barcha stage'larning cache'i birdan bekor bo'ladi"
+      - "Hech qaysisi: ikkala `npm ci` ham `CACHED` bo'lib qoladi"
+      - "`deps` stage'idagisi, chunki runtime uning `node_modules`ini oladi"
+      - "`build` stage'idagisi, chunki `npm run build` qayta ishlashi kerak"
     answer: 1
     explain: "Cache kaliti zanjir (18-dars): `npm ci` ning kaliti ota qadam (`package.json` + lock nusxasi) va buyruqqa bog'liq. `COPY src` pastroqda turgani uchun u ularga tegmaydi. Faqat `COPY src`, `npm run build` va runtime'dagi `COPY --from=build /app/dist` qayta ishlaydi."
   - q: "Jamoa runtime stage'ni distroless'ga o'tkazdi. Ertasi kuni kimdir muammoni tekshirish uchun `docker exec -it api sh` qildi va xato oldi. Nega va nima qilish mumkin?"
     options:
-      - "Docker `exec` ni distroless'da bloklaydi"
-      - "Distroless image'da shell ham, `ls`, `apk`, `apt` ham yo'q: faqat ilova va uning runtime'i bor; `kubectl debug` yoki `docker run --entrypoint` bilan debug image (`:debug` tag, busybox bor) yoki ephemeral container ishlatiladi"
-      - "`sh` nomi boshqacha: `ash` yoki `bash` ishlatish kerak"
-      - "Foydalanuvchi `root` emas, shuning uchun `sh` ishlamaydi"
+      - "Distroless image'da `docker exec` taqiqlangan, buni faqat `--privileged` ochadi"
+      - "Image'da shell yo'q: `:debug` tag'li image yoki ephemeral debug container ishlatiladi"
+      - "Distroless'da shell `ash` deb ataladi: `docker exec -it api ash` yozish kerak"
+      - "Image `nonroot` user bilan ishlaydi: `docker exec -u root` bilan `sh` ochiladi"
     answer: 1
     explain: "Real tekshiruvda `docker run --entrypoint sh` aniq xato berdi: `exec: \"sh\": executable file not found in $PATH`. Bu distroless'ning maqsadi (hujum yuzasi kam), lekin debug uchun qo'shimcha yo'l kerak (21-dars va 30-dars)."
   - q: "`COPY --from=build /app/dist ./dist` da build stage'dagi fayllar `root` egaligida. Runtime stage `USER node` bilan ishlaydi va log yoki cache yozmaydi, lekin jamoa `RUN chown -R node:node /app` qo'shdi. Nega bu yomon va nima yaxshiroq?"
     options:
-      - "Yomon emas, `chown` hamma joyda talab qilinadi"
-      - "`chown` stage ichida ishlamaydi"
-      - "`RUN chown -R` butun daraxtni yangi layer sifatida qayta yozadi (hajm ikki baravar) va `COPY` layer'ini cache'dan ajratadi; `COPY --chown=node:node` nusxalash paytidayoq egani belgilaydi, qo'shimcha layer'siz"
-      - "`chown` faqat distroless'da kerak"
+      - "Yomon emas: `COPY` qilingan fayllar `root` egaligida bo'lsa `USER node` ularni o'qiy olmaydi"
+      - "`chown` `USER` qatoridan oldin ham ishlamaydi: egani konteyner ishga tushganda o'zgartirish kerak"
+      - "`chown -R` yangi layer'da nusxa yaratadi: `COPY --chown` ishlatish yaxshiroq"
+      - "`chown -R` build'da emas, `ENTRYPOINT` skriptida bajarilsa hajm va vaqt tejaladi"
     answer: 2
     explain: "Layer o'zgarmas: `chown -R` har fayl uchun copy-up qiladi va yangi layer'da to'liq nusxasi paydo bo'ladi (laboratoriyada 30 MB lik daraxt uchun 30 MB ortiqcha). `COPY --chown` bir qadamda hal qiladi. Ko'p ilovalar uchun fayllar `root` egaligida o'qish uchun yetarli: yozish kerak bo'lgan katalog bo'lsa faqat o'shaniki."
 task:

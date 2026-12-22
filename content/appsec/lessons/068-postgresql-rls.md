@@ -24,50 +24,50 @@ sources:
 quiz:
   - q: "Jadvalda `ENABLE ROW LEVEL SECURITY` bajarilgan, lekin hali birorta policy yaratilmagan. Oddiy (owner bo'lmagan) rol `SELECT` qilsa nima bo'ladi?"
     options:
-      - "Hamma qator ko'rinadi, chunki policy yo'q"
-      - "Bitta qator ko'rinadi"
-      - "Hech qaysi qator ko'rinmaydi: policy bo'lmasa default-deny qo'llanadi"
-      - "PostgreSQL xato bilan to'xtaydi"
+      - "Hamma qator ko'rinadi: cheklovchi policy yo'q bo'lgani uchun `GRANT` huquqi yetarli"
+      - "Faqat `current_user` yaratgan qatorlar ko'rinadi: PostgreSQL egalikni o'zi aniqlaydi"
+      - "Hech qaysi qator ko'rinmaydi: policy bo'lmasa default-deny siyosati qo'llanadi"
+      - "PostgreSQL `SELECT`ni xato bilan to'xtatadi: policy'siz RLS yaroqsiz sozlama sanaladi"
     answer: 2
     explain: "Hujjatga ko'ra row security yoqilgach, jadvalga oddiy kirish policy ruxsat bergan qatorlarga cheklanadi; policy bo'lmasa default-deny siyosati ishlaydi: qator ko'rinmaydi ham, o'zgartirib ham bo'lmaydi. Xato chiqmaydi, natija bo'sh bo'ladi."
   - q: "Ilova jadval egasi (owner) roli bilan ulanadi. Jadvalda RLS yoqilgan va policy yozilgan, lekin `FORCE ROW LEVEL SECURITY` berilmagan. Tenant izolyatsiyasi ishlaydimi?"
     options:
-      - "Ha, policy hammaga qo'llanadi"
-      - "Yo'q: jadval egasi odatda row security'ni chetlab o'tadi; FORCE bilan esa egaga ham qo'llanadi (superuser va BYPASSRLS rollar baribir chetlab o'tadi)"
-      - "Faqat INSERT uchun ishlaydi"
-      - "Faqat SELECT uchun ishlaydi"
+      - "Ha: RLS yoqilgan bo'lsa, policy jadval egasini ham qo'shib barcha rollarga qo'llanadi"
+      - "Yo'q: egasi odatda row security'ni chetlab o'tadi, FORCE bo'lmasa policy qo'llanmaydi"
+      - "Faqat `INSERT` va `UPDATE`da ishlaydi: egaga `WITH CHECK` qo'llanadi, `USING` emas"
+      - "Faqat `SELECT`da ishlaydi: egaga `USING` qo'llanadi, yozishda esa policy tekshirilmaydi"
     answer: 1
     explain: "Hujjat: jadval egasi odatda row security'ga bo'ysunmaydi, FORCE bilan bo'ysunadi; superuser va BYPASSRLS atributli rollar har doim chetlab o'tadi. Eng yaxshi yo'l: ilova uchun egalik huquqisiz va BYPASSRLS'siz alohida rol."
   - q: "Ikkita permissive policy bitta jadvalga qo'llanadi: biri `tenant_id = current_tenant`, ikkinchisi `is_public = true`. Qaror qanday birikadi va bu tenant izolyatsiyasiga nima qiladi?"
     options:
-      - "AND bilan: ikkala shart ham bajarilishi kerak"
-      - "OR bilan: qator ikkalasidan biri to'g'ri bo'lsa ko'rinadi, shuning uchun izolyatsiyani majburlash uchun restrictive policy yaxshiroq"
-      - "Faqat birinchi policy ishlaydi"
-      - "Policy'lar bir-birini bekor qiladi"
+      - "AND bilan: ikkala shart birga bajarilishi kerak, shuning uchun izolyatsiya qattiqlashadi"
+      - "OR bilan: ommaviy qator tenant shartisiz ham ko'rinadi, shuning uchun restrictive kerak"
+      - "Faqat birinchi yaratilgan policy ishlaydi, shuning uchun izolyatsiya o'zgarishsiz qoladi"
+      - "Policy'lar bir-birini bekor qiladi va jadval hech qanday cheklovsiz ochilib qoladi"
     answer: 1
     explain: "Permissive policy'lar OR bilan, restrictive'lar AND bilan birikadi. Tenant sharti 'hech qachon buzilmasligi kerak' bo'lsa, uni restrictive qilish xavfsizroq: boshqa permissive policy qo'shilsa ham tenant sharti bajarilishi shart."
   - q: "Ilova tenant ID'ni `SET app.tenant_id = 'alfa'` bilan (SET LOCAL'siz) o'rnatadi va ulanish pool'ga qaytadi. Keyingi so'rov autentifikatsiyada xato bo'lib, tenant'ni o'rnatmasdan so'rov yuboradi. Nima bo'lishi mumkin?"
     options:
-      - "Policy xato beradi, chunki sozlama yo'q"
-      - "Hech narsa, har so'rov yangi ulanish oladi"
-      - "Sessiya darajasidagi qiymat ulanish bilan qoladi: keyingi so'rov alfa ma'lumotini ko'rishi mumkin"
-      - "SET faqat tranzaksiya ichida ishlaydi"
+      - "Policy xato beradi: pool'ga qaytganda sozlama o'chadi va `current_setting` topilmaydi"
+      - "Hech narsa: pool har bir HTTP so'rovga sozlamalari toza yangi ulanish beradi"
+      - "Qiymat ulanish bilan qoladi: keyingi so'rov alfa tenant ma'lumotini ko'rishi mumkin"
+      - "Xavf yo'q: `SET` qiymati tranzaksiya tugashi bilan `SET LOCAL` kabi avtomatik yo'qoladi"
     answer: 2
-    explain: "SET sessiya qiymatini o'rnatadi va u ulanish yopilgunicha qoladi, pool esa ulanishni qayta ishlatadi. SET LOCAL qiymati tranzaksiya oxirida yo'qoladi. Birinchi variant faqat sozlama umuman hech qachon o'rnatilmagan ulanishda to'g'ri."
+    explain: "SET sessiya qiymatini o'rnatadi va u ulanish yopilgunicha qoladi, pool esa ulanishni qayta ishlatadi. SET LOCAL qiymati tranzaksiya oxirida yo'qoladi. Sozlama yo'qligi haqidagi xato faqat u umuman hech qachon o'rnatilmagan ulanishda chiqishi mumkin."
   - q: "Policy ichida `USING (group_id <= (SELECT group_id FROM users WHERE user_name = current_user))` kabi sub-SELECT bor. Hujjat qanday xavf haqida ogohlantiradi?"
     options:
-      - "Sub-SELECT ishlamaydi"
-      - "Policy faqat SELECT uchun yoziladi"
-      - "Sub-SELECT har doim sekin"
-      - "Boshqa jadvaldagi huquq o'zgarishi bilan parallel tranzaksiyalar orasida race condition paydo bo'lib, ma'lumot sizishi mumkin"
+      - "Policy ichidagi sub-SELECT bajarilmaydi va jadval barcha rollarga ochiq qoladi"
+      - "Sub-SELECT'li policy faqat o'qishda ishlaydi, `UPDATE` paytida esa jimgina o'tkazib yuboriladi"
+      - "Sub-SELECT har bir qator uchun qayta bajarilib, katta jadvalda xizmatni rad etishga olib keladi"
+      - "Huquq o'zgarishi bilan parallel tranzaksiyalar race condition hosil qilib, ma'lumot sizishi mumkin"
     answer: 3
     explain: "Hujjat READ COMMITTED rejimida, `FOR UPDATE` bilan o'qiyotgan parallel tranzaksiya yangilangan qatorni ko'rishi, lekin sub-SELECT'ni eski snapshot bilan baholashi mumkinligini ko'rsatadi. Shuning uchun imkon bo'lsa policy faqat shu qatorning o'z qiymatlariga tayansin (72-dars)."
   - q: "`ALTER TABLE alerts ENABLE ROW LEVEL SECURITY` bajarilgan va policy yozilgan, lekin ilova `v_alerts` view'si orqali o'qiydi. View egasi `app_owner`. Qaysi policy'lar qo'llanadi?"
     options:
-      - "Odatda view egasining policy'lari qo'llanadi; `security_invoker = true` bo'lsa chaqiruvchi foydalanuvchining policy'lari"
-      - "View'larga RLS umuman qo'llanmaydi"
-      - "Hamma vaqt chaqiruvchi foydalanuvchining policy'lari"
-      - "Policy'lar view'da ikki marta qo'llanadi"
+      - "View egasining policy'lari; `security_invoker = true` bo'lsa, chaqiruvchiniki"
+      - "View orqali o'qishda RLS ishlamaydi, `security_invoker` buni o'zgartirmaydi"
+      - "Har doim chaqiruvchining policy'lari qo'llanadi, view egasi kimligi ahamiyatsiz"
+      - "Egasining ham, chaqiruvchining ham policy'lari OR bilan birikib, birga qo'llanadi"
     answer: 0
     explain: "CREATE VIEW hujjati: asosiy jadvalda RLS yoqilgan bo'lsa, sukut bo'yicha view egasining policy'lari qo'llanadi; `security_invoker` true bo'lsa chaqiruvchining policy va huquqlari ishlatiladi. Demak view orqali o'qish tenant chegarasini egaga bog'lab qo'yishi mumkin."
 task:

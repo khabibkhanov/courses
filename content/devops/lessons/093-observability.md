@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "02:10 da alert keldi: 'ingest-api p99 > 1s'. Dashboard'da faqat /v1/report route'i sekinlashgani ko'rinadi, CPU va xotira normal. Qaysi signal 'bu so'rov vaqtining qaysi qismi qaysi bog'liq servisda ketdi' savoliga to'g'ridan-to'g'ri javob beradi?"
     options:
-      - "Yana bir metrika: har servis uchun o'rtacha javob vaqti"
-      - "Node'ning CPU va xotira grafigi"
-      - "Distributed trace: bitta so'rovning span'lari vaqt bo'yicha ko'rsatadi, vaqt qayerda ketgan"
-      - "Log'dagi umumiy qatorlar soni"
+      - "Yana bir metrika: har bir servis uchun o'rtacha javob vaqtining grafigi"
+      - "Node'lar CPU va xotira sarfini route'lar bilan yonma-yon ko'rsatadigan grafik"
+      - "Distributed trace: so'rov span'lari vaqt qayerda ketganini ko'rsatadi"
+      - "Har servis log'idagi qatorlar sonining vaqt bo'yicha umumiy taqsimoti"
     answer: 2
     explain: "Metrika yig'indi (aggregate) beradi: route sekin, lekin so'rov ichida vaqt qayerga ketgani ko'rinmaydi. O'rtacha javob vaqti va CPU ham simptomni qayta aytadi. Trace har so'rovni span daraxti sifatida saqlaydi va kritik yo'lni ko'rsatadi. Log qatorlari soni vaqt taqsimotini bermaydi."
   - q: "Laboratoriya jadvalida yuklama 10 dan 1000 rps gacha oshganda metrika namunalari soni 20 da qoldi, log hajmi esa 96 KiB dan 9.7 MiB gacha o'sdi. Nega?"
     options:
-      - "Metrika namunalari soni = qatorlar (series) soni x scrape'lar soni, so'rovlar soniga bog'liq emas; log'da har so'rov uchun alohida qator yoziladi"
-      - "Metrikalar siqilgani uchun"
-      - "Log'lar faqat xatolarni yozadi, shuning uchun ko'p"
-      - "Metrikalar har 15 soniyada o'chirib tashlanadi"
+      - "Namunalar soni series va scrape soniga bog'liq, log esa har so'rovga yoziladi"
+      - "Metrika namunalari yaxshi siqiladi, shuning uchun ularning soni ham o'smay qoladi"
+      - "Log'ga xatolar yoziladi, yuklama oshgani sari xatolar ulushi ham keskin ko'payadi"
+      - "Prometheus 20 tadan ortiq namunani har scrape'da o'chirib, joyni bo'shatib turadi"
     answer: 0
     explain: "Counter qiymati har so'rovda faqat oshadi, yangi namuna yaratilmaydi. Namuna scrape paytida bir marta olinadi. Log esa hodisa oqimi: har so'rov - bitta qator. Siqish, faqat xatolarni yozish yoki o'chirish bu farqning sababi emas."
   - q: "Mijozlar faqat bitta qurilma modelidan (tracker-x7) yuborilgan so'rovlarda 502 olayotganini aytmoqda. Dashboard hamma joyda yashil. Nega standart dashboard buni ko'rsatmadi va nima kerak?"
     options:
-      - "Dashboard'ni tez-tez yangilash kerak"
-      - "Metrikalar faqat oddiy xatolarni o'lchay oladi"
-      - "Prometheus bunday so'rovlarni yig'maydi"
-      - "Aggregatsiya 'qurilma modeli' o'lchamini yo'qotgan; bunday savol uchun har so'rovning maydonlari (device_model, route, status) saqlangan, yuqori o'lchamli hodisalar (log yoki span atributlari) kerak"
+      - "Dashboard juda kam yangilangan: refresh oralig'ini qisqartirsa, 502'lar ko'rinadi"
+      - "Metrikalar o'rtacha qiymatnigina o'lchaydi: xatolar uchun alohida dashboard kerak"
+      - "Prometheus 502 qaytgan so'rovlarni yig'maydi: ularni faqat node log'idan olish kerak"
+      - "Agregatsiya model o'lchamini yo'qotgan: maydonli log yoki span atributlari kerak"
     answer: 3
     explain: "Oldindan tanlangan label'lar bilan yig'ilgan metrika faqat shu kesimlarda javob beradi. device_model ni metrika label'iga qo'shish seriyalar sonini ko'paytiradi (98-dars). Observability'ning g'oyasi: oldindan bilmagan savolni ham kod o'zgartirmasdan berish imkoni. Dashboard yangilanish tezligi yoki Prometheus imkoniyati bu yerda sabab emas."
   - q: "Jamoa 'node'ning CPU'si 85% dan oshsa page ber' alert'ini yozdi. Har kecha uyg'otadi, lekin foydalanuvchilar hech narsa sezmaydi. SRE kitobi tamoyiliga ko'ra nimani o'zgartirish kerak?"
     options:
-      - "Chegarani 95% ga ko'tarish va shu alert'ni saqlash"
-      - "Page'ni foydalanuvchi sezadigan simptomga (xato ulushi, javob vaqti) bog'lash; CPU kabi sabablar dashboard'da diagnostika uchun qoladi"
-      - "Alert'ni butunlay o'chirib, CPU'ni kuzatmaslik"
-      - "Alert'ni log asosida qilish"
+      - "CPU chegarasini 95% ga ko'tarib, page yuboradigan shu alert'ni saqlab qolish"
+      - "Page'ni foydalanuvchi sezadigan simptomga (xato, javob vaqti) bog'lash kerak"
+      - "Alert'ni ham, CPU grafigini ham o'chirib, node'ni umuman kuzatmay qo'yish"
+      - "Shu 85% chegarani metrikadan emas, log yozuvlaridan hisoblaydigan qilish"
     answer: 1
     explain: "SRE kitobi 'nima buzildi' (simptom) va 'nega' (sabab) savollarini ajratadi: page simptom uchun, sabab esa tekshiruv uchun. Chegarani surish muammoni yashiradi. CPU kuzatuvi diagnostika uchun kerak, uni butunlay tashlab bo'lmaydi. Log asosida qilish alertning mohiyatini (simptom) o'zgartirmaydi."
   - q: "Log qatorida trace_id maydoni bor. Bu nima beradi?"
     options:
-      - "Log hajmini kamaytiradi"
-      - "Loglar avtomatik metrikaga aylanadi"
-      - "Shubhali log qatoridan shu so'rovning to'liq trace'iga o'tish (va aksincha) imkonini beradi: signallar bitta identifikator orqali bog'lanadi"
-      - "Trace'larni sampling'siz saqlash imkonini beradi"
+      - "Log hajmini kamaytiradi: trace_id takroriy maydonlar o'rnini bosadi"
+      - "Log qatorlarini avtomatik metrikaga aylantirib, dashboard'ga chiqaradi"
+      - "Log qatoridan shu so'rovning trace'iga o'tish imkonini beradi"
+      - "Trace'larni sampling'siz to'liq saqlashni ta'minlab, yo'qolishining oldini oladi"
     answer: 2
     explain: "Korrelyatsiya ID signallarni bir-biriga ulaydi: log'dagi xatodan trace'ga, trace'dagi span'dan shu so'rovning log'lariga o'tish mumkin. Log hajmini kamaytirmaydi (bir maydon qo'shiladi), metrikaga aylantirmaydi va sampling qarorini ham o'zgartirmaydi."
   - q: "Backend dasturchi incident paytida mijozni topish uchun http_requests_total counter'iga user_id label'ini qo'shdi. Faol foydalanuvchilar soni 200 000 ga yaqin. Nima bo'ladi?"
     options:
-      - "Hech narsa: label qiymatlari bepul"
-      - "Har noyob user_id uchun alohida vaqt qatori paydo bo'ladi: seriyalar soni 200 000 marta ko'payadi, Prometheus xotirasi va so'rovlar sekinlashadi. Bunday maydon log yoki trace atributi bo'lishi kerak"
-      - "Metrika avtomatik log'ga aylanadi"
-      - "Prometheus faqat birinchi 1000 qiymatni saqlaydi va qolganini jim tashlaydi"
+      - "Deyarli hech narsa: label qiymatlari metrika ichida bepul saqlanadigan maydon"
+      - "Har user_id alohida series yaratadi: xotira o'sib, so'rovlar sekinlashadi"
+      - "Metrika shunday label qo'shilgach, avtomatik log oqimiga aylanib ketadi"
+      - "Prometheus default'da birinchi 1000 qiymatni saqlab, qolganini jim tashlaydi"
     answer: 1
     explain: "Metrikada har label kombinatsiyasi alohida seriya. Cheksiz yoki katta qiymatlar to'plami (user_id, reqId, email) cardinality portlashiga olib keladi (98-dars). Bunday yuqori o'lchamli maydonlar uchun hodisa signallari (log, trace) mos. Prometheus qiymatlarni jim tashlamaydi, agar sample_limit qo'yilmagan bo'lsa."
 task:

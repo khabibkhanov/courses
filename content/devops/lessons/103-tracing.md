@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "`gateway` `fetch()` bilan `orders` ni chaqiradi. Ikkala servisda ham `@opentelemetry/instrumentation-http` yoqilgan. Backend'da bitta so'rov uchun ikkita alohida trace ko'rinadi, `orders` log'ida `traceparent=undefined`. Nega?"
     options:
-      - "`traceparent` faqat HTTPS'da yuboriladi"
-      - "Node.js'dagi global `fetch` `http` modulidan emas, undici orqali o'tadi; `HttpInstrumentation` uni ko'rmaydi, shuning uchun sarlavha qo'shilmaydi. Undici instrumentatsiyasi kerak"
-      - "Sampler ildiz span'ni tashlab yuborgan"
-      - "`orders` servisi eski Node.js versiyasida"
+      - "`traceparent` sarlavhasi faqat HTTPS ulanishlarida yuboriladi, bu yerda esa HTTP"
+      - "Global `fetch` undici orqali o'tadi va `HttpInstrumentation` uni ko'rmaydi"
+      - "Sampler `gateway` dagi ildiz span'ni tashlagani uchun sarlavha yuborilmagan"
+      - "`orders` dagi eski Node.js `traceparent` sarlavhasini `req.headers` ga qo'shmaydi"
     answer: 1
     explain: "Context propagation outgoing so'rovga `traceparent` qo'shadigan instrumentatsiya bo'lgandagina ishlaydi. Laboratoriya natijasida ikki servisning trace-id'lari har xil va `orders` span'ining parent'i yo'q. Sampler bu holatda ham trace-id'ni ikki servisda bir xil qilgan bo'lardi, chunki parent ma'lumoti umuman yetib bormagan."
   - q: "`traceparent` bir hop'dan keyingisiga o'tganda qaysi maydon o'zgaradi?"
     options:
-      - "Hamma maydon: har servis yangi trace-id oladi"
-      - "Faqat version"
-      - "trace-id o'zgaradi, parent-id qoladi"
-      - "parent-id: u chaqiruvchi tomonning (CLIENT) span-id'siga almashadi, trace-id esa butun trace davomida o'zgarmaydi"
+      - "Hamma maydon: har servis yangi trace-id va yangi parent-id yaratadi"
+      - "version: u har hop'da bittaga oshib, so'rov chuqurligini bildiradi"
+      - "trace-id: har servis yangisini oladi, parent-id esa oxirigacha saqlanadi"
+      - "parent-id: u har hop'da chaqiruvchining span-id'siga almashadi"
     answer: 3
     explain: "trace-id so'rovni boshdan oxirigacha bog'laydi. parent-id esa 'meni kim chaqirdi' degan ko'rsatkich: qabul qiluvchi servis o'zining SERVER span'ini shu parent-id ostida yaratadi va keyingi chaqiruvda o'z CLIENT span-id'sini yuboradi."
   - q: "Trace'da `orders` ikkita parallel chaqiruv qiladi: `inventory` (10 ms) va `pricing` (15 ms). Jamoa `inventory`ni 10 ms dan 2 ms ga tezlashtirdi. Umumiy kechikishga ta'siri?"
     options:
-      - "Deyarli yo'q: ikkala chaqiruv parallel, critical path `pricing` orqali o'tadi, so'rov uni kutadi"
-      - "8 ms qisqaradi"
-      - "Ikkalasining yig'indisi 25 ms edi, endi 17 ms bo'ladi"
-      - "Faqat `inventory` span'i qisqaradi, trace davomiyligi tegishli emas"
+      - "Deyarli yo'q: critical path parallel `pricing` (15 ms) orqali o'tadi"
+      - "Umumiy kechikish 8 ms qisqaradi, chunki har span tejalgani qo'shiladi"
+      - "Umumiy kechikish 25 ms dan 17 ms ga tushadi: chaqiruvlar yig'iladi"
+      - "Kechikish 4 ms qisqaradi: tejalgan 8 ms ikki parallel chaqiruvga bo'linadi"
     answer: 0
     explain: "Parallel bolalar bo'lganda ota span eng sekin bolani kutadi. Critical path - so'rov tugashini belgilaydigan eng uzun ketma-ketlik: bu yerda `pricing`. Yig'indi (25 ms) ketma-ket chaqiruvlar uchun to'g'ri bo'lardi. Optimallashtirishni critical path ustida qilish kerak."
   - q: "Jamoa har servisda alohida `ratio(0.1)` sampler (ParentBased'siz) sozladi. 5 servisli so'rovlar uchun nima kutiladi?"
     options:
-      - "Har trace 10% to'liq saqlanadi"
-      - "Trace'larning 50% to'liq bo'ladi"
-      - "Sampling qaroriga parent flag ta'sir qilmagani uchun qaror har servisda mustaqil qabul qilinadi; SDK'lar orasida algoritm mos bo'lmasa, trace'lar to'liq emas, bo'laklar bo'lib qoladi. To'g'ri yo'l: ildizda ratio, qolganlarda ParentBased"
-      - "Sampling hech narsa saqlamaydi"
+      - "Har trace 10% ehtimol bilan, ildizdagi `sampled` flag bo'yicha to'liq saqlanadi"
+      - "Har servis 10% saqlagani uchun trace'larning taxminan 50% i to'liq chiqadi"
+      - "Qaror har servisda mustaqil qabul qilinadi, trace'lar bo'lak bo'lib qolishi mumkin"
+      - "Hech bir trace saqlanmaydi, chunki ParentBased'siz `ratio` sampler ishlamaydi"
     answer: 2
     explain: "ProbabilitySampler (va eski TraceIdRatioBased) ota-onaning SampledFlag'ini e'tiborsiz qoldiradi; uni ParentBased ichiga o'rash kerak. Shunda qaror ildizda bir marta qabul qilinadi va `sampled` flag orqali butun trace bo'ylab tarqaladi. Laboratoriyada child span'lar ota qaroriga 100/100 mos keldi."
   - q: "Servisga `traceparent: 00-4BF92F3577B34DA6A3CE929D0E0E4736-00f067aa0ba902b7-01` keldi (trace-id bosh harflar bilan). W3C spetsifikatsiyasi bo'yicha servis nima qilishi kerak?"
     options:
-      - "Katta harflarni kichikka o'girib davom ettirish"
-      - "Xato qaytarish (400)"
-      - "Sarlavhani saqlab, hech narsa o'zgartirmay keyingi servisga yuborish"
-      - "Sarlavhani yaroqsiz deb hisoblab e'tiborsiz qoldirish va yangi trace boshlash (restart)"
+      - "Katta harflarni kichikka o'girib, shu trace'ni davom ettirishi kerak"
+      - "So'rovni 400 xatosi bilan rad etib, mijozdan to'g'ri sarlavha talab qilishi kerak"
+      - "Sarlavhani o'zgartirmasdan keyingi servisga uzatib, o'zi span yaratmasligi kerak"
+      - "Sarlavhani yaroqsiz deb hisoblab e'tiborsiz qoldirishi va yangi trace boshlashi kerak"
     answer: 3
     explain: "Format faqat kichik hex belgilarini ruxsat etadi. Parse bo'lmagan yoki yaroqsiz sarlavha uchun spetsifikatsiya trace'ni qayta boshlashni aytadi; so'rovni rad etmaydi. Laboratoriyadagi `parseTraceparent` ham `INVALID` beradi."
   - q: "Parent span 0-100 ms, ikki bolasi parallel: A 10-60 ms, B 20-80 ms. Parent'ning o'z vaqti (self time) qancha?"

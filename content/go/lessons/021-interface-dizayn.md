@@ -21,45 +21,45 @@ quiz:
       - "`billing` paketida, faqat u ishlatadigan bitta metod bilan"
       - "Hech qayerda: Go'da interface faqat standart kutubxonada e'lon qilinadi"
     answer: 2
-    explain: "Go'da tip interface'ni e'lon qilmasdan, metodlari mos kelgani bilan implement qiladi. Shuning uchun interface'ni uni ishlatadigan iste'molchi o'zi e'lon qiladi va faqat o'ziga kerak metodlarni kiritadi. Go Code Review Comments aynan shuni aytadi: interface'lar qiymatlardan foydalanadigan paketga tegishli, implementatsiya qiladigan paketga emas. Birinchi variant implementor tomonidagi katta interface, uchinchi tomon paketi esa ortiqcha bog'lanish yaratadi."
+    explain: "Go'da tip interface'ni e'lon qilmasdan, metodlari mos kelgani bilan implement qiladi. Shuning uchun interface'ni uni ishlatadigan iste'molchi o'zi e'lon qiladi va faqat o'ziga kerak metodlarni kiritadi. Go Code Review Comments aynan shuni aytadi: interface'lar qiymatlardan foydalanadigan paketga tegishli, implementatsiya qiladigan paketga emas. `orders` paketidagi barcha metodli `Store` implementor tomonidagi katta interface bo'ladi, umumiy `interfaces` paketi esa ortiqcha bog'lanish yaratadi."
   - q: "`func NewStore() Store` (Store - interface) va `func NewStore() *PgStore` imzolaridan qaysi biri Go jamoasi tavsiyasiga mos va nega?"
     options:
-      - "`*PgStore` qaytaruvchisi: yangi metodlar qo'shilganda iste'molchilar o'zgarmaydi va har biri o'zi kerakli interface'ni tanlaydi"
-      - "`Store` qaytaruvchisi: interface doim moslashuvchanroq, chunki implementatsiya yashirinadi"
-      - "Ikkalasi bir xil, farq faqat uslubda"
-      - "`Store` qaytaruvchisi, chunki konkret pointer qaytarish `nil` tuzog'iga olib keladi"
+      - "`*PgStore`: yangi metod qo'shish oson, iste'molchi interface'ni o'zi tanlaydi"
+      - "`Store`: interface doim moslashuvchanroq, implementatsiya esa yashirinadi"
+      - "Ikkalasi teng kuchli: chaqiruvchi uchun farq faqat yozish uslubida"
+      - "`Store`: konkret pointer qaytarish albatta `nil` tuzog'iga olib keladi"
     answer: 0
     explain: "Code Review Comments: implementatsiya paketi konkret tip qaytarishi kerak, shunda unga yangi metod qo'shish keng refaktoring talab qilmaydi. 100 Go Mistakes #7 ham shuni aytadi. Interface qaytarish barcha iste'molchilarni bitta abstraksiyaga bog'laydi. Nil tuzog'i (18-dars) aksincha ko'proq interface qaytarilgan joyda uchraydi."
   - q: "Quyidagi kod nima uchun kompilyatsiya bo'lmaydi? `type Resetter interface{ Reset() }; type Base struct{}; func (*Base) Reset() {}; type Dev struct{ Base }; var r Resetter = Dev{}`"
     options:
-      - "Embed qilingan tip metodlari promote qilinmaydi"
-      - "Interface'ga struct qiymatini tayinlab bo'lmaydi, faqat pointer"
-      - "`Resetter` eksport qilinmagan"
-      - "`Dev` qiymatining method set'ida faqat `Base` qiymat receiver'li metodlar bor, `Reset` esa pointer receiver'li"
+      - "Embed qilingan tip metodlari promote qilinmaydi, `Dev` da qayta yozish shart"
+      - "Interface o'zgaruvchisiga struct qiymatini umuman tayinlab bo'lmaydi"
+      - "`Resetter` eksport qilinmagan interface deb olinadi va unga tayinlanmaydi"
+      - "`Reset` pointer receiver'li, shuning uchun u `Dev{}` method set'ida yo'q"
     answer: 3
     explain: "Spetsifikatsiya: S struct'ida embed qilingan T maydoni bo'lsa, S va *S method set'lariga T receiver'li promote qilingan metodlar kiradi, *T receiver'lilar esa faqat *S method set'iga. `Dev{}` qiymati uchun `Reset` yo'q, kompilyator 'method Reset has pointer receiver' deb xabar beradi. `&Dev{}` ishlaydi."
   - q: "Jamoa har bir servis sinfiga `IOrderService`, `IUserService` kabi interface yozib, ularning bittadan implementatsiyasi bor. Bu 100 Go Mistakes nuqtai nazaridan nima?"
     options:
-      - "To'g'ri amaliyot: interface doim implementatsiyadan oldin yoziladi"
-      - "Interface pollution: abstraksiya kashf qilinmagan, oldindan yaratilgan; ikkinchi implementatsiya yoki iste'molchi ehtiyoji paydo bo'lganda iste'molchi tomonda e'lon qilinadi"
-      - "Faqat nom noto'g'ri, `I` prefiksini olib tashlash kifoya"
-      - "Muammo yo'q, chunki interface kompilyatsiya tezligini oshiradi"
+      - "To'g'ri amaliyot: interface doim implementatsiyadan oldin yozilishi kerak"
+      - "Interface pollution: abstraksiya ehtiyojsiz, oldindan yaratilgan"
+      - "Faqat nomlash muammosi: `I` prefiksini olib tashlasangiz, dizayn to'g'ri"
+      - "Muammo yo'q: har sinfga interface yozish kompilyatsiyani tezlashtiradi"
     answer: 1
     explain: "#5 xulosasi: abstraksiya kashf qilinadi, yaratilmaydi. Bitta implementatsiya va mock uchun yozilgan interface keraksiz qatlam bo'lib qoladi. Code Review Comments ham interface'ni ishlatilishidan oldin e'lon qilmaslikni aytadi, chunki real ishlatilishsiz unga qaysi metodlar kerakligini bilib bo'lmaydi."
   - q: "Quyidagilardan qaysi birida interface qaytarish maqsadga muvofiq (100 Go Mistakes #7 istisnosiga mos)?"
     options:
-      - "Har bir `NewXxx` konstruktori, 'kelajakda implementatsiyani almashtirish uchun'"
-      - "Repository konstruktori, chunki Node.js'da shunday qilinadi"
-      - "Funksiya ish vaqtida bir nechta implementatsiyadan birini tanlab qaytaradi va iste'molchi tanlovni bilmasligi kerak (ya'ni abstraksiya real, kutilgan emas)"
-      - "Hech qachon, interface qaytarish taqiqlangan"
+      - "Har bir `NewXxx` konstruktorida, kelajakda implementatsiyani almashtirish uchun"
+      - "Repository konstruktorida, chunki boshqa tillarda ham shunday qilinadi"
+      - "Funksiya ish vaqtida bir necha implementatsiyadan birini tanlab qaytarsa"
+      - "Hech qachon: interface qaytarish Go qoidalariga ko'ra taqiqlangan"
     answer: 2
-    explain: "100 Go Mistakes: abstraksiya iste'molchilar uchun foydali ekanini bilsak (kutmasdan), interface qaytarish mumkin. 'Kelajakda almashtirish' esa kutilgan ehtiyoj, kashf qilingan emas. Qoida mutlaq taqiq emas, shuning uchun oxirgi variant ham noto'g'ri."
+    explain: "100 Go Mistakes: abstraksiya iste'molchilar uchun foydali ekanini bilsak (kutmasdan), interface qaytarish mumkin. 'Kelajakda almashtirish' esa kutilgan ehtiyoj, kashf qilingan emas. Qoida mutlaq taqiq emas, shuning uchun 'interface qaytarish taqiqlangan' degan fikr ham noto'g'ri."
   - q: "`io.LimitReader(src, 24)` bilan o'ralgan `LineSource` uchinchi qatorning faqat boshini ko'radi. Darsdagi `LineSource.Next` shu holatda nima qiladi va bu dizayn haqida nimani ko'rsatadi?"
     options:
-      - "Panic qiladi, chunki Sscanf xatosi tekshirilmagan"
-      - "Uchinchi qatorni to'liq qiymatlar bilan to'ldiradi"
-      - "Xatoni `Pipe`ga qaytaradi va `Pipe` uni o'raydi"
-      - "Xatoni yutib, ketma-ketlikni tugagan deb ko'rsatadi: `Next() (Reading, bool)` imzosi xatoni ifodalay olmaydi, shuning uchun interface xato kanaliga ega bo'lishi kerak"
+      - "Sscanf xatosi tekshirilmagani uchun panic qiladi: interface'da `recover` yetishmaydi"
+      - "Uchinchi qatorni to'liq o'qiydi: `LineSource` limitni chetlab, `src` ga bevosita boradi"
+      - "Xatoni `Pipe` ga qaytaradi va `Pipe` uni o'rab beradi: dizaynda kamchilik yo'q"
+      - "Xatoni yutib, tugadi deydi: `Next() (Reading, bool)` xatoni ifodalay olmaydi"
     answer: 3
     explain: "Darsdagi `Next` Sscanf xatosida `false` qaytaradi, shu sabab kesilgan qator jimgina oxirgi element deb hisoblanadi (natija: 2 ta yozuv, xato yo'q). Bu interface imzosining kamchiligi: xato uchun joy qoldirilmagan. Haqiqiy kodda `Next() (Reading, error)` yoki iterator + `Err()` ishlatiladi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Massivda 100000 ta bir xil son bor (hammasi 5). Faqat ikki tomonlama (qiymat < pivot va qiymat >= pivot) partition ishlatadigan quickselect nega sekin?"
     options:
-      - "Har bir partition'dan keyin pivotga teng elementlar bir tomonga tushadi, diapazon faqat bittaga kamayadi: O(n^2)"
-      - "Teng elementlar taqqoslashdan chiqib ketadi va algoritm cheksiz sikl bo'lib qoladi"
-      - "Tasodifiy pivot teng qiymatlarda ishlamaydi, shuning uchun har safar qayta tanlanadi"
-      - "Bunday kirishda sekin emas: pivot har doim medianaga teng"
+      - "Teng elementlar bir tomonga tushib, diapazon atigi bittaga qisqaradi: O(n^2)"
+      - "Teng elementlar taqqoslashdan chiqib ketib, sikl cheksiz aylanadi va diapazon qisqarmaydi"
+      - "Tasodifiy pivot teng qiymatlarda ishlamaydi va qayta-qayta tanlanaveradi"
+      - "Aslida sekin emas: pivot medianaga teng, massiv teng ikkiga bo'linadi"
     answer: 0
     explain: "Hamma element pivotga teng bo'lsa, ikki tomonlama partition ularning hammasini bitta tomonga tashlaydi va diapazon bittaga kamayadi: n + (n - 1) + ... = O(n^2). Three-way partition teng elementlarni o'rta guruhga ajratadi va javob topiladi, ya'ni bitta o'tishda tugaydi. Sikl cheksiz bo'lmaydi, chunki diapazon har safar kamayadi, tasodifiy pivot ham yordam bermaydi: hamma qiymat bir xil."
   - q: "Tasodifiy pivotli quickselect nega kutiladigan O(n) vaqt oladi (n log n emas)?"
     options:
       - "Chunki har bir partition massivni aniq ikkiga bo'ladi va ikkala yarmi ham qayta ishlanadi"
-      - "Chunki partition O(log n) vaqt oladi"
-      - "Pivot kamida yarim holatda o'rtadagi yarmiga tushadi, diapazon ko'pi bilan 3/4 gacha kamayadi, qadamlar narxi n + 3n/4 + 9n/16 + ... geometrik yig'indi bo'ladi, faqat bitta tomonga qaytiladi"
-      - "Chunki quickselect avval massivni merge sort bilan saralaydi"
+      - "Chunki har bir partition O(log n) vaqt oladi va bunday qadamlar o'rtacha n / log n ta bo'ladi"
+      - "Faqat bitta tomonga qaytiladi va diapazon tez-tez 3/4 gacha qisqaradi: narxlar geometrik qator"
+      - "Chunki quickselect avval massivni O(n) da saralab, keyin k-indeksdagi elementni to'g'ridan oladi"
     answer: 2
     explain: "Quicksort ikkala tomonga qaytadi, shuning uchun har darajada jami n ish va log n daraja: n log n. Quickselect faqat k joylashgan tomonga qaytadi. Yaxshi pivotda (tartibi o'rta yarmida) diapazon ko'pi bilan 3/4 gacha qisqaradi, shuning uchun narxlar geometrik qator hosil qiladi va yig'indisi n ning konstantaga ko'paytmasi. Partition o'zi O(n), saralash esa umuman ishlatilmaydi."
   - q: "a[lo..hi] diapazoni partition qilindi va three-way natijada teng elementlar a[lt..gt] oralig'ida turibdi. Qidirilayotgan indeks k = gt + 3. Keyingi qadam?"
     options:
-      - "gt + 1 dan hi gacha davom etamiz (lo = gt + 1), chunki k o'ng tomondagi katta guruhda"
-      - "Javob pivotning o'zi"
-      - "Butun [lo, hi] ni qayta partition qilamiz"
-      - "lt dan gt gacha davom etamiz"
+      - "lo = gt + 1 qilib, o'ng guruhda davom etamiz"
+      - "Javob pivotning o'zi: uni darhol qaytaramiz"
+      - "Butun [lo, hi] ni qaytadan partition qilamiz"
+      - "hi = lt - 1 qilib, chap guruhda davom etamiz"
     answer: 0
     explain: "Three-way partition'dan keyin [lo, lt) pivotdan kichik, [lt, gt] pivotga teng, (gt, hi] pivotdan katta. k > gt bo'lsa, k-chi eng kichik element o'ng guruhda: lo = gt + 1. k lt..gt orasida bo'lsa, javob pivotning o'zi. k < lt bo'lsa hi = lt - 1. Bu uchta holat quickselect siklining butun mantig'i."
   - q: "Bir xil 10^6 ta qiymatdan iborat o'zgarmas ma'lumotga 1000 ta har xil k bilan so'rov keladi. Qaysi yondashuv mantiqiy?"
     options:
-      - "Har bir so'rovga quickselect: har biri O(n)"
-      - "Bir marta saralab, har so'rovga indeks bilan javob berish: O(n log n + 1000)"
-      - "Har so'rovga massivni to'liq saralash"
-      - "Har so'rovga min-heap qurish"
+      - "Har so'rovga alohida quickselect ishlatish: har biri O(n)"
+      - "Bir marta saralab, har so'rovga indeks bilan javob berish"
+      - "Har bir so'rovda massivni qaytadan to'liq saralab, k-ni olish"
+      - "Har so'rovga massivdan yangi min-heap qurib, k marta olish"
     answer: 1
     explain: "Quickselect bitta so'rov uchun yutadi. Bir marta saralash taqqoslashlar soni n log n, ya'ni 10^6 uchun 2 * 10^7 atrofida, keyin har so'rov O(1). 1000 ta quickselect esa 1000 * n = 10^9 ga yaqin ish beradi. So'rovlar soni log n dan ko'p bo'lsa, bir marta saralash arzonroq. Har so'rovga to'liq saralash eng yomon tanlov."
   - q: "Median of medians algoritmida T(n) = T(n/5) + T(7n/10) + cn rekurrensi chiziqli yechimga ega. Nega?"
     options:
-      - "Chunki rekursiya chuqurligi doim 5 ga teng"
-      - "Chunki cn hadi dominant va qolgan hadlar e'tiborga olinmaydi"
-      - "Chunki Master teoremasining uchinchi holati ikkita rekursiv chaqiruvda ham ishlaydi"
-      - "Chunki n/5 + 7n/10 = 9n/10 < n: har bir darajadagi umumiy ish oldingisining 9/10 qismi, geometrik qator yig'indisi 10cn dan oshmaydi"
+      - "Chunki rekursiya chuqurligi n ga bog'liq emas va 5 ga teng"
+      - "Chunki cn hadi dominant, rekursiv hadlarni tashlab yuborsa bo'ladi"
+      - "Chunki Master teoremasining uchinchi holati bunga mos keladi"
+      - "Chunki n/5 + 7n/10 < n: darajalar ishi geometrik kamayadi"
     answer: 3
     explain: "Induksiya: T(m) <= 10cm deb faraz qilsak, T(n) <= 10c(n/5 + 7n/10) + cn = 9cn + cn = 10cn. Kalit shart: o'lchamlar yig'indisi n dan qat'iy kichik. Agar guruh o'lchami 3 bo'lsa, yig'indi n ga teng bo'lib qoladi va chiziqli chegara bu dalil bilan chiqmaydi. Chuqurlik doimiy emas, va cn hadini tashlab bo'lmaydi: u javob."
   - q: "Quickselect sikli har qadamda qaysi invariantni saqlaydi?"
     options:
-      - "Massiv [lo, hi] da saralangan"
-      - "pivot doim massivning o'rtasida turadi"
-      - "Qidirilayotgan k indeksi [lo, hi] ichida, [lo, hi] dan chapdagi barcha elementlar ichkaridagilardan kichik yoki teng, o'ngdagilar katta yoki teng"
-      - "lo va hi orasidagi elementlar soni har safar aniq ikki baravar kamayadi"
+      - "[lo, hi] oralig'i har qadam oxirida to'liq saralangan holatda qoladi"
+      - "Pivot har qadamda joriy [lo, hi] oralig'ining aynan o'rtasida turadi"
+      - "k [lo, hi] ichida; chapidagilar ichkaridagilardan <=, o'ngdagilar >= bo'ladi"
+      - "[lo, hi] dagi elementlar soni har qadamda aniq ikki baravar kamayib boradi"
     answer: 2
     explain: "Shu invariant tufayli [lo, hi] dan tashqaridagi elementlar javobga ta'sir qilmaydi va sikl tugaganda a[lo] ning o'zi k-chi eng kichik element. Diapazon saralanmagan bo'lishi mumkin, pivot o'rtada turishi shart emas, diapazon esa har safar ikki baravar emas, kamida bittaga kamayadi (yaxshi pivotda ancha ko'p)."
 task:

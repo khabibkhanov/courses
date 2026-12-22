@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Dockerfile'da ikki qator bor: `RUN curl -o /tmp/dist.tgz https://.../dist.tgz && tar xf /tmp/dist.tgz -C /opt` va keyingi qator `RUN rm /tmp/dist.tgz`. Image kichrayadimi?"
     options:
-      - "Yo'q: fayl avvalgi layer'da qoladi, `rm` faqat yangi layer'ga whiteout yozadi. Pull'da fayl baribir yuklanadi. Yuklash va o'chirishni bitta `RUN` ga yoki build bosqichiga ko'chirish kerak"
-      - "Ha, `rm` fayl tizimidan faylni o'chiradi va image hajmi shuncha kamayadi"
-      - "Faqat disk hajmi kamayadi, registry'dagi hajm emas, lekin pull vaqti qisqaradi"
-      - "Docker build oxirida layer'larni avtomatik siqib birlashtiradi"
+      - "Yo'q: fayl avvalgi layer'da qoladi, `rm` faqat whiteout yozadi"
+      - "Ha: `rm` faylni fayl tizimidan o'chiradi va image shuncha kamayadi"
+      - "Disk hajmi kamayadi, registry'dagi hajm esa o'zgarmay qoladi"
+      - "Ha: Docker build oxirida layer'larni o'zi birlashtirib siqadi"
     answer: 0
     explain: "Layer'lar o'zgarmas va faqat qo'shiladi. `rm` ushbu fayl uchun whiteout yozadi, asl baytlar eski layer'da. Real o'lchovda 20 MB fayl yaratib o'chirgan image CONTENT SIZE'ida 20 MB ortiqcha edi; bitta RUN'da yaratib o'chirgan image esa kichik qoldi. Docker layer'larni o'zi birlashtirmaydi."
   - q: "`COPY . .` dan keyin `RUN chown -R node:node /app` yozildi. `/app` 10 MB. Image qanchaga kattalashadi?"
     options:
-      - "Deyarli kattalashmaydi, chunki faqat metadata o'zgaradi"
-      - "Hech qancha, chown layer hosil qilmaydi"
-      - "Fayllar hajmicha, ya'ni 10 MB ga: `chown` har fayl uchun yangi nusxa yozadi (copy-up), layer o'sha fayllarning to'liq nusxasini saqlaydi; `COPY --chown` bu nusxani oldini oladi"
-      - "Faqat o'zgargan fayllar soniga qarab"
+      - "Deyarli kattalashmaydi: layer'ga egalik metadata'si yoziladi, fayllar nusxalanmaydi"
+      - "Hech qancha: `chown` fayl mazmunini o'zgartirmagani uchun yangi layer hosil qilmaydi"
+      - "Taxminan 10 MB ga: `chown` har bir faylni yangi layer'ga to'liq copy-up qilib yozadi"
+      - "Taxminan 20 MB: yangi layer'ga eski nusxa ham, yangi egali nusxa ham yoziladi"
     answer: 2
     explain: "overlay fayl tizimida egasini o'zgartirish faylni pastki layer'dan yuqoriga copy-up qiladi. Real o'lchov: `chown -R` layer'i 10 MB, `COPY` layer'i 10 MB, jami 20 MB; `COPY --chown` bilan 10 MB. Shuning uchun egalik `COPY --chown` yoki `ADD --chown` bilan beriladi."
   - q: "Bir xil Dockerfile va bir xil kod bilan ikki marta `docker build --no-cache` ishga tushirildi, image digest'lari har safar boshqacha. Qaysi ro'yxat sabablarning aniq va to'liq javobi?"
     options:
-      - "Docker tasodifiy son qo'shadi"
-      - "Image config'dagi `created` va history vaqtlari hamda layer ichidagi fayl vaqt belgilari (mtime) har build'da yangi; layer tar'i va config digest'i shu baytlardan hisoblanadi. Qo'shimcha manba: harakatlanuvchi tag va lock'siz o'rnatish"
-      - "Registry digest'ni push paytida qayta hisoblaydi"
-      - "Digest faqat COPY'dagi fayllar mazmunidan hisoblanadi, shuning uchun farq bo'lmasligi kerak"
+      - "Docker har build'da image ID'ga tasodifiy son qo'shadi, mazmun esa bir xil qoladi"
+      - "Config va fayllardagi vaqt belgilari yangi; tag va lock'siz o'rnatish ham o'zgartiradi"
+      - "Registry digest'ni push vaqti va repository nomini qo'shib qaytadan hisoblaydi"
+      - "Digest `COPY` qilingan fayllar mazmunidan hisoblanadi, farq layer tartibidan chiqadi"
     answer: 1
     explain: "Digest baytlarning xeshi. Config'dagi `created` va RUN yaratgan fayllarning mtime'i har build'da o'zgaradi, shuning uchun baytlar va digest ham. Real tajribada faqat `SOURCE_DATE_EPOCH` va `rewrite-timestamp=true` birga berilganda digest'lar mos tushdi."
   - q: "Jamoa `--build-arg SOURCE_DATE_EPOCH=1700000000` qo'shdi, lekin ikki build'ning manifest digest'lari hali ham har xil. Image config'dagi `created` esa bir xil. Nima yetishmayapti?"
     options:
-      - "`SOURCE_DATE_EPOCH` faqat Windows'da ishlaydi"
-      - "Build'ni `--no-cache` bilan emas, keshli ishga tushirish kerak"
-      - "Layer ichidagi fayllarning vaqt belgilari hali qadalmagan: image exporter'ga `rewrite-timestamp=true` berish kerak"
-      - "Docker Hub'ga push qilish kerak, lokal build reproducible bo'lmaydi"
+      - "`SOURCE_DATE_EPOCH`ni `ARG` qilib har bir `RUN` qadamida `export` qilish"
+      - "`--no-cache` o'rniga keshli build: shunda layer vaqtlari `SOURCE_DATE_EPOCH`ga tenglashadi"
+      - "Layer fayllarining vaqtlarini qadash uchun `rewrite-timestamp=true`"
+      - "Image'ni registry'ga push qilish: lokal build'da digest barqaror emas"
     answer: 2
     explain: "BuildKit hujjatiga ko'ra `SOURCE_DATE_EPOCH` build arg config va history vaqtlarini qadaydi, layer ichidagi fayl vaqtlari uchun esa `rewrite-timestamp=true` exporter opsiyasi kerak. Darsdagi real tajribada faqat SDE: `created` bir xil, layer digest'lari har xil. SDE va rewrite birga: manifest digest bir xil."
   - q: "Dockerfile: `FROM node:22-alpine`, `RUN npm install`, lock fayl `.dockerignore` ga qo'shilgan. Ikki hafta o'tib shu commit'dan qayta build qilingan image boshqacha ishlayapti. Qaysi uchta kirish qadalmagan?"
     options:
-      - "Faqat Node versiyasi"
-      - "Kod, Dockerfile va CPU turi"
-      - "Faqat npm cache"
-      - "Base image (tag harakatlanadi, digest bilan qadalmagan), npm paketlari (lock'siz `npm install` yangi minor/patch oladi) va build vaqti belgilari"
+      - "Node.js runtime versiyasi, `npm` versiyasi va `alpine` paket menejeri"
+      - "Loyiha kodi, Dockerfile matni va build mashinasining CPU turi"
+      - "npm cache, Docker layer cache va `.dockerignore` faylining mazmuni"
+      - "Base image tag'i, npm paket versiyalari va build vaqt belgilari"
     answer: 3
     explain: "Reproducible build uchun kirishlar qadalishi kerak: base image digest bilan (`FROM node:22-alpine@sha256:...`), paketlar lock fayl va `npm ci` bilan, vaqt `SOURCE_DATE_EPOCH` bilan. Tag o'zgaruvchan ko'rsatkich, digest esa o'zgarmas."
   - q: "Laboratoriyada ikki image'ning layer digest'lari ro'yxatini solishtirdik: 1-layer bir xil, 2-layer boshqa, 3-layer yana bir xil. Pull'da nima yuklanadi va nega ehtiyot bo'lish kerak?"
     options:
-      - "Faqat 2-layer yuklanadi, boshqalari o'tkazib yuboriladi: layer'lar digest bo'yicha mustaqil saqlanadi, lekin build cache zanjir bo'yicha ishlaydi (2-qatlam o'zgarsa 3-qatlam qayta quriladi, garchi natijasi bir xil bo'lsa ham)"
-      - "Hamma layer qayta yuklanadi, chunki manifest o'zgargan"
-      - "Faqat 3-layer yuklanadi"
-      - "Hech narsa yuklanmaydi, chunki Docker image'larni 'id' bo'yicha taqqoslaydi"
+      - "2-layer yuklanadi, build cache esa zanjirli: 3-layer qayta quriladi"
+      - "Hamma layer qayta yuklanadi: manifest o'zgarsa eski layer'lar yaroqsiz bo'ladi"
+      - "2 va 3-layer yuklanadi: pull ham cache kabi parent zanjiriga qarab tanlaydi"
+      - "Hech narsa yuklanmaydi: Docker image'larni tag nomi bo'yicha taqqoslaydi"
     answer: 0
     explain: "Registry va pull layer'larni digest bo'yicha saqlaydi va faqat yo'q layer'larni yuklaydi. Cache esa boshqacha: kalit oldingi layer'ga bog'liq (18-dars), shuning uchun oraliq layer o'zgarsa keyingilar qayta quriladi. Natija layer digest'i bir xil bo'lishi mumkin (reproducible fayl vaqtlari bilan), lekin build vaqti yo'qotiladi."
 task:

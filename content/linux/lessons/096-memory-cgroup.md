@@ -2,7 +2,7 @@
 n: 96
 slug: memory-cgroup
 title: "Memory cgroup: memory.max, memory.high va konteynerdagi OOM"
-summary: "Konteynerdagi OOM host'dagi OOM'dan farq qiladi: kernel cgroup chegarasiga urilganda faqat shu cgroup ichidan qurbon tanlaydi. Dars memory.max (qattiq chegara), memory.high (yumshoq, hech qachon o'ldirmaydi), memory.events hisoblagichlari, page cache'ning cgroup'ga hisoblanishi va working set tushunchasini ko'rsatadi. Real tizimda (v1 memory cgroup) 64 MB chegarada python OOM bilan o'ldiriladi (dmesg bilan), 200 MB fayl yozish esa o'ldirmaydi, Node.js'ning heap limiti cgroup'ni ko'rmasligi o'lchanadi. Laboratoriyada cgroup modeli va memory.events tahlili yoziladi."
+summary: "Konteynerdagi OOM host'dagi OOM'dan farq qiladi: kernel cgroup chegarasiga urilganda faqat shu cgroup ichidan qurbon tanlaydi. Dars memory.max (qattiq chegara), memory.high (yumshoq, hech qachon o'ldirmaydi), memory.events hisoblagichlari, page cache'ning cgroup'ga hisoblanishi va working set tushunchasini ko'rsatadi. Real tizimda (v1 memory cgroup) 64 MB chegarada python OOM bilan o'ldiriladi (dmesg bilan), 200 MB fayl yozish esa o'ldirmaydi, Node.js'ning default heap limiti 64 MB cgroup'da ham 259 MB bo'lib qolishi o'lchanadi. Laboratoriyada cgroup modeli va memory.events tahlili yoziladi."
 duration: 60
 sources:
   - id: k-cgroup-v2
@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Pod `OOMKilled` bilan o'ldi, node esa xotiraga to'la emas (MemAvailable 9 GB). Kernel jurnalida `Memory cgroup out of memory: Killed process ...` bor. Bu nimani anglatadi?"
     options:
-      - "Node xotirasi tugagan, kernel tasodifiy jarayonni tanlagan"
-      - "Konteynerning cgroup chegarasiga (`memory.max`) urildi; kernel faqat shu cgroup ichidan qurbon tanladi, host'ning bo'sh xotirasi ahamiyatsiz"
-      - "Kubelet jarayonni `SIGKILL` qildi, kernel esa log yozgan"
-      - "Swap tugagan"
+      - "Node xotirasi amalda tugagan va global OOM killer tasodifiy jarayonni tanlagan"
+      - "Konteynerning `memory.max` chegarasiga urildi: qurbon shu cgroup ichidan tanlandi"
+      - "Kubelet node'ni asrash uchun pod'ni evict qilgan, kernel esa shuni log'ga yozgan"
+      - "Node'da swap tugagan, shuning uchun kernel eng katta konteynerni o'ldirgan"
     answer: 1
     explain: "`Memory cgroup out of memory` xabari cgroup-darajasidagi OOM: cgroup'ning `memory.max` qiymatiga yetildi va reclaim yordam bermadi. Global OOM esa `Out of memory:` bilan boshlanadi. Bu holatda host'da bo'sh xotira ko'p bo'lishi mumkin: chegara cgroup'ning o'zida."
   - q: "Konteyner limiti 512 MB. Nginx cache yoki log yozuvlari tufayli `memory.current` 500 MB atrofida turibdi, lekin jarayon o'lmayapti va `memory.stat` da `file` 400 MB. Nega OOM yo'q?"
     options:
-      - "Page cache cgroup'ga hisoblanmaydi"
-      - "Kernel limitni ixtiyoriy oshiradi"
-      - "Fayl keshi cgroup'ga hisoblanadi, lekin u qaytariladigan (reclaimable) xotira: chegaraga yetganda kernel avval toza sahifalarni tashlaydi; OOM faqat reclaim yetmaganda bo'ladi"
-      - "Faqat anonim xotira chegaraga hisoblanadi"
+      - "Page cache cgroup'ga hisoblanmaydi, `memory.current` uni faqat ko'rsatib turadi"
+      - "Kernel fayl keshi ko'payganda `memory.max` ni vaqtincha o'zi oshirib turadi"
+      - "Kesh qaytariladigan xotira: kernel avval uni tashlaydi, OOM undan keyin keladi"
+      - "OOM killer faqat anonim xotirani sanaydi, fayl keshi limitga umuman kirmaydi"
     answer: 2
     explain: "`memory.current` page cache'ni ham o'z ichiga oladi. Kernel chegaraga yetganda avval reclaim qiladi: toza kesh sahifalari darhol tashlanadi, dirty sahifalar yoziladi. Shuning uchun `memory.current` ning limitga yaqinligi o'z-o'zidan muammo emas. Monitoring uchun working set (current minus inactive_file) va `memory.events` dagi `oom_kill` ni qarang."
   - q: "`memory.max` 1 GB, `memory.high` 768 MB bo'lgan cgroup'da jarayon xotirani 900 MB gacha oshirdi. Nima bo'ladi?"
     options:
-      - "Jarayon sekinlashadi: har ajratishda direct reclaim qilishga va throttling'ga majbur qilinadi; `memory.events` da `high` hisoblagichi o'sadi, OOM yo'q"
-      - "Darhol OOM kill: high oshganda kernel jarayonni o'ldiradi"
-      - "Hech narsa: high faqat ma'lumot beradi"
-      - "Jarayon avtomatik swap'ga o'tkaziladi va keyin o'chiriladi"
+      - "Reclaim va throttle tufayli sekinlashadi, OOM bo'lmaydi"
+      - "Darhol OOM kill: `high` dan oshgan zahoti kernel o'ldiradi"
+      - "Hech narsa sezilmaydi: `high` faqat statistika chegarasi"
+      - "Keyingi `malloc` `ENOMEM` qaytaradi, jarayon 768 MB da qoladi"
     answer: 0
     explain: "`memory.high` yumshoq chegara: oshganda jarayonlar throttle qilinadi va og'ir reclaim ostiga tushadi, lekin OOM killer chaqirilmaydi. Hujjat uni tashqi monitor (masalan systemd-oomd) bor holatlar uchun tavsiya qiladi. OOM faqat `memory.max` ga yetib, reclaim yordam bermaganda."
-  - q: "Node.js konteynerda 512 MB limit bilan ishlaydi. `node --version` 22; V8 heap limiti hech narsa sozlanmagan. Ilova xotirani 1.5 GB gacha ko'taradigan so'rov oldi. Nima kutiladi?"
+  - q: "Node.js 22 konteynerda 128 MB limit bilan ishlaydi, V8 heap limiti sozlanmagan. Ilova JS heap'ini 1.5 GB gacha ko'taradigan so'rov oldi. Nima kutiladi?"
     options:
-      - "V8 `FATAL ERROR: Reached heap limit` bilan 512 MB da yiqiladi"
-      - "Node cgroup'ni o'qib, heap'ni avtomatik 512 MB ga cheklaydi"
-      - "Linux swap'ga yozib, sekinroq ishlashda davom etadi"
-      - "Process 512 MB dan oshgach, kernel (cgroup OOM) o'ldiradi: V8 heap limiti cgroup chegarasidan ancha yuqori bo'lgani uchun GC o'zi to'xtamaydi; `--max-old-space-size` ni 512 MB dan past qo'yish kerak"
+      - "V8 128 MB ga yetganda `Reached heap limit` xatosi bilan o'zi yiqiladi"
+      - "Node cgroup'ni o'qib heap'ni 128 MB ga cheklaydi va so'rovga xato qaytaradi"
+      - "Ortiqcha xotira swap'ga chiqadi va jarayon sekinroq bo'lsa ham yakunlaydi"
+      - "Jarayonni cgroup OOM o'ldiradi: V8 heap limiti chegaradan baland"
     answer: 3
-    explain: "Darsdagi o'lchovda 64 MB cgroup ichida `process.constrainedMemory()` 67108864 qaytardi, lekin `heap_size_limit` baribir 8.5 GB atrofida. V8 chegarani cgroup'dan olmaydi, shuning uchun heap kernel limitiga yetguncha GC majburiy emas va jarayon `SIGKILL` (137) bilan o'ladi. `--max-old-space-size` ni konteyner limitidan pastroq (heap dan tashqari xotira uchun joy qoldirib) qo'ying."
+    explain: "Darsdagi o'lchovda 64 MB cgroup ichida `process.constrainedMemory()` 67108864 qaytardi, lekin `heap_size_limit` 259 MB: default chegara kichik limitdan pastga tushmaydi (50-dars). Shuning uchun heap V8 chegarasiga yetmasdan kernel limiti tugaydi va jarayon `SIGKILL` (137) bilan o'ladi. `--max-old-space-size` ni konteyner limitidan pastroq (heap dan tashqari xotira uchun joy qoldirib) qo'ying."
   - q: "`memory.events` da `max 3412`, `oom 0`, `oom_kill 0`. Konteyner hech qachon o'lmagan, lekin so'rovlar latency'si o'sgan. Bu nimani bildiradi?"
     options:
-      - "Konteyner 3412 marta OOM bilan o'lgan"
-      - "cgroup 3412 marta `memory.max` ga yaqinlashgan va kernel reclaim qilib yordam bergan: ilova chegarada ishlayapti va reclaim (kesh yo'qotish, swap'ga yozish) hisobiga sekinlashgan"
-      - "Hisoblagich faqat root uchun ishlaydi"
-      - "Xotira sizishi yo'q, bu normal"
+      - "Konteyner 3412 marta OOM bilan o'lgan va har safar qayta ishga tushirilgan"
+      - "Ilova limitda ishlayapti, doimiy reclaim uni sekinlashtiryapti"
+      - "3412 ta allocation rad etilib, ilovaga `ENOMEM` xatosi qaytarilgan"
+      - "Xotira chegarasiga aloqasi yo'q: `oom_kill` nol ekan, sabab CPU'da"
     answer: 1
     explain: "`max` allocation chegaraga urilganini, `oom` va `oom_kill` esa reclaim yetmay OOM holatiga kirilganini sanaydi. `max` yuqori, `oom_kill` nol: tizim tirik, lekin doimiy reclaim ostida. Bu limit juda past yoki ilova xotirani ko'p ishlatishining signali; PSI `memory.pressure` shu paytda ham noldan katta bo'ladi."
   - q: "`memory.oom.group=1` qo'yilgan konteynerda API jarayoni OOM bilan o'ldiriladi. Ichida yana worker va sidecar jarayonlari bor edi. Nima bo'ladi?"
     options:
-      - "Faqat eng katta jarayon o'ladi, boshqalar ishlashda davom etadi"
-      - "Hech narsa: oom.group faqat log yozadi"
-      - "Cgroup ichidagi hamma jarayon birgalikda o'ldiriladi: konteyner yarim ishlaydigan holatda qolmaydi"
-      - "Faqat sidecar o'ladi"
+      - "Faqat eng katta `oom_score` li jarayon o'ladi, qolganlari ishlashda davom etadi"
+      - "Jarayonlar o'ldirilmaydi: `oom.group` guruh bo'yicha hodisani log'ga yozadi"
+      - "Cgroup'dagi hamma jarayon birga o'ldiriladi, yarim ishlaydigan holat qolmaydi"
+      - "API bilan birga faqat uning bola jarayonlari o'ladi, sidecar'ga tegilmaydi"
     answer: 2
     explain: "`memory.oom.group` cgroup'ni bo'linmas ish yuki deb hisoblaydi: OOM killer uni yoki to'liq, yoki umuman o'ldirmaydi. Aks holda faqat bitta jarayon o'ladi va konteyner qisman ishlaydigan, tuzalmaydigan holatda qolishi mumkin. Cgroup tashqarisidagi jarayonlarga tegilmaydi."
 task:
@@ -209,6 +209,7 @@ Bu mashinada memory controller v1 ierarxiyada (95-darsda tushuntirilganidek), sh
 ```bash
 M=/sys/fs/cgroup/memory/l96; mkdir $M; echo 67108864 > $M/memory.limit_in_bytes
 cat $M/memory.oom_control
+unset NODE_OPTIONS
 (echo $BASHPID > $M/cgroup.procs; node -e 'const v8=require("v8");console.log("ichkarida: constrainedMemory",process.constrainedMemory(),"heap_size_limit",v8.getHeapStatistics().heap_size_limit)')
 node -e 'const v8=require("v8");console.log("tashqarida: constrainedMemory",process.constrainedMemory(),"heap_size_limit",v8.getHeapStatistics().heap_size_limit)'
 ```
@@ -217,11 +218,11 @@ node -e 'const v8=require("v8");console.log("tashqarida: constrainedMemory",proc
 oom_kill_disable 0
 under_oom 0
 oom_kill 0
-ichkarida: constrainedMemory 67108864 heap_size_limit 8593080320
-tashqarida: constrainedMemory 14338265088 heap_size_limit 8640266240
+ichkarida: constrainedMemory 67108864 heap_size_limit 271581184
+tashqarida: constrainedMemory 14338265088 heap_size_limit 2197815296
 ```
 
-`process.constrainedMemory()` cgroup chegarasini (64 MiB) to'g'ri o'qidi, lekin V8'ning `heap_size_limit` i 64 MiB cgroup ichida ham 8.5 GB atrofida qoldi. V8 heap chegarasini cgroup'dan emas, mashina hajmidan hisoblagan: bu ilova 64 MB dan oshib, GC majburiy ishlamasdan kernel tomonidan o'ldirilishi mumkinligini bildiradi. Endi xotira limitidan oshamiz: python 200 MB ni to'ldiradi.
+`process.constrainedMemory()` cgroup chegarasini (64 MiB) to'g'ri o'qidi, lekin V8'ning default `heap_size_limit` i 64 MiB cgroup ichida 259 MB bo'ldi (tashqarida 2 GB atrofida). Node chegarani cgroup'ga qarab kichraytirgan, lekin 64 MiB dan past qilmagan: bu heap V8 chegarasiga yetmasdan jarayon kernel tomonidan o'ldirilishi mumkinligini bildiradi. Endi xotira limitidan oshamiz: python 200 MB ni to'ldiradi.
 
 ```bash
 (echo $BASHPID > $M/cgroup.procs; python3 -c 'b = bytearray(); [b.extend(b"x"*1048576) for _ in range(200)]; print("tugadi")'; echo "exit=$?")
@@ -367,7 +368,7 @@ check("stat'da inactive_file yo'q: working set = current", () => memoryVerdict("
 
 ## Qachon qo'llamaslik kerak
 
-`memory.max` ni "ehtiyot uchun juda qattiq" qo'ymang. Limit oshirilsa jarayon o'ladi, shuning uchun uni ilovaning real maksimal ishlatilishiga (heap, native xotira, buferlar, kesh) va ustiga zaxira bilan qo'yish kerak. Node.js'da `--max-old-space-size` limitdan past bo'lishi shart, lekin heap'ning o'zi xotiraning bir qismi: Buffer'lar, native modullar va V8 kodi heap'dan tashqarida. Amaliy qoida: `--max-old-space-size` ni konteyner limitining 70-75% atrofida qo'ying va RSS'ni o'lchang. V8 `heap_size_limit` cgroup'ni ko'rmasligi yuqorida o'lchandi.
+`memory.max` ni "ehtiyot uchun juda qattiq" qo'ymang. Limit oshirilsa jarayon o'ladi, shuning uchun uni ilovaning real maksimal ishlatilishiga (heap, native xotira, buferlar, kesh) va ustiga zaxira bilan qo'yish kerak. Node.js'da `--max-old-space-size` limitdan past bo'lishi shart, lekin heap'ning o'zi xotiraning bir qismi: Buffer'lar, native modullar va V8 kodi heap'dan tashqarida. Amaliy qoida: `--max-old-space-size` ni konteyner limitining 70-75% atrofida qo'ying va RSS'ni o'lchang. Default `heap_size_limit` kichik cgroup'da limitdan baland qolishi yuqorida o'lchandi.
 
 Ikkinchi holat: `memory.high` ni monitorsiz ishlatish. U jarayonni o'ldirmaydi, faqat sekinlashtiradi; throttling uzoq davom etsa so'rovlar timeout'ga tushadi va OOM'dan ham yomon "yarim tirik" holat paydo bo'ladi. Faqat PSI yoki `systemd-oomd` kabi monitor bilan birga. Uchinchi holat: swap bilan limitlarni yashirish. Swap'li cgroup'da `memory.max` ga urilish OOM emas, diskka yozishga aylanadi: jarayon tirik, lekin juda sekin va xotira bosimi ko'rinmay qoladi. Kubernetes node'larida swap odatda o'chiriq va konteyner xotira limiti qat'iy kutiladi; uni yoqsangiz, `memory.swap.max` ni ham o'ylab belgilang.
 
@@ -384,5 +385,5 @@ Node.js: `--max-old-space-size` ni limitdan past qo'ying, `process.constrainedMe
 - Memory cgroup anon, page cache va kernel xotirasini bitta hisobga yig'adi; cgroup'dagi OOM faqat shu cgroup ichidan qurbon tanlaydi (`Memory cgroup out of memory`, chiqish kodi 137), host'dagi bo'sh xotira ahamiyatsiz.
 - `memory.max` qattiq chegara (reclaim, so'ng OOM), `memory.high` yumshoq (throttling, hech qachon OOM yo'q), `memory.low`/`min` himoya. v1'da bunga `limit_in_bytes`, `soft_limit_in_bytes` va `failcnt`/`oom_control` mos.
 - Page cache hisobga kiradi, lekin qaytariladi: 200 MB fayl yozish 64 MB cgroup'ni o'ldirmaydi. Tashxis uchun working set va `memory.events` (`max`, `oom_kill`), PSI `memory.pressure` ni ishlating.
-- V8 heap limiti cgroup chegarasini ko'rmaydi (bu yerda 8.5 GB vs 64 MB): `--max-old-space-size` ni limitdan past qo'ying.
+- V8'ning default heap limiti kichik cgroup chegarasidan baland qoladi (bu yerda 259 MB vs 64 MB): `--max-old-space-size` ni limitdan past qo'ying.
 - `memory.oom.group=1` cgroup'ni bo'linmas qiladi, `memory.high` ni monitorsiz ishlatmang.

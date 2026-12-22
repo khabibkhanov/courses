@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "GOMAXPROCS=1 va `go func() { for {} }()` goroutine'i bor. Main goroutine `time.Sleep(50ms)` dan keyin Go 1.24 da uyg'onadi. Nega, va `GODEBUG=asyncpreemptoff=1` bilan nima bo'ladi?"
     options:
-      - "Sleep timer'i alohida thread'da ishlaydi, shuning uchun har doim uyg'onadi"
-      - "Hech narsa farq qilmaydi, chunki bo'sh sikl compiler tomonidan o'chiriladi"
-      - "Runtime `for {}` ni olib tashlaydi, preemption bu yerga aloqasiz"
-      - "Async preemption signal bilan uzoq ishlayotgan goroutine'ni to'xtatadi; o'chirilsa, bitta P'dagi bo'sh sikl main'ni qaytarmaydi va dastur osilib qoladi"
+      - "Sleep timer'i alohida thread'da main'ni majburan yurgizadi; sozlama ta'sir qilmaydi"
+      - "Kompilyator bo'sh siklni o'chiradi, shuning uchun sozlama bilan ham farq bo'lmaydi"
+      - "Runtime `for {}` ichiga o'zi yield qo'shadi, async preemption bunga aloqasiz"
+      - "Async preemption siklni to'xtatadi; o'chirilsa, main qaytmaydi va dastur osiladi"
     answer: 3
     explain: "Darsdagi tajribada default'da dastur 'main davom etdi' deb chiqdi, asyncpreemptoff=1 bilan esa 3 soniyalik timeout'gacha hech narsa chiqmadi. runtime hujjati: bu sozlama ba'zi sikllarni uzoq vaqt preemption qilib bo'lmaydigan qiladi va GC hamda scheduling'ni kechiktirishi mumkin."
   - q: "Bitta goroutine 8 ta CPU-bound goroutine yaratdi. GOMAXPROCS=1 da umumiy vaqt 3.2s, GOMAXPROCS=2 da 1.8s bo'ldi (2 vCPU). Bu natija scheduler haqida nimani ko'rsatadi?"
     options:
-      - "Yangi goroutine'lar yaratuvchi P'ning local queue'siga tushsa ham, bo'sh P ularning bir qismini o'g'irlab oladi (work stealing)"
-      - "Har goroutine yaratilganda yangi thread ochiladi"
-      - "Goroutine'lar faqat global queue orqali taqsimlanadi"
-      - "GOMAXPROCS=2 tezlikni ikki baravar emas, har doim 10 baravar oshiradi"
+      - "Bo'sh qolgan P boshqa P'ning local queue'sidan ish o'g'irlab oladi (work stealing)"
+      - "Har bir yangi goroutine uchun alohida OS thread ochilib, yadroga biriktiriladi"
+      - "Goroutine'lar faqat global queue'ga tushadi, P'larda local queue yo'q"
+      - "Har `go` ifodasi goroutine'ni P'larga navbat bilan teng taqsimlab qo'yadi"
     answer: 0
     explain: "Hammasi bitta goroutine'dan yaratilgani uchun dastlab bitta P'ning queue'sida turadi. Vaqtning deyarli yarmiga tushishi (nisbat 1.7 atrofida) ikkinchi P ishni boshqa P'dan olishini ko'rsatadi. 'Ikki baravar'ga yetmasligi o'lchov sharoitiga bog'liq."
   - q: "schedtrace qatori: `SCHED 2020ms: gomaxprocs=2 idleprocs=0 threads=5 spinningthreads=0 needspinning=0 idlethreads=2 runqueue=3 [8 0]`. Runtime manba kodiga ko'ra uni qanday o'qish kerak?"
     options:
-      - "Uchta M uxlayapti, ikkita goroutine ishlayapti"
-      - "Global run queue'da 3 ta goroutine; P0'ning local queue'sida 8 ta, P1'nikida 0 ta; barcha P'lar band (idleprocs=0)"
-      - "8 ta thread bor, 3 tasi bloklangan"
-      - "gomaxprocs=2 ta global queue, har birida 3 ta"
+      - "3 ta M uxlayapti; P0 da 8 ta thread, P1 da esa bitta ham thread yo'q"
+      - "Global queue'da 3 ta G; P0 local queue'sida 8, P1 da 0; bo'sh P yo'q"
+      - "Global queue'da 8 ta G bor, ulardan 3 tasi system call'da bloklangan"
+      - "Har P'da 3 tadan G bor; 8 va 0 esa P'lar bajargan goroutine'lar soni"
     answer: 1
     explain: "schedtrace funksiyasi (Go manba kodida) runqueue=sched.runqsize, ya'ni global queue uzunligi, qavs ichida esa har P'ning local queue uzunligini chiqaradi. idleprocs=0 hamma P'lar goroutine bajarayotganini anglatadi, shuning uchun P1'ning bo'sh local queue'si 'P1 band emas' degani emas."
   - q: "1000 ta TCP ulanish bor, har birida alohida goroutine `conn.Read` da kutmoqda. Darsdagi tajribaga ko'ra thread'lar soni qanday o'zgardi?"
     options:
-      - "1000 ta thread yaratildi"
-      - "GOMAXPROCS ta thread yaratildi"
-      - "Deyarli o'zgarmadi (0 yoki 1 ta yangi thread): goroutine'lar park qilinadi va tarmoq tayyorligini netpoller kuzatadi"
-      - "Dastur ulanishlarni 100 tadan keyin rad etdi"
+      - "Har bir ulanishga bittadan, ya'ni 1000 ta yangi thread yaratildi"
+      - "Aynan GOMAXPROCS ta yangi thread yaratilib, ulanishlar bo'lindi"
+      - "Deyarli o'zgarmadi: netpoller kuzatadi, goroutine park bo'ladi"
+      - "Runtime har 100 ulanishga bittadan, jami 10 ta thread yaratdi"
     answer: 2
     explain: "Tajribada ikki ishga tushirishda yangi thread yozuvlari 0 va 1 bo'ldi. Tarmoq I/O'sida goroutine M'ni ushlab turmaydi, bu bloklovchi system call'lardan (40 ta Nanosleep 40 ga yaqin thread bergan edi) tubdan farq qiladi."
   - q: "Go 1.14 da async preemption kiritilgach, `syscall` yoki `golang.org/x/sys/unix` orqali sekin system call'larni to'g'ridan-to'g'ri chaqiradigan kod uchun release notes nimani ogohlantiradi?"
     options:
-      - "Bunday kod endi umuman ishlamaydi"
-      - "Dastur ko'proq signal oladi, shuning uchun sekin system call'lar EINTR bilan tez-tez tugashi mumkin va kod ularni qayta urinishi kerak"
-      - "System call'lar faqat GOMAXPROCS=1 da ishlaydi"
-      - "Hech narsa, chunki Go EINTR'ni doim yashiradi"
+      - "Bunday to'g'ridan-to'g'ri system call'lar endi umuman ishlamay qoladi"
+      - "Ko'proq signal keladi: sekin chaqiruv EINTR bersa, kod uni qayta urinsin"
+      - "Sekin system call'lar paytida goroutine'ni endi preempt qilib bo'lmaydi"
+      - "Hech narsa: runtime `EINTR` ni `syscall` paketida ham o'zi yashiradi"
     answer: 1
     explain: "Go 1.14 release notes: preemption tufayli Unix tizimlarida dasturlar ko'proq signal oladi, shuning uchun to'g'ridan-to'g'ri syscall ishlatadigan kod EINTR xatolarini qayta urinish bilan hal qilishi kerak. Standart kutubxona (os, net) buni o'zi hal qiladi."
   - q: "Bloklovchi system call'larni (har biri M ushlab turadi) 5000 goroutine'dan cheklovsiz chaqirsangiz nima xavf bor va qanday kamaytiriladi?"
     options:
-      - "Xavf yo'q, chunki GOMAXPROCS bloklangan thread'larni ham cheklaydi"
-      - "Faqat CPU 100% bo'ladi, thread'lar ko'paymaydi"
-      - "Dastur compile bo'lmaydi"
-      - "Thread'lar soni keskin o'sadi (system call'dagi M'lar GOMAXPROCS'ga kirmaydi); bir vaqtdagi chaqiruvlarni semaphore yoki worker pool bilan cheklash kerak"
+      - "Xavf yo'q: GOMAXPROCS bloklangan thread'lar sonini ham cheklab turadi"
+      - "Faqat CPU 100% bo'ladi: thread ko'paymaydi, GOMAXPROCS'ni oshirish kerak"
+      - "Dastur compile bo'lmaydi: bloklovchi chaqiruvni goroutine'ga berib bo'lmaydi"
+      - "Thread'lar keskin ko'payadi: semaphore yoki worker pool bilan cheklash kerak"
     answer: 3
     explain: "pkg runtime: system call'dagi thread'lar soniga chegara yo'q va ular GOMAXPROCS'ga hisoblanmaydi. Shuning uchun parallel bloklovchi chaqiruvlarni dastur o'zi cheklashi kerak, masalan buferli channel'dan semaphore sifatida foydalanib."
 task:

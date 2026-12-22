@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Production bazani 15 dan 19 ga o'tkazish kerak, to'xtash oynasi 10 daqiqa, hajmi 4 TB. Qaysi yondashuv realistik?"
     options:
-      - "pg_dump va pg_restore: hajmga bog'liq emas"
-      - "pg_upgrade --link (yoki --clone/--swap): ma'lumot fayllari qayta yozilmaydi, vaqt asosan katalog qayta qurilishiga ketadi; yoki logical replication bilan to'xtashsiz oqim va qisqa cutover"
-      - "Eski data katalogini yangi server bilan shunchaki ochish"
-      - "streaming replika qo'yib, uni yangi versiyada promote qilish"
+      - "`pg_dump` va `pg_restore`: zamonaviy disklarda to'xtash vaqti ma'lumot hajmiga bog'liq emas"
+      - "`pg_upgrade --link` (yoki clone/swap), yoxud logical replication va qisqa cutover"
+      - "Eski data katalogini 19-versiya serveri bilan konvertatsiyasiz shunchaki ochish"
+      - "Streaming replika qo'yib, unga 19-versiyani o'rnatish va keyin promote qilish"
     answer: 1
     explain: "Dump/restore 4 TB da soatlar oladi. Data katalogi major versiyalar orasida mos emas, shuning uchun to'g'ridan-to'g'ri ochib bo'lmaydi; streaming replika ham bir xil major versiyani talab qiladi. Link/clone/swap rejimlarida ma'lumot fayllari nusxalanmaydi. Logical replication esa eski server ishlayotgan paytda yangisini to'ldiradi."
   - q: "pg_upgrade --check nimani kafolatlaydi va nimani kafolatlamaydi?"
     options:
-      - "Upgrade albatta muvaffaqiyatli bo'lishini kafolatlaydi"
-      - "Hech narsa tekshirmaydi, faqat versiyalarni chop etadi"
-      - "Eski va yangi klasterni o'zgartirmasdan, ma'lum moslik muammolarini (qo'llab-quvvatlanmaydigan ustun turlari, kutubxonalar yo'qligi va hokazo) oldindan topadi; lekin vaqt, disk va dastur xatti-harakatini kafolatlamaydi"
-      - "Faqat disk hajmini tekshiradi"
+      - "Upgrade'ning albatta muvaffaqiyatli o'tishini va so'rovlar sekinlashmasligini kafolatlaydi"
+      - "Klasterlarni tekshirmaydi, faqat eski va yangi versiya raqamlarini chop etadi"
+      - "Ma'lum moslik muammolarini topadi, muvaffaqiyat va tezlikni kafolatlamaydi"
+      - "Faqat diskda bo'sh joy yetishini kafolatlaydi, moslikni esa tekshirmaydi"
     answer: 2
     explain: "Hujjat: --check klasterlarni tekshiradi va ma'lumotni o'zgartirmaydi; link/clone/swap rejimlarida shu rejimga xos tekshiruvlar uchun o'sha opsiya bilan birga ishlatish tavsiya qilinadi. Bu qadamni test nusxada oldindan bajarish kerak, lekin u dastur so'rovlari yangi versiyada tez ishlashini kafolatlamaydi."
   - q: "pg_upgrade tugadi, yangi server ishga tushdi, lekin so'rovlar sekin va autovacuum ishlamayapti. Qaysi qadam o'tkazib yuborilgan bo'lishi mumkin?"
     options:
-      - "pg_upgrade tugagach hujjat ko'rsatadigan statistika qadami: vacuumdb --all --analyze-in-stages --missing-stats-only, so'ng vacuumdb --all --analyze-only (kumulyativ statistika ko'chmaydi)"
-      - "VACUUM FULL har jadvalda"
-      - "pg_upgrade qayta bajarilishi kerak"
-      - "Hech narsa: statistika avtomatik to'liq ko'chadi"
+      - "`vacuumdb` bilan yetishmayotgan statistikani yig'ish qadami qolib ketgan"
+      - "Har bir jadvalda VACUUM FULL bajarib, fayllarni yangi formatga qayta yozish qolgan"
+      - "`pg_upgrade`ni ikkinchi marta ishga tushirib, qolgan obyektlarni ko'chirish qolgan"
+      - "Hech narsa: hamma statistika, jumladan kumulyativi ham, ko'chadi"
     answer: 0
-    explain: "pg_upgrade optimizer statistikasining ko'pini ko'chiradi, lekin hammasini emas: extension statistikasi va kumulyativ statistika (autovacuum triggerlari uchun kerak) ko'chmaydi. Hujjat oxirida aytilgan vacuumdb buyruqlarini ishga tushirish kerak."
+    explain: "pg_upgrade optimizer statistikasining ko'pini ko'chiradi, lekin hammasini emas: extension statistikasi va kumulyativ statistika (autovacuum triggerlari uchun kerak) ko'chmaydi. Hujjat oxirida aytilgan vacuumdb buyruqlarini ishga tushirish kerak. Buyruqlar: vacuumdb --all --analyze-in-stages --missing-stats-only, so'ng vacuumdb --all --analyze-only."
   - q: "Logical replication orqali upgrade'da jadvalda PRIMARY KEY yo'q va replica identity default. Publisher'da UPDATE bajarilsa nima bo'ladi?"
     options:
-      - "UPDATE ham replikatsiya qilinadi, subscriber qatorni barcha ustunlar bo'yicha topadi"
-      - "Subscriber jadvalni o'zi o'chirib qayta yaratadi"
-      - "Hech narsa: replikatsiya faqat INSERT'lar uchun ishlaydi"
-      - "UPDATE (va DELETE) publisher'da xato bilan rad etiladi: nashr qilingan jadvalda UPDATE/DELETE uchun replica identity (PK, REPLICA IDENTITY USING INDEX yoki FULL) kerak"
+      - "UPDATE replikatsiya qilinadi, subscriber qatorni barcha ustunlari bo'yicha topib yangilaydi"
+      - "Subscriber kalit topolmagani uchun jadvalni o'chirib, qaytadan nusxalaydi"
+      - "UPDATE publisher'da bajariladi, lekin replikatsiya uni jimgina o'tkazadi"
+      - "UPDATE publisher'da xato bilan rad etiladi: jadvalda replica identity yo'q"
     answer: 3
     explain: "Hujjat: nashr etiladigan jadval replica identity'ga ega bo'lishi kerak, aks holda UPDATE va DELETE rad etiladi (INSERT'lar ishlayveradi). Yechim: PK qo'shish, noyob NOT NULL indeksni REPLICA IDENTITY USING INDEX qilish yoki oxirgi chora sifatida FULL (subscriber tomonda samarasiz bo'lishi mumkin). Laboratoriyadagi so'rov shunday jadvallarni ro'yxatlaydi."
   - q: "Logical replication bilan yangi serverga o'tildi, cutover'dan keyin ilova INSERT qilganda 'duplicate key' xatosi chiqdi (id identity ustunida). Eng ehtimoliy sabab va tuzatish?"
     options:
-      - "Ilova ikki marta yozayotgan: dasturni tuzatish"
-      - "Ketma-ketliklar (sequence) qiymati ko'chmagan: subscriber'dagi sequence eski qiymatda qolgan. Cutover'dan oldin setval (yoki PostgreSQL 19 da sequence synchronization) bilan oldinga surish kerak"
-      - "Indeks buzilgan: REINDEX kerak"
-      - "Replica identity noto'g'ri"
+      - "Ilova har yozuvni ikki marta yuborayotgan: kodga idempotency kalitini qo'shish kerak"
+      - "Sequence qiymati ko'chmagan: cutover oldidan `setval` bilan oldinga surish kerak"
+      - "Nusxalash paytida primary key indeksi buzilgan: uni `REINDEX` qilish kerak"
+      - "Replica identity noto'g'ri tanlangan: uni `FULL` qilib, qayta sinxronlash kerak"
     answer: 1
     explain: "Hujjat: sequence'ning ketma-ket o'zgarishlari replikatsiya qilinmaydi (jadval ma'lumoti qiymat bilan keladi, sequence esa emas). Switchover oldidan sequence'larni yangilash kerak; laboratoriyada pg_sequences dan setval skriptini hosil qildik. PostgreSQL 19 da FOR ALL SEQUENCES va REFRESH SEQUENCES bor, lekin nashr qiluvchi ham 19 bo'lishi kerak."
   - q: "PostgreSQL 19 ga o'tishda cluster'da btree_gist extension'ining inet/cidr opclass'lari bilan yaratilgan GiST indeksi bor. pg_upgrade nima qiladi?"
     options:
-      - "Indeksni jimgina qayta quradi"
-      - "Hech narsa: indeks yangi versiyada ham ishlaydi"
-      - "Indeksni avtomatik o'chiradi"
-      - "Release eslatmasiga ko'ra bunday klasterni upgrade qilishni rad etadi: opclass noto'g'ri (kerakli qatorlarni chiqarib tashlashi mumkin), oldindan indeksni o'chirib, core GiST inet_ops bilan qayta yaratish kerak"
+      - "Indeksni jimgina core GiST `inet_ops` opclass'iga o'tkazib, o'zi qayta qurib beradi"
+      - "Indeksni o'zgarishsiz ko'chiradi va u yangi versiyada ham to'g'ri ishlayveradi"
+      - "Indeksni avtomatik o'chiradi va bu haqda log'ga bitta ogohlantirish yozadi"
+      - "Upgrade'ni rad etadi: indeksni o'chirib, core `inet_ops` bilan qayta qurish kerak"
     answer: 3
     explain: "PostgreSQL 19 eslatmasi: inet/cidr uchun default GiST opclass core'dagisiga almashtirildi, btree_gist'dagilari esa noto'g'ri deb topildi va pg_upgrade ularni ishlatadigan klasterni rad etadi. Shuning uchun --check va o'zingizning preflight so'rovingiz zarur."
 task:

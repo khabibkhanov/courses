@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "(a, b) indeksi bor. Skip scan'siz, qaysi so'rov indeksning eng tor oralig'ini o'qiydi?"
     options:
-      - "WHERE b = 10: ikkinchi ustun shartini indeks to'g'ridan-to'g'ri biladi"
-      - "WHERE a > 5 AND b = 10: avval diapazon, keyin tenglik eng yaxshi"
-      - "WHERE a = 5 AND b > 10: boshdagi tenglik va birinchi tengliksiz ustundagi tengsizlik oraliqni cheklaydi"
-      - "WHERE a = 5 OR b = 10: OR ikkala ustunni ham ishlatadi"
+      - "`WHERE b = 10`: ikkinchi ustundagi tenglik indeksda to'g'ridan-to'g'ri qidiriladi"
+      - "`WHERE a > 5 AND b = 10`: diapazon va tenglik birga oraliqni eng ko'p toraytiradi"
+      - "`WHERE a = 5 AND b > 10`: boshdagi tenglik va keyingi tengsizlik oraliqni cheklaydi"
+      - "`WHERE a = 5 OR b = 10`: OR ikkala ustunni ishlatib, oraliqni ikki tomondan cheklaydi"
     answer: 2
     explain: "Qoida: boshdagi ustunlardagi tenglik shartlari va birinchi tengliksiz ustundagi tengsizlik oraliqni cheklaydi. Undan keyingi ustunlardagi shartlar faqat indeks ichida tekshiriladi (heap'ga borishni tejaydi), lekin o'qiladigan oraliqni kamaytirmaydi. a > 5 bo'lsa, undan keyingi b = 10 sharti oraliqni toraytira olmaydi. OR ikki indeks yoki bitmap birlashtirishni talab qiladi."
   - q: "t_ab (a, b) va t_ba (b, a) indekslari bir xil ma'lumotda. So'rov: WHERE a BETWEEN 5 AND 7 AND b = 123. Laboratoriyada (a, b) 3 qidiruv va 7 buffer, (b, a) esa 1 qidiruv va 3 buffer ko'rsatdi. Sabab?"
@@ -30,42 +30,42 @@ quiz:
     explain: "Tenglik ustunlarini oldinga, diapazon ustunini oxirga qo'yish oraliqni eng ko'p toraytiradi. (a, b) da diapazon birinchi, shuning uchun b = 123 sharti har a qiymati uchun alohida qidiruv talab qiladi (skip scan). Indeks hajmi ikkalasida bir xil, 276 sahifa. Noyoblik qoida emas: a = 5 AND b BETWEEN 100 AND 200 so'rovida aksincha, (a, b) 3 sahifa, (b, a) esa 8 sahifa o'qiydi. Tartibni noyoblik emas, so'rov shartlari belgilaydi."
   - q: "EXPLAIN (a, b) indeksida WHERE b = 123 uchun Index Searches: 21 ko'rsatdi (a ustuni 20 xil qiymatli). Bu nimani anglatadi?"
     options:
-      - "Indeks 21 marta qayta qurilgan"
-      - "Planner xato qilgan: indeks umuman ishlatilmasligi kerak edi"
-      - "Har sahifa 21 marta o'qilgan"
-      - "Skip scan ishlagan: a ustuni uchun dinamik tenglik hosil qilinib, har a qiymati (20 ta) bo'yicha alohida qidiruv bajarilgan, hisob 21 chiqdi"
+      - "Indeks so'rov davomida 21 marta qayta qurilgan va har safar boshidan o'qilgan"
+      - "Planner xato qilgan: boshdagi ustunga shart yo'q, indeks ishlatilmasligi kerak edi"
+      - "Har indeks sahifasi 21 martadan qayta o'qilgan, chunki a da 20 xil qiymat bor"
+      - "Skip scan: a ning har qiymati (20 ta) uchun alohida qidiruv bajarilgan"
     answer: 3
     explain: "PostgreSQL 18 dan boshlab WHERE b = 123 qismida boshdagi ustun uchun skip array hosil bo'ladi: a = ANY(barcha a qiymatlari) AND b = 123. Har qiymat uchun indeksga yangi qidiruv bo'ladi, shuning uchun qidiruvlar soni qiymatlar soniga yaqin. Bu a ning kam xil qiymatlarida to'laroq scan'dan arzonroq; ko'p xil qiymatda planner skip scan'ni tanlamaydi."
   - q: "(user_id, score) indeksi bor. ORDER BY user_id, score DESC LIMIT 5 so'rovining rejasida Incremental Sort bor. Uni yo'qotish uchun nima qilish kerak?"
     options:
-      - "Hech narsa: DESC indekslangan tartibni baribir teskari o'qiydi"
-      - "(user_id ASC, score DESC) indeksini yaratish: shunda indeks aralash tartibda saqlanadi va saralash kerak bo'lmaydi"
-      - "enable_sort = off"
-      - "LIMIT ni olib tashlash"
+      - "Hech narsa: B-tree teskari yo'nalishda o'qilib, aralash tartibni ham bera oladi"
+      - "(user_id ASC, score DESC) indeksini yaratish: aralash tartib indeksda saqlanadi"
+      - "enable_sort = off qo'yish: planner saralashni rejadan butunlay olib tashlaydi"
+      - "LIMIT ni olib tashlash: shunda planner indeksni tayyor tartibda oxirigacha o'qiydi"
     answer: 1
     explain: "(user_id, score) indeksi to'g'ri yo'nalishda user_id, score tartibini, teskari yo'nalishda user_id DESC, score DESC tartibini beradi. user_id ASC, score DESC aralash tartibni oddiy indeks bera olmaydi: planner indeksdan user_id bo'yicha tartiblangan oqimni oladi va ichida Incremental Sort qiladi. Aralash tartibli indeks bilan reja saralashsiz Index Scan bo'ladi."
   - q: "Ko'p ustunli indekslarda ustunlar tartibi haqidagi qaysi maslahat noto'g'ri yoki to'liq emas?"
     options:
-      - "Eng kam noyob (kam xil qiymatli) ustunni doim birinchi qo'ying"
+      - "Tenglik ustunlari oldinda, keyin diapazon yoki ORDER BY ustuni tursin"
+      - "Boshqa ustun tartibi boshqa shakldagi so'rovlarga xizmat qilishi mumkin"
+      - "Tartibni noyoblikka emas, amaldagi so'rovlar shartiga qarab tanlang"
       - "Eng noyob ustunni doim birinchi qo'ying: shunda indeks eng tez torayadi"
-      - "Ustunlar tartibi umuman farq qilmaydi, planner o'zi qayta tartiblaydi"
-      - "Tartibni so'rovlar belgilaydi: tenglik shartlari birinchi, diapazon yoki ORDER BY ustuni keyin; noyoblik o'z-o'zidan qoida emas"
     answer: 3
-    explain: "Bu to'g'ri javob. Noyoblik bo'yicha qat'iy qoida yo'q (birinchi ikki variant), ustun tartibi o'zgargan indeks boshqa so'rovlarga mos keladi (uchinchi variant noto'g'ri). Laboratoriyada ikkala indeks bir xil hajmda (276 sahifa), farq faqat qaysi shartlar oraliqni cheklashida. Ba'zi hollarda tartib hajmga ham ta'sir qiladi: 37-darsda uzun matn kaliti birinchi bo'lgan indeks pivot'lar kattaligi tufayli bir daraja ko'p edi."
+    explain: "Noyoblik bo'yicha qat'iy qoida noto'g'ri: tartibni so'rov shartlari belgilaydi. Laboratoriyada a = 5 AND b BETWEEN 100 AND 200 so'rovi (a, b) indeksida 3 sahifa, (b, a) indeksida 8 sahifa o'qidi, holbuki b noyobroq. Qolgan uch maslahat to'g'ri: tenglik ustunlari oldinda, keyin diapazon yoki ORDER BY ustuni; boshqa tartib boshqa so'rov shakllariga mos keladi. Ikkala indeks hajmi bir xil (276 sahifa)."
   - q: "(a, b) indeksi bor. Yana alohida (a) indeksi mavjud. Umuman olganda (a) indeksi haqida nima deyish to'g'ri?"
     options:
-      - "Odatda ortiqcha: a ga shartli har so'rov (a, b) indeksidan ham foydalana oladi; (a) faqat yozish xarajatini oshiradi, kichikligi esa kamdan-kam hollarda arziydi"
-      - "Majburiy, chunki (a, b) a ni o'z ichiga olmaydi"
-      - "Kerak, aks holda a bo'yicha qidiruv to'liq scan bo'ladi"
-      - "Ortiqcha, chunki PostgreSQL ikkita indeksni avtomatik birlashtiradi"
+      - "Odatda ortiqcha: (a, b) a shartiga ham xizmat qiladi, (a) yozish narxini oshiradi"
+      - "Majburiy: (a, b) da kalit juftlik bo'lib saqlanadi, a ning o'zi bo'yicha qidirib bo'lmaydi"
+      - "Kerak: (a) bo'lmasa, a bo'yicha qidiruv (a, b) indeksini boshidan oxirigacha o'qiydi"
+      - "Ortiqcha, chunki PostgreSQL bir xil ustunli ikkita indeksni avtomatik ravishda birlashtiradi"
     answer: 0
     explain: "(a) indeksi (a, b) ning boshi (prefiksi). a ga shart qo'yilgan so'rovlar (a, b) indeksini to'g'ridan-to'g'ri ishlatadi (laboratoriyada ab: a = 5 bitta qidiruv, 16 buffer). (a, b) kattaroq, shuning uchun faqat a ni juda ko'p o'qiydigan so'rovlarda (a) kichikroq bo'lgani foyda beradi; bu o'lchab ko'rilgan holda alohida qaror. Boshqa hollarda har qo'shimcha indeks har INSERT va UPDATE da yozuv narxi (48-darsda)."
   - q: "t_ba (b, a) indeksida WHERE a = 5 so'rovi uchun planner Seq Scan tanladi (541 buffer). enable_seqscan = off bilan indeks 1 qidiruv va 276 buffer o'qidi. Nega skip scan ishlatilmadi?"
     options:
-      - "Skip scan faqat birinchi ustun unique bo'lganda ishlaydi"
-      - "Skip scan faqat UPDATE da ishlaydi"
-      - "b ustuni 5000 xil qiymatli: har qiymat uchun alohida qidiruv 5000 marta bo'lardi, bu to'liq indeks scan'idan qimmatroq, shuning uchun planner skip scan'ni tanlamaydi"
-      - "Skip scan faqat int turida ishlaydi"
+      - "Skip scan boshdagi ustun unique bo'lgandagina ishlaydi, b ustuni esa unique emas"
+      - "Skip scan UPDATE va DELETE rejalarida qo'llanadi, oddiy SELECT so'rovida ishlamaydi"
+      - "b da 5000 xil qiymat bor: shuncha alohida qidiruv to'liq indeks scan'idan qimmat"
+      - "Skip scan int turidagi ustunlarda ishlaydi, boshqa turlarda skipsupport yo'q"
     answer: 2
     explain: "Skip scan faqat kam xil qiymatli boshdagi ustunda arzon (hujjat shuni aytadi). Ko'p xil qiymat bo'lsa, planner indeksni to'liq o'qishni (276 sahifa) yoki jadvalni scan qilishni (541 buffer) afzal ko'radi. Skip scan turi bo'yicha cheklanmagan: skipsupport funksiyasi bo'lmasa ham ishlaydi, faqat samaradorligi pastroq bo'lishi mumkin."
 task:

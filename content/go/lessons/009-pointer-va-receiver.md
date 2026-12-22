@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "m := map[string]Trip{\"a\": {ID: \"a\"}} bo'lsa, m[\"a\"].ID = \"b\" nima qiladi?"
     options:
-      - "Ishlaydi va map'dagi Trip yangilanadi"
-      - "Run-time panic beradi"
+      - "Ishlaydi va map'dagi Trip yangilanadi, chunki m[\"a\"] elementning o'zi"
+      - "Run-time panic beradi, chunki element adreslanmaydi"
       - "Kompilyatsiya xatosi: map elementi maydoniga yozib bo'lmaydi"
-      - "Ishlaydi, lekin Trip nusxasi o'zgaradi, map'dagisi emas"
+      - "Ishlaydi, lekin Trip nusxasi o'zgaradi, map'dagi qiymat esa eskicha qoladi"
     answer: 2
     explain: "Map elementi adreslanmaydi (map o'sganda element ko'chishi mumkin), shuning uchun uning maydoniga yozish ham kompilyatsiya xatosi: cannot assign to struct field m[\"a\"].ID in map. Yechim: elementni o'zgaruvchiga olib, o'zgartirib, qayta yozish yoki map[string]*Trip ishlatish."
   - q: "type Vehicle struct{ km int } va func (v *Vehicle) Add(km int). m map[string]Vehicle, v := Vehicle{}. Qaysi ifoda kompilyatsiya bo'ladi?"
@@ -30,10 +30,10 @@ quiz:
     explain: "v adreslanadigan o'zgaruvchi, shuning uchun v.Add(1) bu (&v).Add(1). Composite literal qiymati va map elementi adreslanmaydi, ularda pointer metod chaqirib bo'lmaydi. Vehicle qiymatining method to'plamida Add yo'q, shuning uchun interface'ga ham berib bo'lmaydi."
   - q: "fleet []Vehicle da for _, v := range fleet { v.Add(10) } (Add pointer receiver) tugagach fleet elementlarining km qiymati?"
     options:
-      - "Hammasi 10"
-      - "Hammasi 0: v har iteratsiyada element nusxasi, Add nusxani o'zgartiradi"
-      - "Panic: range elementni o'zgartirishga ruxsat bermaydi"
-      - "Kompilyatsiya xatosi"
+      - "Hammasi 10: pointer receiver v orqali asl elementni o'zgartiradi"
+      - "Hammasi 0: v element nusxasi, Add o'shani o'zgartiradi"
+      - "Panic: range o'zgaruvchisi orqali elementni o'zgartirib bo'lmaydi"
+      - "Kompilyatsiya xatosi: v ustida pointer metodni chaqirib bo'lmaydi"
     answer: 1
     explain: "range qiymat o'zgaruvchisi element nusxasi. v adreslanadigan lokal o'zgaruvchi bo'lgani uchun v.Add kompilyatsiya bo'ladi, lekin nusxani o'zgartiradi. fleet[i].Add(10) yoki []*Vehicle kerak. Biz buni sandbox'da sinadik."
   - q: "v := Vehicle{}; total := v.Total (value receiver); v.Add(7); total() nima qaytaradi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Method value bog'lanish paytida receiver'ni baholab saqlaydi; value receiver uchun bu nusxa. Keyingi v.Add(7) nusxaga ta'sir qilmaydi. v.Add (pointer receiver) esa &v ni bog'laydi va keyingi o'zgarishlarni ko'radi."
   - q: "var n *Node; var r Reader = n; r == nil nima beradi (Node ning Value metodi pointer receiver)?"
     options:
-      - "true"
-      - "Run-time panic"
-      - "false: interface ichida tip (*Node) bor, qiymati nil"
-      - "Kompilyatsiya xatosi"
+      - "true: n nil bo'lgani uchun r ham nil interface bo'ladi"
+      - "Run-time panic: nil pointer interface'ga berilgan"
+      - "false: interface ichida *Node tipi bor, faqat qiymati nil"
+      - "Kompilyatsiya xatosi: nil *Node Reader bo'la olmaydi"
     answer: 2
     explain: "Interface faqat tipi ham, qiymati ham nil bo'lsa nil. Bu yerda dinamik tip *Node, shuning uchun r != nil. r.Value() esa nil receiver bilan chaqiriladi va metod ichida n.Val ga murojaat panic beradi (18-dars)."
   - q: "Fleet struct'ida sync.Mutex maydoni bor, metodlari esa o'qish uchun. Qaysi receiver mos?"
     options:
-      - "Value receiver: o'qish uchun nusxa xavfsiz"
-      - "Pointer receiver: mutex nusxalanmasligi kerak, receiver turlari aralashmasin"
-      - "Qaysi biri bo'lsa ham farqi yo'q"
-      - "Faqat interface receiver"
+      - "Value receiver: metodlar faqat o'qiydi, shuning uchun nusxa xavfsiz"
+      - "Pointer receiver: mutex'li struct nusxalanmasligi kerak"
+      - "Farqi yo'q: mutex nusxasi ham asl lock'ni boshqaradi"
+      - "Interface receiver: lock interface ichida saqlanadi"
     answer: 1
     explain: "Code Review Comments: sync.Mutex yoki shunga o'xshash maydonli struct uchun receiver pointer bo'lishi shart (nusxalangan mutex alohida, ajratilgan holat), shuningdek bitta tipning metodlarida receiver turlarini aralashtirmaslik tavsiya etiladi."
 task:

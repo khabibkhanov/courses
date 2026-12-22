@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Crawler sayt bo'ylab 8 sahifa topdi. API'da esa 20 ga yaqin operatsiya bor. Eng asosiy sabab nima?"
     options:
-      - "Crawler havola va formalarni kuzatadi; faqat JavaScript chaqiradigan yoki hech qayerda havolasi yo'q endpoint'larni ko'rmaydi"
-      - "API endpoint'lari HTTPS bilan yashirilgan"
-      - "Crawler faqat `200` javoblarini hisoblaydi"
-      - "robots.txt barcha API'ni yopgan"
+      - "Crawler faqat JavaScript chaqiradigan yoki havolasiz endpoint'ni ko'rmaydi"
+      - "API endpoint'lari HTTPS bilan shifrlangani uchun crawler ularni ko'ra olmaydi"
+      - "Crawler faqat `200` javobli sahifalarni sanaydi, qolgan javoblarni tashlaydi"
+      - "robots.txt barcha API yo'llarini texnik jihatdan yopib, kirishni bloklaydi"
     answer: 0
     explain: "Bitta manba yetmaydi: hujjat, JS bundle, proxy trafigi va crawl birlashtiriladi. HTTPS endpoint'ni yashirmaydi, robots.txt esa hech narsani texnik jihatdan yopmaydi."
   - q: "`robots.txt` da `Disallow: /eski-panel/` yozuvi bor. Tester uchun bu nima?"
     options:
-      - "Taqiq: u yo'lga so'rov yuborish mumkin emas"
-      - "Sahifa himoyalangani isboti"
-      - "Faqat qidiruv tizimlariga tegishli, xaritaga kiritmaslik kerak"
-      - "Maslahat: scope ichida bo'lsa tekshiriladigan qiziq yo'l, va u nima uchun ochiq turgani topilma bo'lishi mumkin"
+      - "Taqiq: tester RoE'dan qat'i nazar bu yo'lga so'rov yuborishi mumkin emas"
+      - "Sahifa himoyalanganining isboti: server bu yo'lga kirishni o'zi rad etadi"
+      - "Qidiruv tizimlarigagina tegishli yozuv, uni ilova xaritasiga kiritmaslik kerak"
+      - "Maslahat: scope ichida bo'lsa, tekshirib ko'rishga arziydigan qiziq yo'l"
     answer: 3
     explain: "robots.txt crawler'larga iltimos, kirish nazorati emas (WSTG-INFO-03). Unda nozik yo'llar ko'pincha oshkor bo'ladi. Ruxsatni robots.txt emas, RoE belgilaydi."
   - q: "OpenAPI'da yo'q, lekin JS faylida `/api/v0/vehicles` ko'rinadi. Eng to'g'ri keyingi qadam?"
     options:
-      - "Hujjatda yo'q ekan, mavjud emas deb hisoblash"
-      - "Inventarga \"hujjatsiz\" deb yozib, scope ichida ekanini tekshirib, autentifikatsiya va avtorizatsiyasini sinash rejasiga qo'shish"
-      - "Darhol kritik topilma deb hisobotga yozish"
-      - "Mijoz JS faylini o'chirishini kutish"
+      - "Hujjatda yo'qligi sababli uni mavjud emas deb hisoblab, inventarga kiritmaslik"
+      - "Inventarga \"hujjatsiz\" deb yozib, scope'ni tekshirib, sinovga qo'shish"
+      - "Endpoint'ni tekshirmasdan, darhol kritik topilma sifatida hisobotga yozish"
+      - "Mijoz JS faylidan bu satrni o'chirishini kutib, keyin xaritani yakunlash"
     answer: 1
     explain: "JS'dagi satr faqat ishora: endpoint ishlashi, himoyalangan bo'lishi yoki allaqachon o'chirilgan bo'lishi mumkin. Topilma faqat tekshiruvdan keyin yoziladi. Hujjatsizlik o'zi inventar muammosi (API9:2023)."
   - q: "Rol x endpoint matritsasi nima uchun kerak?"
     options:
-      - "Server tezligini o'lchash uchun"
-      - "Faqat admin endpoint'larini sanash uchun"
-      - "Har rol uchun kutilgan javobni sinovdan oldin yozib, haqiqiy javob bilan solishtirish uchun"
-      - "OpenAPI hujjatini almashtirish uchun"
+      - "Har bir endpoint'ning javob vaqtini rollar bo'yicha o'lchash uchun"
+      - "Admin endpoint'larini sanab, qolgan rollarni sinovdan chiqarish uchun"
+      - "Har rol uchun kutilgan javobni yozib, haqiqiy javob bilan solishtirish"
+      - "OpenAPI hujjatini almashtirib, endpoint'larni jadvalda yuritish uchun"
     answer: 2
     explain: "Kutilgan siyosat bo'lmasa, `200` javobi topilmami yoki to'g'ri xulqmi, aytib bo'lmaydi. Matritsa 42-darsdagi avtorizatsiya testining kirishi."
   - q: "Reys holati `planned -> started -> completed`. Xaritada o'tishlarni yozish nimani beradi?"
     options:
-      - "Har o'tishni bajaradigan endpoint va taqiqlangan o'tishlar (masalan planned dan completed ga) ro'yxatini, ya'ni business logic testlarini"
-      - "Faqat UI tugmalarining ro'yxatini"
-      - "Ma'lumotlar bazasi sxemasini"
-      - "Parol siyosatini"
+      - "O'tish endpoint'lari va taqiqlangan o'tishlar, ya'ni business logic testlari"
+      - "Har bir holatga mos UI tugmalari ro'yxatini va ularning sahifadagi joylashuvini"
+      - "Holatlar saqlanadigan jadval sxemasini va undagi ustunlarning turlarini"
+      - "Har bir holatda foydalanuvchidan talab qilinadigan parol siyosatini"
     answer: 0
     explain: "Holat mashinasi yozilsa, qaysi o'tish rad etilishi kerakligi ko'rinadi. Bular 46-darsda sinaladi."
 task:

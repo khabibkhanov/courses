@@ -16,10 +16,10 @@
     {
       "q": "Modul darajasida `total = 0`, funksiya ichida esa faqat `total += 5` yozilgan. Funksiya chaqirilganda nima bo'ladi?",
       "options": [
-        "Global total 5 ga oshadi",
-        "Yangi lokal total 5 ga teng bo'ladi",
-        "NameError, chunki total topilmaydi",
-        "UnboundLocalError, chunki total butun funksiya bo'ylab lokal hisoblanadi"
+        "Global total 5 ga oshadi, chunki `+=` mavjud obyektni yangilaydi",
+        "Yangi lokal total yaratilib, qiymati 0 dan boshlanadi va 5 ga teng bo'ladi",
+        "NameError, chunki funksiya modul darajasidagi total'ni ko'rmaydi",
+        "UnboundLocalError, chunki total funksiya ichida lokal hisoblanadi"
       ],
       "answer": 3,
       "why": "Funksiyada nomga qiymat berilsa (+= ham), u kompilyatsiyada lokal deb belgilanadi; qiymat berilishidan oldin o'qishga urinish UnboundLocalError beradi."
@@ -33,13 +33,13 @@
     {
       "q": "`geometry.py` faylining oxirida shartsiz `main()` chaqiruvi bor. Boshqa fayl `import geometry` qilsa nima bo'ladi?",
       "options": [
-        "main() import paytida bajariladi, chunki import modul faylini boshidan oxirigacha bajaradi",
-        "Hech narsa, import faqat funksiyalarni ko'chiradi",
-        "main() faqat ikkinchi import da bajariladi",
-        "ImportError, chunki modulda main bo'lmasligi kerak"
+        "main() import paytida bajariladi",
+        "main() import qilinsa bajarilmaydi",
+        "main() ikkinchi import da bajariladi",
+        "ImportError: modulda main() bo'lmaydi"
       ],
       "answer": 0,
-      "why": "Birinchi import modul kodini bajaradi. if __name__ == \"__main__\": sharti main() ni faqat fayl to'g'ridan-to'g'ri ishga tushirilganda chaqiradi."
+      "why": "Birinchi import modul faylini boshidan oxirigacha bajaradi, shartsiz main() ham shu paytda ishlaydi. if __name__ == \"__main__\": sharti main() ni faqat fayl to'g'ridan-to'g'ri ishga tushirilganda chaqiradi."
     },
     {
       "q": "`try: r = a / b` dan keyin `except ZeroDivisionError`, `else` va `finally` bloklari bor, b = 4. Qaysi bloklar bajariladi?",
@@ -50,10 +50,10 @@
     {
       "q": "Kodda `except LookupError:` bloki `except KeyError:` blokidan oldin yozilgan. Lug'atda kalit topilmasa qaysi blok ishlaydi?",
       "options": [
-        "except KeyError, chunki u aniqroq",
-        "Ikkalasi ketma-ket",
-        "Hech biri, exception yuqoriga ketadi",
-        "except LookupError, chunki KeyError uning avlodi va birinchi mos blok tanlanadi"
+        "except KeyError, chunki Python tartibdan qat'i nazar aniq tipni tanlaydi",
+        "Ikkalasi ham ketma-ket, chunki KeyError ikkala shartga ham mos keladi",
+        "Hech biri: KeyError `LookupError` ga mos kelmay, yuqoriga ko'tariladi",
+        "except LookupError: KeyError uning avlodi va birinchi mos blok tanlanadi"
       ],
       "answer": 3,
       "why": "except avlod klasslarni ham ushlaydi va bloklar tartib bilan tekshiriladi; shuning uchun aniq tip umumiydan oldin yozilishi kerak."
@@ -61,10 +61,10 @@
     {
       "q": "Dastur `main` ichida `try: ... except: pass` (yalang'och except) ishlatadi, ichkarida `sys.exit(2)` chaqirildi. Natija?",
       "options": [
-        "Dastur exit status 2 bilan tugaydi",
-        "SystemExit ushlanib yutiladi va dastur davom etadi",
-        "Dastur exit status 1 bilan tugaydi",
-        "SyntaxError"
+        "Dastur exit status 2 bilan tugaydi, chunki sys.exit ni ushlab bo'lmaydi",
+        "SystemExit ushlanib yutiladi va dastur ishlashda davom etaveradi",
+        "Dastur exit status 1 bilan tugaydi: except uni xato deb biladi",
+        "SyntaxError, chunki turi ko'rsatilmagan except yozib bo'lmaydi"
       ],
       "answer": 1,
       "why": "sys.exit SystemExit exception'ini ko'taradi. Yalang'och except BaseException avlodlarini, jumladan SystemExit ni ham ushlaydi."
@@ -83,10 +83,10 @@
     {
       "q": "Fayl bormi deb `os.path.exists(p)` tekshirib, keyin `open(p)` qilish (LBYL) o'rniga nega `try: open(p) except FileNotFoundError` (EAFP) afzal?",
       "options": [
-        "try bloki har doim if dan tezroq",
-        "open fayl yo'q bo'lsa None qaytaradi",
-        "Tekshiruv va open orasida boshqa jarayon faylni o'chirishi mumkin; EAFP bitta urinish bilan bu poygani yo'q qiladi",
-        "os.path.exists faqat Linux da ishlaydi"
+        "try bloki exception ko'tarilganda ham har doim if tekshiruvidan tezroq",
+        "open fayl yo'q bo'lsa None qaytaradi, shuning uchun bitta shart yetadi",
+        "Tekshiruv va open orasida fayl o'chishi mumkin, EAFP'da bu poyga yo'q",
+        "os.path.exists faqat Linux'da to'g'ri ishlaydi, try esa hamma tizimda"
       ],
       "answer": 2,
       "why": "LBYL da tekshiruv va amal orasida holat o'zgarishi mumkin (time-of-check to time-of-use). EAFP amalning o'zini sinaydi va xatoni ushlaydi."

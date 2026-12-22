@@ -16,60 +16,60 @@ sources:
 quiz:
   - q: "Ota jarayon `flock(fd, LOCK_EX)` qildi, so'ng `fork()` chaqirdi. Bola o'sha meros qolgan `fd` bilan `flock(fd, LOCK_EX | LOCK_NB)` chaqirdi va 0 oldi, lekin yangi `open()` bilan ochgan boshqa fd'da `EWOULDBLOCK` oldi. Nega?"
     options:
-      - "Kernel bolani ota deb hisoblaydi, chunki PID'lar yaqin"
-      - "Qulf jarayonga emas, faylga ulangan"
-      - "Meros qolgan fd ota bilan bitta open file description'ni ulashadi va flock qulfi shu description'ga tegishli; yangi open() esa boshqa description yaratadi"
-      - "Bola uchun flock har doim muvaffaqiyatli bo'ladi"
+      - "Kernel bolani qulf egasining davomi deb biladi: egalik ota PID'idan o'tadi"
+      - "Qulf inode'ga ulangan, meros fd esa inode'ga kirishda tekshiruvdan o'tmaydi"
+      - "Meros fd ota bilan bir open file description, `open()` esa yangi"
+      - "`LOCK_NB` meros fd'da konfliktni tekshirmaydi va 0 qaytarib, qulfni olmaydi"
     answer: 2
     explain: "`flock()` qulfi open file description bilan bog'liq: dup yoki fork bilan nusxalangan fd'lar bir xil qulfni ko'radi va uni o'zgartirishi mumkin. Yangi `open()` yangi description beradi va u boshqa 'egalik' sanaladi, shuning uchun konflikt chiqadi. Qulf jarayonga ham, to'g'ridan-to'g'ri faylga ham emas, description'ga tegishli."
   - q: "Servis `fcntl(F_SETLK)` bilan konfiguratsiya faylini qulfladi. Keyin bir kutubxona o'sha faylni ichki ravishda `open()` qilib, o'qib, `close()` qildi. Shundan keyin boshqa jarayon xuddi shu faylni muvaffaqiyatli qulfladi. Nima bo'ldi va qanday qilib oldini olish mumkin?"
     options:
-      - "POSIX qulf jarayonga tegishli: shu jarayonning shu fayldagi istalgan fd'sini yopish uning barcha qulflarini olib tashlaydi; `F_OFD_SETLK` (OFD qulf) yoki faylni bir marta ochish bilan oldini olinadi"
-      - "Fayl tizimi qulfni o'zi bekor qildi, chunki `close` fsync qiladi"
-      - "Ikkinchi jarayon root bo'lgani uchun qulfni chetlab o'tdi"
-      - "Qulflar faqat 5 soniya turadi"
+      - "POSIX qulf jarayonniki: istalgan fd yopilsa tushadi, `F_OFD_SETLK` yordam beradi"
+      - "`close()` avtomatik `fsync` qilib, qulfni tozalaydi: `O_SYNC` oldini oladi"
+      - "Ikkinchi jarayon root sifatida qulfni chetlab o'tdi: fayl ruxsatini cheklash"
+      - "`F_SETLK` qulfi vaqtinchalik va muddati tugadi: `F_SETLKW` bilan oldi olinadi"
     answer: 0
     explain: "POSIX record lock'lar (jarayon, inode) juftligiga bog'langan va jarayon shu fayl uchun istalgan fd'ni yopganda hammasi yo'qoladi. Darsdagi C tajribasida fd2 ochilib yopilgandan keyin bola qulfni oldi. OFD qulf description'ga bog'liq va bunday yo'qolmaydi (uchinchi tajriba). `root` ham advisory qulfni chetlab o'ta olmaydi: u shunchaki rioya qilmasa yozaveradi."
   - q: "Cron har daqiqa `import.sh`ni ishga tushiradi, ayrim importlar 90 soniya davom etadi. Overlap bo'lmasligi kerak. Eng ishonchli yechim qaysi?"
     options:
-      - "`import.sh` boshida `/tmp/import.lock` faylini `touch` qilish va oxirida o'chirish"
-      - "Boshida `ps | grep import` bilan tekshirish"
-      - "Cron'ni 2 daqiqada bir marta ishga tushirish"
-      - "`flock -n /var/lock/import.lock import.sh`: qulf kernel'ga tegishli va jarayon `kill -9` bilan o'lsa ham avtomatik bo'shaydi"
+      - "Boshida `/tmp/import.lock` ni `touch` qilib, skript oxirida uni o'chirish"
+      - "Boshida `ps | grep import` bilan eski nusxa ishlayotganini tekshirib chiqish"
+      - "Cron oralig'ini 2 daqiqaga oshirish: 90 soniyalik import ulgurib tugaydi"
+      - "`flock -n` bilan ishga tushirish: jarayon o'lsa qulf o'zi bo'shaydi"
     answer: 3
     explain: "Lock fayl (touch/o'chirish) crash'dan keyin stale bo'lib qoladi va tekshirish bilan yaratish orasida race bor. `flock -n` qulfni description'da ushlaydi: jarayon qanday tugamasin, kernel qulfni qaytaradi. `-n` qulf band bo'lsa darhol chiqish kodi 1 bilan chiqadi (darsdagi tajribada `rc=1`). `ps | grep` ham race'li."
   - q: "Ikki servis bir log faylga qulfsiz yozadi, uchinchisi shu faylni `flock(LOCK_EX)` bilan qulflab turibdi. Qulfsiz yozayotganlar nima qiladi?"
     options:
-      - "`EACCES` bilan to'xtaydi"
-      - "Yozishda davom etadi: qulf advisory, kernel faqat qulf so'raganlar orasidagi konfliktni hal qiladi"
-      - "Navbatda kutadi"
-      - "SIGBUS oladi"
+      - "`write` `EACCES` qaytaradi: kernel qulflangan faylga yozishni rad etadi"
+      - "Yozishda davom etadi: qulf advisory, faqat so'raganlarga ta'sir qiladi"
+      - "`write` navbatda kutadi: qulf bo'shaguncha kernel ularni bloklab turadi"
+      - "Yozuvlari page cache'da ushlanib, qulf ochilgach faylga birga tushadi"
     answer: 1
     explain: "Linux qulflari advisory: faqat qulf so'rovchilar bir-birini kutadi. Qulf so'ramay `write` qilgan jarayonga hech narsa bo'lmaydi. Mandatory locking Linux 5.15'dan beri butunlay qo'llab-quvvatlanmaydi. Qulf barcha ishtirokchilar kelishuvi."
   - q: "Held qulflar: A jarayon `R[0, 100)` (o'qish, 0 dan 100 gacha), B jarayon `R[50, 150)`. Endi C jarayon `W[100, 200)` so'raydi, D jarayon esa `W[150, EOF)` so'raydi. Qaysi so'rov bloklanadi?"
     options:
-      - "Ikkalasi ham ruxsat etiladi"
-      - "Faqat D: C'ning oralig'i A'dan keyin boshlanadi"
-      - "Faqat C: u B'ning `R[50, 150)` oralig'i bilan kesishadi, D esa 150 dan boshlanadi va B oralig'idan keyin turadi"
-      - "Ikkalasi ham bloklanadi"
+      - "Ikkalasi ham ruxsat etiladi: o'qish qulflari yozishga xalaqit bermaydi"
+      - "Faqat D: u EOF gacha cho'zilgani uchun A va B oraliqlariga ham tegadi"
+      - "Faqat C: u B oralig'i bilan kesishadi, D esa B tugagan joydan boshlanadi"
+      - "Ikkalasi ham bloklanadi: 150-bayt B ning `R[50, 150)` qulfiga kiradi"
     answer: 2
     explain: "Oraliq `[start, start+len)` yarim ochiq deb hisoblanadi: B'ning `[50,150)` oxiri 150 ni o'z ichiga olmaydi. C `[100,200)` B bilan kesishadi (100..149) va yozish o'qishga zid, shuning uchun blok. D `[150,EOF)` B bilan kesishmaydi va A bilan ham yo'q, shuning uchun ruxsat. Ikki o'qish qulfi bir-biriga zid emas."
   - q: "Ota `flock(fd, LOCK_EX)` qildi, `fork()` chaqirdi va ota `flock(fd, LOCK_UN)` bajardi. Bola o'sha `fd`ni hamon ochiq ushlab turibdi. Keyingi `flock(LOCK_EX | LOCK_NB)` boshqa jarayondan nima beradi?"
     options:
-      - "Muvaffaqiyat (0): qulf ochiq va hech kim ushlab turmaydi"
-      - "`EWOULDBLOCK`: bola hamon qulfga egalik qiladi"
-      - "`EBADF`"
-      - "`EINTR`"
+      - "0: ota qulfni bo'shatib bo'lgan"
+      - "`EWOULDBLOCK`: bolada qulf qolgan"
+      - "`EBADF`: umumiy fd yaroqsiz bo'lgan"
+      - "`EINTR`: bola qulfni uzib qo'ygan"
     answer: 0
     explain: "Qulf open file description'ga tegishli va `LOCK_UN` description'dan qulfni olib tashlaydi. Ota va bola bir xil description'ni ulashgani uchun ota qulfni bo'shatgach, bola uchun ham qulf yo'q. Qulf faqat description'ning barcha fd'lari yopilganda (yoki `LOCK_UN` bilan) tugaydi. Shuning uchun fork'dan keyin kim qulfni ushlashini aniq belgilash kerak."
   - q: "`lslocks` chiqishida `flock  29674  FLOCK  WRITE  0  0  0  /tmp/job.lock` qatori bor. Bu qator haqida to'g'ri xulosa qaysi?"
     options:
-      - "29674 - fayl inode raqami"
-      - "Qulf majburiy (mandatory): `M` ustuni 0"
-      - "Bu qulf `fcntl` byte-range qulfi, 0-bayt uchun"
-      - "29674 PID'li jarayon `/tmp/job.lock` faylida butun fayl bo'yicha (start 0, end 0 = EOF) yozish (exclusive) `flock` qulfini ushlab turibdi"
+      - "29674 faylning inode raqami, qulfni qaysi jarayon olgani esa ko'rsatilmagan"
+      - "`M` ustuni 0, demak bu majburiy (mandatory) qulf va yozishni kernel to'sadi"
+      - "Bu `fcntl` byte-range qulfi: faylning faqat 0-bayti yozishga band qilingan"
+      - "29674 PID butun fayl bo'yicha exclusive `flock` qulfini ushlab turibdi"
     answer: 3
-    explain: "`TYPE` ustuni `FLOCK` (`flock(2)` qulfi, POSIX bo'lsa `POSIX`, OFD bo'lsa `OFDLCK`), `MODE` - `WRITE` (exclusive), `M` ustuni 0 = advisory, `START`/`END` 0 va 0 butun fayl uchun. `PID` - qulfni ushlab turuvchi jarayon. Inode `/proc/locks`da dev:inode shaklida ko'rinadi."
+    explain: "`PID` ustuni (29674) qulfni ushlab turuvchi jarayon. `TYPE` ustuni `FLOCK` (`flock(2)` qulfi, POSIX bo'lsa `POSIX`, OFD bo'lsa `OFDLCK`), `MODE` - `WRITE` (exclusive), `M` ustuni 0 = advisory, `START`/`END` 0 va 0 butun fayl uchun (0 = EOF). Inode `/proc/locks`da dev:inode shaklida ko'rinadi."
 task:
   title: "Qulf konfliktini tekshirish"
   prompt: |

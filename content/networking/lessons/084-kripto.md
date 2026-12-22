@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Servis har xabarni ChaCha20-Poly1305 bilan shifrlaydi, nonce sifatida xabar raqamini ishlatadi. Deploy'dan keyin hisoblagich 0 dan qayta boshlanib, bir xil kalit bilan ikki xil xabar bir xil nonce oldi. Hujumchi ikkala shifrmatnni ushlagan. Nima xavf ostida?"
     options:
-      - "Hech narsa: shifrmatn tasodifiy ko'rinadi, ikkita shifrmatndan ma'lumot chiqarib bo'lmaydi"
-      - "Faqat tag: autentifikatsiya buziladi, lekin maxfiylik saqlanadi"
-      - "Ikkala xabarning maxfiyligi: shifrmatnlarni XOR qilish ochiq matnlarning XOR'ini beradi, bittasi ma'lum bo'lsa ikkinchisi ochiladi"
-      - "Faqat kalitning o'zi: nonce takrorlansa kalit ochiladi"
+      - "Hech narsa: shifrmatnlar tasodifiy ko'rinadi, ulardan ochiq matn haqida bilib bo'lmaydi"
+      - "Faqat tag: autentifikatsiya buziladi, lekin ikkala xabarning maxfiyligi saqlanib qoladi"
+      - "Ikkala xabar maxfiyligi: shifrmatnlarni XOR qilish ochiq matnlarning XOR'ini ochib beradi"
+      - "Faqat kalit: nonce takrorlansa, kalit ikki shifrmatndan to'g'ridan-to'g'ri hisoblanadi"
     answer: 2
-    explain: "ChaCha20 oqim shifri: shifrmatn = ochiq matn XOR keystream, keystream esa (kalit, nonce) ga bog'liq. Bir xil juft bir xil keystream beradi, shuning uchun c1 XOR c2 = p1 XOR p2 (laboratoriyada ko'rdik). Kalit ochilmaydi (to'rtinchi variant noto'g'ri), lekin maxfiylik yo'qoladi (birinchi va ikkinchi variantlar noto'g'ri). RFC 5116 har nonce kalit uchun noyob bo'lishini talab qiladi."
+    explain: "ChaCha20 oqim shifri: shifrmatn = ochiq matn XOR keystream, keystream esa (kalit, nonce) ga bog'liq. Bir xil juft bir xil keystream beradi, shuning uchun c1 XOR c2 = p1 XOR p2 (laboratoriyada ko'rdik): bitta ochiq matn ma'lum bo'lsa, ikkinchisi ochiladi. Kalit bu yo'l bilan ochilmaydi, lekin maxfiylik yo'qoladi, shuning uchun 'hech narsa' yoki 'faqat tag' degan javoblar noto'g'ri. RFC 5116 har nonce kalit uchun noyob bo'lishini talab qiladi."
   - q: "Mijoz va server X25519 bilan kalit kelishdi, lekin serverning imzosi tekshirilmaydi. Yo'ldagi hujumchi (man-in-the-middle) nima qila oladi?"
     options:
-      - "Mijoz bilan o'zi, server bilan o'zi alohida kalit kelishib, ikki tomon o'rtasida xabarlarni ochib o'qiydi va qayta shifrlaydi"
-      - "Hech narsa: Diffie-Hellman maxfiy qiymatlarni uzatmaydi, shuning uchun hujum mumkin emas"
-      - "Faqat trafikni to'xtatishi mumkin, o'qiy olmaydi, chunki umumiy sirni hisoblash uchun maxfiy qiymat kerak"
-      - "Faqat tasodifiy bitlarni o'zgartira oladi, AEAD buni aniqlaydi"
+      - "Ikki tomon bilan alohida kalit kelishib, xabarlarni ochib o'qiydi va qayta shifrlaydi"
+      - "Hech narsa: maxfiy qiymatlar tarmoqqa chiqmagani uchun DH o'zi MITM'dan himoyalaydi"
+      - "Trafikni to'xtata oladi xolos: o'qish uchun unga ikkala tomonning maxfiy qiymati kerak"
+      - "Baytlarni o'zgartira oladi xolos, lekin AEAD tag'i buni aniqlab, hujumni to'xtatadi"
     answer: 0
     explain: "Diffie-Hellman passiv tinglovchidan himoya qiladi, lekin ochiq qiymat kim tomonidan kelganini bilmaydi. Hujumchi ikki alohida DH o'tkazib, ikkala tomonga o'zini ko'rsatadi, AEAD ikkala bo'lakda ham muvaffaqiyatli ishlaydi. Shuning uchun TLS'da server ochiq qiymatni (handshake transcript'ini) imzolaydi va sertifikat bilan shaxsini isbotlaydi (86-87 darslar)."
   - q: "Brauzer serverning uzoq muddatli maxfiy kaliti o'g'irlangan bo'lsa ham, bir yil oldin yozib olingan TLS 1.3 trafigini o'qib bo'lmasligini ta'minlaydi. Bu qaysi xususiyat va u nimadan kelib chiqadi?"
     options:
-      - "AEAD tag: har bir record'ni alohida tasdiqlaydi, shuning uchun eski trafik o'zgarmaydi"
-      - "HKDF: kalitni tez-tez almashtiradi, shuning uchun eski kalitlar yo'qoladi"
-      - "Sertifikat amal qilish muddati: eskirgan sertifikat bilan shifrlangan trafik ochilmaydi"
-      - "Forward secrecy: har ulanishda vaqtincha (ephemeral) DH qiymatlari ishlatiladi va ular o'chiriladi; imzo kaliti faqat shaxsni isbotlaydi, trafik kalitini bermaydi"
+      - "AEAD tag: har record tasdiqlanadi, shuning uchun eski trafikni keyin ochib bo'lmaydi"
+      - "HKDF: u serverning uzoq muddatli kalitini har ulanishda yangisiga almashtirib turadi"
+      - "Sertifikat muddati: u tugagach, o'sha davrdagi trafikni eski kalit ham ocholmaydi"
+      - "Forward secrecy: ephemeral DH qiymatlari ishlatilib, keyin o'chiriladi"
     answer: 3
     explain: "Trafik kaliti serverning uzoq muddatli kalitidan emas, har ulanishdagi vaqtincha DH juftlaridan olinadi. Uzoq muddatli kalit faqat imzo uchun. Ephemeral qiymatlar ulanishdan keyin o'chiriladi, shuning uchun yozib olingan trafikni keyin ochib bo'lmaydi. HKDF kalitlarni hosil qiladi, lekin eski sirni yo'qotmaydi; sertifikat muddati bu bilan bog'liq emas."
   - q: "Laboratoriyada p = 2^24 atrofidagi sonda DH ni sinab buzish 11,7 mln qadam oldi, p ning bit uzunligi 12 dan 20 ga oshganda esa qadamlar 2865 dan 734001 gacha (256 baravar) o'sdi. Nega haqiqiy DH shu usulda hisoblanmaydigan 2048 bitli yoki elliptik egri chiziqli guruhlardan foydalanadi?"
     options:
-      - "Katta p shifrlashni tezlashtiradi"
-      - "Qadamlar soni bit uzunligi bilan eksponensial o'sadi, shuning uchun yetarli katta guruhda sinab ko'rish amalda imkonsiz; sinab ko'rishdan tezroq algoritmlar ham bor, shu sababli guruh yanada katta yoki elliptik egri chiziq tanlanadi"
-      - "Katta p nonce'ni almashtiradi"
-      - "Bit uzunligi qadamlarga ta'sir qilmaydi, 2048 bit faqat standart talabi"
+      - "Katta p bilan kalit kelishuvi tezroq ishlaydi, chunki kerakli takrorlar kamayadi"
+      - "Qadamlar bit uzunligi bilan eksponensial o'sadi, tezroq usullar ham bor"
+      - "Katta p bir xil kalit bilan nonce takrorlanib qolishining oldini olishga xizmat qiladi"
+      - "Bit uzunligi hujum narxiga deyarli ta'sir qilmaydi, 2048 bit faqat moslik talabi"
     answer: 1
     explain: "Brute force qadamlari guruh o'lchamiga mutanosib, ya'ni har qo'shimcha bit uchun ikki baravar. Ammo sonlar maydonidagi DH uchun brute force dan tezroq algoritmlar mavjud, shuning uchun ffdhe2048 kabi katta guruhlar kerak; X25519 esa egri chiziqda ishlaydi va 32 baytlik kalit bilan ~128 bit darajani beradi (RFC 7748)."
   - q: "AEAD'ni ochishda tag mos kelmadi. Ilova nima qilishi kerak?"
     options:
-      - "Ochilgan (ehtimol buzilgan) baytlarni log qilib, qolganini qayta ishlashda davom etish"
-      - "Faqat tag'ni qayta hisoblab, ochilgan matnni qabul qilish"
-      - "Hech qanday ochilgan matn bermaslik va xato qaytarish: RFC 5116 shuni talab qiladi, TLS'da bu ulanishni bad_record_mac alert bilan yopish demak"
-      - "Xabarni qayta yuborishni so'rash va ulanishni ochiq qoldirish"
+      - "Ochilgan baytlarni 'shubhali' deb belgilab log qilish va ishlashda davom etish"
+      - "Tag'ni ochilgan matndan qayta hisoblab, o'shani qabul qilib, davom etish"
+      - "Ochiq matnni umuman bermasdan, darhol xato qaytarish (TLS'da ulanish uziladi)"
+      - "Xabarni qayta yuborishni so'rab, ulanishni o'sha kalitlar bilan ochiq qoldirish"
     answer: 2
     explain: "AEAD xato holatida qisman ochilgan ma'lumotni ham qaytarmasligi shart (RFC 5116 2.1). TLS tag xatosini ulanish darajasidagi xato deb hisoblaydi: tag mos kelmasa, kimdir baytlarni o'zgartirgan yoki kalit/nonce mos emas. Davom etish hujumchiga oracle beradi."
   - q: "Ikki servis HKDF bilan umumiy sirdan ikki xil kalit hosil qiladi: bittasi shifrlash uchun, ikkinchisi imzo uchun. Nega ular bir xil PRK va ikki xil info (masalan \"enc\" va \"mac\") ishlatadi?"
     options:
-      - "Info qiymati kalitni qisqartiradi"
-      - "Info nonce vazifasini bajaradi"
-      - "Expand bosqichida info har chiqishga qo'shiladi, shuning uchun bir PRK dan bir-biriga bog'liq bo'lmagan bir nechta kalit olinadi (kontekstni ajratish)"
-      - "Info PRK'ni tasodifiy qiladi, shuning uchun Extract kerak emas"
+      - "`info` chiqish kalitini qisqartiradi, shuning uchun ikki kalit uzunligi farq qiladi"
+      - "`info` nonce vazifasini bajaradi va har xabarda yangi qiymat bilan almashtiriladi"
+      - "`info` har chiqishga qo'shiladi, shuning uchun bitta PRK dan mustaqil kalit olinadi"
+      - "`info` PRK'ni tasodifiy qiladi, shuning uchun Extract bosqichi kerak bo'lmaydi"
     answer: 2
     explain: "HKDF-Expand har blokni HMAC(PRK, T(n-1) | info | n) bilan hisoblaydi, shuning uchun turli info turli mustaqil kalit beradi. TLS 1.3 ham shu usulda 'key' va 'iv' etiketlari bilan bitta traffic secret'dan kalit va IV oladi (85-dars). Nonce emas; PRK esa Extract'dan keladi."
   - q: "Imzo va AEAD tag'ining asosiy farqi nima?"
     options:
-      - "Tag ikki tomon bilishi mumkin bo'lgan umumiy kalit bilan hosil qilinadi: kalitga ega har kim uni yarata oladi. Imzoni faqat maxfiy kalit egasi yaratadi, ochiq kalit bilan esa istalgan kishi tekshiradi"
-      - "Imzo shifrlaydi, tag esa shifrlamaydi"
-      - "Imzo faqat TLS 1.2 da bor"
-      - "Tag har doim imzodan uzunroq"
+      - "Tag umumiy kalit bilan yaratiladi, imzoni esa faqat maxfiy kalitning egasi yarata oladi"
+      - "Imzo ma'lumotni shifrlab yashiradi, tag esa uni shifrlamasdan faqat tekshirib beradi"
+      - "Imzo ochiq kalit bilan yaratiladi, uni faqat maxfiy kalit egasi tekshira oladi"
+      - "Tag xabarni kim yozganini isbotlaydi, imzo esa faqat bayt buzilmaganini ko'rsatadi"
     answer: 0
     explain: "Tag simmetrik: mijoz ham, server ham uni yaratishi mumkin, shuning uchun u ikki tomon orasida 'kim yozgan' isbotini bermaydi. Imzo assimetrik: server maxfiy kalitini hech kimga bermaydi, mijoz ochiq kalit (sertifikatdan) bilan tekshiradi. Shu sababli TLS handshake'da CertificateVerify imzosi kerak."
 task:

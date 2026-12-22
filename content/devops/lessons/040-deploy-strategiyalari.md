@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "4 replikali Deployment `strategy.type: Recreate` bilan yangilanmoqda, yangi pod tayyor bo'lishi uchun 10 soniya kerak. Foydalanuvchi qancha vaqt xizmatsiz qoladi?"
     options:
-      - "Nol: Kubernetes avval yangi pod'larni ko'taradi"
-      - "Kamida yangi pod tayyor bo'lguncha, ya'ni shu misolda 10 soniya: avval eski pod'lar to'xtatiladi, keyin yangilari ishga tushadi"
-      - "Faqat eski pod'larning to'xtashiga ketgan vaqt"
-      - "Pod'lar sonining yarmi vaqt"
+      - "Deyarli nol: Kubernetes eski pod'ni yangisi tayyor bo'lgach o'chiradi"
+      - "Kamida 10 soniya: eskilari to'xtagach yangilari ko'tariladi"
+      - "Eski pod'larning to'xtash vaqti, yangilari esa fonda oldindan tayyorlanadi"
+      - "Taxminan 40 soniya: 4 ta yangi pod navbat bilan birma-bir ko'tariladi"
     answer: 1
     explain: "Recreate'da avval hamma eski pod to'xtaydi, keyin yangilari yaratiladi, shuning uchun downtime kamida yangi pod'ning tayyor bo'lish vaqti. Real k3s tajribasida replica set'lar almashgandan keyin bir necha soniya hech bir pod `ready` bo'lmadi, laboratoriya modelida downtime aynan `startSeconds`ga teng chiqdi."
   - q: "10 replikali Deployment, `maxSurge: 25%` va `maxUnavailable: 25%`. Rollout paytida eng ko'pi bilan nechta pod bo'lishi va kamida nechtasi tayyor turishi kerak?"
@@ -32,34 +32,34 @@ quiz:
     explain: "`maxSurge` foizi yuqoriga yaxlitlanadi (2,5 dan 3), `maxUnavailable` pastga (2,5 dan 2). Eng ko'p pod 10 + 3 = 13, kamida tayyor 10 - 2 = 8. Hujjatdagi qoida shu; 4 replikada esa 1 va 1 chiqadi, real klasterda ham 5 pod gacha va kamida 3 tayyor kuzatildi."
   - q: "Blue-green va canary orasidagi asosiy farq nimada?"
     options:
-      - "Canary yangi versiyaga trafikning kichik qismini beradi va metrika bo'yicha kengaytiradi, shuning uchun yomon versiya kam foydalanuvchiga tegadi; blue-green esa trafikni birdaniga o'tkazadi va asosiy foydasi tez rollback"
-      - "Blue-green sekinroq, canary tezroq"
-      - "Blue-green faqat database bilan, canary faqat frontend bilan ishlaydi"
-      - "Farq yo'q, ular bir narsaning ikki nomi"
+      - "Canary trafikni asta-sekin bosqichlab oshiradi, blue-green esa birdaniga o'tkazadi"
+      - "Blue-green pod'larni birma-bir almashtiradi, canary esa hammasini birdan o'chiradi"
+      - "Blue-green sxema o'zgarishi bor release uchun, canary esa frontend release uchun"
+      - "Blue-green trafikni foizlab oshiradi, canary esa ikki to'liq muhitni almashtiradi"
     answer: 0
     explain: "Blue-green'da yangi to'plam to'liq tayyor bo'lgach hamma trafik o'tadi: xato bo'lsa hamma ko'radi, lekin selector'ni qaytarish bilan ortga qaytish tez. Canary kichik ulushdan boshlaydi (modelda 10%, 50%, 100%), shuning uchun zarar doirasi kichik, lekin metrika va qaror qoidasi kerak."
   - q: "Rolling update'da yangi pod'da readiness probe yo'q va konteyner jarayoni darhol 'ishga tushdi' hisoblanadi, ilova esa ulanishlarni 20 soniyadan keyin qabul qiladi. Nima bo'ladi?"
     options:
-      - "Kubernetes pod'ni ishga tushmagan deb biladi va rollout to'xtaydi"
-      - "Hech narsa, Kubernetes ilovaning ichki holatini biladi"
-      - "Pod tayyor hisoblanadi, eski pod'lar tez o'chiriladi va trafik hali ulanish qabul qilmayotgan pod'larga tushadi: 'rolling' amalda downtime beradi"
-      - "Rolling update avtomatik Recreate'ga o'tadi"
+      - "Kubernetes ulanish rad etilayotganini sezib, pod'ni tayyor emas deydi va rollout to'xtaydi"
+      - "Hech narsa: kubelet ilova portni ochganini o'zi kuzatib, trafikni 20 soniya ushlab turadi"
+      - "Pod tayyor sanaladi, eskilari o'chadi va so'rovlar hali tinglamayotgan pod'larga boradi"
+      - "Rollout avtomatik Recreate'ga o'tadi, chunki probe'siz rolling update bajarib bo'lmaydi"
     answer: 2
     explain: "Rolling update 'tayyor' deganda readiness holatini ko'radi. Probe bo'lmasa tayyorlik jarayon boshlanishi bilan bir, rollout tez ketadi va eski pod'lar erta olib tashlanadi. Shuning uchun rolling'ning xavfsizligi probe'ga bog'liq (54-dars); modelda ham yangi pod `startSeconds` dan keyingina trafik oladi."
   - q: "Rolling va canary paytida eski va yangi versiya bir vaqtda ishlaydi. Bu ma'lumotlar bazasi uchun qanday talab qo'yadi?"
     options:
-      - "Sxema ikkala versiya kodi bilan ishlashi kerak: o'zgarishlar bosqichma-bosqich (expand, keyin contract), buzuvchi o'zgarish yagona deploy'da emas"
-      - "Hech qanday talab yo'q: sxema deploy'dan oldin to'liq almashtiriladi"
-      - "Bazani deploy paytida o'chirib qayta yaratish kerak"
-      - "Faqat Recreate strategiyasi sxema bilan ishlaydi, boshqalari ishlamaydi"
+      - "Sxema ikkala versiya kodi bilan ishlashi kerak: avval expand, keyin contract"
+      - "Sxema deploy'dan oldin to'liq yangisiga almashtiriladi, eski kod moslashadi"
+      - "Deploy paytida baza zaxiradan qayta yaratiladi, ikkala versiya toza boshlaydi"
+      - "Sxema o'zgarishi va yangi kod bitta atomar deploy'da birga chiqarilishi kerak"
     answer: 0
     explain: "Ikki versiya bir bazaga yozar ekan, ustunni qayta nomlash yoki o'chirish eski versiyani buzadi. Bu 41-darsning mavzusi: expand va contract. Recreate bu talabni yumshatadi (ikki versiya bir vaqtda ishlamaydi), lekin downtime narxida."
   - q: "Kubernetes'da blue-green'ni ikki Deployment (`blue`, `green`) va `web` Service bilan qurdingiz. Yangi versiya (`green`) yomon chiqdi. Eng tez to'g'ri rollback qaysi?"
     options:
-      - "Green Deployment'ni o'chirib, blue'ni qaytadan yaratish"
-      - "`kubectl rollout undo` ni blue Deployment'ga qo'llash"
-      - "Hamma pod'larni qayta ishga tushirish"
-      - "Service selector'ini `track: blue` ga qaytarish: blue pod'lar hali ishlayapti, shuning uchun o'zgarish bir necha soniyada (endpoint yangilanishi bilan) kuchga kiradi"
+      - "`green` Deployment'ni o'chirib, `blue` ni eski manifestdan qaytadan yaratish"
+      - "`blue` Deployment'ga `kubectl rollout undo` qo'llab, oldingi revision'ga qaytish"
+      - "`kubectl rollout restart` bilan ikkala Deployment pod'larini qayta ishga tushirish"
+      - "Service selector'ini `track: blue` ga qaytarish: blue hali ishlayapti"
     answer: 3
     explain: "Blue-green'ning asosiy sharti: eski to'plam almashtirishdan keyin ham bir muddat ishlab turadi (`keepOldSeconds`). Real tajribada selector almashgach javob beruvchi versiya `nginx/1.27.5` ga qaytdi; almashtirishdan darhol keyingi so'rov esa hali eski endpoint'ga ketishi mumkinligi kuzatildi, shuning uchun bir necha soniya kutish kerak."
 task:

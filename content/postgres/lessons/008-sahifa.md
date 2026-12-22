@@ -19,53 +19,53 @@ quiz:
       - "185: (8192 - 24) ni (40 + 4) ga bo'lib, butun qismini olamiz"
       - "291: bu MaxHeapTuplesPerPage, har sahifada shuncha tuple turadi"
     answer: 2
-    explain: "Header 24 bayt joyni oldindan egallaydi, har tuple uchun esa 40 bayt tuple va 4 bayt line pointer ketadi: 8168 / 44 = 185,6, ya'ni 185 tuple. Birinchi variant header va line pointer'larni unutadi, ikkinchisi faqat line pointer'ni hisobga oladi, headerni emas. 291 esa nazariy yuqori chegara: u eng kichik, ustunsiz tuple (24 bayt header + 4 bayt line pointer) uchun hisoblangan."
+    explain: "Header 24 bayt joyni oldindan egallaydi, har tuple uchun esa 40 bayt tuple va 4 bayt line pointer ketadi: 8168 / 44 = 185,6, ya'ni 185 tuple. 204 javobi header va line pointer'larni unutadi, 186 javobi esa line pointer'ni hisobga oladi, headerni emas. 291 esa nazariy yuqori chegara: u eng kichik, ustunsiz tuple (24 bayt header + 4 bayt line pointer) uchun hisoblangan."
   - q: "payments jadvalida 5 qator bor. Birinchi uchtasi o'chirildi va VACUUM ishladi. Sahifada lp 1, 2, 3 endi lp_flags = 0, lekin pd_lower avvalgidek 44. Nega pd_lower kamaymadi?"
     options:
-      - "Line pointer massivi qisqarmaydi: bo'shagan line pointer'lar LP_UNUSED bo'lib qoladi va yangi INSERT'lar uchun qayta ishlatiladi"
-      - "VACUUM pd_lower ni faqat bir marta, ikkinchi ishga tushishida yangilaydi"
-      - "pd_lower hech qachon o'zgarmaydi, uni faqat sahifa yaratilganda yoziladi"
-      - "O'chirilgan qatorlar hali diskda turibdi, shuning uchun massiv ularni ushlab turadi"
+      - "Line pointer massivi o'rtadan qisqarmaydi: bo'shagan uyalar LP_UNUSED bo'lib joyida qoladi"
+      - "VACUUM pd_lower ni ikkinchi ishga tushishida yangilaydi, birinchisida belgilab qo'yadi xolos"
+      - "pd_lower sahifa yaratilganda bir marta yoziladi va keyin qatorlar o'zgarsa ham qimirlamaydi"
+      - "O'chirilgan tuple'lar hali sahifada turibdi, shuning uchun massiv ularni ushlab turishi shart"
     answer: 0
     explain: "Line pointer raqami ctid ning bir qismi, indeks yozuvlari unga murojaat qiladi, shuning uchun massiv o'rtasidan element olib tashlanmaydi. Bo'sh uya LP_UNUSED holatiga o'tadi va keyingi INSERT shu uyani oladi. Massiv faqat oxiridagi unused uyalar uzilsa qisqaradi. pd_lower o'zgaradi (INSERT va tuple qo'shilganda oshadi), tuple'lar esa VACUUM dan keyin sahifada joy egallamaydi: pd_upper o'sadi."
   - q: "Line pointer indirection nima uchun kerak?"
     options:
-      - "Sahifaga ko'proq tuple sig'ishi uchun, chunki line pointer tuple'dan kichik"
-      - "Tuple'ni sahifa ichida siljitib bo'sh joyni tartiblash mumkin bo'lishi uchun: ctid (sahifa, line pointer raqami) o'zgarmaydi, shuning uchun indeks yozuvlarini yangilash shart emas"
-      - "Tuple'ni boshqa sahifaga ko'chirganda ham ctid o'zgarmasligi uchun"
-      - "O'qishni tezlatish uchun: line pointer tuple ma'lumotlarini keshlaydi"
+      - "Sahifaga ko'proq tuple sig'dirish uchun: 4 baytli line pointer tuple header o'rnini bosadi"
+      - "Tuple sahifa ichida siljiganda ham ctid va unga tayangan indekslar o'zgarmasligi uchun"
+      - "Tuple'ni boshqa sahifaga ko'chirganda ham uning ctid qiymati o'zgarmay qolishi uchun"
+      - "O'qishni tezlatish uchun: line pointer tuple ustunlarining nusxasini keshlab turadi"
     answer: 1
     explain: "Indeks yozuvi tuple'ning joylashuvini (sahifa raqami, line pointer raqami) saqlaydi. Tuple sahifa ichida siljisa faqat line pointer'dagi offset (lp_off) o'zgaradi, indeksga tegish kerak emas. Tuple boshqa sahifaga o'tsa, ctid baribir o'zgaradi (UPDATE shunday qiladi). Line pointer joy tejamaydi, aksincha har tuple uchun qo'shimcha 4 bayt oladi."
   - q: "heap_page_items natijasida lp_flags = 3, lp_off = 0, lp_len = 0 chiqdi. Bu holat nimani bildiradi?"
     options:
-      - "Tuple sahifada hali bor, lekin uni hech kim ko'ra olmaydi"
-      - "Line pointer hech qachon ishlatilmagan, sahifa yangi"
-      - "Tuple'ning joyi bo'shatilgan, lekin line pointer uyasi hali band: indeks yozuvlari unga ishora qilishi mumkin, shuning uchun uni qayta ishlatib bo'lmaydi"
-      - "Line pointer boshqa line pointer'ga yo'naltiradi (HOT redirect)"
+      - "Tuple ma'lumotlari sahifada hali turibdi, lekin hozir uni hech bir tranzaksiya ko'rmaydi"
+      - "Line pointer hech qachon ishlatilmagan: sahifa yangi va bu uyaga hali tuple yozilmagan"
+      - "Tuple joyi bo'shatilgan, lekin indekslar ishora qilishi sababli uya hali band"
+      - "Line pointer shu sahifadagi boshqa line pointer'ga yo'naltiradi: bu HOT redirect holati"
     answer: 2
     explain: "lp_flags = 3 bu LP_DEAD: tuple ma'lumotlari tozalangan (lp_len = 0), lekin uya band qoladi, chunki indeks hali shu ctid'ga ishora qilishi mumkin. Indekslar tozalangandan keyingina VACUUM uni LP_UNUSED (0) ga o'tkazadi. Hech qachon ishlatilmagan uya ham 0 bo'ladi, shuning uchun 3 va 0 ni adashtirmang. Redirect esa lp_flags = 2."
   - q: "payments jadvalining 1000 qatori 6 sahifaga joylashgan. Birinchi 500 qator o'chirildi, so'ng oddiy VACUUM ishladi. pg_relation_size natijasi qanday bo'ladi?"
     options:
-      - "O'zgarmaydi: bo'shagan joy sahifalar ichida qoladi va qayta ishlatiladi, VACUUM faqat fayl oxiridagi to'liq bo'sh sahifalarni uzishi mumkin"
-      - "Yarmiga kamayadi, chunki o'chirilgan qatorlar joyi OS'ga qaytariladi"
-      - "Nolga tushadi, chunki VACUUM butun jadvalni qayta yozadi"
-      - "Ikki baravar oshadi, chunki VACUUM har sahifaga yangi header qo'shadi"
+      - "O'zgarmaydi: bo'shagan joy sahifalar ichida qoladi va keyin qayta ishlatib boriladi"
+      - "Taxminan yarmiga kamayadi: o'chirilgan 500 qatorning joyi operatsion tizimga qaytadi"
+      - "Nolga tushib, qayta o'sadi: VACUUM jadvalni yangi faylga to'liq qayta yozib chiqadi"
+      - "Biroz oshadi: VACUUM har sahifaga o'chirilgan qatorlar haqida qo'shimcha header yozadi"
     answer: 0
     explain: "Oddiy VACUUM sahifalar ichidagi joyni bo'shatadi, lekin faylni qisqartira olmaydi: o'chirilganlar fayl boshida, oxirgi sahifalarda esa tirik qatorlar turibdi. Faqat fayl oxiridagi butunlay bo'sh sahifalar uzilishi mumkin (vacuum_truncate). Faylni haqiqatan kichraytirish uchun VACUUM FULL yoki pg_repack kerak (33-darsda)."
   - q: "page_header natijasida heap sahifasi uchun special = 8192, btree indeks sahifasi uchun special = 8176 chiqdi. Bu nimani bildiradi?"
     options:
-      - "Indeks sahifasi 16 bayt kichik, shuning uchun unda kamroq element sig'adi"
-      - "Heap sahifasida special space yo'q (pd_special sahifa hajmiga teng), B-tree sahifasi esa oxirida 16 baytni o'ziga xos ma'lumot (qo'shni sahifalarga havolalar va boshqalar) uchun ajratadi"
-      - "Heap sahifasi 8192 bayt, indeks sahifasi esa 8176 bayt hajmli, ular boshqa BLCKSZ ishlatadi"
-      - "Special space faqat checksum yoqilgan bazalarda bo'ladi"
+      - "Indeks sahifasidan 16 baytni checksum egallaydi, heap sahifasida esa checksum saqlanmaydi"
+      - "Heap'da special space yo'q, B-tree sahifasi esa oxirida 16 bayt ajratadi"
+      - "Heap sahifasi 8192, indeks sahifasi 8176 bayt: indekslar boshqa BLCKSZ bilan yaratiladi"
+      - "Special space checksum yoqilgan bazada paydo bo'ladi va indeks sahifalariga qo'shiladi"
     answer: 1
     explain: "Hujjatga ko'ra oddiy jadvalda special space ishlatilmaydi va pd_special sahifa hajmiga tenglanadi. B-tree esa unda chap va o'ng qo'shni sahifalarga havolalar va boshqa tuzilma ma'lumotlarini saqlaydi. Sahifa hajmi (pagesize) ikkala holatda ham 8192: BLCKSZ butun klaster uchun bitta."
   - q: "185 qator birinchi sahifani to'ldirdi: pd_upper - pd_lower = 28. 186-qator uchun 40 baytlik tuple va 4 baytlik line pointer kerak. Nima bo'ladi?"
     options:
-      - "Tuple ikkiga bo'linib, 28 bayti birinchi sahifaga, qolgani ikkinchisiga yoziladi"
-      - "Birinchi sahifadagi eng eski tuple siqib chiqariladi"
-      - "INSERT 'page is full' xatosi bilan tugaydi"
-      - "Tuple butunligicha boshqa sahifaga yoziladi: bo'sh joyi yetarli sahifa topiladi (12-darsda free space map) yoki fayl bir sahifaga uzaytiriladi"
+      - "Tuple ikkiga bo'linadi: 28 bayti birinchi sahifaga, qolgan qismi ikkinchisiga yoziladi"
+      - "Birinchi sahifadagi eng eski tuple boshqa sahifaga surilib, yangi qatorga joy ochadi"
+      - "INSERT 'page is full' xatosi bilan tugaydi: avval VACUUM qilib joy bo'shatish kerak"
+      - "Tuple bo'linmaydi: butunligicha boshqa sahifaga yoziladi yoki fayl bir sahifa uzayadi"
     answer: 3
     explain: "Tuple hech qachon sahifalar orasida bo'linmaydi (katta qiymatlar uchun TOAST bor, 11-darsda). Yetarli joy yo'q bo'lsa PostgreSQL boshqa sahifa qidiradi yoki faylni uzaytiradi, laboratoriyada ham 186-qator ikkinchi sahifani yaratadi. Eski tuple'larni ko'chirib chiqarish yoki xato berish mexanizmi yo'q."
 task:

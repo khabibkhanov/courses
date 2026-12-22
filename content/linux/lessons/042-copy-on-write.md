@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Redis jarayoni 20 GB xotira ishlatadi. `BGSAVE` (fork) paytida so'rovlar bir necha o'nlab millisekundga to'xtaydi, lekin bola jarayon hali hech narsa yozmagan va RAM ham o'smagan. Nega fork baribir sekin?"
     options:
-      - "Kernel 20 GB ni bolaga nusxalaydi, shuning uchun hali RAM o'sishi ko'rinmaydi"
-      - "Fork ma'lumot sahifalarini emas, ularning page table'larini (va VMA'larni) nusxalaydi: jadval hajmi xotira hajmiga proporsional (20 GB uchun o'nlab megabaytlar: 5 million PTE x 8 bayt), shuning uchun vaqt ham o'sadi"
-      - "Fork bola jarayonni diskka yozadi"
-      - "Fork faqat birinchi chaqiruvda sekin"
+      - "Kernel 20 GB ni bolaga ko'chiradi, RAM hisobi esa kechikib yangilanadi"
+      - "Page table'lar nusxalanadi, ular xotiraga proporsional"
+      - "Fork ota xotirasini avval diskka yozadi, bola uni o'sha yerdan o'qiydi"
+      - "Fork har bir sahifaga bittadan page fault chaqirib, keyin qaytadi"
     answer: 1
     explain: "COW sahifa nusxasini yozishgacha kechiktiradi, lekin tarjima jadvallarini nusxalash va har bir yozilishi mumkin bo'lgan sahifani yozishdan himoyalash fork vaqtida bajariladi. O'lchovda fork 2 GiB uchun 19 ms, 16 MiB uchun 0.2 ms oldi. RAM esa haqiqatan o'smaydi."
   - q: "Fork'dan keyin ota va bola bir xil 256 MiB sahifalarni ulashadi. Bola 128 MiB ga yozgach, bola `Pss` i 131240 dan 196783 kB ga o'sdi. Nega aynan shuncha?"
     options:
-      - "Kernel qolgan sahifalarni ham nusxalaydi"
-      - "Pss fork'dan keyin har doim ikki baravar o'sadi"
-      - "Bolaning yozilgan 128 MiB si shaxsiy nusxa bo'ldi (Pss = to'liq), yozilmagan 128 MiB esa hamon ota bilan ulashiladi (Pss = yarmi): 128 + 64 = 192 MiB atrofida"
-      - "Pss bolaning RSS'iga teng bo'lishi shart"
+      - "Kernel yozilmagan sahifalarni ham nusxalagan: 128 + 128 MiB ning 75% i"
+      - "Pss fork'dan keyingi yozuvda har doim 1.5 baravar qilib hisoblanadi"
+      - "Yozilgan 128 MiB to'liq, ulashilgan 128 MiB esa yarim qilib sanaladi"
+      - "Pss bolaning RSS'iga teng: RSS 128 dan 192 MiB ga o'sdi"
     answer: 2
     explain: "Pss ulashilgan sahifani ulashuvchilar soniga bo'ladi. Yozilgan 128 MiB endi faqat bolaniki (to'liq hisoblanadi), yozilmagan 128 MiB ikkala jarayon orasida (har biriga yarmi). Jami 196783 kB, 128 + 64 MiB ga yaqin. RSS esa o'zgarmadi (263420 kB atrofida), shuning uchun RSS COW'ni ko'rsatmaydi, Pss va Private_Dirty ko'rsatadi."
   - q: "Katta Node.js jarayoni (2 GiB RSS) `child_process.spawnSync('/bin/true')` ni chaqirganda 42 ms ketdi, kichik jarayonda esa 2.5 ms. `strace` da `clone(... SIGCHLD)` ko'rindi. Bu natijani nima tushuntiradi va nimani o'zgartirish mumkin?"
     options:
-      - "libuv fork-uslubidagi `clone` (CLONE_VM yo'q) ishlatadi: ota page table'lari nusxalanadi, narx RSS'ga proporsional. Yechim: bunday ishlarni kichik yordamchi jarayonga (yoki alohida spawn-service'ga) ko'chirish yoki RSS'ni kamaytirish"
-      - "`/bin/true` 2 GiB RSS bo'lgani uchun sekin ishga tushadi; yechimi yo'q"
-      - "Spawn faqat birinchi chaqiruvda sekin"
-      - "Kernel 2 GiB ni nusxalaydi, shuning uchun RAM ikki baravar oshadi"
+      - "`clone` page table nusxalaydi: spawn'ni kichik jarayonga bering"
+      - "`/bin/true` otaning 2 GiB RSS'ini meros olib yuklaydi: yechimi yo'q"
+      - "libuv har spawn'da binary'ni qayta keshlaydi: `/bin/true` ni oldin o'qing"
+      - "Kernel 2 GiB ma'lumotni nusxalaydi: swap qo'shilsa, spawn tezlashadi"
     answer: 0
     explain: "`CLONE_VM` bayrog'i yo'qligi address space nusxalanishini bildiradi (fork semantikasi), vfork/posix_spawn kabi ulashilmaydi. Narx exec'dan oldin ham, bola address space'i yo'q qilinganida ham RSS'ga bog'liq. RAM o'smaydi (COW), lekin vaqt o'sadi. Katta jarayondan tez-tez spawn qiladigan servislarda alohida kichik 'spawner' jarayoni ishlatiladi."
   - q: "`vfork()` dan keyin bola `y = 2` qildi va `_exit(0)` chaqirdi: otada `y` 2 bo'ldi. `fork()` da esa 1 qoldi. Nega bunday va vfork qachon xavfli?"
     options:
-      - "vfork xato qiladi, kernel xatosi"
-      - "Ota jarayon yozuvni yo'qotadi"
-      - "vfork faqat o'qish uchun nusxa beradi"
-      - "vfork bolaga ota address space'ining o'zini beradi (nusxasiz, otaning ish to'xtatilgan holda); bola faqat `exec` yoki `_exit` qilishi kerak, aks holda ota stack va ma'lumotini buzadi"
+      - "Bu kernel xatosi: `vfork` ham `fork` kabi alohida nusxa berishi shart edi"
+      - "`vfork` COW'ni teskari qiladi: yozuv otaga, o'qish esa bolaga nusxalanadi"
+      - "`vfork` bolaga faqat o'qish nusxasini beradi, yozsa `SIGSEGV` keladi"
+      - "Bola ota xotirasining o'zida ishlaydi: `exec` yoki `_exit` shart"
     answer: 3
     explain: "`vfork` ota va bolaning address space'i bitta; ota bola `exec` yoki `_exit` qilgunicha to'xtab turadi. Shuning uchun bola dasturi ota xotirasiga yozsa, ota buni ko'radi. Funksiyadan return qilish yoki boshqa funksiyalarni chaqirish ota stack'ini buzishi mumkin. Zamonaviy o'rnini `posix_spawn` yoki `clone(CLONE_VM|CLONE_VFORK)` bosadi."
   - q: "Konteynerda `vm.overcommit_memory = 2` va jarayon RAM'ning yarmidan ko'proq private yoziladigan xotira olgan. `fork()` `Cannot allocate memory` (ENOMEM) berdi, garchi bola deyarli hech narsa yozmasa ham. Sababi?"
     options:
-      - "Fork zaxira PID tugagani uchun"
-      - "COW fork'da ishlamaydi"
-      - "Kernel fork'da bola uchun ham commit hisobini oshiradi (private yoziladigan sahifalar yozilishi mumkin), jami `CommitLimit` dan oshsa rad etadi"
-      - "ENOMEM faqat swap yoqilmagan bo'lsa"
+      - "Bo'sh PID qolmagan: kernel buni ham `ENOMEM` sifatida qaytaradi"
+      - "Strict rejimda COW o'chadi va fork sahifalarni darhol nusxalaydi"
+      - "Fork'da bolaga ham commit sanaladi va `CommitLimit` dan oshib ketadi"
+      - "Bu rejimda swap yo'q bo'lsa, `fork()` har qanday hajmda rad etiladi"
     answer: 2
     explain: "COW sahifalarni nusxalamasa-da, bola yozishi mumkin, shuning uchun strict rejimda kernel bola uchun xotira va'da qiladi (Committed_AS fork'da hisobga olinadi, modelda ham shunday). Shu sababli Redis hujjatlari `vm.overcommit_memory=1` ni tavsiya qiladi (48-dars)."
   - q: "Ota jarayon fork qildi va bola hali ishlayapti. Ota `mmap(MAP_SHARED|MAP_ANONYMOUS)` hududga yozdi. Bola buni ko'radimi va copy-on-write ishtirok etadimi?"
     options:
-      - "Ko'rmaydi: COW har doim yozuvni ajratadi"
-      - "Ko'radi; shared mapping COW'ga tobe emas, ota va bola bir xil frame'larni xaritalaydi va ikkalasi yozuvlarni ko'radi"
-      - "Ko'rmaydi, chunki bola faqat o'qish nusxasini oladi"
-      - "Faqat `msync` dan keyin"
+      - "Ko'rmaydi: COW fork'dan keyingi har qanday yozuvni ajratadi"
+      - "Ko'radi: shared mapping COW'ga tobe emas, frame'lar umumiy"
+      - "Ko'rmaydi: bola fork paytidagi read-only snapshot'ni oladi"
+      - "Ota `msync` chaqirsagina ko'radi, COW esa o'sha paytda ishlaydi"
     answer: 1
     explain: "COW private mapping'lar uchun: fork'dan keyin ular yozishdan himoyalanadi. Shared mapping'lar esa haqiqatan ulashiladi, real o'lchovda bola yozgan `2` ni ota ham ko'rdi (41-dars). PostgreSQL buffer'lari va jarayonlararo shared memory shunga tayanadi."
 task:

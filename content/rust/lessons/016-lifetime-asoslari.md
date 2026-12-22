@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Lifetime annotatsiyasi (`'a`) haqida qaysi gap to'g'ri?"
     options:
-      - "Qiymatning haqiqiy yashash muddatini uzaytiradi"
-      - "Funksiya imzosida reference'lar orasidagi bog'lanishni e'lon qiladi, hech bir qiymatning yashash muddatini o'zgartirmaydi"
-      - "Run-time'da reference'ning yaroqliligini tekshiradi"
-      - "Faqat `'static` reference'lar uchun kerak"
+      - "U qiymatning haqiqiy yashash muddatini imzoda yozilgan lifetime'gacha uzaytiradi"
+      - "U reference'lar orasidagi bog'lanishni e'lon qiladi, yashash muddatini o'zgartirmaydi"
+      - "U run-time'da reference hali yaroqli ekanini tekshiradigan qo'shimcha kod qo'shadi"
+      - "U faqat `'static` ma'lumotga qaraydigan reference'lar uchun yoziladigan belgi"
     answer: 1
     explain: "Annotatsiya borrow checker uchun shartnoma: 'natija shu kirish reference'lari yashaguncha yaroqli'. Qiymatlar o'zlari scope'lari tugaganda drop bo'ladi, annotatsiya buni o'zgartirmaydi. Tekshiruv compile vaqtida, run-time xarajati yo'q."
   - q: |
@@ -29,10 +29,10 @@ quiz:
       }
       ```
     options:
-      - "Ikkita reference parametrini bitta funksiyada ishlatib bo'lmaydi"
-      - "Qaytarish tipida `&str` yozib bo'lmaydi"
-      - "Compiler qaytayotgan reference `a`dan yoki `b`dan olinganini bilolmaydi, chunki imzoda bog'lanish yo'q; `<'a>` va `&'a str` qo'shish kerak"
-      - "`len()` reference qaytaradi"
+      - "Bitta funksiya ikki `&str` parametr olib, ulardan birini qaytarishi mumkin emas"
+      - "Qaytarish tipida `&str` yozib bo'lmaydi: natija doim egalik bilan qaytariladi"
+      - "Natija `a`dan yoki `b`dan kelishi imzoda bog'lanmagan: `<'a>` va `&'a str` kerak"
+      - "`a.len()` va `b.len()` reference'larni ko'chiradi va `a`, `b` yaroqsiz bo'lib qoladi"
     answer: 2
     explain: "Elision qoidalari (17-dars) bir nechta kirish reference'i bo'lganda chiqish lifetime'ini tanlay olmaydi. Xabar: `signature does not say whether it is borrowed from `a` or `b``. Yechim: `fn uzunroq<'a>(a: &'a str, b: &'a str) -> &'a str`."
   - q: |
@@ -47,18 +47,18 @@ quiz:
       println!("{r}");
       ```
     options:
-      - "`tezlik` ichki blok oxirida drop bo'ladi, `r` esa undan keyin ham ishlatiladi: reference o'zi qaragan qiymatdan uzoq yashamoqchi"
-      - "`r` initsializatsiya qilinmagan"
-      - "`80` literal'iga reference olib bo'lmaydi"
-      - "`println!` reference qabul qilmaydi"
+      - "`tezlik` blok oxirida drop bo'ladi, `r` keyin ham ishlatiladi"
+      - "`r` e'lon paytida initsializatsiya qilinmagan, Rust buni taqiqlaydi"
+      - "`tezlik` `mut` emas, shuning uchun uning reference'ini `r`ga berib bo'lmaydi"
+      - "println! reference'ni qabul qilmaydi, unga `*r` qiymatining o'zi kerak"
     answer: 0
     explain: "Bu klassik dangling reference. Xabar `borrowed value does not live long enough` va ``tezlik` dropped here while still borrowed`. Rust'da qiymatning scope'i uning yashash muddati: reference undan oshib ketsa, compiler to'xtatadi. C/C++'da bu kod kompilyatsiya bo'lib, UB beradi."
   - q: "`fn yangi() -> &str { let s = String::from(\"x\"); &s }` ni tuzatishning to'g'ri yo'li qaysi?"
     options:
-      - "`-> &'static str` yozish"
-      - "`unsafe` bloki ichida qaytarish"
-      - "Funksiya ichida `s`ni `Box::leak` qilish har doim to'g'ri"
-      - "`String` qaytarish: funksiya yangi qiymat yaratadi, shuning uchun egalikni chaqiruvchiga berish kerak"
+      - "Imzoni `-> &'static str` qilib, `s` ga reference qaytarishda davom etish"
+      - "`&s` ni `unsafe` bloki ichida qaytarib, tekshiruvni o'chirib qo'yish"
+      - "`s`ni har chaqiruvda `Box::leak` qilib, `'static` reference qaytarish"
+      - "`String` qaytarib, yangi yaratilgan qiymat egaligini chaqiruvchiga berish"
     answer: 3
     explain: "Reference hech narsaga qaramaydi: `s` funksiya oxirida drop bo'ladi. Natija yangi yaratilgan qiymat bo'lsa, uni qaytarish kerak (egalik bilan). `'static` yozish compiler'ni aldamaydi: baribir xato bo'ladi (E0515). Compiler `help` da aynan `String` qaytarishni taklif qiladi."
   - q: |
@@ -68,18 +68,18 @@ quiz:
       fn nom_olish<'a>(nom: &'a str, _izoh: &str) -> &'a str { nom }
       ```
     options:
-      - "`_izoh` ishlatilmagani uchun compiler uni e'tiborsiz qoldiradi"
-      - "Natija lifetime'i faqat `nom` bilan bog'langan; `_izoh` boshqa (anonim) lifetime'ga ega, shuning uchun natija `_izoh` dan uzoq yashashi mumkin"
-      - "Compiler `'a` ni avtomatik uzaytiradi"
-      - "`&str` ikkinchi parametrda majburiy emas"
+      - "`_izoh` tanada ishlatilmagani uchun kompilyator uning lifetime'ini tekshirmaydi"
+      - "Natija faqat `nom` lifetime'iga bog'langan, `_izoh`niki unga aloqasiz"
+      - "Kompilyator `'a` ni kerakli joygacha avtomatik uzaytirib, `_izoh`ni tirik saqlaydi"
+      - "`_` bilan boshlangan parametr qarz olmaydi: u funksiyaga nusxa bo'lib o'tadi"
     answer: 1
     explain: "Annotatsiya aynan bog'lanishni belgilaydi. Bitta `'a` ikki parametrga qo'yilsa, natija ikkalasining kesishmasi (qisqasi) bilan cheklanadi. Faqat `nom` ga qo'yilsa, natija faqat `nom`ga bog'liq va `_izoh` ichki blokda drop bo'lsa ham natija yaroqli qoladi."
   - q: "Funksiya `fn f<'a, 'b>(a: &'a str, b: &'b str) -> &'a str` ichida `return b;` yozdingiz. Compiler nima der?"
     options:
-      - "Hech narsa: ikkala reference ham `&str`"
-      - "E0106: lifetime ko'rsatilmagan"
-      - "E0597: `b` dropped"
-      - "`lifetime may not live long enough`: imzo `'a` qaytarishni va'da qilgan, `b` esa `'b` lifetime'iga ega; faqat `'b: 'a` bo'lsa ruxsat"
+      - "Hech narsa demaydi: ikkala reference ham `&str`, tiplar bir xil"
+      - "E0106: `b` qaytarilayotgani uchun lifetime ko'rsatilmagan hisoblanadi"
+      - "E0597: `b` funksiya oxirida drop bo'ladi va reference osilib qoladi"
+      - "`lifetime may not live long enough`: `'b: 'a` ekani noma'lum"
     answer: 3
     explain: "Funksiya tanasi imzoga qarshi tekshiriladi. Imzo `'a` ni va'da qiladi, `b` esa kamida `'a` qadar yashashi noma'lum. Xabar `help` sifatida `'b: 'a` bound'ini taklif qiladi (18-dars), lekin ko'pincha yechim imzoni to'g'rilash yoki boshqa reference qaytarish."
 task:

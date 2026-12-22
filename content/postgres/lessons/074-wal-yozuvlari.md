@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega full page image faqat sahifaning checkpoint'dan keyingi BIRINCHI o'zgarishida yoziladi, har o'zgarishda emas?"
     options:
-      - "Chunki sahifani faqat bir marta o'zgartirish mumkin"
-      - "Chunki keyingi o'zgarishlar WAL'ga umuman yozilmaydi"
-      - "Chunki checkpoint sahifani diskka yozgan: shu paytdan boshlab crash recovery shu checkpoint'dan boshlanadi, sahifaning ilk o'zgarishi uning to'liq nusxasini beradi, keyingi o'zgarishlar shu nusxa ustiga qo'llanadigan kichik yozuvlar bo'ladi"
-      - "Chunki full_page_writes faqat birinchi UPDATE'ga ta'sir qiladi, INSERT'ga emas"
+      - "Chunki sahifani ikki checkpoint orasida bir martadan ortiq o'zgartirib bo'lmaydi"
+      - "Chunki keyingi o'zgarishlar WAL'ga yozilmaydi, ular faqat shared buffers'da turadi"
+      - "Chunki recovery checkpoint'dan boshlab shu nusxa ustiga keyingi yozuvlarni qo'llaydi"
+      - "Chunki full_page_writes birinchi UPDATE'ga ta'sir qiladi, qolgan buyruqlarga emas"
     answer: 2
     explain: "REDO oxirgi checkpoint'ning redo pozitsiyasidan boshlanadi. Sahifa shu pozitsiyadan keyin o'zgargan bo'lsa, logda uning birinchi yozuvi to'liq nusxa, keyingilari delta. Recovery nusxani tiklab, ustiga deltalarni qo'llaydi, shuning uchun diskdagi yarim yozilgan sahifa ahamiyatsiz. Keyingi o'zgarishlar WAL'ga baribir yoziladi (delta ko'rinishida), sahifani ko'p marta o'zgartirish mumkin."
   - q: "pg_get_wal_records_info natijasida HOT_UPDATE yozuvi: record_length = 6413, fpi_length = 6348. Shu sahifadagi keyingi HOT_UPDATE yozuvi record_length = 75. Bu nimani bildiradi?"
     options:
-      - "Birinchi yozuv checkpoint'dan keyin sahifaning birinchi o'zgarishi bo'lgani uchun butun sahifa nusxasini (hole siz) olib yurgan; ikkinchisi faqat o'zgarish tavsifi"
-      - "Ikkinchi UPDATE xato bilan yozilmagan"
-      - "Birinchi UPDATE ikkinchisidan 85 baravar ko'p qatorni o'zgartirgan"
-      - "6348 bayt - bu UPDATE'ning main data qismi, uning hajmi qator uzunligiga teng"
+      - "Birinchisi sahifa nusxasini (FPI) olib yurgan, ikkinchisi faqat delta"
+      - "Ikkinchi UPDATE to'liq yozilmagan: 75 bayt uzilib qolgan yozuv belgisidir"
+      - "Birinchi UPDATE ikkinchisiga qaraganda taxminan 85 baravar ko'p qatorni o'zgartirgan"
+      - "6348 bayt UPDATE'ning main data qismi, ya'ni yangi qatorning o'z uzunligi"
     answer: 0
     explain: "fpi_length record_length ning ichida: 6413 - 6348 = 65 bayt yozuvning o'ziga (sarlavha, delta), qolgani sahifa nusxasi. Ikkinchi yozuv 75 bayt, chunki shu sahifaning nusxasi checkpoint'dan keyin allaqachon logda bor. Ikkala UPDATE bir qatorni o'zgartirgan, farq faqat FPI'da."
   - q: "Production'da WAL hajmi har checkpoint'dan keyin keskin oshib, so'ng pasayadi. Qaysi o'zgarish bu 'arra'ni eng ko'p yumshatadi, ma'lumot xavfsizligini buzmasdan?"
     options:
-      - "full_page_writes = off"
-      - "fsync = off"
-      - "wal_buffers ni 1 GB qilish"
-      - "checkpoint oralig'ini ko'paytirish (checkpoint_timeout, max_wal_size) va/yoki wal_compression yoqish"
+      - "full_page_writes = off qilish: sahifa nusxalari yozilmaydi, xavfsizlik saqlanadi"
+      - "fsync = off qilish: WAL diskka majburlanmaydi va hajmi ham kamayadi"
+      - "wal_buffers ni 1 GB qilish: buffer kattalashsa, FPI soni ham kamayadi"
+      - "Checkpoint'larni siyraklashtirish va/yoki wal_compression'ni yoqib qo'yish"
     answer: 3
     explain: "Har checkpoint'dan keyin barcha sahifa 'toza' hisoblanadi va qayta o'zgarganda yana FPI yoziladi. Checkpoint'lar kamroq bo'lsa, FPI kamroq. wal_compression FPI'ni siqadi (CPU narxida). full_page_writes = off va fsync = off ikkalasi ham hajmni va vaqtni kamaytiradi, lekin xavfsizlikni buzadi (OS crash'da tiklab bo'lmaydigan buzilish xavfi). wal_buffers FPI soniga ta'sir qilmaydi."
   - q: "Laboratoriyada bo'sh jadvalda checkpoint'dan keyin katalog sahifalari uchun XLOG/FPI_FOR_HINT yozuvlari paydo bo'ldi, hech kim UPDATE qilmagan. Bu nima?"
     options:
-      - "Server buzilgan sahifalarni tuzatmoqda"
-      - "Data checksums yoqilgan klasterda hint bit o'zgarishi ham WAL'ga yoziladi: checkpoint'dan keyin sahifa hint bit bilan o'zgarsa, uning to'liq nusxasi FPI_FOR_HINT sifatida logga tushadi"
-      - "WAL writer kutayotgan yozuvlarni qayta yozmoqda"
-      - "Bu faqat standby serverda bo'ladi"
+      - "Server buzilgan katalog sahifalarini topib, to'liq nusxadan tuzatmoqda"
+      - "Checksum yoqilganda hint bit o'zgarishi ham WAL'ga FPI bo'lib yoziladi"
+      - "WAL writer oldin flush qilinmagan yozuvlarni ikkinchi marta yozmoqda"
+      - "Bu standby uchun yozuv: u faqat replikatsiya sozlanganda paydo bo'ladi"
     answer: 1
     explain: "Hint bit o'zgarishi odatda WAL talab qilmaydi, lekin checksum yoqilgan bo'lsa sahifani yarim yozilgan holatda qoldirish checksum xatosiga olib keladi, shuning uchun hujjatga ko'ra bunday o'zgarish doim WAL'ga yoziladi (wal_log_hints sozlamasi shunda e'tiborga olinmaydi). Natija: oddiy SELECT ham checkpoint'dan keyin WAL yozishi mumkin."
   - q: "wal_compression = on va PostgreSQL 19 haqida qaysi gap to'g'ri?"
     options:
-      - "U butun WAL'ni, barcha yozuvlarni siqadi, WAL hajmi har doim yarmiga tushadi"
-      - "U data fayllardagi sahifalarni siqadi"
-      - "U faqat full page image'larni siqadi; 19 da 'on' mavjud usullardan eng yaxshisini (zstd, lz4, pglz tartibida) tanlaydi, avval doim pglz bo'lgan"
-      - "U faqat standby serverda ishlaydi"
+      - "U butun WAL'ni, hamma yozuvlarni siqadi va WAL hajmini doim ikki baravar kamaytiradi"
+      - "U data fayllardagi sahifalarni siqadi, WAL yozuvlari esa siqilmay qoladi"
+      - "U FPI'larni siqadi; 19 da 'on' qiymati mavjud eng yaxshi usulni tanlaydi"
+      - "U WAL'ni standby'ga yuborishda siqadi, primary diskidagi hajm o'zgarmaydi"
     answer: 2
     explain: "Hujjat: parametr full page image'larni siqadi, qayta tiklashda ochiladi, xavfni oshirmaydi, lekin yozishda va replayda CPU sarflaydi. Release notes: 19 da 'on' eng yaxshi usulni tanlaydi (avval har doim pglz edi). Oddiy yozuvlar (delta) siqilmaydi; data fayllar ham o'zgarmaydi."
   - q: "pg_get_wal_records_info('0/1000028', 'FFFFFFFF/FFFFFFFF') chaqirilsa nima ma'noda?"
     options:
-      - "Boshlang'ich LSN'dan serverning joriy WAL oxirigacha bo'lgan hamma yozuvni qaytaradi: maksimal pg_lsn qiymati 'oxirigacha' degani"
+      - "Start LSN'dan joriy WAL oxirigacha bo'lgan hamma yozuvlarni qaytaradi"
       - "Xato beradi: end_lsn serverning joriy LSN'idan katta bo'lishi mumkin emas"
-      - "Faqat bitta yozuvni qaytaradi"
-      - "Faqat COMMIT yozuvlarini qaytaradi"
+      - "Start LSN'dagi bitta yozuvni qaytaradi: maksimal qiymat 'chegarasiz' emas"
+      - "Kelajakdagi yozuvlarni kutib turadi va ular paydo bo'lishi bilan qaytaradi"
     answer: 0
     explain: "Hujjatga ko'ra funksiyalar kelajakdagi end_lsn ni xatosiz qabul qiladi, FFFFFFFF/FFFFFFFF esa maksimal pg_lsn va joriy LSN bilan bir xil. Ammo start_lsn mavjud bo'lmagan yoki joriy LSN'dan keyingi pozitsiya bo'lsa, funksiya xato beradi (laboratoriyada 'WAL start LSN must be less than current LSN')."
 task:

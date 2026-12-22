@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "CI `ingest-api:v1.4` ni push qildi. Ertasi kuni kimdir shu tag'ga boshqa build'ni push qildi. Production'dagi Deployment `image: registry.example.com/ingest-api:v1.4` deb yozilgan, `imagePullPolicy: Always`. Yangi pod qaysi image'ni oladi?"
     options:
-      - "Eski image'ni: tag birinchi push bilan qotib qoladi"
-      - "Yangi image'ni: tag registry'dagi o'zgaruvchan ko'rsatkich, push uni yangi manifest digest'iga ko'chiradi"
-      - "Push xato bilan tugaydi, chunki registry mavjud tag'ni qayta yozishga ruxsat bermaydi"
-      - "Ikkala image ham olinadi, chunki tag bir nechta digest'ga ega bo'la oladi"
+      - "Eski image'ni: tag birinchi push qilgan manifest digest'iga qotib qoladi"
+      - "Yangi image'ni: tag o'zgaruvchan ko'rsatkich, push uni yangi digest'ga ko'chirgan"
+      - "Hech birini: registry mavjud tag'ga ikkinchi push'ni xato bilan rad etgan bo'ladi"
+      - "Node keshidagisini: `Always` rejimida ham bir xil tag registry'dan so'ralmaydi"
     answer: 1
     explain: "OCI spetsifikatsiyasida tag oddiy ko'rsatkich: PUT /manifests/v1.4 uni yangi digest'ga o'tkazadi (alohida sozlangan immutable-tag registry'lar bundan mustasno). Eski manifest digest bo'yicha hali olinadi. Aniq image kerak bo'lsa digest bilan pin qiling: ingest-api@sha256:..."
   - q: "Ikkinchi push'da `ingest-api:v2` ning faqat oxirgi layer'i o'zgargan. Registry log'ida nima ko'rinadi?"
     options:
-      - "Hamma layer'lar uchun POST + PUT, chunki registry eski tag'dagi layer'larni bilmaydi"
-      - "Faqat manifest PUT qilinadi, layer'lar umuman tekshirilmaydi"
-      - "Har layer uchun HEAD; mavjudlari 200 qaytaradi va o'tkazib yuboriladi, yangisi POST + PUT bilan yuklanadi, oxirida manifest PUT"
-      - "Registry diff hisoblaydi va layer'ning faqat o'zgargan baytlarini oladi"
+      - "Har bir layer uchun POST + PUT: registry eski tag'dagi layer'larni yangi tag'ga bog'lamaydi"
+      - "Manifest PUT qilinadi, layer'lar esa klient keshiga ishonib, umuman tekshirilmaydi"
+      - "Har layer uchun HEAD, faqat yangi layer POST + PUT bilan yuklanadi, oxirida manifest PUT"
+      - "Oxirgi layer'ning o'zgargan baytlari PATCH bilan yuboriladi, registry diff'ni qo'llaydi"
     answer: 2
     explain: "Blob'lar digest bo'yicha manzillanadi, shuning uchun HEAD /blobs/<digest> 200 qaytarsa yuklash kerak emas. Baytlar bo'yicha diff yo'q: layer butunligicha yuklanadi yoki umuman yuklanmaydi."
   - q: "Mac (arm64) da build qilingan image serverda (amd64) `exec format error` bilan yiqildi. Registry'da shu tag uchun nima bo'lgan?"
     options:
-      - "Registry image'ni avtomatik ravishda amd64 ga o'giradi"
-      - "amd64 va arm64 layer'lari bir xil bo'ladi, xatoni runc beradi"
-      - "Docker pull har doim birinchi platformani oladi, shuning uchun bu docker xatosi"
-      - "Tag faqat arm64 manifest'iga ko'rsatgan; amd64 uchun manifest push qilinmagan va index (manifest list) ham yo'q"
+      - "Registry image'ni pull paytida amd64 ga o'girgan, lekin o'girish xato chiqqan"
+      - "arm64 va amd64 layer'lari bir xil, xato esa serverdagi runc versiyasining eskirganidan"
+      - "Index'da ikkala platforma bor, lekin `docker pull` ro'yxatdagi birinchisini olgan"
+      - "Tag arm64 manifest'iga ko'rsatgan, amd64 varianti push qilinmagan"
     answer: 3
     explain: "Platformaga xos binar layer ichida. Tag bitta manifest'ga yoki index'ga ko'rsatadi; index bo'lsa pull platformaga mos manifest'ni tanlaydi (24-darsda buildx bilan yig'iladi). Index'siz push qilingan arm64 image amd64 serverda ishlamaydi."
   - q: "`docker pull node:22-alpine` va `docker pull team/worker` qaysi registry'ga murojaat qiladi?"
     options:
-      - "Ikkalasi ham docker.io (Docker Hub): `node` library/node ga, `team/worker` team/worker ga aylanadi"
-      - "node:22-alpine docker.io ga, team/worker esa `team` nomli host'ga"
-      - "Ikkalasi ham lokal image store'ga, registry faqat `docker push` da ishlatiladi"
-      - "Birinchisi docker.io ga, ikkinchisi xato beradi, chunki domen ko'rsatilmagan"
+      - "Ikkalasi ham docker.io'ga: `library/node` va `team/worker`"
+      - "Birinchisi docker.io'ga, ikkinchisi `team` nomli registry host'iga"
+      - "Ikkalasi ham lokal image store'ga, registry `docker push`da ishlatiladi"
+      - "Birinchisi docker.io'ga, ikkinchisi domen ko'rsatilmagani uchun xato"
     answer: 0
     explain: "Reference qoidasi: birinchi komponent domen deb olinishi uchun unda '.' yoki ':' bo'lishi, 'localhost' yoki bosh harf bo'lishi kerak. `team` bunday emas, shuning uchun docker.io/team/worker. Bitta komponentli nom library/ oladi."
   - q: "Jamoa registry'dagi eski tag'larni o'chirdi (`DELETE /manifests/<digest>`), lekin diskdagi joy bo'shamadi. Sabab nima?"
     options:
-      - "DELETE faqat metama'lumotni olib tashlaydi; blob'lar garbage collection ishga tushguncha diskda qoladi (boshqa manifest ularni ishlatayotgan bo'lishi ham mumkin)"
-      - "Registry o'chirishni qo'llab-quvvatlamaydi, 202 javobi yolg'on"
-      - "Disk joyi faqat registry qayta ishga tushganda bo'shaydi"
-      - "O'chirilgan manifest keyingi pull'da avtomatik qayta tiklanadi"
+      - "DELETE manifest'ni olib tashlaydi, blob'lar esa garbage collection ishlaguncha diskda qoladi"
+      - "Registry o'chirishni bajarmaydi: 202 javobi so'rov qabul qilinmay, bekor qilinganini bildiradi"
+      - "Blob'lar o'chgan, lekin disk joyi registry jarayoni qayta ishga tushirilganda bo'shaydi"
+      - "O'chirilgan manifest'lar blob'lar borligi uchun keyingi pull'da avtomatik qayta tiklanadi"
     answer: 0
     explain: "Manifest va blob alohida saqlanadi. Blob bir nechta image va repo orasida umumiy bo'lishi mumkin, shuning uchun uni mark-and-sweep GC o'chiradi: hech bir manifest ko'rsatmayotgan blob'lar ketadi. Joyni bo'shatish uchun GC yoki registry'ning retention siyosati kerak."
   - q: "`docker buildx imagetools inspect alpine:3.22` ro'yxatida 16 ta manifest bor, ulardan 8 tasi `unknown/unknown` platformada. Bu nima?"
     options:
-      - "Noma'lum arxitekturadagi buzilgan image'lar"
-      - "Eski Docker versiyasi uchun fallback image'lar"
-      - "Har platforma manifest'iga bog'langan attestation manifest'lari (provenance, SBOM): pull ularni tanlamaydi"
-      - "Registry mirror qo'shgan kesh yozuvlari"
+      - "Yig'ish paytida buzilib qolgan noma'lum arxitektura image'lari"
+      - "Eski Docker versiyalari platformani tanimasa oladigan fallback image'lar"
+      - "Attestation (provenance, SBOM) manifest'lari, pull ularni tanlamaydi"
+      - "Registry mirror tez-tez so'raladigan layer'lar uchun qo'shgan kesh yozuvlari"
     answer: 2
     explain: "BuildKit attestation'larni image index'ning alohida yozuvi sifatida saqlaydi (annotation: vnd.docker.reference.type=attestation-manifest). Platforma 'unknown/unknown' bo'lgani uchun pull ularni hech qachon runtime image sifatida tanlamaydi."
 task:

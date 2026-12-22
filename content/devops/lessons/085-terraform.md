@@ -18,34 +18,34 @@ sources:
 quiz:
   - q: "Yangi muhandis repository'ni klon qildi va `terraform plan` ishga tushirdi: provider plugin'lari o'rnatilmagani haqida xato chiqdi. Birinchi qadam nima bo'lishi kerak?"
     options:
-      - "`terraform apply -auto-approve`, apply provider'ni o'zi tortadi"
-      - "`terraform init`: u `required_providers` dagi provider'larni yuklab oladi, backend va modullarni tayyorlaydi"
-      - "`terraform validate`, u provider'larni o'rnatadi"
-      - "Provider'ni qo'lda kompilyatsiya qilish"
+      - "`terraform apply -auto-approve`: apply yetishmayotgan provider'ni o'zi tortadi"
+      - "`terraform init`: u provider'larni yuklab oladi, backend va modullarni tayyorlaydi"
+      - "`terraform validate`: u konfiguratsiyani tekshirib, provider'larni o'rnatadi"
+      - "Provider manba kodini yuklab, `.terraform` ichiga qo'lda kompilyatsiya qilish"
     answer: 1
     explain: "Provider alohida bajariladigan fayl, Terraform Core unga gRPC orqali murojaat qiladi. `init` uni registry'dan (default `registry.terraform.io`) yuklab, `.terraform/providers` ga qo'yadi va versiya hamda checksum'ni `.terraform.lock.hcl` ga yozadi. `validate` va `plan` o'zi yuklamaydi."
   - q: "`aws_subnet.private` ichida `vpc_id = aws_vpc.main.id` yozilgan. Terraform bu qatordan nimani tushunadi?"
     options:
-      - "Hech narsa, `depends_on` yozilmasa tartib alifbo bo'yicha"
-      - "Faqat qiymatni nusxalaydi, tartibga ta'sir qilmaydi"
-      - "VPC'ni har safar qayta yaratish kerakligini"
-      - "Subnet VPC'ga bog'liq: VPC birinchi yaratiladi, `id` yaratilgandan keyin ma'lum bo'ladi (plan'da `known after apply`)"
+      - "Tartib haqida hech narsa: `depends_on` yozilmasa, resurslar alifbo bo'yicha ketadi"
+      - "Qiymat matn sifatida nusxalanadi, resurslarni yaratish tartibiga esa ta'sir qilmaydi"
+      - "Subnet har o'zgarganda VPC'ni ham qayta yaratish kerakligi haqidagi ko'rsatma"
+      - "Subnet VPC'ga bog'liq: VPC avval yaratiladi, `id` esa shundan keyin ma'lum bo'ladi"
     answer: 3
     explain: "Havola ifodasi implicit dependency yaratadi: graf'da subnet VPC'ga bog'lanadi. `id` computed atribut, uni provider yaratgandan keyin qaytaradi, shuning uchun plan'da `(known after apply)` ko'rinadi. Alifbo tartibi hech qachon bajarish tartibini belgilamaydi."
   - q: "`data \"aws_availability_zones\" \"all\" {}` bloki plan'da `Reading...`, `Read complete` deb chiqdi. `terraform destroy` bu blok bilan nima qiladi?"
     options:
-      - "Hech narsa o'chirmaydi: data source faqat o'qiydi, yaratmaydi; state'dan olib tashlanadi xolos"
-      - "Availability zone'larni o'chiradi"
-      - "Xato beradi, data source'ni destroy qilib bo'lmaydi"
-      - "Ularni qayta yaratadi"
+      - "Hech narsa o'chirmaydi: data source o'qiydi, state'dan olib tashlanadi"
+      - "Shu blok o'qigan availability zone'larni hisobingizdan o'chirishga urinadi"
+      - "Xato beradi: data source bloki bor konfiguratsiyani destroy qilib bo'lmaydi"
+      - "Zone ro'yxatini destroy'dan keyin qayta yaratib, state'da saqlab qoladi"
     answer: 0
     explain: "Data source mavjud ma'lumotni o'qiydi (zone ro'yxati, AMI ID, boshqa state'ning output'i). U bulutda hech narsa yaratmaydi va o'chirmaydi. Plan'ning o'qish bosqichida, ba'zan bog'liq qiymatlar noma'lum bo'lsa apply paytida bajariladi."
   - q: "CI'da `terraform plan -out=tfplan`, odam tasdiqlagach `terraform apply tfplan` ishlaydi. Bu oddiy `terraform apply` dan nimasi yaxshi?"
     options:
-      - "Tezroq ishlaydi, chunki refresh qilinmaydi"
-      - "Provider'larni qayta yuklamaydi"
-      - "Odam ko'rib tasdiqlagan aynan o'sha harakatlar bajariladi; state tasdiqdan keyin o'zgargan bo'lsa apply \"stale plan\" xatosi bilan to'xtaydi"
-      - "Qulf (lock) olinmaydi, shuning uchun parallel ishlay oladi"
+      - "Tezroq ishlaydi, chunki saqlangan plan refresh va provider chaqiruvisiz bajariladi"
+      - "Provider'larni qayta yuklamaydi, chunki ular tfplan fayli ichiga qo'shib qo'yiladi"
+      - "Tasdiqlangan harakatlar bajariladi, state o'zgargan bo'lsa apply to'xtab qoladi"
+      - "State qulfi olinmaydi, shuning uchun bir nechta apply parallel ishlashi mumkin"
     answer: 2
     explain: "Oddiy `apply` ichkarida yangi plan hisoblaydi va ko'rgan rejangizdan farq qilishi mumkin. Saqlangan plan ko'rib chiqilgan reja bilan bajariladigan reja bir xilligini kafolatlaydi (92-darsda plan review). Qulf olinadi, tezlik asosiy sabab emas."
   - q: "`cidrsubnet(\"10.0.0.0/16\", 4, 3)` nima qaytaradi?"
@@ -58,10 +58,10 @@ quiz:
     explain: "`newbits` = 4: prefiks 16 dan 20 gacha cho'ziladi. `netnum` = 3: to'rtinchi (0 dan boshlab 3-) /20 blok. Har /20 blok 2^(32-20) = 4096 manzil: 3 x 4096 = 12288 = 48 x 256, shuning uchun uchinchi oktetda 48. Real `terraform console` da shu natija chiqdi."
   - q: "Nega `terraform validate` ishlatilgan konfiguratsiyada `queue = terraform_data.nope.id` qatori xato beradi, lekin hech qanday bulutga murojaat qilmaydi?"
     options:
-      - "Validate bulutga ulanib resurs bor-yo'qligini tekshiradi"
-      - "Validate faqat konfiguratsiyaning ichki mosligini tekshiradi: sintaksis, sxema va havolalar (undeclared resource); bulut yoki state kerak emas"
-      - "Validate state faylini o'qib xato topadi"
-      - "Xatoni `fmt` topadi, validate emas"
+      - "Validate bulutga ulanmasdan, lokal keshdagi resurslar ro'yxatidan `nope`ni qidiradi"
+      - "Validate ichki moslikni tekshiradi: e'lonsiz resursga havola topiladi"
+      - "Validate state faylini o'qib, `nope` hali yaratilmaganini ko'rib xato beradi"
+      - "Bu xatoni aslida `fmt` topadi, validate esa uning natijasini chop etadi xolos"
     answer: 1
     explain: "`validate` oflayn: HCL tuzilishi, provider sxemasi bo'yicha atribut nomlari va turlari, havolalar to'g'riligi. Haqiqiy dunyo bilan solishtirish `plan` ning ishi. Shuning uchun validate CI'ning birinchi tez qadami bo'ladi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Dockerfile oxirida `CMD ./telemetry-ingest` (shell shakli) yozilgan. `docker stop` bergan SIGTERM servisga yetib kelmay, 10 soniyadan keyin SIGKILL bilan o'ldiryapti. Eng ehtimoliy sabab va tuzatish?"
     options:
-      - "tokio SIGTERM'ni qo'llab-quvvatlamaydi, faqat Ctrl+C"
-      - "Docker SIGTERM yubormaydi, faqat SIGKILL"
-      - "Shell shakli binary'ni `/bin/sh -c` ostida ishga tushiradi: shell PID 1 bo'lib qoladi va signalni o'tkazmaydi. `ENTRYPOINT [\"/usr/local/bin/telemetry-ingest\"]` (exec shakli) binary'ni PID 1 qiladi"
-      - "`--release` bo'lmagani uchun"
+      - "tokio Linux'da faqat Ctrl+C (SIGINT) ni eshita oladi, SIGTERM handler'i yo'q"
+      - "`docker stop` shell shaklida SIGTERM yubormaydi, kutib turib SIGKILL beradi"
+      - "Shell PID 1 bo'lib signalni o'tkazmaydi: exec shaklidagi `ENTRYPOINT` kerak"
+      - "Binary `--release` siz build qilingani uchun signalni 10 soniyada qayta ishlamaydi"
     answer: 2
-    explain: "Exec shaklida binary to'g'ridan-to'g'ri PID 1 bo'ladi va signalni oladi. Shell shaklida signalni shell oladi, u esa bola jarayonga uzatmaydi. Servis tomonida ham `tokio::signal::unix::signal(SignalKind::terminate())` handler'i bo'lishi kerak (90-dars namunasida bor): PID 1 uchun handler'siz signal'ning default harakati bajarilmaydi."
+    explain: "Shell shakli binary'ni `/bin/sh -c` ostida ishga tushiradi: shell PID 1 bo'lib qoladi va signalni bola jarayonga uzatmaydi. `ENTRYPOINT [\"/usr/local/bin/telemetry-ingest\"]` (exec shakli) binary'ni PID 1 qiladi va u signalni oladi. Servis tomonida ham `tokio::signal::unix::signal(SignalKind::terminate())` handler'i bo'lishi kerak (90-dars namunasida bor): PID 1 uchun handler'siz signal'ning default harakati bajarilmaydi."
   - q: "`ldd target/release/telemetry-ingest` `libc.so.6`, `libm.so.6`, `libgcc_s.so.1` ni ko'rsatdi. Runtime image uchun bundan nima kelib chiqadi?"
     options:
-      - "Image'da mos glibc kerak (masalan, debian:bookworm-slim); `scratch` image'da binary ishga tushmaydi"
-      - "Hech narsa: Rust binary'lari doim to'liq statik"
-      - "`scratch` image eng yaxshi tanlov"
-      - "Faqat `alpine` mos keladi"
+      - "Image'da mos glibc kerak (masalan, bookworm-slim), `scratch` yaramaydi"
+      - "Hech narsa: Rust binary'lari statik bo'ladi, `ldd` natijasi esa yanglishtiradi"
+      - "`scratch` mos: Docker host'ning glibc kutubxonalarini konteynerga o'zi ulab beradi"
+      - "`alpine` kerak: undagi musl `libc.so.6` ni to'liq almashtirib, gnu binary'ni yuritadi"
     answer: 0
     explain: "Default `x86_64-unknown-linux-gnu` target glibc'ga dinamik bog'lanadi, shuning uchun runtime image'da mos versiyadagi glibc bo'lishi kerak. Bizning binary GLIBC_2.34 gacha simvollarni talab qildi; Debian bookworm glibc'si undan yangi. Alpine musl ishlatadi: gnu binary u yerda ishlamaydi. To'liq statik uchun musl target kerak."
   - q: "Dockerfile'da avval faqat `Cargo.toml` va `Cargo.lock` ko'chiriladi, soxta `main.rs` bilan dependency'lar build qilinadi, keyin haqiqiy `src` ko'chiriladi. Nima uchun?"
     options:
-      - "Cargo faqat shu tartibda ishlaydi"
-      - "Soxta `main.rs` binary hajmini kamaytiradi"
-      - "Dependency'lar tezroq ishlaydi"
-      - "Docker qatlamlarni keshlaydi: kod o'zgarganda dependency qatlami keshdan olinadi va yuzlab crate qayta kompilyatsiya qilinmaydi; Cargo.toml/Cargo.lock o'zgarsagina qayta build bo'ladi"
+      - "Cargo dependency'larni `src` siz, faqat shu tartibda yuklab oladi"
+      - "Soxta `main.rs` ishlatilmaydigan kodni oldindan kesib, binary hajmini kamaytiradi"
+      - "Dependency'lar alohida build qilinsa, runtime'da tezroq ishlaydigan bo'ladi"
+      - "Dependency qatlami keshlanadi: kod o'zgarsa, crate'lar qayta yig'ilmaydi"
     answer: 3
-    explain: "Layer keshi COPY'ning mazmuniga bog'liq. Kod har kuni o'zgaradi, dependency'lar kamdan-kam. Ularni alohida qatlamga ajratish build vaqtini daqiqalardan sekundlarga tushiradi (bizda to'liq dependency build 1 daqiqa 44 soniya oldi, shuning uchun keshning foydasi katta)."
+    explain: "Layer keshi COPY'ning mazmuniga bog'liq. Kod har kuni o'zgaradi, dependency'lar kamdan-kam: Cargo.toml/Cargo.lock o'zgarsagina dependency qatlami qayta build bo'ladi. Ularni alohida qatlamga ajratish build vaqtini daqiqalardan sekundlarga tushiradi (bizda to'liq dependency build 1 daqiqa 44 soniya oldi, shuning uchun keshning foydasi katta)."
   - q: "Servis `sqlx::query!` makrosidan foydalanadi. Docker build bosqichida PostgreSQL yo'q. Qanday tuzatiladi?"
     options:
-      - "Builder image ichida PostgreSQL ishga tushirish"
-      - "Lokal `cargo sqlx prepare` bilan `.sqlx` papkasini yaratib, repoga qo'shish va build'da `SQLX_OFFLINE=true` o'rnatish; CI'da `cargo sqlx prepare --check` bilan sinxronligini tekshirish"
-      - "`query!` ni olib tashlab, hamma joyda `format!` bilan SQL yig'ish"
-      - "`DATABASE_URL` ni production bazaga yo'naltirish"
+      - "Builder image ichida vaqtinchalik PostgreSQL'siz hech qanday yo'l yo'q"
+      - "`.sqlx` papkasini repoga qo'shib, build'da `SQLX_OFFLINE=true` qo'yish"
+      - "`query!` o'rniga hamma joyda `format!` bilan SQL satrini yig'ib yozish"
+      - "Build vaqtida `DATABASE_URL` ni production bazaga yo'naltirib qo'yish"
     answer: 1
-    explain: "sqlx-cli README: `cargo sqlx prepare` so'rovlar metama'lumotini `.sqlx`ga saqlaydi, `SQLX_OFFLINE=true` build'ni shu fayllardan majbur qiladi, `prepare --check` esa eskirganini aniqlaydi. Production bazaga build vaqtida ulanish xavfli va takrorlanmaydigan; `format!` bilan SQL esa SQL injection xavfini ochadi."
+    explain: "sqlx-cli README: `cargo sqlx prepare` so'rovlar metama'lumotini `.sqlx`ga saqlaydi, `SQLX_OFFLINE=true` build'ni shu fayllardan majbur qiladi, CI'da `cargo sqlx prepare --check` esa eskirganini aniqlaydi. Production bazaga build vaqtida ulanish xavfli va takrorlanmaydigan; `format!` bilan SQL esa SQL injection xavfini ochadi."
   - q: "Servisni `x86_64-unknown-linux-musl` targetida build qilib, `scratch` image'ga qo'ymoqchisiz. Rust Reference bu target haqida nima deydi va nimani hali tekshirish kerak?"
     options:
-      - "Musl'da Rust ishlamaydi"
-      - "Musl target default'da C runtime'ni statik bog'laydi, shuning uchun tashqi .so kerak emas; lekin C kutubxonalarga bog'liq crate'lar (masalan, OpenSSL) va allocator xatti-harakati musl'da alohida tekshirilishi kerak"
-      - "Musl target default'da dinamik bog'laydi, faqat `+crt-static` bilan statik"
-      - "Musl faqat nightly'da bor"
+      - "Musl target hali Rust'da qo'llab-quvvatlanmaydi, `scratch` uchun gnu target olinadi"
+      - "Default'da statik bog'lanadi; C dependency'lar va allocator'ni alohida tekshirish kerak"
+      - "Default'da dinamik bog'lanadi, statik uchun `+crt-static` yozilganini tekshirish kerak"
+      - "Statik bog'lanadi, shuning uchun gnu bilan xatti-harakati bir xil, qayta test shart emas"
     answer: 1
-    explain: "Reference linkage bo'limi x86_64-unknown-linux-musl'ni default'da statik bog'lanadigan targetlar ro'yxatiga kiritadi. Statik binary scratch'da ishlaydi, lekin musl glibc'dan farq qiladi (DNS, allocator, locale), shuning uchun production yukida o'lchash va test kerak. Biz bu muhitda musl target'ni o'rnata olmadik (tarmoq), shuning uchun build qilmadik."
+    explain: "Reference linkage bo'limi x86_64-unknown-linux-musl'ni default'da statik bog'lanadigan targetlar ro'yxatiga kiritadi, shuning uchun tashqi .so kerak emas. Statik binary scratch'da ishlaydi, lekin C kutubxonalarga bog'liq crate'lar (masalan, OpenSSL) va musl'ning glibc'dan farqi (DNS, allocator, locale) alohida tekshirilishi, production yukida o'lchanishi kerak. Biz bu muhitda musl target'ni o'rnata olmadik (tarmoq), shuning uchun build qilmadik."
   - q: "Kubernetes (yoki Docker) podni to'xtatadi: SIGTERM yuboriladi, belgilangan muddatdan keyin SIGKILL. Telemetriya servisi uchun to'g'ri shutdown ketma-ketligi qaysi?"
     options:
-      - "Darhol `std::process::exit(0)`: kutishga hojat yo'q"
-      - "SIGTERM'ni e'tiborsiz qoldirish, orchestrator o'zi o'ldiradi"
-      - "Yangi ulanishlarni qabul qilishni to'xtatish, ketayotgan so'rovlarni tugatish, navbatdagi o'lchovlarni bazaga yozib bo'shatish va keyin chiqish, hammasi grace period ichida"
-      - "Barcha o'lchovlarni xotirada qoldirib, keyingi ishga tushirishda yozish"
+      - "SIGTERM kelishi bilan darhol `std::process::exit(0)` qilib chiqish"
+      - "SIGTERM'ni e'tiborsiz qoldirib, SIGKILL kelguncha odatdagidek so'rov qabul qilish"
+      - "Yangi ulanishni to'xtatib, so'rovlar va navbatni tugatib, keyin chiqish"
+      - "Navbatdagi o'lchovlarni xotirada qoldirib, keyingi ishga tushirishda yozish"
     answer: 2
     explain: "Aks holda navbatdagi (qabul qilingan, lekin hali yozilmagan) o'lchovlar yo'qoladi: klient 202 olgan. 90-dars servisida `axum::serve(...).with_graceful_shutdown(...)` yangi ulanishni to'xtatadi, router drop bo'lgach Sender yopiladi va writer navbatni bazaga yozib tugatadi. Grace period'dan oshsa SIGKILL baribir keladi, shuning uchun flush vaqti chegaralangan bo'lishi kerak."
 task:

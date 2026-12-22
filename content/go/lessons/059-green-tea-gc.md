@@ -16,39 +16,39 @@ sources:
 quiz:
   - q: "Green Tea'ning blog'dagi asosiy g'oyasi qaysi?"
     options:
-      - "GC obyektlarni xotirada zichlaydi (compaction) va ko'chiradi"
-      - "GC avlodlarga bo'linadi: yosh obyektlar tez-tez, eskilari kamdan-kam skanerlanadi"
-      - "Mark fazasi olib tashlanadi va faqat sweep qoladi"
-      - "Ish ro'yxati obyektlar emas sahifalar bo'yicha yuritiladi: skanerlash ham sahifa bo'yicha, bir sahifadagi bir nechta obyekt ketma-ket"
+      - "GC tirik obyektlarni ko'chirib xotirada zichlaydi va shu bilan cache miss'larni kamaytiradi"
+      - "GC avlodlarga bo'linadi: yosh obyektlar tez-tez, eski obyektlar esa kamdan-kam skanerlanadi"
+      - "Mark fazasi olib tashlanadi: sahifa ichidagi obyektlar faqat sweep paytida tekshiriladi"
+      - "Ish ro'yxati va skanerlash obyektlar emas, sahifalar bo'yicha yuritiladi"
     answer: 3
     explain: "Blog g'oyasi sahifalar bilan ishlash. Sahifa 8 KiB, unda bir xil hajmli obyektlar. Ko'chirish va avlodlarga bo'lish Green Tea'ning qismi emas: 57-darsda ko'rdik, Go GC'si non-moving va non-generational, blog buni o'zgartirishni tilga olmaydi."
   - q: "Green Tea sahifa navbati nega LIFO (stack) emas, FIFO (queue) tartibida?"
     options:
-      - "Sahifa navbatda turganda unga ishora qiluvchi ko'rsatkichlar to'planadi, shuning uchun sahifa olinganda ko'proq obyektni birdan skanerlash mumkin"
-      - "FIFO tartibi deadlock'dan saqlaydi"
-      - "FIFO sweep fazasini tezlashtiradi"
-      - "LIFO sahifalarni qayta ko'rishga yo'l qo'ymaydi, FIFO esa yo'l qo'yadi, va faqat shu farq"
+      - "Navbatda turgan sahifada ko'proq obyekt to'planadi va ular birga skanerlanadi"
+      - "FIFO tartibi worker'lar o'rtasida deadlock bo'lishining oldini oladi"
+      - "FIFO sahifalarni manzil tartibida beradi va sweep fazasini tezlatadi"
+      - "FIFO bitta sahifaning navbatga ikkinchi marta qaytishini taqiqlaydi"
     answer: 0
     explain: "Blog: seen obyektlar sahifa navbatda turgan vaqtda to'planadi va keyin birga qayta ishlanadi. Misolda A sahifasi bir martada to'rtta obyekt o'rniga uchta skanerlanadi (birinchisi allaqachon scanned). Shu sababli navbat FIFO. Original algoritmda obyekt mark davomida ish ro'yxatiga ko'pi bilan bir marta kiradi, Green Tea'da esa sahifa bir necha marta navbatga qaytishi mumkin."
   - q: "Servis Go 1.26 ga o'tgach GC CPU ulushi oshdi. Birinchi tekshiruv nima?"
     options:
-      - "Servisni Go 1.24 ga qaytarish"
-      - "GOGC ni 400 ga ko'tarish"
-      - "Bir xil yuklamada ikki variant: default (Green Tea) va `GOEXPERIMENT=nogreenteagc` bilan build; GC CPU ulushi va kechikishni solishtirish, farq bo'lsa issue ochish"
-      - "Hech narsa: 10-40 foiz yaxshilanish kafolatlangan"
+      - "Servisni darhol Go 1.24 ga qaytarish, chunki CPU oshishi albatta yangi GC'ning xatosi"
+      - "GOGC ni darhol 400 ga ko'tarish, chunki Green Tea kattaroq heap maqsadini talab qiladi"
+      - "Default va `GOEXPERIMENT=nogreenteagc` build'larni bir yuklamada solishtirish"
+      - "Hech narsa qilmaslik, chunki 10-40 foiz yaxshilanish barcha servislar uchun kafolatlangan"
     answer: 2
     explain: "go126 notes: yangi GC `nogreenteagc` bilan build qilinganda o'chiriladi va performansi yoki xulqi sababli o'chirgan bo'lsangiz issue ochishni so'raydi. Blog va notes 10-40 foizni 'kutilmoqda' deb yozadi: kafolat emas, ba'zi ish yuklamalari kam yoki umuman foyda ko'rmaydi."
   - q: "Darsdagi tajribada 3 million obyektli bog'langan ro'yxat ketma-ket joylashganda `runtime.GC()` 29 ns/obyekt, aralash joylashganda 385-446 ns/obyekt oldi (Go 1.24.7, eski GC). Bu nimani isbotlaydi?"
     options:
-      - "Green Tea 13 baravar tezroq ekanini"
-      - "Eski GC mark vaqti obyektlarning xotira joylashuviga kuchli bog'liq ekanini (kesh va xotira kechikishi); Green Tea o'lchanmagan, va bunday yagona zanjir yaxshilanish olmaydigan ish yuklamasiga misol bo'lishi mumkin"
-      - "Aralash ro'yxatlar GC'ni to'xtatib qo'yishini"
-      - "Ketma-ket ro'yxat stack'ga joylashishini"
+      - "Green Tea ketma-ket joylashgan ro'yxatda eski GC'dan taxminan 13 baravar tez ekanini"
+      - "Eski GC mark vaqti obyektlarning xotira joylashuviga kuchli bog'liq ekanini"
+      - "Aralash joylashgan ro'yxatlar mark fazasini to'liq STW rejimiga o'tkazib yuborishini"
+      - "Ketma-ket ajratilgan ro'yxat tugunlari stack'da qolishi va GC ularni ko'rmasligini"
     answer: 1
     explain: "Bu o'lchov Green Tea haqida hech narsa demaydi: 1.24.7 da u mavjud emas. U blog'ning 'mark vaqtining kamida 35 foizi heap xotirasini kutishda o'tadi' da'vosi bilan mos yo'nalishni ko'rsatadi. Yagona zanjirda har sahifada bitta faol obyekt bo'ladi, blog aynan shunday ish yuklamalari kam foyda ko'rishi mumkinligini aytadi."
   - q: "Ilova CPU'ning 10 foizini GC'ga sarflaydi. Green Tea GC xarajatini 10-40 foizga kamaytirsa, umumiy CPU'da nima kutiladi?"
     options:
-      - "1-4 foiz kamayish (blog'dagi misol)"
+      - "1-4 foiz kamayish"
       - "10-40 foiz kamayish"
       - "Hech narsa o'zgarmaydi"
       - "GC ulushi yarmiga tushadi"
@@ -56,10 +56,10 @@ quiz:
     explain: "Blog: ilova vaqtining 10 foizini GC'da o'tkazsa, GC CPU'dagi 10-40 foizlik kamayish umumiy CPU'da 1-4 foizga teng. Foizlar GC ulushiga nisbatan, butun dasturga emas."
   - q: "Vector tezlashtirish (AVX-512) haqida manbalar nima deydi?"
     options:
-      - "Go 1.25 eksperimentiga kiradi va barcha x86 CPU'larda ishlaydi"
-      - "Faqat ARM64'da ishlaydi"
-      - "GC'ni yadro darajasida GPU'ga ko'chiradi"
-      - "Go 1.25 eksperimentiga kirmaydi; Go 1.26 yangi amd64 CPU'larda (Intel Ice Lake, AMD Zen 4 va yangilari) vector instruksiyalardan foydalanadi va shu yerda GC overhead'da yana 10 foiz atrofida kamayish kutiladi"
+      - "Go 1.25 eksperimentida bor va barcha x86 CPU'larda bir xil ishlaydi"
+      - "Faqat ARM64'da ishlaydi, amd64 uchun vector yo'li hali rejalashtirilmagan"
+      - "Vector instruksiyalar o'rniga mark ishini GPU'ga ko'chirish rejalashtirilgan"
+      - "Go 1.26 yangi amd64 CPU'larda qo'llaydi, yana ~10 foiz kutiladi"
     answer: 3
     explain: "Blog 1.25 eksperimenti vector yaxshilanishsiz ekanini yozadi, go126 notes esa 1.26 vector instruksiyalardan foydalanishini va 10 foiz atrofida qo'shimcha kamayishni kutilayotganini aytadi. Aniq instruksiya (VGF2P8AFFINEQB) blog'da tasvirlangan."
 task:

@@ -22,42 +22,42 @@ quiz:
     explain: "0-asosli indekslashda ota = floor((i - 1) / 2) = floor(5 / 2) = 2, bolalar 2i + 1 va 2i + 2 (2-indeksning bolalari 5 va 6). i / 2 formulasi 1-asosli massivga tegishli; uni 0-asosli massivda ishlatsak 6 ning otasi 3 chiqadi, 3 ning bolalari esa 7 va 8 bo'ladi: tuzilma buziladi."
   - q: "n ta elementli massivdan heap qurishning ikki usuli: (A) n marta push, (B) pastdan yuqoriga heapify (oxirgi ichki tugundan 0 gacha siftDown). Murakkabligi?"
     options:
-      - "(A) O(n log n), (B) O(n): ko'p tugun pastki darajalarda va ular uchun siftDown masofasi kichik"
-      - "Ikkalasi O(n log n)"
-      - "(A) O(n), (B) O(n log n)"
-      - "Ikkalasi O(n)"
+      - "(A) O(n log n), (B) O(n): pastki tugunlar ko'p, yo'li qisqa"
+      - "Ikkalasi O(n log n): har element log n qadam yurishi mumkin"
+      - "(A) O(n), (B) O(n log n): siftDown ikki bolani solishtiradi"
+      - "Ikkalasi O(n): heap qurishda ko'p element joyidan qimirlamaydi"
     answer: 0
     explain: "Balandligi h bo'lgan tugunlar n / 2^(h+1) dan ko'p emas, ularning siftDown narxi h ga mutanosib, yig'indi n * sum(h / 2^(h+1)) = O(n). n marta push esa eng yomon holatda (kamayuvchi kirish) har bir element ildizgacha ko'tariladi: Theta(n log n). (B) usul ham eng yomon holatda chiziqli."
   - q: "siftDown'da faqat chap bola bilan taqqoslab, chap bola kichik bo'lsa almashtirish, aks holda to'xtash tuzilgan. Qaysi holatda heap xossasi buziladi?"
     options:
-      - "Heap'da faqat bitta element bo'lsa"
-      - "Hamma elementlar teng bo'lsa"
-      - "Elementlar soni 2 ga teng bo'lsa"
-      - "Ildiz 5, chap bola 3, o'ng bola 1 bo'lsa: chap bilan almashadi, o'ng bola 1 ildizdagi 3 dan kichik bo'lib qoladi"
+      - "Heap'da faqat ildiz bo'lib, uning birorta ham bolasi bo'lmasa"
+      - "Hamma elementlar o'zaro teng bo'lib, chap bola otasidan kichik bo'lmasa"
+      - "Elementlar soni 2 ta bo'lib, ildizning faqat chap bolasi bo'lsa"
+      - "Ildiz 5, chap bola 3, o'ng bola 1: 3 ildizga chiqib, 1 pastda qoladi"
     answer: 3
     explain: "siftDown ikkala bolaning kichigini tanlashi shart. Misolda ildiz 3 bo'lib qoladi, o'ng bola 1 esa undan kichik: min-heap xossasi buzildi. Bitta element, ikkita element (faqat chap bola bor) va teng elementlar holatlarida xato ko'rinmaydi, shuning uchun bunday xato oddiy testlardan o'tib ketadi."
   - q: "Min-heap'da berilgan qiymat bor-yo'qligini tekshirish qancha vaqt oladi va nega?"
     options:
-      - "O(log n): ildizdan binary search kabi tushamiz"
-      - "O(n) eng yomon holatda: aka-ukalar orasida tartib yo'q, shuning uchun qaysi tomonga borishni bilmaymiz"
-      - "O(1): ildiz eng kichik"
-      - "O(log n), chunki balandlik log n"
+      - "O(log n): ildizdan binary search kabi bitta yo'l bo'ylab tushamiz"
+      - "O(n): aka-ukalar orasida tartib yo'q, qayoqqa borishni bilmaymiz"
+      - "O(1): ildizda eng kichigi turadi, qolganlari indeksidan topiladi"
+      - "O(log n): balandlik log n, har sathda bitta tugunni ko'rish yetadi"
     answer: 1
     explain: "Heap xossasi faqat ota va bola orasida: ota <= bola. Chap va o'ng qism orasida hech qanday munosabat yo'q, shuning uchun qiymat qaysi tomonda ekanini bilmaymiz. Balandlik log n bo'lgani bilan hamma tugunlarni ko'rishga to'g'ri kelishi mumkin. Tartiblangan qidiruv BST'ning ishi."
   - q: "Faqat min-heap bor, lekin eng katta elementni tez-tez olish kerak. Eng to'g'ri yechim?"
     options:
-      - "Har safar massivni teskari aylantirib qo'yamiz"
-      - "Hamma elementlarni qo'shgandan keyin massivni saralaymiz"
-      - "pop qilingan elementlardan eng oxirgisini olamiz"
-      - "Comparator'ni almashtiramiz (a > b bo'lsa a oldin) yoki sonlarning ishorasini o'zgartirib (-x) saqlaymiz"
+      - "Har safar massivni teskari aylantirib, oxirgi elementni ildizga chiqaramiz"
+      - "Hamma elementni qo'shib bo'lgach, heap massivini har so'rovda saralaymiz"
+      - "pop'ni oxirigacha takrorlab, eng oxirgi chiqqan elementni javob qilamiz"
+      - "Comparator'ni teskari qilamiz yoki sonlarni -x ko'rinishida saqlab boramiz"
     answer: 3
     explain: "Heap xossasi comparator orqali aniqlanadi: taqqoslashni teskari qilsak, xuddi shu kod max-heap bo'ladi. -x usuli sonlar uchun ishlaydi. Massivni teskari aylantirish heap'ni buzadi (ota-bola munosabati o'zgaradi), saralash esa heap'ning ma'nosini yo'qotadi (O(n log n) va dinamik emas), oxirgi pop esa eng katta elementni bermaydi."
   - q: "Min-heap'ga 1, 2, 3, ..., n (o'sish tartibida) elementlarni ketma-ket push qilamiz. Jami siftUp almashtirishlari soni?"
     options:
-      - "0: har yangi element ota-onasidan katta, shuning uchun joyida qoladi"
-      - "n log n: har bir element ildizgacha ko'tariladi"
-      - "n / 2"
-      - "n^2"
+      - "0: har yangi element otasidan katta va joyida qoladi"
+      - "n log n atrofida: har bir element ildizgacha ko'tariladi"
+      - "n / 2 atrofida: har ikkinchi element bir sath ko'tariladi"
+      - "n^2 atrofida: har element oldingilarning bari bilan almashadi"
     answer: 0
     explain: "Yangi element massiv oxiriga qo'yiladi va u allaqachon qo'yilgan hamma elementdan katta, shuning uchun ota-onasi undan kichik va siftUp birinchi taqqoslashdayoq to'xtaydi. Teskari tartibda (n, n-1, ..., 1) har bir yangi element ildizgacha ko'tariladi va jami n log n tartibida almashtirish bo'ladi. Heap'ning narxi kirish tartibiga bog'liq: eng yomon va o'rtacha holat farq qiladi."
 task:

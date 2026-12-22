@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "`/opt/app/run.sh` fayli `root:root 755`, lekin `/opt/app` katalogi `ci` akkauntiga yozishga ochiq va sticky bit yo'q. root cron shu skriptni ishga tushiradi. Xulosa?"
     options:
-      - "Xavfsiz, chunki faylni `ci` o'zgartira olmaydi"
-      - "Xavfli: katalogga yozadigan akkaunt fayl nomini o'chirib yoki qayta nomlab, o'rniga boshqa fayl qo'yishi mumkin"
-      - "Faqat skriptda wildcard bo'lsa xavfli"
-      - "Faqat `ci` sudo guruhida bo'lsa xavfli"
+      - "Xavfsiz: fayl `root:root 755`, `ci` uning mazmunini o'zgartira olmaydi"
+      - "Xavfli: katalogga yozgan akkaunt fayl o'rniga boshqasini qo'ya oladi"
+      - "Xavf skript ichida wildcard ishlatilgan bo'lsagina paydo bo'ladi"
+      - "Xavf `ci` akkaunti sudo guruhida ham bo'lsagina yuzaga keladi"
     answer: 1
     explain: "Faylni almashtirish huquqi katalogning yozish huquqidan keladi, fayl mode'idan emas. Sticky bit bo'lmasa, katalogga yoza oladigan akkaunt begona faylni ham o'chirishi yoki nomini o'zgartirishi mumkin."
   - q: "cron buni tekshirmaydimi: crontab fayli va u chaqiradigan skript ruxsatlari?"
     options:
-      - "cron ikkalasini ham tekshiradi va xavfli bo'lsa ishga tushirmaydi"
-      - "cron hech narsani tekshirmaydi"
-      - "cron crontab fayllarining o'ziga talab qo'yadi, lekin ular chaqiradigan skript va PATH kataloglarini tekshirish ega zimmasida"
-      - "Faqat skript tekshiriladi, crontab emas"
+      - "cron crontab va skript ruxsatlarini tekshiradi, xavfli bo'lsa ishga tushirmaydi"
+      - "cron hech qanday ruxsatni tekshirmaydi, hatto crontab fayllarining o'zinikini ham"
+      - "cron crontab fayliga talab qo'yadi, skript va PATH'ni tekshirish esa ega zimmasida"
+      - "cron skript ruxsatini tekshiradi, crontab faylining o'ziga esa talab qo'ymaydi"
     answer: 2
     explain: "cron(8) crontab fayllari begonaga yoziladigan bo'lmasligini talab qiladi. Jadval ichida ko'rsatilgan dastur kimga tegishli ekani audit ishi: shu yerda ko'p topilma chiqadi."
   - q: "Unit faylida `User=` ko'rsatilmagan tizim servisi qaysi huquqda ishlaydi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "systemd hujjatiga ko'ra tizim servislari uchun `User=` default qiymati `root`. Shu sababli `User=` yo'qligi auditda alohida tekshiriladi."
   - q: "`ingest.service` faylida `Environment=API_TOKEN=...` turibdi, fayl `644`. Eng yaxshi tavsiya?"
     options:
-      - "Fayl mode'ini `600` qilish kifoya"
-      - "Token'ni base64 qilib yozish"
-      - "Token'ni `ExecStart` argumentiga ko'chirish"
+      - "Unit fayl mode'ini `600` qilish kifoya: token boshqa hech qayerda ko'rinmaydi"
+      - "Token'ni base64 ko'rinishida yozib, ilovada ishga tushishda dekod qilish"
+      - "Token'ni `ExecStart` argumentiga ko'chirib, muhit o'zgaruvchisini olib tashlash"
       - "Sirni almashtirib, `LoadCredential=` yoki secret manager orqali uzatish"
     answer: 3
     explain: "systemd hujjati muhit o'zgaruvchilarini sir uzatishga yaroqsiz deydi: ular D-Bus orqali ruxsatsiz mijozlarga ham ko'rinadi va bola jarayonlarga o'tadi. base64 shifrlash emas, argument esa jarayon ro'yxatida ko'rinadi. Oshkor bo'lgan token almashtiriladi."
   - q: "`/etc/environment` dagi `PATH` boshida hammaga yoziladigan `/opt/tools/bin` turibdi. Xavf sharti nima?"
     options:
-      - "Har qanday buyruq darhol root huquqida ishlaydi"
-      - "Shu PATH bilan nisbiy nom orqali buyruq chaqirgan jarayon begona faylni topib ishga tushirishi mumkin"
-      - "Xavf yo'q, chunki PATH faqat interaktiv shell uchun"
-      - "Faqat to'liq yo'l bilan chaqirilgan buyruqlar xavf ostida"
+      - "Shu PATH bilan har qanday buyruq darhol va avtomatik ravishda root huquqida ishlaydi"
+      - "Nisbiy nom bilan buyruq chaqirgan jarayon begona faylni topib, ishga tushirishi mumkin"
+      - "Xavf yo'q: `/etc/environment` interaktiv shell uchun, servislarga ta'sir qilmaydi"
+      - "To'liq yo'l bilan chaqirilgan buyruqlar ham avval `/opt/tools/bin` dan qidiriladi"
     answer: 1
     explain: "Qidiruv PATH tartibida boradi, shuning uchun oldinda turgan yoziladigan katalog nisbiy nomlarni egallashi mumkin. To'liq yo'l bilan chaqiruv ta'sirlanmaydi. Huquq chaqirgan jarayonnikidan oshmaydi: xavf kim chaqirganiga bog'liq."
   - q: "Tuzatishdan keyin retest nimani tekshirishi kerak?"
     options:
-      - "Faqat o'zgartirilgan faylning mode'ini"
-      - "Ticket yopilganini"
-      - "Faylni, yuqoridagi kataloglarni, chaqiruvchi konfiguratsiyani va vazifa hali ham ishlashini"
-      - "Server qayta yuklanganini"
+      - "O'zgartirilgan faylning egasi va mode'i tavsiyaga mos kelishini"
+      - "Tuzatish ticket'i yopilib, mas'ul xodim bajarilganini tasdiqlaganini"
+      - "Fayl, yuqori kataloglar, chaqiruvchi va vazifa ishlashini"
+      - "Server qayta yuklanib, cron va servislar xatosiz ishga tushganini"
     answer: 2
     explain: "Zanjirning bitta bo'g'ini yopilib, boshqasi ochiq qolishi mumkin: fayl root'niki, katalog esa yoziladigan. Tuzatish servisni buzmagani ham tekshiriladi."
 task:

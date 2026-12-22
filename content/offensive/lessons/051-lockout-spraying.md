@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Domenda lockout threshold 5. SOC bir manbadan 10 daqiqada 40 ta turli akkauntga bittadan xato urinish ko'rdi, birorta 4740 yo'q. To'g'ri xulosa qaysi?"
     options:
-      - "Hujum bo'lmagan, chunki lockout ishlamadi"
-      - "Bu spraying belgisi: har akkauntda bitta xato threshold'ga yetmaydi, shuning uchun aniqlash manba bo'yicha turli akkauntlar soniga tayanishi kerak"
-      - "Lockout sozlamasi buzilgan, chunki 40 ta xato bo'lsa bloklash kerak edi"
-      - "Bu brute force: ko'p urinish bitta manbadan kelgan"
+      - "Hujum bo'lmagan: lockout ishga tushmagani urinishlar xavfsizligini bildiradi"
+      - "Spraying belgisi: manba bo'yicha nechta turli akkaunt sinalganini kuzatish kerak"
+      - "Lockout sozlamasi buzilgan: 40 ta xatodan keyin akkauntlar bloklanishi kerak"
+      - "Bu brute force: bitta manbadan qisqa vaqtda ko'p urinish kelgani shuni bildiradi"
     answer: 1
     explain: "Lockout hisoblagichi har akkaunt uchun alohida yuritiladi, shuning uchun bitta xato hech birini bloklamaydi. 4740 yo'qligi tinchlik belgisi emas. Brute force esa bitta akkauntga ko'p urinishdir."
   - q: "Mijoz \"lockout threshold'ni 2 ga tushiramiz, xavfsizroq bo'ladi\" demoqda. Eng to'g'ri javob qaysi?"
     options:
-      - "To'g'ri: qancha past bo'lsa, shuncha yaxshi"
-      - "Lockout umuman o'chirilsin, u foydasiz"
-      - "Juda past qiymat foydalanuvchi xatosi va ataylab bloklash orqali xizmatni to'xtatishga olib keladi; MFA, rate limit va aniqlash bilan birga o'lchab tanlang"
-      - "Threshold faqat admin akkauntlarga ta'sir qiladi"
+      - "To'g'ri: threshold qancha past bo'lsa, tizim har jihatdan shuncha xavfsiz"
+      - "Lockout butunlay o'chirilsin: spraying'ga ta'siri yo'q, demak u foydasiz"
+      - "Juda past qiymat ataylab bloklashga yo'l ochadi, o'lchab tanlang"
+      - "Threshold faqat admin akkauntlarga ta'sir qiladi, qolganlarga xavfi yo'q"
     answer: 2
     explain: "Microsoft hujjati lockout'ni ataylab ko'p akkauntni bloklash uchun ishlatish mumkinligini aytadi. Lockout spraying'ga ta'sir qilmaydi, lekin brute force'ni sekinlashtiradi, shuning uchun o'chirish ham, haddan tashqari qattiqlashtirish ham noto'g'ri."
   - q: "DC'da 4771 hodisasi, Status 0x18, ko'p turli akkaunt, bitta IpAddress. Bu nima?"
     options:
-      - "Kerberos pre-authentication'da noto'g'ri parol: bir manbadan ko'p akkaunt bo'lsa spraying gipotezasi"
-      - "Akkauntlar bloklangan"
-      - "Foydalanuvchi mavjud emas"
-      - "Muvaffaqiyatli logon"
+      - "Kerberos'da noto'g'ri parol, ko'p akkaunt: bu spraying gipotezasini beradi"
+      - "Bloklangan akkauntlarga urinish: 0x18 akkaunt lockout holatini bildiradi"
+      - "Mavjud bo'lmagan nomlarni sanash: 0x18 foydalanuvchi topilmaganini bildiradi"
+      - "Muvaffaqiyatli logon to'lqini: 4771 hodisasi berilgan TGT'ni qayd etadi"
     answer: 0
     explain: "4771 da 0x18 KDC_ERR_PREAUTH_FAILED, ya'ni noto'g'ri parol. Bloklangan yoki bekor qilingan akkaunt 0x12, mavjud bo'lmagan nom 4768 da 0x6, muvaffaqiyat esa boshqa hodisalarda ko'rinadi."
   - q: "Spraying sinovi paytida laboratoriyada bitta akkaunt bloklandi. Real engagement'da nima qilasiz?"
     options:
-      - "Bloklanmagan akkauntlarda davom etasiz"
-      - "Kutib turib, o'sha parol bilan qayta urinasiz"
-      - "Hodisani hisobotga yozmaysiz, chunki bu kutilgan"
-      - "To'xtaysiz, RoE'dagi aloqa nuqtasiga xabar berasiz va sababini aniqlaysiz"
+      - "Bloklanmagan akkauntlarda o'sha tezlikda sinovni davom ettirasiz"
+      - "Hisoblagich tiklanguncha kutib, o'sha parol bilan qayta urinasiz"
+      - "Hisobotga yozmaysiz, chunki spraying'da bloklanish kutilgan holat"
+      - "To'xtab, RoE'dagi aloqa nuqtasiga xabar berasiz va sababini topasiz"
     answer: 3
     explain: "Bloklanish mijoz ishiga zarar. To'xtash, xabar berish va sababini aniqlash kerak: masalan, oldingi xato urinishlar hisoblagichni to'ldirgan bo'lishi mumkin."
   - q: "Portal login'ida lockout yo'q, rate limit ham yo'q. Qaysi tavsiya eng to'liq?"
     options:
-      - "Akkaunt va manba bo'yicha cheklov, ortib boruvchi kechikish, sizgan parollar blocklist'i, MFA va 401/429 to'lqiniga alert"
-      - "Faqat CAPTCHA qo'ying"
-      - "Faqat IP bo'yicha qattiq blok qo'ying"
-      - "Faqat parol uzunligini oshiring"
+      - "Akkaunt va manba bo'yicha cheklov, kechikish, blocklist, MFA va alert"
+      - "Login formasiga CAPTCHA qo'yish: u avtomatlashtirilgan urinishlarni to'liq yopadi"
+      - "IP bo'yicha qattiq blok qo'yish: bir manba bloklansa, parol hujumi to'xtaydi"
+      - "Minimal parol uzunligini oshirish: uzun parolni sizgan juftlik ham topa olmaydi"
     answer: 0
     explain: "Bir qatlam yetmaydi: IP bloki ko'p manbadan kelgan urinishni o'tkazib yuboradi, CAPTCHA aylanib o'tilishi mumkin, uzun parol esa boshqa joydan sizgan juftlikni to'xtatmaydi."
   - q: "Spraying qoidasi 10 daqiqada 5 ta turli akkaunt talab qiladi, stuffing 4 ta akkauntda xato berdi va 2 tasida muvaffaqiyat bo'ldi. Nima o'rganiladi?"
     options:
-      - "Qoida yaxshi, hech narsa o'zgartirilmaydi"
-      - "Chegarani 1 ga tushirish kerak"
-      - "Chegara kirishlardan o'tkazib yuboradi: chegarani real trafik bilan sozlang va xato to'lqinidan keyingi muvaffaqiyatli kirishni ham bog'lang"
-      - "Muvaffaqiyatli kirishlar aniqlashga kerak emas"
+      - "Qoida yaxshi: chegaradan past hodisalar xavfsiz, o'zgarish kerak emas"
+      - "Chegarani 1 ga tushirish kerak: shunda hech bir urinish o'tib ketmaydi"
+      - "Chegara o'tkazib yuboradi: trafikka moslang va keyingi muvaffaqiyatni bog'lang"
+      - "Muvaffaqiyatli kirishlar aniqlashga kerak emas, xato urinishlar yetarli"
     answer: 2
     explain: "Har qoidaning ko'rmaydigan sohasi bor. Chegara 1 bo'lsa oddiy xatolar alert seli beradi; yechim real bazaviy trafikka qarab sozlash va bog'langan signallar qo'shish."
 task:

@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Fowler Extract Function qachon qilish kerakligi uchun qaysi mezonni asosiy deb biladi?"
     options:
-      - "Funksiya 10 qatordan oshganda"
-      - "Kod bo'lagi kamida 3 marta takrorlanganda"
-      - "Kod bo'lagi nima qilishini tushunish uchun uni o'qib tahlil qilishga to'g'ri kelsa, uni \"nima\"ni aytadigan nomli funksiyaga chiqarish: niyat va implementatsiyani ajratish"
-      - "Faqat test yozish uchun"
+      - "Funksiya 10 qatordan oshib, bitta ekranda o'qish qiyinlashib qolganda"
+      - "Kod bo'lagi kodning turli joylarida kamida uch marta takrorlanganda"
+      - "Bo'lak nima qilishini tushunish uchun uni o'qib tahlil qilishga to'g'ri kelganda"
+      - "Kod bo'lagiga alohida unit test yozish uchun kirish kerak bo'lganda"
     answer: 2
     explain: "Fowler uchun mezon uzunlik yoki takror emas, niyat va implementatsiyani ajratish. Agar kod bo'lagi \"qanday\"ni ko'rsatsa va siz \"nima\"ni tushunish uchun vaqt sarflasangiz, bu extract uchun signal. Hatto bir qatorli kod ham ajratilishi mumkin, agar nom uni aniqroq qilsa."
   - q: "Inline Function qachon o'rinli?"
     options:
-      - "Funksiya tanasi nomi kabi aniq bo'lsa yoki keraksiz bilvositalik (indirection) faqat sakrash qo'shayotgan bo'lsa"
-      - "Funksiya bir martadan ko'p chaqirilsa"
-      - "Funksiya polimorf bo'lib, subklasslarda override qilinsa"
-      - "Funksiya async bo'lsa"
+      - "Tanasi nomi kabi aniq yoki funksiya keraksiz bilvositalik qo'shsa"
+      - "Funksiya kodda bir martadan ko'p, turli modullardan chaqirilsa"
+      - "Funksiya polimorf bo'lib, subklasslarda override qilingan bo'lsa"
+      - "Funksiya `async` bo'lib, chaqiruvchilar uni `await` bilan kutsa"
     answer: 0
     explain: "Fowler katalogidagi misolda `moreThanFiveLateDeliveries(driver)` tanasi `driver.numberOfLateDeliveries > 5` nomidan ham aniqroq, shuning uchun inline qilinadi. Polimorf metodni inline qilib bo'lmaydi, chunki chaqiruv qaysi implementatsiyaga borishi runtime'da aniqlanadi."
   - q: "Extract Function mexanikasida eng ko'p xato qaysi qadamda bo'ladi?"
     options:
-      - "Yangi funksiyaga nom berishda"
-      - "Ajratilayotgan bo'lakda o'zgartiriladigan va keyin ishlatiladigan lokal o'zgaruvchilarni aniqlashda"
-      - "Funksiyani faylning oxiriga joylashtirishda"
-      - "Testlarni ishga tushirishda"
+      - "Yangi funksiyaga bo'lakning nima qilishini aytadigan nom berish qadamida"
+      - "Bo'lakda o'zgaradigan va keyin o'qiladigan o'zgaruvchilarni aniqlashda"
+      - "Yangi funksiyani faylda manba funksiyaga nisbatan qayerga qo'yishni tanlashda"
+      - "Har bir qadamdan keyin testlarni ishga tushirib, natijasini tekshirish qadamida"
     answer: 1
     explain: "Bo'lak faqat o'qiydigan o'zgaruvchilar parametr bo'ladi. Bo'lak o'zgartiradigan va keyin tashqarida ishlatiladigan o'zgaruvchi natija sifatida qaytarilishi kerak. Ikki va undan ko'p bunday o'zgaruvchi bo'lsa, bo'lakni boshqacha tanlash yoki avval Split Variable/Replace Temp with Query qilish kerak."
   - q: "Kod o'nlab mayda, bir-biriga chalkashgan funksiyalarga bo'lingan va mantiqni kuzatib bo'lmaydi. Fowler qanday yondashuvni taklif qiladi?"
     options:
-      - "Kodni noldan qayta yozish"
-      - "Har bir funksiyaga komment yozish"
-      - "Funksiyalarni alifbo tartibida joylashtirish"
-      - "Hammasini bitta katta funksiyaga inline qilib, keyin to'g'ri chegaralar bo'yicha qayta extract qilish"
+      - "Modulni noldan qayta yozib, funksiya chegaralarini boshidan to'g'ri rejalashtirish"
+      - "Har bir mayda funksiyaga u qayerdan va nima uchun chaqirilishini aytadigan komment yozish"
+      - "Funksiyalarni alifbo tartibida joylashtirib, ular orasida o'tishni IDE bilan osonlashtirish"
+      - "Bitta funksiyaga inline qilib, keyin to'g'ri chegaralarda qayta extract qilish"
     answer: 3
     explain: "Fowler Inline Function motivatsiyasida aynan shu holatni keltiradi: yomon bo'lingan funksiyalar guruhini avval bitta funksiyaga yig'ib, keyin qayta ajratish. Bu xavfsiz, mexanik qadamlar bilan amalga oshadi va noldan qayta yozishdan kamroq xavfli."
   - q: "TypeScript loyihasida `calculateFee` metodini IDE'ning \"Inline function\" buyrug'i bilan inline qilish o'rniga qo'lda inline qilish qachon zarur bo'lishi mumkin?"
     options:
-      - "Hech qachon, IDE har doim to'g'ri ishlaydi"
-      - "Funksiya bitta argument olsa"
-      - "Funksiya dinamik chaqirilsa (masalan, `obj[methodName]()`), interfeys orqali turli implementatsiyalarga ega bo'lsa yoki tanasida erta return'lar bo'lib, IDE ularni to'g'ri qayta tuzolmasa"
-      - "Funksiya export qilinmagan bo'lsa"
+      - "Hech qachon: IDE barcha chaqiruvlarni, jumladan dinamiklarini ham to'g'ri topadi"
+      - "Funksiya bitta argument olsa va u chaqiruv joyida ifoda sifatida uzatilgan bo'lsa"
+      - "Dinamik chaqiruv, polimorfizm yoki murakkab `return`lar IDE tahlilidan chiqib ketsa"
+      - "Funksiya export qilinmagan bo'lib, barcha chaqiruvlari shu faylning ichida tursa"
     answer: 2
     explain: "IDE statik tahlilga tayanadi: dinamik chaqiruvlar, polimorfizm va murakkab boshqaruv oqimi uning imkoniyatidan tashqarida bo'lishi mumkin. Bunday holda Fowler'ning qadamma-qadam mexanikasi (har bir chaqiruvni alohida almashtirib, testlash) xavfsizroq."
   - q: "Extract Function'dan keyin yangi funksiya uchun yaxshi nom topa olmayapsiz. Bu nimani bildiradi?"
     options:
-      - "Bo'lak ehtimol mustaqil tushuncha emas yoki noto'g'ri chegarada kesilgan; uni boshqacha tanlash yoki extract qilmaslik kerak"
-      - "Nomga raqam qo'shish kerak (helper1, helper2)"
-      - "Nomni keyinroq o'ylash mumkin, asosiysi bo'lish"
-      - "Nomni `doStuff` qilib qo'yish kifoya"
+      - "Bo'lak mustaqil tushuncha emas yoki noto'g'ri chegarada kesilgan"
+      - "Bunday bo'laklarni `helper1`, `helper2` kabi raqamli nomlash kerak"
+      - "Nom muhim emas: asosiysi qisqartirish, nomni keyin o'ylasa bo'ladi"
+      - "Bo'lak umumiy ish qiladi va unga `doStuff` kabi nom mos keladi"
     answer: 0
     explain: "Extract'ning butun qiymati nomda. Agar nom bo'lakni yaxshi ifodalamasa, o'quvchi baribir tanani o'qishi kerak va funksiya sayoz bo'ladi (20-dars). Nom topishning qiyinligi - dizayn haqidagi signal."
 task:

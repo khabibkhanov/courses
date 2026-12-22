@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Daraxtda 1000 ta tugun bor. Qirralar soni nechta?"
     options:
-      - "1000, chunki har bir tugun o'z qirrasiga ega"
-      - "999: ildizdan boshqa har bir tugunning ota bilan bitta qirrasi bor"
-      - "Daraxt shakliga bog'liq, aniq aytib bo'lmaydi"
-      - "1001: ildiz uchun qo'shimcha qirra hisoblanadi"
+      - "1000: har bir tugun o'ziga tegishli bitta qirraga ega"
+      - "999: ildizdan boshqa har tugunda otaga bitta qirra"
+      - "Daraxt shakliga bog'liq, aniq sonni aytib bo'lmaydi"
+      - "1001: ildizga kiruvchi qo'shimcha qirra ham sanaladi"
     answer: 1
     explain: "Ildizdan boshqa har bir tugun o'zining otasi bilan aynan bitta qirra hosil qiladi, ildizning otasi yo'q. Shuning uchun n tugunli daraxtda n - 1 qirra bor, shakldan qat'i nazar. Qirralar soni n bo'lsa, graf sikl hosil qilgan bo'lardi."
   - q: "Perfect binary tree balandligi h (ildiz balandligi 0 emas, ildizdan eng chuqur bargigacha qirralar soni h). Tugunlar soni qancha?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Sath d da 2^d tugun bor (d = 0..h), yig'indi 1 + 2 + 4 + ... + 2^h = 2^(h+1) - 1. Masalan h = 3 da 15 tugun. 2^h faqat oxirgi sathdagi barglar soni. Teskarisi ham muhim: n tugunli daraxt balandligi kamida floor(log2 n)."
   - q: "10 ta tugunli o'ng tomonga cho'zilgan zanjir (har tugunda faqat o'ng bola) heap ko'rinishidagi massivda (bola indekslari 2i + 1 va 2i + 2) saqlandi. Massiv uzunligi kamida qancha bo'lishi kerak?"
     options:
-      - "10, chunki tugunlar 10 ta"
-      - "20"
-      - "1023: oxirgi tugun indeksi 2^10 - 2"
-      - "100"
+      - "10: massivda har bir tugun uchun bitta katak yetarli"
+      - "20: har tugunning chap bolasi uchun ham joy kerak"
+      - "1023: eng oxirgi tugunning indeksi 2^10 - 2 bo'ladi"
+      - "100: kerakli joy tugunlar soni kvadratiga teng"
     answer: 2
     explain: "Ildiz indeksi 0, uning o'ng bolasi 2 * 0 + 2 = 2, keyingisi 6, 14, 30, ... Har qadamda indeks 2i + 2 bo'ladi: k-tugun indeksi 2^(k+1) - 2. 10-tugun (k = 9) indeksi 1022, demak uzunlik 1023. Massiv ko'rinishi faqat complete daraxt uchun zich, cho'zilgan daraxt uchun eksponensial joy isrof qiladi."
   - q: "Ota indeksi massivi parent[i] berilgan. Har bir tugun uchun 'bolalarini top' so'rovi n marta beriladi. parent massivini har safar boshidan ko'rib chiqsak murakkablik qancha, va uni qanday kamaytiramiz?"
     options:
-      - "O(n^2); bir marta children ro'yxatlarini qurib (O(n)), keyin har bir so'rov faqat bolalar soniga teng ish qiladi"
-      - "O(n log n); massivni saralaymiz"
-      - "O(n); parent massivi allaqachon tez"
-      - "O(n^2) va kamaytirib bo'lmaydi, chunki daraxt bunday ifodalangan"
+      - "O(n^2); children ro'yxatini bir marta O(n) da quramiz"
+      - "O(n log n); parent massivini saralab, binary search qilamiz"
+      - "O(n); har so'rov parent massividan O(1) da javob oladi"
+      - "O(n^2); parent massivi bilan buni kamaytirishning iloji yo'q"
     answer: 0
     explain: "Har bir so'rov parent massivini to'liq ko'radi: n * n qadam. Bir o'tishda children[parent[i]].push(i) bilan ro'yxatlarni qursak, keyingi so'rovlar jami n - 1 ta bola ni ko'radi. Darsdagi o'lchovda n = 4000 uchun 16 000 000 qadam o'rniga 8000 qadam chiqdi."
   - q: "Quyidagilardan qaysi biri 'balandlik' va 'chuqurlik' ta'riflarini to'g'ri ajratadi?"
     options:
-      - "Chuqurlik tugundan eng uzoq bargigacha, balandlik ildizdan tugungacha"
-      - "Ikkalasi bir xil: tugunning sathi"
-      - "Chuqurlik ildizdan tugungacha qirralar soni, balandlik tugundan o'z qism daraxtidagi eng uzoq bargigacha qirralar soni"
-      - "Chuqurlik tugunning bolalari soni, balandlik tugunlar soni"
+      - "Chuqurlik tugundan eng uzoq bargigacha, balandlik ildizdan shu tugungacha bo'lgan yo'l"
+      - "Ikkalasi bir xil kattalik: ikkalasi ham tugun turgan sathning raqamini bildiradi"
+      - "Chuqurlik ildizdan tugungacha, balandlik tugundan uzoq bargigacha qirralar soni"
+      - "Chuqurlik tugunning bolalari soni, balandlik qism daraxtidagi tugunlar soni"
     answer: 2
     explain: "Chuqurlik yuqoridan pastga o'lchanadi (ildizda 0), balandlik pastdan yuqoriga (bargda 0). Daraxtning balandligi ildiz balandligiga, ya'ni eng katta chuqurlikka teng. Bolalar soni daraja (degree) deyiladi."
   - q: "n tugunli binary tree balandligi h uchun qaysi chegara to'g'ri?"
     options:
-      - "h = log2 n har doim"
-      - "floor(log2 n) <= h <= n - 1: perfect daraxtda pastki chegara, zanjirda yuqori chegara"
-      - "h = n / 2 o'rtacha"
-      - "1 <= h <= 2"
+      - "h = log2 n: binary daraxtda har sath to'ladi"
+      - "floor(log2 n) <= h <= n - 1: zich va zanjir"
+      - "h = n / 2: o'rtacha har ikki tugunga bir sath"
+      - "1 <= h <= 2^n: balandlik eksponensial o'sadi"
     answer: 1
     explain: "Balandligi h bo'lgan binary tree'da ko'pi bilan 2^(h+1) - 1 tugun bor, demak n <= 2^(h+1) - 1 va h >= log2(n + 1) - 1, bu butun songa yaxlitlaganda kamida floor(log2 n). Zanjirda h = n - 1. Daraxt algoritmlarining tezligi ko'pincha h ga bog'liq, shuning uchun balandlikni nazorat qilish keyingi darslarning markaziy mavzusi."
 task:

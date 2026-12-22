@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "lowerBound(a, x) ni quyidagicha yozdik: lo = 0, hi = a.length; while (lo < hi) { mid = floor((lo + hi) / 2); if (a[mid] < x) lo = mid; else hi = mid; }. Qaysi kirishda sikl to'xtamaydi?"
     options:
-      - "a = [], x = 1"
-      - "a = [9, 9, 9], x = 9"
-      - "a = [1, 2], x = 5: lo = 0, hi = 2 dan lo = 1 ga o'tadi, keyin lo = 1, hi = 2, mid = 1, a[1] < 5 bo'lgani uchun lo yana 1 bo'lib qoladi"
-      - "a = [3, 4], x = 3"
+      - "a = [], x = 1: hi = 0 bo'lgani uchun lo va hi hech qachon yaqinlashmaydi"
+      - "a = [9, 9, 9], x = 9: teng elementlarda hi = mid diapazonni qisqartirmaydi"
+      - "a = [1, 2], x = 5: lo = 1, hi = 2 bo'lganda mid = 1 chiqib, lo o'zgarmay qoladi"
+      - "a = [3, 4], x = 3: javob 0-indeksda, hi = mid esa u yergacha tushmaydi"
     answer: 2
     explain: "lo = mid xato: mid pastga yaxlitlanadi, hi = lo + 1 bo'lganda mid = lo, shuning uchun a[lo] < x bo'lsa lo o'zgarmaydi va diapazon qisqarmaydi. To'g'ri yozuv lo = mid + 1. Bo'sh massivda sikl umuman boshlanmaydi. [9, 9, 9] va [3, 4] da a[mid] < x har doim yolg'on, shuning uchun faqat hi = mid ishlaydi, hi kamayadi va sikl tugaydi."
   - q: "Lower bound sikli qaysi invariantni saqlaydi (yarim ochiq [lo, hi) oraliq uchun)?"
     options:
-      - "a[lo] <= x <= a[hi]"
-      - "Barcha i < lo uchun a[i] < x; barcha i >= hi uchun a[i] >= x. Javob [lo, hi] ichida"
-      - "x massivda mavjud va lo, hi orasida"
-      - "hi - lo har safar aniq ikki baravar kamayadi"
+      - "a[lo] <= x <= a[hi]: x doim ikki chegaradagi qiymatlar orasida yotadi"
+      - "i < lo uchun a[i] < x va i >= hi uchun a[i] >= x; javob [lo, hi] ichida"
+      - "x massivda mavjud va uning indeksi har qadamda lo va hi orasida yotadi"
+      - "hi - lo har qadamda aniq ikki baravar kamayadi, shuning uchun sikl tugaydi"
     answer: 1
     explain: "Invariant javob (birinchi a[i] >= x) har doim [lo, hi] da ekanini kafolatlaydi, chunki chapdagilar kichik, o'ngdagilar yetarlicha katta. x massivda bo'lmasligi mumkin, a[hi] esa hi = n bo'lganda mavjud emas. Diapazon ikki baravar emas, kamida bittaga qisqaradi: har qadamda yangi o'lcham eski o'lchamning yarmidan oshmaydi, lekin aniq yarmi bo'lishi shart emas."
   - q: "n = 1 000 000 ta elementli massivda lower bound eng ko'pi bilan nechta o'rta nuqtani tekshiradi?"
@@ -38,18 +38,18 @@ quiz:
     explain: "Qolgan diapazon o'lchami har qadamda ko'pi bilan floor(m / 2) ga tushadi (m = hi - lo), chunki yoki hi = mid, yoki lo = mid + 1. 10^6 dan 0 gacha tushish uchun floor(log2 n) + 1 = 20 qadam kerak. Darsdagi o'lchov 10^6 elementda eng ko'pi 20 tekshiruv berdi."
   - q: "JavaScript'da lo = 1 500 000 000, hi = 2 000 000 000 bo'lsa, (lo + hi) >> 1 nima beradi va nega?"
     options:
-      - "NaN, chunki >> faqat manfiy sonlarda ishlaydi"
-      - "1 750 000 001, chunki >> yuqoriga yaxlitlaydi"
-      - "1 750 000 000, hammasi to'g'ri"
-      - "Manfiy son: >> operatori qiymatni 32-bitli butun songa aylantiradi va 3.5 * 10^9 sig'masdan o'ralib ketadi"
+      - "NaN: >> operatori 2^30 dan katta sonlar ustida ishlay olmaydi"
+      - "1 750 000 001: >> operatori bo'linmani yuqoriga yaxlitlaydi"
+      - "1 750 000 000: Number bu yig'indini aniq saqlaydi"
+      - "Manfiy son: yig'indi 32-bitli butunga sig'may o'raladi"
     answer: 3
     explain: "Bitli operatorlar operandlarni 32-bitli ishorali butun songa o'tkazadi. 3 500 000 000 > 2^31 - 1 bo'lgani uchun natija manfiy (-397 483 648). lo + ((hi - lo) >> 1) yoki Math.floor((lo + hi) / 2) to'g'ri: Number 2^53 gacha butun sonlarni aniq saqlaydi."
   - q: "lowerBound(a, x) hamma elementdan katta x uchun nimani qaytaradi va bu nega qulay?"
     options:
-      - "-1, chunki element topilmadi"
-      - "a.length - 1: oxirgi element"
-      - "a.length: x ni tartibni buzmasdan qo'yish mumkin bo'lgan o'rin (insertion point), alohida holat shart emas"
-      - "undefined"
+      - "-1: element topilmaganining odatiy belgisi, tekshirish oson"
+      - "a.length - 1: eng yaqin element, ya'ni massivning oxirgisi"
+      - "a.length: bu x ni tartibni buzmay qo'yish mumkin bo'lgan o'rin"
+      - "undefined: a[lo] massivdan tashqarida, xatoni darrov ko'rsatadi"
     answer: 2
     explain: "Birinchi a[i] >= x bo'lgan indeks yo'q bo'lsa, javob hi ning boshlang'ich qiymati a.length. Bu x ni saralangan massivga qo'shish indeksi ham. -1 yoki undefined har chaqiruvchida alohida tekshiruv talab qiladi, a.length - 1 esa noto'g'ri, chunki oxirgi element ham x dan kichik."
   - q: "Quyidagilardan qaysi birida binary search qo'llab bo'lmaydi?"

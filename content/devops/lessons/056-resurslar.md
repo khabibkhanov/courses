@@ -24,18 +24,18 @@ quiz:
     explain: "Request va limit teng emas, shuning uchun Burstable. Scheduler faqat requests yig'indisini node'ning allocatable qiymatiga solishtiradi. Limits joylashtirishga ta'sir qilmaydi va haqiqiy sarf (usage) umuman ishlatilmaydi. Guaranteed uchun har resursda request limit'ga teng bo'lishi shart."
   - q: "Ikki konteyner: birinchisi 100m limitli CPU'ni to'liq yutadi, ikkinchisi 256Mi limitli xotirani oshib ketadi. Har birida nima bo'ladi?"
     options:
-      - "Ikkalasi ham darhol o'ldiriladi, chunki limit oshdi"
-      - "Birinchisi OOMKilled bo'ladi, ikkinchisi sekinlashadi"
-      - "CPU konteyneri throttling bilan sekinlashadi (jarayon o'lmaydi), xotira konteyneri OOMKilled bo'ladi (exit 137)"
-      - "Ikkalasi ham faqat sekinlashadi, kernel hech narsani o'ldirmaydi"
+      - "Ikkalasi ham limit oshgani uchun darhol o'ldirilib, qayta ishga tushiriladi"
+      - "CPU konteyneri OOMKilled bo'ladi, xotira konteyneri esa swap'ga o'tib sekinlashadi"
+      - "CPU konteyneri sekinlashadi, xotira konteyneri OOMKilled bo'ladi"
+      - "Ikkalasi ham sekinlashadi: kernel limit oshganda jarayonni to'xtatib turadi"
     answer: 2
     explain: "CPU siqiladigan (compressible) resurs: CFS quota tugagach jarayon keyingi period'gacha to'xtatiladi. Xotira siqilmaydigan resurs: ajratilgan xotirani qaytarib olib bo'lmaydi, shuning uchun cgroup limit oshganda kernel OOM killer jarayonni o'ldiradi va kubelet `OOMKilled`, exit kodi 137 ni qayd etadi. Real klasterda 100m limitli busy-loop konteynerida 50 period'ning 50 tasi throttled bo'ldi."
   - q: "Node'da 4 CPU allocatable, ikki pod 2 CPU dan request qilgan, lekin haqiqiy sarf 3% atrofida. Yangi pod `cpu: 500m` request qiladi va `Pending` bo'lib qoladi: `0/1 nodes are available: 1 Insufficient cpu`. Nega?"
     options:
-      - "Scheduler haqiqiy sarfni emas, requests yig'indisini hisoblaydi: 4 CPU allaqachon band deb hisoblanadi, 500m sig'maydi"
-      - "metrics-server ishlamayapti, shuning uchun scheduler sarfni bilolmaydi"
-      - "Pod'ning limit'i yo'q, shuning uchun uni joylashtirib bo'lmaydi"
-      - "Node'ning CPU'si faqat Guaranteed pod'lar uchun ajratilgan"
+      - "Scheduler sarfni emas, requests yig'indisini hisoblaydi: 4 CPU band"
+      - "metrics-server ishlamayapti, shuning uchun scheduler real sarfni bilolmaydi"
+      - "Pod'da CPU limit yo'q, scheduler limit'siz pod'ni joylashtira olmaydi"
+      - "Node'ning bo'sh CPU'si Guaranteed klassidagi pod'lar uchun zaxiralangan"
     answer: 0
     explain: "Scheduler joylashtirishni requests asosida hal qiladi (NodeResourcesFit): node'dagi pod'lar requests yig'indisi plus yangi request allocatable'dan oshmasligi kerak. Sarf past bo'lishi muhim emas. Shu sababli oshirib yuborilgan requests klasterni bo'sh turgan, lekin 'to'lgan' qiladi. Metrics-server joylashtirishda ishtirok etmaydi, limit esa talab emas."
   - q: "Burstable pod'ning konteyneri `memory: 512Mi` request qilgan, node xotirasi 8Gi (8192Mi). Kubelet manbasidagi formula bo'yicha konteyner jarayonining `oom_score_adj` qiymati qancha?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Burstable uchun `1000 - (1000 * memoryRequest) / memoryCapacity` butun bo'linma bilan: `1000 - 1000*512/8192 = 1000 - 62 = 938`. -997 Guaranteed uchun, 1000 BestEffort uchun, 62 esa faqat ayirma. Qiymat qancha yuqori bo'lsa, node xotirasi tugaganda kernel shu jarayonni shuncha oldin o'ldiradi: kam request qilib ko'p ishlatuvchi pod birinchi nishon."
   - q: "Konteyner 100m CPU limitli (CFS period 100 ms, quota 10 ms). Bitta thread'li so'rov 30 ms sof CPU vaqti talab qiladi. Period boshida boshlangan so'rov qariyb qancha vaqtda tugaydi?"
     options:
-      - "30 ms: CPU limit faqat o'rtacha sarfni cheklaydi"
-      - "210 ms: 10 ms ishlaydi, 90 ms kutadi, yana 10 ms ishlaydi, 90 ms kutadi, oxirgi 10 ms"
-      - "300 ms: har millisekund uchun 10 ms kutadi"
-      - "100 ms: faqat bitta period kutadi"
+      - "30 ms: CPU limit uzoq muddatli o'rtacha sarfni cheklaydi"
+      - "210 ms: 3 x 10 ms ishlaydi, orada 2 x 90 ms kutadi"
+      - "300 ms: har 1 ms CPU uchun 10 ms real vaqt ketadi"
+      - "100 ms: bitta period kutib, qolgan ishni bir yo'la bajaradi"
     answer: 1
     explain: "Quota tugagach konteyner period oxirigacha to'xtatiladi. 30 ms CPU uchun uchta 10 ms quota kerak: ikki period to'liq throttling (2 x 90 ms) plus 3 x 10 ms ishlash, jami 210 ms. Ya'ni limit o'rtacha sarfni emas, har period'ga tushadigan ruxsat etilgan CPU vaqtini cheklaydi va past o'rtacha sarfda ham so'rovlar uzayishi mumkin."
   - q: "Pod'da faqat limits berilgan: `limits: {cpu: 500m, memory: 256Mi}`, requests yo'q. Pod'ning QoS klassi va sababi qaysi?"
     options:
-      - "BestEffort, chunki requests yozilmagan"
-      - "Burstable, chunki request limit'ga teng emas (nol)"
-      - "Guaranteed: API requests ko'rsatilmasa, uni limits'ga default qiladi, shuning uchun ikkala resursda request limit'ga teng"
-      - "QoS klassi aniqlanmaydi va pod rad etiladi"
+      - "BestEffort: requests yozilmagan, limits QoS klassiga ta'sir qilmaydi"
+      - "Burstable: request ko'rsatilmagan, demak nol va limit'ga teng emas"
+      - "Guaranteed: ko'rsatilmagan request qiymati limit qiymatiga default bo'ladi"
+      - "QoS aniqlanmaydi: requests'siz limits berilgan pod'ni API rad etadi"
     answer: 2
     explain: "Defaulting bosqichida request ko'rsatilmagan, limit esa ko'rsatilgan resursda request limit qiymatiga o'rnatiladi. Natijada cpu va memory'ning request'i limit'ga teng va nolga teng emas: Guaranteed. Faqat bitta resurs (masalan faqat memory) ko'rsatilsa, ikkinchisi nol/nol bo'lib, pod Burstable bo'ladi."
 task:
@@ -488,7 +488,7 @@ check("faqat memory berilsa Burstable; chegaralar 3 va 999", () => same2(podQos(
 - **Limit oqishning davosi emas.** Laboratoriya ko'rsatganidek, limitni oshirish OOM'ni kechiktiradi. Oqishni heap snapshot va xotira grafigi bilan toping, limitni esa haqiqiy ish yukiga qo'ying.
 - **BestEffort faqat tashlab ketsa bo'ladigan ishlar uchun.** Bu pod'larga hech narsa kafolatlanmaydi: node tor bo'lsa birinchi eviction va birinchi OOM nishoni. Production servislarga request qo'ying.
 - **Requests'ni "ehtiyot shart" bilan oshirmang.** Scheduler faqat requests'ni ko'radi: kattalashtirilgan request'lar node'ni "to'lgan" qiladi (`Insufficient cpu`), bu esa keraksiz node va xarajat degani. Request'larni haqiqiy sarfning yuqori foizilariga qarab, p95 atrofida tanlang.
-- **Limit konteyner ichidagi muhitni aytmaydi.** Node.js, JVM va boshqa runtime'lar default holda node'ning CPU va xotirasiga qarab o'z hisoblarini qiladi (worker'lar soni, heap hajmi). Limit'ni ularga alohida bering (`--max-old-space-size`, thread pool o'lchami), aks holda ular limitdan oshib ketadi.
+- **Limit konteyner ichidagi muhitni aytmaydi.** Runtime'larning default hisoblari (worker'lar soni, heap hajmi) limitga mos chiqmasligi mumkin: masalan, Node.js'da `os.cpus().length` node'ning hamma CPU'sini ko'rsatadi, default heap chegarasi esa kichik limitda undan baland qoladi (Linux kursi, 50-dars). Limit'ni ularga alohida bering (`--max-old-space-size`, thread pool o'lchami), aks holda ular limitdan oshib ketadi.
 
 ## Production'da
 

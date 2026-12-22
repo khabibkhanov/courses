@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Role faqat `list` verb'ini `secrets` uchun beradi, `get` yo'q. Auditor nima deb yozadi?"
     options:
-      - "Xavf past: list faqat nomlarni ko'rsatadi"
-      - "Secret mazmuni o'qiladi: list javobi obyektlarning o'zini qaytaradi, shuning uchun get bilan bir xil og'irlikda"
-      - "Xavf yo'q: get bo'lmasa ma'lumot olinmaydi"
-      - "Faqat watch qo'shilsa xavfli"
+      - "Xavf past: `list` obyekt nomlari va metadata'ni qaytaradi, qiymatlarni emas"
+      - "Secret mazmuni o'qiladi: `list` javobi obyektlarning o'zini to'liq qaytaradi"
+      - "Xavf yo'q: `get` verb'i berilmagan, demak Secret qiymatini olib bo'lmaydi"
+      - "Xavf `watch` qo'shilganda paydo bo'ladi: `list` o'zi qiymatni ko'rsatmaydi"
     answer: 1
     explain: "Kubernetes RBAC good practices aniq aytadi: list va watch ham Secret mazmunini ochadi. Keng tarqalgan xato list'ni nomlar ro'yxati deb o'ylash."
   - q: "SA `deploy-bot` faqat `shop` namespace'ida `deployments` yarata oladi, `secrets` ruxsati yo'q. Qaysi xulosa to'g'ri?"
     options:
-      - "Secret'larga yo'l yo'q: RBAC'da secrets yozilmagan"
-      - "Deployment pod yaratmaydi, shuning uchun risk yo'q"
-      - "Faqat cluster-admin bo'lsa xavfli"
-      - "Namespace'dagi Secret va ServiceAccount'larga bilvosita kirish bor: workload yaratgan kishi ularni pod'ga ulashi mumkin"
+      - "Secret'larga yo'l yo'q: Role'da `secrets` resursi yozilmagan, RBAC esa qolganini rad etadi"
+      - "Risk yo'q: `deployments` yaratish pod yaratish emas, pod'larni controller alohida yaratadi"
+      - "Xavf `cluster-admin` bilan paydo bo'ladi, namespace darajasidagi Role Secret'ga yetmaydi"
+      - "Secret va ServiceAccount'larga bilvosita kirish bor: ularni yaratilgan pod'ga ulash mumkin"
     answer: 3
     explain: "Workload yaratish ruxsati o'sha namespace'dagi Secret, ConfigMap, PersistentVolume va ServiceAccount huquqlarini bilvosita beradi. Shuning uchun namespace ichidagi chegara zaif hisoblanadi va turli ishonch darajasi alohida namespace'ga ajratiladi."
   - q: "Monitoring SA'ga `get nodes/proxy` berilgan. Jamoa: \"faqat o'qish\". Nega bu noto'g'ri?"
     options:
-      - "`get` har doim yozishga ham ruxsat beradi"
-      - "nodes/proxy orqali kubelet API'ga kirish ochiladi; u pod'larda amal bajarishni ham qamraydi va bu kirish audit log va admission'ni chetlaydi"
-      - "nodes/proxy faqat node label'larini o'zgartiradi"
-      - "Bu resurs faqat system:masters uchun ishlaydi"
+      - "`get` verb'i Kubernetes'da har qanday resursga yozish huquqini ham o'zi bilan beradi"
+      - "Kubelet API ochiladi: pod'larda amal bajarish mumkin, audit va admission chetlanadi"
+      - "`nodes/proxy` node label va taint'larini o'zgartiradi, pod'lar boshqa node'ga ko'chadi"
+      - "Bu subresource `system:masters` uchun ishlaydi, SA'ga berilgani kuchga kirmaydi"
     answer: 1
     explain: "Hujjat ogohlantiradi: kubelet API'dagi ba'zi amallar websocket GET bilan boshlanadi, shuning uchun get bu yerda faqat o'qish emas. Kuzatuv uchun odatda nodes/metrics kabi torroq subresource yetadi."
   - q: "`ci` namespace'idagi ServiceAccount'ga `ClusterRoleBinding` orqali rol berilgan. Eng to'g'ri birinchi tuzatish qaysi?"
     options:
-      - "Binding'ni kerakli namespace'lardagi RoleBinding'larga almashtirish va verb'larni haqiqiy ehtiyojga qisqartirish"
-      - "ServiceAccount nomini o'zgartirish"
-      - "Rolga deny qoidasi qo'shib secrets'ni yopish"
-      - "Tokenni har kuni yangilash"
+      - "RoleBinding'larga almashtirib, verb'larni haqiqiy ehtiyojga qisqartirish"
+      - "ServiceAccount nomini o'zgartirib, eski nomga berilgan tokenlarni bekor qilish"
+      - "ClusterRole'ga deny qoidasi qo'shib, boshqa namespace'lardagi Secret'larni yopish"
+      - "ClusterRoleBinding'ni qoldirib, ServiceAccount tokenini har kuni yangilab turish"
     answer: 0
     explain: "RBAC faqat ruxsat beradi, deny yo'q. Qamrov binding turi bilan cheklanadi, huquq esa role qoidalari bilan. Token muddati ruxsatlar hajmini o'zgartirmaydi."
   - q: "Ilova API serveriga hech qachon murojaat qilmaydi. Pod spec'ida nima tavsiya qilasiz?"
     options:
-      - "`hostNetwork: true`"
-      - "`default` ServiceAccount'ga `view` roli"
-      - "`automountServiceAccountToken: false`, va kerak bo'lsa alohida ruxsatsiz ServiceAccount"
-      - "Token'ni Secret'ga ko'chirib qo'lda ulash"
+      - "API murojaatlarini ajratish uchun pod'da `hostNetwork: true` yoqib qo'yish"
+      - "`default` ServiceAccount'ga faqat o'qiydigan `view` rolini biriktirib qo'yish"
+      - "`automountServiceAccountToken: false` bilan token ulanmasligini ta'minlash"
+      - "Muddatsiz tokenni Secret'da yaratib, pod'ga qo'lda volume sifatida ulash"
     answer: 2
     explain: "Kerak bo'lmagan credential pod'da turmasligi kerak. Qo'lda yaratilgan token Secret'i muddatsiz bo'lib qoladi, bu yomonroq."
   - q: "`kubectl auth can-i` natijasi `no`, lekin foydalanuvchi baribir pod'da buyruq bajardi (audit log'da ko'rinmaydi). Qaysi yo'lni tekshirasiz?"
     options:
-      - "RBAC deny qoidasi ishlamayapti"
-      - "NetworkPolicy yo'qligi"
-      - "ResourceQuota noto'g'ri sozlangan"
-      - "Kubelet API'ga nodes/proxy orqali kirish: u API server audit'ini chetlaydi"
+      - "RBAC'dagi deny qoidasi noto'g'ri tartibda yozilib, ishlamay qolgan bo'lishi"
+      - "Namespace'da NetworkPolicy yo'qligi tufayli pod'ga tarmoqdan kirilgan bo'lishi"
+      - "ResourceQuota noto'g'ri sozlanib, foydalanuvchiga ortiqcha huquq berib qo'ygani"
+      - "`nodes/proxy` orqali kubelet API'ga to'g'ridan-to'g'ri kirish: u API audit'ini chetlaydi"
     answer: 3
     explain: "nodes/proxy kubelet API'ga yo'l ochadi va bu yo'ldagi amallar API server audit log'ida alohida ko'rinmaydi. Shuning uchun bu ruxsat juda kam subyektda bo'lishi kerak. RBAC'da deny qoidasi yo'q, NetworkPolicy va ResourceQuota esa bu savolga aloqasiz."
 task:

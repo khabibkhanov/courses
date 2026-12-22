@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Grafda `Dispatchers -[AdminTo]-> WS-101` va `WS-101 -[HasSession]-> a.karimov` qirralari bor. `m.ergasheva` - Dispatchers a'zosi. Bu yo'l nimani anglatadi?"
     options:
-      - "m.ergasheva a.karimov parolini biladi"
-      - "a.karimov dispetcherning administratori"
-      - "Yo'l faqat ikkala foydalanuvchi onlayn bo'lsa bor"
-      - "Dispetcher lokal administrator bo'lgani uchun shu kompyuterdagi a.karimov sessiyasiga xavf soladi; bu konfiguratsiyadan kelib chiqqan imkoniyat, sodir bo'lgan hodisa emas"
+      - "Guruh a'zosi m.ergasheva kompyuter orqali a.karimov parolini allaqachon bilib olgan"
+      - "a.karimov shu kompyuterda ishlagani uchun dispetcherlar ustidan administrator hisoblanadi"
+      - "Yo'l m.ergasheva va a.karimov bir vaqtda onlayn bo'lib, sessiya ochgandagina mavjud"
+      - "Dispetcher a.karimov sessiyasiga xavf soladi: bu imkoniyat, hodisa emas"
     answer: 3
     explain: "Qirralar yo'nalishi imtiyoz yo'nalishi. Lokal administrator kompyuterdagi sessiyalar va sirlarga xavf soladi. Graf imkoniyatni ko'rsatadi; kimdir ishlatgani haqida dalil emas, HasSession esa o'lchov paytidagi holat."
   - q: "Nega eng qisqa yo'lni yopish yetarli emas?"
     options:
-      - "Chunki eng qisqa yo'l har doim noto'g'ri"
-      - "Boshqa foydalanuvchi yoki boshqa qirralar orqali muqobil yo'l qolishi mumkin; retest hamma ahamiyatli boshlanish nuqtalari uchun o'tkaziladi"
-      - "Chunki graf yo'llarni eslab qolmaydi"
-      - "Faqat uzun yo'llar xavfli"
+      - "Eng qisqa yo'l odatda graf xatosi bo'ladi, haqiqiy xavf esa eng uzun yo'lda"
+      - "Muqobil yo'l qolishi mumkin: ahamiyatli boshlanish nuqtalarining hammasi retest qilinadi"
+      - "Graf yopilgan qirrani eslab qolmaydi va uni keyingi yig'ishda yana ko'rsataveradi"
+      - "Qisqa yo'l himoyachiga tez ko'rinadi, hujumchi esa doim uzun yo'llarni tanlaydi"
     answer: 1
     explain: "Laboratoriyada `m.ergasheva` yo'li yopilgandan keyin `s.tursunov` Developers orqali Domain Admins'ga hamon yetadi. Tuzatish umumiy bo'g'inlar va barcha manbalar bo'yicha tekshiriladi."
   - q: "`MemberOf` (primary group, masalan Domain Users) qirrasini tuzatish rejasiga kiritib bo'ladimi?"
     options:
-      - "Ha, har doim birinchi bo'lib olib tashlanadi"
-      - "Faqat DC'da"
-      - "Yo'q, laboratoriyada ham, amalda ham primary group a'zoligi oddiy a'zolik kabi o'chirilmaydi; boshqa bo'g'in kesiladi"
-      - "Faqat GPO orqali"
+      - "Ha: primary group qirrasi birinchi navbatda guruhning `member` ro'yxatidan oson olib tashlanadi"
+      - "Buni DC'ning o'zida, `member` atributidan akkauntni qo'lda o'chirib qilsa bo'ladi"
+      - "Yo'q: primary group a'zoligini oddiy a'zolik kabi o'chirib bo'lmaydi, boshqa bo'g'in kesiladi"
+      - "GPO orqali bo'ladi: Restricted Groups akkauntni primary group'dan chiqaradi"
     answer: 2
     explain: "Primary group a'zoligi `member` ro'yxatida saqlanmaydi va shunchaki olib tashlanmaydi. Tuzatish odatda huquq (ACE), lokal admin yozuvi yoki sessiya qoidasiga qaratiladi."
   - q: "`HasSession` qirrasini yo'qotishning to'g'ri usuli qaysi?"
     options:
-      - "Tiering: imtiyozli akkauntlarning quyi tier kompyuterlariga kirishini logon cheklovlari va alohida admin ish stansiyasi bilan taqiqlash"
-      - "Kompyuterni o'chirib qo'yish"
-      - "Foydalanuvchi parolini uzaytirish"
-      - "LDAP so'rovlarini bloklash"
+      - "Tiering: imtiyozli akkauntlarning quyi tier kompyuteriga kirishini taqiqlash"
+      - "Sessiyasi bor kompyuterni bir marta o'chirib yoqib, qirrani grafdan yo'qotish"
+      - "Imtiyozli foydalanuvchi parolini uzunroq va murakkabroq parolga almashtirish"
+      - "Oddiy foydalanuvchilardan kelayotgan LDAP so'rovlarini DC darajasida bloklash"
     answer: 0
     explain: "Sessiya vaqtinchalik holat, uni bir marta tugatish yetarli emas: qayta paydo bo'ladi. Sababni (imtiyozli akkaunt qayerga login qilishi mumkinligini) yo'qotish kerak (62-dars)."
   - q: "Himoyachi BloodHound kabi graf vositasini o'z domenida ishlatsa, eng muhim ehtiyot qaysi?"
     options:
-      - "Natijani ochiq umumiy papkaga qo'yish, hamma ko'rsin"
-      - "Faqat production'da tunda yuritish"
-      - "Graf ma'lumoti hujum xaritasi: kirishni cheklash, shifrlab saqlash va muddat tugagach o'chirish; yig'ish esa oldindan kelishilgan"
-      - "Hech qanday ehtiyot shart emas, ma'lumot ochiq"
+      - "Natijani ochiq umumiy papkaga qo'yish, har bir jamoa o'z yo'llarini o'zi ko'rib tuzatsin"
+      - "Yig'ishni SOC'ga bildirmay tunda yuritish, shunda natija kundalik ishga bog'liq bo'lmaydi"
+      - "Graf hujum xaritasi: kirishni cheklab, shifrlab saqlash, muddati tugagach o'chirish"
+      - "Alohida ehtiyot shart emas: grafdagi ma'lumotni har bir domen foydalanuvchisi ko'ra oladi"
     answer: 2
     explain: "Graf imtiyoz yo'llarini tayyor holda ko'rsatadi, shuning uchun u o'zi sezgir ma'lumot. Yig'ish SOC'ga xabar qilinadi, chunki ko'p LDAP so'rov va sessiya tekshiruvi shubhali ko'rinadi."
 task:

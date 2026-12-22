@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Autentifikatsiyasiz skan OpenSSH zaifligini ko'rsatdi, autentifikatsiyali skan esa paket tuzatilgan deb tozaladi. Bu nima?"
     options:
-      - "Autentifikatsiyali skanning false negative'i"
-      - "Banner asosidagi false positive, paket ma'lumoti uni rad etadi"
-      - "Ikkala skan ham noto'g'ri"
-      - "Zaiflik faqat tashqaridan ishlaydi"
+      - "Autentifikatsiyali skanning false negative'i: banner'dagi versiya ancha aniqroq"
+      - "Banner asosidagi false positive: distributivning paket ma'lumoti uni rad etadi"
+      - "Ikkala skan ham noto'g'ri: natijalar zid bo'lsa, hech biriga ishonilmaydi"
+      - "Zaiflik faqat tashqaridan ishlaydi, shuning uchun ichki skan uni ko'rmadi"
     answer: 1
     explain: "Banner upstream raqamni ko'rsatadi, distributiv esa tuzatishni backport qilgan. Paket versiyasi kuchliroq dalil."
   - q: "`sudo` lokal zaifligi faqat autentifikatsiyali skanda chiqdi. Autentifikatsiyasiz skan uchun bu nima?"
     options:
-      - "False positive"
-      - "Kutilgan hisobot shakli"
-      - "False negative: zaiflik bor, lekin ko'rish imkoni yo'q edi"
-      - "Scope buzilishi"
+      - "False positive: ikkinchi skan ko'rmagan zaiflik mavjud emas"
+      - "Kutilgan hisobot shakli: lokal zaiflik tashqi hisobotga kirmaydi"
+      - "False negative: zaiflik bor, lekin uni ko'rish imkoni bo'lmagan"
+      - "Scope buzilishi: host ichidagi paketlar alohida ruxsat talab qiladi"
     answer: 2
     explain: "Tarmoqqa e'lon qilinmaydigan komponentni tashqaridan ko'rib bo'lmaydi. Bo'sh natija toza degani emas."
   - q: "Appliance'da autentifikatsiyali tekshiruv imkoni yo'q. Hisobotda to'g'ri yozuv?"
     options:
-      - "Appliance toza"
-      - "Appliance scope'dan chiqariladi"
-      - "Root parol so'ralsin va barcha paketlar qo'lda ko'chirilsin"
-      - "Faqat tarmoqdan ko'ringan natija, ichki paketlar tekshirilmagan; vendor advisory'si bilan qo'shimcha tekshiruv kerak"
+      - "Appliance toza: tashqi skan topilma bermagan bo'lsa, ichini tekshirish shart emas"
+      - "Appliance scope'dan chiqariladi va hisobotda u haqida hech narsa yozilmaydi"
+      - "Root parol so'ralib, barcha paketlar qo'lda ko'chirilmaguncha hisobot berilmaydi"
+      - "Faqat tarmoqdan ko'ringani yoziladi, ichki paketlar tekshirilmagani qayd etiladi"
     answer: 3
     explain: "Qamrov cheklovi ochiq yoziladi. Appliance'da umumiy Linux tekshiruvi ko'pincha qo'llanmaydi, vendor manbasi kerak."
   - q: "Skan akkaunti uchun eng yaxshi yondashuv?"
     options:
-      - "Domain Admin akkaunti, hamma narsa ko'rinsin"
-      - "Administratorning shaxsiy akkaunti"
-      - "Alohida akkaunt, faqat kerakli huquq, kalit bilan, kirishi kuzatiladi"
-      - "Hamma serverda bir xil parolli mahalliy akkaunt"
+      - "Domain Admin akkaunti: huquq cheklovisiz skaner hamma narsani ko'radi"
+      - "Administratorning shaxsiy akkaunti: unda kerakli huquqlar allaqachon bor"
+      - "Alohida akkaunt: eng kam huquq, kalit bilan kirish va kuzatuv"
+      - "Hamma serverda bir xil parolli mahalliy akkaunt: boshqarish oson bo'ladi"
     answer: 2
     explain: "Skan akkaunti ko'p tizimga kiradi va o'zlashtirilsa katta zarar beradi. Eng kam huquq va kuzatuv shart."
   - q: "Nega skan natijasida `false positive` ulushi haqida hisobotda gapirish kerak?"
     options:
-      - "Administratorlar vaqtini va ishonchini saqlash uchun: tasdiqlanmagan qatorlar ajratilishi kerak"
-      - "CVSS balli shundan hisoblanadi"
-      - "Qonun buni talab qiladi"
-      - "Skan tezligiga ta'sir qiladi"
+      - "Administratorlar vaqti va ishonchi uchun tasdiqlanmagan qatorlar ajratiladi"
+      - "Har bir topilmaning CVSS balli false positive ulushidan kelib chiqib hisoblanadi"
+      - "Qonun har qanday skan hisobotida bu ulushni foizda ko'rsatishni talab qiladi"
+      - "Bu ulush keyingi skanning tezligi va tarmoqqa beradigan yuklamasini belgilaydi"
     answer: 0
     explain: "Keraksiz qatorlar haqiqiy xavfni ko'mib yuboradi. Tasdiqlash va belgilash hisobot sifatini belgilaydi."
   - q: "Skaner tarmoqni to'xtatib qo'ydi. Keyingi safar birinchi o'zgartiriladigan narsa?"
     options:
-      - "Skanni yashirin qilish"
-      - "Tezlik va parallellik, xavfli tekshiruvlarni o'chirish, vaqt oynasi va to'xtatish aloqasi"
-      - "Natijalarni kamroq yozish"
-      - "Mijozga xabar bermaslik"
+      - "Skanni yashirin qilish: mijoz va monitoring sezmasa, uzilish ham bo'lmaydi"
+      - "Tezlik va xavfli tekshiruvlarni cheklash, vaqt oynasi va aloqani kelishish"
+      - "Natijalarni kamroq yozish: log hajmi kamaysa, tarmoqqa yuklama ham kamayadi"
+      - "Mijozga oldindan xabar bermaslik: shunda tarmoqning real holati ko'rinadi"
     answer: 1
     explain: "SP 800-115 skanerlar xalal berishi mumkinligini eslatadi. Tezlik va turlar RoE bilan kelishiladi; yashirish kursning maqsadi emas."
 task:

@@ -30,18 +30,18 @@ quiz:
     explain: "EADDRINUSE bind() yoki listen() da paydo bo'ladi, agar shu manzilda boshqa socket tinglayotgan bo'lsa. Node'da server socket'lari SO_REUSEADDR bilan ochiladi, shuning uchun TIME_WAIT holatidagi eski ulanishlar bind'ga to'sqinlik qilmaydi. Limit bilan bu xato bog'liq emas."
   - q: "`strace` da klient uchun `connect(3, {...port 9056...}, 16) = -1 EINPROGRESS (Operation now in progress)` ko'rinadi. Bu nimani bildiradi?"
     options:
-      - "Server ulanishni rad etdi, qayta urinish kerak"
-      - "Handshake boshlandi, ammo socket non-blocking, shuning uchun connect darhol qaytdi; tugashini socket yozishga tayyor bo'lganda SO_ERROR bilan tekshirish kerak"
-      - "Tarmoq mavjud emas, ulanish bo'lmaydi"
-      - "connect() ikki marta chaqirilgan"
+      - "Server ulanishni rad etdi: klient socket'ni yopib, ulanishni qaytadan boshlashi kerak"
+      - "Handshake boshlandi, socket non-blocking; natija keyin SO_ERROR bilan tekshiriladi"
+      - "Tarmoqqa yo'l topilmadi: SYN yuborilmagan va ulanish bu socket'da o'rnatilmaydi"
+      - "Bu socket'da connect() oldinroq chaqirilgan va kernel ikkinchi chaqiruvni rad etdi"
     answer: 1
     explain: "Non-blocking socket'da connect() handshake tugashini kutmaydi va -1 EINPROGRESS qaytaradi. Bu xato emas: ilova socket'ni poll/epoll bilan yozish uchun kuzatadi, tayyor bo'lgach `getsockopt(SO_ERROR)` natijasi 0 bo'lsa ulanish o'rnatilgan. Rad etish ECONNREFUSED bilan ko'rinadi."
   - q: "Mijoz `connect()` dan muvaffaqiyatli qaytdi va ma'lumot yubordi, server ilovasi esa hali `accept()` chaqirmagan. Nima sodir bo'ldi?"
     options:
-      - "Handshake faqat accept() chaqirilganda tugaydi, shuning uchun connect() qaytmagan bo'lardi"
-      - "Ma'lumot yo'qoladi, chunki server socket yo'q"
-      - "Ma'lumot darhol ilovaga yetkaziladi"
-      - "Handshake'ni kernel tugatgan, ulanish accept queue'da kutyapti, yuborilgan ma'lumot shu ulanishning qabul buferida turadi"
+      - "Handshake accept() chaqirilganda tugaydi, shuning uchun connect() aslida qaytmagan"
+      - "Ma'lumot yo'qoladi: accept() gacha server tomonda ulanish uchun socket mavjud emas"
+      - "Kernel ma'lumotni accept() kutmasdan ilovaga signal orqali to'g'ridan yetkazadi"
+      - "Handshake'ni kernel tugatgan: ulanish accept queue'da, ma'lumot qabul buferida kutadi"
     answer: 3
     explain: "Handshake'ni kernel bajaradi, accept() esa tayyor ulanishni navbatdan olib, unga file descriptor beradi. Shuning uchun mijoz tomonda connect() muvaffaqiyatli bo'ladi va ma'lumot ketadi, server ilovasi esa uni o'qish uchun avval accept() qilishi kerak. Tayyor ulanishlar navbati 57-darsda batafsil."
   - q: "Mijoz kodi `bind()` chaqirmagan, lekin `getsockname()` lokal port 44162 ekanini ko'rsatdi. Portni kim tanlagan?"
@@ -54,18 +54,18 @@ quiz:
     explain: "bind() chaqirilmagan socket uchun kernel connect() paytida bo'sh lokal portni `ip_local_port_range` oralig'idan tanlaydi. Server portni tayinlamaydi (u faqat mijoz portini ko'radi), runtime ham tanlamaydi. NAT bo'lsa tashqi port boshqacha bo'lishi mumkin, lekin mijozning o'z socket'idagi port kerneldan."
   - q: "Ikki xil muammo: (a) `connect()` bir zumda `ECONNREFUSED` bilan qaytdi, (b) `connect()` ikki daqiqadan ortiq osilib turib `ETIMEDOUT` bilan tugadi. Ikkala holat nimani anglatadi?"
     options:
-      - "(a) manzilga paket yetdi, lekin portda hech kim tinglamayapti (RST keldi); (b) SYN'ga umuman javob kelmadi, SYN qayta yuborilib, kernel urinishlarni to'xtatdi"
-      - "(a) server o'chiq; (b) server ishlayapti, lekin juda band"
-      - "(a) va (b) bir xil: ikkalasida ham server javob bermagan"
-      - "(a) firewall paketni tashladi; (b) port yopiq"
+      - "(a) portda hech kim tinglamayapti, RST keldi; (b) SYN'ga umuman javob kelmadi"
+      - "(a) server o'chiq yoki tarmoqda yo'q; (b) server ishlayapti, lekin juda band"
+      - "(a) va (b) bir xil hodisa: ikkalasida ham server SYN'ga hech qanday javob bermagan"
+      - "(a) firewall DROP SYN'ni jim tashlagan; (b) port yopiq va RST kechikib kelgan"
     answer: 0
-    explain: "RST faqat manzil host'i ishlayotgan va paket yetib borgan holda keladi: ECONNREFUSED tez qaytadi. SYN'ga hech narsa kelmasa (host o'chiq, firewall DROP, marshrut yo'q) kernel SYN'ni `tcp_syn_retries` marta qayta yuboradi va oxirida ETIMEDOUT beradi (standart sozlamada 131 soniya atrofida). Firewall DROP aynan (b) ni beradi, (a) ni emas."
+    explain: "RST faqat manzil host'i ishlayotgan va paket yetib borgan holda keladi: ECONNREFUSED tez qaytadi. SYN'ga hech narsa kelmasa (host o'chiq, firewall DROP, marshrut yo'q) kernel SYN'ni `tcp_syn_retries` marta qayta yuboradi va oxirida ETIMEDOUT beradi (standart sozlamada 131 soniya atrofida). Firewall DROP aynan uzoq osilib turishni beradi, darhol rad etishni emas."
   - q: "Nega `ss -ltn` da LISTEN qatori uchun Recv-Q 0 va Send-Q 16, ESTAB qatorida esa Recv-Q 6 bo'lishi normal?"
     options:
-      - "Ikkala holatda ham Recv-Q va Send-Q bayt hisoblagichi: 6 bayt o'qilmagan, 16 bayt yuborilmagan"
-      - "LISTEN qatorida Send-Q backlog'ning maksimal qiymati, ESTAB qatorida Recv-Q ilova hali o'qimagan baytlar soni"
-      - "Recv-Q ulanishlar soni, Send-Q esa portlar soni"
-      - "Bu ustunlar faqat ESTAB uchun, LISTEN qatoridagi qiymatlar ma'nosiz"
+      - "Ikkalasida ham ular bayt hisoblagichi: 6 bayt o'qilmagan, 16 bayt yuborilmagan"
+      - "LISTEN'da Send-Q backlog chegarasi, ESTAB'da Recv-Q ilova o'qimagan baytlar"
+      - "Recv-Q har qatorda ulanishlar soni, Send-Q esa shu socket'dagi portlar soni"
+      - "Bu ustunlar ESTAB uchun mo'ljallangan, LISTEN qatoridagi qiymatlar tasodifiy"
     answer: 1
     explain: "LISTEN socket'da Send-Q listen(backlog) qiymati (kernel somaxconn bilan cheklaganidan keyin), Recv-Q esa accept() kutayotgan ulanishlar soni. ESTAB socket'da Recv-Q ilova o'qimagan baytlar, Send-Q yuborilgan, lekin tasdiqlanmagan baytlar. Bir xil nomli ustunlar holatga qarab turli ma'no beradi (57-darsda batafsil)."
 task:

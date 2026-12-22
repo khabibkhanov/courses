@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Webhook URL'ni tekshirish: `url.startsWith(\"http://10.\") || url.startsWith(\"http://192.168.\")` bo'lsa rad etiladi. Qaysi kiritish tekshiruvdan o'tib, ichki manzilga olib boradi?"
     options:
-      - "`http://10.0.0.5/`"
-      - "`http://192.168.1.1/`"
-      - "`https://example.com/`"
-      - "`http://2852039166/` (o'nlik yozuv, 169.254.169.254 ga teng) yoki ichki IP'ga ko'rsatuvchi domen nomi"
+      - "`http://10.0.0.5/` (ichki tarmoqdagi 10.x diapazoniga tegishli oddiy IP manzil)"
+      - "`http://192.168.1.1/` (lokal tarmoq routeriga tegishli odatiy 192.168.x manzil)"
+      - "`https://example.com/` (ommaviy domen, `https` sxemasi prefiks tekshiruviga tushmaydi)"
+      - "`http://2852039166/` (169.254.169.254 ning o'nlik yozuvi) yoki ichki IP'li domen"
     answer: 3
     explain: "Satr tekshiruvi manzilning yozilish shakliga bog'liq, URL parser esa o'nlik, sakkizlik va IPv6 shakllarini bir xil manzilga keltiradi. Domen nomi ham ichki IP'ga resolve bo'lishi mumkin. Manzilni kanonik shaklga keltirib, so'ng tekshirish kerak."
   - q: "Ilova domen nomini resolve qilib, IP ommaviy ekanini tekshirdi, keyin HTTP klientga domen nomini berdi (u qayta resolve qiladi). Nima uchun bu yetmaydi?"
     options:
-      - "Yetadi: DNS javobi doim bir xil"
-      - "Yetmaydi: ikki DNS so'rov orasida javob o'zgarishi mumkin (DNS rebinding); tekshirilgan IP'ning o'ziga ulanish kerak"
-      - "Yetmaydi: DNS faqat IPv6 uchun ishlaydi"
-      - "Yetadi: HTTPS ishlatilgan"
+      - "Yetadi: bitta domen uchun DNS javobi ketma-ket ikki so'rovda o'zgarmaydi"
+      - "Yetmaydi: ikki DNS so'rovi orasida javob o'zgarishi mumkin (DNS rebinding)"
+      - "Yetmaydi: klient qayta resolve qilganda faqat IPv6 manzillarni oladi, xolos"
+      - "Yetadi: HTTPS sertifikati ulanish ichki IP'ga ketib qolishiga yo'l qo'ymaydi"
     answer: 1
-    explain: "Birinchi javob ommaviy, ikkinchisi ichki IP bo'lishi mumkin. Cheat sheet tekshirilgan IP'ga ulanishni, Host sarlavhasi, SNI va sertifikat tekshiruvini asl domen bilan saqlashni tavsiya qiladi."
+    explain: "Dastlabki DNS so'rovi ommaviy IP, keyingisi esa ichki IP qaytarishi mumkin. Shuning uchun tekshirilgan IP'ning o'ziga ulanish kerak: cheat sheet shuni, Host sarlavhasi, SNI va sertifikat tekshiruvini esa asl domen bilan saqlashni tavsiya qiladi."
   - q: "Sizning ilovangiz faqat uchta ma'lum hamkor servisga so'rov yuboradi. Qaysi yondashuv to'g'ri?"
     options:
-      - "Allow-list: faqat shu uchta hostni qabul qilish; boshqasini rad etish"
-      - "Deny-list: ichki diapazonlarni bloklash"
-      - "Hech narsa tekshirmaslik, firewall yetadi"
-      - "Faqat HTTPS sxemasini tekshirish"
+      - "Allow-list: faqat shu uchta hostni qabul qilib, qolganini rad etish"
+      - "Deny-list: barcha ichki IP diapazonlarini va localhost'ni bloklash"
+      - "Manzilni tekshirmaslik: tarmoqdagi firewall qoidalari yetarli himoya"
+      - "Sxemani tekshirish: `https` bilan boshlangan har qanday URL qabul qilinadi"
     answer: 0
     explain: "Manzillar aniq ma'lum bo'lsa, allow-list ishlatiladi: cheat sheet shuni ustun qo'yadi, deny-list esa aylanib o'tishga moyil. Sxema tekshiruvi manzilni cheklamaydi."
   - q: "URL tekshiruvidan o'tdi (host ommaviy), lekin HTTP klient `302 Location: http://127.0.0.1:6379/` ga redirect'ni avtomatik kuzatdi. Qanday tuzatiladi?"
     options:
-      - "Redirect'larni o'chirish yoki har redirect manzilini xuddi shu tekshiruvdan qayta o'tkazish"
-      - "Faqat birinchi so'rovni tekshirish yetarli"
-      - "Timeout qo'yish"
-      - "Hujumchi redirect qila olmaydi"
+      - "Redirect'ni o'chirish yoki har bir yangi manzilni ham qaytadan tekshirish"
+      - "Birinchi URL'ni tekshirish yetarli: redirect manzili undan meros bo'lib o'tadi"
+      - "So'rovga qisqa timeout qo'yish: redirect zanjiri ichki servisga yetib ulgurmaydi"
+      - "Kod o'zgarmaydi: tashqi server klientni `127.0.0.1` ga yo'naltira olmaydi"
     answer: 0
     explain: "Redirect tekshiruvni chetlab o'tish yo'li. Cheat sheet klientda redirect'ni o'chirishni aytadi. Kuzatish kerak bo'lsa, har yangi manzil to'liq tekshiruvdan o'tishi lozim."
   - q: "Cloud instansda ilova SSRF'ga zaif, lekin IMDSv2 yoqilgan va IMDSv1 o'chirilgan. Bu holat haqida qaysi gap to'g'ri?"
     options:
-      - "SSRF endi mumkin emas"
-      - "IMDS umuman o'chirilgan"
-      - "IMDSv2 SSRF'ning hamma turini yopadi"
-      - "IMDSv2 qo'shimcha qatlam (defense in depth): ba'zi SSRF holatlarini yumshatadi, lekin zaiflikning o'zini va ichki servislarga so'rov imkonini yopmaydi"
+      - "SSRF endi mumkin emas, chunki IMDSv2 token talab qiladi"
+      - "IMDS butunlay o'chirilgan, shuning uchun metadata'ga so'rov javobsiz qoladi"
+      - "IMDSv2 SSRF'ning hamma turini, ichki servislarga so'rovni ham yopadi"
+      - "IMDSv2 qo'shimcha qatlam: SSRF zaifligining o'zini yopmaydi"
     answer: 3
-    explain: "Cheat sheet IMDSv2'ni qo'shimcha himoya mexanizmi sifatida ta'riflaydi va ba'zi SSRF holatlarini yumshatishini aytadi. Ilovadagi SSRF baribir ichki servislarga yo'l ochib turadi."
+    explain: "Cheat sheet IMDSv2'ni qo'shimcha himoya mexanizmi (defense in depth) sifatida ta'riflaydi va ba'zi SSRF holatlarini yumshatishini aytadi. Ilovadagi SSRF baribir ichki servislarga yo'l ochib turadi."
   - q: "SSRF'ni faqat HTTP so'rovlari bilan bog'lash noto'g'ri bo'lishi mumkin. Nega?"
     options:
-      - "Ilovaning o'zi ikkinchi so'rovni boshqa protokol yoki sxema (masalan `file://`, `gopher://`) bilan yuborishi mumkin, va XXE ham SSRF'ga olib kelishi mumkin"
-      - "SSRF faqat DNS bilan bog'liq"
-      - "SSRF faqat brauzerda ishlaydi"
-      - "SSRF faqat IPv6 bilan"
+      - "Boshqa protokol va sxemalar (`file://`, `gopher://`) ham ishlatilishi mumkin"
+      - "SSRF aslida DNS darajasidagi hujum: unda ilova faqat domen nomini resolve qiladi, xolos"
+      - "SSRF so'rovni qurbonning brauzeri yuborganda yuz beradi, server esa unda qatnashmaydi"
+      - "SSRF faqat IPv6 manzillar bilan ishlaydi, chunki IPv4 filtrlari ichki tarmoqni yopadi"
     answer: 0
     explain: "Cheat sheet SSRF HTTP bilan cheklanmaganini, ikkinchi so'rovni ilova yuborsa boshqa protokol va sxemalar ishlatilishi mumkinligini va XXE orqali ham SSRF bo'lishini yozadi. Sxemani allow-list qiling."
 task:

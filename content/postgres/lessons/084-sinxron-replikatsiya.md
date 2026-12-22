@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Primary'da synchronous_standby_names = 'ANY 2 (s1, s2, s3)'. Standby'larning tasdiq vaqti: s1 = 5 ms, s2 = 40 ms, s3 = 8 ms. COMMIT qancha kutadi?"
     options:
-      - "40 ms: eng sekin standby'ni kutadi"
-      - "5 ms: eng tez standby yetarli"
-      - "8 ms: uchtadan istalgan ikkitasi yetarli, eng tez ikkitasi s1 va s3"
-      - "53 ms: ikkala standby'ning vaqtini qo'shib kutadi"
+      - "40 ms: ro'yxatdagi eng sekin standby kutiladi"
+      - "5 ms: eng tez bitta standby'ning o'zi yetarli"
+      - "8 ms: eng tez ikkitasi s1 va s3 yetarli"
+      - "53 ms: uchala standby vaqti qo'shib kutiladi"
     answer: 2
     explain: "ANY 2 quorum: commit istalgan ikki standby tasdiqlashi bilan davom etadi. Eng tez ikkitasi s1 (5) va s3 (8), ikkinchisi kelgan vaqt 8 ms. FIRST 2 bo'lsa priority bo'yicha s1 va s2 tanlanardi va 40 ms kutilardi. Vaqtlar qo'shilmaydi, standby'lar parallel javob beradi."
   - q: "Faqat bitta standby bor, synchronous_standby_names = 'FIRST 1 (s1)'. s1 serveri o'chdi. Primary'da yangi yozuv tranzaksiyalari nima qiladi?"
     options:
-      - "Commit'lar avtomatik asinxron rejimga o'tib davom etadi"
-      - "Commit'lar muzlaydi: tasdiq kelmagani uchun kutadi; sozlamani o'zgartirib reload qilguncha yoki standby qaytguncha"
-      - "Primary avtomatik to'xtaydi"
-      - "Commit'lar xato bilan tugaydi"
+      - "Commit'lar avtomatik ravishda asinxron rejimga o'tadi"
+      - "Tasdiq kelmagani uchun commit'lar kutib qoladi"
+      - "Primary ma'lumotni himoyalash uchun o'zi to'xtaydi"
+      - "Commit'lar qisqa timeout'dan keyin xato bilan tugaydi"
     answer: 1
     explain: "Hujjatga ko'ra sinxron standby yiqilsa, kutayotgan commit'lar hech qachon tugamasligi mumkin. PostgreSQL o'zi asinxronga o'tmaydi: davomli xizmat kerak bo'lsa, sinxron standby'lar sonini kamaytirib (yoki o'chirib) reload qilish yoki ko'proq nomzod standby saqlash kerak. Shuning uchun ANY bilan yetarli zaxira ko'rsatiladi."
   - q: "Standby'da primary_conninfo'da application_name ko'rsatilmagan, primary'da synchronous_standby_names = 'FIRST 1 (replica_a)'. Nima bo'ladi?"
     options:
-      - "Standby default'da walreceiver nomi bilan ulanadi, shuning uchun u ro'yxatdagi nom bilan mos kelmaydi va sinxron bo'lmaydi; commit'lar tasdiqsiz muzlaydi"
-      - "Primary standby'ni IP manzili bo'yicha taniydi, hammasi ishlaydi"
-      - "Standby avtomatik replica_a deb nomlanadi"
-      - "Primary ro'yxat bo'sh deb hisoblaydi va sinxron rejim o'chadi"
+      - "Default nom mos kelmaydi: standby sinxron bo'lmaydi, commit'lar kutib qoladi"
+      - "Primary standby'ni IP manzili bo'yicha taniydi va uni sinxron standby qilib oladi"
+      - "Standby ro'yxatdagi birinchi nomni oladi va avtomatik `replica_a` deb nomlanadi"
+      - "Primary ro'yxatni bo'sh deb hisoblab, sinxron rejimni o'zi o'chirib qo'yadi"
     answer: 0
     explain: "Sinxron standby nomi application_name. Hujjatga ko'ra fizik standby uchun uni primary_conninfo'da ko'rsatish kerak; default qiymat cluster_name (agar berilgan bo'lsa), aks holda walreceiver. Ro'yxatdagi nomga mos kelmagan standby sinxron emas, ro'yxat esa bo'sh emas, shuning uchun commit'lar kutadi. pg_stat_replication.sync_state shuni ko'rsatadi."
   - q: "synchronous_commit = remote_apply. Ilova primary'da commit qildi va darhol sinxron standby'dan o'qidi. Nimani kafolatlaydi?"
     options:
-      - "Standby commit'ni qabul qildi, lekin hali qo'llamagan bo'lishi mumkin"
-      - "Hech narsa: remote_apply faqat primary'ga ta'sir qiladi"
-      - "Faqat standby OS'ga yozdi"
-      - "Standby commit'ni qo'lladi, shuning uchun o'sha sinxron standby'dagi yangi so'rovlar uni ko'radi"
+      - "Standby commit'ni qabul qilgan, lekin uni hali qo'llamagan bo'lishi mumkin"
+      - "Hech narsani: `remote_apply` faqat primary'dagi flush'ga ta'sir qiladi"
+      - "Standby commit yozuvini OS'ga bergan, diskka flush qilish esa kutilmagan"
+      - "Standby commit'ni qo'llagan: undagi yangi so'rovlar o'zgarishni ko'radi"
     answer: 3
     explain: "remote_apply'da commit sinxron standby commit yozuvini diskka yozib, qo'llab (replay), so'rovlarga ko'rinadigan qilganini kutadi. Bu oddiy hollarda causal consistency bilan replikadan o'qishga yo'l beradi, lekin faqat sinxron standby'lar uchun va commit kechikishi eng katta. remote_write va on faqat qabul qilish va yozishni kutadi."
   - q: "Ilova sinxron replikatsiya yoqilgan primary'da COMMIT yubordi va uzoq kutdi, so'ng foydalanuvchi so'rovni bekor qildi (cancel). Nima bo'ladi?"
     options:
-      - "Tranzaksiya rollback bo'ladi"
-      - "Tranzaksiya primary'da allaqachon commit qilingan, kutish bekor qilinadi va ogohlantirish beriladi: u standby'ga yetmagan bo'lishi mumkin"
-      - "Tranzaksiya ikki marta commit qilinadi"
-      - "Standby avtomatik promote qilinadi"
+      - "Tranzaksiya rollback bo'ladi, chunki standby uni hali tasdiqlamagan edi"
+      - "Commit lokal bajarilgan: kutish to'xtaydi, standby'ga yetmagan bo'lishi mumkin"
+      - "Tranzaksiya keyinroq ikki marta commit bo'ladi: lokal va standby tasdig'ida"
+      - "Standby tasdiq bermagani uchun avtomatik ravishda yangi primary qilinadi"
     answer: 1
     explain: "Commit yozuvi allaqachon lokal flush qilingan va clog'da belgilangan, kutish esa oxirgi qadam. Bekor qilinsa server 'canceling wait for synchronous replication due to user request' ogohlantirishini beradi va tranzaksiya lokal commit bo'lib qoladi, standby'ga yetmaganligi mumkin. Shuning uchun cancel'ni 'rollback' deb o'ylamang."
   - q: "10 foizli muhim yozuvlar (to'lovlar) va 90 foiz oddiy yozuvlar (chat). Sinxron replikatsiyaning narxini qanday kamaytirish mumkin?"
     options:
-      - "Butun klasterda remote_apply qo'yish"
-      - "Hamma yozuvni asinxron qilish"
-      - "Standby sonini bittaga tushirib hamma tranzaksiyaga bir xil kutish berish"
-      - "Default'da yengilroq rejim, muhim tranzaksiyalar uchun SET LOCAL synchronous_commit (yoki rol/baza darajasida sozlama) bilan sinxron daraja berish"
+      - "Butun klasterda `synchronous_commit = remote_apply` rejimini qo'yib chiqish"
+      - "Hamma yozuvni, jumladan to'lovlarni ham, `synchronous_commit = off` qilish"
+      - "Standby sonini bittaga tushirib, hamma tranzaksiyaga bir xil kutish vaqtini berish"
+      - "Default'da yengil rejim, muhim tranzaksiyalarda `SET LOCAL synchronous_commit`"
     answer: 3
-    explain: "synchronous_commit istalgan vaqtda o'zgartiriladi va har tranzaksiyaning xatti-harakati commit paytidagi qiymatga bog'liq. Hujjat aynan shu naqshni tavsiya qiladi: muhim o'zgarishlar sinxron, qolgan 90 foiz esa kutmaydi. Birinchi variant eng katta kechikishni hammaga yuklaydi."
+    explain: "synchronous_commit istalgan vaqtda o'zgartiriladi va har tranzaksiyaning xatti-harakati commit paytidagi qiymatga bog'liq. Hujjat aynan shu naqshni tavsiya qiladi: muhim o'zgarishlar sinxron, qolgan 90 foiz esa kutmaydi. Buni rol yoki baza darajasidagi sozlama bilan ham qilish mumkin. Butun klasterda remote_apply qo'yish esa eng katta kechikishni hammaga yuklaydi."
 task:
   title: "FIRST va ANY commit kutish vaqti"
   prompt: |

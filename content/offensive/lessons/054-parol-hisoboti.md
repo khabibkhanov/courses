@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Hisobot dalilida `B*******6` ko'rinishidagi niqoblangan parol yozildi. Bu qanday baholanadi?"
     options:
-      - "Xavfsiz, chunki o'rtasi yashirilgan"
-      - "Xato: birinchi va oxirgi belgi hamda uzunlik oshkor bo'ladi, mavsum va yil naqshida parolni deyarli to'liq tiklash mumkin; dalil sifatida qoida nomi yetarli"
-      - "Faqat administratorlar o'qisa mumkin"
-      - "Agar fayl shifrlangan bo'lsa, ochiq parol ham yozish mumkin"
+      - "Xavfsiz: o'rtadagi yetti belgi yashirilgani uchun parolni tiklab bo'lmaydi, dalil ham saqlanadi"
+      - "Xato: chetki belgilar va uzunlik oshkor bo'ladi; qoida nomining o'zi yetarli"
+      - "Qabul qilinadi: hisobotni faqat mijoz administratorlari o'qisa, niqoblangan parol dalil bo'la oladi"
+      - "Niqob ortiqcha: hisobot fayli shifrlangan bo'lsa, dalil sifatida ochiq parolni ham yozish mumkin"
     answer: 1
     explain: "Niqob ham ma'lumot beradi. Hisobotga parol kerak emas: akkaunt, topilgan qoida va nechanchi nomzod ekani zaiflikni isbotlaydi."
   - q: "Mijoz: \"parol almashtirish har 90 kunda bo'lsin, shunday xavfsizroq\". NIST SP 800-63B-4 bo'yicha javob qaysi?"
     options:
-      - "Davriy almashtirish talab qilinmaydi; sizish belgisi bo'lsa almashtirish majburiy, buning o'rniga uzunlik va blocklist"
-      - "To'g'ri, davriy almashtirish majburiy"
-      - "Har 30 kun bo'lsin"
-      - "Almashtirish hech qachon kerak emas, sizish bo'lsa ham"
+      - "Davriy almashtirish talab qilinmaydi; sizish belgisida almashtirish majburiy"
+      - "To'g'ri: NIST har 90 kunda almashtirishni majburiy talab sifatida belgilaydi"
+      - "Muddat yanada qisqa bo'lsin: parolni har 30 kunda almashtirish talab qilinadi"
+      - "Almashtirish kerak emas: sizish aniqlansa ham uzun parolni o'zgartirish talab etilmaydi"
     answer: 0
-    explain: "NIST davriy almashtirishni talab qilmaslikni, lekin buzilish dalili bo'lsa almashtirishni talab qiladi."
+    explain: "NIST davriy almashtirishni talab qilmaslikni, lekin buzilish dalili bo'lsa almashtirishni talab qiladi. Xavfsizlik uchun buning o'rniga parol uzunligi va blocklist'ga e'tibor beriladi."
   - q: "Mijoz \"standart parol topilmasi tuzatildi\" deb yozdi, boshqa hech narsa bermadi. Retest jadvalida holat qanday?"
     options:
-      - "fixed, chunki mijoz ishonchli"
-      - "risk-accepted"
-      - "Topilmani hisobotdan o'chirish"
-      - "not-tested: tekshirilmagan yoki dalil yo'q gap tuzatishni isbotlamaydi"
+      - "fixed: mijoz yozma ravishda tuzatilganini bildirgan"
+      - "risk-accepted: mijoz topilmaga o'zi javob bergan"
+      - "Yopilgan topilma sifatida hisobotdan o'chiriladi"
+      - "not-tested: dalilsiz gap tuzatishni isbotlamaydi"
     answer: 3
     explain: "Retest dalilga tayanadi: qayta tekshiruv natijasi yoki mijoz bergan konfiguratsiya dalili. Aks holda holat tekshirilmagan bo'lib qoladi."
   - q: "Executive summary'da nima bo'lishi kerak?"
     options:
-      - "Topilgan parollar ro'yxati"
-      - "Har bir Event ID va hash qiymati"
-      - "Biznes tilida asosiy xavf, ko'lam va birinchi navbatdagi ishlar"
-      - "Faqat CVSS raqamlari"
+      - "Topilgan barcha parollar va akkauntlar ro'yxati, rahbariyat ko'lamni o'zi ko'rishi uchun"
+      - "Har bir Event ID, hash qiymati va buyruq chiqishi, xulosalar dalil bilan tasdiqlanishi uchun"
+      - "Biznes tilida asosiy xavf, uning ko'lami va birinchi navbatda bajariladigan ishlar"
+      - "Topilmalarning CVSS ballari jadvali, chunki qaror faqat raqam asosida qabul qilinadi"
     answer: 2
     explain: "Executive summary qaror qabul qiluvchi uchun: nima xavfda va nima qilinadi. Texnik tafsilot technical report'da."
   - q: "Audit tugadi. Mijozning hash eksporti va topilgan parollar fayllari bilan nima qilinadi?"
     options:
-      - "Keyingi engagement uchun saqlanadi"
-      - "Hisobotga ilova qilinadi"
-      - "RoE'dagi muddat va usul bo'yicha yo'q qilinadi, bajarilgani yozma tasdiqlanadi"
-      - "Jamoaning umumiy chatiga tashlanadi"
+      - "Retest va keyingi engagement uchun jamoaning shaxsiy diskida saqlab qo'yiladi"
+      - "To'liq dalil sifatida yakuniy hisobotga ilova qilinib, mijozga pochtada yuboriladi"
+      - "RoE'da kelishilgan muddat va usul bo'yicha yo'q qilinib, bajarilgani yozma tasdiqlanadi"
+      - "Jamoa tajribasi uchun umumiy chatga tashlanadi, keyin lokal nusxalar o'chiriladi"
     answer: 2
     explain: "Bunday material juda sezgir. Saqlash, uzatish va yo'q qilish tartibi oldindan kelishiladi (8-dars)."
   - q: "Portal parollari PBKDF2-HMAC-SHA256, 1000 iteratsiya bilan saqlanadi. Eng aniq tavsiya qaysi?"
     options:
-      - "Argon2id yoki PBKDF2 600000+ iteratsiyaga o'tish, har akkauntga alohida tuz, muvaffaqiyatli login paytida qayta hash'lash rejasi bilan"
-      - "Parollarni shifrlab saqlash"
-      - "SHA-256 ni bir marta ishlatish"
-      - "Foydalanuvchilardan parolni qisqartirishni so'rash"
+      - "Argon2id yoki PBKDF2 600000+ ga, alohida tuz bilan, loginda qayta hash'lab o'tish"
+      - "Parollarni AES bilan shifrlab saqlash, kalit esa portal serverining o'zida tursin"
+      - "PBKDF2 o'rniga SHA-256 ni bir marta ishlatish: u zamonaviyroq va kuchliroq algoritm"
+      - "1000 iteratsiyani qoldirib, barcha akkauntga bitta umumiy uzun tuz qo'shish kifoya"
     answer: 0
     explain: "Sekin hash va alohida tuz offline taxmin narxini oshiradi. Shifrlash qaytariladigan, bir martalik SHA-256 esa juda tez."
 task:

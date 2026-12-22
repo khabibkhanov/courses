@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "JSON.parse bilan `{\"__proto__\": {\"isAdmin\": true}}` o'qildi va natija o'zi hech narsani o'zgartirmadi. Pollution qaerda yuz beradi?"
     options:
-      - "JSON.parse'ning o'zida"
-      - "`JSON.stringify` da"
-      - "Hech qayerda: JSON xavfsiz"
-      - "Keyingi rekursiv merge/assign: `target[\"__proto__\"]` Object.prototype ga yetib, uning ichiga yoziladi"
+      - "`JSON.parse` paytida: u `__proto__` kalitini darhol prototipga yozadi"
+      - "`JSON.stringify` paytida: u prototipdagi xususiyatlarni ham chiqaradi"
+      - "Hech qayerda: JSON faqat ma'lumot, u prototipga ta'sir qila olmaydi"
+      - "Keyingi rekursiv merge/assign paytida, `target[key]` orqali"
     answer: 3
     explain: "JSON.parse `__proto__` ni oddiy own property sifatida yaratadi. Zarar rekursiv merge, deep clone yoki `Object.assign` kabi funksiya shu kalitni `target[key]` orqali o'qiganda, ya'ni prototipga yetib borganda boshlanadi."
   - q: "`merge` funksiyasidagi `__proto__` kalitini o'tkazib yuborish tuzatildi. Hujumchi `{\"constructor\": {\"prototype\": {\"isAdmin\": true}}}` yuboradi. Nima bo'ladi?"
     options:
-      - "Hech narsa: `constructor` xavfsiz kalit"
-      - "Hujum ishlaydi: `target.constructor.prototype` yana Object.prototype ga olib boradi; `constructor` va `prototype` kalitlari ham to'silishi kerak"
-      - "Faqat Node.js 12 da ishlaydi"
-      - "Xato tashlanadi"
+      - "Hech narsa: `constructor` oddiy own property bo'lib, prototipga olib bormaydi"
+      - "Hujum ishlaydi: `constructor.prototype` ham Object.prototype ga olib boradi"
+      - "Hujum faqat Node.js 12 da ishlaydi: yangi versiyalar bu yo'lni o'zi yopgan"
+      - "`TypeError` tashlanadi: `prototype` xususiyatiga merge orqali yozib bo'lmaydi"
     answer: 1
-    explain: "`{}.constructor` Object funksiyasi, `.prototype` esa Object.prototype. Shuning uchun faqat `__proto__` ni to'sish yetmaydi (cheat sheet ham `constructor.prototype` yo'li qolishini aytadi). Eng ishonchli yo'l: kalitlarni ro'yxat bilan cheklash yoki Map/null-prototype obyektlar."
+    explain: "`{}.constructor` Object funksiyasi, `.prototype` esa Object.prototype. Shuning uchun faqat `__proto__` ni to'sish yetmaydi (cheat sheet ham `constructor.prototype` yo'li qolishini aytadi): `constructor` va `prototype` kalitlari ham to'silishi kerak. Eng ishonchli yo'l: kalitlarni ro'yxat bilan cheklash yoki Map/null-prototype obyektlar."
   - q: "Quyidagilardan qaysi biri prototype pollution'ni strukturaviy yopadi?"
     options:
-      - "Kalitlar to'plamini `Map` da yoki `Object.create(null)` obyektda saqlash (prototipi yo'q)"
-      - "`JSON.parse` o'rniga `eval` ishlatish"
-      - "Kalitlarni lowercase qilish"
-      - "Faqat ASCII kalitlarni qabul qilish"
+      - "Kalitlarni `Map` yoki `Object.create(null)` da saqlash"
+      - "`JSON.parse` o'rniga kirishni `eval` bilan o'qib olish"
+      - "Barcha kalitlarni merge'dan oldin lowercase qilib olish"
+      - "Faqat ASCII belgilaridan iborat kalitlarni qabul qilish"
     answer: 0
     explain: "Prototipi bo'lmagan yoki Map'da saqlanadigan kalitlar `__proto__` orqali Object.prototype ga yetmaydi. ASVS 15.3.6 ham `Set()` yoki `Map()` ni misol qilib keltiradi. Lowercase va ASCII filtri `__proto__` va `constructor` ni o'tkazadi."
   - q: "Ilova `{\"$type\": \"CleanupJob\", \"arg\": \"/data\"}` kabi JSON'dan tur nomi bo'yicha obyekt yaratadi (`new REGISTRY[o.$type](o.arg)`) va ro'yxatda ichki sinflar ham bor. Qaysi tuzatish yetarli?"
     options:
-      - "`$type` ni lowercase qilish"
-      - "JSON'ni Base64 bilan kodlash"
-      - "Faqat ma'lumot tashuvchi sinflar uchun allow-list va har tur uchun maydon validatsiyasi; yon ta'sirli sinflar ro'yxatda bo'lmaydi"
-      - "Ro'yxatga `try/catch` qo'shish"
+      - "`$type` qiymatini ro'yxatdan qidirishdan oldin lowercase qilib olish"
+      - "JSON'ni uzatishdan oldin Base64 bilan kodlash va serverda dekodlash"
+      - "Allow-list'da faqat ma'lumot sinflari va maydon tekshiruvi"
+      - "Obyekt yaratishni `try/catch` ichiga olib, xatolarni logga yozish"
     answer: 2
     explain: "Xavf: kiritish qaysi sinf yaratilishini va ctor argumentini tanlaydi. ASVS 1.5.2 ob'ekt turlari allow-list'ini talab qiladi. Base64 yoki lowercase hech narsani o'zgartirmaydi; try/catch yon ta'sirni to'xtatmaydi."
   - q: "Cookie ichida `JSON.stringify` qilingan foydalanuvchi obyekti (rol maydoni bilan) turadi va imzolanmagan. Bu qaysi OWASP kategoriyasi bilan bog'liq?"
     options:
-      - "A08 Software or Data Integrity Failures: mijoz ko'ra va o'zgartira oladigan seriyalangan ma'lumotga ishonish (yaxlitlikni tekshirmaslik)"
-      - "A09 Logging"
-      - "Faqat XSS"
-      - "Hech qaysi"
+      - "A08 Software or Data Integrity Failures: yaxlitlik tekshirilmaydi"
+      - "A09 Logging and Alerting Failures: rol o'zgarishi logga yozilmaydi"
+      - "A03 Software Supply Chain Failures: cookie kutubxonasi tekshirilmagan"
+      - "Hech qaysi: JSON kod bajarmaydi, demak bu zaiflik hisoblanmaydi"
     answer: 0
     explain: "A08 sahifasi mijoz ko'ra va o'zgartira oladigan seriyalangan strukturaga ishonishni insecure deserialization misoli sifatida ko'rsatadi. Yechim: ma'lumotni serverda saqlash yoki imzolash va tekshirish, hamda deserialize qilingan qiymatni validatsiya qilish."
   - q: "`Object.freeze(Object.prototype)` prototype pollution'ga qarshi qanday yordam beradi va nimasi cheklangan?"
     options:
-      - "To'liq himoya qiladi: boshqa hech narsa kerak emas"
-      - "Hech qanday yordam bermaydi"
-      - "Faqat brauzerda ishlaydi"
-      - "Prototipga yangi xususiyat qo'shishni va mavjudlarini o'zgartirishni to'sadi, lekin shallow (ichkaridagi obyektlar o'zgarishi mumkin) va prototiplarni o'zgartiradigan kutubxonalarni buzishi mumkin; shuning uchun kod darajasidagi tuzatish bilan birga defense in depth"
+      - "U pollution'ni to'liq yopadi: freeze rekursiv ishlab, barcha ichki obyektlarni ham muzlatadi"
+      - "Hech qanday yordam bermaydi: prototipga yozish freeze'dan keyin ham avvalgidek ishlayveradi"
+      - "U faqat brauzerda ishlaydi: Node.js `Object.prototype` ni muzlatishga ruxsat bermaydi"
+      - "Prototipga yozishni to'sadi, lekin shallow va ba'zi kutubxonalarni buzishi mumkin"
     answer: 3
-    explain: "Cheat sheet freeze'ning shallow ekanini va mos kelishini oldin sinab ko'rish kerakligini aytadi. U yordamchi qatlam, merge funksiyasini tuzatish yoki Map ishlatishning o'rnini bosmaydi."
+    explain: "Freeze prototipga yangi xususiyat qo'shishni va mavjudlarini o'zgartirishni to'sadi. Cheat sheet uning shallow ekanini va mos kelishini oldin sinab ko'rish kerakligini aytadi. U yordamchi qatlam (defense in depth), merge funksiyasini tuzatish yoki Map ishlatishning o'rnini bosmaydi."
 task:
   title: "Deep merge: prototipga yetib bormaslik"
   prompt: |

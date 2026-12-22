@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Jamoa private npm paketi uchun `ARG NPM_TOKEN` oldi, `RUN echo \"//registry.npmjs.org/:_authToken=$NPM_TOKEN\" > /root/.npmrc` yozdi, `npm ci` dan keyin esa alohida `RUN rm /root/.npmrc` qildi. Konteynerda `/root/.npmrc` yo'q. Token xavfsizmi?"
     options:
-      - "Ha, fayl o'chirilgan, demak token image'da yo'q"
-      - "Yo'q: token `docker history --no-trunc` da (`ARG NPM_TOKEN=...` va `RUN |1 NPM_TOKEN=...` qatorlarida) ko'rinadi, `.npmrc` yozilgan layer'ning o'zida esa fayl hamon bor, `rm` faqat keyingi layer'da whiteout qo'shadi"
-      - "Ha, chunki `ARG` qiymati faqat build vaqtida bor va hech qayerga yozilmaydi"
-      - "Faqat `docker save` bilan olingan arxivda ko'rinadi, registry'ga yuborilganda yo'qoladi"
+      - "Ha: fayl o'chirilgan, konteynerda ko'rinmaydi, demak token image'da ham yo'q"
+      - "Yo'q: token `docker history`da ham, `.npmrc` yozilgan layer'da ham qoladi"
+      - "Ha: `ARG` qiymati build vaqtida mavjud bo'lib, image'ning hech qayeriga yozilmaydi"
+      - "Yo'q, lekin u `docker save` arxivida qoladi, registry'ga yuborilganda esa yo'qoladi"
     answer: 1
     explain: "Layer o'zgarmas: keyingi qadam faylni o'chira olmaydi, faqat uni yashiruvchi whiteout yozadi. Real tekshiruvda `docker save` dan ochilgan layer ichida `/root/.npmrc` token bilan topildi, `docker history --no-trunc` esa token'ni uch joyda ko'rsatdi. Registry'ga yuborilgan image ham aynan shu layer'larni olib yuradi."
   - q: "`RUN --mount=type=cache,target=/root/.npm npm ci` ishlatildi. Yig'ilgan image'da va `docker build --cache-to type=registry,...,mode=max` bilan eksport qilingan cache'da `/root/.npm` mazmuni bormi?"
     options:
-      - "Image'da bor, tashqi cache'da yo'q"
-      - "Image'da yo'q, tashqi cache'da bor"
-      - "Ikkalasida ham bor, chunki `mode=max` hamma narsani saqlaydi"
-      - "Ikkalasida ham yo'q: cache mount builder'ning lokal storage'ida yashaydi, layer'ga ham, eksport qilingan cache'ga ham tushmaydi"
+      - "Image'da bor, `--cache-to` bilan eksport qilingan tashqi cache'da esa yo'q"
+      - "Image'da yo'q, `mode=max` bilan eksport qilingan cache'da esa bor"
+      - "Ikkalasida ham bor: `mode=max` builder'dagi hammasini saqlaydi"
+      - "Ikkalasida ham yo'q: cache mount builder'ning lokal storage'ida qoladi"
     answer: 3
     explain: "Dockerfile reference'da yozilgan: cache mount'lar builder'ning lokal storage'ida saqlanadi, `--cache-to` bilan eksport qilingan cache'ga kirmaydi va `--cache-from` ularni tiklamaydi. Real build'da bu mount image hajmiga ta'sir qilmadi: 21 MB yozgan RUN layer'i 4.1 kB bo'lib qoldi."
   - q: "Ikki mustaqil stage (`a` va `b`) har biri `RUN sleep 3` bajaradi, uchinchi stage `sleep 30` bajaradi, lekin yakuniy stage unga hech bog'lanmagan. Yakuniy stage ikkala birinchisidan `COPY --from` qiladi. BuildKit bilan build qancha vaqt oladi?"
     options:
-      - "Qariyb 4 soniya: `a` va `b` parallel ishlaydi, `sleep 30` stage'i umuman bajarilmaydi (real o'lchov: devor soati 4.1 s, qadamlar yig'indisi 6.4 s)"
-      - "33 soniya, hamma stage ketma-ket"
-      - "36 soniya, hamma stage'lar bajariladi, natijasi tashlanadi"
-      - "6 soniya: parallel yo'q, lekin unused stage o'tkaziladi"
+      - "4 soniya atrofida: `a` va `b` parallel, `sleep 30` stage'i bajarilmaydi"
+      - "36 soniya atrofida: uchala stage yozilgan tartibda ketma-ket bajariladi"
+      - "30 soniya atrofida: uchala stage parallel, eng uzun `sleep 30` hal qiladi"
+      - "6 soniya atrofida: `sleep 30` o'tkaziladi, `a` va `b` esa ketma-ket ishlaydi"
     answer: 0
     explain: "BuildKit LLB grafini yakuniy stage'dan orqaga qarab quradi: `unused` ga yo'l yo'q, shuning uchun u bajarilmaydi (build chiqishida qatorlari ham yo'q). `a` va `b` bir-biriga bog'liq emas, ular bir vaqtda ishlaydi: har biri 3.2 s, devor soati 4.1 s."
   - q: "Cache mount ishlatilgan `RUN` qatoridagi `ARG REV` qiymati o'zgardi. Nima bo'ladi?"
     options:
-      - "`RUN` cache'dan olinadi, chunki mount'ning mazmuni o'zgarmagan"
-      - "`RUN` va mount mazmuni ikkalasi ham tozalanadi"
-      - "Layer cache kaliti o'zgargani uchun `RUN` qayta bajariladi, lekin cache mount mazmuni saqlanib qoladi: real tajribada hisoblagich 1, 2, 3 bo'lib o'sdi"
-      - "Build xato bilan to'xtaydi, chunki mount mazmuni eskirgan"
+      - "`RUN` cache'dan olinadi, chunki mount mazmuni o'zgarmagan"
+      - "`RUN` qayta bajariladi va mount mazmuni ham tozalanadi"
+      - "`RUN` qayta bajariladi, cache mount mazmuni esa saqlanib qoladi"
+      - "Build to'xtaydi, chunki eski mount mazmuni yangi `ARG` qiymatiga mos kelmaydi"
     answer: 2
     explain: "Layer cache (18-dars) va cache mount ikki alohida mexanizm. Instruksiya yoki ARG o'zgarsa layer qayta quriladi, ichida esa avvalgi build'lardan qolgan mount fayllari tayyor turadi: shuning uchun faqat yangi paketlar yuklanadi. Hujjat: build har qanday mount mazmuni bilan ishlashi kerak, chunki GC uni tozalab yuborishi mumkin."
   - q: "Secret mount (`RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci`) bilan yig'ilgan image'dan keyingi `RUN ls /root/.npmrc` qatori nima chiqaradi va nega?"
     options:
-      - "Fayl bor, chunki mount yo'li layer fayl tizimida qoladi"
-      - "Fayl bor, lekin bo'sh: faqat nomi qoladi"
-      - "Build xato bilan to'xtaydi, secret ishlatilgan stage'da boshqa RUN yozib bo'lmaydi"
-      - "`No such file or directory`: secret faqat shu bitta `RUN` davomida mount qilinadi va uning layer'iga yozilmaydi"
+      - "Fayl ko'rinadi, chunki mount yo'li va mazmuni layer fayl tizimida qoladi"
+      - "Bo'sh fayl ko'rinadi: mazmuni olib tashlanib, mount nuqtasining nomi qoladi"
+      - "Build to'xtaydi: secret'li stage'da keyingi `RUN` yozib bo'lmaydi"
+      - "`No such file or directory`: secret faqat o'sha `RUN` davomida mavjud"
     answer: 3
     explain: "Secret mount faylni build konteyneriga vaqtincha qo'yadi: u layer'ga, `docker history` ga va cache kalitiga kirmaydi. Keyingi `RUN` da yo'li ham, `/run/secrets` katalogi ham yo'q (real chiqish: `ls: /root/.npmrc: No such file or directory`)."
   - q: "CI'da har job yangi runner'da (yangi builder, bo'sh lokal storage) ishlaydi va `--cache-from/--cache-to` registry cache'i sozlangan. Dockerfile'da `RUN --mount=type=cache,target=/root/.npm npm ci` bor. CI'da `npm ci` nima uchun baribir har safar to'liq yuklaydi?"
     options:
-      - "`mode=max` yetarli emas, `mode=inline` kerak"
-      - "Cache mount mazmuni eksport qilinadigan cache'ga kirmaydi; yangi builder'da mount bo'sh boshlanadi. Layer cache (`package.json` o'zgarmasa `npm ci` `CACHED`) ishlaydi, lekin layer qayta qurilsa ham mount foyda bermaydi"
-      - "`npm ci` cache mount bilan ishlamaydi, faqat `npm install` ishlaydi"
-      - "`sharing=locked` yo'qligi sababli"
+      - "`mode=max` yetarli emas: cache mount eksporti uchun `mode=inline` kerak"
+      - "Cache mount eksport qilinmaydi: yangi builder'da u doim bo'sh boshlanadi"
+      - "`npm ci` `~/.npm` keshini o'qimaydi, cache mount `npm install` bilan foyda beradi"
+      - "`sharing=locked` berilmagani uchun har job mount'ni tozalab boshlaydi"
     answer: 1
     explain: "Layer cache va cache mount bir-birini almashtirmaydi. Tashqi cache layer'larni olib keladi, mount esa lokal. CI'da foyda ko'pincha layer cache'dan keladi; mount'ni CI'ga ko'chirish uchun alohida usullar kerak (masalan, runner'ning doimiy storage'i yoki GitHub Actions'dagi maxsus qadam)."
   - q: "Dockerfile'ning birinchi qatori `# syntax=docker/dockerfile:1` nima qiladi?"
     options:
-      - "Docker Engine versiyasini tekshiradi va eskirgan bo'lsa to'xtatadi"
-      - "Dockerfile frontend'ini alohida image sifatida tortib oladi va shu frontend LLB'ga aylantiradi; shu tufayli `--mount` kabi yangi sintaksis Docker'ni yangilamasdan ishlaydi"
-      - "Base image'ni belgilaydi"
-      - "BuildKit'ni majburan yoqadi, aks holda eski builder ishlaydi"
+      - "Docker Engine versiyasini tekshiradi va u juda eski bo'lsa build'ni to'xtatadi"
+      - "Dockerfile frontend image'ini tortadi, u faylni LLB'ga aylantiradi"
+      - "Build uchun base image'ni belgilaydi, `FROM` esa uning ustiga stage qo'shadi"
+      - "BuildKit'ni majburan yoqadi: usiz Dockerfile eski builder bilan yig'iladi"
     answer: 1
     explain: "Frontend: inson tushunadigan formatni (Dockerfile) LLB ga aylantiruvchi komponent, u image sifatida tarqatiladi. Real build chiqishida `resolve image config for docker-image://docker.io/docker/dockerfile:1` qatori shuni ko'rsatdi. Qatorsiz ham BuildKit ishlaydi, lekin frontend daemon bilan birga kelgan versiyada qoladi."
 task:

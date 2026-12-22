@@ -15,21 +15,21 @@
     {
       "q": "Onboarding saga'sida to'lovni yechish birinchi qadamda, montajchi slotini band qilish uchinchida. Montajchi tez-tez topilmaydi. Asosiy muammo?",
       "options": [
-        "Muammo yo'q",
-        "Choreography ishlatish kerak",
-        "To'lov retryable qadam",
-        "Qaytarish qimmat qadam (to'lov) muvaffaqiyatsiz bo'lishi ehtimoli yuqori qadamdan oldin - tez-tez refund kerak bo'ladi"
+        "Muammo yo'q: kompensatsiya borligi uchun tartib ahamiyatsiz",
+        "Orchestration ishlatilgan, bu yerga aslida choreography kerak",
+        "To'lov retryable qadam, shuning uchun uni takrorlash kifoya",
+        "Qimmat to'lov xavfli qadamdan oldin: refund ko'payadi"
       ],
       "answer": 3,
-      "why": "Muvaffaqiyatsizlik ehtimoli yuqori va arzon qaytariladigan qadamlar oldinga, pivot (to'lov) iloji boricha oxirroqqa qo'yilishi kerak."
+      "why": "Montaj sloti ko'p muvaffaqiyatsiz bo'lgani uchun tez-tez refund kerak bo'ladi. Muvaffaqiyatsizlik ehtimoli yuqori va arzon qaytariladigan qadamlar oldinga, pivot (to'lov) iloji boricha oxirroqqa qo'yilishi kerak."
     },
     {
       "q": "Pivot qadamdan keyingi qadamlar qanday bo'lishi kerak?",
       "options": [
-        "Compensable",
-        "Pivot'dan keyin qadam bo'lmasligi kerak",
-        "Retryable: idempotent va oxir-oqibat muvaffaqiyatli bo'lishi kafolatlangan",
-        "Faqat sinxron"
+        "Compensable: har biri orqaga qaytarilishi mumkin",
+        "Umuman bo'lmasligi kerak: pivot oxirgi qadam",
+        "Retryable: idempotent va oxiri muvaffaqiyatli",
+        "Sinxron: javobi kelmaguncha saga kutib turadi"
       ],
       "answer": 2,
       "why": "Pivot'dan keyin kompensatsiya qo'llanmaydi, shuning uchun qolgan qadamlar albatta yakunlanishi kerak."
@@ -37,10 +37,10 @@
     {
       "q": "Orchestrator 'qurilmani band qil' command'iga timeout oldi va 'bandni bekor qil' yubordi. Keyin kechikkan 'band qil' xabari yetib keldi. To'g'ri ishtirokchi xatti-harakati?",
       "options": [
-        "Qurilmani band qilish",
-        "Bekor qilish allaqachon kelganini eslab qolib, kechikkan 'band qil' ni rad etish",
-        "Ikkala xabarni ham e'tiborsiz qoldirish va xato qaytarish",
-        "Orchestrator'ni qayta ishga tushirish"
+        "Kechikkan 'band qil' ni bajarish, chunki u avval yuborilgan",
+        "Bekor qilishni eslab qolib, kechikkan 'band qil' ni rad etish",
+        "Qurilmani band qilib, keyingi 'bandni bekor qil' ni kutish",
+        "Bandi yo'q bekor qilishni xato deb tashlab, keyin band qilish"
       ],
       "answer": 1,
       "why": "Kompensatsiya asl qadamdan oldin kelishi mumkin. Ishtirokchi saga_id bo'yicha bekor qilishni yozib qo'yishi kerak (version file chorasi)."
@@ -48,10 +48,10 @@
     {
       "q": "Netflix Conductor'ni yaratish sabablaridan qaysi biri maqolada keltirilgan?",
       "options": [
-        "Pub/sub asosidagi choreography'da jarayon oqimlari bir nechta ilova kodiga singib ketgan va jarayon holatini ko'rish qiyin bo'lgan",
-        "Kafka juda sekin edi",
-        "2PC ishlatish majburiy edi",
-        "Saga pattern'i noto'g'ri edi"
+        "Oqimlar ilovalar kodiga singib ketib, jarayon holatini ko'rish qiyin edi",
+        "Pub/sub uchun ishlatilgan Kafka oqimlarni ko'tarishga juda sekin edi",
+        "Servislar orasida 2PC majburiy bo'lib, u mavjudlikni pasaytirayotgan edi",
+        "Saga pattern'i kompensatsiyani qo'llamagani uchun almashtirish kerak edi"
       ],
       "answer": 0,
       "why": "Netflix ko'rinish yo'qligi va o'zgarishga moslashish qiyinligini asosiy sabablar sifatida keltiradi."
@@ -81,35 +81,35 @@
     {
       "q": "Temporal workflow kodida to'g'ridan-to'g'ri Date.now() va HTTP so'rov ishlatildi. Nima uchun bu xavfli?",
       "options": [
-        "Temporal JavaScript'ni qo'llamaydi",
-        "Nosozlikdan keyin workflow kodi tarix bilan qayta o'ynaladi, deterministik bo'lmagan chaqiruvlar boshqa natija berib replay'ni buzadi; tashqi ishlar activity'da bo'lishi kerak",
-        "HTTP so'rovlar sekin",
-        "Xavfli emas"
+        "Temporal workflow ichida JavaScript'ning Date API'si ishlamaydi",
+        "Replay'da ular boshqa natija berishi va determinizmni buzishi mumkin",
+        "HTTP so'rov sekin bo'lib, workflow'ning umumiy timeout'ini tugatadi",
+        "Xavfli emas: Temporal ularning natijasini o'zi avtomatik yozib oladi"
       ],
       "answer": 1,
-      "why": "Durable execution replay'ga asoslangan. Activity natijalari yoziladi va qayta bajarilmaydi, workflow kodi esa deterministik bo'lishi shart."
+      "why": "Nosozlikdan keyin workflow kodi tarix bilan qayta o'ynaladi. Activity natijalari yoziladi va qayta bajarilmaydi, workflow kodi esa deterministik bo'lishi shart, shuning uchun tashqi ishlar activity'da bo'lishi kerak."
     },
     {
       "q": "Saga 3 kun davom etadigan, inson qadami bor, to'lovni o'z ichiga olgan jarayon. AWS Step Functions'da qaysi workflow turi mos?",
       "options": [
-        "Standard - bir yilgacha davom etadi va exactly-once bajarilish semantikasiga ega",
+        "Standard workflow turi",
         "Express (asinxron)",
         "Express (sinxron)",
-        "Hech biri"
+        "Hech biri mos emas"
       ],
       "answer": 0,
-      "why": "Express maksimal 5 daqiqa. Standard uzoq jarayonlar va idempotent bo'lmagan qadamlar uchun mo'ljallangan."
+      "why": "Express maksimal 5 daqiqa. Standard bir yilgacha davom etadi va exactly-once bajarilish semantikasiga ega, u uzoq jarayonlar va idempotent bo'lmagan qadamlar uchun mo'ljallangan."
     },
     {
       "q": "Ikki servis deyarli har bir operatsiyada bir-biri bilan saga talab qiladi. Eng to'g'ri xulosa?",
       "options": [
-        "Saga'ni choreography'ga o'tkazish",
-        "Orchestrator'lar sonini ko'paytirish",
-        "2PC ga o'tish",
-        "Servis chegaralari noto'g'ri bo'lishi mumkin - ularni bitta bounded context/servisga birlashtirishni ko'rib chiqish"
+        "Saga'ni choreography'ga o'tkazib, bog'liqlikni yo'qotish kerak",
+        "Orchestrator'lar sonini ko'paytirib, saga yukini taqsimlash kerak",
+        "Ikkala servis orasida saga o'rniga doimiy 2PC joriy qilish kerak",
+        "Chegara noto'g'ri bo'lishi mumkin: birlashtirishni ko'rib chiqish"
       ],
       "answer": 3,
-      "why": "Saga zarurat, maqsad emas. Doimiy birga o'zgaradigan ma'lumot bitta tranzaksiya chegarasida bo'lishi kerak."
+      "why": "Saga zarurat, maqsad emas. Doimiy birga o'zgaradigan ma'lumot bitta tranzaksiya chegarasida, ya'ni bitta bounded context yoki servisda bo'lishi kerak."
     }
   ]
 }

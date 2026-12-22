@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Node.js'da `fs.writeFileSync('/data/state.json', json)` muvaffaqiyatli qaytdi, bir soniyadan keyin server elektrdan uzildi. Fayl mazmuni saqlanganmi?"
     options:
-      - "Ha: `write()` qaytsa, ma'lumot diskda"
-      - "Kafolat yo'q: `write()` ma'lumotni sahifa keshiga qo'yadi. Diskka tushishi uchun `fsync` kerak, aks holda yo'qolishi yoki yarim yozilgan bo'lishi mumkin"
-      - "Ha, chunki ext4 jurnalli"
-      - "Faqat fayl katta bo'lsa yo'qoladi"
+      - "Ha: `writeFileSync` sinxron, u qaytganda ma'lumot diskka yozib bo'lingan bo'ladi"
+      - "Kafolat yo'q: ma'lumot page cache'da turibdi, diskka tushirish uchun `fsync` kerak"
+      - "Ha: ext4 jurnali `write()` qilingan fayl mazmunini o'chishdan to'liq himoya qiladi"
+      - "Kichik fayl saqlangan bo'ladi, chunki bitta blokli yozuv darhol diskka ketadi"
     answer: 1
     explain: "Darsdagi `strace` ko'rsatdi: `writeFileSync` faqat `openat`, `write`, `close` chaqiradi, `fsync` yo'q. Jurnal (68-dars) fayl tizimi tuzilmasini himoya qiladi, ilovaning ma'lumoti sahifa keshida turib, writeback yoki commit'ni kutadi. fsync(2): u ma'lumotni va metadata'ni diskka tushiradi va qurilma tasdiqlaguncha bloklanadi."
   - q: "Quyidagilardan qaysi biri `/etc/app.conf` ni crash'ga chidamli almashtirishning to'g'ri tartibi?"
     options:
-      - "`open(O_TRUNC)`, `write`, `close`"
-      - "`write(tmp)`, `rename(tmp, conf)`, `fsync(tmp)`"
-      - "`write(tmp)`, `rename(tmp, conf)`, `close`"
+      - "`open(conf, O_TRUNC)`, `write(conf)`, `fsync(conf)`, `close`, `fsync(katalog)`"
+      - "`write(tmp)`, `close`, `rename(tmp, conf)`, `fsync(conf)`, `fsync(katalog)`"
+      - "`write(tmp)`, `rename(tmp, conf)`, `close`, `fsync(katalog)`"
       - "`write(tmp)`, `fsync(tmp)`, `close`, `rename(tmp, conf)`, `fsync(katalog)`"
     answer: 3
-    explain: "Tmp fayl avval to'liq diskka tushishi (`fsync`) va faqat undan keyin nomi almashtirilishi kerak, aks holda commit rename'ni ma'lumotdan oldin yozishi va o'chishdan keyin `conf` bo'sh qolishi mumkin. Oxirgi `fsync(katalog)` rename'ning o'zini chidamli qiladi. Variant 1 joyida qirqadi: o'rtada o'chsa fayl bo'sh."
+    explain: "Tmp fayl avval to'liq diskka tushishi (`fsync`) va faqat undan keyin nomi almashtirilishi kerak, aks holda commit rename'ni ma'lumotdan oldin yozishi va o'chishdan keyin `conf` bo'sh qolishi mumkin. Oxirgi `fsync(katalog)` rename'ning o'zini chidamli qiladi. `O_TRUNC` bilan boshlanadigan tartib faylni joyida qirqadi: o'rtada o'chsa fayl bo'sh qoladi."
   - q: "Nega vaqtinchalik faylni `/tmp` da emas, nishon fayl bilan bir katalogda yaratish tavsiya etiladi?"
     options:
-      - "`rename` boshqa mount (fayl tizimi) ga o'tolmaydi: `EXDEV` xatosi chiqadi, fayllararo ko'chirish esa atomik emas"
-      - "`/tmp` da fsync ishlamaydi"
-      - "Katalog nomi uzunroq bo'lsa tezroq"
-      - "Chunki `rename` faqat bir xil nomli fayllar bilan ishlaydi"
+      - "`rename` boshqa fayl tizimiga o'tolmaydi: `EXDEV`, nusxalash esa atomik emas"
+      - "`/tmp` da `fsync` ishlamaydi: u yerga yozilgan ma'lumot diskka tushmaydi"
+      - "Qisqaroq yo'lda kernel inode'ni tezroq topadi va `rename` tezlashadi"
+      - "`rename` manba va nishon bir katalogda bo'lmasa, `EINVAL` xatosi beradi"
     answer: 0
     explain: "rename(2): eski va yangi yo'l bir xil mount qilingan fayl tizimida bo'lishi shart, aks holda `EXDEV`. Tmp fayl boshqa fayl tizimida bo'lsa uni nusxalash kerak, nusxalash esa jarayonda to'xtashi va yarim fayl qoldirishi mumkin: atomiklik yo'qoladi. Bir katalog ham katalog yozuvlari bitta fsync bilan chidamli bo'lishini ta'minlaydi."
   - q: "Naqshda tmp fayl `fsync` qilindi va `rename` bajarildi, lekin katalog uchun `fsync` yo'q. `rename` qaytgandan keyin darhol elektr o'chdi. Eng aniq natija qaysi?"
     options:
-      - "Mazmuni qisman yangi, qisman eski aralash fayl"
-      - "`conf` fayli yo'qoladi"
-      - "Tiklashdan keyin yo to'liq eski, yo to'liq yangi versiya bo'ladi (rename atomik), lekin yangi versiya saqlanishi kafolatlanmagan: rename hali jurnalga commit qilinmagan bo'lishi mumkin"
-      - "Fayl tizimi albatta buziladi va `fsck` talab qilinadi"
+      - "Mazmuni aralash bo'ladi: sahifalarning bir qismi yangi, qolgani eski"
+      - "`conf` yo'qoladi: eski nom o'chgan, yangisi esa hali yozilmagan bo'ladi"
+      - "Yo to'liq eski, yo to'liq yangi: yangisi saqlanishi kafolatlanmagan"
+      - "Aniq yangi versiya qoladi: `rename` qaytgani uni diskda saqlaydi"
     answer: 2
     explain: "Atomiklik va chidamlilik boshqa narsalar. Tmp fsync qilingani uchun yangi fayl to'liq, rename esa har doim butun yoki umuman yo'q. Shuning uchun natija eski yoki yangi, aralash emas. Lekin `fsync(katalog)` bo'lmasa, rename kerakli commit'ga hali tushmagan bo'lishi va qayta yuklashdan keyin eski versiya ko'rinishi mumkin. Laboratoriyada C naqshi shuni ko'rsatdi."
   - q: "`fdatasync` o'rniga `fsync` qachon sezilarli farq beradi va nega darsdagi o'lchovda `fdatasync` ustunligi katta va barqaror chiqmadi?"
     options:
-      - "`fdatasync` doim 10 baravar tez"
-      - "`fdatasync` ma'lumotni keyingi o'qishga kerak bo'lmagan metadata'siz yozadi (masalan, `mtime`), lekin o'lcham o'zgarsa (append) uni baribir yozadi. Shuning uchun append'da tejash kam, joyida qayta yozishda ko'proq bo'lishi mumkin"
-      - "`fdatasync` o'qish uchun, `fsync` yozish uchun"
-      - "`fdatasync` faqat ma'lumotni yozadi, metadata'ni ham, o'lchamni ham yozmaydi"
+      - "Deyarli har doim: `fdatasync` page cache'ni diskka yubormay, tez qaytadi"
+      - "O'lcham o'zgarmasa tejaydi; append'da o'lcham metadata'si baribir yoziladi"
+      - "O'qishga og'ir yukda: `fdatasync` o'qish, `fsync` esa yozish uchun yaratilgan"
+      - "Append'da eng ko'p: `fdatasync` yangi o'lchamni ham yozmay, flush'ni tejaydi"
     answer: 1
-    explain: "fsync(2): fdatasync metadata'ni, uni keyingi o'qish uchun zarur bo'lmasa, yozmaydi. `st_size` o'zgarishi (ftruncate, append) esa metadata flush'ini talab qiladi. Real o'lchovlarda farq shovqin ichida qoldi: append'da `fdatasync` 10-25% tezroq, joyida yozishda esa ikkinchi ishga tushirishda deyarli teng chiqdi."
+    explain: "fsync(2): fdatasync metadata'ni (masalan `mtime`), u keyingi o'qish uchun zarur bo'lmasa, yozmaydi. `st_size` o'zgarishi (ftruncate, append) esa metadata flush'ini talab qiladi. Shuning uchun tejash joyida qayta yozishda ko'proq bo'lishi mumkin. Real o'lchovlarda farq shovqin ichida qoldi: append'da `fdatasync` 10-25% tezroq, joyida yozishda esa ikkinchi ishga tushirishda deyarli teng chiqdi."
   - q: "Ext4 `auto_da_alloc` ni default yoqadi. Bu ilova `fsync` ni tashlab qo'yishi mumkin degani emasmi?"
     options:
-      - "Yo'q, mumkin emas: bu faqat xato ilovalar uchun yumshatuvchi evristika. `replace-via-rename` va `replace-via-truncate` naqshlarini topib, ma'lumot bloklarini rename commit'idan oldin yozishga majbur qiladi, lekin faqat ext4 va faqat shu naqshlarda, boshqa fayl tizimlarida va boshqa holatlarda kafolat yo'q"
-      - "Ha, endi `fsync` kerak emas"
-      - "Ha, faqat katalog uchun kerak"
-      - "`auto_da_alloc` fsync xatolarini avtomatik takrorlaydi"
+      - "Yo'q: bu faqat ext4'da ayrim naqshlarni yumshatadigan evristika, kafolat emas"
+      - "Ha: opsiya yoqilgan ext4'da `rename` ham, `write` ham qaytishi bilan diskda bo'ladi"
+      - "Qisman: fayl uchun `fsync` kerakmas, faqat katalogni `fsync` qilish qoladi"
+      - "Ha: `auto_da_alloc` muvaffaqiyatsiz `fsync` ni o'zi qayta takrorlab beradi"
     answer: 0
-    explain: "Yadro hujjati opsiyani 'many broken applications don't use fsync()' bilan tushuntiradi: bu ext3 darajasidagi kafolatni tiklaydigan evristika, ilovaga berilgan vada emas. Portativ va aniq kafolat uchun `fsync` + `rename` + katalog `fsync` kerak. Va u qaytgandan keyin ham diskka tushganini bilish uchun `fsync` natijasini tekshirish zarur."
+    explain: "Yadro hujjati opsiyani 'many broken applications don't use fsync()' bilan tushuntiradi: bu ext3 darajasidagi kafolatni tiklaydigan evristika, ilovaga berilgan vada emas. U `replace-via-rename` va `replace-via-truncate` naqshlarini topib, ma'lumot bloklarini commit'dan oldin yozishga majbur qiladi, faqat ext4'da. Portativ va aniq kafolat uchun `fsync` + `rename` + katalog `fsync` kerak va `fsync` natijasini tekshirish zarur."
 task:
   title: "atomicReplace: xavfsiz fayl almashtirish"
   prompt: |

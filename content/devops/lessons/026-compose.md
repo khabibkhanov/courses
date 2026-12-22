@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`ingest-api` konteyneri `DATABASE_URL=postgres://postgres:dev@localhost:5432/app` bilan ishga tushdi va `ECONNREFUSED 127.0.0.1:5432` xatosini beryapti. PostgreSQL esa shu Compose loyihasidagi `db` servisi sifatida ishlayapti. Sababi nima?"
     options:
-      - "PostgreSQL hali ishga tushmagan, `depends_on` yetishmaydi"
-      - "`ports` bo'limida `5432:5432` yozilmagan"
-      - "`localhost` konteynerning o'zi: ulanish manzili servis nomi bo'lishi kerak (`db:5432`)"
-      - "Compose default network yaratmaydi, `networks` qo'lda e'lon qilinishi shart"
+      - "PostgreSQL hali tayyor emas, `depends_on` ga `service_healthy` sharti yetishmaydi"
+      - "`db` servisida `ports: 5432:5432` yozilmagani uchun port tarmoqda yopiq"
+      - "`localhost` konteynerning o'zi, manzilda `db:5432` bo'lishi kerak"
+      - "Compose default network yaratmaydi, `networks` bo'limi qo'lda e'lon qilinishi shart"
     answer: 2
     explain: "Har konteynerning o'z network namespace'i bor, shuning uchun `localhost` konteynerning o'zini bildiradi, `db` konteyneri emas. Compose default network yaratadi va servis nomini ichki DNS'ga yozadi, shu sababli `db:5432` ishlaydi. `ports` faqat host (tashqi dunyo) uchun kerak, konteynerlararo aloqa uchun emas. `depends_on` boshqa muammo (27-dars) va xato matni boshqacha bo'lardi."
   - q: "Jamoadosh `docker compose down` qildi, keyin `docker compose up -d`. PostgreSQL'dagi jadvallar saqlanib qoldi. Boshqa kuni `docker compose down -v` qilib, qayta `up` qilgach baza bo'sh chiqdi. Nima uchun?"
     options:
-      - "`down` konteynerlarni o'chirmaydi, faqat to'xtatadi, `-v` esa image'larni ham o'chiradi"
-      - "Ma'lumot konteyner qatlamida turgan, `-v` uni tozalagan"
-      - "Compose ma'lumotni `.env` faylga yozib qo'yadi, `-v` shu faylni o'chiradi"
-      - "Ma'lumot named volume'da turadi: `down` konteyner va tarmoqni o'chiradi, volume'ni qoldiradi; `-v` volume'ni ham o'chiradi"
+      - "`down` konteynerlarni faqat to'xtatadi, `-v` esa ularni image'lari bilan o'chiradi"
+      - "Ma'lumot konteyner qatlamida turgan, `down` uni saqlaydi, `-v` esa tozalaydi"
+      - "Compose baza nusxasini `.env` yonidagi faylda saqlaydi, `-v` shu nusxani o'chiradi"
+      - "Ma'lumot named volume'da: `down` volume'ni qoldiradi, `-v` esa uni o'chiradi"
     answer: 3
     explain: "`down` konteynerlar va network'ni o'chiradi (to'xtatmaydi, aynan o'chiradi), named volume esa alohida resurs sifatida qoladi. `-v` e'lon qilingan named volume'larni ham o'chiradi va ma'lumot yo'qoladi. Agar ma'lumot konteyner qatlamida bo'lganida, oddiy `down` ham uni yo'qotardi."
   - q: "Compose faylida `proxy` faqat `frontend`, `db` faqat `backend` tarmog'ida, `api` esa ikkalasida. `proxy` konteyneridan `getent hosts db` hech narsa qaytarmaydi, `api` dan esa IP qaytaradi. Nega?"
     options:
-      - "Docker DNS faqat birinchi e'lon qilingan tarmoqdagi servislarni topadi"
-      - "Servis nomi faqat umumiy tarmoqdagi konteynerlar uchun topiladi: `proxy` va `db` birorta ham umumiy tarmoqqa ega emas"
-      - "`proxy` da `ports` yo'q, shuning uchun DNS ishlamaydi"
-      - "`db` image'i DNS so'rovlariga javob bermaydi"
+      - "Docker DNS servisning faqat birinchi e'lon qilingan tarmog'idagi nomlarni topadi"
+      - "Nom faqat umumiy tarmoqda topiladi, `proxy` va `db` da esa bunday tarmoq yo'q"
+      - "`proxy` da `ports` yozilmagani uchun unda embedded DNS server yoqilmagan"
+      - "`db` image'ida DNS javob beradigan xizmat yo'q, `api` image'ida esa u bor"
     answer: 1
     explain: "Embedded DNS (127.0.0.11) har konteynerga faqat u ulangan tarmoqlardagi nomlarni beradi. `api` ikkala tarmoqda bo'lgani uchun ikkala tomonni ko'radi. Shu usul bilan db'ni tashqi qatlamdan ajratish mumkin. Boshqa variantlar mavjud bo'lmagan qoidalarga tayanadi."
   - q: "`ingest-api` servisida `ports: [\"127.0.0.1:3026:3000\"]` yozilgan. Bu yozuv nimani anglatadi?"
     options:
-      - "Konteynerning 3000-porti hostning faqat loopback interfeysidagi 3026-portiga ulanadi; tashqaridan ko'rinmaydi"
-      - "Hostning 3000-porti konteynerning 3026-portiga yo'naltiriladi"
-      - "Port faqat boshqa konteynerlarga ochiladi, host'dan kirib bo'lmaydi"
-      - "Port hamma interfeyslarda ochiladi, `127.0.0.1` faqat log uchun"
+      - "Konteynerning 3000-porti hostning faqat loopback'idagi 3026-portiga ulanadi"
+      - "Hostning 3000-porti konteyner ichidagi 3026-portga yo'naltiriladi"
+      - "3000-port boshqa konteynerlarga ochiladi, host'ning o'zidan esa kirib bo'lmaydi"
+      - "3026-port barcha interfeyslarda ochiladi, `127.0.0.1` esa faqat log uchun"
     answer: 0
     explain: "Format `host_ip:host_port:container_port`. `docker compose config` buni `host_ip: 127.0.0.1`, `published: 3026`, `target: 3000` ko'rinishida beradi. IP yozilmasa port `0.0.0.0` da, ya'ni mashinaning hamma interfeyslarida ochiladi: ofis tarmog'ida ham ko'rinadi."
   - q: "Faylda `depends_on: [db, cache]` yozilgan. `docker compose config` chiqishida esa `condition: service_started` va `required: true` ko'rinadi. Bu nimani bildiradi?"
     options:
-      - "Compose faylni o'zgartirib yozgan, endi `compose.yaml` shu ko'rinishda saqlanadi"
-      - "Bu `config` buyrug'ining xatosi: ro'yxat shaklida shartlar yo'q"
-      - "Qisqa sintaksis normalizatsiya qilinadi: `config` hamma qisqa yozuvni to'liq model ko'rinishida chiqaradi, default shart `service_started`"
-      - "`required: true` ni qo'lda yozish shart, aks holda `up` xato beradi"
+      - "Compose `compose.yaml` faylini qayta yozgan va endi u shu uzun ko'rinishda saqlanadi"
+      - "Bu `config` buyrug'ining xatosi: qisqa ro'yxat shaklida hech qanday shart bo'lmaydi"
+      - "`config` qisqa yozuvni default'lari bilan to'liq shaklda ko'rsatadi"
+      - "`required: true` ni endi faylga qo'lda yozish kerak, aks holda `up` xato beradi"
     answer: 2
     explain: "`config` birlashtirilgan va normalizatsiya qilingan modelni chop etadi, faylni o'zgartirmaydi. Qisqa shakldagi `depends_on`, `ports`, `volumes` shu yerda uzun shaklga o'tadi, default qiymatlar (`service_started`, `required: true`) ko'rinadi. Bu qo'shimcha sintaksisni tekshirishning eng oson yo'li."
   - q: "`ingest-api` konfiguratsiyasi (masalan, muhit o'zgaruvchisi) o'zgardi va `docker compose up -d` ishga tushirildi. Oldingi konteyner nima bo'ladi va ilova nimani hisobga olishi kerak?"
     options:
-      - "Konteyner joyida yangilanadi, IP va ulanishlar saqlanadi"
-      - "Eski konteyner o'chirilib yangisi yaratiladi: yangi IP oladi, eski ulanishlar uziladi, shuning uchun boshqalar nom bilan qayta ulanishi kerak"
-      - "Compose o'zgarishni sezmaydi, `--force-recreate` shart"
-      - "Faqat o'zgargan servisning image'i qayta yuklanadi, konteyner o'sha-o'zi qoladi"
+      - "Konteyner joyida yangilanadi: IP va ochiq ulanishlar o'zgarishsiz saqlanib qoladi"
+      - "Konteyner qayta yaratiladi va IP o'zgarishi mumkin: nom orqali qayta ulanish kerak"
+      - "Compose env o'zgarishini sezmaydi, qo'llash uchun `--force-recreate` yozish shart"
+      - "Konteyner qayta yaratilmaydi, faqat ichidagi jarayon yangi env bilan restart bo'ladi"
     answer: 1
     explain: "Compose servis konfiguratsiyasi hash'ini konteynerda saqlaydi va u o'zgarsa konteynerni qayta yaratadi. Yangi konteyner shu nom bilan, lekin boshqa IP bilan tarmoqqa qo'shiladi. Eski manzilga ochiq ulanishlar uziladi, shuning uchun mijoz kutubxonalarida qayta ulanish (reconnect) bo'lishi kerak va manzilni emas, nomni ishlatish kerak."
 task:

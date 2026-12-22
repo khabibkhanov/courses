@@ -12,26 +12,26 @@ sources:
 quiz:
   - q: "Mijozning header block'ida 0xbe bayti uchradi (boshqa maydon yo'q). Dinamik jadvalda 4 ta yozuv bor. Bu bayt nimani anglatadi?"
     options:
-      - "Literal maydon: nomi 62-statik yozuvdan olinadi"
-      - "Indekslangan maydon (yuqori bit 1), indeks 62: dinamik jadvaldagi eng yangi yozuv"
-      - "Jadval o'lchamini 62 baytga o'zgartirish buyrug'i"
-      - "Huffman bilan siqilgan satr, uzunligi 62 bayt"
+      - "Literal maydon: nomi 62-statik yozuvdan, qiymati keyingi baytlardan olinadi"
+      - "Indeks 62: dinamik jadvaldagi eng yangi yozuv to'liq olib qo'llanadi"
+      - "Dinamik jadval o'lchamini 62 baytga o'zgartirish buyrug'i (size update)"
+      - "Huffman bilan siqilgan satr boshi: keyingi 62 bayt qiymat sifatida o'qiladi"
     answer: 1
     explain: "0xbe = 1011 1110. Yuqori bit 1 - indekslangan maydon, qolgan 7 bit = 62. Statik jadval 61 yozuvli, shuning uchun 62 - dinamik jadvalning birinchi (eng yangi) yozuvi. Jadval o'lchamini yangilash 001 bilan, literal 01 yoki 0000/0001 bilan boshlanadi."
   - q: "Gateway Authorization header'ini HPACK bilan jo'natyapti. Xavfsizlik nuqtai nazaridan eng to'g'ri tanlov qaysi va nega?"
     options:
-      - "Incremental indexing: har so'rovda 1 bayt yuboriladi, bu eng xavfsiz va eng tez"
-      - "Literal 'jadvalsiz' (0000): jadvalga tushmaydi, shuning uchun har hop uchun yetarli"
-      - "Header'ni gzip bilan siqib yuborish"
-      - "Never-indexed literal (0001): jadvalga kirmaydi va oraliq proxy uni qayta indekslashi mumkin emas"
+      - "Incremental indexing: keyin 1 bayt ketadi, qisqa yozuvni taxmin qilib bo'lmaydi"
+      - "Literal 'jadvalsiz' (0000): proxy ham uni indekslamasligi protokolda kafolatlangan"
+      - "Header'ni gzip bilan siqib yuborish: siqilgan qiymatni oraliq proxy o'qiy olmaydi"
+      - "Never-indexed (0001): jadvalga kirmaydi, proxy ham uni indekslay olmaydi"
     answer: 3
     explain: "Siqish natijasining uzunligi qiymatni taxmin qilishga imkon beradi (CRIME turidagi hujum), shuning uchun sezgir qiymatlar indekslanmaydi. 'Jadvalsiz' literal faqat shu hop uchun yetadi, proxy esa uni indekslab qayta yozishi mumkin; never-indexed esa qayta kodlashda ham saqlanishi shart (RFC 7541 6.2.3, 7.1.3). Tajribada Authorization har so'rovda 30 bayt turdi: bu xavfsizlikning narxi."
   - q: "Proxy orqali katta fayl yuklanmoqda. tcpdump'da server har stream'da aynan 65 535 bayt DATA yuborib to'xtadi, bog'lanish bo'sh, retransmission yo'q. Mijoz tomondan WINDOW_UPDATE kelmayapti. Eng ehtimoliy sabab?"
     options:
-      - "Qabul qiluvchi ilova stream'ni o'qimayapti (yoki oynani qaytarmayapti): kredit tugagan, server flow control tufayli kutmoqda"
-      - "TCP congestion window to'lib qoldi"
-      - "Server MAX_FRAME_SIZE'dan oshib ketdi"
-      - "Path MTU black hole"
+      - "Qabul qiluvchi ilova o'qimayapti: flow control krediti tugagan va server kutyapti"
+      - "TCP congestion window to'lib qolgan: server ACK kelguncha DATA yubora olmayapti"
+      - "Server MAX_FRAME_SIZE'dan oshgan: shundan keyin har stream'da yuborish to'xtaydi"
+      - "Path MTU black hole: katta segmentlar yo'lda jimgina tashlanib, oqim qotib qoldi"
     answer: 0
     explain: "65 535 - HTTP/2 flow control'ning boshlang'ich oynasi. Server kredit tugagach DATA yubora olmaydi va WINDOW_UPDATE'ni kutadi: bu ilova o'qimaganda yoki oyna qaytarilmaganda bo'ladi. Congestion window va MTU muammolarida retransmission va ACK'lar ko'rinar edi, MAX_FRAME_SIZE esa bitta frame hajmini cheklaydi, umumiy yuborishni emas."
   - q: "Bitta stream'ning oynasi 65 535 bayt, RTT 80 ms, kanal 1 Gbit/s, qabul qiluvchi hamma narsani darhol o'qiydi. Bu stream'ning throughput chegarasi qancha?"
@@ -44,18 +44,18 @@ quiz:
     explain: "Yuboruvchi oyna ichida RTT davomida faqat bir marta to'liq oynani yubora oladi: kredit WINDOW_UPDATE bilan qaytguncha kutadi. Shuning uchun tezlik oyna/RTT (4 va 54-darslardagi BDP mantig'i). RFC 9113 5.2.3 bunga ogohlantiradi. Oynani kattalashtirish yoki tezda WINDOW_UPDATE yuborish kerak."
   - q: "SETTINGS_HEADER_TABLE_SIZE 100 baytga tushirildi. Har biri 'x-request-id: 7f3a' (nom 12, qiymat 4 belgi) bo'lgan yozuvlar ketma-ket jadvalga qo'shilmoqda. Nechta yozuv jadvalda qoladi?"
     options:
-      - "3 ta: 100 / 32 = 3"
-      - "2 ta: har yozuv 12 + 4 + 32 = 48 bayt, uchinchisini qo'shishdan oldin eng eskisi chiqariladi"
-      - "1 ta: jadval faqat oxirgisini saqlaydi"
-      - "0 ta: 100 baytdan kichik jadvalga yozuv qo'shib bo'lmaydi"
+      - "3 ta: har yozuvga faqat 32 bayt overhead hisoblanadi"
+      - "2 ta: har yozuv 48 bayt, eng eskisi chiqariladi"
+      - "6 ta: har yozuv 16 bayt, ya'ni nom va qiymat"
+      - "0 ta: 100 baytli jadvalga 48 bayt sig'maydi"
     answer: 1
     explain: "Yozuv o'lchami = nom uzunligi + qiymat uzunligi + 32 (Huffman'siz uzunlik bilan, RFC 7541 4.1). 48 * 2 = 96 <= 100, uchinchisi uchun joy ochish kerak: eng eski yozuv chiqariladi (4.4). 3 yozuv 144 bayt bo'lardi. Yozuv butun jadvaldan katta bo'lsagina jadval bo'shatiladi."
   - q: "Stream'da 40 000 bayt DATA yuborilgan (tasdiqlanmagan), stream oynasi 65 535 edi. Peer SETTINGS_INITIAL_WINDOW_SIZE'ni 16 384 ga tushirdi. Yuboruvchi oynasi nima bo'ladi?"
     options:
-      - "16 384: yangi qiymat butunlay almashtiradi"
-      - "25 535: o'zgarish faqat yangi stream'larga tegadi"
-      - "-23 616: oyna eski va yangi boshlang'ich qiymat farqiga o'zgaradi va manfiy bo'lishi mumkin, yuboruvchi WINDOW_UPDATE bilan musbat bo'lguncha yubormaydi"
-      - "Ulanish FLOW_CONTROL_ERROR bilan yopiladi"
+      - "16 384: yangi qiymat ochiq stream oynasini almashtiradi"
+      - "25 535: o'zgarish faqat yangi ochiladigan stream'larga qo'llanadi"
+      - "-23 616: oyna farq qadar kamayadi, WINDOW_UPDATE kutadi"
+      - "0: oyna manfiy bo'lmaydi, shuning uchun FLOW_CONTROL_ERROR chiqadi"
     answer: 2
     explain: "RFC 9113 6.9.2: o'zgarish ochiq stream'larga ham qo'llanadi: oyna farq (16 384 - 65 535 = -49 151) qadar o'zgaradi. Qolgan 25 535 - 49 151 = -23 616. Yuboruvchi manfiy oynada DATA yubormaydi. Bu xato emas. Ulanish darajasidagi oyna SETTINGS bilan emas, faqat WINDOW_UPDATE bilan o'zgaradi."
 task:

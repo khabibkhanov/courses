@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Domain Admin akkaunti `FS01` ga RDP bilan kirib turibdi. Tiering nuqtai nazaridan asosiy muammo nima?"
     options:
-      - "RDP protokolining o'zi taqiqlangan"
-      - "Quyi tier serveri egallansa, unda turgan yuqori tier hisob ma'lumoti ham xavf ostida: nazorat pastdan yuqoriga ko'tariladi"
-      - "Domain Admin hech qayerga kira olmasligi kerak"
-      - "Fayl serverida parol siyosati yo'q"
+      - "RDP protokoli domen serverlarida taqiqlangan, admin konsoldan kirishi shart"
+      - "Server egallansa, unda turgan Domain Admin credential'i ham xavf ostida qoladi"
+      - "Domain Admin akkaunti hech bir tizimga, jumladan DC'ga ham interaktiv kirmasligi kerak"
+      - "Fayl serverida parol siyosati yo'q, shuning uchun admin paroli tez eskirib qoladi"
     answer: 1
     explain: "Tiering qoidasi nazorat yuqoridan pastga: yuqori tier sirlari quyi tier kompyuteriga tushmasin. Protokol emas, qaysi akkaunt qaysi mashinaga kirayotgani muammo."
   - q: "Microsoft enterprise access model'ida klassik Tier 0 nimaga aylanadi?"
     options:
-      - "Faqat foydalanuvchi ish stollariga"
-      - "Data/workload plane'ga"
-      - "Control plane'ga: identifikatsiya va kirish nazoratining barcha jihatlari"
-      - "U butunlay bekor qilingan va o'rnini hech narsa olmaydi"
+      - "User access plane'ga: foydalanuvchi ish stollari va qurilmalarining nazoratiga"
+      - "Data/workload plane'ga: biznes ma'lumotlari va ularni ishlaydigan serverlarga"
+      - "Control plane'ga: identifikatsiya va kirish nazoratining barcha jihatlariga"
+      - "U bekor qilingan: Zero Trust modelida alohida yuqori daraja umuman qolmagan"
     answer: 2
     explain: "Hujjatga ko'ra Tier 0 control plane'ga kengayadi, Tier 1 management va data/workload plane'ga bo'linadi, Tier 2 ham user va app access yo'nalishlariga bo'linadi."
   - q: "Windows LAPS qaysi muammoni hal qiladi?"
     options:
-      - "Domen administratori parolini o'rnatadi"
-      - "Har kompyuterda bir xil lokal administrator paroli bo'lishi: bitta parol boshqa mashinalarni ochmaydi"
-      - "Kerberos ticket'larini shifrlaydi"
-      - "Firewall qoidalarini boshqaradi"
+      - "Domen administratori parolini barcha DC'larda avtomatik almashtirib turishni"
+      - "Barcha kompyuterda lokal administrator paroli bir xil bo'lib qolishi muammosini"
+      - "Kerberos ticket'larini kuchliroq algoritm bilan shifrlab, o'g'irlanishdan himoyalashni"
+      - "Kompyuterlar orasidagi gorizontal ulanishlarni firewall qoidalari bilan to'sishni"
     answer: 1
     explain: "LAPS har qurilmaning lokal admin parolini alohida va davriy almashtiradi. U tiering o'rnini bosmaydi, faqat gorizontal harakatni toraytiradi."
   - q: "`4624` da `TargetUserName` = `adm_karimov`, kompyuter ish stoli, `LogonType` = 10. Eng to'g'ri reaksiya?"
     options:
-      - "Normal, admin hamma yerga kirishi mumkin"
-      - "Bu faqat muvaffaqiyatsiz login"
-      - "Tier chegarasi buzilgan: kim, qayerdan, nega kirgani tekshiriladi va bunday logon GPO bilan to'siladi"
-      - "4624 logon turini saqlamaydi"
+      - "Normal holat: admin akkaunti boshqaruv uchun istalgan kompyuterga kira oladi"
+      - "Muvaffaqiyatsiz urinish: kirish bo'lmagani uchun hisobot darajasida qayd etish yetadi"
+      - "Tier chegarasi buzilgan: sababi tekshiriladi va bunday logon GPO bilan to'siladi"
+      - "Xulosa chiqmaydi: `4624` logon turini saqlamaydi, avval firewall logi kerak"
     answer: 2
     explain: "`4624` logon turini yozadi (10 masofaviy interaktiv). Imtiyozli akkauntning quyi tier mashinasidagi logoni alert berishi va texnik jihatdan to'silishi kerak."
   - q: "Admin kundalik pochta va brauzerni ham `adm_` akkaunti bilan ishlatadi. Nega bu yomon?"
     options:
-      - "Pochta serveri admin akkauntni qabul qilmaydi"
-      - "Kundalik ishda eng ko'p hujum yuzasi ochiladi va buzilsa, darhol eng yuqori huquq qo'lga o'tadi"
-      - "Brauzer Kerberos'ni bilmaydi"
-      - "Bu faqat litsenziya muammosi"
+      - "Pochta serveri imtiyozli akkauntni qabul qilmaydi va xatlar yo'qolib qoladi"
+      - "Eng katta hujum yuzasi ochiladi: akkaunt buzilsa, darhol eng yuqori huquq qo'ldan ketadi"
+      - "Brauzer Kerberos'ni qo'llamaydi, shuning uchun admin paroli ochiq holda yuboriladi"
+      - "Bu asosan litsenziya va hisob-kitob muammosi: xavfsizlikka sezilarli ta'siri yo'q"
     answer: 1
     explain: "Ajratilgan akkaunt va ajratilgan qurilma (PAW) fishing yoki brauzer zaifligidan kelgan kompromissni admin huquqidan uzib qo'yadi."
   - q: "Tiering'ni qayerdan boshlash eng oqilona?"
     options:
-      - "Hamma serverni bir kechada qayta o'rnatish"
-      - "Tier 0 aktivlari va ularga kim kira olishini ro'yxatlash, so'ng shu akkauntlar logonini cheklash"
-      - "Avval parol uzunligini 30 ga ko'tarish"
-      - "Faqat yangi serverlar uchun qoida yozish"
+      - "Barcha serverni bir kechada qayta o'rnatib, hamma cheklovni bir yo'la yoqish"
+      - "Tier 0 aktivlari va kirishlarini ro'yxatlab, shu akkauntlar logonini cheklash"
+      - "Avval barcha foydalanuvchilar uchun minimal parol uzunligini 30 ga ko'tarish"
+      - "Eski tizimga tegmay, faqat yangi qo'shiladigan serverlarga qoida yozib borish"
     answer: 1
     explain: "Nimani himoyalash kerakligini bilmasdan cheklov qo'yib bo'lmaydi. Inventar, keyin logon cheklovlari, keyin qurilma va jarayonlar."
 task:

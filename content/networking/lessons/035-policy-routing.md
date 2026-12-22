@@ -15,49 +15,49 @@ quiz:
   - q: "Server'da `ip rule` ro'yxati: `1200: from 10.35.0.30 lookup 300` va `32766: from all lookup main`. 300-jadval umuman yaratilmagan. 10.35.0.30 manbali paket qayerga boradi?"
     options:
       - "Tashlanadi: mavjud bo'lmagan jadvalga yo'naltirilgan paket yo'qoladi"
-      - "Kernel xato qaytaradi va ulanish ochilmaydi, chunki qoida yaroqsiz"
-      - "Qoida natija bermagani uchun lookup keyingi qoidaga o'tadi va paket main jadvaldagi route bilan ketadi"
-      - "Paket 300-jadval yaratilguncha kutadi"
+      - "Kernel xato qaytaradi: yo'q jadvalga ishora qilgan qoida yaroqsiz"
+      - "Keyingi qoidaga o'tiladi va paket main jadvaldagi route bilan ketadi"
+      - "Paket 300-jadvalga birinchi route qo'shilguncha navbatda kutadi"
     answer: 2
     explain: "Man sahifasiga ko'ra action muvaffaqiyat qaytarsagina lookup tugaydi, aks holda RPDB keyingi qoidaga o'tadi. Bo'sh yoki yo'q jadvalda yo'l topilmaydi, shuning uchun 32766 qoidasi ishlaydi. Laboratoriyada `ip route get ... from 10.35.0.30` main'dagi nexthop'ni berdi. Bu qulay, lekin jim xato ham: jadval nomini adashtirsangiz, trafik jimgina eski yo'ldan ketaveradi."
   - q: "Ikki qoida qo'shildi, avval `ip rule add fwmark 1 lookup 200 pref 1100`, keyin `ip rule add from 10.35.0.20 lookup 100 pref 1000`. Ikkala jadvalda ham default route bor. Paket manbasi 10.35.0.20 va mark 1. Qaysi jadval ishlaydi?"
     options:
-      - "100-jadval: pref 1000 kichikroq, shuning uchun u oldin tekshiriladi, qo'shilish tartibi ahamiyatsiz"
-      - "200-jadval: u birinchi qo'shilgan"
-      - "200-jadval: fwmark selektori from'dan kuchliroq"
-      - "Ikkalasi ham: kernel natijalarni birlashtiradi"
+      - "100-jadval: pref 1000 kichikroq, shuning uchun oldin tekshiriladi"
+      - "200-jadval: uning qoidasi birinchi qo'shilgani uchun oldin turadi"
+      - "200-jadval: fwmark selektori from selektoridan ustun hisoblanadi"
+      - "Ikkalasi: kernel ikki jadvaldagi default route'larni birlashtiradi"
     answer: 0
     explain: "RPDB pref bo'yicha o'sish tartibida ko'riladi: kichik raqam yuqori ustuvorlik. Qo'shilish tartibi hech narsani o'zgartirmaydi va selektor turlari orasida 'kuchlilik' yo'q. Birinchi mos kelgan qoida (jadvalda yo'l topilsa) lookup'ni tugatadi."
   - q: "Mijoz `ip rule add lookup main suppress_prefixlength 0 pref 900` qo'shdi, undan keyin esa `from 10.35.0.10 lookup 200 pref 950` turibdi. main'da `default via 192.0.2.1` va `192.0.2.64/26 via 192.0.2.1` bor. 10.35.0.10 dan 203.0.113.9 ga paket qayerdan ketadi, 192.0.2.70 ga-chi?"
     options:
-      - "Ikkalasi ham main orqali: main birinchi ko'riladi"
-      - "Ikkalasi ham 200-jadval orqali: suppress hamma main yo'llarini rad etadi"
-      - "203.0.113.9 main orqali, 192.0.2.70 200-jadval orqali"
-      - "203.0.113.9 200-jadval orqali (main'dagi /0 default rad etildi), 192.0.2.70 main orqali (/26 prefiks uzunligi 0 dan katta, rad etilmaydi)"
+      - "Ikkalasi ham main orqali ketadi: main jadvali har doim birinchi ko'riladi"
+      - "Ikkalasi ham 200-jadvaldan ketadi: suppress main'dagi barcha yo'llarni rad etadi"
+      - "203.0.113.9 main orqali, 192.0.2.70 esa 200-jadval orqali ketadi"
+      - "203.0.113.9 200-jadval orqali, 192.0.2.70 esa main orqali ketadi"
     answer: 3
     explain: "suppress_prefixlength 0 prefiks uzunligi 0 yoki undan kichik yo'llarni, ya'ni default'ni rad etadi. Aniqroq yo'llar o'tadi. Laboratoriyada `ip route get 192.0.2.70 from 10.35.0.10` main orqali, `203.0.113.9` esa 200-jadval orqali chiqdi. Bu VPN klientlari ishlatadigan usul: lokal tarmoqlar main'da qoladi, qolgan hamma narsa tunnel jadvaliga ketadi."
   - q: "Server'ga ikki provayder ulangan, default route provayder A orqali. Mijoz serverning provayder B manzillaga (198.51.100.2) so'rov yubordi. Javob qayerdan chiqadi va nega bu muammo?"
     options:
-      - "Provayder B orqali: kernel javobni so'rov kelgan interfeysga qaytaradi"
-      - "Provayder A orqali: oddiy routing faqat manzilga qaraydi, javob B manzili source bilan A ga chiqadi va A ning anti-spoofing filtri uni tashlaydi. Yechim: `ip rule add from 198.51.100.2 lookup <B jadvali>` va shu jadvalda B orqali default route"
-      - "Javob umuman chiqmaydi, chunki kernel ikki provayderni qo'llamaydi"
-      - "Provayder A orqali, va bu hech qachon muammo bo'lmaydi: provayderlar source manzilni tekshirmaydi"
+      - "B orqali: kernel javobni doim so'rov kelgan interfeysdan qaytarib yuboradi"
+      - "A orqali B manzili bilan chiqadi va A ning anti-spoofing filtri tashlashi mumkin"
+      - "Javob chiqmaydi: policy rule'siz kernel ikkinchi provayder manziliga xizmat qilmaydi"
+      - "A orqali chiqadi va muammosiz yetadi: provayderlar source manzilni tekshirmaydi"
     answer: 1
     explain: "Kernel javob uchun routing qarorini manzil bo'yicha qabul qiladi: default route A orqali, demak javob A ga chiqadi, source esa B ning manzili. Ko'p provayderlar kirishda source manzilni o'z bloki bilan solishtiradi va begona source'li paketni tashlaydi. Modelimizda ISP A filtri javobni 'tashlandi' deb belgiladi. `from <manzil> lookup <jadval>` qoidasi javobni source bo'yicha to'g'ri provayderga yo'naltiradi."
   - q: "Policy routing sozlangandan keyin server'da `net.ipv4.conf.all.rp_filter=1` (strict) va ikki interfeys bor. Mijoz B interfeysi orqali keldi, lekin server uning manziliga javobni A orqali yuborar edi. Paket kirishda nima bo'ladi?"
     options:
-      - "Hech narsa: rp_filter faqat chiquvchi paketlarni tekshiradi"
-      - "Paket o'tadi, lekin log'ga ogohlantirish yoziladi"
-      - "Faqat fwmark bo'lsa tekshiriladi"
-      - "Strict rejimda kelgan interfeys manba manziliga qaytish uchun eng yaxshi yo'l bo'lmasa, paket default bo'yicha tashlanadi. Asimmetrik routing uchun hujjat loose rejimni (2) tavsiya qiladi"
+      - "Hech narsa: rp_filter chiquvchi paketlarning manba manzilini tekshiradi"
+      - "Paket o'tadi, lekin kernel log'ga asimmetrik yo'l haqida ogohlantirish yozadi"
+      - "Fwmark qo'yilmagan paket tekshirilmaydi va odatdagidek qabul qilinadi"
+      - "Teskari yo'l boshqa interfeysdan bo'lgani uchun paket tashlanadi"
     answer: 3
     explain: "Kernel hujjatiga ko'ra rp_filter=1 da har kirish paketi FIB bilan tekshiriladi va interfeys eng yaxshi teskari yo'l bo'lmasa, paket tashlanadi. Asimmetrik yoki murakkab routing bo'lsa loose rejim (2) tavsiya etiladi. Default 0, lekin ba'zi distributivlar uni startup skriptlarida yoqadi. Fwmark bilan routing qilinsa `src_valid_mark=1` ham kerak bo'lishi mumkin."
   - q: "`ip rule add from 10.35.0.99 blackhole pref 1300` qo'shilgan, 32766 da `lookup main` bor. 10.35.0.99 manbali paket uchun main jadvalda to'g'ri default route mavjud. Nima bo'ladi?"
     options:
-      - "Paket jimgina tashlanadi: blackhole qoidasi mos kelsa lookup shu bilan tugaydi, 32766 qoidasiga o'tilmaydi"
-      - "Paket main orqali ketadi: blackhole faqat jadval bo'sh bo'lganda ishlaydi"
-      - "Paket tashlanadi va jo'natuvchiga ICMP 'Communication administratively prohibited' qaytadi"
-      - "Qoida e'tiborga olinmaydi, chunki blackhole'ga table ko'rsatilmagan"
+      - "Paket jimgina tashlanadi va lookup `main` qoidasiga o'tmaydi"
+      - "Paket `main` orqali ketadi: blackhole bo'sh jadvalda ishlaydi"
+      - "Paket tashlanib, jo'natuvchi 'prohibited' ICMP xatosini oladi"
+      - "Qoida e'tiborsiz qoladi, chunki unda table ko'rsatilmagan"
     answer: 0
     explain: "Man sahifasi turlarni shunday tasvirlaydi: blackhole paketni jimgina tashlaydi, unreachable 'Network is unreachable' xatosini, prohibit 'Communication is administratively prohibited' xatosini beradi. Bu action'lar muvaffaqiyatli (qaror qabul qilingan) hisoblanadi va lookup tugaydi. Bo'sh jadvalga o'tish bilan farqi: u 'natija yo'q', blackhole esa 'natija: tashla'."
 task:

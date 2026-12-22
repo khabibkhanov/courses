@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Reviewer yangi endpoint'ni ko'rmoqda. Quyidagilardan qaysi biri security review'ning boshlang'ich nuqtasi bo'lishi kerak?"
     options:
-      - "Eng uzun funksiyadan boshlab, yuqoridan pastga qarab hamma qatorni o'qish"
-      - "Mijoz nazorat qiladigan kirish nuqtalarini (parametr, header, body) topib, ular qayerga borishini kuzatish"
-      - "Import qilingan kutubxonalar ro'yxatini ko'rib, eng ko'p ishlatilganini tanlash"
-      - "Test fayllarini o'qib, ular nimani tekshirishini aniqlash"
+      - "Eng uzun funksiyadan boshlab, hamma qatorni yuqoridan pastga o'qib chiqish"
+      - "Mijoz boshqaradigan kirishlarni topib, ular qayerga borishini kuzatish"
+      - "Kutubxonalar ro'yxatini ko'rib, eng ko'p ishlatilganini tekshirib chiqish"
+      - "Test fayllarini o'qib, ular endpoint'da nimani tekshirishini aniqlash"
     answer: 1
     explain: "Xavfsizlik nuqsonlarining katta qismi mijoz boshqaradigan qiymat tekshirilmay sink'ga yetganda paydo bo'ladi, shuning uchun source'dan sink'ga qarab kuzatish eng unumli tartib. Tartibsiz o'qish ko'p vaqt oladi, kutubxonalar ro'yxati bu yerda yetarli emas, testlar esa odatda zaif holatlarni yopmaydi."
   - q: "Kod: `db.query(\"SELECT * FROM trips WHERE id = $1 ORDER BY \" + req.query.sort, [id])`. Reviewer qanday xulosa chiqaradi?"
     options:
-      - "Xavfsiz: `id` parametrlangan, demak so'rov to'liq himoyalangan"
-      - "Xavfsiz, chunki `sort` faqat tartiblashga ta'sir qiladi, ma'lumotni o'zgartirmaydi"
-      - "Zaif: parametrlar faqat qiymatni almashtiradi, ustun nomi (`sort`) esa SQL matniga qo'shilgan"
-      - "Zaif, faqat agar `id` son bo'lmasa"
+      - "Xavfsiz: `id` parametrlangan, demak butun so'rov himoyalangan"
+      - "Xavfsiz: `sort` tartiblaydi xolos, ma'lumot o'zgarmaydi"
+      - "Zaif: `sort` qiymati SQL matniga to'g'ridan-to'g'ri qo'shilgan"
+      - "Zaif, lekin `id` son bo'lmagan qiymat bilan kelsagina"
     answer: 2
     explain: "Placeholder qiymat o'rnini bosadi, identifikator yoki kalit so'zni emas. ORDER BY qismidagi satr SQL sintaksisiga kiradi, shuning uchun uni allowlist orqali tanlash kerak. `id` ning turi bu holatni o'zgartirmaydi."
   - q: "Grep bilan `innerHTML`, `eval(` va `exec(` qidirib hech narsa topilmadi. Xavfsizlik review'i tugadi, deyish mumkinmi?"
     options:
-      - "Ha: xavfli sink'lar yo'q bo'lsa, zaiflik ham yo'q"
-      - "Ha, agar SAST ham xatosiz o'tgan bo'lsa"
-      - "Yo'q: grep faqat JavaScript fayllarida ishlaydi"
-      - "Yo'q: avtorizatsiya yetishmasligi (masalan, tenant tekshiruvi yo'qligi) hech qanday xavfli funksiya chaqirmaydi, grep uni ko'rmaydi"
+      - "Ha: bu xavfli sink'lar kodda yo'q bo'lsa, ilovada zaiflik ham bo'lmaydi"
+      - "Ha, agar SAST ham barcha qoidalar bo'yicha topilmasiz o'tgan bo'lsa"
+      - "Yo'q: grep faqat `.js` fayllarni o'qiydi, `.ts` fayllarni o'tkazib yuboradi"
+      - "Yo'q: yetishmayotgan avtorizatsiya tekshiruvini grep qidiruvi ko'rsata olmaydi"
     answer: 3
-    explain: "Grep va ko'pchilik statik qoidalar mavjud xavfli chaqiruvni qidiradi. Yo'q bo'lgan tekshiruv (CWE-862 Missing Authorization) kodda belgi qoldirmaydi, uni reviewer 'bu endpoint'da kim, qaysi obyektga' savoli bilan topadi."
+    explain: "Grep va ko'pchilik statik qoidalar mavjud xavfli chaqiruvni qidiradi. Yo'q bo'lgan tekshiruv (CWE-862 Missing Authorization, masalan tenant tekshiruvi yo'qligi) hech qanday xavfli funksiya chaqirmaydi; uni reviewer 'bu endpoint'da kim, qaysi obyektga' savoli bilan topadi."
   - q: "2025 CWE Top 25 ro'yxatida CWE-862 (Missing Authorization) va CWE-639 (Authorization Bypass Through User-Controlled Key) bor. Review checklist uchun bundan qanday xulosa to'g'ri?"
     options:
-      - "Avtorizatsiya savollari checklist'da bo'lishi kerak: ro'yxatning o'zi buni ko'rsatadi, lekin checklist'ni faqat shu ro'yxat bilan cheklamaslik kerak"
-      - "Faqat shu ikki CWE'ni tekshirish yetarli, qolganlari kam uchraydi"
-      - "Top 25 ro'yxati zaiflik topish uchun skanerning o'rnini bosadi"
-      - "Avtorizatsiya faqat ASVS L3 uchun kerak"
+      - "Avtorizatsiya savollari kirsin, lekin checklist shu ro'yxat bilan cheklanmasin"
+      - "Shu ikki CWE'ni tekshirish kifoya, boshqa weakness'lar amalda juda kam uchraydi"
+      - "Top 25 bo'yicha skaner ishlatilsa, qo'lda avtorizatsiya review qilish shart emas"
+      - "Avtorizatsiya savollari faqat ASVS L3 talab qilingan loyihalarga kerak"
     answer: 0
-    explain: "Top 25 mashhur weakness'larning umumiy reytingi: u checklist uchun yaxshi boshlang'ich, lekin sizning kodingizdagi riskni emas, umumiy tendensiyani aks ettiradi. L3 faqat darajalardan biri, avtorizatsiya talablari pastroq darajalarda ham bor."
+    explain: "Top 25 mashhur weakness'larning umumiy reytingi: u checklist uchun yaxshi boshlang'ich va avtorizatsiya savollari kerakligini ko'rsatadi, lekin sizning kodingizdagi riskni emas, umumiy tendensiyani aks ettiradi. L3 faqat darajalardan biri, avtorizatsiya talablari pastroq darajalarda ham bor."
   - q: "`const col = ORDER[sort] ?? ORDER.started;` qatori `ORDER = { started: 'started_at' }` ob'ektiga qarab ishlaydi. `sort = 'constructor'` kelsa nima bo'ladi va qaysi tuzatish to'g'ri?"
     options:
-      - "`ORDER['constructor']` Object.prototype'dan funksiyani qaytaradi va u SQL matniga qo'shilishi mumkin; `Object.hasOwn(ORDER, sort)` bilan tekshirish kerak"
-      - "Hech narsa bo'lmaydi: `??` noma'lum kalitni doim standart qiymatga almashtiradi"
-      - "TypeScript kompilyatsiyada xato beradi, shuning uchun muammo yo'q"
-      - "JSON.stringify bilan tuzatiladi"
+      - "Prototipdagi funksiya SQL'ga qo'shilishi mumkin; `Object.hasOwn` bilan tekshirish"
+      - "Hech narsa: `??` noma'lum har qanday kalitni doim standart qiymatga almashtirib beradi"
+      - "TypeScript kompilyatsiyada xato beradi, shuning uchun qiymat yetib kelmaydi"
+      - "`ORDER[sort]` `undefined` beradi; `??` o'rniga `||` qo'yib tuzatiladi"
     answer: 0
-    explain: "Oddiy ob'ektda 'constructor' kabi kalitlar prototip zanjiridan keladi va `??` faqat undefined/null ni almashtiradi. Funksiya qiymati bo'lgani uchun u standartga tushmaydi. Own-property tekshiruvi yoki `Map` ishlatish kerak. TS tiplar run-time qiymatni tekshirmaydi."
+    explain: "Oddiy ob'ektda 'constructor' kabi kalitlar prototip zanjiridan keladi: `ORDER['constructor']` funksiya qaytaradi va `??` faqat undefined/null ni almashtirgani uchun u standartga tushmaydi. `Object.hasOwn(ORDER, sort)` bilan tekshirish yoki `Map` ishlatish kerak. TS tiplar run-time qiymatni tekshirmaydi."
   - q: "Review topilmasini yozishning qaysi shakli eng foydali?"
     options:
-      - "'Bu kod xavfsiz emas, qayta yozing'"
-      - "Fayl:qator, qaysi qiymat qayerga yetishi (source -> sink), qaysi xususiyat buzilishi, tuzatish taklifi va tuzatish nimani qoplamasligi"
-      - "Faqat CVSS ball"
-      - "Skaner chiqishini o'zgartirmasdan nusxalash"
+      - "'Bu kod xavfsiz emas, shu qismni boshidan qayta yozing' degan qisqa izoh"
+      - "Fayl:qator, source -> sink, buzilgan xususiyat, tuzatish va uning chegarasi"
+      - "Topilmaning faqat CVSS balli va severity darajasi, ortiqcha izohlarsiz"
+      - "Skaner chiqishini o'zgartirmasdan, to'liq holicha PR izohiga nusxalash"
     answer: 1
     explain: "Dasturchi topilmani qayta ishlab chiqarib, tuzatib va tekshira olishi kerak. Muallif bahosi, ball yoki umumiy gap buni bermaydi. Tuzatishning qoldiq riskini yozish keyingi review'ni osonlashtiradi."
 task:

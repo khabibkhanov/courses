@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Pod'da `/etc/resolv.conf`: `search prod.svc.cluster.local svc.cluster.local cluster.local`, `options ndots:5`. Kod `fetch(\"http://auth/login\")` qiladi. Resolver birinchi bo'lib nimani so'raydi?"
     options:
-      - "`auth.` (nomning o'zi), chunki u yagona nom"
-      - "`auth.prod.svc.cluster.local.`: nomda 0 nuqta, ndots'dan kam, shuning uchun avval search domain'lar sinab ko'riladi"
-      - "`auth.cluster.local.`, chunki u eng umumiy"
-      - "Hech narsa: kube-proxy nomni o'zi hal qiladi"
+      - "`auth.`: nomning o'zi, chunki u bitta label'dan iborat yagona nom"
+      - "`auth.prod.svc.cluster.local.`: avval search domain sinaladi"
+      - "`auth.cluster.local.`: search'dagi eng umumiy domain oldin"
+      - "Hech narsa: qisqa Service nomini kube-proxy o'zi hal qiladi"
     answer: 1
     explain: "resolv.conf(5) qoidasi: nomdagi nuqtalar soni `ndots` dan kam bo'lsa, search ro'yxati tartib bilan qo'llaniladi, nomning o'zi esa eng oxirida. `auth` da nuqta yo'q, shuning uchun birinchi so'rov o'z namespace'idagi `auth.prod.svc.cluster.local.` bo'ladi va u topiladi. Aynan shu sabab bir namespace ichida qisqa nomlar ishlaydi."
   - q: "Pod `https://api.partner.com/v1` ni chaqiradi (`ndots:5`, search 3 ta). DNS'ga nechta so'rov ketadi (A va AAAA bilan) va nega?"
     options:
-      - "2 ta: nom to'liq (FQDN), search ishlatilmaydi"
-      - "4 ta: faqat A so'rovlari"
-      - "6 ta: faqat search domain'lar bilan"
-      - "8 ta: 2 ta nuqta ndots:5 dan kam, shuning uchun uchta search domain bilan (6 ta so'rov, NXDOMAIN) va faqat keyin nomning o'zi (2 ta)"
+      - "2 ta: nomda nuqta bor, FQDN sifatida search'siz ketadi"
+      - "4 ta: nomning o'zi va birinchi search domain, A va AAAA"
+      - "6 ta: uchta search domain, topilmasa nomning o'zi so'ralmaydi"
+      - "8 ta: avval 3 search domain (6 ta), keyin nomning o'zi (2 ta)"
     answer: 3
     explain: "Nuqta soni 2 < 5, search domain'lar bilan 3 ta nom sinaladi, har biri A va AAAA bilan, ya'ni 6 ta NXDOMAIN, ketidan `api.partner.com.` uchun yana 2 ta so'rov. Bu darsdagi real paket yozuvlarida aynan shu naqsh ko'rinadi. Oxiriga nuqta qo'yish (`api.partner.com.`) yoki `ndots:2` dnsConfig bilan 8 ta so'rovni 2 taga tushirish mumkin."
   - q: "`ingest-api` pod'ida `dnsPolicy: Default`. Pod `worker.prod.svc.cluster.local` ni hal qila oladimi?"
     options:
-      - "Yo'q: `Default` node'ning resolv.conf'ini beradi, klaster DNS nameserver'i va search yo'q, shuning uchun klaster nomlari hal bo'lmaydi"
-      - "Ha: `Default` aynan klaster DNS ma'nosini beradi"
-      - "Ha, lekin faqat qisqa nom bilan"
-      - "Faqat `hostNetwork: true` bo'lsa"
+      - "Yo'q: `Default` node resolv.conf'ini beradi, klaster DNS yo'q"
+      - "Ha: `Default` standart qiymat bo'lgani uchun klaster DNS'ini beradi"
+      - "Ha: node resolver'i search'siz, lekin klaster nomini hal qiladi"
+      - "Yo'q: klaster nomi uchun `hostNetwork: true` ham yoqilishi shart"
     answer: 0
     explain: "Nomi chalg'itadi: `Default` standart emas, u node'dan meros qilib olish degani. Standart esa `ClusterFirst`. Real klasterdagi `client-default` pod'ida `nameserver 203.0.113.53` kabi node'ning upstream resolver'lari turibdi va 10.43.0.10 yo'q, shuning uchun `*.svc.cluster.local` hal bo'lmaydi."
   - q: "`hostNetwork: true` pod'da klaster Service nomlari hal bo'lmayapti, `dnsPolicy` ko'rsatilmagan. Nima qilish kerak?"
     options:
-      - "Pod'dan `hostNetwork` ni olib tashlash va boshqa yo'li yo'q"
-      - "CoreDNS'ni har node'ga DaemonSet qilib qo'yish"
-      - "`dnsPolicy: ClusterFirstWithHostNet` qo'yish: aks holda `ClusterFirst` `hostNetwork` bilan `Default` kabi ishlaydi"
-      - "`/etc/hosts` ga Service'larni yozish"
+      - "`hostNetwork`ni olib tashlash: host tarmog'ida klaster DNS umuman ishlamaydi"
+      - "CoreDNS'ni DaemonSet qilib, uni har node'ning o'zida tinglaydigan qilib qo'yish"
+      - "`dnsPolicy: ClusterFirstWithHostNet` qiymatini pod spec'iga yozib qo'yish"
+      - "Pod'ning `/etc/hosts` fayliga kerakli Service IP'larini yozib chiqish"
     answer: 2
     explain: "Hujjatga ko'ra `hostNetwork` pod'larda `ClusterFirst` ishlamaydi va `Default` ga tushadi, klaster DNS ishlatilishi uchun `ClusterFirstWithHostNet` ko'rsatiladi. Shuning uchun host tarmog'idagi monitoring agent'lar ko'pincha shu qiymatni qo'yadi."
   - q: "Headless Service `web` (selector `app=web`) va `web-0` pod'i `hostname: web-0`, `subdomain: web` bilan. Qaysi nom `web-0` ning IP'sini beradi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Pod'ning `hostname` va `subdomain` maydonlari subdomain bilan bir xil nomli headless Service mavjud bo'lganda `<hostname>.<subdomain>.<ns>.svc.<domain>` A yozuvini yaratadi. Real klasterda `web-0.web.l65.svc.cluster.local` pod'ning haqiqiy IP'sini qaytardi. StatefulSet shu mexanizmni avtomatik ishlatadi (59-dars)."
   - q: "CoreDNS pod'lari CrashLoopBackOff, jurnalda `Loop ... detected`. Eng ehtimolli sabab?"
     options:
-      - "`kubernetes` plugin API server'ga ulana olmaydi"
-      - "`forward . /etc/resolv.conf` node'ning resolv.conf'idagi nameserver CoreDNS'ning o'ziga (masalan 127.0.0.53 orqali) qaytib keladi, `loop` plugin buni aniqlab jarayonni to'xtatadi"
-      - "`cache` plugin xotirani to'ldirdi"
-      - "`ndots:5` juda katta"
+      - "`kubernetes` plugin API server'ga ulana olmay, so'rovni qayta-qayta yuboradi"
+      - "Upstream nameserver so'rovni CoreDNS'ning o'ziga qaytaryapti"
+      - "`cache` plugin eski javoblarni aylantirib, pod xotirasini to'ldirib yuborgan"
+      - "`ndots:5` katta: search domain'lar so'rovni cheksiz halqaga aylantiradi"
     answer: 1
     explain: "`loop` plugin test so'rovini o'ziga yuborib, javobni qaytib olsa to'xtaydi. Tipik sabab: node'ning resolv.conf'i mahalliy kesh resolver'ga (systemd-resolved, 127.0.0.53) ishora qiladi, CoreDNS esa uni upstream deb ishlatadi va so'rovlar aylanib qaytadi. Yechim: `forward` ga haqiqiy upstream manzilini ko'rsatish yoki kubelet'ga `--resolv-conf` berish."
 task:

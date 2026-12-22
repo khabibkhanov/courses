@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Server `TLSv1.2` va `TLSv1.3` ni yoqqan, lekin 1.2 da `TLS_RSA_WITH_AES_128_CBC_SHA` ham bor. Asosiy muammo nima?"
     options:
-      - "TLS 1.2 ning o'zi taqiqlangan"
-      - "RSA key transport forward secrecy bermaydi: server kaliti keyinchalik sizsa, yozib olingan trafikni ochish mumkin"
-      - "AES-128 juda qisqa kalit"
-      - "TLS 1.3 bilan birga 1.2 ni yoqib bo'lmaydi"
+      - "TLS 1.2 ning o'zi eskirib taqiqlangan, faqat 1.3 qolishi kerak"
+      - "RSA key transport forward secrecy bermaydi: kalit sizsa trafik ochiladi"
+      - "AES-128 kaliti juda qisqa: uni amalda to'liq tanlash bilan topish mumkin"
+      - "TLS 1.3 yoqilgan serverda 1.2 ni ham yoqib qoldirish taqiqlangan"
     answer: 1
-    explain: "RFC 9325 bo'yicha RSA key transport to'plamlari muhokama qilinmasligi kerak (SHOULD NOT), sababi forward secrecy yo'qligi. TLS 1.2 majburiy qo'llab-quvvatlanadi, AES-128 esa yetarli."
+    explain: "RFC 9325 bo'yicha RSA key transport to'plamlari kelishuvda tanlanmasligi kerak (SHOULD NOT), sababi forward secrecy yo'qligi. TLS 1.2 majburiy qo'llab-quvvatlanadi, AES-128 esa yetarli."
   - q: "Sertifikatning issuer va subject maydonlari bir xil, SAN nishon nomiga mos. Mijoz brauzeri nima qiladi va nega?"
     options:
-      - "Qabul qiladi, chunki SAN mos"
-      - "Qabul qiladi, chunki shifrlash ishlaydi"
-      - "Ishonchli ildizga zanjir qurolmagani uchun rad etadi: o'zi imzolagan sertifikat serverning kimligini isbotlamaydi"
-      - "Faqat TLS 1.0 da rad etadi"
+      - "SAN nishon nomiga mos kelgani uchun sertifikatni qabul qiladi"
+      - "Trafik baribir shifrlangani uchun ogohlantirishsiz qabul qiladi"
+      - "Ishonchli ildizga zanjir yo'qligi uchun rad etadi"
+      - "Faqat TLS 1.0 ulanishida rad etib, yangilarida qabul qiladi"
     answer: 2
     explain: "SAN mosligi yetarli emas, zanjir ishonchli ildizgacha yetishi kerak. Shifrlash bo'lishi mumkin, lekin kim bilan shifrlanayotgani tasdiqlanmaydi, shuning uchun o'rtaga turib olgan tomon ham xuddi shunday sertifikat bera oladi."
   - q: "Laboratoriyada `vpn` da 16 kun, `dev-panel` da minus 93 kun qolgan. To'g'ri ustuvorlik qaysi?"
     options:
-      - "Ikkalasi ham low, chunki hozir trafik shifrlanmoqda"
-      - "dev-panel: muddati o'tgan, foydalanuvchi ogohlantirishni chetlab o'tishga o'rgangan, darhol; vpn: tugashidan oldin yangilash rejalashtirilsin"
-      - "vpn birinchi, chunki VPN muhimroq va muddati hali o'tmagan"
-      - "Sertifikat muddati xavfsizlik topilmasi emas"
+      - "Ikkalasi ham low, chunki hozircha trafik shifrlanib turibdi"
+      - "`dev-panel` darhol, `vpn` esa muddatidan oldin rejalansin"
+      - "`vpn` birinchi, chunki u muhimroq va muddati hali o'tib ketmagan"
+      - "Hech biri: sertifikat muddati xavfsizlik topilmasi bo'lmaydi"
     answer: 1
     explain: "O'tgan muddat allaqachon buzilgan holat: tekshiruv muvaffaqiyatsiz bo'ladi va odamlar ogohlantirishni bosib o'tadi yoki avtomatlashtirilgan mijozda tekshiruv o'chiriladi. 16 kunlik esa rejalashtirsa bo'ladigan ish, lekin yangilash avtomatikasi yo'qligi ham topilma."
   - q: "IANA reyestrida to'plamning Recommended ustuni `D` bo'lsa, bu nimani bildiradi?"
     options:
-      - "To'plam ishlatilmasligi tavsiya etiladi (discouraged)"
-      - "To'plam default"
-      - "To'plam faqat TLS 1.3 uchun"
-      - "To'plam eng kuchli"
+      - "To'plam tavsiya etilmaydi (discouraged)"
+      - "To'plam standart sozlamada default tanlov bo'ladi"
+      - "To'plam faqat TLS 1.3 ulanishlari uchun ajratilgan"
+      - "To'plam reyestrda eng kuchli toifaga kiritilgan"
     answer: 0
     explain: "`Y` tavsiya etilgan, `N` IETF tavsiyasiz, `D` esa tavsiya etilmaydi. 3DES va RSA key transport CBC to'plamlari laboratoriyada `D`."
   - q: "TLS 1.3 to'plami `TLS_AES_128_GCM_SHA256` nomida nega key exchange va sertifikat algoritmi yo'q?"
     options:
-      - "TLS 1.3 kalit almashmaydi"
-      - "Nom qisqartirilgan, algoritmlar yashirin"
-      - "Sertifikat ishlatilmaydi"
-      - "TLS 1.3 to'plami faqat AEAD va hash'ni belgilaydi; kalit almashish va imzo alohida kelishiladi"
+      - "TLS 1.3 da kalit almashinuvi yo'q, avvaldan ulashilgan kalit ishlatiladi"
+      - "Nom qisqartirilgan: ikkalasi ham to'plam ichida qat'iy belgilab qo'yilgan"
+      - "TLS 1.3 sertifikat ishlatmaydi, server kimligi hash orqali tasdiqlanadi"
+      - "To'plam faqat AEAD va hash'ni belgilaydi, qolgani alohida kelishiladi"
     answer: 3
     explain: "RFC 8446 cipher suite tushunchasini o'zgartirgan: autentifikatsiya va kalit almashish record himoyasidan ajratilgan. Sertifikat va kalit almashish bor, ular boshqa kengaytmalar orqali kelishiladi."
   - q: "Inventarizatsiyada nima uchun faqat internetdagi 443 portni emas, 993, 8443 va ichki 636 ni ham tekshirish kerak?"
     options:
-      - "Chunki TLS faqat shu portlarda ishlaydi"
-      - "TLS pochta, admin panel va LDAPS kabi ko'p xizmatlarda ishlaydi va ko'pincha eski sozlama aynan ikkilamchi portlarda qoladi"
-      - "Chunki 443 da hech qachon muammo bo'lmaydi"
-      - "Chunki RFC 9325 faqat shu portlarni nomlaydi"
+      - "Chunki TLS protokoli texnik jihatdan faqat shu uch portda ishlay oladi"
+      - "TLS ko'p xizmatda ishlaydi, eski sozlama ko'pincha ikkilamchi portda qoladi"
+      - "Chunki 443 portidagi sayt tez-tez yangilanadi va unda muammo bo'lmaydi"
+      - "Chunki RFC 9325 inventarga faqat shu portlarni kiritishni talab qiladi"
     answer: 1
     explain: "Port ro'yxati skan natijasidan olinadi (19 va 22-darslar). Asosiy sayt tez-tez yangilanadi, unutilgan panel yoki pochta porti esa yillab eski holatda turadi."
 task:
@@ -137,7 +137,7 @@ Har TLS endpoint uchun:
 
 ### Standartlar nima deydi
 
-RFC 8996 (2021) TLS 1.0, TLS 1.1 va DTLS 1.0 ni bekor qildi: ular muhokama qilinmasligi shart. RFC 9325 (amaliy tavsiyalar, 2022) SSL 2.0, SSL 3.0, TLS 1.0 va 1.1 ni taqiqlaydi, TLS 1.2 ni majburiy qo'llab-quvvatlashni, TLS 1.3 ni esa tavsiya (SHOULD) darajasida talab qiladi va mavjud bo'lsa uni afzal ko'rishni shart qiladi.
+RFC 8996 (2021) TLS 1.0, TLS 1.1 va DTLS 1.0 ni bekor qildi: ular kelishuvda tanlanmasligi shart. RFC 9325 (amaliy tavsiyalar, 2022) SSL 2.0, SSL 3.0, TLS 1.0 va 1.1 ni taqiqlaydi, TLS 1.2 ni majburiy qo'llab-quvvatlashni, TLS 1.3 ni esa tavsiya (SHOULD) darajasida talab qiladi va mavjud bo'lsa uni afzal ko'rishni shart qiladi.
 
 TLS 1.3 ning o'zi RFC 8446 da e'lon qilingan; 2026-yil iyulida u RFC 9846 bilan almashtirildi (protokol versiyasi o'sha 1.3). Hisobotda yangi hujjatga havola bering. 1.3 da static RSA va AEAD bo'lmagan shifrlar olib tashlangan, shuning uchun uning to'plamlari faqat AEAD algoritmi va hash'ni nomlaydi.
 

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Yangi dasturchi `sed 's/DEBUG/INFO/' app.conf > app.conf` yozdi va fayl bo'sh bo'lib qoldi. Nima bo'ldi?"
     options:
-      - "sed faylni ochishga ulgurmay xato berdi"
-      - "Shell `> app.conf` ni sed ishga tushishidan oldin bajarib, faylni kesib tashladi (O_TRUNC); sed bo'sh fayl o'qidi. To'g'ri yo'li: `sed -i` yoki vaqtinchalik fayl va `mv`"
-      - "`s///` buyrug'i faylning o'zini o'chiradi"
-      - "sed hamma qatorni xotiraga olib, keyin yo'q qildi"
+      - "`s///` naqsh topmagan qatorlarni tashlaydi, faylda DEBUG bo'lmagani uchun u bo'shab qoladi"
+      - "Shell sed'dan oldin `> app.conf` ni bajarib, faylni kesib tashlagan (O_TRUNC)"
+      - "sed bitta faylni ham o'qib, ham yozib turib, xotiradagi nusxasini diskka yozmasdan tugagan"
+      - "`-i` yozilmagani uchun sed natijani tashlab yuborib, asl faylni tozalagan"
     answer: 1
     explain: "Redirect'ni shell sed'dan oldin bajaradi (9-dars): `>` faylni kesadi, sed esa allaqachon bo'sh faylni o'qiydi. Bu darsning real o'lchovida ham fayl hajmi 0 bo'ldi. `sed -i` o'zi vaqtinchalik fayl yaratib, uni yo'l bo'yicha almashtiradi."
   - q: "`sed '/ERROR/p' app.log` har ERROR qatorini ikki marta chiqaradi. Nega?"
     options:
-      - "`-n` yoqilmagan: sed har qatorni avtomatik chop etadi, `p` esa uni yana bir marta chop etadi. Faqat mosini ko'rsatish uchun `sed -n '/ERROR/p'`"
-      - "`p` buyrug'i regex'ni ikki marta tekshiradi"
-      - "Log faylda qatorlar takrorlangan"
-      - "`/ERROR/` manzili ikki marta mos keladi"
+      - "`-n` yo'q: sed har qatorni o'zi ham chop etadi, `p` esa uni yana takrorlaydi"
+      - "`p` mos qatorni ikki marta chop etadi: bittasi regex, bittasi buyruq uchun"
+      - "Log faylning o'zida har bir ERROR qatori ikki martadan yozib qo'yilgan"
+      - "`/ERROR/` manzili qator boshi va oxirida ikki marta mos kelib, `p` takrorlanadi"
     answer: 0
     explain: "sed sikli: qatorni pattern space'ga o'qi, buyruqlarni qo'lla, so'ng (agar `-n` bo'lmasa) pattern space'ni chop et. `p` qo'shimcha chop etadi, avtomatik chop etish esa o'chmaydi. `-n` avtomatik chop etishni o'chiradi."
   - q: "`awk '{c[$1]++} END {for (k in c) print k, c[k]}' access.log` ni ikki mashinada ishga tushirdingiz: sonlar bir xil, lekin satrlar tartibi turlicha. Sabab?"
     options:
-      - "Mashinalardan birida log boshqacha"
-      - "awk massivni kiritilish tartibida chiqaradi, lekin tarmoq kechikishi aralashtiradi"
-      - "Bir mashinada `awk` xato hisoblaydi"
-      - "`for (k in c)` tartibi POSIX bo'yicha aniqlanmagan va realizatsiyaga bog'liq (mawk, gawk, onetrue-awk); tartib kerak bo'lsa chiqishni `sort` ga bering"
+      - "Mashinalardan birida log boshqacha: kalitlar boshqa tartibda kelgani sonlarni o'zgartirmaydi"
+      - "awk massivni kiritilish tartibida chiqaradi, tarmoq kechikishi esa satrlarni aralashtiradi"
+      - "Bir mashinadagi `awk` xato hisoblaydi: to'g'ri realizatsiya kalitlarni doim alifboda beradi"
+      - "`for (k in c)` tartibi aniqlanmagan: tartib kerak bo'lsa `sort` ga bering"
     answer: 3
     explain: "Assotsiativ massiv hash jadval, yurish tartibi kafolatlanmagan. Shuning uchun amaliyotda `awk ... | sort -k2,2nr`. Sonlar bir xil bo'lishi, tartib turlicha bo'lishi to'liq normal."
   - q: "CSV-ga o'xshash hisobotning birinchi qatori sarlavha: `ip user status`. `awk '$3 >= 500 {print}'` sarlavhani ham chop etadi. Nega?"
     options:
-      - "awk birinchi qatorni doim chop etadi"
-      - "Sarlavha qatori `NR==1` bo'lgani uchun maxsus"
-      - "`status` son emas, shuning uchun solishtirish satr sifatida bo'ladi: `\"status\" >= \"500\"` leksikografik tartibda ('s' > '5') to'g'ri. Sarlavhani `NR > 1` bilan o'tkazib yuboring yoki `$3 + 0 >= 500` deng"
-      - "`>=` operatori awk'da satrlar uchun ishlamaydi"
+      - "awk naqsh berilganda ham birinchi qatorni sarlavha deb bilib, doim chop etadi"
+      - "`NR==1` qatorida `$3` hali bo'linmagan, shuning uchun shart tekshirilmay o'tadi"
+      - "`status` son emas: satr sifatida solishtirilib, `\"status\" >= \"500\"` rost chiqadi"
+      - "`status` songa aylanib cheksiz katta qiymat oladi, shuning uchun shart rost"
     answer: 2
-    explain: "awk'da maydon son ko'rinishida bo'lsa son kabi (strnum), aks holda satr kabi solishtiriladi. Son bilan satr solishtirilganda ikkala tomon satrga aylantiriladi. Bu darsda mashinada `echo \"a b c d e f g h status\" | awk '$9 >= 500'` aynan shunday qatorni chop etdi."
+    explain: "awk'da maydon son ko'rinishida bo'lsa son kabi (strnum), aks holda satr kabi solishtiriladi. Son bilan satr solishtirilganda ikkala tomon satrga aylantiriladi. Bu darsda mashinada `echo \"a b c d e f g h status\" | awk '$9 >= 500'` aynan shunday qatorni chop etdi. Sarlavhani `NR > 1` sharti yoki `$3 + 0 >= 500` bilan o'tkazib yuboring."
   - q: "Konfigdagi yo'lni almashtirish kerak: `/var/log/app` -> `/data/log/app`. Qaysi sed buyrug'i o'qilishi eng oson va to'g'ri?"
     options:
-      - "`sed 's/\\/var\\/log/\\/data\\/log/'` bu yagona yo'l"
-      - "`sed 's|/var/log|/data/log|'`: `s` ning ajratgichi har qanday belgi bo'la oladi, shuning uchun yo'ldagi `/` ni qochirish shart emas"
-      - "`sed 'y/var/data/'` yo'lni almashtiradi"
-      - "Hech qaysi: sed yo'llar bilan ishlamaydi"
+      - "`sed 's/\\/var\\/log/\\/data\\/log/'`: yo'l uchun yagona mumkin shakl"
+      - "`sed 's|/var/log|/data/log|'`: `|` ajratgich, `/` ni qochirish shart emas"
+      - "`sed 'y|/var/log|/data/log|'`: `y` butun yo'lni so'z sifatida almashtiradi"
+      - "`sed 's//var/log//data/log/'`: `s` ichidagi `/` larni sed o'zi farqlaydi"
     answer: 1
     explain: "`s` dan keyingi birinchi belgi ajratgich bo'ladi. Ikkala shakl bir xil natija beradi (mashinada ikkalasi `/data/log/app` berdi), lekin `|` bilan o'qish osonroq. `y` buyrug'i belgi-belgi almashtiradi, so'zni emas."
   - q: "Skript Ubuntu serverda ishlamadi: `awk: line 2: function gensub never defined`. Mahalliy mashinada (gawk) ishlagan edi. Eng to'g'ri xulosa?"
     options:
-      - "Ubuntu'da sintaksis boshqacha"
-      - "`gensub` gawk kengaytmasi; Ubuntu'ning standart `awk` i mawk, uni bilmaydi. Yo POSIX funksiyalari (`sub`, `gsub`, `match`) bilan yozing, yo gawk'ni o'rnating va `gawk` deb chaqiring"
-      - "awk faylini qayta o'rnatish kerak"
-      - "Skript `bash`da emas, `sh`da ishlatilgan"
+      - "Ubuntu'da awk sintaksisi eski: `gensub` ni `function` bilan e'lon qilish kerak"
+      - "`gensub` gawk kengaytmasi, Ubuntu'dagi `awk` esa odatda mawk"
+      - "Serverdagi awk buzilgan: `apt install --reinstall` qilinsa funksiya qaytadi"
+      - "Skript `sh` bilan ishga tushgan: `sh` ichida awk `gensub` ni o'chirib qo'yadi"
     answer: 1
     explain: "`awk` nomi alternatives orqali tanlangan realizatsiyaga ishora qiladi (bu mashinada `/usr/bin/awk -> /etc/alternatives/awk -> /usr/bin/mawk`, mawk 1.3.4). `gensub`, `asort`, `PROCINFO` gawk imkoniyatlari. Portativ skript uchun POSIX qismidan foydalaning yoki shebang'da `gawk` ni aniq yozing."
 task:

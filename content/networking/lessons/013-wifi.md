@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Ethernet'dagi CSMA/CD'da uzatuvchi to'qnashuvni uzatish paytida aniqlaydi va to'xtaydi. Wi-Fi'da esa CSMA/CA ishlatiladi. Asosiy sabab nima?"
     options:
-      - "Wi-Fi radio uzatuvchisi o'z signalini uzatish vaqtida eshita olmaydi (o'z signali boshqa signalni bosib ketadi), shuning uchun to'qnashuvni aniqlab bo'lmaydi va uni oldindan kamaytirish hamda ACK bilan tasdiqlash kerak"
-      - "Wi-Fi'da to'qnashuv umuman bo'lmaydi, shuning uchun tekshirish ham kerak emas"
-      - "CSMA/CA tezroq, chunki u har frame'dan keyin ACK kutmaydi"
-      - "Wi-Fi faqat bitta qurilma bilan ishlaydi, shuning uchun navbat kerak emas"
+      - "Radio uzatayotganda boshqa signalni eshita olmaydi: to'qnashuvni sezmaydi"
+      - "Wi-Fi'da to'qnashuv umuman bo'lmaydi, chunki har qurilmaga alohida chastota ajratib beriladi"
+      - "CSMA/CA tezroq ishlaydi, chunki unda uzatilgan frame'lar uchun ACK kutish talab qilinmaydi"
+      - "Wi-Fi kanalida bir vaqtda bitta qurilma ulanadi, shuning uchun aniqlanadigan to'qnashuv yo'q"
     answer: 0
     explain: "Radio'da uzatayotgan antenna o'z signalini juda kuchli eshitadi, shuning uchun boshqa uzatuvchini aniqlay olmaydi. Shu sababli to'qnashuvdan qochish (avoidance) ishlatiladi: efir bo'shashini kutish, tasodifiy backoff va har unicast frame uchun ACK. ACK kelmasa, uzatuvchi frame yo'qolgan deb hisoblab, qayta urinadi."
   - q: "Model natijasiga ko'ra bitta kanalda 1 stansiya bo'lganda p99 kechikish 0.53 ms, 40 ta stansiya bo'lganda 294 ms. Nega o'rtacha kechikish ham, p99 ham o'sdi?"
     options:
-      - "Stansiyalar ko'paygani sari har biri tezroq uzata boshlaydi va navbatni tiqadi"
-      - "Efir bitta, ko'p stansiya bir vaqtda uzatmoqchi: har biri boshqalarning frame'larini kutadi, to'qnashganlar esa contention window'ini ikki barobarlab, tasodifiy uzoq backoff tanlaydi, shuning uchun ba'zi frame'lar uzoq kutadi (tail)"
-      - "Har stansiya uchun alohida kanal ajratiladi va u sekinlashadi"
-      - "Backoff hisoblagichi stansiyalar soniga proporsional kamayadi"
+      - "Stansiyalar ko'paygani sari har biri tezroq uzata boshlaydi va AP navbati to'lib ketadi"
+      - "Efir umumiy: stansiyalar bir-birini kutadi, to'qnashganlar esa tobora uzoqroq backoff tanlaydi"
+      - "Har stansiyaga alohida kichik kanal ajratiladi, tor kanalda esa har bir frame sekin uzatiladi"
+      - "Backoff hisoblagichi stansiyalar soniga qarab kamayadi, shuning uchun to'qnashganlar uzoq kutadi"
     answer: 1
     explain: "Umumiy efirda har muvaffaqiyatli uzatish boshqalarni kutdiradi, to'qnashuvdan keyin esa contention window ikki barobar oshadi va backoff kattaroq oraliqdan tanlanadi. Natijada o'rtacha ham, ayniqsa p99 ham o'sadi: ba'zi frame bir necha to'qnashuvdan keyin uzoq kutadi."
   - q: "AP'ga 54 Mbit/s tezlikda ulangan mijoz va 6 Mbit/s tezlikda ulangan mijoz bor, ikkalasi ham doimiy yuklaydi. Modelda ularning amaldagi tezligi nega teng (5.4 Mbit/s) bo'lib chiqdi?"
     options:
-      - "AP har mijozga bir xil tezlik beradi, chunki u shunday sozlangan"
-      - "DCF har frame'ga teng imkoniyat beradi: ikki mijoz navbat bilan bittadan frame yuboradi; sekin mijozning frame'i efirni 9 barobar uzoqroq band qiladi, shuning uchun tez mijoz ham sekin mijozning tezligiga tushadi"
-      - "54 Mbit/s mijoz 6 Mbit/s mijozni kutib turish uchun ataylab sekinlashtiriladi"
-      - "Tezlik frame o'lchamiga bog'liq, o'lcham esa teng"
+      - "AP sozlamasida har mijozga bir xil tezlik limiti qo'yilgan, shu limit 5.4 Mbit/s ga teng"
+      - "DCF frame'larga teng navbat beradi, sekin mijoz frame'i esa efirni 9 barobar uzoqroq band qiladi"
+      - "AP tez mijozni ataylab sekinlashtiradi, chunki aks holda 6 Mbit/s mijoz efirga umuman chiqa olmasdi"
+      - "Tezlik frame o'lchamiga bog'liq, o'lcham teng bo'lgani uchun PHY tezligi bu yerda rol o'ynamaydi"
     answer: 1
     explain: "Bu 'performance anomaly': uzatish imkoniyati frame bo'yicha teng, efir vaqti esa teng emas. 1500 baytli frame 54 Mbit/s da 222 mikrosekund, 6 Mbit/s da 2000 mikrosekund band qiladi. Har davrada ikkala frame ketadi, shuning uchun ikkalasi ham 12000 bit / 2222 mikrosekund = 5.4 Mbit/s oladi."
   - q: "Ofisda uchta AP 2.4 GHz diapazonida 1, 3 va 5 kanallarda ishlaydi. Nega bu 1, 6, 11 kanal rejasidan yomon?"
     options:
-      - "1, 3, 5 kanallar yuqori chastotalarda va signali sust"
-      - "Kanal raqamlari faqat toq bo'lishi kerak"
-      - "Ular har biri boshqasiga qisman kesishadi (markazlar 10 MHz uzoqlikda, kenglik esa 20 MHz atrofida): qo'shni AP'lar bir-birini 'shovqin' sifatida eshitadi va ACK, backoff mexanizmi ishlamaydi; 1, 6, 11 esa kesishmaydi va qo'shni kanallardagi AP'lar bir-birining frame'ini dekodlab, navbatni kelishib ishlay oladi"
-      - "Bir AP faqat bitta toq kanalda ishlay oladi"
+      - "1, 3, 5 kanallar yuqoriroq chastotada turadi, shuning uchun ularning signali devordan yomon o'tadi"
+      - "2.4 GHz'da kanal raqamlari juft-toq aralash bo'lishi kerak, faqat toq raqamlar bir-birini bosadi"
+      - "Kanallar qisman kesishadi: AP'lar bir-birini dekodlay olmaydigan shovqin sifatida eshitadi"
+      - "Har bir AP kamida ikkita qo'shni kanalni egallashi kerak, 1, 3, 5 da bunga joy yetmaydi"
     answer: 2
     explain: "Kesishgan kanalda boshqa AP'ning signali dekodlanmaydi, shunchaki shovqin bo'lib, efirni band qiladi va frame'larni buzadi. Bir xil kanalda esa AP'lar bir-birini dekodlab, CSMA/CA orqali navbatlashadi (samaradorlik pasayadi, lekin tartibli). Shuning uchun 2.4 GHz'da kesishmaydigan 1, 6, 11 tanlanadi."
   - q: "Backend servis Wi-Fi orqali ulangan terminallardan GPS telemetriyasini oladi. Ko'p terminal bir xonada, p50 latency 4 ms, lekin p99 150 ms, vaqti-vaqti bilan timeout. Qaysi birinchi tekshiruv mantiqiy?"
     options:
-      - "TCP window'ini oshirish"
-      - "DNS cache'ni tozalash"
-      - "Kanalning band bo'lish foizi (airtime utilization), retry foizi va signal darajasini AP tomonda ko'rish: kechikish dumining sababi odatda Wi-Fi retry va kanal bandligi"
-      - "Server tomonda MTU'ni 9000 ga o'tkazish"
+      - "TCP window'ni kattalashtirish: p99 ko'pincha kichik oyna tufayli paydo bo'ladi"
+      - "DNS cache'ni tozalash: vaqti-vaqti bilan timeout odatda eskirgan yozuvdan keladi"
+      - "AP'da airtime bandligi, retry foizi va signal darajasini tekshirish"
+      - "Server MTU'sini 9000 ga o'tkazish: kichik frame'lar kamaysa, kechikish dumi yo'qoladi"
     answer: 2
     explain: "Bir xil p50 va katta p99 - klassik Wi-Fi belgisi: ko'pchilik frame darhol ketadi, lekin to'qnashuv va interferensiyadan keyin qayta uzatiladigan frame'lar uzoq backoff kutadi. AP statistikasi (retry, channel utilization, RSSI) sababni ko'rsatadi."
   - q: "Hidden node muammosi nima?"
     options:
-      - "Ikki mijoz AP'ni eshitadi, lekin bir-birini eshitmaydi: ular bir vaqtda uzatib, AP'da to'qnashadi, buni ular carrier sense bilan sezmaydi"
-      - "AP SSID'ni yashiradi"
-      - "Mijoz shifrlangan frame'ni ochib bo'lmaydi"
-      - "Kanal ro'yxatida ba'zi kanallar ko'rinmaydi"
+      - "Ikki mijoz AP'ni eshitadi, bir-birini eshitmaydi va AP'da to'qnashadi"
+      - "AP o'z SSID'ini yashiradi va mijoz uni kanal skanerlash vaqtida topa olmay qoladi"
+      - "Mijoz efirdan olgan boshqa mijozning shifrlangan frame'ini ocha olmay, tashlab yuboradi"
+      - "Ba'zi AP'lar mijoz qo'llamaydigan kanalda ishlab, uning ro'yxatida ko'rinmay qoladi"
     answer: 0
     explain: "Carrier sense faqat uzatuvchi eshita oladigan qurilmalar uchun ishlaydi. Agar ikkita mijoz bir-biridan uzoq (yoki orada to'siq) bo'lsa, ular bir-birining uzatishini eshitmaydi va AP'ga bir vaqtda uzatadi. RTS/CTS bu holatda yordam beradi: AP'ning CTS xabarini ikkala mijoz eshitadi va navbatni kutadi."
 task:

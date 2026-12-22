@@ -10,10 +10,10 @@
     {
       "q": "Abstract data type (ADT) ning asosiy g'oyasi nima?",
       "options": [
-        "Ma'lumot tuzilmasini faqat heap'da saqlash",
-        "Struct maydonlarini har doim public qilish",
-        "Amallar va ularning xulq-atvorini (interfeys) ularni qanday amalga oshirishdan (implementatsiya) ajratish",
-        "Har bir amal O(1) bo'lishini kafolatlash"
+        "Ma'lumot tuzilmasini heap'da saqlab, unga faqat ko'rsatkich orqali kirishni tashkil qilish",
+        "Struct maydonlarini public qilib, ularni to'g'ridan-to'g'ri o'zgartirish",
+        "Interfeysni (amallar va xulq-atvorni) uning implementatsiyasidan ajratish",
+        "Har bir amal qaysi implementatsiyada ham O(1) bo'lishini oldindan kafolatlash"
       ],
       "answer": 2,
       "why": "ADT nima qilinishini va'da qiladi, qanday qilinishini yashiradi. Shuning uchun massivli stack'ni linked list'li stack bilan foydalanuvchi kodini o'zgartirmasdan almashtirish mumkin."
@@ -32,10 +32,10 @@
     {
       "q": "Aylanma buffer queue faqat head va tail indekslari bilan yozilgan (count yo'q). head == tail bo'lganda qanday muammo bor?",
       "options": [
-        "Muammo yo'q: head == tail har doim bo'sh navbatni bildiradi",
-        "head == tail faqat massiv chegarasidan chiqilganda bo'ladi",
-        "Bu holat faqat CAPACITY toq bo'lganda uchraydi",
-        "Navbat bo'sh bo'lganda ham, to'liq to'lganda ham head == tail bo'ladi, ikkalasini ajratib bo'lmaydi"
+        "Muammo yo'q: head == tail holati istalgan paytda bo'sh navbatni bildiradi",
+        "head == tail faqat indekslar massiv chegarasidan chiqib ketganda yuz beradi",
+        "Bu holat faqat CAPACITY toq son bo'lganda indekslar ustma-ust tushib qoladi",
+        "Bo'sh navbatda ham, to'la navbatda ham head == tail bo'ladi, ularni ajratib bo'lmaydi"
       ],
       "answer": 3,
       "why": "To'lganda tail aylanib head ga yetadi. Yechim: count maydoni, bitta katakni bo'sh qoldirish yoki o'suvchi hisoblagichlar."
@@ -49,10 +49,10 @@
     {
       "q": "Ikki barobar o'sadigan massivda bitta push ba'zan n ta elementni ko'chiradi. Nega baribir push 'amortized O(1)' deyiladi?",
       "options": [
-        "Har qanday n ta push ketma-ketligining jami narxi O(n), ya'ni har biriga o'rtacha doimiy ish to'g'ri keladi",
-        "Chunki realloc har doim blokni joyida kengaytiradi va hech narsa ko'chirmaydi",
-        "Chunki tasodifiy kirish ma'lumotida qimmat push ehtimoli kichik",
-        "Chunki ko'chirish vaqti push vaqtiga kirmaydi"
+        "Istalgan n ta push jami O(n) turadi, ya'ni har push'ga o'rtacha O(1) to'g'ri keladi",
+        "realloc har doim blokni joyida kengaytiradi va hech qachon biror elementni ko'chirmaydi",
+        "Tasodifiy kirish ma'lumotida qimmat push ehtimoli juda kichik bo'ladi",
+        "Ko'chirish realloc ichida bo'lgani uchun push narxiga qo'shilmaydi"
       ],
       "answer": 0,
       "why": "Ko'chirishlar yig'indisi geometrik qator: 1 + 2 + ... + 2^k < 2n. Bu kafolat ehtimolga emas, har qanday ketma-ketlikka tegishli."
@@ -60,10 +60,10 @@
     {
       "q": "Quyidagi qatorning xavfi nimada? `s->items = realloc(s->items, new_cap * sizeof(int));`",
       "options": [
-        "realloc eski tarkibni nusxalamaydi",
-        "realloc NULL qaytarsa, eski blok manzili yo'qoladi: uni na ishlatib, na free qilib bo'ladi",
-        "realloc faqat kichraytirish uchun ishlatiladi",
-        "sizeof(int) brauzer muhitida noma'lum"
+        "realloc eski tarkibni nusxalamaydi, shuning uchun yangi blokda axlat qoladi",
+        "realloc NULL qaytarsa, eski blok manzili yo'qoladi va uni free qilib bo'lmaydi",
+        "realloc faqat blokni kichraytiradi, kattalashtirish uchun malloc kerak bo'ladi",
+        "sizeof(int) brauzer muhitida noma'lum, shuning uchun hajm noto'g'ri chiqadi"
       ],
       "answer": 1,
       "why": "Muvaffaqiyatsizlikda realloc NULL qaytaradi va eski blok o'zgarmay qoladi. Natija avval vaqtinchalik o'zgaruvchiga olinib tekshirilishi kerak, aks holda leak."
@@ -77,10 +77,10 @@
     {
       "q": "BFS (kenglik bo'yicha qidiruv) da queue o'rniga stack ishlatilsa nima o'zgaradi?",
       "options": [
-        "Hech narsa: tugunlar xuddi shu tartibda ko'riladi",
-        "Dastur cheksiz siklga tushadi",
-        "Faqat xotira sarfi ikki barobar oshadi",
-        "Qidiruv chuqurlik bo'yicha yuradi va topilgan masofalar endi eng qisqa bo'lishi kafolatlanmaydi"
+        "Hech narsa: tugunlar belgilab borilgani uchun xuddi shu tartibda ko'riladi",
+        "Dastur cheksiz siklga tushadi, chunki stack tugunlarni qayta-qayta beradi",
+        "Faqat xotira sarfi ikki barobar oshadi, masofalar esa o'zgarmaydi",
+        "Qidiruv chuqurlikka ketadi va masofalar eng qisqa bo'lmasligi mumkin"
       ],
       "answer": 3,
       "why": "FIFO masofasi d bo'lgan tugunlarni d + 1 bo'lganlardan oldin ko'rishni kafolatlaydi. LIFO esa eng oxirgi topilgan tugunga chuqurlashadi - bu depth-first search."

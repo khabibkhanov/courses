@@ -37,10 +37,10 @@
     {
       "q": "Tunda bitta Kafka partitionga umuman hodisa kelmayapti va 5 daqiqalik oynalar natija chiqarmay qo'ydi. Eng to'g'ri tuzatish?",
       "options": [
-        "Processing time'ga o'tish",
-        "Watermark strategiyasiga idleness qo'shish (masalan, withIdleness 1 daqiqa)",
-        "Allowed lateness'ni 0 ga tushirish",
-        "Partitionlar sonini oshirish"
+        "Processing time'ga o'tib, hodisa vaqtidan butunlay voz kechish",
+        "Watermark strategiyasiga idleness qo'shish (withIdleness)",
+        "Allowed lateness'ni 0 ga tushirib, oynalarni tezroq yopish",
+        "Partitionlar sonini oshirib, hodisalarni kengroq taqsimlash"
       ],
       "answer": 1,
       "why": "Jim partition watermark'ni oldinga surmaydi va minimum qoidasi tufayli hamma narsani to'xtatadi. Idleness uni hisobdan chiqaradi."
@@ -48,21 +48,21 @@
     {
       "q": "Watermark = ko'rilgan eng katta vaqt - 5 s. Lekin mashinalarning 10% i 2-3 daqiqa kechikib yuboradi. Natija?",
       "options": [
-        "Watermark juda tez, ko'p hodisa kechikkan bo'ladi va default allowed lateness 0 bilan tashlanadi",
-        "Watermark juda sekin, natija keraksiz kechikadi",
-        "Hech qanday ta'sir yo'q",
-        "Flink avtomatik ravishda chegarani oshiradi"
+        "Watermark juda tez: kech hodisalar default holatda tashlanadi",
+        "Watermark juda sekin: oyna natijalari 2-3 daqiqaga kechikadi",
+        "Ta'siri yo'q: oynalar kechikkan 10% ni kutib, keyin yopiladi",
+        "Flink kechikishni o'lchab, 5 s chegarani o'zi oshirib boradi"
       ],
       "answer": 0,
-      "why": "Chegara haqiqiy tartibsizlikdan kichik bo'lsa, oynalar erta yopiladi. Allowed lateness yoki side output bo'lmasa, ma'lumot jim yo'qoladi."
+      "why": "Chegara haqiqiy tartibsizlikdan kichik bo'lsa, oynalar erta yopiladi. Default allowed lateness 0, shuning uchun allowed lateness yoki side output bo'lmasa, kechikkan ma'lumot jim yo'qoladi."
     },
     {
       "q": "Session oynasi gap = 10 daqiqa. Hodisalar 14:00, 14:08 va 14:24 da kelgan, ikki sessiya chiqarilgan. Keyin 14:15 dagi kechikkan hodisa keldi. Nima bo'lishi kerak?",
       "options": [
-        "14:15 ikkinchi sessiyaga qo'shiladi",
-        "Hech narsa o'zgarmaydi",
-        "14:15 alohida uchinchi sessiya bo'ladi",
-        "Ikki sessiya bitta sessiyaga birlashadi, chunki bo'shliqlar 7 va 9 daqiqa bo'ladi"
+        "14:15 hodisasi ikkinchi sessiyaga qo'shiladi, birinchisi o'zgarmaydi",
+        "Hech narsa o'zgarmaydi: chiqarilgan sessiyalar qayta ochilmaydi",
+        "14:15 hodisasi alohida uchinchi sessiyani tashkil qiladi",
+        "Ikki sessiya birlashadi: bo'shliqlar 7 va 9 daqiqa bo'ladi"
       ],
       "answer": 3,
       "why": "Session chegarasi ma'lumotdan chiqadi. Kechikkan hodisa bo'shliqni yopib, oynalarni birlashtiradi va avval chiqarilgan natijalarni bekor qilishni talab qilishi mumkin."
@@ -70,10 +70,10 @@
     {
       "q": "Flink exactly-once checkpointing yoqilgan, sink esa oddiy HTTP POST (idempotent emas). Nosozlikdan keyin nima bo'lishi mumkin?",
       "options": [
-        "Hech qanday dublikat bo'lmaydi",
-        "Flink HTTP so'rovlarni avtomatik orqaga qaytaradi",
-        "Oxirgi checkpoint'dan keyingi hodisalar qayta ishlanib, sink'ka ikkinchi marta yuborilishi mumkin",
-        "Ma'lumot yo'qoladi"
+        "Dublikat bo'lmaydi: checkpoint sink'dagi so'rovlarni ham qamraydi",
+        "Flink checkpoint'dan keyingi HTTP so'rovlarni orqaga qaytaradi",
+        "Hodisalar qayta ishlanib, sink'ka ikkinchi marta yuborilishi mumkin",
+        "Oxirgi checkpoint'dan keyingi hodisalar butunlay yo'qolib ketadi"
       ],
       "answer": 2,
       "why": "Flink'ning exactly-once kafolati ichki holat uchun. End-to-end uchun sink tranzaksion yoki idempotent bo'lishi kerak."
@@ -92,10 +92,10 @@
     {
       "q": "Dispetcher 15 daqiqalik oyna natijasini yopilishini kutmasdan ko'rishi kerak, lekin keyin aniq natija ham kerak. Dataflow modelida bu qaysi mexanizm?",
       "options": [
-        "Early, on-time va late trigger'lar kombinatsiyasi",
+        "Early va late trigger'lar",
         "Kattaroq watermark chegarasi",
-        "Processing time oynasi",
-        "Global oyna"
+        "Processing time bo'yicha oyna",
+        "Global oyna va uzunroq gap"
       ],
       "answer": 0,
       "why": "Trigger'lar natija qachon chiqarilishini belgilaydi va bir necha marta ishlashi mumkin: early taxmin, on-time asosiy, late tuzatish."
@@ -103,10 +103,10 @@
     {
       "q": "Kafka Streams agregati kechikkan yozuv tufayli bir oyna uchun ikkinchi natija chiqardi. Sink jadvalga qanday yozishi kerak?",
       "options": [
-        "INSERT - har bir natija yangi qator",
-        "Jadvalni har safar to'liq qayta yaratish",
-        "Ikkinchi natijani e'tiborsiz qoldirish",
-        "Oyna kaliti bo'yicha UPSERT - yangi natija oldingisini almashtiradi"
+        "INSERT: har natija yangi qator bo'lib, tarix to'planadi",
+        "Har yangi natijada jadvalni to'liq qayta yaratib to'ldirish",
+        "Birinchi natijani saqlab, ikkinchisini e'tiborsiz qoldirish",
+        "Oyna kaliti bo'yicha UPSERT: yangisi eskisini almashtiradi"
       ],
       "answer": 3,
       "why": "Agregat KTable hosil qiladi va yangilangan natija oldingisini almashtiradi (accumulating). INSERT dublikat qatorlarga olib keladi."

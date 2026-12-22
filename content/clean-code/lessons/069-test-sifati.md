@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Funksiyaning 100% line coverage'i bor, lekin testlarning birortasida `expect` yo'q, faqat funksiya chaqiriladi. Bu nimani ko'rsatadi?"
     options:
-      - "Testlar yaxshi, chunki coverage 100%"
-      - "Coverage faqat kod ishga tushganini o'lchaydi, natija tekshirilganini emas. Mutation testing bunday testlarni darhol fosh qiladi"
-      - "Coverage asbobi noto'g'ri sozlangan"
-      - "Bu faqat branch coverage'da muammo"
+      - "Testlar yetarli: 100% coverage har bir qator natijasi tekshirilganini bildiradi"
+      - "Coverage kod ishga tushganini o'lchaydi, natija tekshirilganini esa o'lchamaydi"
+      - "Coverage asbobi noto'g'ri sozlangan, chunki `expect`siz test qamrov bermaydi"
+      - "Muammo line coverage'da: branch coverage 100% bo'lsa, natijalar ham tekshirilgan"
     answer: 1
     explain: "Stryker hujjati aynan shuni ta'kidlaydi: testlar kodni hech narsa tasdiqlamasdan ishga tushirishi mumkin. Mutation testing kodga xato kiritadi, va hech narsani tekshirmaydigan test har qanday mutantda o'tadi, ya'ni mutantlar tirik qoladi."
   - q: "Stryker `if (liters >= limit)` ni `if (liters > limit)` ga o'zgartirdi va barcha testlar o'tdi. Bu mutant holati va xulosasi?"
     options:
-      - "Survived: chegaraviy qiymat (liters === limit) uchun test yo'q"
-      - "Killed: testlar ishladi"
-      - "Timeout: cheksiz sikl"
-      - "Compile error: tip xatosi"
+      - "Survived: `liters === limit` chegaraviy qiymatini tekshiradigan test yo'q"
+      - "Killed: testlar o'tgani uchun mutant muvaffaqiyatli o'ldirilgan hisoblanadi"
+      - "Timeout: o'zgargan shart cheksiz sikl yaratdi, demak mutant aniqlangan"
+      - "No coverage: bu qatorni birorta ham test ishga tushirib ko'rmaydi"
     answer: 0
     explain: "Barcha testlar mutant faol bo'lganda o'tsa, mutant tirik qoladi. Bu odatda yetishmayotgan testni ko'rsatadi: bu holatda aynan limitga teng qiymat tekshirilmagan. Bunday test qo'shish mutantni o'ldiradi."
   - q: "Stryker hujjatidagi mutation score formulasi qanday?"
     options:
-      - "Killed / jami mutantlar"
-      - "Survived / (Killed + Survived)"
-      - "Detected / valid × 100, bu yerda detected = killed + timeout, valid = detected + survived + no coverage"
-      - "Coverage foizi × killed"
+      - "killed / jami yaratilgan mutantlar × 100"
+      - "survived / (killed + survived) × 100, ya'ni tirik qolganlar"
+      - "detected / valid × 100, bunda detected = killed + timeout"
+      - "killed / covered × 100, qamrovsiz mutantlarsiz"
     answer: 2
-    explain: "Timeout ham aniqlangan hisoblanadi (mutant cheksiz sikl yaratgan). Compile va runtime error'lar valid hisoblanmaydi, ignored mutantlar ham ballga ta'sir qilmaydi."
+    explain: "Stryker'da detected = killed + timeout, valid = detected + survived + no coverage. Timeout ham aniqlangan hisoblanadi (mutant cheksiz sikl yaratgan). Compile va runtime error'lar valid hisoblanmaydi, ignored mutantlar ham ballga ta'sir qilmaydi."
   - q: "Stryker 'equivalent mutant' topdi: `Math.max(0, x)` ning `x < 0 ? 0 : x` bilan ishlaydigan funksiyada `x <= 0` mutatsiyasi xatti-harakatni o'zgartirmaydi. Nima qilish kerak?"
     options:
-      - "Mutantni o'ldirish uchun implementatsiyaga bog'langan test yozish"
-      - "Stryker'ni o'chirish"
-      - "Mutation score 100% bo'lishi uchun kodni murakkablashtirish"
-      - "Mutant ekvivalent ekanini tushunib, uni e'tiborsiz qoldirish yoki disable kommenti bilan belgilash, 100% maqsad qilmaslik"
+      - "Private detalni tekshiradigan test yozib, bu mutantni ham albatta o'ldirish"
+      - "Stryker'ga ishonmay, mutation testing'ni loyihadan olib tashlash"
+      - "100% uchun funksiyani mutatsiya tushmaydigan murakkab shaklda yozish"
+      - "Ekvivalent mutantni tushunib, e'tiborsiz qoldirish yoki disable kommenti bilan belgilash"
     answer: 3
     explain: "Ba'zi mutatsiyalar kuzatiladigan xatti-harakatni o'zgartirmaydi va ularni hech qanday xatti-harakat testi o'ldira olmaydi. Ularni majburan o'ldirishga urinish testlarni implementatsiyaga bog'laydi. Shuning uchun 100% mutation score maqsad bo'lmasligi kerak."
   - q: "CI'da coverage 80% dan past bo'lsa build yiqiladi. Jamoa getter'lar va DTO'lar uchun testlar yozib, ko'rsatkichni ko'tardi. Bu qaysi muammo?"
     options:
-      - "Goodhart effekti: metrika maqsadga aylanganda u o'lchashi kerak bo'lgan narsani o'lchamay qo'yadi. Trivial kod uchun testlar ishonchni oshirmaydi"
-      - "Bu to'g'ri yondashuv, chunki coverage oshdi"
-      - "Coverage asbobining xatosi"
-      - "Faqat branch coverage bilan muammo"
+      - "Goodhart effekti: metrika maqsadga aylanib, o'lchov qiymatini yo'qotdi"
+      - "Muammo yo'q: coverage oshgani kritik logikadagi ishonch ham oshganini bildiradi"
+      - "Coverage asbobi xatosi: u getter va DTO qatorlarini hisobotga kiritmasligi kerak edi"
+      - "Muammo metrika turida: line o'rniga branch coverage chegarasi qo'yilsa, hal bo'ladi"
     answer: 0
     explain: "Vocke trivial kodni (oddiy getter va setter'lar) test qilmaslikni maslahat beradi. Coverage chegarasi testlarni xavfli logikaga emas, eng oson qoplanadigan kodga yo'naltirdi. Coverage pastligi signal sifatida foydali, yuqoriligi esa kafolat emas."
   - q: "Katta TypeScript loyihasida Stryker'ning to'liq ishga tushishi 40 daqiqa oladi. Qaysi yondashuv amaliy?"
     options:
-      - "Har commit'da to'liq ishga tushirish"
-      - "Mutation testing'dan voz kechish"
-      - "`mutate` bilan kritik modullarni tanlash, `--incremental` rejimi, PR'da faqat o'zgargan fayllar, to'liq run esa tunda"
-      - "Testlarni o'chirib, Stryker'ni tezlashtirish"
+      - "Har commit'da to'liq run qilib, 40 daqiqa kutishga ko'nikish"
+      - "Mutation testing o'rniga line coverage chegarasini 100% qilish"
+      - "Kritik modullar, `--incremental` rejimi va tunda to'liq run"
+      - "Sekin integratsion testlarni o'chirib, Stryker'ni tezlashtirish"
     answer: 2
     explain: "Stryker incremental rejimi oldingi natijalarni fayl (standart reports/stryker-incremental.json) da saqlab, keyingi ishga tushirishni tezlashtiradi. `mutate` bilan kritik domen kodiga cheklash va to'liq ishga tushirishni rejali qilish mutation testing'ni kundalik ishga sig'diradi."
 task:

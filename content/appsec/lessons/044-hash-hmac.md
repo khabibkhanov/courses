@@ -20,28 +20,28 @@ sources:
 quiz:
   - q: "Log'da haydovchi tabel raqami `sha256(tabelRaqami)` ko'rinishida yoziladi, raqam 4 xonali. Logga kirgan ichki xodim nima qila oladi?"
     options:
-      - "Hech narsa: SHA-256 qaytarib bo'lmaydi"
-      - "Faqat hash uzunligini ko'ra oladi"
-      - "Barcha 10 000 raqamni hash qilib, loglardagi qiymatlar bilan solishtiradi va tabel raqamlarini tiklaydi"
-      - "Faqat salt'ni tiklay oladi"
+      - "Hech narsa: SHA-256 bir tomonlama, raqamni tiklab bo'lmaydi"
+      - "Hech narsa: tiklash uchun server kalitini bilish kerak bo'ladi"
+      - "10 000 raqamni hash qilib, solishtirib, raqamlarni tiklaydi"
+      - "Raqamni emas, faqat ikki yozuv bir xil ekanini bila oladi"
     answer: 2
     explain: "Hash qaytarilmaydi, lekin kirish makoni kichik bo'lsa uni to'liq sanab chiqish mumkin. Himoya kalitli hash (HMAC) yoki ma'lumotni umuman logga yozmaslik."
   - q: "Webhook imzosi `sha256(secret + body)` ko'rinishida hisoblanadi. HMAC o'rniga shu sxemaning asosiy kamchiligi nima?"
     options:
-      - "SHA-256 bu maqsadda umuman ishlamaydi"
-      - "Bu sxema standart HMAC konstruksiyasi emas: u xavfsizligi tahlil qilingan yagona tasdiqlangan MAC o'rniga qo'lda yig'ilgan konstruksiya"
-      - "Imzo juda qisqa chiqadi"
-      - "Sir ochiq matn bo'lib yuboriladi"
+      - "SHA-256 sirli kirishni qabul qila olmaydi, shuning uchun imzo har safar boshqacha chiqadi"
+      - "Bu standart HMAC emas: qo'lda yig'ilgan, xossalari kafolatlanmagan konstruksiya"
+      - "Imzo HMAC-SHA-256 ga qaraganda ikki baravar qisqa chiqadi va uni topish osonlashadi"
+      - "`secret` so'rov bilan birga ochiq holda yuboriladi va yo'lda ushlab olinishi mumkin"
     answer: 1
     explain: "HMAC (RFC 2104) hash va umumiy kalitdan MAC yasash uchun standartlashtirilgan va tahlil qilingan usul. `hash(secret + body)` kabi qo'lda yig'ilgan variantda xossalar kafolatlanmaydi; shuning uchun tayyor HMAC ishlating."
   - q: "Imzoni tekshirishda `computed === received` satr taqqoslashi nima uchun tavsiya etilmaydi?"
     options:
-      - "Taqqoslash vaqti mos keluvchi prefiks uzunligiga bog'liq bo'lishi mumkin va bu ma'lumotni sizdiradi; constant-time taqqoslash kerak"
-      - "`===` satrlar uchun ishlamaydi"
-      - "Imzo har doim base64 bo'lishi kerak"
-      - "Satr taqqoslash faqat Node.js'da ruxsat etilgan"
+      - "Vaqt mos kelgan prefiksga bog'liq bo'lib, imzo sizishi mumkin"
+      - "`===` satrlar mazmunini emas, faqat obyekt havolasini solishtiradi"
+      - "Imzo avval base64 ga o'tkazilmasa, `===` har doim `false` beradi"
+      - "`===` satrning faqat uzunligini tekshirib, baytlarini o'tkazib yuboradi"
     answer: 0
-    explain: "Node.js hujjati sirli qiymatlarni taqqoslashda timing attack xavfini aytadi va crypto.timingSafeEqual'ni tavsiya qiladi. ASVS 11.2.4 ham qisqa tutashuvsiz (constant-time) operatsiyalarni talab qiladi."
+    explain: "Node.js hujjati sirli qiymatlarni taqqoslashda timing attack xavfini aytadi va crypto.timingSafeEqual'ni (constant-time taqqoslash) tavsiya qiladi. ASVS 11.2.4 ham qisqa tutashuvsiz (constant-time) operatsiyalarni talab qiladi."
   - q: "ASVS Appendix C bo'yicha HMAC-SHA-1 va HMAC-SHA-256 holati qanday?"
     options:
       - "Ikkalasi approved"
@@ -52,18 +52,18 @@ quiz:
     explain: "Appendix C jadvalida HMAC-SHA-256/384/512 approved, HMAC-SHA-1 legacy, HMAC-MD5 disallowed. Yangi kodda HMAC-SHA-256 tanlanadi."
   - q: "Fayl nazorat yig'indisi uchun CRC32 ishlatilgan va u yuklab olingan reliz fayli o'zgartirilmaganini tekshirish uchun xizmat qiladi. Bu qanday baholanadi?"
     options:
-      - "Yaroqli: CRC tez va yetarli"
-      - "Faqat tasodifiy xatolarni ushlaydi; hujumchi shu CRC'ni saqlaydigan o'zgartirish yasay oladi, shuning uchun kriptografik maqsad uchun yaroqsiz (ASVS: CRC disallowed)"
-      - "Faqat 64 bitli CRC yaroqli"
-      - "CRC faqat salt bilan yaroqli"
+      - "Yaroqli: CRC32 tez, ataylab qilingan har qanday o'zgarishni ham sezadi"
+      - "Yaroqsiz: CRC'ni saqlab, faylni o'zgartirsa bo'ladi"
+      - "Yaroqli emas: faqat 64 bitli CRC kriptografik tekshiruvga o'tadi"
+      - "Yaroqli, agar CRC32 hisoblanishidan oldin faylga salt qo'shilsa"
     answer: 1
-    explain: "CRC xatolarni aniqlash uchun mo'ljallangan. A04 kriptografik hash kerak joyda kriptografik bo'lmagan hash ishlatilishini xato deb sanaydi; ASVS CRC'ni disallowed deb belgilaydi."
+    explain: "CRC faqat tasodifiy xatolarni aniqlash uchun mo'ljallangan. A04 kriptografik hash kerak joyda kriptografik bo'lmagan hash ishlatilishini xato deb sanaydi; ASVS CRC'ni disallowed deb belgilaydi."
   - q: "Telefon raqamini bazada qidirish uchun deterministik indeks kerak, lekin raqamni ochiq saqlamoqchi emasiz. Qaysi yechim hash'ning sanash hujumidan himoya qiladi?"
     options:
-      - "`sha256(telefon)` ustun sifatida"
-      - "`md5(telefon + 'tuz')` bitta umumiy qat'iy 'tuz' bilan"
-      - "`HMAC-SHA-256(kalit, telefon)` ustun sifatida, kalit bazadan tashqarida saqlanadi"
-      - "Telefonni base64 qilish"
+      - "`sha256(telefon)` ustuni: hash qaytarilmaydi, raqam yashirin qoladi"
+      - "`md5(telefon + 'tuz')`: kodda yozilgan bitta umumiy qat'iy 'tuz' bilan"
+      - "`HMAC-SHA-256(kalit, telefon)`, kalit bazadan tashqarida"
+      - "Telefonni base64 bilan kodlab, indeksni shu qiymat ustida qurish"
     answer: 2
     explain: "Kalitsiz hash (va kalit sifatida kodga yozilgan qat'iy 'tuz') hujumchi bazani o'qisa, raqamlar makonini sanab ochishga imkon beradi. Kalit bazadan alohida saqlansa, bazani o'qigan hujumchi sanay olmaydi. Qoldiq risk: kalit oshkor bo'lsa, hammasi ochiladi."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ofis segmentida ICMP sweep 0 ta tirik host, ARP sweep 5 ta topdi. Eng ehtimolli izoh?"
     options:
-      - "ICMP sweep bo'sh segmentni skanerlagan"
-      - "Windows host firewall echo so'rovini o'tkazmaydi, ARP esa IP aloqasi uchun majburiy bo'lgani sababli javob beradi"
-      - "ARP soxta host'lar qaytargan"
-      - "Router ARP'ni uzatgan"
+      - "ICMP sweep bo'sh turgan boshqa segmentni skanerlagan bo'lishi kerak"
+      - "Host firewall echo'ni to'sadi, ARP'ga esa javob berish majburiy"
+      - "ARP keshi eski yozuvlardan mavjud bo'lmagan host'larni qaytargan"
+      - "Router ARP so'rovini boshqa segmentga uzatib, o'zi javob yig'gan"
     answer: 1
     explain: "Bir segmentda qo'shni paket yubora olishi uchun MAC manzilini bilishi shart, shuning uchun IP ishlatayotgan qurilma ARP so'roviga javob beradi. ICMP echo esa filtrlanishi mumkin."
   - q: "Internetdan `198.51.100.0/26` discovery 5 ta host topdi, mijoz inventarida 6 ta. Oltinchi host haqida nima deyish mumkin?"
     options:
-      - "U o'chirilgan"
-      - "Inventar xato, hisobotdan olib tashlash kerak"
-      - "Discovery probe'lariga javob bermadi; tirik bo'lishi mumkin, alohida port skan bilan tekshirish kerak"
-      - "U scope'dan tashqarida"
+      - "U o'chirilgan, chunki discovery probe'lariga javob bermadi"
+      - "Inventar xato: topilmagan host'ni ro'yxatdan olib tashlash kerak"
+      - "Tirik bo'lishi mumkin, alohida port skan bilan tekshirish kerak"
+      - "U scope'dan tashqarida, shuning uchun discovery uni ko'rsatmadi"
     answer: 2
     explain: "Javobsizlik yo'qlik isboti emas. Laboratoriyada `dev-panel` ping, 443 va 80 ga javob bermaydi, lekin 22 va 8443 ochiq."
   - q: "Internetdan TCP ACK ping 80 portga hech bir host'dan javob olmadi. Nima uchun bu mumkin?"
     options:
-      - "Hamma host'lar o'chiq"
-      - "ACK paketi UDP bo'lgani uchun"
-      - "80 port hech qachon ochiq bo'lmaydi"
-      - "Holatli firewall ulanishga tegishli bo'lmagan ACK'ni tashlaydi"
+      - "Javob yo'qligi barcha host'lar o'chirilganini isbotlaydi"
+      - "ACK paketi UDP kabi tasdiqsiz, hostlar unga javob bermaydi"
+      - "80 port yopiq bo'lsa, host kelgan ACK'ga umuman javob qaytarmaydi"
+      - "Holatli firewall ulanishga aloqasi yo'q ACK'ni tashlaydi"
     answer: 3
     explain: "ACK ping holatsiz filtrlarda foydali: ular faqat kiruvchi SYN'ni to'sadi. Holatli firewall ulanishlar jadvalida yo'q ACK'ni o'tkazmaydi."
   - q: "`10.20.20.0/24` serverlar segmentini ofisdan ARP bilan discovery qilib bo'ladimi?"
     options:
-      - "Yo'q: ARP faqat o'z segmentida ishlaydi, router uni uzatmaydi"
-      - "Ha, ARP istalgan masofada ishlaydi"
-      - "Ha, faqat tezlik pasaytirilsa"
-      - "Faqat UDP orqali"
+      - "Yo'q: ARP faqat o'z segmentida ishlaydi"
+      - "Ha: router ARP broadcast'ni uzatib beradi"
+      - "Ha: faqat probe tezligi pasaytirilsa bo'ldi"
+      - "Ha: ARP so'rovi UDP ichida yuborilsa bo'ladi"
     answer: 0
     explain: "ARP link qatlamidagi broadcast. Boshqa segment uchun ICMP yoki TCP probe kerak."
   - q: "Discovery'ni o'tkazib yuborib har manzilni port skan qilish qarorining narxi nima?"
     options:
-      - "Hech qanday narxi yo'q"
-      - "Bo'sh manzillarga ham paket va vaqt ketadi, lekin javob bermaydigan tirik host'lar o'tkazib yuborilmaydi"
-      - "Natija aniqligi kamayadi"
-      - "Faqat ichki tarmoqda mumkin"
+      - "Narxi yo'q: skaner bo'sh manzillarni o'zi darhol tashlab ketadi"
+      - "Vaqt va paket ko'p ketadi, lekin jim tirik host o'tib ketmaydi"
+      - "Natija aniqligi kamayadi: jim turgan host'lar ko'proq yo'qoladi"
+      - "Texnik jihatdan faqat ichki tarmoqda, ARP bilan birga mumkin"
     answer: 1
     explain: "Bu trade-off: tor blokda (tashqi /26) to'liq tekshiruv arzon, /16 da juda qimmat. Qaror blok hajmi va RoE oynasiga qarab qilinadi."
   - q: "Proxy ARP yoqilgan tarmoqda ARP discovery qanday aldashi mumkin?"
     options:
-      - "Hech bir host javob bermaydi"
-      - "Faqat Linux host'lar ko'rinadi"
-      - "Router begona manzillar uchun ham javob beradi va hamma manzil tirikdek ko'rinadi"
-      - "Skan sekinlashadi, natija o'zgarmaydi"
+      - "Router ARP so'rovlarini yutib yuborib, hech bir host javob bermaydi"
+      - "Faqat Linux host'lar javob berib, boshqa tizimlar ko'rinmay qoladi"
+      - "Router begona manzillarga ham javob berib, hammasi tirikdek ko'rinadi"
+      - "Skan sezilarli sekinlashadi, lekin topilgan host'lar ro'yxati o'zgarmaydi"
     answer: 2
     explain: "Nmap hujjati shu holatni ogohlantiradi: proxy ARP'li router har so'rovga javob berishi mumkin. Natija boshqa usul bilan tekshiriladi."
 task:

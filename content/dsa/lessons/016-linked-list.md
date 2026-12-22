@@ -14,12 +14,12 @@ sources:
 quiz:
   - q: "Singly linked list'da faqat o'chiriladigan tugunning o'ziga havola berilgan (head yo'q). Uni o'chirish uchun odatda nima kerak va narxi qancha?"
     options:
-      - "Oldingi (predecessor) tugunni topish kerak, boshidan yurish O(n)"
-      - "Hech narsa kerak emas: O(1)"
-      - "O(log n): ikkilik qidiruv"
-      - "Oxirgi tugunni topish: O(1), chunki tail bor"
+      - "Oldingi tugunni boshidan yurib topish kerak: O(n)"
+      - "Tugunning next'ini null qilish yetarli bo'ladi: O(1)"
+      - "Tugunni ikkilik qidiruv bilan topish kerak: O(log n)"
+      - "Tail pointer orqali oxiridan orqaga yurish: O(1)"
     answer: 0
-    explain: "Tugunni ro'yxatdan chiqarish uchun oldingi tugunning next'ini o'zgartirish kerak, singly list'da esa tugun oldingisini bilmaydi. Shuning uchun boshidan yurib predecessor topiladi: O(n). Doubly list'da prev bor, shuning uchun O(1). Tail pointer bu muammoni hal qilmaydi: u faqat oxirgi tugunga o'tishni tezlashtiradi. (Oxirgi bo'lmagan tugunni keyingisining qiymatini ko'chirib 'o'chirish' hiylasi ham bor, lekin u tugunning o'zini emas, qiymatini o'chiradi va boshqa havolalarni buzishi mumkin.)"
+    explain: "Tugunni ro'yxatdan chiqarish uchun oldingi (predecessor) tugunning next'ini o'zgartirish kerak, singly list'da esa tugun oldingisini bilmaydi. Shuning uchun boshidan yurib predecessor topiladi: O(n). Doubly list'da prev bor, shuning uchun O(1). Tail pointer bu muammoni hal qilmaydi: u faqat oxirgi tugunga o'tishni tezlashtiradi. (Oxirgi bo'lmagan tugunni keyingisining qiymatini ko'chirib 'o'chirish' hiylasi ham bor, lekin u tugunning o'zini emas, qiymatini o'chiradi va boshqa havolalarni buzishi mumkin.)"
   - q: "insertAfter(p, x) da qaysi tartib to'g'ri (singly list)?"
     options:
       - "p.next = x; x.next = p.next"
@@ -27,21 +27,21 @@ quiz:
       - "Tartib farq qilmaydi"
       - "p.next = null; x.next = p.next; p.next = x"
     answer: 1
-    explain: "Avval yangi tugunni ro'yxatning davomiga ulaymiz (x.next = p.next), keyin p ni x ga yo'naltiramiz. Birinchi variantda p.next = x dan keyin x.next = p.next aslida x.next = x bo'ladi: x o'ziga ulangan sikl, p dan keyingi qism esa yo'qoladi. To'rtinchi variant ro'yxatning davomini uzib tashlaydi."
+    explain: "Avval yangi tugunni ro'yxatning davomiga ulaymiz (x.next = p.next), keyin p ni x ga yo'naltiramiz. Teskari tartibda, ya'ni p.next = x dan keyin x.next = p.next yozilsa, u aslida x.next = x bo'ladi: x o'ziga ulangan sikl, p dan keyingi qism esa yo'qoladi. p.next = null bilan boshlanadigan variant ro'yxatning davomini uzib tashlaydi."
   - q: "Singly list oxiriga qo'shishni O(1) qilish uchun nima kerak va removeLast hali ham nega O(n)?"
     options:
-      - "Sentinel tugun yetadi, ikkala amal O(1)"
-      - "Hech narsa: pushBack har doim O(n)"
-      - "Size maydoni: shunda hamma amal O(1)"
-      - "Tail pointer: pushBack O(1), lekin removeLast uchun oxirgidan oldingi tugun kerak, uni topish O(n)"
+      - "Sentinel tugun kerak: shunda ikkala amal ham O(1) bo'lib qoladi"
+      - "Hech narsa yordam bermaydi: singly list'da pushBack doim O(n)"
+      - "size maydoni kerak: u oxirgi tugunga sakrashni O(1) qiladi"
+      - "Tail pointer kerak; oxirgidan oldingi tugunni topish esa O(n)"
     answer: 3
-    explain: "Tail pointer oxirgi tugunni darhol beradi, shuning uchun pushBack O(1). Oxirgini o'chirishda esa tail endi oxirgidan oldingi tugun bo'lishi kerak, singly list'da unga yo'l faqat boshidan o'tadi: O(n). Doubly list'da tail.prev bor, shuning uchun removeLast O(1). Sentinel faqat chegara shartlarini soddalashtiradi, asimptotikani o'zgartirmaydi."
+    explain: "Tail pointer oxirgi tugunni darhol beradi, shuning uchun pushBack O(1). removeLast'da esa tail endi oxirgidan oldingi tugun bo'lishi kerak, singly list'da unga yo'l faqat boshidan o'tadi: O(n). Doubly list'da tail.prev bor, shuning uchun removeLast O(1). Sentinel faqat chegara shartlarini soddalashtiradi, asimptotikani o'zgartirmaydi."
   - q: "Sentinel (soxta) tugun nima beradi?"
     options:
-      - "Qidirishni O(log n) ga tushiradi"
-      - "Xotirani kamaytiradi"
-      - "Bo'sh ro'yxat va birinchi/oxirgi tugun uchun alohida if shartlarini yo'qotadi: har bir tugun oldingi va keyingi tuguniga ega bo'ladi"
-      - "Siklni oldini oladi"
+      - "Qidiruvni O(log n) ga tushiradi: o'rtadan boshlab izlash mumkin bo'ladi"
+      - "Xotirani tejaydi: head va tail havolalarini alohida saqlash shart emas"
+      - "Bo'sh ro'yxat va chetki tugunlar uchun alohida if'larni yo'qotadi"
+      - "Siklning oldini oladi: next hech qachon eski tugunga qaytmaydi"
     answer: 2
     explain: "Sentinel bilan head hech qachon null emas, birinchi tugun ham 'oldingi tuguni bor' tugun. Shunda qo'shish va o'chirish bir xil kod bilan har qanday joyda ishlaydi. Sentinel xotirani biroz ko'paytiradi (bitta qo'shimcha tugun) va asimptotikaga ta'sir qilmaydi."
   - q: "n = 100 000 ta element ketma-ket ro'yxatning o'rtasidagi tugun havolasi bo'yicha o'chirilishi kerak (har bir tugunga havola saqlangan). Qaysi tuzilma mos?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Havola bor va oldingi tugun ham ma'lum bo'lsa doubly list o'chirishni O(1) da bajaradi. Singly list'da tugunning o'zi oldingisini bilmaydi, shuning uchun predecessor topish kerak (o'chirish O(n)). Massivda har bir o'chirish keyingi elementlarni suradi. Bu 'tugunga havola saqlangan' holat doubly list'ning tipik qo'llanilishi (masalan LRU cache, 95-dars)."
   - q: "Nega ko'pchilik amaliy kodda massiv linked list'dan tezroq ishlaydi, hatto o'rtaga qo'shishda ham?"
     options:
-      - "Massivda hamma amal O(1)"
-      - "Linked list'da pointer yo'q"
-      - "Massiv elementlari ketma-ket xotirada: siljitish cache'ga qulay, linked list tugunlari esa xotirada tarqoq, har bir next kirishi cache miss berishi mumkin; o'rtaga qo'shish uchun o'sha o'rtaga yetish ham O(n)"
-      - "JavaScript linked list'ni qo'llab-quvvatlamaydi"
+      - "Massivda o'rtaga qo'shish ham O(1), chunki indeks bo'yicha yoziladi"
+      - "V8 linked list tugunlarini ichkarida baribir massivga ko'chirib oladi"
+      - "Massiv xotirada ketma-ket (cache'ga qulay), list tugunlari esa tarqoq"
+      - "Linked list'da o'rtaga qo'shish O(n^2), chunki havolalar qayta yoziladi"
     answer: 2
     explain: "Linked list'da qo'shish O(1) faqat joyga havola bor bo'lsa. Havola yo'q bo'lsa avval o'sha joyga yetish O(n). Massivning siljitishi esa ketma-ket xotirada bo'lgani uchun juda tez. 6-darsdagi cache va konstantalar fikri shu yerda ishlaydi: asimptotika bir xil bo'lsa-da, konstanta o'nlab marta farq qilishi mumkin."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Reja: Limit (cost=1142.29..1142.31 rows=10), uning ostida Sort (cost=1142.29..1217.29 rows=30000), uning ostida Seq Scan (cost=0.00..494.00). Nega Limit'ning total cost'i Sort'ning total cost'idan (1217.29) shuncha kichik?"
     options:
-      - "EXPLAIN xato hisoblagan, ota tugun cost'i bolaniki bilan bir xil bo'lishi kerak"
-      - "Limit Sort'ning qiymatlarini tashlab, faqat o'zining CPU xarajatini ko'rsatadi"
-      - "Sort birinchi qatorni berishdan oldin hamma kirishni saralashi kerak (startup cost yuqori), Limit esa qolgan ish qismining faqat 10/30000 ulushini oladi"
-      - "Limit indeksdan foydalanyapti, shuning uchun Sort kerak emas"
+      - "EXPLAIN xato hisoblagan: ota tugun cost'i bolanikidan kichik bo'lishi mumkin emas"
+      - "Limit Sort'ning xarajatini hisobga olmay, o'zining CPU xarajatini ko'rsatadi"
+      - "Sort avval hammasini saralaydi, Limit qolgan ishning 10/30000 ulushini oladi"
+      - "Limit aslida indeksdan foydalanyapti, shuning uchun Sort to'liq bajarilmaydi"
     answer: 2
-    explain: "Limit startup cost'ni bolasidan oladi (1142.29: saralash tugamaguncha birinchi qator chiqmaydi), total cost esa startup bilan bolaning total cost'i orasida chiqariladigan qatorlar ulushiga qarab interpolyatsiya qilinadi: (1217.29 - 1142.29) * 10/30000 = 0.025. Birinchi variant ota cost bolalarni o'z ichiga oladi qoidasini noto'g'ri qo'llaydi: qoida to'liq bajarilish uchun, LIMIT esa to'liq bajarilishga yetmaydi. Uchinchi va to'rtinchi variantlar rejada yo'q narsani da'vo qiladi."
+    explain: "Limit startup cost'ni bolasidan oladi (1142.29: saralash tugamaguncha birinchi qator chiqmaydi), total cost esa startup bilan bolaning total cost'i orasida chiqariladigan qatorlar ulushiga qarab interpolyatsiya qilinadi: (1217.29 - 1142.29) * 10/30000 = 0.025. Ota cost bolalarnikini o'z ichiga oladi degan qoida to'liq bajarilish uchun, LIMIT esa to'liq bajarilishga yetmaydi, shuning uchun bu EXPLAIN xatosi emas. Limit o'z xarajatini alohida ko'rsatmaydi va rejada indeks yo'q."
   - q: "Seq Scan on orders (cost=0.00..569.00 rows=6000 width=23), Filter: (status = 'new'). Jadvalda 30000 qator bor. rows=6000 nimani bildiradi?"
     options:
-      - "Tugun diskdan 6000 qator o'qiydi, qolganini o'qimaydi"
-      - "Tugun filtrdan o'tgan va yuqoriga uzatiladigan qatorlar soni bahosi; skanerlangan qatorlar esa baribir 30000"
-      - "Aniq natija: so'rov albatta 6000 qator qaytaradi"
-      - "Statistika yig'ish uchun olingan tanlama hajmi"
+      - "Tugun diskdan 6000 qatorni o'qiydi va qolgan qatorlarga umuman tegmaydi"
+      - "Filtrdan o'tib uzatiladigan qatorlar bahosi, skanerlanadigani esa 30000"
+      - "Aniq natija: planner sanab chiqqan va so'rov albatta 6000 qator qaytaradi"
+      - "ANALYZE statistika yig'ish uchun shu jadvaldan olgan tanlamaning hajmi"
     answer: 1
     explain: "rows tugun chiqaradigan qatorlar soni, skanerlanganlari emas. Seq Scan jadvalni to'liq o'qiydi (shuning uchun cost 494 dan 569 ga o'sdi: 30000 qator uchun cpu_operator_cost), filtr esa chiqishni kamaytiradi. rows baho, kafolat emas: uni EXPLAIN ANALYZE dagi haqiqiy son bilan solishtirish kerak (51-dars)."
   - q: "Dasturchi DELETE FROM orders WHERE status = 'cancelled' ustida oddiy EXPLAIN ishga tushirdi, keyin uni EXPLAIN ANALYZE bilan almashtirdi. Ma'lumotlar uchun nima o'zgaradi?"
     options:
-      - "Oddiy EXPLAIN ham, EXPLAIN ANALYZE ham o'chirmaydi: EXPLAIN faqat reja ko'rsatadi"
-      - "Oddiy EXPLAIN o'chiradi, ANALYZE esa rejani ko'rsatib, o'chirishni bekor qiladi"
-      - "Ikkalasi ham qatorlarni o'chiradi"
-      - "Oddiy EXPLAIN hech narsani bajarmaydi, EXPLAIN ANALYZE esa DELETE'ni haqiqatan bajaradi (xavfsiz sinash uchun BEGIN ... ROLLBACK kerak)"
+      - "Hech narsa: ANALYZE ham rejani ko'rsatadi, qatorlarni o'chirmaydi"
+      - "Oddiy EXPLAIN o'chiradi, ANALYZE esa o'chirishni bekor qilib beradi"
+      - "Ikkalasi ham o'chiradi: reja tuzish uchun DELETE bajarilishi kerak"
+      - "EXPLAIN bajarmaydi, ANALYZE esa DELETE'ni rostdan bajaradi"
     answer: 3
     explain: "ANALYZE parametri so'rovni haqiqatan bajaradi, faqat natija qatorlarini tashlaydi; DELETE, UPDATE, INSERT, MERGE kabi yon ta'sirlar sodir bo'ladi. Oddiy EXPLAIN esa faqat rejalaydi. Shuning uchun ANALYZE'ni yozuvchi buyruqlarda tranzaksiya ichida, ROLLBACK bilan ishlating."
   - q: "Hash Join (cost=29.50..602.46) ning ostida tashqi tomonda Seq Scan on orders (cost=0.00..569.00), ichki tomonda Hash (cost=17.00..17.00). Hash Join'ning startup cost'i nega 0.00 emas?"
     options:
-      - "Join'ning ichki tomoni hash jadvalga to'liq yig'ilmaguncha birinchi qator chiqmaydi: startup cost kamida Hash tugunining total cost'i (17.00)"
-      - "Planner har join'ga qat'iy 29.50 qo'shadi"
-      - "Seq Scan'ning startup cost'i 0.00, demak Hash Join'niki ham 0.00 bo'lishi kerak va bu xato"
-      - "Startup cost join shartining murakkabligiga bog'liq, hash jadvalga emas"
+      - "Avval hash jadval to'liq quriladi, shundan keyingina birinchi qator chiqadi"
+      - "Planner har bir Hash Join tuguniga qat'iy 29.50 startup cost qo'shib qo'yadi"
+      - "Bu xato: Seq Scan startup'i 0.00 bo'lsa, Hash Join'niki ham 0.00 bo'lishi kerak"
+      - "Startup cost join shartining murakkabligidan chiqadi, hash jadval unga kirmaydi"
     answer: 0
     explain: "Hash Join avval ichki kirishni hash jadvalga to'liq o'qiydi, shundan keyingina tashqi qatorlarni tekshira boshlaydi. Shuning uchun startup cost ichki tomonning total cost'ini (17.00) va hash qurish xarajatini o'z ichiga oladi. Ota tugunning startup cost'i bolalarning startup cost'lariga teng degan tasavvur noto'g'ri: u tugun turiga bog'liq."
   - q: "Ikki xil so'rovning reja cost'lari: A so'rov 1200, B so'rov 9500. Xulosa qaysi biri to'g'ri?"
     options:
-      - "A so'rov B'dan 8 baravar tezroq ishlaydi"
-      - "A 1200 millisekund, B 9500 millisekund ishlaydi"
-      - "Cost o'zboshimcha birlikda: ularni bir so'rovning muqobil rejalarini solishtirish uchun ishlatamiz, ikki turli so'rovning tezligini solishtirish uchun emas"
-      - "Cost 1000 dan oshsa, so'rov sekin hisoblanadi va indeks kerak"
+      - "A so'rov B so'rovdan taxminan 8 baravar tezroq ishlaydi, chunki cost vaqtga mutanosib"
+      - "A so'rov 1200 millisekund, B so'rov esa 9500 millisekund davom etadi"
+      - "Cost ichki birlik: u bir so'rovning muqobil rejalarini solishtirish uchun"
+      - "Cost 1000 dan oshgan so'rovlar sekin hisoblanadi va ularga indeks kerak"
     answer: 2
     explain: "Cost planner'ning ichki baholash birligi (an'anaviy ravishda sahifani o'qish narxi, seq_page_cost = 1.0). U millisekundga teng emas va turli so'rovlar orasida tezlikni bildirmaydi: u planner'ga bir so'rovning muqobil rejalaridan eng arzonini tanlashga yordam beradi. Cost'ning mutlaq chegarasi ham yo'q."
   - q: "EXPLAIN (VERBOSE) select id, amount from orders where id < 5 rejasida width=10, oddiy select * ning width'i esa 23. Nega?"
     options:
-      - "width tugun chiqaradigan ustunlarning o'rtacha baytlari yig'indisi: kamroq ustun chiqsa, width ham kichik"
-      - "width jadvalning diskdagi sahifa kengligi, u har so'rovda o'zgarmaydi"
-      - "width tugun skanerlaydigan qatorlar soniga bog'liq"
-      - "width faqat indeksli rejalarda o'zgaradi"
+      - "width chiqariladigan ustunlarning o'rtacha baytlari: ustun kam bo'lsa, kichik"
+      - "width jadvalning diskdagi sahifa kengligi, u so'rov ustunlariga bog'liq emas"
+      - "width tugun skanerlaydigan qatorlar soniga bog'liq: id < 5 kam qator o'qiydi"
+      - "width indeksli rejada o'zgaradi: indeks yozuvi heap qatoridan kichik bo'ladi"
     answer: 0
     explain: "width tugun chiqaradigan qatorning o'rtacha kengligi, baytlarda. U pg_stats.avg_width va tur o'lchamlaridan hisoblanadi va faqat chiqariladigan ustunlarga bog'liq (VERBOSE Output ro'yxatini ko'rsatadi). Kengroq width ota tugunlarda sort va hash xotirasi bahosiga ta'sir qiladi."
 task:

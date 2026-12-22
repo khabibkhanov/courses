@@ -12,10 +12,10 @@ sources:
 quiz:
   - q: "Ousterhout bo'yicha tizimning umumiy murakkabligini baholashda qaysi qism eng ko'p vazn oladi?"
     options:
-      - "Eng ko'p qatorli modul"
-      - "Eng eski modul"
-      - "Dasturchilar eng ko'p vaqt sarflaydigan qism, chunki har bir qismning murakkabligi unga sarflangan vaqt ulushiga ko'paytiriladi"
-      - "Eng ko'p dependency'ga ega bo'lgan tashqi kutubxona"
+      - "Qatorlari eng ko'p modul, chunki murakkablik har bir modulning hajmiga mutanosib ravishda o'sadi"
+      - "Eng eski modul, chunki unda yillar davomida to'plangan yamoqlar eng ko'p murakkablikni beradi"
+      - "Dasturchilar eng ko'p vaqt sarflaydigan qism, chunki murakkablik vaqt ulushiga ko'paytiriladi"
+      - "Dependency'si eng ko'p tashqi kutubxona, chunki har bir bog'liqlik tizimga teng yuk qo'shadi"
     answer: 2
     explain: "Ousterhout murakkablikni har bir qism murakkabligining dasturchilar u bilan ishlashga sarflaydigan vaqt ulushiga ko'paytmasi yig'indisi sifatida tasvirlaydi. Hech kim tegmaydigan, yaxshi yashirilgan murakkab kod umumiy murakkablikka kam hissa qo'shadi."
   - q: "Jamoa har bir yangi to'lov provayderini qo'shganda 7 ta faylni o'zgartiradi: enum, ikki xil switch, konfiguratsiya, hisobot, admin panel va migratsiya. Bu qaysi belgi?"
@@ -28,26 +28,26 @@ quiz:
     explain: "Bitta mantiqiy o'zgarish ko'p joyga tegishni talab qilishi - change amplification. Agar bu 7 joydan birortasi koddan ko'rinmasa, bu qo'shimcha ravishda unknown unknowns ham bo'ladi."
   - q: "Quyidagilardan qaysi biri obscurity (noaniqlik) misoli?"
     options:
-      - "Funksiya uchta argument qabul qiladi"
-      - "Modul ikkita boshqa modulga bog'liq"
-      - "Kod TypeScript'da yozilgan"
-      - "`timeout` o'zgaruvchisi qaysi birlikda ekani hech qayerda aytilmagan va uni faqat foydalanish joylaridan taxmin qilish mumkin"
+      - "Funksiya uchta argument qabul qiladi va ularning tiplari signaturada aniq ko'rsatilgan bo'ladi"
+      - "Modul ikkita boshqa modulga bog'liq va bu bog'liqliklar fayl boshidagi import'larda ko'rinadi"
+      - "Loyiha TypeScript'da yozilgan va jamoadagi ayrim dasturchilar bu til bilan hali tanish emas"
+      - "`timeout` qaysi birlikda ekani aytilmagan, uni faqat foydalanilgan joylardan taxmin qilish mumkin"
     answer: 3
     explain: "Obscurity - muhim ma'lumot ko'rinmasligi. Birlik noma'lum bo'lsa, o'quvchi uni taxmin qiladi va xato qilishi mumkin. Dependency'lar o'z-o'zidan obscurity emas, lekin ular yashirin bo'lsa, obscurity'ga aylanadi."
   - q: "Nega Ousterhout murakkablikni \"inkremental\" deydi va bundan qanday amaliy xulosa chiqadi?"
     options:
-      - "Chunki murakkablik faqat katta refaktoringdan keyin paydo bo'ladi, shuning uchun refaktoringdan qochish kerak"
-      - "Chunki u ko'plab kichik qarorlardan yig'iladi va har biri alohida olganda arzimas ko'rinadi, shuning uchun kichik murakkabliklarga ham toqat qilmaslik kerak"
-      - "Chunki murakkablik vaqt o'tishi bilan o'z-o'zidan kamayadi"
-      - "Chunki murakkablikni faqat metrikalar bilan o'lchash mumkin"
+      - "Chunki u faqat katta refaktoringlardan keyin to'planadi, shuning uchun bunday refaktoringdan qochish kerak"
+      - "Chunki u ko'plab kichik, arzimasdek qarorlardan yig'iladi, shuning uchun mayda murakkablikka ham toqat qilinmaydi"
+      - "Chunki u har bir release bilan asta-sekin o'z-o'zidan kamayadi, shuning uchun alohida choralar shart emas"
+      - "Chunki u metrikalarda bosqichma-bosqich ko'rinadi, shuning uchun chegaradan oshguncha kutish yetarli bo'ladi"
     answer: 1
     explain: "Bitta qo'shimcha bayroq yoki bitta yashirin bog'liqlik o'zi zararsiz ko'rinadi. Muammo ularning yig'indisida. Shuning uchun Ousterhout \"nol toqat\" falsafasini taklif qiladi, bu 5-darsdagi strategik dasturlash bilan bog'liq."
   - q: "Brooks va McConnell bo'yicha essential va accidental murakkablik farqi qaysi javobda to'g'ri berilgan?"
     options:
-      - "Essential - muammoning o'zidan kelib chiqadigan murakkablik (masalan, soliq qoidalarining o'zi), accidental - biz tanlagan yechim, vosita va tuzilma qo'shgan murakkablik"
-      - "Essential - backend murakkabligi, accidental - frontend murakkabligi"
-      - "Essential - yangi kod, accidental - legacy kod"
-      - "Essential murakkablikni har doim yo'q qilish mumkin, accidental'ni esa yo'q"
+      - "Essential muammoning o'zidan kelib chiqadi, accidental esa biz tanlagan yechim va vositalardan"
+      - "Essential backend'dagi biznes mantiq murakkabligi, accidental esa frontend'dagi interfeys murakkabligi"
+      - "Essential yangi yozilgan kodning murakkabligi, accidental esa legacy koddan meros bo'lib qolgan murakkablik"
+      - "Essential murakkablikni refaktoring bilan butunlay yo'qotsa bo'ladi, accidental'ni esa faqat yashirsa bo'ladi"
     answer: 0
     explain: "Essential murakkablikni yo'q qilib bo'lmaydi, uni faqat yaxshi tashkil qilish va yashirish mumkin. Accidental murakkablik esa bizning qarorlarimiz natijasi va uni kamaytirish mumkin. Toza kod ishining katta qismi aynan shu ikkinchi turga qaratilgan."
   - q: "Exhaustive `switch` va `never` tekshiruvi qaysi murakkablik belgisiga qarshi eng ko'p yordam beradi?"

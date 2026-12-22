@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Jadval created_on bo'yicha range partition qilingan. Qaysi so'rov partition pruning'dan foyda ko'radi?"
     options:
-      - "select * from orders where customer_id = 42"
-      - "select * from orders where created_on >= '2026-02-01' and created_on < '2026-03-01'"
-      - "select count(*) from orders"
-      - "select * from orders order by amount desc limit 10"
+      - "select * from orders where customer_id = 42 and amount > 0"
+      - "select * from orders where created_on = '2026-02-15'"
+      - "select count(*) from orders where status <> 'cancelled'"
+      - "select * from orders order by amount desc limit 10 offset 20"
     answer: 1
-    explain: "Pruning faqat partition kalitiga qo'yilgan, partition chegaralariga mos shartlarda ishlaydi. Kalit ustuni bo'yicha diapazon sharti bitta partition'ni qoldiradi. customer_id, hamma qatorni sanash yoki boshqa ustun bo'yicha saralash hamma partition'larni o'qiydi."
+    explain: "Pruning faqat partition kalitiga qo'yilgan, partition chegaralariga mos shartlarda ishlaydi. Kalit ustuni bo'yicha shart bitta partition'ni qoldiradi. customer_id, status yoki boshqa ustun bo'yicha filtr va saralash hamma partition'larni o'qiydi."
   - q: "Partitioned jadvalda PRIMARY KEY (id) berishga urinildi, partition kaliti created_on. Nima bo'ladi?"
     options:
-      - "Ishlaydi, id global unique bo'ladi"
-      - "Faqat birinchi partition'da unique bo'ladi"
-      - "Ishlaydi, lekin ogohlantirish chiqadi"
-      - "Xato: PRIMARY KEY partition kalitining hamma ustunlarini o'z ichiga olishi kerak"
+      - "Ishlaydi: `id` global indeks orqali hamma partition'larda unique bo'ladi"
+      - "Ishlaydi, lekin `id` har bir partition ichidagina alohida unique bo'ladi"
+      - "Ishlaydi, lekin server kalit yetishmasligi haqida ogohlantirish chiqaradi"
+      - "Xato: PRIMARY KEY partition kalitining hamma ustunlarini o'z ichiga olishi shart"
     answer: 3
     explain: "Unique indeks har partition'ning o'zida bo'ladi, global indeks yo'q. Shuning uchun unique cheklov partition kaliti ustunlarini o'z ichiga olishi shart, aks holda partition'lar orasida takrorlanishni tekshirib bo'lmaydi. Yechim: PRIMARY KEY (id, created_on)."
   - q: "Partition'lar Yanvar va Fevralni qoplaydi, default partition yo'q. Mart sanali qator INSERT qilinsa nima bo'ladi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "PostgreSQL partition'ni o'zi yaratmaydi. Mos partition yo'q bo'lsa va default partition bo'lmasa INSERT xato bilan tugaydi. Shuning uchun partition'larni oldindan yaratish (yoki default partition) kerak."
   - q: "EXPLAIN (ANALYZE) da 'Subplans Removed: 2' qatori nimani anglatadi?"
     options:
-      - "Ikki so'rov bekor qilindi"
-      - "Rejalashtirish paytida ikki partition o'chirildi"
-      - "Bajarilish paytida (parametr qiymati ma'lum bo'lgach) ikki partition pruning bilan chiqarib tashlandi va o'qilmadi"
-      - "Ikki partition buzilgan"
+      - "Ikkita subquery so'rov bajarilishi davomida timeout sabab bekor qilindi"
+      - "Rejalashtirish paytida ikki partition katalogdan butunlay o'chirildi"
+      - "Bajarilish paytida ikki partition chiqarib tashlandi va o'qilmadi"
+      - "Ikki partition buzilgan deb topildi va natijadan olib tashlandi"
     answer: 2
     explain: "Parametrli so'rovda (generic plan) partition qiymati rejalashtirishda noma'lum bo'lishi mumkin. Executor qiymat ma'lum bo'lgach keraksiz Append bolalarini olib tashlaydi va 'Subplans Removed' deb ko'rsatadi. Bu bajarilish vaqtidagi pruning."
   - q: "Partition kaliti ustunini UPDATE bilan o'zgartirib, qator boshqa partition chegarasiga tushdi. Nima sodir bo'ladi?"
     options:
-      - "Xato beradi"
-      - "Qator eski partition'da qoladi"
-      - "Qator ko'rinmay qoladi"
+      - "Xato beradi: partition kaliti ustunini UPDATE bilan o'zgartirib bo'lmaydi"
+      - "Qator eski partition'da qoladi, faqat kalit qiymati yangilanadi"
+      - "Qator default partition'ga o'tib, VACUUM'da joyiga ko'chadi"
       - "Qator eski partition'dan o'chirilib, yangisiga qo'shiladi (row movement)"
     answer: 3
     explain: "Declarative partitioning'da UPDATE qatorni mos partition'ga ko'chiradi. Bu ichida DELETE va INSERT kabi ishlaydi, shuning uchun kalit ustunini tez-tez o'zgartirish qimmat va kalit sifatida o'zgarmas ustun tanlash yaxshi."
   - q: "Hujjatdagi best practice'ga ko'ra partition soni haqida nima to'g'ri?"
     options:
-      - "Ko'p partition har doim tezroq"
-      - "Juda ko'p partition rejalashtirish vaqti va xotira sarfini oshiradi; pruning bo'lsa bir necha ming partition'ni yaxshi boshqaradi"
-      - "Partition soni umuman ta'sir qilmaydi"
-      - "Bitta partition yetarli"
+      - "Partition qancha ko'p bo'lsa, pruning sabab so'rov shuncha tez ishlaydi"
+      - "Juda ko'p partition rejalashtirish vaqti va xotira sarfini oshiradi"
+      - "Partition soni ta'sir qilmaydi, chunki planner keraksizini darhol tashlaydi"
+      - "Bitta partition'dan ko'pi foyda bermaydi, chunki hammasi o'qiladi"
     answer: 1
     explain: "Hujjatga ko'ra planner pruning qolgan partition'larni kamaytirsa, bir necha ming partition'gacha yaxshi ishlaydi; lekin partition ko'p bo'lsa rejalashtirish uzayadi va har sessiya partition metama'lumotini xotirasiga yuklaydi."
 task:

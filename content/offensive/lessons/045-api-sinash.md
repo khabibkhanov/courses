@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "OpenAPI hujjatida `/api/v0/vehicles` yo'q, lekin JS bundle'da ko'rinadi va `200` qaytaradi. Bu nima?"
     options:
-      - "Hujjat xatosi, testga aloqasi yo'q"
-      - "Inventar muammosi (`API9:2023`): hujjatsiz, eski yo'l alohida sinaladi"
-      - "Scope'dan tashqari, chunki hujjatda yo'q"
-      - "GraphQL muammosi"
+      - "Faqat hujjat xatosi: kodda endpoint borligi xavfsizlik testiga aloqasiz"
+      - "Inventar muammosi (`API9:2023`): hujjatsiz eski yo'l alohida sinaladi"
+      - "Scope'dan tashqari: OpenAPI hujjatida yo'q yo'lni sinash mumkin emas"
+      - "GraphQL muammosi: JS bundle'dagi yo'llarni introspection oshkor qiladi"
     answer: 1
     explain: "Scope domen va host bo'yicha belgilanadi, hujjat bo'yicha emas. Hujjatsiz va eski versiyalar ko'pincha yangi nazoratlardan orqada qoladi."
   - q: "GraphQL'da introspection yoqilgani haqida qaysi fikr to'g'ri?"
     options:
-      - "Bu o'z-o'zidan barcha ma'lumot ochiq degani"
-      - "Introspection'ni o'chirish avtorizatsiyani tuzatadi"
-      - "GraphQL'da IDOR bo'lmaydi"
-      - "Sxema ko'rinadi (ma'lumot sizishi); asosiy xavf resolver'larda avtorizatsiya yo'qligi, shuning uchun har maydon va obyekt sinaladi"
+      - "U yoqilganining o'zi barcha ma'lumot autentifikatsiyasiz ochiqligini bildiradi"
+      - "Introspection'ni o'chirish resolver'lardagi avtorizatsiyani ham tuzatadi"
+      - "GraphQL'da IDOR bo'lmaydi: introspection faqat sxemani ko'rsatadi, xolos"
+      - "Sxema ko'rinadi, asosiy xavf esa resolver'larda avtorizatsiya yo'qligidir"
     answer: 3
     explain: "Introspection xaritani beradi. Uni o'chirish xaritani yashiradi, lekin tekshiruvsiz resolver baribir ochiq qoladi."
   - q: "`security: []` OpenAPI operatsiyasida nimani bildiradi?"
     options:
-      - "Shu operatsiya uchun global xavfsizlik talabi olib tashlangan: ochiq ekani ataylabmi, tekshiriladi"
-      - "Operatsiya eng qattiq himoyalangan"
-      - "Operatsiya o'chirilgan"
-      - "Operatsiya faqat admin uchun"
+      - "Global xavfsizlik talabi shu operatsiyada olib tashlangan"
+      - "Operatsiya global talabdan ham qattiqroq himoyalangan"
+      - "Operatsiya o'chirilgan va so'rovlarni qabul qilmaydi"
+      - "Operatsiya admin uchun, qolgan rollarga yopilgan"
     answer: 0
     explain: "Operatsiya darajasidagi `security` global talabni bekor qiladi. Login uchun kutilgan, hisobot yoki foydalanuvchi ro'yxatida esa savol."
   - q: "REST'da `/invoices/{id}` egalikni tekshiradi. GraphQL'dagi `invoice(id:)` haqida nima deyish mumkin?"
     options:
-      - "Avtomatik himoyalangan, chunki bir xil baza"
-      - "GraphQL'da id ishlatilmaydi"
+      - "Avtomatik himoyalangan: ikkalasi bir bazadan o'qigani uchun tekshiruv umumiy"
+      - "Xavf yo'q: GraphQL obyektni id bilan emas, sxema bo'yicha tanlab beradi"
       - "Alohida sinaladi: resolver boshqa kod yo'li bo'lishi mumkin"
-      - "Faqat introspection o'chiq bo'lsa sinaladi"
+      - "Introspection o'chiq bo'lsa, sinash shart emas: resolver'ni topib bo'lmaydi"
     answer: 2
     explain: "Avtorizatsiya kod yozilgan joyda ishlaydi. Ikki interfeys ko'pincha ikki xil tekshiruvga ega."
   - q: "API Top 10 xaritasida `API7:2023` bo'sh. Hisobotda qanday yozish to'g'ri?"
     options:
-      - "SSRF yo'q"
-      - "Topilma yo'q, lekin sinalganmi yoki yo'qmi aniq yoziladi: sinalmagan band xavfsiz degani emas"
-      - "Bandni o'chirib tashlash"
-      - "Yuqori jiddiylikda taxmin sifatida yozish"
+      - "\"SSRF yo'q\" deb yoziladi: topilma bo'lmagani zaiflik yo'qligini bildiradi"
+      - "Topilma yo'qligi hamda bu band sinalgan yoki sinalmagani aniq yoziladi"
+      - "Band xaritadan o'chiriladi: bo'sh katak mijozni ortiqcha chalg'itadi"
+      - "Yuqori jiddiylikdagi taxmin sifatida yoziladi: mijoz o'zi tekshirib oladi"
     answer: 1
     explain: "Bo'sh katak uch narsani bildirishi mumkin: tegishli emas, sinaldi va topilmadi, sinalmadi. Mijoz uchun bu farq muhim."
   - q: "GraphQL endpoint'ida rate limit qaysi jihatdan REST'dan farqli o'ylanadi?"
     options:
-      - "Bitta HTTP so'rovda chuqur yoki ko'p takrorlangan maydonlar bo'lishi mumkin, shuning uchun chegara so'rov murakkabligiga ham qo'yiladi"
-      - "Farqi yo'q, bitta endpoint bitta hisob"
-      - "GraphQL'da rate limit kerak emas"
-      - "Faqat introspection'ga qo'yiladi"
+      - "Bitta so'rov og'ir bo'lishi mumkin, shuning uchun murakkablik ham cheklanadi"
+      - "Farqi yo'q: bitta endpoint bo'lgani uchun HTTP so'rovlar sonini sanash kifoya"
+      - "Rate limit kerak emas: mijoz faqat so'ragan maydonini olgani uchun yuklama kam"
+      - "Chegara introspection so'rovlariga qo'yiladi, oddiy query'lar cheklanmaydi"
     answer: 0
     explain: "So'rovlar soni yuklamani o'lchamaydi: chuqurlik, alias va ro'yxat hajmi cheklanishi kerak (AppSec 78-dars)."
 task:

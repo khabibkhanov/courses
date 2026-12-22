@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Loyihada zaif kutubxona bor, lekin govulncheck uni 'import qilingan, lekin kodingiz zaif funksiyani chaqirmaydi' deb alohida belgiladi. Bu nimani anglatadi?"
     options:
-      - "Zaiflik mavjud emas, hech narsa qilish shart emas"
-      - "Reachability tahlili: zaif funksiyaga chaqiruv yo'li topilmadi, shuning uchun xavf pastroq; lekin yangilash baribir tavsiya etiladi"
-      - "Kutubxona versiyasini darhol almashtirish majburiy"
-      - "govulncheck faqat go.mod ro'yxatiga qaraydi va chaqiruvlarni tahlil qilmaydi"
+      - "Zaiflik loyihaga umuman tegishli emas, uni ro'yxatdan o'chirsa bo'ladi"
+      - "Zaif funksiyaga chaqiruv yo'li topilmadi: xavf past, lekin yangilash ma'qul"
+      - "Zaif kod binary'ga kirmaydi, shuning uchun keyin ham xavf tug'dirmaydi"
+      - "Chaqiruvlar tahlil qilinmadi: xulosa go.mod ro'yxatidan olingan"
     answer: 1
     explain: "govulncheck'ning asosiy farqi shu: u call graph bo'yicha zaif funksiyaga haqiqatan yo'l bormi, shuni tekshiradi va shovqinni kamaytiradi. Lekin 'chaqirilmaydi' degani 'xavfsiz' degani emas (keyingi o'zgarishda yo'l paydo bo'lishi mumkin), shuning uchun yangilash rejaga qo'yiladi."
   - q: "`filepath.Join(base, name)` bilan foydalanuvchi bergan `name = \"../secret.txt\"` qo'shildi va `os.ReadFile` chaqirildi. Natija?"
     options:
-      - "Xato: Join '..' ni rad etadi"
-      - "Go runtime yo'lni base ichida deb hisoblaydi"
-      - "Fayl base katalogidan tashqarida bo'lsa ham o'qiladi: Join '..' ni oddiy yo'l elementi sifatida hal qiladi"
-      - "Faqat Windows'da o'qiladi"
+      - "Xato qaytadi: `filepath.Join` yo'ldagi `..` elementini xavfli deb topib rad etadi"
+      - "`Join` `..` ni olib tashlab, base ichidagi faylni o'qib beradi"
+      - "Tashqaridagi fayl ham o'qiladi: `Join` `..` ni oddiy yo'ldek hal qiladi"
+      - "`os.ReadFile` base katalogidan tashqariga chiqishni bloklaydi"
     answer: 2
     explain: "Tekshirdik: naive variant '../secret.txt' va symlink orqali ham maxfiy fayl mazmunini qaytardi. os.OpenInRoot (Go 1.24) ikkala holatda 'path escapes from parent' xatosini berdi. Yo'lni stringlar bilan 'tozalash' (Clean, prefix tekshiruvi) symlink'larni hal qilmaydi."
   - q: "Nega `go.sum` fayli git'ga qo'shilishi kerak?"
     options:
-      - "U modul versiyalarining kriptografik xeshlarini saqlaydi; yuklab olingan modul o'zgargan bo'lsa, build xato beradi"
-      - "U kompilyatsiya tezligini oshiradi"
-      - "U faqat go.mod ning nusxasi"
-      - "U bog'liqliklarni vendor katalogga ko'chiradi"
+      - "Unda modul xeshlari bor; o'zgargan modul build'da xato beradi"
+      - "Unda kompilyatsiya keshi bor, shu sabab CI'da build tezlashadi"
+      - "U go.mod'ning zaxira nusxasi, go.mod buzilsa undan tiklanadi"
+      - "Unda modul manba kodi saqlanadi va build tarmoqsiz ishlaydi"
     answer: 0
     explain: "go.sum har modul versiyasining xeshini yozadi. Keyingi yuklab olishda xesh mos kelmasa, Go build'ni to'xtatadi. Bu supply chain hujumida (versiya tegi boshqa kodga ko'chirilgan) himoya qiladi. Hamma jamoa a'zosi va CI bir xil xeshlarni ko'rishi uchun fayl repo'da bo'ladi."
   - q: "`json.NewDecoder(r.Body).Decode(&p)` oldidan `http.MaxBytesReader` qo'yishning maqsadi nima?"
     options:
-      - "JSON'ni tezroq parse qilish"
-      - "Content-Type sarlavhasini tekshirish"
-      - "JSON maydonlarini tiplashtirish"
-      - "Tana hajmini cheklash: juda katta tana xotirani to'ldirib yubormasligi uchun o'qish chegaradan oshganda xato qaytadi"
+      - "Katta JSON'ni bo'laklab oqimda o'qib, parse'ni tezlashtirish"
+      - "`Content-Type` va JSON formatini parse'dan oldin tekshirish"
+      - "JSON'dagi noma'lum maydonlarni rad etib, tipni qat'iy qilish"
+      - "Tana hajmini cheklash: chegaradan oshsa, o'qish xato qaytaradi"
     answer: 3
     explain: "MaxBytesReader o'qishni berilgan baytdan keyin to'xtatadi va *http.MaxBytesError qaytaradi (misolda 413 javobi). Cheklovsiz tana serverni xotira bo'yicha ishdan chiqarishi mumkin. Content-Type tekshiruvi alohida qadam."
   - q: "Token solishtirishda `got == expected` o'rniga `subtle.ConstantTimeCompare` ishlatish nima uchun tavsiya qilinadi?"
     options:
-      - "ConstantTimeCompare tokenni shifrlaydi"
-      - "Oddiy == taqqoslash vaqti mos kelgan belgilar soniga bog'liq bo'lishi mumkin; doimiy vaqtli taqqoslash bu timing kanalini yopadi"
-      - "== operatori string uchun ishlamaydi"
-      - "ConstantTimeCompare tezroq ishlaydi"
+      - "U tokenni solishtirishdan oldin shifrlab, xotirada yashiradi"
+      - "`==` vaqti mos prefiksga bog'liq bo'lib, timing kanali ochishi mumkin"
+      - "`==` string'larda baytlarni emas, pointer'larni solishtirib, adashishi mumkin"
+      - "U uzun tokenlarni `==` operatoriga qaraganda ancha tez solishtirib beradi"
     answer: 1
     explain: "Timing hujumida hujumchi javob vaqtidagi farqdan to'g'ri belgilarni topadi. ConstantTimeCompare uzunligi teng bo'lgan kirishlar uchun vaqtni qiymatga bog'lamaydi. Natija 1 yoki 0 (int), shuning uchun `== 1` bilan tekshiriladi."
   - q: "Diapazon tekshiruvi: `if lat < -90 || lat > 90 { reject }`. `ParseFloat(\"NaN\")` dan kelgan lat uchun nima bo'ladi va qanday tuzatiladi?"
     options:
-      - "NaN rad etiladi, tekshiruv to'g'ri"
-      - "Dastur panic bilan to'xtaydi"
-      - "NaN tekshiruvdan o'tib ketadi (NaN bilan hamma taqqoslash false); shartni `!(lat >= -90 && lat <= 90)` shaklida yozish kerak"
-      - "NaN avtomatik 0 ga aylanadi"
+      - "NaN rad etiladi: u bilan taqqoslash true beradi, tuzatish shart emas"
+      - "Taqqoslash panic beradi; uni oldin `recover` bilan ushlash kerak"
+      - "NaN o'tib ketadi; `!(lat >= -90 && lat <= 90)` deb yozish kerak"
+      - "NaN o'tib ketadi; shartga `|| lat == math.NaN()` qo'shish kerak"
     answer: 2
     explain: "IEEE 754 da NaN har qanday taqqoslashda false beradi, shuning uchun `lat < -90 || lat > 90` NaN'ni ushlamaydi. 'Qabul qilinadigan diapazon' ni ijobiy shaklda yozish (`!(x >= a && x <= b)`) NaN va Inf'larni ham rad etadi. Bu 86-darsdagi fuzz topgan xato bilan bir xil."
 task:

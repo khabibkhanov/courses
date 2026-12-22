@@ -22,42 +22,42 @@ quiz:
     explain: "Oldinga qoldiq: sig'im - oqim = 5 - 3 = 2 (yana shuncha yuborish mumkin). Teskariga qoldiq: oqim = 3 (shuncha oqimni qaytarish, ya'ni bekor qilish mumkin). Teskari qirra mavjud oqimni bekor qilish imkonini beradi, aynan shu tufayli ochko'z yo'lning xatosi tuzatiladi."
   - q: "Sig'imlari butun sonlar, maksimal oqim F = 10^9. Ford-Fulkerson (kengaytiruvchi yo'lni ixtiyoriy tanlab) eng yomon holatda necha marta yo'l topishi mumkin va Edmonds-Karp'da?"
     options:
-      - "Ikkalasida ham O(V * E^2), sig'imga bog'liq emas"
-      - "Ikkalasida ham O(F)"
-      - "Ford-Fulkerson'da O(log F), Edmonds-Karp'da O(F)"
-      - "Ford-Fulkerson'da F gacha (har yo'l kamida 1 birlik qo'shadi), Edmonds-Karp'da O(V * E): sig'imlardan mustaqil"
+      - "Ikkalasida ham O(V * E): yo'llar soni sig'imga umuman bog'liq emas"
+      - "Ikkalasida ham O(F): har bir yo'l oqimni faqat 1 birlikka oshiradi"
+      - "Ford-Fulkerson'da O(log F), Edmonds-Karp'da esa F gacha yo'l topiladi"
+      - "Ford-Fulkerson'da F gacha, Edmonds-Karp'da O(V * E) ta yo'l"
     answer: 3
     explain: "Butun sig'imlarda har kengaytirish oqimni kamida 1 ga oshiradi, shuning uchun yomon yo'l tanlovida F ta kengaytirish mumkin, bu yerda 10^9. Edmonds-Karp eng kam qirrali yo'lni oladi (BFS) va kengaytirishlar soni O(V * E) bilan chegaralangan: har kengaytirishda bitta qirra to'yinadi, va qirra masofasi oshmay qayta to'yina olmaydi. Umumiy vaqt O(V * E^2)."
   - q: "Maksimal oqim topilgandan keyin minimal kesimni qanday topamiz?"
     options:
-      - "Residual grafda s dan yetib boriladigan tugunlar to'plami S; S dan tashqariga chiqadigan asl qirralar kesim"
-      - "Eng kichik sig'imli qirralarni tanlaymiz"
-      - "Oqim nolga teng bo'lgan qirralarni olib tashlaymiz"
-      - "t dan teskari BFS qilib, birinchi qirrani olamiz"
+      - "Residual grafda s dan yetiladigan to'plamdan chiqqan asl qirralar"
+      - "Sig'imi eng kichik qirralarni birma-bir tanlab, s va t ajralguncha olamiz"
+      - "Oqimi nolga teng qolgan hamma qirralarni kesim sifatida olib tashlaymiz"
+      - "t dan teskari BFS qilib, har bir yo'lda birinchi uchragan qirrani olamiz"
     answer: 0
     explain: "Oqim maksimal bo'lganda residual grafda s dan t ga yo'l yo'q. s dan yetib boriladigan tugunlar S bo'lsin. S dan chiqadigan har asl qirra to'yingan (aks holda uning uchi ham yetib boriladigan bo'lardi), S ga kiradigan qirralar oqimsiz. Demak kesim sig'imi oqim qiymatiga teng, va max-flow min-cut teoremasi bo'yicha u minimal. Eng kichik sig'imli qirra odatda kesim emas."
   - q: "Oqim tarmog'ida u tugunga kiruvchi oqim 7, chiquvchi oqim 5 (u manba ham, oqim ham emas). Bu holat haqida nima deyish to'g'ri?"
     options:
-      - "Normal, ba'zi oqim yo'qoladi"
-      - "Sig'im cheklovi buzilgan"
-      - "Oqim saqlanish qonuni buzilgan: oraliq tugunda kirish va chiqish teng bo'lishi shart"
-      - "u residual grafda sink bo'ladi"
+      - "Odatiy holat: oraliq tugunda oqimning bir qismi yo'qoladi"
+      - "Sig'im cheklovi buzilgan: tugunga sig'imdan ko'p oqim kirgan"
+      - "Saqlanish qonuni buzilgan: kirish va chiqish teng bo'lishi shart"
+      - "u residual grafda sink: ortiqcha 2 birlik shu yerda tugaydi"
     answer: 2
     explain: "Oqim ikki shartga bo'ysunadi: sig'im (0 <= oqim <= sig'im) va saqlanish (manba va oqimdan boshqa tugunda kirish = chiqish). 7 != 5 saqlanishni buzadi, ya'ni 2 birlik oqim tugunda 'yo'qolgan'. Algoritm har kengaytirishda yo'l bo'ylab teng miqdorda yuboradi va shu sababli saqlanish buzilmaydi."
   - q: "Bipartite graf (chap: ishchilar, o'ng: vazifalar) uchun maksimal juftlashtirish maksimal oqimga qanday keltiriladi?"
     options:
-      - "Hamma qirra sig'imi cheksiz, manba yo'q"
-      - "Manba -> har ishchi (sig'im 1), ishchi -> vazifa (sig'im 1), vazifa -> oqim (sig'im 1); maksimal oqim = maksimal juftlashtirish"
-      - "Hamma qirra sig'imi 2"
-      - "Manba -> vazifalar, ishchilar -> oqim"
+      - "Manbasiz, hamma qirra sig'imi cheksiz: oqim juftlar sonini beradi"
+      - "Manba -> ishchi -> vazifa -> oqim, hamma qirraning sig'imi 1"
+      - "Manba -> ishchi -> vazifa -> oqim, hamma qirraning sig'imi 2"
+      - "Manba -> vazifa, ishchi -> vazifa, ishchi -> oqim, sig'imlar 1"
     answer: 1
     explain: "Manbadan har ishchiga sig'imi 1 qirra har ishchining ko'pi bilan bitta vazifa olishini, vazifadan oqimga sig'imi 1 qirra esa har vazifaning ko'pi bilan bitta ishchiga berilishini kafolatlaydi. Butun sig'imlarda oqim butun bo'ladi (integral oqim teoremasi), uning 1 li qirralari juftlashtirishni beradi. 63-darsdagi Kuhn algoritmi aynan shu tarmoqda kengaytiruvchi yo'l qidirishga teng."
   - q: "Ochko'z usul: s dan t ga yo'l topamiz, bottleneck bo'yicha oqim yuboramiz, qirralarni kamaytiramiz, teskari qirra yaratmaymiz, yo'l qolmaguncha takrorlaymiz. U nima beradi?"
     options:
-      - "Doim maksimal oqim, chunki har qadam oqimni oshiradi"
-      - "Hech qachon tugamaydi"
-      - "Minimal oqim"
-      - "Ba'zan maksimaldan kichik oqim: erta tanlangan yo'l keyingi yo'llarni to'sib qo'yishi mumkin va uni bekor qilib bo'lmaydi"
+      - "Doim maksimal oqim: har bir qadam oqimni albatta oshiradi"
+      - "Hech qachon tugamaydi: bitta yo'l qayta-qayta topiladi"
+      - "Minimal oqim: har safar eng tor qirra bo'yicha oqim yuboradi"
+      - "Ba'zan maksimaldan kam: tanlovni bekor qilib bo'lmaydi"
     answer: 3
     explain: "Teskari qirra bo'lmasa qaror qaytarilmaydi. Darsdagi misolda ochko'z usul 1 beradi, maksimum 2. Ochko'z oqimda yo'l yo'q bo'lgan holat 'mahalliy maksimum' deyiladi: qo'shimcha kengaytiruvchi yo'l bor, lekin u erta yuborilgan oqimning bir qismini bekor qilishni talab qiladi, ya'ni teskari qirra orqali o'tadi."
 task:

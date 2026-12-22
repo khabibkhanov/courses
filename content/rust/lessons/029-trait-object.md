@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`Vec<Box<dyn Sensor>>` nima uchun `Vec<T>` (generic) o'rniga kerak, agar ro'yxatda `Fuel`, `Temperature` va `Gps` aralash bo'lsa?"
     options:
-      - "`Vec<T>` heap ishlatmaydi"
-      - "`Vec<T>`dagi `T` bitta aniq tip, elementlar bir xil o'lcham va tipda bo'ladi; turli tiplarni bitta ro'yxatda saqlash uchun ularning o'rniga trait object kerak"
-      - "`Vec<T>` trait'larni qo'llamaydi"
-      - "`dyn` tezroq ishlaydi"
+      - "Chunki `Vec<T>` elementlarni stack'da saqlaydi, turli tiplarga esa heap kerak"
+      - "`T` bitta aniq tip bo'ladi; turli tiplar uchun trait object kerak"
+      - "Chunki `Vec<T>`da `T`ga trait bound qo'yib bo'lmaydi, `dyn` esa bunga ruxsat beradi"
+      - "Chunki `dyn` metod chaqiruvi generic'ga qaraganda tezroq ishlaydi"
     answer: 1
     explain: "Generic `T` compile vaqtida bitta tipga aylanadi (monomorphization). Elementlar turli o'lchamda bo'lgani uchun to'g'ridan-to'g'ri saqlab bo'lmaydi: ularni `Box` orqali heap'da, ro'yxatda esa teng o'lchamli fat pointer'lar sifatida saqlaymiz."
   - q: "64 bitli platformada `size_of::<&dyn Sensor>()` va `size_of::<&Fuel>()` qanday?"
     options:
-      - "Ikkalasi ham 8"
-      - "8 va 16"
-      - "16 va 8: `&dyn` fat pointer, manzil va vtable ko'rsatkichi"
-      - "Ikkalasi ham 16"
+      - "Ikkalasi ham 8: har qanday reference bitta manzildan iborat bo'ladi"
+      - "8 va 16: `&Fuel` manzilga qo'shimcha struct o'lchamini ham saqlaydi"
+      - "16 va 8: `&dyn` manzil va vtable ko'rsatkichidan iborat fat pointer"
+      - "Ikkalasi ham 16: trait implement qilgan tipga ref vtable'ni saqlaydi"
     answer: 2
     explain: "`&Fuel` oddiy ko'rsatkich (8 bayt). `&dyn Sensor` ikki so'zdan iborat: ma'lumot manzili va vtable manzili (16 bayt). Slice reference'lari (`&[f64]`) ham manzil va uzunlikdan iborat fat pointer."
   - q: "`trait Sensor { fn read(&self) -> f64; fn duplicate(&self) -> Self; }` va `Box<dyn Sensor>` ishlatilsa nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi; `duplicate` dyn bilan ishlamaydi, faqat ogohlantirish chiqadi"
-      - "E0038: trait dyn compatible emas, chunki `duplicate` qaytarish tipida `Self` bor (vtable orqali qaytish tipi noma'lum)"
-      - "Runtime'da panic"
-      - "E0599: `Box` ichida metod topilmadi"
+      - "Kompilyatsiya bo'ladi: `duplicate` vtable'ga kirmaydi, faqat ogohlantirish chiqadi"
+      - "E0038: `Self` qaytaruvchi `duplicate` sabab trait dyn compatible emas"
+      - "Kompilyatsiya bo'ladi, lekin `duplicate` `dyn` orqali chaqirilsa runtime'da panic beradi"
+      - "E0599: xato faqat `duplicate` chaqirilgan joyda, `Box` ichidan topilmadi deb chiqadi"
     answer: 1
     explain: "Trait object'da konkret tip yashirin, shuning uchun `Self`ni qaytaruvchi metodning qaytish tipi noma'lum. Reference qoidasi: dispatch qilinadigan metodda `Self` faqat receiver tipida bo'lishi mumkin. Tuzatish: `where Self: Sized`."
   - q: "`fn read_twice_with<F: Fn(f64) -> f64>(&self, f: F) -> f64` (generic metod) trait ichida `where Self: Sized` bilan e'lon qilingan. `Box<dyn Sensor>` uchun bu metod haqida nima to'g'ri?"
     options:
-      - "Trait dyn compatible bo'lib qoladi, lekin bu metodni `dyn Sensor` qiymatida chaqirib bo'lmaydi; konkret tipda chaqiriladi"
-      - "Trait baribir dyn compatible emas"
-      - "Metod dyn qiymatda ham ishlaydi, compiler uni vtable'ga qo'shadi"
-      - "Metod butunlay o'chiriladi"
+      - "Trait dyn compatible qoladi, lekin metodni `dyn Sensor`da chaqirib bo'lmaydi"
+      - "Trait baribir dyn compatible emas, chunki unda generic metod e'lon qilingan"
+      - "Metod `dyn Sensor`da ham ishlaydi: compiler har `F` uchun vtable'ga yozuv qo'shadi"
+      - "`Self: Sized` sharti metodni trait'ning barcha konkret implementatsiyalaridan olib tashlaydi"
     answer: 0
     explain: "`where Self: Sized` metodni explicitly non-dispatchable qiladi: vtable'ga kirmaydi, trait dyn compatible'ligicha qoladi. Metodni konkret tip qiymatida (Fuel) chaqirish mumkin."
   - q: "`fn make<'a>(values: &'a [f64]) -> Box<dyn Sensor>` ichida `Box::new(Window { values })` xato berdi: 'returning this value requires that `'a` must outlive `'static`'. Sabab va tuzatish?"
     options:
-      - "`Box<dyn Sensor>` odatda `Box<dyn Sensor + 'static>` degani; ichida reference ushlaydigan obyekt uchun `Box<dyn Sensor + 'a>` yozish kerak"
-      - "Box faqat `'static` ma'lumot bilan ishlaydi, tuzatib bo'lmaydi"
-      - "`values` mutable bo'lishi kerak"
-      - "Funksiya generic bo'lishi kerak: `fn make<T>`"
+      - "Trait object default `'static` bound oladi; `Box<dyn Sensor + 'a>` deb yozish kerak"
+      - "`Box` heap'da faqat `'static` ma'lumot saqlaydi, shuning uchun reference'li struct kirmaydi"
+      - "`values` `&'a mut [f64]` bo'lishi kerak: mutable reference `'static`ga cho'ziladi"
+      - "Funksiya `fn make<T: Sensor>` bo'lishi kerak: generic `'static` talabini o'chiradi"
     answer: 0
     explain: "Reference'ga ko'ra `Box<dyn Trait>` default `'static` bound oladi. `Window<'a>` esa `'a`dan uzoq yasholmaydi. `dyn Sensor + 'a` bound'ni aniq e'lon qiladi (18-dars: lifetime bound)."
   - q: "Rust 1.86 dan beri qaysi imkoniyat barqaror?"
     options:
-      - "`dyn Trait` ichida generic metodlar"
-      - "Associated const'li trait'dan trait object yasash"
-      - "`dyn Sized`"
-      - "`&dyn Alarm`ni (Alarm: Sensor) `&dyn Sensor`ga o'tkazish (trait upcasting)"
+      - "`dyn Trait` orqali generic tip parametrli metodlarni to'g'ridan chaqirish"
+      - "Associated const'li trait'dan `Box<dyn Trait>` ko'rinishida trait object yasash"
+      - "`Sized` supertrait'li trait'dan `dyn` yozib, uni `Box` ichida saqlash"
+      - "`&dyn Alarm`ni (`Alarm: Sensor`) `&dyn Sensor`ga o'tkazish (trait upcasting)"
     answer: 3
     explain: "Rust 1.86.0 (2025-04-03) release notes: trait object'ni supertrait'ga upcasting barqarorlashtirildi. Boshqa uch variant hamon dyn compatibility qoidalariga zid."
 task:

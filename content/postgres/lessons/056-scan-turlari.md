@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Planner Bitmap Heap Scan'ni Index Scan'ga qaraganda qachon afzal ko'radi?"
     options:
-      - "Hech qachon: Index Scan har doim tezroq"
-      - "Faqat indeks bo'lmaganda"
-      - "Indeks bo'yicha ancha ko'p qator topilsa va ular jadvalda tarqoq bo'lsa: bitmap sahifalarni bir marta, fizik tartibda o'qiydi"
-      - "Faqat ORDER BY bo'lganda"
+      - "Hech qachon: Index Scan heap'ga to'g'ridan-to'g'ri borgani uchun tezroq"
+      - "Jadvalda mos indeks bo'lmaganda: bitmap indeks o'rnini vaqtincha bosadi"
+      - "Ko'p qator topilib, ular jadvalda tarqoq bo'lsa: sahifalar tartib bilan o'qiladi"
+      - "So'rovda ORDER BY bo'lsa: bitmap qatorlarni indeks tartibida qaytaradi"
     answer: 2
     explain: "Index Scan har qatorga indeks tartibida, tarqoq joylashganda tasodifiy sahifaga boradi, bir sahifaga qayta-qayta qaytishi mumkin. Bitmap avval hamma joylashuvlarni yig'adi va sahifalarni fizik tartibda bir martadan o'qiydi. Laboratoriyada user_id < 150 uchun bitmap 409.66, Index Scan 1518.54 narxga ega edi."
   - q: "EXPLAIN'da Bitmap Heap Scan ostida 'Recheck Cond: (user_id < 150)' ko'rinadi. Bu nimani bildiradi?"
     options:
-      - "Bitmap sahifa darajasida lossy bo'lishi mumkin, shuning uchun sahifadan o'qilgan qatorlarda shart qayta tekshiriladi"
-      - "Planner rejani qayta tuzmoqda"
-      - "Indeks buzilgan va qayta qurilmoqda"
-      - "Shart ikki marta hisoblanadi, natija ikki barobar"
+      - "Bitmap lossy bo'lishi mumkin: qatorlarda shart qayta tekshiriladi"
+      - "Planner bajarish davomida shartni qayta baholab, rejani yangidan tuzmoqda"
+      - "Indeks buzilgan: PostgreSQL uni so'rov davomida heap orqali qayta qurmoqda"
+      - "Shart indeksda ham, heap'da ham qo'llanib, natija qatorlari ikki marta chiqadi"
     answer: 0
     explain: "Bitmap sahifalar darajasida lossy bo'lishi mumkin (work_mem yetmasa), shuning uchun Bitmap Heap Scan shartni sahifadan o'qilgan qatorlarga qayta qo'llaydi. Planner narxda qayta tekshirishni har doim hisobga oladi. Natijaga ta'siri yo'q, faqat qo'shimcha CPU ishi."
   - q: "SELECT user_id, region FROM visits WHERE user_id < 100 so'rovi indeksi faqat (user_id) bo'lganda Bitmap Heap Scan edi. (user_id) INCLUDE (region) indeksi va VACUUM'dan keyin Index Only Scan chiqdi, Heap Fetches: 0. Nima uchun heap'ga umuman borilmadi?"
     options:
-      - "Indeks qatorlarning to'liq nusxasini saqlaydi"
-      - "Planner natijani keshdan oladi"
-      - "region ustuni NULL bo'lishi mumkin emas"
-      - "So'ralgan ikkala ustun indeksda bor va VACUUM sahifalarni all-visible deb belgiladi, shuning uchun ko'rinuvchanlik heap'ni o'qimasdan visibility map'dan aniqlanadi"
+      - "INCLUDE indeksi qatorlarning to'liq nusxasini saqlab, heap o'rnini bosadi"
+      - "Planner natijani oldingi so'rovdan qolgan keshdan olib, heap'ni o'qimadi"
+      - "region NOT NULL bo'lgani uchun uning qiymatini heap'dan tekshirish shart emas"
+      - "Ikkala ustun indeksda va sahifalar all-visible: ko'rinish VM'dan aniqlanadi"
     answer: 3
     explain: "Index-only scan uchun ikki shart: indeks kerakli hamma ustunni bersin va sahifalarning visibility map biti o'rnatilgan bo'lsin. VACUUM bitlarni o'rnatadi (laboratoriyada relallvisible = relpages). Yangi yoki o'zgargan sahifalar uchun bit yo'q, shuning uchun Heap Fetches ortadi."
   - q: "Jadvalda 300 qator UPDATE qilindi (VACUUM'siz). Shu jadval ustida Index Only Scan Heap Fetches: 334 ko'rsatdi, VACUUM'dan keyin 0 edi. Nima o'zgardi?"
     options:
-      - "Indeks kattalashdi"
-      - "O'zgargan qatorlar sahifalarida all-visible biti tozalandi, shuning uchun ularning ko'rinuvchanligi heap'dan tekshirilmoqda"
-      - "Planner Index Only Scan'ni noto'g'ri tanladi va natija xato"
-      - "UPDATE indeksga yozilmaydi"
+      - "Indeks UPDATE'dan keyin kattalashib, bitta sahifaga sig'may qolgan"
+      - "Yangilangan sahifalarda all-visible biti tozalanib, heap tekshirildi"
+      - "Planner Index Only Scan'ni xato tanlagan va natija noto'g'ri chiqqan"
+      - "UPDATE indeksga yozilmagani uchun yangi qiymatlar heap'dan olingan"
     answer: 1
     explain: "UPDATE yangi qator versiyasini yozadi va sahifaning all-visible bitini tozalaydi. Index Only Scan bunday sahifalar uchun heap'ga tashrif buyurishga majbur (Heap Fetches). VACUUM bitni qayta o'rnatadi. Shuning uchun tez o'zgaradigan jadvalda index-only foydasi kam."
   - q: "created_at ustuni (correlation 1.000) bo'yicha jadvalning yarmini tanlovchi so'rov Index Scan bilan 619.77 narxga ega, Seq Scan esa 746.00. Nega indeks yutdi?"
     options:
-      - "Indeks har doim arzon"
-      - "work_mem yetarli"
-      - "Planner xato qildi: yarim jadval uchun Seq Scan to'g'ri"
-      - "Qiymatlar jismoniy tartibga mos: indeks tartibida o'qilgan qatorlar yonma-yon sahifalarda, narx correlation kvadrati bo'yicha ketma-ket o'qish narxiga yaqinlashadi"
+      - "Indeks skan istalgan selectivity'da Seq Scan'dan arzon baholanadi"
+      - "work_mem yetarli bo'lgani uchun indeks sahifalari xotiraga yig'ilgan"
+      - "Planner xato qildi: jadvalning yarmiga Seq Scan arzonroq chiqishi kerak"
+      - "Qiymatlar diskdagi tartibga mos: sahifalar deyarli ketma-ket o'qiladi"
     answer: 3
     explain: "cost_index narxni eng yaxshi (ketma-ket) va eng yomon (tasodifiy) hollar orasida correlation kvadrati bo'yicha interpolyatsiya qiladi. correlation 1 bo'lsa heap sahifalari ketma-ket o'qiladi. Tarqoq user_id (correlation 0) bo'yicha esa 10% qator uchun ham Index Scan o'rniga bitmap yoki Seq Scan tanlandi."
   - q: "WHERE region = 3 AND user_id < 300 uchun ikkala ustunda alohida indeks bor. Reja nima qiladi?"
     options:
-      - "Ikkala indeksdan Bitmap Index Scan, BitmapAnd bilan kesishtirish, keyin bitta Bitmap Heap Scan"
-      - "Ikkala indeksni bir vaqtda Index Scan qilib, natijalarni JOIN qiladi"
-      - "Ikkinchi indeks ishlatilmaydi, har doim faqat bittasi"
-      - "Seq Scan, chunki bir nechta indeks bo'lsa indeks ishlamaydi"
+      - "Ikkala Bitmap Index Scan, BitmapAnd va bitta Bitmap Heap Scan"
+      - "Ikkala indeks bo'yicha Index Scan qilib, natijalarni JOIN qiladi"
+      - "Indekslarning bittasini ishlatadi: bir jadvalga ikkitasi qo'llanmaydi"
+      - "Seq Scan: alohida indekslarni bitta shart uchun birlashtirib bo'lmaydi"
     answer: 0
     explain: "Bitmap'lar xotirada AND (kesishma) va OR (birlashma) bilan birlashtiriladi, shuning uchun alohida indekslar birlashtiriladi. Laboratoriyada BitmapAnd ikki Bitmap Index Scan'ni birlashtirdi va 300 qator qaytdi. Ko'p ustunli indeks ko'pincha samaraliroq, lekin bitmap moslashuvchan."
   - q: "Bitmap Heap Scan'dan keyin natija ORDER BY user_id bilan tartiblangan bo'lishi kerak. Nima kutiladi?"
     options:
-      - "Tartiblash bepul: bitmap indeks tartibini saqlaydi"
-      - "Rejada Sort tuguni qo'shiladi, chunki bitmap qatorlarni heap'ning fizik tartibida qaytaradi va indeks tartibi yo'qoladi"
-      - "ORDER BY bilan bitmap umuman ishlatilmaydi"
-      - "Index Only Scan avtomatik tanlanadi"
+      - "Saralash bepul: bitmap qatorlarni indeks tartibida saqlab qoladi"
+      - "Sort tuguni qo'shiladi: bitmap qatorlarni heap tartibida qaytaradi"
+      - "ORDER BY bor so'rovda planner bitmap skanni ishlata olmaydi"
+      - "Index Only Scan avtomatik tanlanadi, chunki u ORDER BY'ni qo'llaydi"
     answer: 1
     explain: "Hujjatga ko'ra bitmap ketma-ketligi fizik joylashuv bo'yicha, shuning uchun asl indeks tartibi yo'qoladi va alohida tartiblash kerak. Laboratoriyada user_id < 500 order by user_id rejasida Bitmap Heap Scan ustida Sort bor edi. Indeks tartibiga mos ORDER BY esa Index Scan'ni yoqlaydi."
 task:

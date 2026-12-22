@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Foydalanuvchi ismi `<a href=\"/u?name=${ism}\">` ichiga tushadi. Ism qiymatini qaysi usul bilan kodlash to'g'ri?"
     options:
-      - "HTML-escape yetarli, chunki u atribut ichida"
-      - "Avval URL komponent sifatida kodlash (encodeURIComponent), keyin atribut uchun HTML-escape"
-      - "Faqat encodeURIComponent, atribut kodlash kerak emas"
-      - "Hech narsa: `/u?name=` oldin turgani uchun xavfsiz"
+      - "HTML-escape'ning o'zi yetarli, chunki qiymat atribut ichida"
+      - "Avval `encodeURIComponent`, keyin atribut uchun HTML-escape qilish"
+      - "`encodeURIComponent` yetarli, chunki u `'` belgisini ham kodlaydi"
+      - "Kodlash shart emas: oldidagi `/u?name=` uni xavfsiz qiladi"
     answer: 1
     explain: "Qiymat ikki kontekstga ketma-ket tushadi: avval URL so'rov qismi, keyin HTML atribut. Kodlash ichkaridan tashqariga: avval URL, keyin atribut. encodeURIComponent `\"` ni %22 ga aylantiradi, lekin bu atribut kodlashining o'rnini bosmaydi: ikki kontekst qoidasi alohida va ikkalasi ham bajariladi."
   - q: "Server `<script>var state = ${JSON.stringify(state)};</script>` yozadi. state ichidagi bitta matn `</script><img src=x onerror=alert(1)>`. Nima bo'ladi?"
     options:
-      - "JSON.stringify tirnoqlarni escape qiladi, shuning uchun xavfsiz"
-      - "Brauzer satr ichidagi `</script>` ni e'tiborsiz qoldiradi"
-      - "Faqat eski brauzerlarda ishlaydi"
-      - "HTML parser `</script>` ni uchratib script elementini tugatadi, qolgani oddiy HTML sifatida tahlil qilinadi"
+      - "`JSON.stringify` `<` belgisini ham escape qiladi, matn satr ichida qoladi"
+      - "Brauzer JavaScript satri ichidagi `</script>` ni teg deb hisoblamaydi"
+      - "Sahifada faqat `SyntaxError` chiqadi, `img` elementi esa yaratilmaydi"
+      - "HTML parser `</script>` da skriptni tugatib, qolganini HTML deb o'qiydi"
     answer: 3
     explain: "HTML parser script elementini JavaScript satrlarini tahlil qilmasdan, birinchi `</script` ga qarab tugatadi. JSON to'g'ri bo'lsa ham `<` belgisi qoladi. Tuzatish: `<`ni `\\u003c` ga almashtirish yoki JSON'ni script emas, `type=\"application/json\"` blokiga yoki data-atributga joylash."
   - q: "Ilova profil havolasini `<a href=\"${user.website}\">` qilib chiqaradi va qiymatni HTML-escape qiladi. Hujumchi website sifatida `javascript:alert(1)` kiritdi. Nima bo'ladi?"
     options:
-      - "Havola bosilganda kod ishlaydi: HTML-escape bu belgilarni o'zgartirmaydi"
-      - "HTML-escape `javascript:` ni to'sadi"
-      - "Brauzer javascript: URL'larni hech qachon bajarmaydi"
-      - "Faqat `<script>` bo'lsa xavfli"
+      - "Havola bosilganda kod ishlaydi: HTML-escape bu qiymatni o'zgartirmaydi"
+      - "Hech narsa: HTML-escape `javascript:` dagi `:` belgisini zararsizlantiradi"
+      - "Hech narsa: zamonaviy brauzer `javascript:` URL'ni havoladan bajarmaydi"
+      - "Kod ishlamaydi: buning uchun qiymatda `<script>` tegi bo'lishi shart"
     answer: 0
     explain: "`javascript:alert(1)` da escape qilinadigan belgilar yo'q, shuning uchun u o'zgarmaydi. Xavf kodlashda emas, URL sxemasida: sxema allowlist bilan (http, https, mailto) tekshirilishi kerak."
   - q: "Qaysi joyga ishonchsiz ma'lumotni kodlash bilan ham qo'ymaslik kerak?"
     options:
-      - "Tirnoqli atribut qiymati"
-      - "HTML element matni"
-      - "Tag nomi yoki atribut nomi o'rnida, shuningdek HTML izoh ichida"
-      - "URL so'rov parametri qiymati"
+      - "Tirnoqqa olingan atribut qiymatiga, masalan `title=\"...\"` ichiga"
+      - "HTML element matniga, masalan `<p>` va `</p>` teglari orasiga"
+      - "Tag yoki atribut nomi o'rniga, shuningdek HTML izoh ichiga"
+      - "URL so'rov parametri qiymatiga, masalan `?q=` dan keyin"
     answer: 2
     explain: "Tag nomi, atribut nomi va izoh ichiga ishonchsiz ma'lumot qo'yish uchun xavfsiz kodlash yo'q: ro'yxatdan (allowlist) tanlanadigan qiymat ishlatiladi. Qolgan uch joy mos kodlash bilan xavfsiz."
   - q: "Quyidagi funksiya ma'lumotni `<script>` ichidagi JS satriga qo'yishga mo'ljallangan. Nega `escapeHtml` bu yerda yetarli emas?\n\n```ts\nconst s = `<script>var name = '${escapeHtml(x)}';</script>`;\n```"
     options:
-      - "escapeHtml tirnoqni kodlamaydi"
-      - "Script ichida HTML entity'lar dekodlanmaydi: `&#39;` literal matn bo'lib qoladi va ma'lumot buziladi, JS kontekstining o'z qoidasi (`\\x27`, `\\u003c`) kerak"
-      - "escapeHtml faqat 5 belgini almashtiradi"
-      - "Script ichida kodlash umuman kerak emas"
+      - "`escapeHtml` tirnoqlarni kodlamaydi, shuning uchun `'` belgisi satrni yopib qo'ya oladi"
+      - "Script ichida entity'lar dekodlanmaydi: JS kontekstining o'z kodlash qoidasi kerak"
+      - "`escapeHtml` atigi 5 belgini almashtiradi, qolgan harflarni ham entity qilsa yetarli bo'lardi"
+      - "Script ichida kodlash kerak emas: tirnoq orasidagi qiymat baribir satr bo'lib qoladi"
     answer: 1
-    explain: "script elementi ichi HTML entity'larni dekodlamaydi, shuning uchun HTML kodlash noto'g'ri natija beradi (ma'lumot buziladi) va xavfni ham to'liq yopmaydi. Har kontekst o'z kodlash qoidasini talab qiladi."
+    explain: "script elementi ichi HTML entity'larni dekodlamaydi: `&#39;` literal matn bo'lib qoladi va ma'lumot buziladi, xavf ham to'liq yopilmaydi. Har kontekst o'z kodlash qoidasini talab qiladi (JS satrida `\\x27`, `\\u003c`)."
   - q: "`safeHref` funksiyasi `url.trim().toLowerCase().startsWith('javascript:')` ni rad etadi. Qaysi kiritish uni aylanib o'tadi?"
     options:
-      - "`JAVASCRIPT:alert(1)`"
-      - "`  javascript:alert(1)` (oldida bo'shliq)"
-      - "`java\\tscript:alert(1)` (ichida tab belgisi)"
-      - "`https://example.com`"
+      - "`JAVASCRIPT:alert(1)` (sxema katta harflar bilan yozilgan)"
+      - "`  javascript:alert(1)` (sxema oldida ikkita bo'shliq)"
+      - "`java\\tscript:alert(1)` (so'z ichida tab belgisi bor)"
+      - "`https://example.com/?q=javascript:alert(1)` (so'rovda)"
     answer: 2
     explain: "URL parser kiritishdan tab va yangi qator belgilarini olib tashlaydi, shuning uchun brauzer uni javascript: deb tahlil qiladi, matn bo'yicha tekshiruv esa ko'rmaydi. Ishonchli yo'l: kiritishni URL parser bilan tahlil qilib, hosil bo'lgan protocol'ni allowlist bilan solishtirish. Katta harf toLowerCase bilan, bosh bo'shliq trim bilan ushlanadi, lekin ichki tab emas."
 task:

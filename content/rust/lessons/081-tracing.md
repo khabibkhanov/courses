@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`tracing`da event va span farqi nima?"
     options:
-      - "Event faqat xatolar uchun, span esa oddiy xabarlar uchun"
-      - "Event faqat `println!` ning boshqa nomi, span esa alohida thread"
-      - "Event - bir lahzadagi voqea (log qatori); span - vaqt oralig'i: unga kirilganda va chiqilganda, uning ichida chiqqan hamma event shu span'ning maydonlarini (kontekstini) oladi"
-      - "Event async kodda ishlaydi, span esa faqat sinxron kodda"
+      - "Event xato va ogohlantirishlar uchun, span esa oddiy `info` xabarlari uchun"
+      - "Event `println!` ning tuzilgan shakli, span esa har bir so'rov uchun alohida ochiladigan thread"
+      - "Event bir lahzalik voqea, span esa ichidagi event'larga kontekst beruvchi vaqt oralig'i"
+      - "Event async kodda ishlatiladi, span esa faqat sinxron kodda, chunki u `.await` ga chidamaydi"
     answer: 2
     explain: "Event nuqtaviy: `info!(...)` bir qator beradi. Span esa vaqt davomiyligi va kontekst: `assign{order_id=7}` ichida chiqqan har event o'sha maydonlar bilan chop etiladi. Shu tufayli bir vaqtda ishlayotgan ko'p so'rov loglarini request_id bo'yicha ajratib olish mumkin."
   - q: "Server `RUST_LOG=warn` bilan ishga tushirildi. `get_order{id=999}` ichidagi `warn!` qatorida `request{...}` va `get_order{...}` maydonlari chiqmadi, `info`da chiqardi. Sabab nima?"
     options:
-      - "Span'lar ham o'z darajasiga ega (`#[instrument]` va `info_span!` standart `INFO`), `EnvFilter` `warn` da INFO span'larni o'chiradi, shuning uchun ularning maydonlari kontekstga kirmaydi"
-      - "`warn!` makrosi span ichida ishlamaydi"
-      - "`RUST_LOG=warn` JSON formatni yoqadi"
-      - "Maydonlar faqat `Debug` chiqarishda yo'qoladi"
+      - "INFO darajali span'lar `warn` filtrida o'chadi, maydonlari ham kontekstga kirmaydi"
+      - "`warn!` makrosi event'ni joriy span'dan tashqarida, ya'ni ota-kontekstsiz yozadi"
+      - "`RUST_LOG=warn` ixcham formatni yoqadi, u span maydonlarini qatorga chiqarmaydi"
+      - "Span maydonlari faqat `info!` event'lariga biriktiriladi, `warn!` va `error!` ga emas"
     answer: 0
-    explain: "Filtr span'larga ham qo'llanadi. O'chirilgan span hech qachon yaratilmaydi, uning maydonlari qatorda ko'rinmaydi. Kontekst kerak bo'lsa, span darajasini ham filtr o'tkazadigan qiling (masalan, `info` va `tower_http=debug`) yoki muhim span'ni yuqoriroq daraja bilan oching."
+    explain: "Filtr span'larga ham qo'llanadi: `#[instrument]` va `info_span!` standart `INFO` darajada. O'chirilgan span yaratilmaydi, uning maydonlari qatorda ko'rinmaydi. Kontekst kerak bo'lsa, span darajasini ham filtr o'tkazadigan qiling (masalan, `info` va `tower_http=debug`) yoki muhim span'ni yuqoriroq daraja bilan oching."
   - q: "`async fn` ichida `let _g = span.enter();` yozildi va keyin `.await` bor. `tokio::join!` bilan ikkita shunday future bir thread'da navbatma-navbat ishladi. Nima kuzatiladi?"
     options:
-      - "Kompilyatsiya xatosi"
-      - "Hamma narsa to'g'ri: har future o'z span'ida"
-      - "Runtime panic"
-      - "Event'lar noto'g'ri span'ga tushadi: `Entered` guard await orqali ham thread'da 'joriy span' bo'lib qoladi, ikkinchi future uning ichida yana ochiladi (`task{a}:task{b}`). Yechim: `.instrument(span)` yoki `in_scope`"
+      - "Kompilyatsiya xatosi: `Entered` guard'ni `.await` orqali ushlab turib bo'lmaydi"
+      - "Hammasi to'g'ri: executor har poll'da future'ning o'z span'ini o'zi tiklab beradi"
+      - "Runtime panic: ikkinchi `enter()` birinchi guard hali drop bo'lmaganini aniqlaydi"
+      - "Event'lar aralashadi: guard `.await` paytida ham span'ni thread'da joriy saqlaydi"
     answer: 3
-    explain: "`enter()` span'ni thread'ning joriy span'i qiladi va guard drop bo'lguncha shunday qoladi, future to'xtab turganida ham. `Entered` `Send` ham bo'la oladi, shuning uchun kompilyator ham jim. `Instrument::instrument(span)` span'ni future'ga biriktiradi: u har `poll` da kiriladi va chiqiladi."
+    explain: "`enter()` span'ni thread'ning joriy span'i qiladi va guard drop bo'lguncha shunday qoladi, future to'xtab turganida ham, shuning uchun ikkinchi future uning ichida ochiladi (`task{a}:task{b}`). `Entered` `Send` ham bo'la oladi, shuning uchun kompilyator ham jim. Yechim: `.instrument(span)` yoki `in_scope`. `Instrument::instrument(span)` span'ni future'ga biriktiradi: u har `poll` da kiriladi va chiqiladi."
   - q: "`#[instrument]` bilan belgilangan funksiya `password: &str` oladi. Standart xatti-harakat va to'g'ri chora qaysi?"
     options:
-      - "Argumentlar hech qachon yozilmaydi; hech narsa qilish shart emas"
-      - "Hamma argument span maydoni sifatida `Debug` bilan yoziladi, parol logga tushadi; `skip(password)` yoki `skip_all` va kerakli maydonlarni `fields(...)` bilan qo'lda berish kerak"
-      - "Faqat `String` argumentlar yoziladi"
-      - "Parol avtomatik `***` bilan almashtiriladi"
+      - "Argumentlar standart holatda yozilmaydi, ularni `fields(...)` bilan qo'shish kerak"
+      - "Parol ham `Debug` bilan span maydoniga yoziladi; `skip(password)` yoki `skip_all` kerak"
+      - "Faqat `Copy` tipli argumentlar yoziladi, `&str` parol esa logga tushmay qoladi"
+      - "`password` nomli argument avtomatik `***` bilan yashiriladi, qo'shimcha chora shart emas"
     answer: 1
-    explain: "Standart bo'yicha har argument Debug bilan maydon bo'ladi (demoda butun `Order` struct chiqdi). Maxfiy yoki katta qiymatlarni `skip` qiling. `skip_all` va aniq `fields(order_id = order.id)` eng xavfsiz yo'l: yangi argument qo'shilsa logga o'zi tushmaydi."
+    explain: "Standart bo'yicha har argument Debug bilan maydon bo'ladi (demoda butun `Order` struct chiqdi), parol ham logga tushadi. Maxfiy yoki katta qiymatlarni `skip` qiling. `skip_all` va aniq `fields(order_id = order.id)` eng xavfsiz yo'l: yangi argument qo'shilsa logga o'zi tushmaydi."
   - q: "`tokio::spawn(async { info!(\"...\") })` so'rov span'i ichida chaqirildi, lekin span'dan chiqilgandan keyin task ishladi. Logda so'rov maydonlari yo'q. Qanday tuzatiladi?"
     options:
-      - "`tokio::spawn` o'rniga `std::thread::spawn` ishlatish"
-      - "`RUST_LOG=trace` qilish"
-      - "Task'ga span'ni biriktirish: `tokio::spawn(fut.instrument(span.clone()))` yoki `Span::current()` bilan; span'lar spawn'dan avtomatik o'tmaydi"
-      - "Span'ni global `static` ga saqlash"
+      - "`std::thread::spawn` ga o'tish: yangi thread joriy span'ni meros oladi"
+      - "`RUST_LOG=trace` qilish: shunda span maydonlari ham qatorlarda chiqadi"
+      - "Task future'iga span biriktirish: `fut.instrument(Span::current())`"
+      - "`async` blok boshida `let _g = Span::current().enter();` deb joriy span'ga kirish"
     answer: 2
-    explain: "Joriy span thread-local holat. Yangi task boshqa vaqtda yoki boshqa thread'da ishlaydi va uni avtomatik olmaydi. `Span` `Clone`, `Send` va arzon, shuning uchun `instrument(span.clone())` standart usul. Demoda `kontekstsiz` qatorida `request{id=1}` yo'q, `kontekst bilan` qatorida bor."
+    explain: "Joriy span thread-local holat. Yangi task boshqa vaqtda yoki boshqa thread'da ishlaydi va uni avtomatik olmaydi: span'lar spawn'dan o'tmaydi. `Span` `Clone`, `Send` va arzon, shuning uchun `instrument(span.clone())` standart usul. `async` blok ichida olingan `Span::current()` kech bo'ladi. Demoda `kontekstsiz` qatorida `request{id=1}` yo'q, `kontekst bilan` qatorida bor."
   - q: "`EnvFilter::new(\"info,db=debug\")` nimani anglatadi?"
     options:
-      - "Umumiy daraja `info`, lekin target'i `db` bo'lgan event va span'lar uchun `debug` ham o'tadi"
-      - "Faqat `db` target'i `info`, qolgani `debug`"
-      - "`info` va `debug` darajalarini birga o'chiradi"
-      - "Ikkita alohida fayl yozadi"
+      - "Umumiy daraja `info`, `db` target'i uchun esa `debug` darajasi ham o'tadi"
+      - "`db` target'i `info` darajada, qolgan barcha target'lar `debug` da"
+      - "`info` darajasi konsolga, `debug` darajasi `db` nomli faylga yoziladi"
+      - "`info` va `debug` o'tadi, lekin faqat `db` target'idan, boshqalari yo'q"
     answer: 0
     explain: "Direktivalar vergul bilan ajratiladi. `target=daraja` shakli shu target (va uning `::` bilan ichki modullari) uchun darajani o'zgartiradi, yolg'iz daraja esa qolganlari uchun standart. Ko'pincha `RUST_LOG` env o'zgaruvchisi shu sintaksisni oladi, kodni qayta kompilyatsiya qilmasdan."
 task:

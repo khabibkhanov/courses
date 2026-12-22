@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Production'da 80 million qatorli jadvalga oddiy CREATE INDEX (CONCURRENTLY'siz) boshlandi. 40 daqiqa davomida jadval bilan nima bo'ladi?"
     options:
-      - "Hamma so'rovlar, o'qish ham yozish ham, bloklanadi"
-      - "SELECT'lar ishlaydi, lekin INSERT, UPDATE va DELETE indeks qurilishi tugaguncha kutadi"
-      - "Hech narsa bloklanmaydi: indeks fonda quriladi"
-      - "Faqat shu jadvaldagi UPDATE'lar bloklanadi, INSERT va DELETE o'tadi"
+      - "Hamma so'rovlar, o'qish ham yozish ham, indeks tayyor bo'lguncha kutadi"
+      - "SELECT'lar ishlaydi, INSERT, UPDATE va DELETE esa tugaguncha kutib turadi"
+      - "Hech narsa bloklanmaydi: indeks fonda quriladi, yozuvlar davom etadi"
+      - "UPDATE'lar kutadi, INSERT va DELETE esa eski qatorlarga tegmay o'tadi"
     answer: 1
     explain: "Oddiy CREATE INDEX jadvalga SHARE lock oladi (laboratoriyada pg_locks'da ShareLock ko'rindi). SHARE lock ROW EXCLUSIVE bilan to'qnashadi, ya'ni har qanday INSERT, UPDATE va DELETE kutadi. Lekin SELECT oladigan ACCESS SHARE bilan to'qnashmaydi: o'qish davom etadi. Ya'ni yozuv bloklanadi, o'qish yo'q."
   - q: "CREATE INDEX CONCURRENTLY orders_idx ON orders (customer_id) oddiy BEGIN ... COMMIT bloki ichida yuborildi. Natija?"
     options:
-      - "Indeks yaratiladi, lekin COMMIT'gacha ko'rinmaydi"
-      - "Tranzaksiya avtomatik tugatiladi va indeks alohida yaratiladi"
-      - "Buyruq CONCURRENTLY'ni e'tiborsiz qoldirib oddiy indeks yaratadi"
-      - "Xato: CREATE INDEX CONCURRENTLY tranzaksiya bloki ichida ishlamaydi"
+      - "Indeks yaratiladi, lekin COMMIT'gacha boshqa sessiyalarga ko'rinmaydi"
+      - "Tranzaksiya avtomatik commit qilinib, indeks undan alohida yaratiladi"
+      - "CONCURRENTLY e'tiborsiz qoldirilib, oddiy indeks yaratib yuboriladi"
+      - "Xato: bu buyruq tranzaksiya bloki ichida bajarilishi mumkin emas"
     answer: 3
     explain: "CONCURRENTLY bir nechta tranzaksiyadan iborat (katalog yozuvi, ikki skanerlash, kutishlar), shuning uchun u tranzaksiya bloki ichida bajarilmaydi va PostgreSQL xato beradi (laboratoriyada ham shu xato chiqdi). Bu migratsiya vositalari uchun muhim: ularni tranzaksiyasiz rejimda ishga tushirish kerak. Oddiy CREATE INDEX esa bloki ichida mumkin."
   - q: "CREATE UNIQUE INDEX CONCURRENTLY users_email_uq xato bilan tugadi (could not create unique index ... is duplicated). Keyin pg_index'da users_email_uq: indisvalid = f, indisready = f. Indeks haqida nima to'g'ri?"
     options:
-      - "Planner uni so'rovlarda ishlatmaydi (Seq Scan), uni DROP INDEX qilib dublikatlarni tuzatgach qayta yaratish kerak; INVALID indeks qolgan bo'lsa ham tekshiriladigan/yangilanadigan holatda bo'lishi mumkin"
-      - "Indeks yo'q bo'lib ketgan, katalogdagi yozuv eskirgan"
-      - "Indeks ishlatiladi, chunki dublikatlar bo'lmagan qatorlar uchun u to'g'ri"
-      - "Indeksni ALTER INDEX ... VALIDATE bilan tasdiqlash kerak"
+      - "Planner uni ishlatmaydi: DROP qilib, dublikatlarni tuzatib qayta yaratish kerak"
+      - "Indeks aslida yaratilmagan, pg_index'da eskirgan yozuv qolgan va zarari yo'q"
+      - "Planner uni dublikatsiz qatorlar uchun ishlataveradi, qolganlari heap'dan olinadi"
+      - "Dublikatlarni tuzatib, ALTER INDEX ... VALIDATE bilan tasdiqlash kifoya qiladi"
     answer: 0
-    explain: "Xato bo'lsa CONCURRENTLY o'zi tozalay olmaydi: katalogda INVALID indeks qoladi. Planner uni ishlatmaydi (laboratoriyada Seq Scan chiqdi), chunki u to'liq bo'lmasligi mumkin. Hujjat tavsiyasi: DROP INDEX va qayta urinish yoki REINDEX INDEX CONCURRENTLY. Bunday indeks yangilanish narxini baribir oshirishi mumkin, shuning uchun uni qoldirmang. ALTER INDEX ... VALIDATE degan buyruq yo'q."
+    explain: "Xato bo'lsa CONCURRENTLY o'zi tozalay olmaydi: katalogda INVALID indeks qoladi. Planner uni ishlatmaydi (laboratoriyada Seq Scan chiqdi), chunki u to'liq bo'lmasligi mumkin. Hujjat tavsiyasi: DROP INDEX va qayta urinish yoki REINDEX INDEX CONCURRENTLY. Xato keyingi fazada chiqib, indeks indisready = t holatida qolgan bo'lsa, u har INSERT va UPDATE'da yangilanib, narx ham qo'shadi, shuning uchun INVALID indeksni qoldirmang. ALTER INDEX ... VALIDATE degan buyruq yo'q."
   - q: "CREATE INDEX CONCURRENTLY soatlab 'waiting for writers before build' fazasida turibdi. Sabab nima bo'lishi mumkin va qayerdan ko'riladi?"
     options:
-      - "Disk to'lgan; df bilan ko'riladi"
-      - "Indeks juda katta; pg_stat_progress_create_index.blocks_done o'smayapti"
-      - "Jadvalni yozgan, hali tugamagan eski tranzaksiya bor (masalan idle in transaction): pg_stat_progress_create_index'dagi current_locker_pid shu tranzaksiya pid'ini ko'rsatadi"
-      - "autovacuum jadvalni qulflagan"
+      - "Disk to'lib, qurilish to'xtab qolgan: df va server logidagi xatodan ko'riladi"
+      - "Indeks juda katta: pg_stat_progress_create_index'da blocks_done sekin o'smoqda"
+      - "Jadvalga yozgan eski tranzaksiya tugamagan: current_locker_pid uni ko'rsatadi"
+      - "autovacuum jadvalni qulflab turibdi: pg_stat_progress_vacuum'dan ko'riladi"
     answer: 2
     explain: "CONCURRENTLY har skanerlashdan oldin jadvalni yozishi mumkin bo'lgan mavjud tranzaksiyalar tugashini kutadi. Bu faza lockers_total, lockers_done va current_locker_pid ustunlarini to'ldiradi: shu pid'ni pg_stat_activity'dan toping. Odatda sabab uzoq yoki idle in transaction holatida qolgan tranzaksiya (28-darsda). Disk to'lishi bu faza emas, blocks_done esa 'building index' fazasiga tegishli."
   - q: "t jadvalidan qatorlarning 90 foizi tasodifiy joylardan o'chirildi, VACUUM bajarildi, indeks fayli esa 2,2 MB bo'lib qoldi. Nega VACUUM uni qisqartirmadi va REINDEX nima qiladi?"
     options:
-      - "VACUUM indekslarni umuman tozalamaydi"
-      - "VACUUM indeksdan o'lik tuple'larni olib tashlaydi, lekin har barg sahifada tirik yozuvlar qolgani uchun sahifalar bo'sh emas va fayl qisqarmaydi; REINDEX tirik yozuvlardan indeksni yangidan quradi"
-      - "Indeks avtomatik qisqaradi, lekin bir necha daqiqadan keyin"
-      - "REINDEX faqat korrupsiyani tuzatadi, hajmga ta'sir qilmaydi"
+      - "VACUUM indekslarga tegmaydi: o'lik yozuvlarni REINDEX birinchi bo'lib o'chiradi"
+      - "Yarim bo'sh sahifalar birlashtirilmaydi, REINDEX esa indeksni yangidan quradi"
+      - "Indeks avtomatik qisqaradi, lekin autovacuum keyingi safar o'tgandan so'ng"
+      - "REINDEX korrupsiyani tuzatadi, hajm esa VACUUM FREEZE bilangina qisqaradi"
     answer: 1
     explain: "VACUUM indeks tuple'larini o'chiradi (30-darsda), lekin yarim bo'sh sahifalarni birlashtirmaydi; faqat to'liq bo'shagan sahifalar qayta ishlatiladi va fayl odatda operatsion tizimga qaytmaydi. Laboratoriyada indeks 2260992 baytligicha qoldi, REINDEX'dan keyin 245760 bayt. Hujjat bloat bo'lgan indeks uchun REINDEX'ni tavsiya qiladi."
   - q: "REINDEX INDEX CONCURRENTLY orders_idx jarayoni uzilib, katalogda orders_idx_ccnew nomli INVALID indeks qoldi. Nima qilish kerak?"
     options:
-      - "Eski orders_idx'ni o'chirish kerak, ccnew esa qoladi"
-      - "ccnew'ni orders_idx deb qayta nomlash kerak"
-      - "Hech narsa qilmaslik kerak, PostgreSQL uni o'zi o'chiradi"
-      - "orders_idx_ccnew ni DROP INDEX qilib, REINDEX CONCURRENTLY ni qayta urinish kerak: u rebuild vaqtidagi vaqtinchalik nusxa"
+      - "Eski orders_idx'ni o'chirish, to'liqroq bo'lgan ccnew nusxasini qoldirish"
+      - "ccnew'ni ALTER INDEX bilan orders_idx deb qayta nomlab, ishga tushirish"
+      - "Hech narsa qilmaslik: keyingi autovacuum ccnew indeksini o'zi o'chiradi"
+      - "ccnew'ni DROP INDEX qilib, REINDEX CONCURRENTLY'ni qayta urinib ko'rish"
     answer: 3
     explain: "REINDEX CONCURRENTLY yangi vaqtinchalik indeksni _ccnew qo'shimchasi bilan yaratadi, so'ng nomlarni almashtiradi. _ccnew qolgan bo'lsa, u to'liq emas: DROP INDEX qilib qayta urinish tavsiya etiladi. _ccold esa aksincha, asl indeks (almashtirishdan keyin o'chirib bo'lmagan), rebuild muvaffaqiyatli: uni shunchaki o'chiriladi."
   - q: "events ustida partitsiyalangan jadval, katta partitsiyalar. Production'da indeksni yozuvlarni bloklamasdan qanday qo'shish mumkin?"
     options:
-      - "Har partitsiyada CREATE INDEX CONCURRENTLY, so'ng parent'da oddiy CREATE INDEX: u mavjud indekslarni biriktiradi (metadata operatsiyasi)"
-      - "Partitsiyalangan jadvalga CREATE INDEX CONCURRENTLY ... ON parent"
-      - "REINDEX DATABASE"
-      - "Bu mumkin emas: partitsiyalangan jadvalga indeks qo'shish uchun doim ACCESS EXCLUSIVE kerak"
+      - "Har partitsiyada CONCURRENTLY, so'ng parent'da oddiy CREATE INDEX bilan biriktirish"
+      - "Parent jadvalda CREATE INDEX CONCURRENTLY: u partitsiyalarni navbat bilan quradi"
+      - "Parent'ga oddiy CREATE INDEX berish: partitsiyalarda u yozuvlarni bloklamaydi"
+      - "Bu mumkin emas: partitsiyalangan jadvalga indeks ACCESS EXCLUSIVE bilan quriladi"
     answer: 0
     explain: "Hujjatga ko'ra partitsiyalangan jadvalda CONCURRENTLY hozircha qo'llanmaydi. Yo'l: har partitsiyada alohida CONCURRENTLY, keyin parent'da oddiy CREATE INDEX: u mos indekslarni topib biriktiradi va faqat metadata operatsiyasi bo'ladi, shuning uchun yozuv bloklanishi juda qisqa."
 task:

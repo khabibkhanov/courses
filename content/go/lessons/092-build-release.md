@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Macdan Linux serveri uchun Go binary kerak. Eng to'g'ri buyruq?"
     options:
-      - "`GOOS=linux GOARCH=amd64 go build -o ingest .`: Go o'zi cross-compile qiladi, qo'shimcha toolchain kerak emas (cgo ishlatilmasa)"
-      - "Linux virtual mashinada qayta build qilish, boshqa yo'li yo'q"
-      - "`go build --target=linux`"
-      - "Binary Mac'da qurilgan bo'lsa Linux'da ham ishlaydi, alohida ish kerak emas"
+      - "`GOOS=linux GOARCH=amd64 go build -o ingest .`"
+      - "`go build -o ingest .` natijasini Mac'dan Linux VM'ga ko'chirish"
+      - "`go build --target=linux/amd64 -o ingest .`"
+      - "`CGO_ENABLED=0 go build -o ingest .` (Mac muhitida)"
     answer: 0
     explain: "Go kompilyatori target OS/arch ni muhit o'zgaruvchilaridan oladi. Sinab ko'rdik: linux/arm64, windows/amd64 va darwin/arm64 uchun binary'lar bitta mashinada qurildi (file buyrug'i ELF, PE32+ va Mach-O ko'rsatdi). Cgo ishlatilsa, target uchun C kompilyator kerak bo'ladi."
   - q: "Servis `net/http` ishlatadi. `CGO_ENABLED=1` bilan qurilgan binary `FROM scratch` image'ida ishga tushmadi. Sabab?"
     options:
-      - "scratch image Go binary'larni qo'llamaydi"
-      - "Binary juda katta"
-      - "net/http faqat Alpine bilan ishlaydi"
-      - "Cgo yoqilgan binary libc ga dinamik bog'langan (tekshirdik: ldd libc.so.6 ko'rsatdi), scratch'da libc yo'q; CGO_ENABLED=0 statik binary beradi"
+      - "`scratch` image Go runtime'ini o'z ichiga olmagani uchun binary ishlamaydi"
+      - "Cgo tufayli binary katta bo'lib, `scratch` hajm limitiga sig'may qoladi"
+      - "`net/http` TLS uchun `openssl` buyrug'ini chaqiradi, `scratch`'da u yo'q"
+      - "Binary libc'ga dinamik bog'langan, `scratch`'da esa libc yo'q"
     answer: 3
     explain: "Standart net paketi cgo yoqilganda tizim resolver'i uchun libc'dan foydalanishi mumkin, shuning uchun binary dinamik bo'ladi. CGO_ENABLED=0 sof Go realizatsiyasini tanlaydi va statik binary beradi. Cgo kerak bo'lgan kutubxona bo'lsa, libc mavjud base image (masalan distroless/base) tanlanadi."
   - q: "`-ldflags \"-X main.version=1.4.0\"` ishlashi uchun `version` qanday e'lon qilingan bo'lishi kerak?"
     options:
-      - "`const version = \"dev\"`"
-      - "`var version = \"dev\"`: paket darajasidagi string o'zgaruvchi (const bo'lmaydi)"
-      - "`func version() string`"
-      - "Har qanday tipdagi o'zgaruvchi"
+      - "`const version = \"dev\"`: paket darajasidagi konstanta"
+      - "`var version = \"dev\"`: paket darajasidagi o'zgaruvchi"
+      - "`func version() string`: paket darajasidagi funksiya"
+      - "`version := \"dev\"`: `main` funksiyasi ichidagi lokal o'zgaruvchi"
     answer: 1
     explain: "Linker -X bayrog'i paket darajasidagi string o'zgaruvchining boshlang'ich qiymatini almashtiradi. Konstanta kompilyatsiya vaqtida tarqatib yuboriladi, shuning uchun uni linker o'zgartira olmaydi. Starter dasturida shu sababli const o'rniga var ishlatildi."
   - q: "Bir xil manba kodidan ikkita turli katalogda `go build` qildik. Natija binary'lari xeshi qachon bir xil bo'ldi (bizning tajribada)?"
     options:
-      - "Hech qachon, build har safar vaqt belgisini qo'shadi"
-      - "Faqat `-s -w` ishlatilganda"
-      - "`-trimpath` bilan: fayl yo'llari binary'ga yozilmagani uchun katalog nomi farq qilmadi; usiz xeshlar farq qildi"
-      - "Faqat cgo yoqilganda"
+      - "Hech qachon: `go build` har safar joriy vaqtni yozadi"
+      - "`-ldflags \"-s -w\"` bilan: debug ma'lumoti olinsa, yo'llar ketadi"
+      - "`-trimpath` bilan: katalog yo'llari binary'ga umuman yozilmaydi"
+      - "`CGO_ENABLED=1` bilan: C linker yo'llarni bir xillashtiradi"
     answer: 2
     explain: "-trimpath binary'dagi absolyut fayl tizimi yo'llarini olib tashlaydi. Tajribamizda -trimpath bilan ikki katalogdagi xesh bir xil, usiz farqli chiqdi. Bu takrorlanuvchan build'ning bir sharti: toolchain versiyasi, muhit va manba ham bir xil bo'lishi kerak."
   - q: "`//go:embed web` bilan katalog embed qilindi. Ichida `web/.env.example` va `web/_draft.html` bor. Ular embed.FS ga tushadimi?"
     options:
-      - "Yo'q, '.' yoki '_' bilan boshlanuvchi fayllar katalog embed qilinganda chiqarib tashlanadi; `all:web` prefiksi ularni qo'shadi"
-      - "Ha, hamma fayl tushadi"
-      - "Faqat .html fayllar tushadi"
-      - "Kompilyatsiya xato beradi"
+      - "Yo'q, `.` va `_` bilan boshlanuvchi fayllar chiqarib tashlanadi"
+      - "Ha, `//go:embed web` katalog ichidagi barcha fayllarni oladi"
+      - "`.env.example` tashlanadi, `_draft.html` esa .html bo'lgani uchun tushadi"
+      - "Kompilyatsiya xato beradi: bunday nomli fayllarni embed qilib bo'lmaydi"
     answer: 0
     explain: "embed hujjati: katalog embed qilinganda '.' yoki '_' bilan boshlanadigan fayllar chiqarib tashlanadi; `all:` prefiksi bu qoidani o'zgartiradi. Nomi bilan aniq ko'rsatilgan fayl esa baribir qo'shiladi. Bu xususiyat tasodifan maxfiy faylni binary'ga qo'shib yuborishdan ham saqlaydi."
   - q: "Docker build ichida `.git` katalogi kontekstga kirmaydi. Binary'da commit hash'ni qanday saqlaysiz?"
     options:
-      - "Go o'zi avtomatik topadi"
-      - "runtime.Version() commit'ni qaytaradi"
-      - "Commit hash'ni kodga qo'lda yozing"
-      - "Build argumenti orqali commit'ni uzating va `-ldflags \"-X main.commit=...\"` bilan o'rnating (VCS stamping .git bo'lmaganda ishlamaydi)"
+      - "Go commit'ni `.git` siz ham manba fayllardan aniqlab yozadi"
+      - "`runtime.Version()` chaqirib, binary qurilgan commit'ni olish"
+      - "Har release oldidan hash'ni koddagi `const` ga qo'lda yozish"
+      - "Build arg bilan uzatib, `-ldflags \"-X main.commit=...\"` qo'yish"
     answer: 3
     explain: "VCS ma'lumoti faqat build vaqtida repo mavjud bo'lsa binary'ga yoziladi (go build -buildvcs hujjati). Docker kontekstida .git bo'lmasa, ARG va -ldflags -X ishonchli. runtime.Version() Go toolchain versiyasini beradi, sizning commit'ingizni emas."
 task:

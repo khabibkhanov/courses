@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "[1, 30, 4, 21, 100000].sort() (comparator'siz) nimani qaytaradi?"
     options:
-      - "[1, 4, 21, 30, 100000]"
-      - "[100000, 30, 21, 4, 1]"
-      - "[1, 4, 30, 21, 100000]"
-      - "[1, 100000, 21, 30, 4]: sonlar satrga aylantirilib, UTF-16 kod birliklari tartibida solishtiriladi"
+      - "[1, 4, 21, 30, 100000], chunki sort sonlarni o'sish bo'yicha joylaydi"
+      - "[100000, 30, 21, 4, 1], chunki satrlar uzunligi bo'yicha kamayib boradi"
+      - "[1, 4, 30, 21, 100000], chunki satrlar avval uzunligi bo'yicha solishtiriladi"
+      - "[1, 100000, 21, 30, 4], chunki sonlar satrga aylantirilib solishtiriladi"
     answer: 3
     explain: "Standart saralash elementlarni satrga aylantiradi: '1', '30', '4', '21', '100000'. Satrlar belgima-belgi solishtiriladi: '1' va '100000' birinchi belgisi '1' (hammadan kichik), keyin '21' ('2'), '30' ('3'), '4' ('4'). Qisqa '1' o'zining davomi '100000' dan oldin keladi. Sonli tartib uchun (a, b) => a - b kerak."
   - q: "arr.sort((a, b) => a > b) nega xato (qaytarilgan qiymat true/false)?"
     options:
-      - "Comparator hech qachon manfiy qiymat qaytarmaydi: a > b true bo'lsa 1, aks holda 0. a < b holati 'teng' bilan aralashadi va anti-simmetriya buziladi, natija ishonchsiz"
-      - "Chunki sort boolean qaytaruvchi funksiyani qabul qilmaydi va xato tashlaydi"
-      - "Chunki > operatori satrlar bilan ishlamaydi"
-      - "Hech xato yo'q: natija har doim to'g'ri saralanadi"
+      - "a < b holatida ham 0 qaytadi: 'kichik' va 'teng' aralashib, natija ishonchsiz bo'ladi"
+      - "sort boolean qaytaradigan comparator'ni qabul qilmaydi va darhol TypeError tashlaydi"
+      - "> operatori satrlarni solishtira olmaydi, shuning uchun satrli massivda false qaytadi"
+      - "Xato yo'q: true 1 ga, false 0 ga aylanadi, shu ikki qiymat saralashga yetarli"
     answer: 0
     explain: "compareFn manfiy, nol yoki musbat son qaytarishi kerak. true 1 ga, false 0 ga aylanadi: 'a oldin' ('manfiy') holati umuman yo'q, shuning uchun cmp(a, b) = 0 va cmp(b, a) = 1 bo'lib qoladi. MDN bunday comparator ishonchli saralamasligini aytadi. Xato yashirin: ba'zi dvigatel va uzunliklarda tasodifan to'g'ri ishlab, boshqasida buziladi."
   - q: "Xodimlarni avval bo'lim (dept), har bir bo'lim ichida ism (name) bo'yicha saralash kerak. Stabil sort bor, lekin faqat bitta kalit bo'yicha comparator yozasiz. Ikki marta saralash tartibi qaysi?"
     options:
-      - "Avval dept bo'yicha, keyin name bo'yicha: oxirgi saralash asosiy kalit bo'ladi"
-      - "Tartib farq qilmaydi, natija bir xil"
-      - "Avval name bo'yicha, keyin dept bo'yicha: stabillik tufayli bir xil dept ichida name tartibi saqlanadi"
-      - "Ikki marta saralash mumkin emas, faqat bitta comparator ishlaydi"
+      - "Avval dept, keyin name bo'yicha: birinchi qo'llangan kalit asosiy bo'lib qoladi"
+      - "Tartib farq qilmaydi: stabil sort ikkala kalitni ham baribir saqlab qoladi"
+      - "Avval name, keyin dept bo'yicha: stabillik name tartibini saqlaydi"
+      - "Bu usul ishlamaydi: ikkinchi saralash birinchisining tartibini to'liq yo'qotadi"
     answer: 2
     explain: "Oxirgi saralash asosiy kalit bo'lishi kerak. Stabil sort teng kalitli (bir xil dept) elementlarning oldingi tartibini (name bo'yicha) saqlaydi. Teskari tartibda name bo'yicha oxirgi saralash dept tartibini buzadi. ES2019 dan beri sort stabil, shuning uchun bu usul ishlaydi; bitta comparator (a, b) => cmpDept || cmpName esa bitta o'tishda xuddi shuni beradi."
   - q: "n = 100000 ta versiya satrini saralaymiz, comparator har chaqiruvda ikkala satrni split va Number bilan qayta tahlil qiladi. Kalitni oldindan hisoblash (decorate-sort-undecorate) nimani yaxshilaydi?"
     options:
-      - "Taqqoslashlar sonini n log n dan n ga tushiradi"
-      - "Kalit hisoblashlari soni O(n log n) dan O(n) ga tushadi; taqqoslashlar soni (n log n) o'zgarmaydi, lekin har biri arzonlashadi"
-      - "Saralashni barqaror qiladi"
-      - "Xotirani kamaytiradi"
+      - "Taqqoslashlar soni n log n dan n ga tushadi, chunki kalitlar tayyor turadi"
+      - "Kalit hisoblash O(n log n) dan O(n) ga tushadi, taqqoslashlar soni o'zgarmaydi"
+      - "Saralash stabil bo'lib qoladi, chunki teng kalitlar o'z indeksini saqlaydi"
+      - "Xotira sarfi kamayadi, chunki satrlar o'rniga ixcham sonli kalitlar qoladi"
     answer: 1
     explain: "Saralash n log n marta taqqoslaydi va har taqqoslashda ikkita kalitni qayta hisoblasa, kalit hisobi ham n log n marta bo'ladi. Oldindan bir marta hisoblansa n marta. Taqqoslashlar soni algoritmga bog'liq, kalitga emas. Qo'shimcha massiv uchun O(n) xotira kerak (xotira kamaymaydi, oshadi). Stabillik algoritm xossasi."
   - q: "arr.sort(() => Math.random() - 0.5) aralashtirish uchun nega yaxshi emas?"
     options:
-      - "Chunki Math.random() 0 qaytarishi mumkin"
-      - "Chunki sort massivni o'zgartirmaydi"
-      - "Hech narsa yomon emas: bu eng tez va tekis aralashtirish usuli"
-      - "Comparator har chaqiruvda boshqa natija beradi: izchil bo'lishi shartiga zid. Saralash algoritmi izchil tartibni faraz qiladi, shuning uchun natija taqsimoti bir tekis bo'lishi kafolatlanmaydi; to'g'risi Fisher-Yates (85-dars)"
+      - "Math.random() 0 qaytarmaydi, shuning uchun ayirma musbat tomonga og'ib ketadi"
+      - "sort asl massivni o'zgartirmaydi, shuning uchun aralashtirilgan nusxa yo'qoladi"
+      - "Aslida yaxshi usul: har juftlik tasodifiy solishtirilgani uchun taqsimot bir tekis"
+      - "Comparator izchil emas, shuning uchun natija bir tekis taqsimlanishi kafolatsiz"
     answer: 3
     explain: "ECMA-262 izchil bo'lmagan comparator uchun natijani implementatsiyaga qoldiradi. Algoritm taqqoslash natijalari o'zgarmaydi deb ishlaydi: bir juftning natijasi tasodifiy bo'lsa, ba'zi o'rinlashuvlar boshqalardan ko'ra ko'proq chiqadi. Fisher-Yates O(n) vaqtda barcha n! o'rinlashuvni teng ehtimol bilan beradi. Math.random() 0 qaytarsa ham muammo shu emas."
   - q: "Mahsulotlarni narx bo'yicha kamayish, narxlari teng bo'lsa nom bo'yicha o'sish tartibida saralash kerak. Qaysi comparator to'g'ri?"
     options:
       - "(a, b) => b.price - a.price || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)"
-      - "(a, b) => a.price - b.price || a.name.length - b.name.length"
-      - "(a, b) => b.price - a.price && (a.name < b.name ? -1 : 1)"
-      - "(a, b) => (b.price - a.price) + (a.name < b.name ? -1 : 1)"
+      - "(a, b) => a.price - b.price || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)"
+      - "(a, b) => b.price - a.price && (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)"
+      - "(a, b) => (b.price - a.price) + (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)"
     answer: 0
-    explain: "|| zanjiri birinchi nol bo'lmagan natijani qaytaradi: narx teng bo'lsagina (farq 0, ya'ni false) nom taqqoslanadi. b.price - a.price kamayish tartibini beradi. Ikkinchi variant narxni o'sish tartibida va nomni uzunlik bo'yicha saralaydi. && teng narxda 0 qaytaradi va nomni umuman hisobga olmaydi. + esa narx farqiga +-1 qo'shadi va tartibni buzadi (farq 1 yoki 0 bo'lsa nom natijani oshiradi)."
+    explain: "|| zanjiri birinchi nol bo'lmagan natijani qaytaradi: narx teng bo'lsagina (farq 0, ya'ni false) nom taqqoslanadi. b.price - a.price kamayish tartibini beradi. a.price - b.price bilan boshlangan variant narxni o'sish tartibida saralaydi. && teng narxda 0 qaytaradi va nomni umuman hisobga olmaydi. + esa narx farqiga -1, 0 yoki 1 qo'shadi va tartibni buzishi mumkin (farq kichik bo'lsa nom natijani o'zgartiradi)."
 task:
   title: "Versiya satrlarini saralash"
   prompt: |

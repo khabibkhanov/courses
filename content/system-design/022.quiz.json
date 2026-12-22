@@ -4,10 +4,10 @@
     {
       "q": "API servis 8 instance dan 20 instance ga autoscale bo'ldi. Har bir instance da DB pool 10 ta, PostgreSQL max_connections = 100. Nima bo'ladi?",
       "options": [
-        "Throughput 2.5 baravar oshadi",
-        "200 ulanish kerak bo'ladi, limitdan oshadi, yangi instance lar bazaga ulana olmaydi yoki xato beradi",
-        "PostgreSQL avtomatik ravishda limitni oshiradi",
-        "Pool lar avtomatik ravishda 5 tagacha kichrayadi"
+        "Instance'lar 2.5 baravar ko'paygani uchun throughput ham 2.5 baravar oshadi",
+        "200 ulanish so'raladi, limit oshadi va yangi instance'lar bazaga ulana olmaydi",
+        "PostgreSQL ulanishlar ko'payganini sezib, max_connections'ni 200 ga ko'taradi",
+        "Har bir pool umumiy limitga moslashib, o'zi avtomatik 5 ulanishgacha kichrayadi"
       ],
       "answer": 1,
       "why": "20 x 10 = 200 > 100. Yechim - PgBouncer kabi pooler yoki instance soni x pool hajmini baza limitidan pastda ushlash."
@@ -26,10 +26,10 @@
     {
       "q": "USL dagi beta (coherency) hadi nimani ifodalaydi?",
       "options": [
-        "Ishning parallel qilib bo'lmaydigan ulushini",
-        "Tarmoq o'tkazuvchanligini",
-        "Disk IO tezligini",
-        "Tugunlar o'zaro kelishishi va ma'lumotni sinxronlash narxini, u N(N-1) bilan o'sadi"
+        "Ishning parallel qilib bo'lmaydigan, ketma-ket bajariladigan ulushini",
+        "Tugunlar orasidagi tarmoqning umumiy o'tkazuvchanlik chegarasini",
+        "Umumiy diskning IO tezligini va so'rovlarning unga navbatda kutish narxini",
+        "Tugunlarning o'zaro kelishish va sinxronlash narxini, N(N-1) bilan o'sadi"
       ],
       "answer": 3,
       "why": "Alpha - umumiy resurs uchun navbat (contention), beta - tugunlar orasidagi koordinatsiya narxi. Beta tufayli retrograde scaling paydo bo'ladi."
@@ -37,10 +37,10 @@
     {
       "q": "Servis session ni xotirada saqlaydi va LB da sticky session yoqilgan. Rolling deploy paytida nima bo'ladi?",
       "options": [
-        "Hech narsa, sticky session hamma narsani hal qiladi",
-        "LB session ni yangi instance ga ko'chiradi",
-        "Almashtirilgan instance dagi foydalanuvchilar session ni yo'qotadi va qayta login qilishi kerak bo'ladi",
-        "Deploy sticky session tufayli bloklanadi"
+        "Hech narsa: sticky session foydalanuvchini eski instance'da u yopilguncha ushlab turadi",
+        "LB session'ni eski instance xotirasidan o'qib, yangi instance'ga o'zi ko'chirib beradi",
+        "Almashtirilgan instance'dagi session'lar yo'qoladi, foydalanuvchi qayta login qiladi",
+        "Deploy eski instance'dagi barcha session'lar tugaguncha cheksiz bloklanib qoladi"
       ],
       "answer": 2,
       "why": "Sticky session state ni instance ga bog'laydi. Instance o'chsa, state yo'qoladi. Shuning uchun session tashqi saqlashga (Redis) yoki token ga chiqariladi."
@@ -48,21 +48,21 @@
     {
       "q": "Let's Encrypt asosiy bazani nega sharding qilmay, bitta kuchli primary da ushlab turadi?",
       "options": [
-        "MariaDB sharding ni qo'llab-quvvatlamaydi",
-        "Murakkablikni kamaytirish xavfsizlik, ishonchlilik va qo'llab-quvvatlash uchun muhim, apparat yangilanishi esa hozircha yetarli",
-        "Sharding qimmatroq apparat talab qiladi",
-        "Ularning yuklamasi juda kichik"
+        "MariaDB sharding'ni qo'llamaydi, boshqa bazaga o'tish esa xavfli",
+        "Soddalik xavfsizlik va ishonchlilik uchun muhim, apparat hozircha yetadi",
+        "Sharding bitta primary'ga qaraganda ancha qimmat apparat talab qiladi",
+        "Yuklamasi juda kichik: bitta oddiy server yillar davomida ortib qoladi"
       ],
       "answer": 1,
-      "why": "Ular ongli ravishda bitta primary + o'qish replikalari modelini tanlagan va vertical yangilanish bilan latency ni sezilarli kamaytirgan."
+      "why": "Ular murakkablikni kamaytirish xavfsizlik, ishonchlilik va qo'llab-quvvatlash uchun muhim deb, ongli ravishda bitta primary + o'qish replikalari modelini tanlagan; apparatni vertical yangilash hozircha yetarli va latency'ni sezilarli kamaytirgan."
     },
     {
       "q": "Quyidagilardan qaysi biri yashirin state EMAS?",
       "options": [
-        "So'rov ichida hisoblangan va javob qaytgach tashlab yuboriladigan oraliq natija",
-        "Har bir instance da ishlaydigan node-cron vazifasi",
-        "Foydalanuvchi yuklagan faylni /tmp ga saqlash",
-        "Xotiradagi rate limit hisoblagichi"
+        "Bitta so'rov ichida hisoblanib, javob qaytgach tashlab yuboriladigan oraliq natija",
+        "Har bir instance'da alohida ishlaydigan `node-cron` rejalashtirilgan vazifasi",
+        "Foydalanuvchi yuklagan faylni keyin o'qish uchun `/tmp` ga saqlab qo'yish",
+        "Har instance xotirasida yuritiladigan foydalanuvchi rate limit hisoblagichi"
       ],
       "answer": 0,
       "why": "Bitta so'rov doirasidagi vaqtinchalik ma'lumot keyingi so'rovga ta'sir qilmaydi, shuning uchun state hisoblanmaydi. Qolganlari instance lar ko'payganda xato beradi."
@@ -70,10 +70,10 @@
     {
       "q": "Kubernetes da pod SIGTERM olishi bilan darhol chiqib ketadi. Deploy paytida ba'zi so'rovlar connection refused oladi. Asosiy sabab nima?",
       "options": [
-        "SIGTERM noto'g'ri signal",
-        "terminationGracePeriodSeconds juda uzun",
-        "Readiness probe yo'qligi",
-        "Pod ni Service endpoint laridan olib tashlash parallel tarqaladi, ba'zi yo'naltiruvchilar hali eski pod ga trafik yuboradi"
+        "SIGTERM noto'g'ri signal: Kubernetes deploy'da SIGKILL yuborishi kerak",
+        "`terminationGracePeriodSeconds` juda uzun, eski pod trafik olib turadi",
+        "Liveness probe yo'qligi: kubelet eski pod'ni o'z vaqtida o'chira olmaydi",
+        "Endpoint'dan olib tashlash kech tarqaladi, trafik eski pod'ga borib qoladi"
       ],
       "answer": 3,
       "why": "Endpoint olib tashlash va SIGTERM bir-birini kutmaydi. preStop dagi qisqa sleep va yangi so'rov qabul qilishni to'xtatib, borini tugatish shu poygani yopadi."
@@ -92,10 +92,10 @@
     {
       "q": "Telemetriya gateway trekerlar bilan uzoq TCP ulanish ushlab turadi. Uni horizontal o'stirishda to'g'ri tamoyil qaysi?",
       "options": [
-        "Ulanishni stateless qilish kerak, aks holda ko'paytirib bo'lmaydi",
-        "Ulanishdan boshqa hamma state ni tashqariga chiqarish: paket darhol navbatga, onlayn holat Redis ga, instance o'lsa faqat ulanish yo'qoladi",
-        "Faqat vertical o'stirish mumkin",
-        "Sticky session yoqish kifoya"
+        "TCP ulanish holatini Redis'ga ko'chirib, gateway'ni to'liq stateless qilish",
+        "Ulanishdan boshqa barcha state'ni tashqariga (navbat, Redis) chiqarish",
+        "Ulanish instance'ga bog'liq bo'lgani uchun gateway'ni faqat vertical o'stirish",
+        "LB'da sticky session yoqish: state instance xotirasida xavfsiz qolaveradi"
       ],
       "answer": 1,
       "why": "TCP ulanish tabiatan bitta instance ga bog'liq. Maqsad - instance o'limida ma'lumot emas, faqat ulanish yo'qolishi va qurilma boshqa instance ga qayta ulanishi."
@@ -103,10 +103,10 @@
     {
       "q": "Qaysi holatda vertical scaling odatda to'g'ri birinchi qadam?",
       "options": [
-        "Asosiy relational baza CPU 70% ga yetdi, sharding hali kerak emas",
-        "Stateless API ni 10 baravar yuklamaga tayyorlash",
-        "Bir necha region bo'yicha ishonchlilikni oshirish",
-        "Mijozlar sonining kunlik keskin tebranishiga moslashish"
+        "Asosiy relational baza CPU 70% ga yetgan, sharding qilishga hali erta",
+        "Stateless API'ni 10 baravar katta yuklamaga tayyorlash kerak",
+        "Bir necha region bo'yicha ishonchlilikni oshirish talab etiladi",
+        "Mijozlar sonining kunlik keskin tebranishiga moslashish kerak"
       ],
       "answer": 0,
       "why": "Stateful baza uchun kuchliroq mashina (va o'qish replikasi) sharding dan ancha arzon. Elastiklik va ko'p regionli ishonchlilik esa horizontal yondashuv bilan olinadi."

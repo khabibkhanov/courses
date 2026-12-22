@@ -18,26 +18,26 @@ sources:
 quiz:
   - q: "Node.js servisi `--memory 64m --cpus 0.5` bilan ishga tushgan konteynerda `os.cpus().length` 4 va `os.totalmem()` 16 GB qaytardi. Servis worker pool hajmini shu sonlardan hisoblaydi. Nima bo'lyapti?"
     options:
-      - "Docker limitni qo'llamagan, chunki konteyner VM emas"
-      - "Limit qo'llangan, lekin `/proc/cpuinfo` va `/proc/meminfo` host'ning o'zini ko'rsatadi: namespace bu qiymatlarni izolyatsiya qilmaydi, limit esa cgroup'da turadi"
-      - "Node.js xato o'qiyapti, Docker image'da `--cpus` flag'ini qayta berish kerak"
-      - "Bu faqat Docker Desktop'da bo'ladi, Linux server'da konteyner o'z CPU sonini ko'radi"
+      - "Docker limit qo'llamagan: cgroup limitlari VM ichida ishlaydi, konteyner esa VM emas"
+      - "Limit cgroup'da qo'llangan, lekin `/proc` host'ning sonlarini ko'rsatadi"
+      - "Node.js eski qiymatni keshlagan: `--cpus` flag'ini image build paytida ham berish kerak"
+      - "Bu Docker Desktop VM'iga xos: Linux server'da konteyner o'ziga berilgan CPU sonini ko'radi"
     answer: 1
     explain: "Namespace faqat nomlar va identifikatorlar (PID, mount, tarmoq, hostname) uchun. CPU soni va umumiy xotira `/proc` orqali host'dan keladi. Haqiqiy limit cgroup'da (`cpu.max`, `memory.max`), uni dastur o'zi o'qishi kerak (`process.constrainedMemory()` kabi). Docker limitni qo'llagan, shuning uchun CPU'ni oshiq ishlatganda throttling bo'ladi."
   - q: "Host'dagi `ps` konteynerning asosiy jarayonini PID 23687 deb ko'rsatadi, `docker exec` ichidagi `ps` esa PID 1. Bu qanday mumkin?"
     options:
-      - "Docker har konteynerga alohida kernel beradi, PID'lar mustaqil"
-      - "Bu ikki xil jarayon: biri host'da, ikkinchisi konteynerda, ular faqat bir xil nomga ega"
-      - "Bitta jarayon ikki PID namespace'da ikki xil raqam bilan ko'rinadi: kernel har jarayon uchun ichki PID'larning zanjirini saqlaydi"
-      - "Docker PID'ni virtual qayta yozadi, kernel esa faqat 23687'ni biladi"
+      - "Docker har konteynerga alohida kernel beradi, shuning uchun PID'lar mustaqil sanaladi"
+      - "Bular ikki jarayon: host'dagisi proxy bo'lib, konteynerdagi PID 1 ga signallarni uzatadi"
+      - "Bitta jarayon ikki PID namespace'da ko'rinadi va har birida o'z PID raqamiga ega"
+      - "Docker `ps` chiqishidagi raqamni qayta yozadi, kernel esa jarayonni faqat 23687 deb biladi"
     answer: 2
     explain: "Konteyner kernelni host bilan bo'lishadi. Jarayon bitta, uning `NSpid` qatori `23687 1` bo'lib ikkala ko'rinishni ham saqlaydi. Shuning uchun host'dan `kill -9 23687` konteynerni darhol o'ldiradi. Alohida kernel faqat virtual mashinada bo'ladi."
   - q: "Konteyner image'ining `server.js` fayli `docker exec` bilan o'zgartirildi. Xuddi shu image'dan ikkinchi konteyner ishga tushirildi. Ikkinchisi qaysi versiyani ko'radi?"
     options:
-      - "O'zgargan versiyani, chunki image fayllari konteynerlar o'rtasida umumiy"
-      - "Docker xato beradi, chunki fayl image'dan o'zgargan"
-      - "Birinchi konteyner to'xtatilmaguncha ikkinchi ishga tushmaydi"
-      - "Asl versiyani: o'zgarish birinchi konteynerning yoziladigan qatlamida (upperdir) qoldi, image qatlamlari faqat o'qiladi"
+      - "O'zgargan versiyani, chunki image qatlamlari konteynerlar o'rtasida umumiy"
+      - "Hech birini: Docker fayl image'dan farq qilgani uchun xato beradi"
+      - "O'zgargan versiyani, chunki yoziladigan qatlam image'ga qaytib yoziladi"
+      - "Asl versiyani: o'zgarish birinchisining yoziladigan qatlamida"
     answer: 3
     explain: "Image qatlamlari o'zgarmas va ko'p konteyner orasida umumiy. Har konteyner o'zining bo'sh yoziladigan qatlamini oladi, o'zgarish (copy-up) faqat shu yerga tushadi. Konteyner o'chirilganda yoziladigan qatlam ham yo'qoladi."
   - q: "Konteynerda `--memory 64m` berilgan. Cgroup v2 hostda qaysi fayl va qiymat bu limitni ifodalaydi?"
@@ -50,18 +50,18 @@ quiz:
     explain: "Memory limit baytlarda yoziladi: 64 * 1024 * 1024 = 67108864. `memory.high` yumshoq chegara (throttle), `--memory` esa qattiq chegara `memory.max`'ni o'rnatadi. `cpu.max` CPU kvotasi uchun, formati `<quota> <period>`."
   - q: "`docker run --cpus 0.5` bilan to'xtovsiz hisoblaydigan jarayon ishga tushirildi. `docker stats` 50% atrofida CPU ko'rsatdi, `cpu.stat`da `nr_throttled` deyarli `nr_periods`ga teng. Bu qanday o'qiladi?"
     options:
-      - "Jarayon sekin, chunki host band"
-      - "Konteyner xotira yetishmasligidan kutmoqda"
-      - "Cgroup har 100 ms davrda faqat 50 ms CPU beryapti, jarayon har davrda kvotani tugatib to'xtatilmoqda"
-      - "Kernel bu jarayonni noto'g'ri sanayapti, `--cpus` faqat tavsiya"
+      - "Host band: jarayon boshqa jarayonlar bilan CPU'ni bo'lishib, navbatda kutib qolyapti"
+      - "Xotira yetishmayapti: jarayon har davrda sahifalar bo'shashini kutib, to'xtab qolyapti"
+      - "Cgroup bergan CPU kvotasi har davrda tugab, jarayon keyingi davrgacha to'xtatib turilyapti"
+      - "`--cpus` tavsiya xolos: kernel limitni qo'llamaydi, `nr_throttled` esa ortiqcha so'rovni sanaydi"
     answer: 2
     explain: "`--cpus 0.5` quota 50000, period 100000 mikrosekund degani. Hisoblagich har davrda kvotani tugatadi va qolgan vaqt throttle qilinadi, shuning uchun `nr_throttled` ~ `nr_periods`. Bu cgroup mexanizmi (Linux kursining 35-darsida), xotira yoki host yuklamasi emas."
   - q: "Quyidagilardan qaysi biri konteyner izolyatsiyasining qismi emas, shuning uchun konteyner ichidan host'ga ta'sir qilishi mumkin?"
     options:
-      - "Konteyner kernelni host bilan bo'lishishi: kernel zaifligi yoki default'dan kengaytirilgan capability (`--privileged`) izolyatsiyani chetlab o'tishi mumkin"
-      - "Konteyner o'z hostname'ini o'zgartira olishi (UTS namespace)"
-      - "Konteyner o'z tarmoq interfeysiga ega bo'lishi"
-      - "Konteyner o'z mount ro'yxatiga ega bo'lishi"
+      - "Kernelni host bilan bo'lishish: kernel zaifligi yoki `--privileged` chegarani buzadi"
+      - "Hostname'ni o'zgartira olish: UTS namespace ichidagi o'zgarish host nomiga ham o'tadi"
+      - "Alohida tarmoq interfeysi: konteyner u orqali host'ning tarmoq sozlamalarini o'zgartiradi"
+      - "Alohida mount ro'yxati: konteynerda qilingan har mount host'ning ro'yxatida ham paydo bo'ladi"
     answer: 0
     explain: "Namespace va cgroup kernelning o'zida bajariladigan qoidalar. Kernel umumiy bo'lgani uchun uning xatosi yoki `--privileged` (hamma capability, seccomp yo'q, qurilmalar ochiq) chegarani yo'qotadi. Boshqa uchta variant aynan izolyatsiya qilinadigan narsalar."
 task:

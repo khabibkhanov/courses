@@ -30,18 +30,18 @@ quiz:
     explain: "Hujjat: toolchain qatori tushirib qoldirilsa, go qatoridagi V versiyasi bilan yozilgan implicit `toolchain goV` qatori bor deb hisoblanadi. latest hech qachon avtomatik tanlanmaydi."
   - q: "Quyidagi qaysi go.mod yaroqsiz?"
     options:
-      - "go 1.21.3 yozilgan modul go 1.22.0 talab qiladigan dependency'ga require qilgan"
-      - "go 1.24.0 va toolchain go1.24.7 qatorlari birga turgan modul"
-      - "go qatori umuman yo'q modul (implicit go 1.16)"
-      - "go 1.21rc1 yozilgan modul"
+      - "go 1.21.3 li modul go 1.22.0 talab qiladigan dependency'ni require qilgan"
+      - "go 1.24.0 qatori va undan yangiroq toolchain go1.24.7 qatori birga turgan modul"
+      - "go qatori umuman yozilmagan va shu sababli implicit go 1.16 deb olinadigan modul"
+      - "go qatorida release candidate, ya'ni go 1.21rc1 yozilgan modul"
     answer: 0
     explain: "Modulning go qatori har bir require qilingan modulning go qatoridan kichik bo'lmasligi shart. Shu sababli go get va go mod tidy go qatorini ko'taradi. Qolgan uchta yozuv hujjatda ruxsat etilgan shakllar."
   - q: "`GOTOOLCHAIN=go1.24.7+auto` va go.mod'da `go 1.26.0` bo'lsa (mashinada Go 1.25.1 bor), qaysi toolchain ishlaydi?"
     options:
-      - "go1.24.7 chunki u aniq nomlangan"
-      - "go1.25.1 chunki u mashinaning bundled toolchain'i"
-      - "go1.26.0, chunki +auto shakli default'dan keyin ham yangiroq go qatoriga o'tishga ruxsat beradi"
-      - "Xato: ikki xil talab ziddiyatda"
+      - "go1.24.7, chunki GOTOOLCHAIN'da aniq nomlangan versiya ustun"
+      - "go1.25.1, chunki u mashinaga o'rnatilgan bundled toolchain"
+      - "go1.26.0, chunki +auto yangiroq go qatoriga o'tishga ruxsat beradi"
+      - "Xato chiqadi, chunki go1.24.7 va go 1.26.0 o'zaro ziddiyatda"
     answer: 2
     explain: "`<name>+auto` default sifatida name'ni oladi, lekin go/toolchain qatori undan yangi bo'lsa, o'sha yangi versiyaga o'tadi. Bundled toolchain'ning o'zi bu holatda qaror qabul qilmaydi."
   - q: "Quyidagi fayl `go 1.21` yozilgan modulda. Natija nima?\n\n//go:build go1.22\npackage main\n...\nfor i := range 3 { fmt.Println(i) }"
@@ -54,10 +54,10 @@ quiz:
     explain: "Hujjat: build constraint go1.21 yoki undan yuqori minimalni bildirsa, fayl uchun language version shu minimal bo'ladi. Fayl 1.22 dan eski toolchain'da umuman kompilyatsiya qilinmaydi (constraint sabab), 1.22+ da esa range over int ishlaydi."
   - q: "Jamoa sortlashda `\"go1.21.9\" < \"go1.21.10\"` qiyosini oddiy string taqqoslash bilan qildi. Bu qaysi holatda noto'g'ri javob beradi?"
     options:
-      - "Hech qachon, versiyalar har doim bir xil uzunlikda"
-      - "Faqat release candidate'larda"
-      - "Patch raqami bir va ikki xonali bo'lganda: string taqqoslashda \"9\" > \"1\" chiqadi, ya'ni go1.21.9 > go1.21.10"
-      - "Faqat 1.9 dan eski versiyalarda"
+      - "Hech qachon, chunki Go versiyasining har bir qismi doim bir xil uzunlikda"
+      - "Faqat release candidate'larda, chunki qolgan versiyalar to'g'ri tartiblanadi"
+      - "Patch bir va ikki xonali bo'lsa: go1.21.9 > go1.21.10 chiqadi"
+      - "Faqat 1.9 dan eski versiyalarda, chunki keyingilari to'g'ri tartiblanadi"
     answer: 2
     explain: "String taqqoslash belgi-belgi ishlaydi: \"go1.21.9\" va \"go1.21.10\" da oxirgi qismlarda '9' va '1' solishtiriladi. To'g'ri yo'l - go/version.Compare, u 1.N.P tuzilmasini, rc va language version tartibini biladi."
 task:

@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Endpoint `GET /trips/:id` sessiyadagi foydalanuvchi autentifikatsiyadan o'tganini tekshiradi, keyin `db.trips.get(id)` ni qaytaradi. Bu zaiflik qaysi nom bilan ataladi va nima yetishmaydi?"
     options:
-      - "Broken Authentication; parol tekshiruvi yetishmaydi"
-      - "BOLA/IDOR; aynan shu obyekt foydalanuvchiga tegishli ekanini tekshirish yetishmaydi"
-      - "Mass assignment; maydonlar allowlist'i yetishmaydi"
-      - "SSRF; ichki manzillar cheklovi yetishmaydi"
+      - "Broken Authentication; so'rov kelganda parolni qayta tekshirish yetishmaydi"
+      - "BOLA/IDOR; obyekt shu foydalanuvchiga tegishli ekanini tekshirish yetishmaydi"
+      - "Mass assignment; `id` parametri uchun maydonlar allowlist'i yetishmaydi"
+      - "SSRF; `id` qiymatidagi ichki manzillarga cheklov qo'yish yetishmaydi"
     answer: 1
     explain: "Foydalanuvchi kimligi tasdiqlangan, lekin so'ralgan obyekt unga tegishli emasligi tekshirilmaydi: bu object-level authorization buzilishi. Boshqa variantlar boshqa zaiflik turlari."
   - q: "Jamoa trip ID'larini ketma-ket sonlardan UUIDv4 ga almashtirdi va shu bilan IDOR hal bo'ldi deb hisobladi. Cheat sheet nuqtai nazaridan bu qanday baholanadi?"
     options:
-      - "To'g'ri: UUID'ni topib bo'lmaydi, shuning uchun tekshiruv kerak emas"
-      - "To'g'ri, lekin faqat UUIDv1 bilan"
-      - "Yetarli emas: ID'ni maskalash/tasodifiylashtirish qo'shimcha qatlam, egalik tekshiruvi o'rnini bosmaydi"
-      - "Noto'g'ri: UUID'lar ketma-ket sondan kamroq xavfsiz"
+      - "To'g'ri: UUIDv4'ni taxmin qilib bo'lmaydi, shuning uchun egalik tekshiruvi ortiqcha"
+      - "To'g'ri, lekin faqat UUIDv1 ishlatilsa: unda vaqt borligi uchun egalik kafolatlanadi"
+      - "Yetarli emas: tasodifiy ID qo'shimcha qatlam, egalik tekshiruvi o'rnini bosmaydi"
+      - "Noto'g'ri: UUID uzunligi tufayli ketma-ket sondan ko'ra osonroq taxmin qilinadi"
     answer: 2
     explain: "Cheat sheet ID'ni maskalash usullari odatda o'zi yetarli emasligini va e'tibor obyektga kirishni nazorat qilishga qaratilishi kerakligini yozadi. UUID oshkor bo'lgan zahoti (log, havola, boshqa API javobi) himoya yo'qoladi. UUID'ni 'kamroq xavfsiz' deyish ham noto'g'ri: u tekshiruvsiz yagona himoya bo'la olmaydi."
   - q: "Quyidagi kod IDOR'dan himoyalanganmi?\n\n```ts\nconst r = await db.reading.findUnique({ where: { id: readingId } });\nif (r.vehicleId !== vehicleId) throw new NotFoundException();\nreturn r;\n```\nBu yerda `vehicleId` URL'dan, `readingId` ham URL'dan olinadi va `vehicleId` egaligi avval tekshirilmagan."
     options:
-      - "Ha, ota-ona bilan mos kelishi tekshirilgan"
-      - "Ha, chunki `findUnique` xavfsiz metod"
-      - "Yo'q, lekin faqat `readingId` sonli bo'lsa"
-      - "Yo'q: faqat reading URL'dagi mashinaga tegishliligi tekshirilgan, mashinaning o'zi foydalanuvchi tenant'iga tegishliligi tekshirilmagan"
+      - "Ha: reading va `vehicleId` mos, demak egalik ham shu bilan tasdiqlangan"
+      - "Ha: `findUnique` bitta yozuv qaytaradigan metod, ORM egalikni ham o'zi tekshiradi"
+      - "Yo'q, lekin zaiflik faqat `readingId` ketma-ket son bo'lsagina amalda ishlaydi"
+      - "Yo'q: mashinaning o'zi foydalanuvchi tenant'iga tegishli ekani avval tekshirilmagan"
     answer: 3
     explain: "Hujumchi begona mashinaning haqiqiy ID'sini va uning reading ID'sini yuborsa, mos keladi va ma'lumot qaytadi. Zanjirning boshi (tenant -> mashina) tekshirilishi kerak. `findUnique` ORM metodi, u authorization qilmaydi."
   - q: "Ommaviy endpoint `POST /trips/batch` `{ids: [...]}` qabul qiladi va har ID uchun egalikni tekshiradi, lekin begona ID uchun butun so'rovni 403 bilan rad etadi. Yaxshiroq usul qaysi va nega?"
     options:
-      - "Begona ID'larni javobdan jimgina tashlab, faqat o'zinikini qaytarish va tekshiruvni so'rovga (where tenant) kiritish"
-      - "Har begona ID uchun alohida xato matni qaytarish"
-      - "Hamma ID'ni qaytarib, begona qismlarini 'null' bilan belgilash"
-      - "Ommaviy endpoint'larni butunlay taqiqlash"
+      - "Begonalarini tashlab, o'zinikini qaytarish va tenant shartini so'rovga qo'shish"
+      - "Har bir begona ID uchun 'mavjud, lekin sizniki emas' degan alohida xato qaytarish"
+      - "Hamma ID bo'yicha javob berib, begona obyektlar o'rniga `null` belgisini qo'yish"
+      - "Batch endpoint'ni olib tashlab, mijozni har bir ID uchun alohida so'rovga majburlash"
     answer: 0
     explain: "Tenant sharti so'rovning o'zida bo'lsa, begona obyekt xotiraga ham tushmaydi va 'bu ID mavjud, lekin sizniki emas' kabi ma'lumot sizmaydi. Har xil xato matni yoki 'null' belgisi ID mavjudligini oshkor qiladi. Endpoint'ni taqiqlash ortiqcha."
   - q: "OWASP API1:2023 sahifasi nega BOLA keng tarqalganini qanday izohlaydi?"
     options:
-      - "API'lar har doim sequential integer ishlatadi"
-      - "Server komponenti odatda mijoz holatini to'liq kuzatmaydi va qaysi obyektga kirishni mijoz yuborgan ID'larga qarab hal qiladi"
-      - "Ma'lumotlar bazalari authorization'ni qo'llab-quvvatlamaydi"
-      - "REST faqat GET so'rovini ishlatadi"
+      - "API'lar obyektlar uchun doim ketma-ket butun sonlarni identifikator sifatida ishlatadi"
+      - "Server mijoz holatini to'liq kuzatmay, obyektni mijoz yuborgan ID bo'yicha tanlaydi"
+      - "Ma'lumotlar bazalari qator darajasida authorization'ni umuman qo'llab-quvvatlay olmaydi"
+      - "REST API'lar amallarni faqat GET so'rovi orqali bajaradi, unda tekshiruv qiyin"
     answer: 1
-    explain: "Sahifa ID'lar turli ko'rinishda bo'lishini (butun son, UUID, matn) aytadi, shuning uchun birinchi variant noto'g'ri. Sabab: server mijoz holatini kuzatmasdan, ID parametrlariga tayanadi. Bazalarda row-level security mavjud (68-dars), REST esa PUT/DELETE ham ishlatadi."
+    explain: "Sahifa ID'lar turli ko'rinishda bo'lishini (butun son, UUID, matn) aytadi, shuning uchun 'API'lar doim ketma-ket son ishlatadi' degan izoh noto'g'ri. Sabab: server mijoz holatini kuzatmasdan, ID parametrlariga tayanadi. Bazalarda row-level security mavjud (68-dars), REST esa PUT/DELETE ham ishlatadi."
   - q: "Ro'yxat endpoint'i `GET /trips?driverId=...` filtri bilan ishlaydi. Qaysi dizayn xavfsizroq?"
     options:
-      - "Filtr qiymatini mijozdan olib, hammaga qaytarish"
-      - "`driverId` ni majburiy qilish va uni bazaga to'g'ridan-to'g'ri berish"
-      - "Tenant (va kerak bo'lsa foydalanuvchi) chegarasi sessiyadan olinib so'rovga qo'shiladi, mijoz filtri faqat shu chegara ichida ishlaydi"
-      - "Faqat frontend filtr qo'yadi"
+      - "`driverId` qiymatini mijozdan olib, so'ralgan har qanday haydovchi safarlarini qaytarish"
+      - "`driverId` ni majburiy va UUID formatida qilib, uni bazaga to'g'ridan-to'g'ri berish"
+      - "Tenant chegarasi sessiyadan olinadi, mijoz filtri faqat shu chegara ichida ishlaydi"
+      - "Server barcha safarlarni qaytaradi, `driverId` bo'yicha filtrni frontend qo'llaydi"
     answer: 2
     explain: "Chegara ishonchli manbadan (sessiya/token) keladi, mijoz yuborgan filtr uni faqat toraytiradi, kengaytira olmaydi. Mijoz filtriga tayanish yoki frontend filtri nazorat bo'lmaydi."
 task:

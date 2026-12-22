@@ -22,42 +22,42 @@ quiz:
     explain: "Tagged template (`$queryRaw` va backtick darhol keyin) qiymatlarni alohida parametr sifatida jo'natadi. Unsafe variantlarga allaqachon yig'ilgan matn beriladi, shuning uchun qiymat sintaksis bo'lib qoladi."
   - q: "`where: { email, resetToken: req.query.token }` kodida token so'rovda berilmadi (`undefined`). Prisma'da nima bo'ladi va nega xavfli?"
     options:
-      - "Xato tashlanadi, shuning uchun xavfsiz"
-      - "Hech narsa topilmaydi"
-      - "`undefined` bo'lgan shart filtrdan tushib qoladi; foydalanuvchi faqat email bo'yicha topiladi va tokensiz parol tiklash mumkin bo'ladi"
-      - "`resetToken IS NULL` sharti qo'shiladi"
+      - "Xato tashlanadi: Prisma `undefined` qiymatli filtrni rad etadi"
+      - "Hech narsa topilmaydi: `undefined` birorta tokenga teng emas"
+      - "Shart filtrdan tushib qoladi: tokensiz, email bo'yicha topiladi"
+      - "`resetToken IS NULL` qo'shilib, tokeni yo'q yozuv qidiriladi"
     answer: 2
     explain: "Prisma `undefined` qiymatni 'shart yo'q' deb talqin qiladi (`null` esa IS NULL). Shuning uchun majburiy maydonni qo'lda tekshirmasangiz, filtr jimgina kuchsizlanadi. Bu injection emas, ammo authorization/autentifikatsiyani chetlab o'tadi."
   - q: "Kyselyda foydalanuvchi ustun nomini beradi va kod `sql.ref(userColumn)` ishlatadi. Nima kafolatlanadi va nima kafolatlanmaydi?"
     options:
-      - "`sql.ref` nomni quote qiladi, lekin tekshirmaydi: foydalanuvchi har qanday ustunni (masalan, `password_hash`) tanlay oladi va hujjat ishonchsiz kiritish bilan ishlatmaslikni aytadi, shuning uchun allow-list kerak"
-      - "Hech narsa kafolatlanmaydi, `sql.ref` xavfsiz emas"
-      - "Hamma narsa kafolatlanadi, allow-list kerak emas"
-      - "Faqat raqamli ustunlar tanlanadi"
+      - "Nom quote qilinadi, lekin qaysi ustun ruxsatligi tekshirilmaydi"
+      - "Nom quote ham qilinmaydi, shuning uchun klassik SQL injection ochiq qoladi"
+      - "Nom `Database` turiga qarshi tekshiriladi, shuning uchun allow-list ortiqcha"
+      - "Raqamli ustunlar tanlanadi, matnli ustunlar esa avtomatik rad etiladi"
     answer: 0
     explain: "Kysely retsepti `sql.ref` identifikatorni quote qilishini, lekin `Database` turiga qarshi tekshirmasligini yozadi. Kimga qaysi ustun ruxsat etilganini kutubxona hal qilmaydi: bu ma'lumot sizishi (authorization) masalasi, uni kodda yozilgan allow-list yopadi. Allow-list'siz ishonchsiz nomni berish hujjat bo'yicha ham mumkin emas."
   - q: "Kod `req.body` ni to'g'ridan-to'g'ri `prisma.vehicle.findMany({ where: req.body })` ga beradi. Qaysi xavf bor?"
     options:
-      - "Xavf yo'q: Prisma parametrlaydi, demak xavfsiz"
-      - "Klient `where` ichiga operatorlar va munosabat filtrlarini (masalan, `{ tenantId: { not: 'alfa' } }`) yuborib, mo'ljallangan filtrni o'zgartira oladi"
-      - "Faqat SQL injection xavfi bor"
-      - "Faqat sekinlashish xavfi bor"
+      - "Xavf yo'q: Prisma qiymatlarni parametrlaydi, demak filtr ham himoyalangan"
+      - "Klient operatorlar yuborib, mo'ljallangan filtrni o'zgartira oladi"
+      - "Klassik SQL injection: `req.body` qiymatlari so'rov matniga qo'shiladi"
+      - "Xavf sekinlashishda: katta `where` so'rovni uzoq bajartiradi"
     answer: 1
     explain: "SQL parametrlangan, lekin filtrning mantiqiy tuzilishini mijoz boshqaradi. Bu 'obyekt in'ektsiyasi': qiymat o'rniga operator obyekti keladi. Tuzatish: kiritishni sxema bilan tekshirish va `where` ni serverda yig'ish."
   - q: "`ORDER BY ${sort}` ni tagged template bilan yozdingiz: sql`... ORDER BY ${sort}`. Natija nima?"
     options:
-      - "Injection ishlaydi, chunki sort matn"
-      - "Bu to'g'ri va xavfsiz tartiblash"
-      - "Kompilyatsiya xatosi"
-      - "Qiymat parametrga aylanadi (`ORDER BY $1`); injection yo'q, lekin parametr ustun nomi o'rnini egallay olmaydi (Prisma hujjati ham bunday so'rov ishlamasligini yozadi). Ustun uchun allow-list va identifikator yordamchisi kerak"
+      - "Injection ishlaydi: `sort` matni so'rovga o'zgarishsiz qo'shiladi"
+      - "Xavfsiz tartiblash: parametr ustun nomiga aylanib o'rnini egallaydi"
+      - "Kompilyatsiya xatosi: template'da `ORDER BY` taqiqlangan"
+      - "`ORDER BY $1` bo'ladi: injection yo'q, lekin tartiblash ishlamaydi"
     answer: 3
     explain: "Tagged template har interpolatsiyani parametr qiladi. Parametr faqat qiymat o'rnida turadi, identifikator va kalit so'z o'rnida emas, shuning uchun to'g'ri yechim - allow-list orqali tanlangan ustunni identifikator sifatida qo'shish."
   - q: "Quyidagi tuzatishlardan qaysi biri `$queryRawUnsafe` ishlatadigan kodda eng ishonchli?"
     options:
-      - "Qiymatdan `'` belgilarini olib tashlash"
-      - "Qiymatni `JSON.stringify` qilib qo'shish"
-      - "So'rovni tagged template ($queryRaw) shakliga o'tkazish; identifikator kerak bo'lsa allow-list"
-      - "Qiymat uzunligini 50 belgi bilan cheklash"
+      - "Qiymatdan barcha `'` belgilarini olib tashlab, so'ng qo'shish"
+      - "Qiymatni `JSON.stringify` qilib, so'rov matniga qo'shish"
+      - "`$queryRaw` tagged template'ga o'tish, identifikatorga allow-list"
+      - "Qiymat uzunligini 50 belgi bilan cheklab, keyin qo'shish"
     answer: 2
     explain: "Mexanizmni yopish - qiymatni parametr qilish. Belgi o'chirish, JSON kodlash va uzunlik cheklovi bitta kontekstga moslangan yamoqlar, ularni chetlab o'tish yo'llari bor."
 task:

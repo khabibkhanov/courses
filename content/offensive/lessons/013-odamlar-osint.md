@@ -20,42 +20,42 @@ sources:
 quiz:
   - q: "Xodimning ismi va ish emaili korporativ saytda e'lon qilingan. Ular shaxsga doir ma'lumot bo'ladimi?"
     options:
-      - "Yo'q, ochiq ma'lumot shaxsga doir bo'lmaydi"
-      - "Faqat pasport raqami qo'shilsa bo'ladi"
-      - "Ha, muayyan jismoniy shaxsni aniqlash imkonini bersa; ochiqligi ishlov berish qoidalarini bekor qilmaydi"
-      - "Faqat bazaga yozilsa bo'ladi, hisobotda emas"
+      - "Yo'q, hamma ko'ra oladigan ochiq ma'lumot shaxsga doir hisoblanmaydi"
+      - "Faqat ularga pasport raqami yoki yashash manzili qo'shilsa hisoblanadi"
+      - "Ha, shaxsni aniqlash imkonini bersa; ochiqligi qoidalarni bekor qilmaydi"
+      - "Faqat bazaga kiritilsa hisoblanadi, hisobotdagi ro'yxat esa bunga kirmaydi"
     answer: 2
     explain: "O'RQ-547 4-moddasidagi ta'rif identifikatsiya imkoniga tayanadi, ma'lumot sirligiga emas. Yig'ish, saqlash va hisobotga qo'shish ham ishlov berishdir."
   - q: "OSINT paytida xodimning shaxsiy ijtimoiy tarmoq sahifasida oilasi va uy manzili ko'rindi. Nima qilasiz?"
     options:
-      - "Yozib olmayman: engagement maqsadiga kerak emas va kelishilgan chegaradan tashqarida; zarur bo'lsa umumiy xavf sifatida shaxssiz eslatiladi"
-      - "Hisobotga ilova qilaman, chunki ochiq"
-      - "Mijoz rahbariga alohida dosye beraman"
-      - "Skrinshot olib saqlab qo'yaman, keyin kerak bo'lishi mumkin"
+      - "Yozib olmayman: u maqsadga kerak emas va chegaradan tashqarida"
+      - "Hisobotga ilova qilaman: sahifa ochiq bo'lgani uchun bu ma'lumot erkin"
+      - "Mijoz xavfni ko'rsin deb, rahbariga alohida dosye tayyorlab beraman"
+      - "Skrinshot olib saqlab qo'yaman, chunki keyingi bosqichda kerak bo'lishi mumkin"
     answer: 0
     explain: "Maqsad va zarur hajm talabi 'ochiq turibdi' degan asosni yetarli qilmaydi. Bunday ma'lumot mijozga ham, xodimga ham zarar keltirishi mumkin."
   - q: "`_dmarc` yozuvi `v=DMARC1; p=none`. Qaysi xulosa to'g'ri?"
     options:
-      - "Soxta xatlar albatta rad etiladi"
-      - "Domen egasi muvaffaqiyatsiz xatlar haqida hisobot so'raydi, lekin ularni rad etishni yoki karantinga qo'yishni so'ramaydi"
-      - "SPF o'chirilgan"
-      - "Pochta server ishlamayapti"
+      - "Soxta xatlar albatta rad etiladi, chunki DMARC yozuvi mavjud"
+      - "Egasi hisobot so'raydi, rad yoki karantin so'ramaydi"
+      - "SPF tekshiruvi shu domen uchun butunlay o'chirib qo'yilgan"
+      - "Domenning pochta serveri tashqaridan xat qabul qilishni to'xtatgan"
     answer: 1
     explain: "`none` kuzatuv rejimi. Qabul qiluvchi o'z filtrlari bo'yicha baribir bloklashi mumkin, lekin domen siyosati buni talab qilmaydi. SPF alohida yozuv."
   - q: "Email formati `{f}.{last}` ekani aniqlandi. Eng to'g'ri ishlatish?"
     options:
-      - "Barcha taxminiy manzillarga test xat yuborish"
-      - "Taxmin qilingan manzillar bilan login portaliga parol sinash"
-      - "Manzillar ro'yxatini ochiq repozitoriyga qo'yish"
-      - "Hisobotda format oshkorligi va u credential stuffing hamda phishing xavfini oshirishi haqida yozish; xat yoki login urinishi alohida ruxsatsiz bajarilmaydi"
+      - "Format to'g'riligini tasdiqlash uchun barcha taxminiy manzillarga test xat yuborish"
+      - "Zaif akkauntlarni topish uchun taxmin qilingan manzillar bilan login portalida parol sinash"
+      - "Mijoz jamoasi ko'ra olishi uchun manzillar ro'yxatini ochiq repozitoriyga joylashtirish"
+      - "Format oshkorligi va phishing xavfini yozish; xat va login urinishi alohida ruxsatsiz yo'q"
     answer: 3
     explain: "Format razvedka xulosasi. Xodimlarga xat va login urinishlari ijtimoiy muhandislik va parol sinovi bo'lib, RoE'da alohida yoziladi."
   - q: "Mijoz xodimlar haqida to'liq 'profil' so'rayapti: hobbi, oila, shaxsiy akkauntlar. Javobingiz?"
     options:
-      - "Mijoz to'layapti, hammasini yig'aman"
-      - "Faqat rahbarlar uchun yig'aman"
-      - "Maqsadni aniqlashtirib, tashkilot darajasidagi xavf bilan cheklanaman; shaxsiy profil uchun asos va subyekt huquqlari masalasi hal bo'lmaguncha yig'maydi"
-      - "Ma'lumotni yig'ib, shifrlab beraman, shunda muammo yo'q"
+      - "Mijoz buyurtma berib to'layotgani uchun so'ralgan hamma narsani yig'aman"
+      - "Faqat rahbarlar uchun to'liq profil yig'aman, chunki xavf ularda katta"
+      - "Maqsadni aniqlashtirib, faqat tashkilot darajasidagi xavf bilan cheklanaman"
+      - "Profillarni to'liq yig'ib, shifrlab topshiraman, shunda muammo bo'lmaydi"
     answer: 2
     explain: "Shifrlash yig'ishning asosini bermaydi. Maqsad, zarur hajm va huquqiy asos birinchi savol."
 task:

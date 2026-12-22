@@ -18,42 +18,42 @@ sources:
 quiz:
   - q: "`vpn.avtopark.test` uchun `AAAA` so'rovi `NOERROR` va bo'sh javob qaytardi. Nimani anglatadi?"
     options:
-      - "Bunday nom yo'q"
+      - "Bunday nom zonada umuman yo'q, ya'ni bu NXDOMAIN holati"
       - "Nom mavjud, lekin bu turdagi yozuv yo'q (NODATA)"
-      - "Server so'rovni rad etdi"
-      - "Zona transferi kerak"
+      - "Server so'rovni siyosati bo'yicha rad etdi (REFUSED)"
+      - "Server javob berishi uchun avval zona transferi qilinishi kerak"
     answer: 1
     explain: "RFC 2308 bu holatni NODATA deb ataydi: RCODE NOERROR, javob bo'limida mos yozuv yo'q. Nom yo'qligi NXDOMAIN (RCODE 3), rad etish REFUSED (RCODE 5) bilan bildiriladi."
   - q: "Bruteforce boshida tasodifiy `xk3j9q.avtopark.test` nomi IP qaytardi. Nima qilasiz?"
     options:
-      - "Ro'yxatdagi har topilgan nomni mavjud host deb yozaman"
-      - "Bruteforce'ni tezlashtiraman"
-      - "Wildcard bor deb hisoblab, javoblarni wildcard javobi bilan solishtiraman va faqat farqlanganlarini gipoteza deb olaman"
-      - "Bu AXFR ochiqligini bildiradi"
+      - "IP qaytgan har bir nomni mavjud host deb inventarga yozib boraman"
+      - "Server javob berayotgani uchun bruteforce tezligini va so'z ro'yxatini oshiraman"
+      - "Wildcard deb hisoblab, faqat undan farqli javoblarni gipoteza deb olaman"
+      - "Bu zona transferi ochiqligini bildiradi, shuning uchun AXFR bilan ro'yxatni olaman"
     answer: 2
     explain: "Wildcard yozuvi mavjud bo'lmagan nomlarga ham javob beradi, shuning uchun oddiy 'javob keldi' mezoni hamma so'zni topilma qiladi. Nazorat so'rovi aynan shuni aniqlash uchun yuboriladi."
   - q: "`promo.avtopark.test CNAME avtopark-promo.pageship.test`, maqsad nom esa NXDOMAIN. Hisobotda qanday yozasiz?"
     options:
-      - "Dangling CNAME: subdomain takeover xavfi bor; yozuvni o'chirish tavsiya qilinadi, nomni provayderda egallashga urinmaysiz"
-      - "Zaiflik isboti uchun provayderda shu nomni ro'yxatdan o'tkazib, sahifa joylayman"
-      - "Bu xato emas, CNAME ishlamasa zarar yo'q"
-      - "Provayder serverini skan qilish kerak"
+      - "Dangling CNAME: takeover xavfi bor, yozuvni o'chirish tavsiya qilinadi"
+      - "Takeover isboti uchun provayderda shu nomni egallab, sinov sahifasini joylayman"
+      - "Xato emas: maqsad NXDOMAIN bo'lgani uchun yozuvdan foydalanib bo'lmaydi"
+      - "Sababni aniqlash uchun provayderning serverini port skan qilish kerak"
     answer: 0
     explain: "Xavf haqiqiy, lekin nomni egallash provayder tizimida o'zgarish va mijoz nomidan kontent chiqarish demak. Ruxsat va kelishuvsiz bajarilmaydi; dalil sifatida CNAME va NXDOMAIN javobi yetadi."
   - q: "AXFR so'rovi `ns1` dan `REFUSED`, ichki DNS'dan esa `NOERROR` va barcha yozuvlarni qaytardi. Qaysi tavsiya to'g'ri?"
     options:
-      - "Ichki server internetga ochiq emas, tavsiya kerak emas"
-      - "DNS'ni butunlay o'chirish"
-      - "Barcha yozuvlarning TTL'ini kamaytirish"
-      - "Zona transferini faqat ikkilamchi serverlarga ruxsat berish (yoki o'chirish) va TSIG bilan autentifikatsiya qilish"
+      - "Ichki server internetga ochiq emas, shuning uchun hech qanday tavsiya kerak emas"
+      - "Zona ro'yxati sizmasligi uchun ichki DNS xizmatini butunlay o'chirib qo'yish"
+      - "Yozuvlar uzoq saqlanmasligi uchun zonadagi barcha yozuvlarning TTL'ini kamaytirish"
+      - "AXFR'ni faqat ikkilamchi serverlarga ochib, TSIG bilan autentifikatsiya qilish"
     answer: 3
     explain: "RFC 5936 zona egasiga AXFR'ni cheklash imkonini nazarda tutadi, TSIG (RFC 8945) so'rovni kalit bilan autentifikatsiya qiladi. Ichki tarmoqdagi hujumchi ham to'liq ro'yxatdan foydalanadi; TTL transfer ruxsatiga aloqador emas."
   - q: "Real internetda subdomain bruteforce qildingiz. Mijoz name server logida asosan qaysi manzil ko'rinadi?"
     options:
-      - "Doim sizning kompyuteringiz manzili"
-      - "So'rovlar rekursiv resolver orqali ketsa, resolver manzili"
-      - "Hech qanday manzil: DNS log yozilmaydi"
-      - "Faqat MX server manzili"
+      - "So'rov qaysi yo'ldan ketmasin, sizning kompyuteringiz manzili"
+      - "Rekursiv resolver orqali ketsa, resolver manzili"
+      - "Hech qanday manzil: DNS so'rovlarida manba yozilmaydi"
+      - "So'ralgan domenning MX yozuvidagi pochta server manzili"
     answer: 1
     explain: "Authoritative server o'ziga kelgan paket manbasini ko'radi. Resolver orqali so'ralganda bu resolver. Laboratoriya resolver'ni modellashtirmaydi, shuning uchun modelda sizning manzilingiz ko'rinadi."
 task:

@@ -15,10 +15,10 @@
     {
       "q": "synchronous_standby_names = 'FIRST 1 (s1)' va s1 o'chdi. Boshqa nomzod yo'q. Yozuvlar bilan nima bo'ladi?",
       "options": [
-        "Avtomatik asinxron rejimga o'tadi",
-        "Commit lar sinxron standby tasdig'ini kutib, cheksiz osilib qoladi",
-        "Leader o'zini o'chiradi",
-        "Yozuvlar s1 qaytganda qayta yuboriladi"
+        "Leader avtomatik ravishda asinxron rejimga o'tib yozaveradi",
+        "Commit'lar sinxron standby tasdig'ini kutib, cheksiz osilib qoladi",
+        "Leader yozuvlarni rad etib, o'zini read-only rejimga o'tkazadi",
+        "Commit o'tadi, yozuvlar s1 qaytganda unga qayta yuboriladi"
       ],
       "answer": 1,
       "why": "PostgreSQL hujjati: talab qilingan sinxron standby mavjud bo'lmasa, commit lar kutadi. Shuning uchun zaxira nomzod yoki ANY bilan quorum kerak."
@@ -26,10 +26,10 @@
     {
       "q": "Foydalanuvchi geofence ni saqladi, sahifa qayta yuklandi va geofence ko'rinmadi, keyingi yangilashda paydo bo'ldi. Qaysi anomaliya va eng oddiy yechim?",
       "options": [
-        "Read-your-writes buzilishi, foydalanuvchi o'zi o'zgartirgan ma'lumotni yozuvdan keyin qisqa vaqt leader dan o'qish",
-        "Write skew, Serializable izolyatsiya",
-        "Lost update, SELECT FOR UPDATE",
-        "Split brain, fencing token"
+        "Read-your-writes buzilishi: yozuvdan keyin qisqa vaqt leader'dan o'qish kerak",
+        "Write skew anomaliyasi: tranzaksiyalarni Serializable darajasiga o'tkazish",
+        "Lost update anomaliyasi: o'qishda `SELECT ... FOR UPDATE` qulfini qo'yish",
+        "Split brain holati: eski leader yozuvlarini fencing token bilan rad etish"
       ],
       "answer": 0,
       "why": "Yozuv leader ga ketdi, o'qish orqada qolgan replikadan. O'z yozuvidan keyin leader dan yoki LSN ga yetgan replikadan o'qish yetarli."
@@ -48,10 +48,10 @@
     {
       "q": "MySQL semi-sinxron replication da barcha replikalar 15 soniya javob bermadi. Nima bo'ladi?",
       "options": [
-        "Yozuvlar to'xtaydi",
-        "Leader replikalarni qayta ishga tushiradi",
-        "Timeout dan keyin leader jim asinxron rejimga o'tadi va durability kafolati vaqtincha yo'qoladi",
-        "Tranzaksiyalar rollback qilinadi"
+        "Barcha yozuvlar replikalardan kamida bittasi qaytguncha cheksiz to'xtab turadi",
+        "Leader javob bermagan replikalarni qayta ishga tushirib, tasdiqni kutishda davom etadi",
+        "Timeout'dan keyin asinxron rejimga jim o'tadi: durability kafolati vaqtincha yo'qoladi",
+        "Tasdiq kutayotgan tranzaksiyalar timeout'dan keyin avtomatik ravishda rollback qilinadi"
       ],
       "answer": 2,
       "why": "Semi-sinxron mavjudlikni ustun qo'yadi: rpl_semi_sync_source_timeout dan keyin asinxronga qaytadi."
@@ -59,10 +59,10 @@
     {
       "q": "Hisobot replikasida 20 daqiqalik so'rov 'canceling statement due to conflict with recovery' xatosi bilan tugadi. Sabab va trade-off?",
       "options": [
-        "Replika diski to'lgan",
-        "Leader dagi VACUUM so'rov ko'rishi kerak bo'lgan qator versiyalarini o'chirdi; hot_standby_feedback yoqish konfliktni kamaytiradi, lekin leader da bloat oshadi",
-        "Replika leader dan uzilgan",
-        "So'rov noto'g'ri yozilgan"
+        "Replika diski to'lgan; disk kattalashtirilsa ishlaydi, lekin replika narxi sezilarli oshadi",
+        "Leader'dagi VACUUM kerakli versiyalarni o'chirgan; `hot_standby_feedback` bloat evaziga yordam beradi",
+        "Replika leader'dan uzilgan; `wal_keep_size` oshirilsa yordam beradi, lekin leader diski ko'proq band bo'ladi",
+        "So'rov leader'dagi qulflarni kutib qolgan; `lock_timeout` oshirilsa yordam beradi, lekin latency oshadi"
       ],
       "answer": 1,
       "why": "max_standby_streaming_delay o'tgach replay davom etishi uchun so'rov bekor qilinadi. Alternativa - uzun delay, lekin lag oshadi."
@@ -70,10 +70,10 @@
     {
       "q": "GitHub 2018 hodisasida 43 soniyalik tarmoq uzilishi nega 24 soatdan ortiq degradatsiyaga aylandi?",
       "options": [
-        "Avtomatik failover primary larni boshqa regionga ko'chirdi va ikkala tomonda boshqasida yo'q yozuvlar paydo bo'ldi, xavfsiz qaytish imkonsiz bo'ldi",
-        "Backup lar buzilgan edi",
-        "MySQL versiyasi eskirgan edi",
-        "DNS TTL juda uzun edi"
+        "Avtomatik failover'dan keyin ikki regionda bir-birida yo'q yozuvlar qolib, qaytish xavfli bo'lgan",
+        "Uzilish paytida backup'lar buzilib, ma'lumotni replikalardan bittalab tiklashga to'g'ri kelgan",
+        "Eski MySQL versiyasi uzilishdan keyin replikatsiyani tiklay olmay, qo'lda yangilash talab qilingan",
+        "DNS TTL juda uzun bo'lib, klientlar 24 soat davomida o'chib qolgan eski primary'ga ulanishga uringan"
       ],
       "answer": 0,
       "why": "Replikatsiya qilinmagan yozuvlar ikki regionda qolgan. Xulosa: regionlararo avtomatik failover ni cheklash."
@@ -81,10 +81,10 @@
     {
       "q": "Foydalanuvchi sahifani ikki marta yangiladi: birinchisida yangi alert ko'rindi, ikkinchisida yo'q. Qaysi kafolat buzilgan va yechim?",
       "options": [
-        "Read-your-writes, leader dan o'qish",
-        "Consistent prefix, bitta partition",
-        "Linearizability, consensus",
-        "Monotonic reads, foydalanuvchining o'qishlarini doim bitta replikaga yo'naltirish"
+        "Read-your-writes: yozgandan keyingi o'qishlarni leader'dan qilish",
+        "Consistent prefix: bog'liq yozuvlarni bitta partition'ga joylash",
+        "Linearizability: replikalar orasida consensus protokolini yoqish",
+        "Monotonic reads: foydalanuvchi o'qishlarini bitta replikaga bog'lash"
       ],
       "answer": 3,
       "why": "Ikki so'rov lag i turlicha bo'lgan replikalarga tushgan. Bitta replikaga bog'lash vaqt orqaga ketishini oldini oladi."
@@ -92,10 +92,10 @@
     {
       "q": "DR replikasi boshqa regionda 6 soat uzilib qoldi, physical replication slot ishlatiladi. Leader da qanday xavf bor?",
       "options": [
-        "Hech qanday, slot avtomatik o'chiriladi",
-        "Leader replikaga qayta ulanishni to'xtatadi",
-        "Slot follower olmagan WAL ni saqlab turadi, pg_wal hajmi o'sib leader diski to'lishi mumkin",
-        "Leader asinxron rejimga o'tadi"
+        "Slot uzoq ishlatilmagani uchun darhol o'chadi va replikani noldan qurish kerak",
+        "Leader slotga tasdiq kelmaguncha barcha yangi commit'larni kutdirib, yozishni to'xtatadi",
+        "Slot olinmagan WAL'ni o'chirtirmay saqlaydi, shuning uchun leader diski to'lishi mumkin",
+        "Leader WAL'ni odatdagidek o'chiraveradi, replika esa qaytgach ma'lumotni jimgina yo'qotadi"
       ],
       "answer": 2,
       "why": "Replication slot WAL o'chirilishini to'xtatadi. max_slot_wal_keep_size va disk monitoringi kerak."
@@ -103,10 +103,10 @@
     {
       "q": "Qaysi tasdiq to'g'ri?",
       "options": [
-        "Replika backup o'rnini bosadi",
-        "Noto'g'ri DELETE replikalarga ham darhol ketadi, shuning uchun point-in-time recovery li backup alohida kerak",
-        "Sinxron replika DELETE ni rad etadi",
-        "Logical replication DELETE ni ko'chirmaydi"
+        "Replikalar bir necha nusxa saqlagani uchun alohida backup'ga ehtiyoj qolmaydi",
+        "Noto'g'ri DELETE replikaga ham tez boradi: PITR li backup alohida kerak",
+        "Sinxron replika xato DELETE'ni tasdiqlamay rad etib, ma'lumotni saqlab qoladi",
+        "Logical replication DELETE amallarini ko'chirmaydi, shuning uchun u backup bo'ladi"
       ],
       "answer": 1,
       "why": "Replication o'zgarishlarni ko'chiradi, xatolarni ham. Backup va PITR o'tmishdagi holatga qaytish imkonini beradi."

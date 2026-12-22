@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Serverda `uname -r` chiqishi `6.18.44-fc-v1782`. Bu satrning qismlari haqida to'g'ri gap qaysi?"
     options:
-      - "6 - distributiv versiyasi, 18 - oy, 44 - kun"
-      - "6.18 - kernel release (mainline versiyasi), .44 - shu release'ning stable yangilanishi, `-fc-v1782` - kernel qurilgan konfiguratsiyaning qo'shimcha (local version) qismi"
-      - "6.18.44 - glibc versiyasi, qolgani - arxitektura"
-      - "44 - kernel'dagi system call'lar soni"
+      - "`6` - distributiv versiyasi, `.18` - chiqqan oyi, `.44` - kuni, qolgani esa build raqami"
+      - "`6.18` - kernel release, `.44` - stable yangilanishi, `-fc-v1782` - local version"
+      - "`6.18.44` - glibc versiyasi, `-fc-v1782` esa kernel va protsessor arxitekturasini bildiradi"
+      - "`6.18` - kernel release, `.44` - system call'lar soni, `-fc-v1782` - distributiv versiyasi"
     answer: 1
     explain: "Kernel Makefile'ida `VERSION`, `PATCHLEVEL`, `SUBLEVEL` va `EXTRAVERSION` maydonlari bor; stable jamoa `x.y.z` ketma-ketligida yangilanish chiqaradi. `-fc-v1782` bu muhitdagi `CONFIG_LOCALVERSION`. Distributiv versiyasi `/etc/os-release` da (Ubuntu 24.04.5), libc versiyasi alohida (`ldd --version`)."
   - q: "Ilova Alpine asosidagi Docker image'da ishlaydi, host esa Ubuntu 24.04. Konteyner ichida `uname -r` va `ldd`/libc haqida nima to'g'ri?"
     options:
-      - "`uname -r` image'dagi Alpine kernel'ini ko'rsatadi, libc host'dan olinadi"
-      - "Ikkalasi ham image'dan olinadi: Alpine o'zining kernel'ini ham olib keladi"
-      - "Ikkalasi ham host'dan olinadi, chunki konteyner image'i faqat fayllar to'plami"
-      - "`uname -r` host kernel'ining versiyasini ko'rsatadi, libc (musl) va asboblar esa image ichidan keladi"
+      - "`uname -r` image'dagi Alpine kernel'ining versiyasini beradi, libc esa host'dan olinadi"
+      - "Ikkalasi ham image'dan: Alpine image o'z kernel'ini ham, musl libc'sini ham olib keladi"
+      - "Ikkalasi ham host'dan: konteyner host'ning kernel'i bilan birga uning libc'sini ham ulashadi"
+      - "`uname -r` host kernel'ini ko'rsatadi, musl libc va asboblar image'dan keladi"
     answer: 3
     explain: "Konteyner kernel'ni host bilan ulashadi: `uname` system call'i host kernel'ining release satrini qaytaradi. Image esa faqat userland'ni (libc, coreutils/busybox, kutubxonalar) beradi. Shu sabab konteyner ichidagi dastur uchun kernel'ning imkoniyatlari host'ga, libc'ning xatti-harakati image'ga bog'liq."
   - q: "Skript kernel versiyalarini matn sifatida saralaydi: `printf '6.9.0\\n6.18.44\\n5.15.0\\n' | sort` va oxirgi qatorni 'eng yangi' deb oladi. Muammo nima?"
     options:
-      - "Matn tartibida `6.9.0` `6.18.44` dan keyin keladi (`9` > `1`), shuning uchun eng yangi deb xato tanlanadi; raqamli taqqoslash kerak (`sort -V` yoki qismlarni songa aylantirish)"
-      - "Muammo yo'q, `sort` versiya raqamlarini har doim to'g'ri tushunadi"
-      - "Kernel versiyasini taqqoslab bo'lmaydi, faqat distributiv nomi bilan"
-      - "Faqat nuqtalar sonini solishtirish kerak"
+      - "Matn tartibida `6.9.0` `6.18.44` dan keyin turadi, raqamli `sort -V` kerak bo'ladi"
+      - "Muammo yo'q: `sort` nuqtali satrlarni versiya deb tanib, qismlarini son sifatida solishtiradi"
+      - "`sort` o'sish tartibida chiqaradi, shuning uchun eng yangi versiyani birinchi qatordan olish kerak"
+      - "Versiyalarni raqam bilan taqqoslab bo'lmaydi: avval distributiv nomi bo'yicha guruhlash kerak"
     answer: 0
     explain: "Lug'at tartibida belgi-belgi solishtiriladi: '6.9' dagi '9' '6.18' dagi '1' dan katta. Versiya qismlari (major, minor, patch) alohida son sifatida solishtirilishi kerak: 6.18 > 6.9. Shu xato package pinning va deploy skriptlarida uchrab turadi."
   - q: "Production serverda `apt upgrade` yangi `linux-image` paketini o'rnatdi, lekin `uname -r` hamon eski versiyani ko'rsatmoqda. Nega?"
     options:
-      - "`uname` ma'lumotni keshlaydi va ertasi kuni yangilanadi"
-      - "Paket o'rnatilmagan, `apt` xato haqida xabar bermagan"
-      - "Ishlayotgan kernel xotiraga bootda yuklangan; yangi image diskka yoziladi, lekin faqat qayta ishga tushirgandan (yoki livepatch bilan) keyin faol bo'ladi"
-      - "Yangi kernel faqat root foydalanuvchi uchun ko'rinadi"
+      - "`uname` versiyani keshda saqlaydi: kesh eskirgach, odatda ertasi kuni yangi versiya chiqadi"
+      - "`apt` yangi image'ni yuklab olgan, lekin uni diskka o'rnatish uchun alohida `apt install` kerak"
+      - "Kernel bootda xotiraga yuklangan: yangi image qayta yoqilgach faol bo'ladi"
+      - "Yangi kernel darhol faol bo'lgan, lekin `uname` uni faqat yangi ochilgan shell'da ko'rsatadi"
     answer: 2
     explain: "Ishlayotgan kernel - bootloader yuklagan kod; paket menejeri faqat diskdagi fayllarni almashtiradi. `uname -r` ishlayotgan kernel'ning release satrini `/proc/sys/kernel/osrelease` orqali beradi. Userland kutubxonalarida (libc) esa yangilanish yangi ishga tushadigan jarayonlarga ta'sir qiladi, reboot shart emas."
   - q: "Linus yangi release'ning `-rc1` versiyasini e'lon qildi (merge window yopildi). Bu bosqichda mainline'ga qanday o'zgarishlar qabul qilinadi?"
     options:
-      - "Yangi katta imkoniyatlar, chunki rc1 yangi sikl boshlanishi"
-      - "Faqat hujjat o'zgarishlari"
-      - "Hech qanday o'zgarish: kod muzlatilgan"
-      - "Asosan xatolarni tuzatish (regressiyalar); yangi imkoniyatlar keyingi merge window'ga qoladi"
+      - "Yangi katta imkoniyatlar: rc1 yangi sikl boshlanishi, shuning uchun ular hozir kiritiladi"
+      - "Faqat hujjat o'zgarishlari: kod rc1 da muzlatiladi, matnlar esa release'gacha yangilanadi"
+      - "Hech qanday o'zgarish: rc1 kodi muzlatilgan va release'gacha faqat sinovdan o'tkaziladi"
+      - "Asosan xato va regressiya tuzatishlari; yangi imkoniyatlar keyingi merge window'ni kutadi"
     answer: 3
     explain: "Kernel hujjatiga ko'ra rc1 stabilizatsiya boshlanganini bildiradi: keyingi 6-10 hafta davomida deyarli faqat muammolarni tuzatuvchi patch'lar qabul qilinadi, har hafta yangi rc chiqadi. Yangi katta imkoniyatlar merge window'da (ikki hafta atrofida) kiritiladi."
   - q: "Eski Node.js binary yillar oldingi kernel'da qurilgan va yangi kernel'da muammosiz ishlaydi. Ammo uchinchi tomon drayveri (kernel moduli) yangi kernel'da qayta kompilyatsiya talab qiladi. Nega bunday farq?"
     options:
-      - "Drayverlar user space dasturlaridan sekinroq, shuning uchun qayta kompilyatsiya kerak"
-      - "Kernel'dan user space'ga interfeys (system call'lar) barqaror saqlanadi, kernel ichidagi interfeys esa ataylab barqaror emas va o'zgarib turadi"
-      - "Node.js kernel interfeysidan foydalanmaydi"
-      - "Drayverlar boshqa dasturlash tilida yozilgan"
+      - "Drayverlar user space'dan sekinroq, shuning uchun har kernel'da qayta optimallanadi"
+      - "Syscall interfeysi barqaror, kernel ichidagi API esa barqaror emas"
+      - "Node.js kernel interfeysidan foydalanmaydi: hammasini V8 o'zi bajaradi"
+      - "Drayverlar C'da, Node.js JavaScript'da: shuning uchun binary'si eskirmaydi"
     answer: 1
     explain: "Kernel hujjatlari ikki interfeysni ajratadi: user space uchun syscall interfeysi o'zgarmasligi kafolatlanadi (eski binary'lar ishlashda davom etadi), kernel ichidagi API va binary interfeys esa barqaror emas, shuning uchun kernel'dan tashqarida yuradigan drayver har versiyada moslanishi kerak. Node.js ham `read`, `write` kabi system call'lar orqali kernel bilan gaplashadi."
   - q: "Ikkita mashinada kernel versiyasi bir xil: `6.18.44`. Biri `io_uring` ni qo'llaydi, ikkinchisida u o'chirilgan. Eng to'g'ri izoh qaysi?"
     options:
-      - "Bu mumkin emas: bir xil versiya bir xil imkoniyatni bildiradi"
-      - "Ikkinchi mashinada libc eskiroq"
-      - "Imkoniyatlar versiya raqami bilan emas, qurilish konfiguratsiyasi (`CONFIG_*`) va ish vaqtidagi sozlamalar bilan belgilanadi; ularni `/proc/config.gz` yoki `/boot/config-*` dan tekshirish kerak"
-      - "Ikkinchi mashinada foydalanuvchi root emas"
+      - "Bu mumkin emas: bir xil versiyadagi kernel'lar bir xil manbadan, demak imkoniyatlari ham bir xil"
+      - "Ikkinchi mashinada libc eskiroq: `io_uring` kernel'da emas, libc ichida amalga oshirilgan"
+      - "Imkoniyatni versiya emas, qurilishdagi `CONFIG_*` tanlovi va ish vaqtidagi sysctl'lar belgilaydi"
+      - "Ikkinchi mashinada dastur root emas: `io_uring` faqat root jarayonlari uchun kompilyatsiya qilinadi"
     answer: 2
     explain: "Kernel qurilganda yuzlab `CONFIG_*` parametrlari tanlanadi (bu muhitda hatto yuklanuvchi modullar ham o'chirilgan: `CONFIG_MODULES` o'rnatilmagan). Distributiv va bulut kernel'lari bir xil versiyada turli imkoniyatlar bilan chiqadi. Shu sabab versiya raqami imkoniyatlarning to'liq kafolati emas; konfiguratsiyani va sysctl'larni tekshiring."
 task:

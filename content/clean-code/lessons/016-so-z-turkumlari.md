@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Funksiya `function payment(order: Order): Promise<Receipt>` to'lovni amalga oshiradi va kvitansiya qaytaradi. Nomdagi asosiy muammo nima?"
     options:
-      - "Funksiya async bo'lmasligi kerak"
-      - "Nom ot shaklida, shuning uchun u amalni emas, narsani bildiradi: chaqiruv `payment(order)` o'qilganda nima sodir bo'lishi aniq emas"
-      - "Nom juda qisqa"
-      - "`Order` tipi noto'g'ri"
+      - "Funksiya `Promise` qaytargani uchun nomida `Async` qo'shimchasi yo'qligi chalg'itadi"
+      - "Nom ot shaklida bo'lgani uchun `payment(order)` qaysi amal bajarilishini aytmaydi"
+      - "Nom bitta so'zdan iborat va juda qisqa, unga `Data` yoki `Info` qo'shish kerak"
+      - "Muammo parametrda: funksiya butun `Order` o'rniga faqat `orderId` olishi kerak"
     answer: 1
     explain: "Martin va McConnell amal bajaradigan funksiyalarni fe'l (yoki fe'l + obyekt) bilan nomlashni tavsiya qiladi: `payForOrder`, `chargeOrder`. Ot shaklidagi nom o'quvchini u narsa qaytaradimi yoki ish bajaradimi, taxmin qilishga majbur qiladi."
   - q: "Qaysi boolean nomi eng yaxshi tanlangan?"
     options:
-      - "`notDisabled`"
-      - "`status`"
+      - "`isSubscriptionNotDisabled`"
+      - "`subscriptionStatusValue`"
       - "`hasActiveSubscription`"
-      - "`flag`"
+      - "`subscriptionBooleanFlag`"
     answer: 2
-    explain: "`hasActiveSubscription` savol sifatida o'qiladi va `if` ichida tabiiy jumla hosil qiladi. `notDisabled` ikki marta inkor (`!notDisabled`), `status` va `flag` esa boolean ekanini ham, nimani bildirishini ham aytmaydi."
+    explain: "`hasActiveSubscription` savol sifatida o'qiladi va `if` ichida tabiiy jumla hosil qiladi. `isSubscriptionNotDisabled` inkor ustiga qurilgan (`!isSubscriptionNotDisabled` ikki marta inkor), `subscriptionStatusValue` va `subscriptionBooleanFlag` esa qaysi holatda `true` bo'lishini aytmaydi."
   - q: "Martin `Manager`, `Processor`, `Data`, `Info` kabi so'zlarni klass nomida ishlatmaslikni maslahat beradi. Buning eng to'g'ri izohi qaysi?"
     options:
-      - "Bu so'zlar juda uzun"
-      - "Ular inglizcha emas"
-      - "TypeScript ularni taqiqlaydi"
-      - "Ular klass nima uchun javobgar ekanini aytmaydi va har qanday mantiqni o'ziga tortadigan \"magnit\" nomga aylanadi"
+      - "Bu so'zlar nomni uzaytiradi va import qatorlari hamda tip e'lonlarini o'qishni sezilarli qiyinlashtiradi"
+      - "Ular freymvorklarda band qilingan atamalar bo'lib, o'z klassingizda ishlatilsa, nom to'qnashuvi yuzaga keladi"
+      - "Ular klass holat saqlamasligini bildiradi, shuning uchun bunday nomli kodni oddiy funksiya qilib yozish kerak"
+      - "Ular klass javobgarligini aytmaydi va har qanday mantiqni o'ziga tortadigan \"magnit\"ga aylanadi"
     answer: 3
     explain: "`FleetManager` nima qiladi? Hamma narsa. Bunday nom klassga aniq chegara bermaydi va u tez orada God object'ga aylanadi (58-dars). Aniq ot (`TripPlanner`, `FuelReportBuilder`) javobgarlikni cheklaydi."
   - q: "Klassda `add`, `delete` va `start`, `finish` metodlari bor. McConnell nuqtai nazaridan nima yaxshilanishi mumkin?"
     options:
-      - "Qarama-qarshi amallar uchun an'anaviy juftliklarni ishlating: `add`/`remove`, `start`/`stop` yoki `begin`/`end`. Juftlik buzilsa, o'quvchi ular haqiqatan qarama-qarshi ekaniga shubha qiladi"
-      - "Barcha metodlarni `handle` bilan boshlash kerak"
-      - "Metodlarni bitta `execute(action)` ga birlashtirish kerak"
-      - "Hech narsa, bu nomlar yetarlicha yaxshi"
+      - "Qarama-qarshi amallarga an'anaviy juftliklar: `add`/`remove`, `start`/`stop` yoki `begin`/`end`"
+      - "Barcha metodlarni `handleAdd`, `handleDelete` kabi bitta `handle` prefiksi bilan boshlash"
+      - "To'rtta metodni bitta `execute(action)` metodiga birlashtirib, bajariladigan amalni parametrda uzatish"
+      - "Hech narsa: `add`/`delete` va `start`/`finish` McConnell tavsiya qilgan aniq juftliklar"
     answer: 0
     explain: "McConnell qarama-qarshi amallar uchun aniq juftliklarni (add/remove, begin/end, open/close, start/stop) izchil ishlatishni tavsiya qiladi. `add`/`delete` yoki `start`/`finish` aralashmasi o'quvchini simmetriya bor-yo'qligini tekshirishga majbur qiladi."
   - q: "React komponentida prop `onSave` va komponent ichida `handleSave` funksiyasi bor. Bu konvensiyaning mantiqi nima?"
     options:
-      - "Ikkalasi ham bir xil narsa, faqat uslub"
-      - "`handle` prefiksi funksiyani tezroq qiladi"
-      - "`on*` - komponent tashqariga e'lon qiladigan hodisa (nima sodir bo'ldi), `handle*` - shu hodisaga javob beradigan ichki funksiya"
-      - "`on*` faqat DOM hodisalari uchun"
+      - "Ikkalasi bir xil narsa: React prop'ni ham, funksiyani ham nomidan bir xil tarzda bog'laydi, bu shunchaki uslub"
+      - "`handle*` prefiksli funksiyani React o'zi memoizatsiya qiladi, `on*` prop esa har renderda qayta yaratiladi"
+      - "`on*` komponent tashqariga e'lon qiladigan hodisa, `handle*` esa shu hodisaga javob beradigan ichki funksiya"
+      - "`on*` faqat brauzerning DOM hodisalari uchun ajratilgan, `handle*` esa o'zingiz o'ylab topgan hodisalar uchun"
     answer: 2
     explain: "Bu React jamiyatida keng tarqalgan konvensiya: `on` prefiksi prop interfeysida \"bu hodisa sodir bo'lganda chaqiriladi\" degan shartnomani, `handle` esa uning implementatsiyasini bildiradi."
   - q: "`function isValidTrip(trip: Trip): boolean` xato topsa exception otadi, xato topmasa `true` qaytaradi va hech qachon `false` qaytarmaydi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "Nomni o'zgartirmaslik, chunki u baribir boolean qaytaradi"
-      - "Yoki haqiqiy predikat qiling (`false` qaytarsin), yoki nomni amalga moslang: `assertValidTrip(trip): void` yoki `validateTrip(trip): ValidationResult`"
-      - "Nomni `isValidTripOrThrow` qilish"
-      - "Exception'ni `console.log` bilan almashtirish"
+      - "Nomni o'zgartirmaslik: funksiya tipi `boolean` va u amalda boolean qaytargani uchun `is` prefiksi to'g'ri"
+      - "`false` qaytaradigan qilish yoki nomni amalga moslash: `assertValidTrip(trip): void`"
+      - "Exception tashlashni saqlab, chaqiruvchilarni har doim `try/catch` ichida `false` olishga majburlash"
+      - "Exception'ni `console.log` bilan almashtirib, funksiya avvalgidek `true` qaytarishda davom etsin"
     answer: 1
     explain: "`is*` savol beradi va javob kutadi. Exception otuvchi tekshiruv `assert*` kabi buyruq shaklida nomlanishi kerak. Nomning grammatik shakli funksiya shartnomasining bir qismi."
 task:

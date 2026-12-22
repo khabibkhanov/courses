@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Mijoz kabineti `sessionid` cookie bilan ishlaydi. Foydalanuvchi kirgan holda boshqa saytni ochdi va u saytdagi yashirin forma kabinetning `POST /api/limit` manziliga yuborildi. Nima uchun so'rov foydalanuvchi nomidan bajarilishi mumkin?"
     options:
-      - "Brauzer cookie'ni manzil egasiga qarab avtomatik qo'shadi, so'rov qaysi sahifadan boshlangani cookie qo'shishda muhim emas (SameSite bo'lmasa)"
-      - "Hujumchi sessiya cookie'sini o'qiydi"
-      - "Boshqa sayt kabinet serverini buzadi"
-      - "Forma yuborish HTTPS'ni o'chiradi"
+      - "Brauzer manzilga tegishli cookie'ni so'rovga o'zi avtomatik qo'shib yuboradi"
+      - "Hujumchi sahifasi sessiya cookie'sini o'qib olib, so'rovga qo'shadi"
+      - "Boshqa sayt kabinet serveridagi sessiyalar jadvaliga kira oladi"
+      - "Forma orqali yuborilgan so'rov server autentifikatsiyasidan o'tmaydi"
     answer: 0
-    explain: "CSRF hujumchi cookie'ni ko'rmasdan ishlaydi: brauzer manzilga tegishli cookie'ni so'rovga o'zi qo'shadi. Shuning uchun cookie asosidagi autentifikatsiya, qo'shimcha niyat tasdig'i (token, Origin tekshiruvi) bo'lmasa, cross-site so'rovlarga zaif."
+    explain: "CSRF hujumchi cookie'ni ko'rmasdan ishlaydi: brauzer manzilga tegishli cookie'ni so'rovga o'zi qo'shadi va SameSite bo'lmasa, so'rov qaysi sahifadan boshlangani muhim emas. Shuning uchun cookie asosidagi autentifikatsiya, qo'shimcha niyat tasdig'i (token, Origin tekshiruvi) bo'lmasa, cross-site so'rovlarga zaif."
   - q: "API faqat `Authorization: Bearer <token>` sarlavhasi bilan ishlaydi va token localStorage'da. Klassik CSRF bu yerda qanday baholanadi?"
     options:
-      - "Xavfli, chunki token avtomatik yuboriladi"
-      - "Xavfsiz, hech qanday xavf yo'q"
-      - "CSRF faqat GET uchun"
-      - "Klassik CSRF qo'llanmaydi, chunki brauzer sarlavhani o'zi qo'shmaydi; lekin token XSS'ga ochiq bo'ladi (19-dars)"
+      - "Xavfli: brauzer localStorage'dagi tokenni cross-site so'rovga o'zi qo'shib yuboradi"
+      - "Butunlay xavfsiz: token ishlatilsa, XSS va boshqa hujumlar ham ta'sir qilolmaydi"
+      - "CSRF faqat GET so'rovlariga qoladi: POST'da sarlavha avtomatik himoya beradi"
+      - "Klassik CSRF qo'llanmaydi, lekin localStorage'dagi token XSS'ga ochiq qoladi"
     answer: 3
-    explain: "Autentifikatsiya brauzer avtomatik qo'shmaydigan sarlavhada bo'lsa, boshqa sayt shu sarlavhani qo'sha olmaydi. Trade-off: token JavaScript'ga ko'rinadigan joyda turadi va XSS uni o'g'irlashi mumkin. 'Hech qanday xavf yo'q' degani noto'g'ri."
+    explain: "Autentifikatsiya brauzer avtomatik qo'shmaydigan sarlavhada bo'lsa, boshqa sayt shu sarlavhani qo'sha olmaydi. Trade-off: token JavaScript'ga ko'rinadigan joyda turadi va XSS uni o'g'irlashi mumkin (19-dars). 'Hech qanday xavf yo'q' degani noto'g'ri."
   - q: "Cookie `SameSite=Lax`. Hujumchi sahifasidagi `<form method=\"POST\" action=\"https://app.example/api/limit\">` yuborilganda nima bo'ladi?"
     options:
-      - "Cookie yuboriladi"
-      - "Cookie yuborilmaydi: Lax faqat cross-site GET navigatsiyani (xavfsiz metod) o'tkazadi, POST'ni emas"
-      - "So'rov umuman yuborilmaydi"
-      - "Cookie faqat HTTP'da yuboriladi"
+      - "Cookie yuboriladi: Lax cross-site forma POST'ini ham navigatsiya deb o'tkazadi"
+      - "Cookie yuborilmaydi: Lax cross-site POST so'rovida cookie'ni ushlab qoladi"
+      - "So'rov umuman yuborilmaydi: brauzer cross-site formani SameSite tufayli bloklaydi"
+      - "Cookie yuboriladi, lekin server javobini hujumchi sahifasi CORS tufayli o'qiy olmaydi"
     answer: 1
-    explain: "Lax cross-site ichki resurs so'rovlari va POST'da cookie yubormaydi, lekin top-level GET navigatsiyada yuboradi. Shu sabab GET orqali holat o'zgartirsangiz Lax himoya qilmaydi. So'rov yuboriladi, faqat cookie'siz keladi (autentifikatsiz)."
+    explain: "Lax cross-site ichki resurs so'rovlari va POST'da cookie yubormaydi, lekin top-level GET (xavfsiz metod) navigatsiyada yuboradi. Shu sabab GET orqali holat o'zgartirsangiz Lax himoya qilmaydi. So'rov yuboriladi, faqat cookie'siz keladi (autentifikatsiz)."
   - q: "Server `Sec-Fetch-Site` sarlavhasi bilan CSRF tekshiradi. `same-origin` va `none` ruxsat etilgan, qolganlari rad etiladi. Sarlavha umuman yo'q bo'lgan so'rov (eski brauzer) uchun qaysi yondashuv to'g'ri?"
     options:
-      - "Ruxsat berish, chunki sarlavha yo'q"
-      - "Origin (va kerak bo'lsa token) bilan zaxira tekshiruv; hech biri bo'lmasa rad etish"
-      - "Hech narsa qilmaslik"
-      - "Faqat Referer'ga tayanish"
+      - "Ruxsat berish: sarlavha yo'qligi so'rov cross-site emasligini anglatadi"
+      - "Origin yoki token bilan zaxira tekshiruv; hech biri bo'lmasa rad etish"
+      - "Alohida chora ko'rmaslik: eski brauzerlar cross-site cookie yubormaydi"
+      - "Referer bo'lsa tekshirish, u ham bo'lmasa so'rovni ishonchli deb qabul qilish"
     answer: 1
     explain: "Brauzer-tomon sarlavhalar bo'lmasa, tekshiruv fail-open bo'lmasligi kerak (3-dars). Zaxira: Origin sarlavhasi (POST'da odatda yuboriladi) yoki token. Referer Origin yo'q bo'lganda zaxira bo'lishi mumkin, lekin yolg'iz unga tayanish yetarli emas: sarlavhalar yo'q yoki `Origin: null` bo'lsa, bu same-origin dalili emas."
   - q: "Ilovada CSRF token to'g'ri joriy qilingan, lekin saytda stored XSS bor. Hujumchi CSRF tokenni qanday aylanib o'tadi?"
     options:
-      - "O'tolmaydi: token kriptografik himoya"
-      - "Faqat brauzerni o'zgartirish bilan"
-      - "XSS skripti sahifaning o'zida ishlaydi (same-origin): tokenni sahifadan o'qib, so'rovga qo'shadi"
-      - "Token faqat GET'da ishlaydi"
+      - "O'tolmaydi: token kriptografik tasodifiy, XSS uni ham taxmin qila olmaydi"
+      - "O'tolmaydi: same-origin siyosati skriptga tokenni o'qishga ruxsat bermaydi"
+      - "XSS sahifa ichida ishlaydi: tokenni o'qib, so'rovga qo'shadi"
+      - "Faqat tokenni serverdagi sessiya omboridan o'g'irlab olishi kerak bo'ladi"
     answer: 2
     explain: "XSS kodi ilova origin'ida ishlaydi va same-origin siyosati unga sahifa va token'ni o'qishga ruxsat beradi. Shu sababli XSS CSRF himoyalarining hammasini yengadi: avval XSS yopiladi (33-37-darslar)."
   - q: "Ilovada `GET /api/vehicle/7/block` mashinani bloklaydi. Nima uchun bu dizayn xavfli?"
     options:
-      - "GET xavfsiz metod hisoblanadi: uni cross-site havola, `<img>` va navigatsiya yuboradi, Lax cookie esa top-level GET navigatsiyada qo'shiladi, shuning uchun GET holat o'zgartirmasligi kerak"
-      - "GET sekin"
-      - "GET'da body yo'q"
-      - "Bloklash uchun POST ishlatish shart emas"
+      - "GET so'rovini havola va `<img>` ham yuboradi: u holatni o'zgartirmasligi kerak"
+      - "GET so'rovlari POST'dan sekinroq, bloklash esa kechikib bajarilishi mumkin"
+      - "GET'da body yo'q, shuning uchun mashina ID'sini xavfsiz uzatib bo'lmaydi"
+      - "Aslida xavfli emas: `SameSite=Lax` cross-site GET'da cookie'ni hech qachon qo'shmaydi"
     answer: 0
     explain: "HTTP'da GET xavfsiz metod bo'lishi kerak (11-dars). Cross-site `<a>`, `<img>` va navigatsiyalar GET yuboradi, Lax cookie esa top-level GET navigatsiyada qo'shiladi. Cheat Sheet buni SameSite himoyasi amalda eng ko'p buziladigan joy deb ataydi. Holatni o'zgartiruvchi amal POST/PUT/DELETE bo'lib, CSRF himoyasi ostida bo'lishi kerak."
 task:

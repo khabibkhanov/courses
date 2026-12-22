@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Cockburn'ning maqolasiga ko'ra Hexagonal arxitekturaning asosiy maqsadi nima?"
     options:
-      - "Ilovani oltita qatlamga bo'lish"
-      - "Mikroservislarga o'tishni osonlashtirish"
-      - "Ilovani foydalanuvchi, boshqa dastur, avtomatik test yoki batch skript bir xil darajada boshqara olishi va uni baza hamda qurilmalardan izolyatsiyada qurib, test qilish"
-      - "ORM'dan voz kechish"
+      - "Ilovani oltita qatlamga bo'lib, har bir tomonga bittadan aniq vazifa biriktirish"
+      - "Monolit ilovani port'lar bo'yicha kesib, mikroservislarga o'tishni osonlashtirish"
+      - "Ilovani foydalanuvchi ham, avtotest ham boshqarsin va u bazasiz test qilinsin"
+      - "ORM va framework'lardan voz kechib, baza bilan to'g'ridan-to'g'ri SQL orqali ishlash"
     answer: 2
     explain: "Maqsad (intent) bo'limi aynan shuni aytadi. Olti raqami muhim emas, Cockburn buni ochiq aytadi. Mikroservis va ORM bu g'oyaning mavzusi emas."
   - q: "Quyidagilardan qaysi biri driving (primary) adapter?"
     options:
-      - "PostgreSQL'ga yozadigan repository"
-      - "Kafka topic'idan buyurtma xabarlarini o'qib, ilovaning use case'ini chaqiradigan consumer"
-      - "SMS yuboradigan gateway klienti"
-      - "Valyuta kursini tashqi API'dan oladigan klient"
+      - "Buyurtmalarni PostgreSQL'ga yozadigan va undan o'qiydigan repository"
+      - "Kafka'dan xabar o'qib, ilovaning use case'ini chaqiradigan consumer"
+      - "Ilova so'rovi bo'yicha mijozga SMS yuboradigan tashqi gateway klienti"
+      - "Ilovaga kerak bo'lganda valyuta kursini tashqi API'dan oladigan klient"
     answer: 1
     explain: "Driving tomon ilovani harakatga keltiradi: HTTP controller, CLI, queue consumer, test. Repository, SMS va kurs klienti - ilova o'zi boshqaradigan driven (secondary) tomon."
   - q: "Jamoa `PaymentPort` interfeysini Stripe SDK metodlari bilan bir xil qilib yozdi: `createPaymentIntent`, `confirmCardPayment`, `retrievePaymentIntent`. Asosiy muammo nima?"
     options:
-      - "Port ilovaning ehtiyoji bilan emas, bitta vendor'ning API shakli bilan nomlangan; boshqa provayder yoki fake adapter uchun u noqulay va texnologiyani ichkariga olib kiradi"
-      - "Interfeysda metodlar juda kam"
-      - "Port nomi `Port` bilan tugamasligi kerak"
-      - "Muammo yo'q, SDK'ni aks ettirish eng xavfsiz yo'l"
+      - "Port ilova ehtiyojiga qarab emas, bitta vendor API'sining shaklida nomlab qo'yilgan"
+      - "Interfeysda metodlar juda kam: SDK'ning qolgan metodlari ham portga kirishi kerak"
+      - "Port nomi `Port` bilan tugagan, texnologiyadan mustaqil portda bu qo'shimcha bo'lmaydi"
+      - "Muammo yo'q: SDK'ni aynan aks ettirish adapterni yupqa va xavfsiz qiladi"
     answer: 0
     explain: "Port - ilova nuqtai nazaridan maqsadli suhbat. `charge`, `refund` kabi ilova tilidagi operatsiyalar to'g'ri. Vendor API'sini nusxalash adapter vazifasini portga ko'chiradi."
   - q: "Cockburn'ga ko'ra secondary (driven) port uchun tabiiy test adapteri qaysi?"
     options:
-      - "Production bazaning nusxasi"
-      - "FIT kabi test harness"
-      - "Selenium"
-      - "Xotiradagi mock yoki fake implementatsiya"
+      - "Production bazaning testdan oldin yangilanadigan nusxasi"
+      - "Portni tashqaridan boshqaruvchi FIT kabi test harness"
+      - "Ilova UI'sini brauzerda boshqaradigan Selenium skripti"
+      - "Xotirada ishlaydigan mock yoki fake adapter"
     answer: 3
     explain: "Maqolada primary portlar uchun FIT kabi test harness, secondary portlar (masalan, baza) uchun esa in-memory mock tabiiy adapter deb ko'rsatiladi."
   - q: "Hexagonal va Clean Architecture o'rtasidagi munosabat qaysi javobda to'g'ri berilgan?"
     options:
-      - "Ular bir-biriga zid: biri qatlamli, ikkinchisi qatlamsiz"
-      - "Hexagonal Clean Architecture'dan keyin paydo bo'lgan va uni almashtirgan"
-      - "Martin 2012 yilgi postida Hexagonal'ni o'zi umumlashtirgan arxitekturalardan biri sifatida sanaydi; ikkalasi ham bog'liqlikni domen tomon yo'naltiradi, Hexagonal esa ichkarini qatlamlarga bo'lishni talab qilmaydi"
-      - "Hexagonal faqat frontend uchun"
+      - "Ular bir-biriga zid: biri bog'liqlikni ichkariga, ikkinchisi tashqariga yo'naltiradi"
+      - "Hexagonal Clean Architecture'dan keyin paydo bo'lib, uning qatlamlarini bekor qilgan"
+      - "Martin Hexagonal'ni o'zi umumlashtirgan arxitekturalardan biri sifatida sanaydi"
+      - "Ular bog'liq emas: Clean Architecture backend uchun, Hexagonal esa frontend uchun"
     answer: 2
     explain: "Cockburn'ning maqolasi 2005 yilga oid, Martin'ning posti 2012 yilda. Clean Architecture ichkarini entity va use case'larga bo'ladi; Hexagonal faqat ichki va tashqi farqini qat'iy qiladi."
   - q: "Kichik loyihada har bir tashqi chaqiruv uchun alohida port ochildi: 14 ta port, ko'pchiligida bittadan metod. Cockburn'ning portlar soni haqidagi fikriga eng yaqin baho qaysi?"
     options:
-      - "To'g'ri, har bir tashqi chaqiruv o'z portiga ega bo'lishi shart"
-      - "Port maqsadli suhbat bo'yicha guruhlanadi; Cockburn odatda kam sonli (ikki-to'rt) port afzal ko'radi, aniq son esa mulohaza masalasi"
-      - "Portlar soni har doim oltita bo'lishi kerak"
-      - "Port ochish umuman kerak emas"
+      - "To'g'ri: har bir tashqi chaqiruv o'zining alohida portiga ega bo'lishi shart"
+      - "Port maqsadli suhbat bo'yicha guruhlanadi, odatda kam sonli port afzal"
+      - "Portlar soni aynan oltita bo'lishi kerak, shuning uchun 14 tasini birlashtirish lozim"
+      - "Kichik loyihada port umuman ochilmaydi: use case SDK'ni bevosita chaqiradi"
     answer: 1
     explain: "Cockburn aniq son tanlashni ko'p jihatdan mulohaza masalasi deydi va kichik sonni afzal ko'radi. Maydalangan portlar sayoz modullarga aylanadi (50-dars)."
 task:

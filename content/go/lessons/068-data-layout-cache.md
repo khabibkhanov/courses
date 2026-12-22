@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`struct{ A bool; B int64; C bool }` hajmi (amd64) va maydonlarni `B, A, C` tartibiga o'zgartirgandan keyingi hajmi qancha?"
     options:
-      - "10 bayt va 10 bayt: padding faqat massivlarda bo'ladi"
-      - "24 bayt va 16 bayt: int64 8 baytga tekislanadi, shuning uchun A dan keyin 7 bayt padding va C dan keyin 7 bayt padding bo'ladi; tartiblashdan keyin faqat oxirgi padding qoladi"
-      - "24 bayt va 24 bayt: Go maydonlarni o'zi qayta tartiblaydi"
-      - "16 bayt va 10 bayt"
+      - "10 va 10 bayt: padding faqat massiv elementlari orasida qo'shiladi"
+      - "24 va 16 bayt: `int64` tekislanishi sabab qo'shilgan padding tartiblashda kamayadi"
+      - "24 va 24 bayt: Go maydonlarni o'zi optimal tartiblagani uchun farq yo'q"
+      - "17 va 10 bayt: `bool` dan keyin padding faqat birinchi tartibda bo'ladi"
     answer: 1
     explain: "Go maydonlarni yozilgan tartibda joylashtiradi (qayta tartiblamaydi). A(1) + 7 padding + B(8) + C(1) + 7 padding = 24. B, A, C: 8 + 1 + 1 + 6 padding = 16. Lokal tajribada 48 baytlik Reading shu usul bilan 32 bayt bo'ldi."
   - q: "1 million yozuvdan faqat Speed maydonini yig'ish kerak. Struct 64 bayt (har yozuv bitta cache line). Nega massivlar strukturasi (SoA) tezroq?"
     options:
-      - "Chunki SoA kamroq goroutine ishlatadi"
-      - "Chunki Go struct maydonlarini o'qishni sekinlashtiradi"
-      - "Chunki SoA'da float64 qiymatlari kompilyatorga ko'rinmaydi"
-      - "AoS har yozuv uchun butun cache line'ni yuklaydi (64 MB) va uning 8 baytidan foydalanadi; SoA'da Speed massivi zich, faqat kerakli 8 MB o'qiladi va bitta cache line 8 qiymat beradi"
+      - "SoA'da yig'indi kamroq goroutine bilan bajariladi va sinxronlash xarajati kamayadi"
+      - "Go struct maydonini o'qishda har safar butun 64 baytni registrlarga nusxalaydi"
+      - "SoA'da `float64` massivini compiler har doim vector instruksiyalar bilan yig'adi"
+      - "SoA'da har bir cache line faqat kerakli `Speed` qiymatlari bilan to'liq to'ladi"
     answer: 3
     explain: "Xotira o'tkazuvchanligi va cache aynan shu yerda cheklanadi. Lokal o'lchovda 1 048 576 yozuv uchun AoS median 2.9 ms, SoA 0.75 ms oldi. Sabab qiymatlar soni emas, bir cache line'dan olingan foydali baytlar soni."
   - q: "Ikki goroutine bitta cache line'ga tushgan ikki alohida `atomic.Int64` ni yozmoqda. Sekinlashuv sababi nima?"
     options:
-      - "False sharing: har yozuv boshqa yadroning cache nusxasini bekor qiladi (invalidate), line yadrolar orasida qayta-qayta ko'chiriladi, garchi o'zgaruvchilar mantiqan mustaqil bo'lsa ham"
-      - "Data race, shuning uchun natija noto'g'ri bo'ladi"
-      - "atomic operatsiyalar goroutine'larni bitta thread'ga bog'laydi"
-      - "GC har yozuvda ishga tushadi"
+      - "False sharing: bir yadro yozuvi boshqa yadrodagi shu line nusxasini bekor qiladi"
+      - "Data race: ikki goroutine bitta line'ga yozadi va atomic qayta urinishga majbur"
+      - "Atomic operatsiyalar ikkala goroutine'ni bitta OS thread'ga navbat bilan bog'laydi"
+      - "Har bir atomic yozuv write barrier ishga tushirib, GC'ni ortiqcha band qiladi"
     answer: 0
     explain: "Operatsiyalar to'g'ri va race yo'q; muammo ish unumdorligida. Yozuv cache line darajasida kuzatiladi, shuning uchun bir line'dagi ikki mustaqil o'zgaruvchi 'bahslashadi'. Lokal tajribada ikki hisoblagich yonma-yon bo'lganda median 50 va 86 ms, 64 bayt masofa bilan 20 va 21 ms chiqdi."
   - q: "`shard` struct'iga `_ [56]byte` qo'shildi (jami 64 bayt). Massivning boshi 64 baytga tekislanmagan bo'lsa ham, qo'shni elementlar bitta cache line'ga tushmaydimi?"
     options:
-      - "Tushadi, shuning uchun alohida alignment kerak"
-      - "Tushmaydi, faqat elementlar soni juft bo'lsa"
-      - "Tushmaydi: qo'shni elementlarning hisoblagichlari orasidagi masofa aynan 64 bayt, ikki manzil 64 bayt oralig'ida bitta 64 baytlik line'da bo'la olmaydi. Faqat cache line 64 bayt deb faraz qilinadi (ba'zi arxitekturalarda 128)"
-      - "Tushmaydi, chunki Go ro'yxat boshini avtomatik 4096 ga tekislaydi"
+      - "Tushadi: boshlang'ich manzil tekislanmagan bo'lsa, padding o'z kuchini yo'qotadi"
+      - "Tushadi: ikki qo'shni elementning hisoblagichlari orasida atigi 8 bayt qoladi"
+      - "Tushmaydi: hisoblagichlar orasi 64 bayt (cache line ham 64 bayt deb faraz qilinsa)"
+      - "Tushmaydi: Go runtime har bir slice boshini avtomatik 4096 baytga tekislaydi"
     answer: 2
     explain: "Stride 64 bayt bo'lgani uchun ikki hisoblagich hech qachon bitta 64 baytlik line'ga sig'maydi, boshlang'ich manzil qanday bo'lmasin. Cache line hajmi esa platformaga bog'liq: bu mashinada 64 bayt (sysfs coherency_line_size), boshqa arxitekturalarda katta bo'lishi mumkin."
   - q: "Bir xil 1M elementli massivda, bir xil qiymatlarni yig'ishda indekslar ketma-ket bo'lganda 3.4 ms, tasodifiy tartibda 11.4 ms oldi. Bu nimani anglatadi?"
     options:
-      - "Tasodifiy sonlar generatori sekin"
-      - "Kirish tartibi cache va prefetch uchun muhim: ketma-ket o'qishda har cache line to'liq ishlatiladi va CPU keyingisini oldindan yuklaydi, tasodifiy o'qishda har kirish yangi line'ni yuklashga olib keladi"
-      - "Go bounds check'ni faqat tasodifiy tartibda bajaradi"
-      - "Massiv ketma-ket kirishda GC tomonidan tozalanmaydi"
+      - "Tasodifiy indekslarni hisoblaydigan generator yig'ishning o'zidan sekin ishlaydi"
+      - "Ketma-ket o'qish cache va prefetch'dan yaxshi foydalanadi, tasodifiy o'qish esa yo'q"
+      - "Go bounds check'ni faqat tasodifiy indekslarda bajaradi, ketma-ketda o'tkazib yuboradi"
+      - "Ketma-ket o'qishda GC massivni skanerlamaydi, tasodifiyda esa har safar skanerlaydi"
     answer: 1
     explain: "Ishlar soni bir xil, xotira kirish tartibi farq qiladi. Cache va hardware prefetcher ketma-ket naqshni yaxshi bashorat qiladi. Shu sabab zich slice'lar ko'rsatkichlar graflaridan tezroq ishlaydi."
   - q: "Qaysi holatda SoA'ga o'tish zarar qiladi yoki foyda bermaydi?"
     options:
-      - "Yozuvlar millionlab va bitta maydon bo'yicha hisoblash qilinganda"
-      - "Telemetriya ustuni bo'yicha agregatlar hisoblanganda"
-      - "Yozuvdagi deyarli barcha maydonlar birga o'qilganda yoki yozuv ko'rsatkich sifatida uzatilganda: bitta yozuvni yig'ish bir necha massivga tegishni talab qiladi, kod murakkablashadi"
-      - "Hech qachon, SoA har doim tezroq"
+      - "Yozuvlar millionlab bo'lib, hisob bitta maydon bo'yicha qilinadigan holatda"
+      - "Telemetriyaning bitta ustuni bo'yicha agregatlar hisoblanadigan holatda"
+      - "Deyarli barcha maydonlar birga o'qilsa yoki yozuv ko'rsatkich bilan uzatilsa"
+      - "Hech qachon: SoA har qanday kirish naqshida AoS'dan sekin bo'lmaydi"
     answer: 2
     explain: "SoA bitta yozuv maydonlarini turli massivlarga ajratadi: bitta yozuvga kirish bir nechta cache line'ni talab qiladi. Foyda faqat ko'p yozuvdagi kam maydon bo'yicha tahlilda ko'rinadi. Qaror profil va benchmark bilan qabul qilinadi."
 task:

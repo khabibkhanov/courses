@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Quyidagi qatorni ko'ring: `const d = 7; // ijara muddati, kunlarda`. Martin nuqtai nazaridan asosiy muammo nima?"
     options:
-      - "Raqam konstantaga chiqarilmagan"
-      - "Nom o'z vazifasini bajarmagan, uni komment to'ldiryapti: nom ma'noni ham, o'lchov birligini ham aytishi kerak edi"
-      - "`const` o'rniga `let` ishlatish kerak edi"
-      - "Komment inglizcha yozilmagan"
+      - "`7` raqami konstantaga chiqarilmagan, shu sababli uni boshqa joylarda takrorlab yozishga to'g'ri keladi"
+      - "Nom ma'no va o'lchov birligini aytmagan, shuning uchun nomning vazifasini yonidagi komment bajarib turibdi"
+      - "Qiymat keyin o'zgarishi mumkin bo'lgani uchun `const` o'rniga `let` bilan e'lon qilish kerak edi"
+      - "Komment o'zbekcha yozilgan, holbuki koddagi nom va izohlar bir xil tilda, inglizcha bo'lishi shart"
     answer: 1
     explain: "Martin qoidasi: agar nom komment talab qilsa, u niyatni ochmagan. `rentalPeriodDays` kabi nom kommentni ortiqcha qiladi. Konstantaga chiqarish ham foydali, lekin asosiy muammo nomda."
   - q: "McConnell yaxshi nom \"nima\"ni aytishi kerak, \"qanday\"ni emas, deydi. Qaysi juftlik shu g'oyani to'g'ri ko'rsatadi?"
@@ -32,26 +32,26 @@ quiz:
     explain: "`bitFlag` qiymat qanday saqlanganini aytadi, `isEngineRunning` esa u nimani anglatishini. Muammoga yo'naltirilgan nom o'quvchiga kerakli ma'lumotni beradi, implementatsiya o'zgarsa ham eskirmaydi."
   - q: "Ousterhout Sprite fayl tizimidagi xatoni misol qiladi. Undan qanday xulosa chiqadi?"
     options:
-      - "Bitta noaniq nom (`block`) ikki xil tushunchani anglatgani uchun xato uzoq vaqt topilmagan, ya'ni noaniq nom real bug manbai"
-      - "Qisqa nomlar har doim xatoga olib keladi"
-      - "Fayl tizimlarida nomlash muhim emas"
-      - "Xatoni testlar topishi kerak edi, nom bunga aloqasi yo'q"
+      - "Noaniq `block` nomi ikki xil tushunchani anglatib, topilishi juda qiyin bug'ga olib kelgan"
+      - "Qisqa nomlar har doim xatoga olib keladi, shuning uchun `block` o'rniga uzun nom kerak edi"
+      - "Fayl tizimi kabi past darajadagi kodda nomlash muhim emas, xato algoritmning o'zida bo'lgan"
+      - "Xatoni testlar topishi kerak edi, uzoq qidirilgani faqat test coverage kamligini ko'rsatadi"
     answer: 0
     explain: "Ousterhout misolida bir xil nom ham fizik, ham mantiqiy blok raqami uchun ishlatilgan. Kodni o'qigan odam to'g'ri tushunchani nazarda tutgan deb o'ylagan. Xulosa: noaniq nom kosmetik muammo emas, u xato yashirinadigan joy."
   - q: "Funksiyaga yaxshi nom topa olmayapsiz: u ham GPS nuqtalarini filtrlaydi, ham yoqilg'i hisobotini yuboradi. Fowler va Ousterhout bu vaziyatni qanday baholaydi?"
     options:
-      - "Nomni uzunroq qilish kifoya: `filterPointsAndSendFuelReport`"
-      - "Nomni umumiy qilish kerak: `process`"
-      - "Nom topish qiyinligi dizayndagi chuqurroq muammo belgisi: funksiya ikki xil ish qilyapti"
-      - "Komment yozib qo'yish yetarli"
+      - "Nomni uzunroq qilish kifoya: `filterPointsAndSendFuelReport` ikkala ishni ham halol aytadi"
+      - "Nomni umumiyroq qilish kerak: `process` yoki `handle` ikkala vazifani ham qamrab oladi"
+      - "Nom topish qiyinligi chuqurroq dizayn muammosining belgisi: funksiya ikki xil ishni qilyapti"
+      - "Funksiya ustiga ikkala vazifani tushuntiradigan batafsil komment yozib qo'yish yetarli"
     answer: 2
     explain: "Fowler \"Mysterious Name\" smell'i haqida yaxshi nom topilmasa, bu ko'pincha dizayn kasalligi belgisi ekanini aytadi. Ousterhout ham buni qizil bayroq deb hisoblaydi. Uzun yoki umumiy nom muammoni yashiradi, hal qilmaydi."
   - q: "Qaysi holatda qisqa, \"niyatni ochmaydigan\" ko'rinadigan nom oqilona?"
     options:
-      - "Modul darajasidagi eksport qilinadigan funksiya parametri"
-      - "Uch qatorli `map` callback'idagi element: `points.map((p) => p.speedKmh)`"
-      - "Ma'lumotlar bazasi ustuni nomi"
-      - "React komponent nomi"
+      - "Modul darajasida eksport qilinadigan funksiyaning parametrida"
+      - "Uch qatorli `map` callback'idagi elementda: `points.map((p) => p.speedKmh)`"
+      - "Ma'lumotlar bazasi jadvalining ko'p so'rovda ishlatiladigan ustunida"
+      - "Butun ilova bo'ylab import qilinadigan React komponent nomida"
     answer: 1
     explain: "Scope juda kichik va kontekst (`points`) nomning ma'nosini to'liq beradi. Eksport qilinadigan narsalar, DB ustunlari va komponentlar esa keng scope'ga ega, ular uchun qisqa nom qimmatga tushadi."
 task:

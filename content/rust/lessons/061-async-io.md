@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "`socket.read(&mut bufer).await` `Ok(0)` qaytardi (bufer bo'sh emas). Bu nimani anglatadi?"
     options:
-      - "Peer hozircha ma'lumot yubormadi, yana urinib ko'rish kerak"
-      - "Xato: nol bayt o'qish mumkin emas"
-      - "Timeout tugadi"
-      - "Peer ulanishni (yozish tomonini) yopdi: EOF. O'qish tsiklidan chiqish kerak"
+      - "Peer hozircha ma'lumot yubormadi, birozdan keyin qayta o'qish kerak"
+      - "Xato yuz berdi: nol bayt o'qilishi buzilgan ulanishni bildiradi"
+      - "Ichki o'qish timeout'i tugadi, ulanish esa hali ham ochiq turibdi"
+      - "Peer yozish tomonini yopdi (EOF), o'qish tsiklidan chiqish kerak"
     answer: 3
     explain: "Ma'lumot yo'q bo'lsa `read` Pending qiladi (await ichida kutadi), Ok(0) qaytarmaydi. Ok(0) bo'sh bo'lmagan bufer uchun faqat stream tugaganini bildiradi. Bu holda keyingi read'lar ham darhol Ok(0) qaytaradi, shuning uchun tsiklda EOF'ni tekshirmasangiz, CPU'ni to'ldiradigan cheksiz tsikl hosil bo'ladi."
   - q: "Mijoz TCP orqali ketma-ket ikkita xabar yubordi: `write_all(b\"AAAA\")` va `write_all(b\"BBBB\")`. Server tomonida `read(&mut [0u8; 16])` ikki marta chaqirilsa, natijalar qanday bo'lishi mumkin?"
     options:
-      - "Aniq ikki marta 4 bayt: TCP har write chegarasini saqlaydi"
-      - "Birinchi read AAAABBBB (8 bayt) qaytarishi mumkin: TCP bayt oqimi, xabar chegarasi yo'q"
-      - "Birinchi read har doim 16 bayt kutadi va bufer to'lguncha Pending qiladi"
-      - "Ikkinchi read Err qaytaradi, chunki bufer yetarli emas"
+      - "Aniq ikki marta 4 baytdan: TCP har bir `write` chegarasini saqlaydi"
+      - "Birinchisi AAAABBBB ni qaytarishi mumkin: TCP oqimida xabar chegarasi yo'q"
+      - "Birinchi read 16 baytlik bufer to'lguncha albatta Pending bo'lib turadi"
+      - "Ikkinchi read Err qaytaradi, chunki bufer ikkala xabarga mo'ljallanmagan"
     answer: 1
     explain: "TCP xabarlarni emas, baytlar oqimini uzatadi. read mavjud baytlarning bir qismini yoki hammasini berishi mumkin (1 dan bufer hajmigacha). Shuning uchun protokolda xabar chegarasini o'zingiz belgilaysiz: qator oxiri (`\\n`), uzunlik prefiksi yoki ajratuvchi (framing)."
   - q: |
@@ -43,36 +43,36 @@ quiz:
       }
       ```
     options:
-      - "`read` faqat `&mut [u8]` emas, `Vec<u8>` qabul qiladi"
-      - "TcpStream::connect async emas"
-      - "`read` metodi `AsyncReadExt` trait'ida, u scope'ga import qilinmagan (E0599)"
-      - "`main` Result qaytara olmaydi"
+      - "`read` `&mut [u8]` ni emas, faqat `Vec<u8>` ni qabul qiladi"
+      - "`TcpStream::connect` async emas, unga `.await` yozib bo'lmaydi"
+      - "`AsyncReadExt` trait'i scope'ga import qilinmagan (E0599)"
+      - "`main` async bo'lgani uchun `std::io::Result` qaytara olmaydi"
     answer: 2
     explain: "`read`, `write_all` kabi qulay metodlar `AsyncReadExt`/`AsyncWriteExt` extension trait'larida. Rust'da trait metodini chaqirish uchun trait scope'da bo'lishi kerak: `use tokio::io::AsyncReadExt;`. Compiler xato matnida aynan shuni taklif qiladi. Asosiy AsyncRead trait'ida faqat `poll_read` bor."
   - q: "Echo server uchun `io::copy(&mut socket, &mut socket).await` yozildi. Nima uchun xato (E0499) va qanday tuzatiladi?"
     options:
-      - "`copy` faqat fayllar bilan ishlaydi: `TcpStream` uchun qo'lda tsikl yozish kerak"
-      - "Bitta socket'ga ikki marta `&mut` olinmoqda: `socket.split()` yoki `io::split` bilan o'qish va yozish tomonlarini ajratish kerak"
-      - "Socket Clone bo'lishi kerak: `socket.clone()` bilan nusxa olish"
+      - "`copy` faqat fayllar bilan ishlaydi, `TcpStream` uchun tsikl yozish kerak"
+      - "Ikki marta `&mut socket` olinyapti, uni `split()` bilan ajratish kerak"
+      - "Socket Clone bo'lishi kerak, ikkinchi argumentga `socket.clone()` beriladi"
       - "`copy` async emas, uni `spawn_blocking` ichida chaqirish kerak"
     answer: 1
     explain: "Reader va writer sifatida bir xil `socket` uchun ikkita `&mut` borrow bir vaqtda mavjud bo'la olmaydi: borrow checker qoidasi (12-dars). TcpStream::split ikkita yarim (ReadHalf, WriteHalf) beradi: ular bir-birini bloklamaydi. TcpStream Clone emas. copy async va TcpStream bilan ishlaydi."
   - q: "`socket.write(&xabar).await?` natijasi `Ok(5)`, `xabar` esa 12 bayt. To'g'ri xulosa qaysi?"
     options:
-      - "12 baytning faqat 5 tasi yozildi: `write` qisman yozishi mumkin, to'liq yuborish uchun `write_all` ishlatish kerak"
-      - "Hamma 12 bayt yozildi, 5 esa yozish urinishlari soni"
-      - "Qolgan 7 bayt avtomatik navbatga qo'yildi va yuboriladi"
-      - "Xato yuz berdi, lekin xato kodi Ok bilan o'ralgan"
+      - "Faqat 5 bayt yozildi, to'liq yuborish uchun `write_all` kerak"
+      - "Hamma 12 bayt yozildi, 5 esa tizim chaqiruvlari sonini bildiradi"
+      - "Qolgan 7 bayt navbatga qo'yildi va tokio ularni o'zi yuboradi"
+      - "Yozishda xato bo'ldi, 5 esa `Ok` ichiga o'ralgan xato kodidir"
     answer: 0
     explain: "`write` bufer ichidan bir qismini yozishi va yozilgan bayt sonini qaytarishi mumkin. Qolganini yozish uchun yana chaqirish kerak. `write_all` buni tsiklda o'zi bajaradi va hammasi yozilguncha (yoki xato bo'lguncha) kutadi. Shuning uchun xabar yuborishda odatda `write_all` ishlatiladi."
   - q: "Async server ichida `std::net::TcpListener::accept()` ishlatish qanday xato?"
     options:
-      - "Hech qanday: `std::net` ham async ishlaydi"
-      - "Kompilyatsiya bo'lmaydi: std tiplari async kontekstda taqiqlangan"
-      - "accept thread'ni bloklaydi: bu worker'dagi boshqa task'lar ulanish kelguncha ishlamaydi. `tokio::net::TcpListener::accept().await` kerak"
-      - "Faqat Windows'da muammo"
+      - "Xato emas: `std::net` runtime ichida o'zi non-blocking ishlaydi"
+      - "Kompilyatsiya bo'lmaydi: std I/O tiplari async kontekstda taqiqlangan"
+      - "Thread bloklanadi va shu worker'dagi boshqa task'lar to'xtab qoladi"
+      - "Muammo faqat Windows'da chiqadi, Linux'da thread uxlamaydi"
     answer: 2
-    explain: "std'ning accept/read/write funksiyalari OS chaqiruvini sinxron bajaradi va thread'ni uxlatadi. Async task'da bu worker thread'ni band qiladi va shu worker'dagi barcha task'lar to'xtaydi (66-dars). Tokio tiplari esa soketni non-blocking rejimda ishlatadi, tayyor bo'lmasa task'ni Pending qilib, waker orqali uyg'otiladi. Kompilyator std chaqiruvini tekshirmaydi."
+    explain: "std'ning accept/read/write funksiyalari OS chaqiruvini sinxron bajaradi va thread'ni uxlatadi. Async task'da bu worker thread'ni band qiladi va shu worker'dagi task'lar to'xtaydi (66-dars). `tokio::net::TcpListener::accept().await` esa soketni non-blocking rejimda ishlatadi, tayyor bo'lmasa task'ni Pending qilib, waker orqali uyg'otiladi. Kompilyator std chaqiruvini tekshirmaydi."
 task:
   title: "Qator protokoli: koordinatani tekshiradigan xizmat"
   prompt: |

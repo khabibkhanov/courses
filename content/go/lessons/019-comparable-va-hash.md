@@ -16,49 +16,49 @@ sources:
 quiz:
   - q: "type Reading struct{ Device string; Samples []float64 }. r1 == r2 yozilsa nima bo'ladi?"
     options:
-      - "Samples elementlari bo'yicha taqqoslanadi"
+      - "Samples ham elementma-element taqqoslanib, natija chiqadi"
       - "Kompilyatsiya xatosi: slice maydonli struct comparable emas"
-      - "Run-time panic: slice taqqoslanmaydi"
+      - "Run-time panic: slice maydonini taqqoslab bo'lmaydi"
       - "Faqat Device taqqoslanadi, Samples e'tiborga olinmaydi"
     answer: 1
     explain: "Struct faqat barcha maydonlari comparable bo'lsa comparable. Slice, map va funksiya tiplari faqat nil bilan taqqoslanadi, shuning uchun bunday struct'ni == bilan taqqoslash kompilyatsiya vaqtida rad etiladi. Panic faqat interface orqali, tip kompilyatsiyada noma'lum bo'lganda chiqadi."
   - q: "var a, b any = []int{1}, []int{1}; a == b ifodasi qanday natija beradi?"
     options:
-      - "true, chunki elementlar teng"
-      - "false, chunki slice'lar turli massivlarga qaraydi"
-      - "Kompilyatsiya xatosi"
-      - "Run-time panic: bir xil dinamik tip, lekin bu tip comparable emas"
+      - "true, chunki dinamik tiplar bir xil va elementlar ham birma-bir teng"
+      - "false, chunki ikki slice alohida-alohida massivlarga ishora qiladi"
+      - "Kompilyatsiya xatosi: []int ni == qilib bo'lmaydi"
+      - "Run-time panic: dinamik tip bir xil, lekin comparable emas"
     answer: 3
     explain: "Interface qiymatlari dinamik tiplari bir xil bo'lib, bu tip comparable bo'lmasa, taqqoslash run-time panic beradi (biz o'lchaganimizda: comparing uncomparable type []int). Dinamik tiplar turlicha bo'lsa panic yo'q, natija false."
   - q: "func Index[T comparable](s []T, v T) int. Index([]any{1, \"x\"}, \"x\") va Index([]any{[]int{1}}, []int{1}) chaqiruvlari haqida qaysi gap to'g'ri?"
     options:
-      - "Ikkalasi ham kompilyatsiya bo'lmaydi: any comparable emas"
-      - "Ikkalasi ham kompilyatsiya bo'ladi; birinchisi ishlaydi, ikkinchisi run-time'da panic beradi"
-      - "Ikkalasi ham kompilyatsiya bo'ladi va false/-1 qaytaradi"
-      - "Faqat birinchisi kompilyatsiya bo'ladi"
+      - "Ikkalasi ham kompilyatsiya bo'lmaydi: any comparable cheklovini qanoatlantirmaydi"
+      - "Ikkalasi kompilyatsiya bo'ladi, ikkinchisi run-time'da panic beradi"
+      - "Ikkalasi ham ishlaydi: birinchisi 1, ikkinchisi esa slice'lar farqli deb -1 beradi"
+      - "Faqat birinchisi kompilyatsiya bo'ladi, ikkinchisi rad etiladi"
     answer: 1
     explain: "Interface tiplari comparable cheklovini qanoatlantiradi (spetsifikatsiya: ular strictly comparable emas, lekin satisfy qiladi), lekin taqqoslash panic berishi mumkin. Biz o'lchaganimizda birinchi chaqiruv 1 qaytardi, ikkinchisi panic berdi. Strictly comparable tip bilan bu xavf yo'q."
   - q: "maphash.Comparable(seed, v) ni ikkita turli jarayonda bir xil v uchun chaqirsak, hash qiymatlari qanday bo'ladi?"
     options:
-      - "Har doim bir xil, chunki funksiya deterministik"
-      - "Seed har jarayonda tasodifiy MakeSeed bilan olinadi va jarayondan tashqariga chiqmaydi, shuning uchun qiymatlar mos kelishi shart emas"
-      - "Faqat mashinaning protsessoriga bog'liq"
-      - "Har doim turlicha, hatto bir jarayon ichida ham"
+      - "Doim bir xil: Comparable deterministik va seed qiymati hashga umuman ta'sir qilmaydi"
+      - "Mos kelishi shart emas: seed tasodifiy va jarayondan tashqariga chiqmaydi"
+      - "Bir xil protsessorda mos keladi: hash faqat CPU turiga bog'liq"
+      - "Doim turlicha, hatto bitta jarayonda bir seed bilan ham"
     answer: 1
     explain: "Hujjat: Seed tasodifiy qiymat, bir jarayon bilan chegaralangan va boshqa jarayonda qayta yaratib bo'lmaydi. Bir seed va teng qiymatlar uchun hash teng. Shu sababli maphash hash'ni diskka yoki tarmoqqa saqlash uchun yaroqsiz."
   - q: "Telemetriyada 200 ming yozuvning har birida bir xil uzun model matni saqlanadi. unique.Handle[string] bu yerda nimani beradi?"
     options:
-      - "Matn kompilyatsiya vaqtida konstantaga aylanadi"
-      - "Har yozuv matn nusxasini saqlaydi, lekin GC ularni birlashtiradi"
-      - "Yozuvlar bitta kanonik nusxaga ishora qiluvchi handle saqlaydi; handle'larni taqqoslash pointer taqqoslashiga o'xshash arzon"
-      - "Matn sha256 bilan qisqartiriladi"
+      - "Matn kompilyatsiya vaqtida konstantaga aylanib, binary ichida bir marta saqlanadi"
+      - "Har yozuv o'z nusxasini saqlaydi, keyin GC bir xil matnlarni o'zi birlashtiradi"
+      - "Yozuvlar bitta kanonik nusxaga ishora qiluvchi arzon handle saqlaydi"
+      - "Matn sha256 bilan qisqa xeshga almashtirilib, yozuvlarda faqat o'sha saqlanadi"
     answer: 2
     explain: "unique.Make teng qiymatlar uchun bir xil handle qaytaradi; handle ichida kanonik qiymatga pointer bor. Bizning o'lchovimizda 200 ming yozuv uchun oddiy string maydonlari taxminan 12.5 MiB, handle'lar esa taxminan 1.5 MiB egalladi. Handle'lar teng bo'lishi qiymatlar teng bo'lishiga ekvivalent."
   - q: "NaN kalit sifatida map'ga qo'yilsa va keyin xuddi shu NaN bilan o'qilsa nima bo'ladi?"
     options:
-      - "Qiymat topiladi, chunki bit ko'rinishi bir xil"
-      - "Panic"
-      - "Topilmaydi: NaN != NaN, shuning uchun har bir qo'yish yangi yozuv yaratadi va uni o'qib bo'lmaydi"
+      - "Topiladi, chunki map kalitlarni bit ko'rinishi bo'yicha solishtiradi"
+      - "Panic: map NaN kalitni qidirishda to'xtaydi"
+      - "Topilmaydi: NaN != NaN, har qo'yish yangi yozuv yaratadi"
       - "Kompilyatsiya xatosi: float kalit bo'la olmaydi"
     answer: 2
     explain: "Float tipi comparable, lekin NaN o'ziga teng emas. Shuning uchun NaN kalitli yozuvni qayta topib bo'lmaydi va har insert yangi yozuv beradi. maphash.Comparable hujjati ham v != v bo'lsa hash tasodifiy taqsimlanishini aytadi. Kalit sifatida float ishlatsangiz, NaN'ni oldindan rad eting."

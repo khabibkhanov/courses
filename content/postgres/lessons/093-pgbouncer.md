@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Transaction pooling'da ilova autocommit rejimida `SET search_path = tenant_a` bajaradi va keyin so'rov yuboradi. Ba'zan so'rov noto'g'ri tenant ma'lumotini qaytaradi. Sabab?"
     options:
-      - "PostgreSQL search_path ni global saqlaydi va hamma sessiyaga ulashadi"
-      - "SET va keyingi so'rov turli tranzaksiyada va pooler ularni turli server ulanishiga berishi mumkin; qiymat server ulanishida qolib, keyingi klientga ham o'tishi mumkin"
-      - "search_path faqat superuser tomonidan o'zgartiriladi"
-      - "Pooler SET buyruqlarini hech qachon serverga yubormaydi"
+      - "PostgreSQL `search_path`ni global saqlab, uni hamma sessiyalar orasida ulashadi"
+      - "SET va so'rov turli server ulanishlariga tushishi, qiymat esa boshqaga o'tishi mumkin"
+      - "`search_path`ni superuser o'zgartiradi, oddiy rolning SET'i jimgina e'tiborsiz qoladi"
+      - "Pooler transaction rejimida SET buyruqlarini serverga yubormay, tashlab yuboradi"
     answer: 1
     explain: "Transaction rejimida server ulanishi faqat tranzaksiya davomida klientga biriktiriladi. Autocommit SET alohida tranzaksiya: u bir ulanishda bajarilib, keyingi so'rov boshqasiga tushishi, yoki qiymat qolib boshqa klientning so'roviga ta'sir qilishi mumkin. Xavfsiz yo'l: BEGIN ichida SET LOCAL yoki set_config(..., true) (laboratoriyadagi mashq) yoki rol darajasidagi sozlama."
   - q: "Ilova cron ishini bir nusxada ishlatish uchun pg_advisory_lock(42) ishlatadi va transaction pooling ortida COMMIT qiladi. Nima ko'rinadi?"
     options:
-      - "Qulf COMMIT bilan avtomatik bo'shaydi"
-      - "Pooler qulflarni o'zi kuzatib bo'shatadi"
-      - "Qulf server ulanishiga tegishli bo'lib qoladi: tranzaksiyadan keyin ham ushlab turiladi, pooler ulanishni boshqa klientga berganda esa qulf egasi chalkashadi; xavfsiz variant - pg_advisory_xact_lock yoki to'g'ridan-to'g'ri/session rejimdagi ulanish"
-      - "Faqat shu klient qulfni qayta ololmaydi, qolgan hammasi ola oladi"
+      - "Qulf COMMIT bilan avtomatik bo'shaydi va keyingi cron nusxasi uni oladi"
+      - "Pooler advisory qulflarni o'zi kuzatib, tranzaksiya oxirida bo'shatadi"
+      - "Session qulf COMMIT'dan keyin ham server ulanishida qolib ketadi"
+      - "Shu klient qulfni qayta ololmaydi, boshqa hamma klientlar esa ola oladi"
     answer: 2
     explain: "Session-level advisory lock tranzaksiya oxirida bo'shamaydi: laboratoriyada pg_locks da COMMIT dan keyin 1001 qoladi, xact qulfi (1002) esa yo'qoladi. Pooler ulanishni boshqa klientga bersa, qulf yangi klientga 'tegishli' ko'rinadi (advisory lock bir sessiya ichida qayta olinadi), asl klient esa uni qaytarib bo'shata olmaydi. 68-darsdagi xact variant pooler bilan mos."
   - q: "Ilova LISTEN/NOTIFY orqali kanalni tinglaydi. Qaysi ulanish turi to'g'ri?"
     options:
-      - "Transaction rejimidagi pooler: LISTEN har tranzaksiyada qayta yuboriladi"
-      - "Statement rejimidagi pooler: eng tez"
-      - "Hech qanday ulanish: LISTEN replikada ishlaydi"
-      - "To'g'ridan-to'g'ri PostgreSQL'ga yoki session rejimidagi ulanish: LISTEN sessiya holati, server ulanishi klientga doimiy biriktirilgan bo'lishi kerak"
+      - "Transaction rejimidagi pooler: LISTEN har tranzaksiyada avtomatik qayta yuboriladi"
+      - "Statement rejimidagi pooler: bildirishnoma har so'rov bilan eng tez yetib keladi"
+      - "Replika ulanishi: LISTEN standby'da ishlab, primary'ni bo'shatadi"
+      - "To'g'ridan-to'g'ri yoki session rejimi: LISTEN doimiy ulanishni talab qiladi"
     answer: 3
     explain: "LISTEN ro'yxatga olish sessiyaga bog'liq: bildirishnomalar shu server ulanishiga keladi. Transaction yoki statement rejimida ulanish keyingi klientga o'tadi, ro'yxat esa qoladi yoki yo'qoladi. Shuning uchun LISTEN/NOTIFY, kursor bilan uzoq o'qish, replikatsiya ulanishlari pooler'ning transaction rejimidan tashqarida ishlaydi."
   - q: "Transaction pooling'ga o'tgandan keyin ilovada vaqti-vaqti bilan 'prepared statement does not exist' xatosi chiqa boshladi. Eng to'g'ri tahlil qaysi?"
     options:
-      - "PostgreSQL prepared statement'larni 5 daqiqadan keyin o'chiradi"
-      - "Nomli prepared statement bir server ulanishida tayyorlangan, keyingi bajarish esa boshqa ulanishga tushgan; yechim - drayverda nomli statement'larni o'chirish, protokol darajasidagi prepared statement'ni qo'llaydigan pooler versiyasi/sozlamasi yoki session rejimi"
-      - "plan_cache_mode = force_generic_plan xatoni to'g'rilaydi"
-      - "Faqat ilovadagi pool hajmini oshirish yordam beradi"
+      - "PostgreSQL prepared statement'larni 5 daqiqa ishlatilmasa, o'zi o'chiradi"
+      - "Statement bir server ulanishida tayyorlangan, bajarish esa boshqasiga tushgan"
+      - "`plan_cache_mode` auto bo'lgani uchun generic reja statement'ni o'chiradi"
+      - "Ilova pool'i kichik: statement'lar navbatda turib, muddati tugaydi"
     answer: 1
-    explain: "Prepared statement sessiya (server ulanishi) ichida yashaydi va ulashilmaydi (62-dars). Pooler ulanishni almashtirsa, statement topilmaydi. Drayver va pooler birgalikda sozlanadi; PgBouncer'ning yangi versiyalari protokol darajasidagi statement'larni kuzatishi mumkin, aniq imkoniyat va sozlama versiyaga bog'liq va hujjatdan tekshiriladi. plan_cache_mode xatoga aloqasi yo'q."
+    explain: "Prepared statement sessiya (server ulanishi) ichida yashaydi va ulashilmaydi (62-dars). Pooler ulanishni almashtirsa, statement topilmaydi. Yechim: drayverda nomli statement'larni o'chirish, protokol darajasidagi prepared statement'ni qo'llaydigan pooler versiyasi yoki sozlamasi, yoxud session rejimi; aniq imkoniyat versiyaga bog'liq va hujjatdan tekshiriladi. plan_cache_mode'ning xatoga aloqasi yo'q."
   - q: "2000 ta klient ulanishi bor, serverda 100 ta ulanish mumkin va pooler pool hajmi 20 ga o'rnatilgan. Mijozlar 'sekin' deyapti, PostgreSQL CPU'si esa bo'sh. Qaysi ko'rsatkichni birinchi ko'rasiz?"
     options:
-      - "pg_stat_user_tables.seq_scan"
-      - "pg_stat_io.hits"
-      - "PgBouncer admin konsolida SHOW POOLS: cl_waiting (navbatda kutayotgan klientlar) va maxwait; kutish pool hajmi yetmasligi yoki uzun tranzaksiyalardan bo'lishi mumkin"
-      - "pg_stat_checkpointer.num_timed"
+      - "`pg_stat_user_tables.seq_scan`: sekinlik indekssiz jadval o'qishlaridan kelayotgani"
+      - "`pg_stat_io.hits`: cache hit pastligi klientlarni kutdirayotgani"
+      - "`SHOW POOLS`: `cl_waiting` va `maxwait`, ya'ni pooler navbatidagi kutish"
+      - "`pg_stat_checkpointer.num_timed`: checkpoint'lar so'rovlarni to'sayotgani"
     answer: 2
     explain: "Server bo'sh, klientlar sekin degani: kutish pooler ichida, navbatda. cl_waiting va maxwait buni ko'rsatadi. Sabab: pool hajmi kichik, yoki bir nechta tranzaksiya serverni uzoq band qilmoqda (ochiq tranzaksiya, uzun so'rov). Pool hajmini oshirish oxirgi qadam: avval navbat sababini toping."
   - q: "Rol uchun ALTER ROLE app SET work_mem = '64MB' qilindi. PgBouncer 'app' foydalanuvchisi bilan serverga ulanadi, klientlar ham 'app' bilan keladi. Nima bo'ladi?"
     options:
-      - "Sozlama serverga pooler'ning 'app' roli bilan ochilgan ulanishlarda login paytida qo'llanadi; shu ulanishni ishlatadigan har klient shu qiymatni ko'radi, rol bo'yicha farqlash esa pooler foydalanuvchisi bilan belgilanadi"
-      - "Sozlama faqat klient ilovasidagi SET buyrug'idan keyin qo'llanadi"
-      - "work_mem rol darajasida o'zgarmaydi"
-      - "Sozlama pooler konfiguratsiyasidan olinadi"
+      - "Pooler ulanishi login paytida qiymatni oladi va uni har bir klient ko'radi"
+      - "Sozlama faqat klient ilovasi o'z ulanishida SET buyrug'ini bergandan keyin qo'llanadi"
+      - "`work_mem` rol darajasida o'zgarmaydi, server default'i qoladi"
+      - "Sozlama pooler konfiguratsiyasidan olinadi, ALTER ROLE e'tiborsiz"
     answer: 0
     explain: "Rol sozlamalari login paytida, server ulanishi ochilganda qo'llanadi (92-dars). Pooler ulanishni oldindan ochib, ko'p klientga beradi, shuning uchun ularning ko'rgan qiymati serverga ulangan rolga bog'liq. Klientlarni turli sozlamali pool'larga ajratmoqchi bo'lsangiz, ularni turli rollar yoki turli pool'larga ulang."
 task:

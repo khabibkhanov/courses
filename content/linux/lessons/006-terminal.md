@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Python'dan `cat` ishlayotgan PTY'ning master tomoniga `salom\\n` yozdingiz va undan `salom\\r\\nsalom\\r\\n` o'qidingiz. Nega ikki marta?"
     options:
-      - "Master har yozilgan ma'lumotni ikki nusxada qaytaradi"
-      - "`cat` har qatorni ikki marta chiqaradi"
-      - "Birinchi nusxa kernel'dagi line discipline'ning echo'si (terminal yozilgan belgilarni ko'rsatadi), ikkinchisi `cat` ning o'z chiqishi; `\\r\\n` esa NL ni CR-NL ga o'giruvchi `onlcr` natijasi"
-      - "Ikkinchi nusxa `bash` ning logidan"
+      - "PTY master har yozilgan ma'lumotni yozuvchiga ikki nusxada qaytaradi, `\\r` ni ham qo'shib"
+      - "`cat` PTY ostida ishlaganda har qatorni ikki marta chiqaradi: stdout va stderr'ga alohida"
+      - "Biri line discipline echo'si, ikkinchisi `cat` chiqishi; `\\r\\n` esa `onlcr` natijasi"
+      - "Ikkinchi nusxa `bash` ning history yozuvi: shell har kiritilgan qatorni ekranga takrorlaydi"
     answer: 2
     explain: "Terminal rejimida (`echo` va `onlcr` yoqilgan) kernel kiritilgan belgilarni o'zi qaytaradi, shuning uchun foydalanuvchi yozganini ko'radi: bu dastur ishi emas. `cat` esa o'qigan qatorini chiqaradi. `termios(3)` bo'yicha ONLCR chiqishdagi NL ni CR-NL ga aylantiradi. Real o'lchovda ham `salom` ikki marta, har biri `\\r\\n` bilan keldi."
   - q: "`sleep 100 | sleep 100` ishlayotganda Ctrl-C bosildi. Nima bo'ladi va nega?"
     options:
-      - "Faqat birinchi `sleep` to'xtaydi"
-      - "Ikkala `sleep` ham SIGINT oladi: shell pipeline'ning hamma jarayonlarini bitta process group'ga qo'yadi, terminal esa Ctrl-C ni foreground process group'ga yuboradi"
-      - "Faqat `bash` to'xtaydi"
-      - "Signal terminalga qaytib ketadi va hech narsa bo'lmaydi"
+      - "Faqat birinchi `sleep` SIGINT oladi, ikkinchisi pipe yopilgani uchun SIGPIPE bilan tugaydi"
+      - "Ikkalasi ham SIGINT oladi: ular bitta foreground process group'da, signal shu group'ga boradi"
+      - "Faqat `bash` SIGINT oladi va uni faqat oxirgi `sleep` ga uzatadi, birinchisi ishlashda davom etadi"
+      - "SIGINT terminalning o'ziga qaytadi: `sleep` stdin'dan o'qimagani uchun hech narsa bo'lmaydi"
     answer: 1
     explain: "credentials(7): shell bitta buyruq yoki pipeline uchun yangi process group yaratadi (`ls | wc` ikki jarayoni bitta group'da); signal tugmalari foreground job'ning hamma jarayonlariga yuboriladi. Laboratoriyada `kill(-pgid, SIGINT)` bir group'dagi ikkala jarayonni to'xtatdi, background group'ni esa tegmadi."
   - q: "`ls --color=auto` ekranda rangli, `ls --color=auto | cat` rangsiz chiqadi. `ls` buni qanday biladi?"
     options:
-      - "`ls` `$TERM` o'zgaruvchisidan biladi, boshqa narsadan emas"
-      - "Pipe uchun kernel avtomatik ranglarni olib tashlaydi"
-      - "`cat` rang belgilarini o'chiradi"
-      - "`--color=auto` stdout terminal ekanini tekshiradi (`isatty(1)`): PTY'ga yozilganda rang kodlarini chiqaradi, pipe'ga yozilganda chiqarmaydi"
+      - "`ls` `$TERM` o'zgaruvchisiga qaraydi: shell pipe ochganda uni `dumb` qiymatiga almashtiradi"
+      - "Pipe orqali o'tayotgan ma'lumotdan kernel rang kodlarini avtomatik ravishda olib tashlaydi"
+      - "`ls` rang kodlarini ikkala holatda ham yozadi, pipe'da ularni `cat` o'qiyotib o'chirib yuboradi"
+      - "`ls` stdout terminalmi deb `isatty(1)` bilan tekshiradi: pipe bo'lsa, rang kodlarini yozmaydi"
     answer: 3
     explain: "`isatty` file descriptor terminal qurilmasimi, shuni tekshiradi. Real o'lchov: `script` ostida `ls --color=auto -d /etc` natijasida `^[[01;34m/etc^[[0m` rang kodlari keldi, pipe orqali esa oddiy `/etc`. Shu sabab skriptlarda va CI loglarida chiqish ko'rinishi terminaldagidan farq qiladi."
   - q: "`cd` buyrug'i nega alohida dastur (`/usr/bin/cd`) emas, shell'ning builtin'i?"
     options:
-      - "Eskidan shunday qolgan, texnik sabab yo'q"
-      - "`cd` joriy ish katalogini o'zgartiradi, bu esa jarayonning o'z holati: bola jarayon katalogni o'zgartirsa, ota shell'ga ta'sir qilmaydi, shuning uchun u shell jarayonining o'zida bajarilishi kerak"
-      - "Chunki `cd` juda tez ishlashi kerak"
-      - "Chunki fayl tizimi `cd` ni boshqa jarayonlarga ruxsat bermaydi"
+      - "Eskidan shunday qolgan an'ana: texnik sabab yo'q, `/usr/bin/cd` ham xuddi shunday ishlagan bo'lardi"
+      - "Ish katalogi jarayonning o'z holati: bola jarayondagi `cd` ota shell'ning katalogini o'zgartirmaydi"
+      - "`cd` juda tez ishlashi kerak: alohida dastur uchun `fork` va `exec` qilish sezilarli sekin bo'lardi"
+      - "Kernel ish katalogini o'zgartirishni shell'ga ruxsat etadi, boshqa dasturlarga esa taqiqlaydi"
     answer: 1
     explain: "Shell buyruqni `fork` + `exec` bilan bola jarayonda ishga tushiradi, bola tugagach holati yo'qoladi. Ish katalogi esa jarayonga xos, bolaniki otaga o'tmaydi. Shu sabab `cd`, `exit`, o'zgaruvchi o'rnatish shell'ning o'zida bajariladi. Real `type cd echo ls` natijasida `cd` va `echo` builtin, `ls` esa `/usr/bin/ls` chiqdi."
   - q: "SSH server (`sshd`) va terminal emulyatori PTY'ning qaysi tomonini ushlab turadi, shell esa qaysi tomonini?"
     options:
-      - "Ikkalasi ham slave'ni, kernel master'ni"
-      - "Shell master'ni, emulyator slave'ni"
-      - "Emulyator yoki `sshd` master'ni (`/dev/ptmx` ni ochib), shell va uning bolalari slave'ni (`/dev/pts/N`) fd 0, 1, 2 sifatida"
-      - "Ikkalasi ham `/dev/tty` ni ochadi"
+      - "Ikkalasi ham slave tomonni ochadi, master tomonini esa faqat kernel'ning o'zi ushlab turadi"
+      - "Shell master'ni ochib buyruq yuboradi, emulyator yoki `sshd` esa slave'dan chiqishni o'qiydi"
+      - "Emulyator yoki `sshd` master'ni, shell va bolalari slave'ni (`/dev/pts/N`) ushlaydi"
+      - "Ikkalasi ham bitta `/dev/tty` faylini ochadi: master va slave farqi faqat o'qish yo'nalishida"
     answer: 2
     explain: "pty(7): master'ni ochgan dastur slave'dagi jarayonni xuddi terminalda yozilgandek boshqaradi: master'ga yozilgan ma'lumot slave'da kiritilgan matn bo'ladi, slave'ga yozilgan esa master'dan o'qiladi. `sshd` va terminal emulyatorlari shunday ishlaydi (pty(7) NOTES). Shell va uning bolalari slave'ni stdin, stdout va stderr qilib oladi."
   - q: "`stty raw -echo` dan keyin terminal bayroqlari `-icanon -echo -isig -opost` bo'lib qoldi. Dasturga amalda nima o'zgaradi?"
     options:
-      - "Hech narsa o'zgarmaydi, bayroqlar faqat ko'rinish uchun"
-      - "Rang kodlari o'chadi"
-      - "Dastur terminalga ulana olmaydi"
-      - "Dastur har tugmani darrov, qatorni kutmasdan oladi; echo yo'q; Ctrl-C endi SIGINT bermaydi (ISIG o'chiq), `\\n` ham CR-NL ga o'girilmaydi (opost o'chiq): `vim`, `less`, parol so'rashlar shunday ishlaydi"
+      - "Deyarli hech narsa: bayroqlar faqat ekranga ta'sir qiladi, `read` hamon Enter'ni kutadi"
+      - "Faqat rang kodlari o'chadi: matn avvalgidek qatorlab keladi va Ctrl-C SIGINT beradi"
+      - "Dastur terminalga ulana olmay qoladi: `raw` rejimida `read` va `write` ishlamaydi"
+      - "Har tugma darrov keladi, echo yo'q, Ctrl-C SIGINT bermaydi, `\\n` o'girilmaydi"
     answer: 3
     explain: "`-icanon`: qatorli kiritish va tahrirlash (erase, kill) yo'q, `read` har belgida qaytadi. `-echo`: kernel yozilganni qaytarmaydi. `-isig`: `termios(3)` bo'yicha INTR, QUIT, SUSP belgilari signal yaratmaydi, dastur ularni oddiy bayt sifatida oladi. Interaktiv dasturlar (`vim`, `less`, parol so'rash) shu rejimdan foydalanadi va chiqishda eski rejimni tiklaydi."
   - q: "Skript `bash -c 'nonexistent'` va `bash -c '/etc/passwd'` ni ishga tushirdi. Exit kodlari qanday va farq nimada?"
     options:
-      - "127: buyruq topilmadi (`command not found`). 126: fayl topildi, lekin bajarib bo'lmaydi (`Permission denied`)"
-      - "Ikkalasi ham 1"
-      - "126: buyruq topilmadi; 127: ruxsat yo'q"
-      - "Ikkalasi ham 0"
+      - "127: buyruq topilmadi; 126: fayl topildi, lekin bajarib bo'lmaydi"
+      - "Ikkalasi ham 1: bash farqni kod bilan emas, faqat xabar matni bilan bildiradi"
+      - "126: buyruq topilmadi; 127: fayl topildi, lekin ruxsat yo'q"
+      - "Ikkalasi ham 2: bash ishga tushirolmagan buyruqni sintaksis xatosi deb biladi"
     answer: 0
     explain: "Bash'ning an'anaviy kodlari: 127 - buyruq topilmadi, 126 - topildi, lekin bajarib bo'lmaydi. Bu darsda real o'lchov ham shuni berdi: `command not found` uchun `kod=127`, `/etc/passwd` uchun `Permission denied` va `kod=126`. Skriptda `$?` ni tekshirib, 127 ni PATH muammosi, 126 ni ruxsat yoki fayl turi muammosi deb ajratish mumkin."
 task:

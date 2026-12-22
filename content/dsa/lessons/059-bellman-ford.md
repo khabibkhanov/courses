@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Dijkstra algoritmi manfiy vaznli qirra bor graflarda nega noto'g'ri javob berishi mumkin?"
     options:
-      - "Heap manfiy sonlar bilan ishlay olmaydi"
-      - "Dijkstra tugunni heap'dan chiqarganda masofasini yakuniy deb hisoblaydi, keyin manfiy qirra orqali kelgan qisqaroq yo'lni ko'rmaydi"
-      - "Dijkstra faqat yo'naltirilmagan graflarda ishlaydi"
-      - "Manfiy qirra bo'lsa Dijkstra cheksiz siklga tushadi"
+      - "Heap manfiy sonlarni to'g'ri tartiblay olmaydi, shuning uchun minimum adashadi"
+      - "Heap'dan chiqqan tugun masofasini yakuniy deb oladi, keyingi qisqaroq yo'lni ko'rmay qoladi"
+      - "Dijkstra yo'naltirilmagan graflar uchun, manfiy qirra esa yo'nalish talab qiladi"
+      - "Manfiy qirra doim manfiy sikl hosil qiladi va Dijkstra cheksiz siklga tushadi"
     answer: 1
     explain: "Dijkstra'ning to'g'riligi 'kelajakdagi qirra masofani kamaytirmaydi' degan farazga tayanadi, bu faqat manfiy bo'lmagan vaznlarda to'g'ri. Heap texnik jihatdan manfiy sonlarni saqlay oladi, algoritm yo'naltirilgan graflarda ham ishlaydi va cheksiz sikl emas, balki noto'g'ri yakuniy masofa beradi."
   - q: "Manfiy sikl yo'q, n ta tugunli grafda Bellman-Ford nega aynan n - 1 marta aylanadi?"
     options:
-      - "Har aylanishda bitta tugun yakunlanadi, shuning uchun n ta tugun uchun n - 1 marta"
-      - "n - 1 empirik tanlangan, kichik grafda bu yetarli bo'ladi"
-      - "Chunki heap'ga n - 1 ta element sig'adi"
-      - "Manfiy sikl yo'q bo'lsa eng qisqa yo'l oddiy (tugun takrorlanmaydi) bo'ladi va uning qirralari soni n - 1 dan oshmaydi; k-aylanishdan keyin k qirragacha bo'lgan yo'llar to'g'ri bo'ladi"
+      - "Har aylanishda bitta tugun yakunlanadi, shuning uchun n - 1 marta"
+      - "n - 1 tajribada tanlangan son: kichik graflarda shuncha yetadi"
+      - "Heap'ga manbadan tashqari n - 1 ta element tushishi mumkin"
+      - "Eng qisqa oddiy yo'lda ko'pi bilan n - 1 qirra bor"
     answer: 3
-    explain: "k-aylanishdan keyin dist[v] kamida k qirrali yo'llargacha to'g'ri (induksiya). Oddiy yo'l n - 1 qirradan ko'p bo'lolmaydi, demak n - 1 aylanish yetadi. Birinchi variant Dijkstra'ga xos mantiq: Bellman-Ford har aylanishda bitta tugunni yakunlamaydi, ko'p tugun bir vaqtda yaxshilanishi mumkin."
+    explain: "k-aylanishdan keyin dist[v] kamida k qirrali yo'llargacha to'g'ri (induksiya). Manfiy sikl yo'q bo'lsa eng qisqa yo'l oddiy (tugun takrorlanmaydi), oddiy yo'l esa n - 1 qirradan ko'p bo'lolmaydi, demak n - 1 aylanish yetadi. 'Har aylanishda bitta tugun yakunlanadi' Dijkstra'ga xos mantiq: Bellman-Ford har aylanishda bitta tugunni yakunlamaydi, ko'p tugun bir vaqtda yaxshilanishi mumkin."
   - q: "n - 1 aylanishdan keyin n-inchi aylanishda biror qirra relax bo'ldi (dist[v] kamaydi). Bu nimani bildiradi?"
     options:
-      - "Manbadan v ga yetib boriladi, lekin v ning o'zi albatta siklda emas; v manbadan yetib boriladigan manfiy sikl ta'sirida"
-      - "Graf yo'naltirilmagan"
-      - "Algoritm xato qildi, n - 1 aylanish har doim yetadi"
-      - "Hamma tugunlar manfiy sikl ichida"
+      - "Manfiy sikl ta'siri bor, lekin v siklda bo'lishi shart emas"
+      - "Graf yo'naltirilmagan: bunda relax hech qachon to'xtamaydi"
+      - "Algoritm xato yozilgan: n - 1 aylanish har qanday grafda yetadi"
+      - "v va unga yo'ldagi hamma tugunlar albatta manfiy sikl ichida"
     answer: 0
     explain: "Manfiy sikl yo'q bo'lsa n - 1 aylanishdan keyin hamma masofa yakuniy va relax bo'lmaydi. Relax bo'lsa, manbadan yetib boriladigan manfiy sikl bor; v siklning o'zida yoki undan yetib boriladigan joyda bo'lishi mumkin, shuning uchun v ni sikl tugunining o'zi deb olish xato (sikl topish uchun parent bo'ylab n qadam orqaga yuramiz). Hamma tugun siklda bo'lishi shart emas."
   - q: "'Eng ko'pi bilan k ta qirradan iborat eng arzon yo'l' ni Bellman-Ford bilan topishda har aylanishda dist ning nusxasidan o'qimay, o'sha massivning o'zida relax qilsak nima bo'ladi?"
     options:
-      - "Hech narsa o'zgarmaydi, natija bir xil"
-      - "Algoritm sekinlashadi, lekin javob to'g'ri"
-      - "Bitta aylanishda bir necha qirra ketma-ket ishlatilishi mumkin, shuning uchun k dan ko'p qirrali yo'l ham hisobga olinadi va cheklov buziladi"
-      - "Faqat manfiy sikl bor graflarda xato chiqadi"
+      - "Hech narsa o'zgarmaydi: relax tartibi k qadamli natijaga ta'sir qilmaydi"
+      - "Algoritm sekinlashadi, lekin k qirralik javob baribir to'g'ri chiqadi"
+      - "Bir aylanishda bir necha qirra ketma-ket ishlab, k chegarasi buzilishi mumkin"
+      - "Xato manfiy sikli bor graflardagina chiqadi, qolganlarida javob to'g'ri"
     answer: 2
     explain: "In-place relax qilganda bitta aylanish ichida u -> v, keyin v -> w qirralar tartibi bo'yicha ketma-ket ishlashi mumkin va yo'l uzunligi aylanishdan ko'p qirraga yetadi. Qat'iy k chegara kerak bo'lsa, aylanish boshidagi dist nusxasidan o'qib, yangisiga yozish kerak. Misol kodda aynan shu farq ko'rsatilgan."
   - q: "Quyidagi vaziyatlardan qaysi birida Bellman-Ford o'rniga boshqa algoritm aniq yaxshiroq?"
     options:
-      - "Graf yo'naltirilgan aksiklik (DAG), qirralari manfiy bo'lishi mumkin"
-      - "Qirralar vazni manfiy, graf kichik"
-      - "Manfiy sikl bor-yo'qligini bilish kerak"
-      - "k ta qirra cheklovi bor"
+      - "Graf DAG (aksiklik), manfiy qirralar ham bo'lishi mumkin"
+      - "Qirralar vazni manfiy bo'lishi mumkin va graf juda kichik"
+      - "Manbadan yetib boriladigan manfiy sikl bor-yo'qligini topish"
+      - "Yo'lda ko'pi bilan k ta qirra bo'lishi cheklovi qo'yilgan"
     answer: 0
     explain: "DAG da tugunlarni topologik tartibda (56-dars) bir marta o'tib relax qilish O(V + E) beradi va manfiy vaznlarga ham to'g'ri keladi, bu Bellman-Ford'ning O(VE) idan ancha tez. Qolgan uch holatda Bellman-Ford tabiiy tanlov."
   - q: "n - 1 aylanishdan keyin dist[2] = 7, lekin 2-tugun manfiy sikldan yetib boriladigan joyda. Javobda 2-tugun uchun nima chiqarish kerak?"
     options:
-      - "7, chunki n - 1 aylanishdan keyingi qiymat"
-      - "Infinity, chunki yo'l aniq emas"
-      - "-Infinity: siklni istagancha aylanib masofani cheksiz kamaytirish mumkin"
-      - "0"
+      - "7: n - 1 aylanishdan keyingi qiymat yakuniy"
+      - "Infinity: aniq yo'l yo'q, demak yetib bo'lmaydi"
+      - "-Infinity: masofani cheksiz kamaytirsa bo'ladi"
+      - "0: sikl topilsa, masofa boshlang'ichga qaytadi"
     answer: 2
     explain: "Sikl manfiy bo'lsa uni yana bir marta aylansak yo'l qisqaradi, shuning uchun infimum -Infinity va eng qisqa yo'l mavjud emas. 7 faqat n - 1 aylanish bilan chegaralangan tasodifiy qiymat. Infinity 'yetib bo'lmaydi' degani, bu yerda esa yetib boriladi."
 task:

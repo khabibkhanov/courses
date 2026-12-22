@@ -14,26 +14,26 @@ sources:
 quiz:
 - q: 'Matrix: 2 OS x 2 Node versiyasi, `fail-fast` yozilmagan. `windows-latest` + Node 22 yiqildi, qolgan uch job bir daqiqa ishlash o''rniga 22 soniyada `cancelled` bo''ldi. Ularning natijasini ko''rish uchun nima qilish kerak?'
   options:
-  - '`strategy.fail-fast: false` yozish: default `true` bo''lib, bitta yiqilish qolgan queued va ishlayotgan matrix job''larini bekor qiladi'
-  - '`max-parallel: 1` yozish'
-  - '`continue-on-error: true` ni workflow darajasiga qo''yish'
-  - '`needs` bilan ketma-ket bog''lash'
+  - "`strategy.fail-fast: false` yozish, chunki uning default qiymati `true` bo'ladi"
+  - "`strategy.max-parallel: 1` yozib, matrix job'larini navbat bilan ishlatish"
+  - "Workflow darajasiga `continue-on-error: true` yozib, bekor qilishni o'chirish"
+  - "Matrix job'larini `needs` bilan zanjirlab, bir-biridan mustaqil qilib qo'yish"
   answer: 0
   explain: '`fail-fast` default `true`: matrix''dagi bitta job yiqilsa, hamma ishlayotgan va navbatdagi matrix job''lari bekor qilinadi. Hamma natija kerak bo''lsa `false`. `max-parallel` faqat bir vaqtdagi job sonini cheklaydi, `continue-on-error` esa yiqilgan job''ni workflow natijasiga ta''sir qilmaydigan qiladi, bu boshqa maqsad.'
 - q: 'Step: `if: steps.cache.outputs.cache-hit == true` (cache action `cache-hit` output''ini `''true''` satr sifatida beradi). Cache topilgan bo''lsa ham step ishlamaydi. Nega?'
   options:
-  - '`==` operatori satr uchun ishlamaydi, `===` kerak'
-  - Step output'lari hech qachon `if` ichida ishlatilmaydi
-  - 'Satr `''true''` va mantiqiy `true` turlari har xil: ikkalasi raqamga o''tkaziladi, `''true''` ni raqam deb o''qib bo''lmaydi (NaN), `true` esa 1, shuning uchun teng emas. To''g''risi `== ''true''` yoki `!= ''true''`'
-  - '`cache-hit` output''i faqat job''ning oxirida to''ldiriladi'
+  - "`==` satrlarni solishtirmaydi: GitHub ifodalarida buning uchun `===` yozish kerak"
+  - "Step output'lari `if` ichida ko'rinmaydi, avval uni `env` ga o'tkazib olish kerak"
+  - "Satr `'true'` mantiqiy `true` ga teng chiqmaydi, shuning uchun `== 'true'` yozing"
+  - "`cache-hit` output'i job oxiridagi post qadamda to'ladi, oldinroq u bo'sh bo'ladi"
   answer: 2
   explain: 'Hujjat: tur mos kelmasa har ikki tomon raqamga o''tkaziladi; satr faqat to''g''ri JSON raqami bo''lsa raqam bo''ladi, aks holda NaN; `true` esa 1. Shuning uchun `''true'' == true` false. Step output''lari satr, shu sababli satr bilan solishtiring. `===` GitHub ifodalarida yo''q.'
 - q: '`concurrency: { group: deploy-main, cancel-in-progress: false }`. 0, 10, 20 va 30-soniyalarda to''rtta push bo''ldi, deploy 60 soniya davom etadi. Nima bo''ladi?'
   options:
-  - 'Hammasi navbat bilan bajariladi: 4 ta run ketma-ket'
-  - 1-run ishlaydi; 2-run pending, 3-run kelganda 2-run bekor qilinadi; 4-run kelganda 3-run bekor bo'ladi; 1-run tugagach 4-run boshlanadi
-  - 1-run darhol bekor qilinadi, 4-run ishlaydi
-  - Birinchi ikkitasi ishlaydi, qolganlari bekor qilinadi
+  - "To'rtala run navbatga turadi va biri tugagach keyingisi ketma-ket bajariladi"
+  - "1-run tugaydi, keyin faqat 4-run ishlaydi: 2 va 3 bekor qilinadi"
+  - "Har yangi push ishlayotgan run'ni bekor qiladi va oxirida 4-run qoladi"
+  - "1-run va 2-run ketma-ket bajariladi, keyingi 3 va 4-run'lar rad etiladi"
   answer: 1
   explain: 'Guruhda bir vaqtda bittagina running va bittagina pending bo''ladi; yangi pending eskisini bekor qiladi (hujjat, standart xulq). `cancel-in-progress: false` bo''lsa running tegilmaydi, shuning uchun deploy yarim yo''lda to''xtamaydi, lekin oraliq run''lar yo''qoladi. Hamma run navbat bilan ishlashi uchun hujjatning yangi tahririda alohida `queue` xossasi bor.'
 - q: '`test` yiqilsa ham, oxirida Slack''ka natija yuboradigan `notify` job''i ishlashi kerak. Qaysi variant to''g''ri va xavfsiz?'
@@ -46,18 +46,18 @@ quiz:
   explain: '`needs` da job muvaffaqiyatsiz yoki skipped bo''lsa, unga bog''liq job''lar default''da skipped bo''ladi. Ruxsat berish uchun status funksiyasi kerak: hujjat `always()` o''rniga `!cancelled()` ni tavsiya qiladi, chunki `always()` bekor qilingan run''da ham ishlaydi. `continue-on-error` esa muvaffaqiyatsizlikni yashiradi, `failure()` esa `needs` siz natijani bilmaydi.'
 - q: '`jobs.test.if: matrix.os == ''linux''` yozildi (matrix `os: [linux, windows]`). Natija: workflow xato yoki job ishlamaydi. Sabab?'
   options:
-  - '`jobs.<id>.if` matrix qo''llanishidan oldin baholanadi va `matrix` kontekstiga ega emas: Linux/Windows farqi uchun `include`/`exclude` yoki step darajasidagi `if` ishlatiladi'
-  - '`matrix.os` ni `${{ }}` siz yozib bo''lmaydi, ikkala holatda ham ishlaydi'
-  - '`if` faqat `env` kontekstini ko''radi'
-  - '`os` matrix kaliti uchun zahiralangan nom'
+  - "Job `if` i matrix'dan oldin baholanadi, unda `matrix` konteksti yo'q"
+  - "Job `if` ida `matrix.os` ni `${{ }}` siz yozsangiz, u oddiy matn deb o'qiladi"
+  - "Job darajasidagi `if` faqat `env` kontekstini ko'radi, `matrix` esa env'da emas"
+  - "`os` matrix uchun zahiralangan nom, kalitni `platform` deb o'zgartirish kerak"
   answer: 0
   explain: 'Hujjat: `jobs.<job_id>.if` shartlari `strategy.matrix` qo''llanishidan oldin baholanadi; kontekstlar jadvalida bu joyda `github`, `needs`, `vars`, `inputs` bor, `matrix` yo''q. `${{ }}` `if` da ixtiyoriy. Matrix qiymatiga qarab kombinatsiyani olib tashlash uchun `exclude`, step''ni o''tkazish uchun step-level `if: matrix.os == ''linux''` ishlatiladi.'
 - q: '`matrix: { os: [ubuntu, windows], node: [20, 22], include: [{ os: windows, node: 18 }] }`. Nechta job bo''ladi va nega?'
   options:
-  - '4: include mavjud combo''larni to''ldiradi, yangisini qo''shmaydi'
-  - '5: `node: 18` asl qiymat ro''yxatida yo''q, include hech bir combo''ga o''zgartirishsiz qo''shila olmagani uchun yangi job bo''ladi'
-  - '4: `node: 18` xato sifatida e''tiborsiz qoldiriladi'
-  - '6: include har OS uchun alohida qator qo''shadi'
+  - "4: `include` mavjud kombinatsiyalarni to'ldiradi, yangi job qo'shmaydi"
+  - "5: `node: 18` li yozuv hech biriga qo'shilmay, alohida job bo'ladi"
+  - "4: `node: 18` ro'yxatda yo'q, shuning uchun u jimgina e'tiborsiz qoladi"
+  - "6: `include` yozuvi har bir OS uchun alohida Node 18 job'i qo'shadi"
   answer: 1
   explain: '`include` qiymatlari faqat asl matrix qiymatlarini o''zgartirmasa mavjud combo''ga qo''shiladi. `{os: windows, node: 18}` mavjud 4 ta combo''dan hech biriga (node 20 yoki 22 bo''lgani uchun) o''zgartirishsiz qo''shila olmaydi, shuning uchun alohida beshinchi job yaratiladi.'
 task:

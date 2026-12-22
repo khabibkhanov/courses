@@ -19,21 +19,21 @@ quiz:
       - "300 soniya: farq har soniyada 1 segment qo'shiladi"
       - "4.5 soniya: farqning kvadrat ildizi"
     answer: 1
-    explain: "K = cbrt((W_max - cwnd_epoch) / C) = cbrt(300 / 0.4) = cbrt(750), bu 9.09 soniya. 300 soniya Reno qoidasi (har RTT da +1, RTT 1 s bo'lganda), kvadrat ildiz esa formulaga mos emas. K RTT'ga bog'liq emas, faqat farq va C ga."
+    explain: "Formula bo'yicha K = cbrt((W_max - cwnd_epoch) / 0.4) = cbrt(300 / 0.4) = cbrt(750), bu 9.09 soniya. 300 soniya Reno qoidasi (har RTT da +1, RTT 1 s bo'lganda), kvadrat ildiz esa formulaga mos emas. K RTT'ga bog'liq emas, faqat farq va C ga."
   - q: "Ikki CUBIC oqimi bitta link'da, RTT'lari 20 ms va 100 ms. Oqimlar adolati Reno'ga nisbatan nega yaxshiroq (lekin to'liq teng emas)?"
     options:
-      - "CUBIC uzun RTT oqimiga ustuvorlik beradi"
-      - "CUBIC har RTT da cwnd'ni 2 baravar oshiradi"
-      - "CUBIC yo'qotishga javob bermaydi"
-      - "Kubik qismda cwnd o'sishi RTT'ga emas, yo'qotishdan o'tgan vaqtga bog'liq; faqat Reno-friendly region RTT'ga bog'liq qoladi"
+      - "CUBIC uzun RTT oqimiga atayin ustuvorlik berib, qisqa RTT oqimini sekinlashtiradi"
+      - "CUBIC har RTT'da cwnd'ni 2 baravar oshiradi, shuning uchun uzun RTT tez quvib yetadi"
+      - "CUBIC yo'qotishga javob bermaydi, shuning uchun ikkala oqim ham bir xil o'sadi"
+      - "Kubik qismda o'sish RTT'ga emas, yo'qotishdan o'tgan vaqtga bog'liq"
     answer: 3
     explain: "Reno'da o'sish 'har RTT da 1 segment', shuning uchun qisqa RTT tezroq o'sadi. CUBIC'da W(t) vaqt soniyada, ikki oqim bir xil t da bir xil oynaga intiladi. Reno-friendly region (W_est) hamon RTT bo'yicha o'sadi, shuning uchun to'liq teng emas. CUBIC yo'qotishga javob beradi (beta = 0.7) va slow start'dagi ikki baravar o'sish uning o'sish qoidasi emas."
   - q: "Kubik egrining t < K qismini 'concave' deb ataydilar. Bu qism nima uchun shunday loyihalangan?"
     options:
-      - "Avvalgi yo'qotish nuqtasi W_max ga yaqinlashganda o'sish sekinlashadi: tarmoq oxirgi marta shu yerda to'lgan, shuning uchun ehtiyotkorlik bilan yaqinlashadi"
-      - "Oyna W_max dan oshganda tezlashishi uchun"
-      - "Slow start'dan chiqish uchun"
-      - "RTO'dan keyin cwnd'ni 1 segmentga tushirish uchun"
+      - "W_max ga yaqinlashganda o'sish sekinlashsin: tarmoq oxirgi marta shu yerda to'lgan"
+      - "Oyna W_max dan oshgandan keyin yangi bo'sh sig'imni tobora tezlashib qidirsin"
+      - "Yo'qotishdan keyin slow start'dan silliq chiqib, ssthresh qiymatini aniqlasin"
+      - "RTO sodir bo'lganda cwnd 1 segmentgacha bosqichma-bosqich, silliq tushsin"
     answer: 0
     explain: "Concave qism yo'qotishdan keyin tez o'sadi, W_max ga yaqinlashgan sari yassilanadi. W_max dan o'tgach (t > K) convex qism yangi sig'imni tez qidiradi. Slow start va RTO bu funksiyaning vazifasi emas."
   - q: "Yo'qotish paytida cwnd = 80 segment, avvalgi W_max = 100 edi (cwnd < W_max). Fast convergence yoqilgan, beta = 0.7. Yangi W_max nimaga teng?"
@@ -46,18 +46,18 @@ quiz:
     explain: "RFC 9438 4.7: cwnd < W_max bo'lsa W_max = cwnd * (1 + beta) / 2 = 80 * 0.85 = 68. Maqsad: sig'im kamaygan (ehtimol yangi oqim kelgan), shuning uchun mavjud oqim kichikroq W_max bilan K'ni qisqartiradi va yangi oqimga joy bo'shatadi. 56 bu cwnd'ning yo'qotishdan keyingi qiymati (ssthresh)."
   - q: "10 Mbit/s link, RTT 40 ms (BDP 40 segment atrofida). CUBIC va Reno'ning tiklanish tezligi nega deyarli bir xil?"
     options:
-      - "Kichik BDP'da CUBIC o'chadi va Linux Reno'ga o'tadi"
-      - "Reno-friendly region: W_est (Reno'ga teng o'sish) W_cubic dan katta, shuning uchun cwnd W_est bo'yicha o'sadi"
-      - "CUBIC faqat 1 Gbit/s dan yuqori tezlikda ishlaydi"
-      - "Kichik BDP'da yo'qotish bo'lmaydi"
+      - "Kichik BDP'da CUBIC avtomatik o'chadi va Linux ulanishni Reno'ga o'tkazib qo'yadi"
+      - "Reno-friendly region ishlaydi: W_est W_cubic dan katta, cwnd W_est bo'yicha o'sadi"
+      - "CUBIC kubik funksiyani faqat 1 Gbit/s dan yuqori tezlikdagi linklarda qo'llaydi"
+      - "Kichik BDP'da yo'qotish bo'lmaydi, shuning uchun ikkalasi ham tiklanmaydi"
     answer: 1
     explain: "RFC 9438 4.3: W_cubic < W_est bo'lsa cwnd = W_est. Kichik oynada kubik funksiya sekin boshlanadi va Reno-ga teng o'sish uni quvib o'tadi, shuning uchun amalda Reno xatti-harakati. CUBIC o'chmaydi va tezlik chegarasi yo'q; yo'qotish BDP'dan mustaqil sabablardan ham bo'ladi."
   - q: "O'z cc obyektingizda onLoss ichida `epoch = -1` yozishni unutdingiz. Keyingi congestion avoidance'da nima bo'ladi?"
     options:
-      - "Hech narsa: epoch faqat statistika uchun"
-      - "cwnd 1 segmentga tushadi"
-      - "t eski epoch'dan sanalaveradi, K qayta hisoblanmaydi: t katta bo'lgani uchun target W_max'dan ancha yuqori bo'lib, cwnd cheklov (1.5x) bilan sakrab o'sadi"
-      - "Algoritm slow start'ga qaytadi"
+      - "Hech narsa o'zgarmaydi: epoch faqat statistika uchun saqlanadigan maydon"
+      - "cwnd 1 segmentga tushadi, chunki K eski qiymatdan manfiy bo'lib chiqadi"
+      - "t eski epoch'dan sanaladi: target juda katta chiqib, cwnd sakrab o'sadi"
+      - "Algoritm slow start'ga qaytadi va ssthresh'gacha qaytadan o'sib boradi"
     answer: 2
     explain: "Epoch yo'qotishdan keyingi congestion avoidance boshini belgilaydi. Eski epoch bilan t uzoq vaqt oldingi paytdan sanaladi, kubik funksiya convex qismda katta qiymat beradi va cwnd har ACK'da 1.5 baravar chegarasigacha o'sib, burst va yangi yo'qotish keltiradi. cwnd'ni 1 ga tushirish va slow start'ga qaytish faqat onTimeout'ning vazifasi."
 task:

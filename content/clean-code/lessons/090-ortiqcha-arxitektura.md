@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Fowler'ning YAGNI maqolasidagi \"cost of carry\" nima?"
     options:
-      - "Kelajak uchun qurilgan imkoniyat qo'shadigan murakkablik keyingi barcha ishlarni sekinlashtiradi; imkoniyat hech qachon ishlatilmasa ham bu narx to'lanadi"
-      - "Serverlar narxi"
-      - "Feature'ni noto'g'ri qurish va keyin tuzatish narxi"
-      - "Hozir foydaliroq ishni kechiktirish natijasidagi yo'qotish"
+      - "Qo'shilgan murakkablik keyingi barcha ishlarni sekinlashtirish narxi"
+      - "Kelajakdagi yuklama uchun oldindan olingan qo'shimcha serverlar narxi"
+      - "Feature'ni noto'g'ri taxmin bilan qurib, keyin uni tuzatish narxi"
+      - "Hozir foydaliroq ishni kechiktirish natijasida yo'qotiladigan qiymat"
     answer: 0
-    explain: "Fowler to'rt narxni ajratadi: build (qurish), delay (foydali ishni kechiktirish), carry (qo'shimcha murakkablikni olib yurish) va repair (noto'g'ri taxminni tuzatish). Uchinchi va to'rtinchi variantlar mos ravishda repair va delay."
+    explain: "Fowler to'rt narxni ajratadi: build (qurish), delay (foydali ishni kechiktirish), carry (qo'shimcha murakkablikni olib yurish) va repair (noto'g'ri taxminni tuzatish). Noto'g'ri qurilgan feature'ni tuzatish repair, foydaliroq ishni kechiktirish esa delay narxi. Carry narxi imkoniyat hech qachon ishlatilmasa ham to'lanadi."
   - q: "`VehicleController -> VehicleFacade -> VehicleService -> VehicleManager -> VehicleRepository` zanjirida oraliq uchta klassning har bir metodi faqat keyingisini xuddi shu argumentlar bilan chaqiradi. Ousterhout bunga qanday baho beradi?"
     options:
-      - "Yaxshi, chunki har bir qatlam bitta mas'uliyatga ega"
-      - "Bu pass-through metodlar: ular hech qanday funksionallik qo'shmaydi, interfeysni ko'paytiradi va qatlamlar orasidagi mas'uliyat taqsimoti noaniq ekanini ko'rsatadi"
-      - "Faqat performance muammosi"
-      - "Normal, agar hamma qatlam test qilingan bo'lsa"
+      - "Yaxshi, chunki har bir qatlam bitta mas'uliyatga ega va kelajakda oson kengayadi"
+      - "Bu pass-through metodlar: interfeys ko'payadi, lekin funksionallik qo'shilmaydi"
+      - "Faqat performance muammosi: har bir ortiqcha chaqiruv so'rovni sekinlashtiradi"
+      - "Normal holat, agar har bir qatlam alohida unit testlar bilan qoplangan bo'lsa"
     answer: 1
     explain: "Ousterhout har bir qatlam o'zidan yuqori va pastdagidan farqli abstraksiya berishi kerak deydi. Bir xil imzoni uzatuvchi qatlam sayoz va murakkablikni oshiradi."
   - q: "Quyidagilardan qaysi biri YAGNI'ni buzish EMAS?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Fowler aniq aytadi: YAGNI kelajakdagi feature'lar uchun qurilgan imkoniyatlarga taalluqli, kodni o'zgartirishga osonroq qiladigan harakatga emas. Refaktoring YAGNI'ni mumkin qiladi."
   - q: "Uch dasturchili jamoa 2000 foydalanuvchili ichki CRM'ni 6 ta mikroservis, Kafka va har bir servisda Clean Architecture'ning to'rt qatlami bilan qurdi. Eng to'g'ri baho qaysi?"
     options:
-      - "To'g'ri, bu kelajakda masshtablashni osonlashtiradi"
-      - "Faqat Kafka ortiqcha"
-      - "Muammo yo'q, agar CI ishlasa"
-      - "Murakkablik tizim ehtiyojidan ancha oldinda: 'premium' to'lanmoqda, lekin uni oqlaydigan murakkablik yo'q; modulli monolit va kam qatlam bilan boshlash arzonroq va keyin ajratish mumkin"
+      - "To'g'ri: mikroservislar boshidan qurilsa, keyin masshtablash deyarli bepul bo'ladi"
+      - "Faqat Kafka ortiqcha, 6 ta servis va to'rt qatlam bu yuklamada o'zini oqlaydi"
+      - "Muammo yo'q, agar har bir servisning CI va avtomatik deploy'i yaxshi sozlansa"
+      - "Murakkablik ehtiyojdan ancha oldinda: modulli monolit arzonroq edi"
     answer: 3
     explain: "Fowler'ning 'Microservice Premium' maqolasidagi asosiy fikr: qo'shimcha arxitektura narxi faqat tizim murakkabligi uni talab qilganda o'zini oqlaydi. Jamoa kattaligi va yuklama bu yerda uni talab qilmaydi."
   - q: "Qaysi holatda port/adapter chegarasini qo'shish o'zini oqlaydi?"
     options:
-      - "Har bir tashqi kutubxona chaqiruvi uchun, chunki kutubxona ertaga o'zgarishi mumkin"
-      - "Yadroda murakkab tarif hisoblash qoidalari bor, ular tez-tez o'zgaradi va bazasiz tez test qilinishi kerak, hamda hisobotlar uchun ikkinchi ma'lumot manbasi allaqachon rejalashtirilgan"
-      - "Arxitektura diagrammasi chiroyli ko'rinishi uchun"
-      - "Loyiha boshida, domen hali noaniq bo'lganda, hamma joyda"
+      - "Har bir tashqi kutubxona chaqiruvida, chunki kutubxona ertaga o'zgarib qolishi mumkin"
+      - "Tez o'zgaradigan murakkab tarif qoidalari bazasiz test va ikkinchi manba talab qilsa"
+      - "Arxitektura diagrammasida yadro va tashqi dunyo aniq ajralib ko'rinishi kerak bo'lsa"
+      - "Loyiha boshida, domen hali noaniq paytda, kelajak uchun hamma joyda oldindan qo'yilganda"
     answer: 1
     explain: "Chegara aniq foyda keltirganda o'zini oqlaydi: himoya qilinadigan murakkab policy, tez test zarurati va real (taxminiy emas) ikkinchi adapter. Qolgan variantlar spekulyativ umumiylik."
   - q: "Ousterhout'ning \"classitis\" tanqidi nimaga qaratilgan?"
     options:
-      - "Klasslar emas, funksiyalar ishlatish kerakligiga"
-      - "Har bir klass 100 qatordan oshmasligiga"
-      - "Klasslarni kichik qilish o'z-o'zidan yaxshi degan qarashga: ko'p sayoz klasslar har biri oddiy bo'lsa ham, umumiy interfeys yuzasini va tizim murakkabligini oshiradi"
-      - "OOP'ni butunlay rad etishga"
+      - "Domen mantig'ida klass o'rniga funksiyalar ishlatish kerak degan qarashga"
+      - "Har bir klass 100 qatordan oshmasligi kerak degan qoidaning buzilishiga"
+      - "Klass qancha kichik bo'lsa, shuncha yaxshi degan qarashga"
+      - "OOP'ning o'zi murakkablikni oshiradi va undan voz kechish kerak degan fikrga"
     answer: 2
     explain: "Ousterhout klasslar sonini ko'paytirish chuqurlikni kamaytirishini va o'quvchi bitta g'oyani tushunish uchun ko'p joyni ochishga majbur bo'lishini ta'kidlaydi (50-dars)."
 task:

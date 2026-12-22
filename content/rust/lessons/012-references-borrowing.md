@@ -22,10 +22,10 @@ quiz:
       println!("{a} {b}");
       ```
     options:
-      - "Ha: istalgancha shared reference (&) bir vaqtda mavjud bo'lishi mumkin, chunki ular o'qiydi"
-      - "Yo'q: bitta qiymatga faqat bitta reference bo'ladi"
-      - "Yo'q: `yozuv` mut e'lon qilingan, shuning uchun & ishlatib bo'lmaydi"
-      - "Yo'q: ikkinchi `&yozuv` birinchisini bekor qiladi"
+      - "Ha: shared reference bir vaqtda istalgancha bo'ladi"
+      - "Yo'q: bitta qiymatga bir vaqtda faqat bitta reference bo'ladi"
+      - "Yo'q: `yozuv` mut e'lon qilingani uchun unga faqat `&mut` olinadi"
+      - "Yo'q: ikkinchi `&yozuv` birinchi reference'ni yaroqsiz qiladi"
     answer: 0
     explain: "Shared reference cheklanmagan sonda bo'lishi mumkin: hech biri qiymatni o'zgartirmaydi, shuning uchun o'qishlar bir-biriga xalaqit bermaydi. `mut` e'loni faqat o'zgartirishga ruxsat beradi, o'qishni taqiqlamaydi. Bitta qiymatga bitta emas, bir vaqtda ko'p & yoki bitta &mut."
   - q: |
@@ -39,26 +39,26 @@ quiz:
       println!("{q}");
       ```
     options:
-      - "`tezlik` Copy tip, reference olib bo'lmaydi"
-      - "`*r += 5` operatori Rust'da mavjud emas"
-      - "`q` o'zgarmas, uni chop etib bo'lmaydi"
-      - "E0502: `r` (&mut) hali ishlatilmoqda, shu paytda `&tezlik` shared borrow olish mumkin emas"
+      - "`tezlik` Copy tip, shuning uchun unga bir vaqtda ikkita reference olib bo'lmaydi"
+      - "`*r += 5` mumkin emas: reference orqali arifmetik o'zgartirish qilib bo'lmaydi"
+      - "`q` shared reference, println! esa chop etish uchun `&mut` reference talab qiladi"
+      - "E0502: `r` (&mut) hali ishlatiladi, shu payt `&tezlik` shared borrow olib bo'lmaydi"
     answer: 3
     explain: "`&mut` eksklyuziv: u yashayotgan paytda boshqa har qanday reference (& ham) taqiqlangan, chunki o'quvchi yozuvchi o'zgartirayotgan qiymatni ko'rishi mumkin edi. `r` `*r += 5` qatorida ishlatilmoqda, ya'ni `q` olinganda hali tirik. Xato: `cannot borrow `tezlik` as immutable because it is also borrowed as mutable` (E0502)."
   - q: "`fn belgila(yozuvlar: &Vec<String>) { yozuvlar.push(String::from(\"x\")); }` qanday xato beradi va qanday tuzatiladi?"
     options:
-      - "E0382: yozuvlar ko'chirilgan; `.clone()` qo'shish kerak"
-      - "E0596: `&` reference orqali o'zgartirib bo'lmaydi; parametrni `&mut Vec<String>` qilib, chaqiruvchida `&mut` uzatish kerak"
-      - "E0499: ikkita &mut; bittasini olib tashlash kerak"
-      - "Xato yo'q, push har doim ishlaydi"
+      - "E0382: `yozuvlar` chaqiruvda ko'chirilgan, `.clone()` qo'shish kerak"
+      - "E0596: `&` orqali o'zgartirib bo'lmaydi, `&mut Vec<String>` kerak"
+      - "E0499: ikkita &mut yuzaga kelgan, chaqiruvchidagisini olib tashlash kerak"
+      - "Xato yo'q: `push` reference orqali ham ishlaydi, tuzatish shart emas"
     answer: 1
     explain: "`&Vec<String>` faqat o'qishga ruxsat beradi. Metod `&mut self` talab qilganda `cannot borrow `*yozuvlar` as mutable, as it is behind a `&` reference` (E0596) chiqadi. Imzoni `&mut Vec<String>` ga o'zgartirish va chaqiruvchida o'zgaruvchini `mut` e'lon qilib `&mut` bilan uzatish yechim."
   - q: "`for n in &sonlar { sonlar.push(*n); }` nega E0502 beradi?"
     options:
-      - "`push` faqat Vec'ning oxirida ishlaydi"
-      - "`*n` dereference noto'g'ri yozilgan"
-      - "Sikl `&sonlar` borrow'ini butun sikl davomida ushlab turadi, `push` esa Vec'ni o'zgartirib bufer ko'chirishi mumkin; iterator osilib qolardi"
-      - "Rust sikl ichida hech qanday metod chaqirishga ruxsat bermaydi"
+      - "`push` `for` ichida ishlamaydi, chunki sikl uzunligi oldindan qat'iy belgilangan bo'lishi shart"
+      - "`*n` elementni Vec'dan ko'chirib chiqaradi va shu sabab `sonlar` yarim yaroqsiz bo'lib qoladi"
+      - "`&sonlar` borrow'i butun sikl davomida tirik, `push` esa `&mut` talab qilib, buferni ko'chirishi mumkin"
+      - "Rust sikl davomida aylanilayotgan kolleksiyaning hech qanday metodini chaqirishga ruxsat bermaydi"
     answer: 2
     explain: "Bu iterator invalidation: push capacity yetmaganda yangi bufer ajratib, eskisini bo'shatadi. Iterator esa eski buferga qaraydi. Rust buni compile vaqtida to'sadi: shared borrow butun sikl davomida tirik, shu payt `&mut` kerak bo'lgan `push` taqiqlangan. Yechim: o'zgartirishlarni alohida to'plab, sikldan keyin qo'llash yoki indeks bilan yurish."
   - q: |
@@ -79,18 +79,18 @@ quiz:
       a.push(2);
       ```
     options:
-      - "Ikkalasi ham xato"
-      - "Faqat B: `a` hali keyinroq ishlatilmoqda, shu paytdagi `v.push` ikkinchi &mut. A'da `a`ning oxirgi ishlatilishi `v.push(3)`dan oldin, shuning uchun borrow tugagan"
-      - "Faqat A"
-      - "Hech biri"
+      - "Ikkalasi ham: `a` e'lon qilingach, `v` scope oxirigacha band"
+      - "Faqat B: `a` reference `v.push(3)` dan keyin ham hali ishlatiladi"
+      - "Faqat A: `a.push(2)` dan keyin ham `v` band bo'lib qoladi"
+      - "Hech biri: NLL ikkala tartibda ham borrow'ni tugatadi"
     answer: 1
     explain: "Borrow reference e'lon qilingan joydan oxirgi ishlatilishigacha yashaydi (NLL, 13-dars), scope oxirigacha emas. A'da `a` oxirgi marta `a.push(2)` da ishlatiladi, undan keyin `v.push(3)` xavfsiz. B'da `a.push(2)` `v.push(3)`dan keyin keladi, ya'ni ikkita &mut bir vaqtda tirik: E0499."
   - q: "Funksiya parametri `x: &mut Stats`. Funksiya ichida `x`ni boshqa funksiyaga ikki marta ketma-ket uzatsangiz (`tahlil(x); tahlil(x);`) nima bo'ladi?"
     options:
-      - "Xato: `&mut` Copy emas, birinchi chaqiruvda ko'chirilgan bo'lardi"
-      - "Xato: bitta &mut ni ikki joyga uzatish mumkin emas"
-      - "Faqat clone bilan ishlaydi"
-      - "Xato yo'q: compiler har chaqiruvda `&mut *x` ko'rinishidagi vaqtinchalik reborrow qiladi, birinchisi tugagach ikkinchisi boshlanadi"
+      - "Xato: `&mut` Copy emas, birinchi chaqiruvda `x` butunlay ko'chib ketadi"
+      - "Xato: bitta &mut reference'ni ikkita chaqiruvga berish E0499 keltiradi"
+      - "Faqat ikkinchi chaqiruvga `x.clone()` berilsa kompilyatsiya bo'ladi"
+      - "Ishlaydi: har chaqiruvda vaqtinchalik `&mut *x` reborrow qilib beriladi"
     answer: 3
     explain: "Mutable reference Copy emas, lekin funksiya argumentida compiler implicit reborrow qiladi: `tahlil(&mut *x)`. Har reborrow chaqiruv davomida yashaydi va tugaydi, shuning uchun ketma-ket chaqiruvlar ishlaydi va `x` keyin ham ishlatilishi mumkin. Aniq tip ko'rsatilgan (`let y: &mut Stats = x;`) bo'lsa ham reborrow bo'ladi."
 task:

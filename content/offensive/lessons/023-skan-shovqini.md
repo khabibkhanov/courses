@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Laboratoriyada T1 bilan bitta host skan qilindi: `port-scan` qoidasi ishlamadi, `port-scan-slow` 11 daqiqadan keyin ishladi. To'g'ri xulosa qaysi?"
     options:
-      - "Sekin skan IDS'ga ko'rinmaydi, chunki asosiy qoida ishlamadi"
-      - "Qisqa oynali qoida sekin faollikni ko'rmaydi, uzun oynali qoida ko'radi: aniqlash qoida oynasiga bog'liq, firewall yozuvlari esa har holda qoladi"
-      - "T1 da paketlar yuborilmaydi"
-      - "Alert kechikkani uchun skan aniqlanmagan hisoblanadi"
+      - "Sekin skan IDS'ga ko'rinmaydi, chunki asosiy `port-scan` qoidasi ishlamadi"
+      - "Aniqlash qoida oynasiga bog'liq: uzun oyna sekin skanni ham ko'radi"
+      - "T1 da paketlar deyarli yuborilmaydi, shuning uchun firewall logi bo'sh"
+      - "Alert 11 daqiqa kechikkani uchun skan aniqlanmagan deb hisoblanadi"
     answer: 1
     explain: "`port-scan` 60 soniyalik oynada 15 xil port kutadi, T1 da bunday zichlik yo'q. `port-scan-slow` 24 soatlik oyna bilan yig'ib boradi. Har probe firewall logiga tushadi, alert bo'lmasa ham dalil bor."
   - q: "Threshold asosidagi qoida 60 soniyada 15 xil portda alert beradi. Threshold'ni 3 ga tushirishning eng ehtimoliy narxi qaysi?"
     options:
-      - "Aniqlash tezlashadi va boshqa hech narsa o'zgarmaydi"
-      - "Firewall ulanishlarni to'sa boshlaydi"
-      - "False positive ko'payadi: oddiy monitoring yoki bir nechta xizmatga ulanadigan mijoz ham alert beradi"
-      - "False negative ko'payadi"
+      - "Aniqlash tezlashadi va signal sifati avvalgidek qolaveradi"
+      - "Firewall 3 ta portdan keyin qonuniy ulanishlarni to'sa boshlaydi"
+      - "False positive ko'payadi: oddiy mijoz va monitoring ham alert beradi"
+      - "False negative ko'payadi: sekin skanlar qoidadan o'tib keta boshlaydi"
     answer: 2
     explain: "NIST SP 800-94 ta'kidlaganidek, false positive va false negative'ni birga yo'qotib bo'lmaydi: birini kamaytirish odatda ikkinchisini oshiradi. Past chegara qonuniy faollikni ham ushlaydi. IDS o'zi to'sib qo'ymaydi."
   - q: "Ma'lum zaif so'rov naqshini paketda qidiradigan, lekin yangi turdagi faollikni ko'rmaydigan aniqlash usuli qaysi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Signature-based usul kuzatilayotgan hodisani ma'lum tahdid naqshi bilan solishtiradi: ma'lum narsaga yaxshi, noma'lumiga zaif. Anomaly-based normal profildan chetlanishni qidiradi. Host-based bu usul emas, joylashuv turi."
   - q: "RoE'da tezlik 10 paket/s bilan cheklangan. Pentester T5 ni tanladi. Laboratoriya modeli nima qiladi?"
     options:
-      - "Amalni to'liq rad etadi"
-      - "T5 tezligida bajaradi, chunki shablon ustun"
-      - "Faqat hisobotga ogohlantirish yozadi"
-      - "Tezlikni RoE chegarasiga tushiradi va buni natija izohida aytadi"
+      - "RoE buzilmasin deb, skan amalini to'liq rad etadi"
+      - "Shablon ustun bo'lgani uchun T5 tezligida bajaradi"
+      - "T5 tezligida bajarib, hisobotga ogohlantirish yozib qo'yadi"
+      - "Tezlikni RoE chegarasiga tushiradi va izohda aytadi"
     answer: 3
     explain: "Modeldagi `effectivePps` shablon va `rate` qiymatidan kichigini oladi, so'ng RoE chegarasidan oshsa chegaraga tushiradi. Real vositada bu cheklovni pentesterning o'zi qo'yishi shart: kelishilgan chegara majburiyat."
   - q: "Mijoz SOC'i: \"skaningizni ko'rmadik, demak himoyamiz ko'r\". Pentester uchun eng to'g'ri keyingi qadam?"
     options:
-      - "Buni hisobotda critical zaiflik deb yozish"
-      - "Vaqt va manba IP bo'yicha firewall loglarini so'rab, hodisa yozilganmi, SIEM'ga yetganmi va qoida bormi ajratib tekshirish"
-      - "Skanni ancha tezroq takrorlab ko'rish"
-      - "SOC xodimlarining aybi deb xulosa qilish"
+      - "Aniqlay olmaslikni hisobotda darhol critical zaiflik deb yozish"
+      - "Loglarda hodisa, SIEM va qoidani ajratib tekshirish"
+      - "Alert chiqishi uchun skanni RoE'dan tezroq qilib takrorlab ko'rish"
+      - "SOC xodimlari alertni o'tkazib yuborgan deb xulosa qilish"
     answer: 1
     explain: "Ko'rmaslikning kamida uch sababi bor: log yozilmagan, log yetib bormagan yoki qoida yo'q. Har biri boshqa tuzatish talab qiladi. Ruxsatsiz tezlashtirish RoE'ni buzishi mumkin."
   - q: "Xmas skan (FIN, PSH, URG bayroqlari) laboratoriyada bitta paketdayoq alert berdi. Nega bunday qoida uchun katta threshold shart emas?"
     options:
-      - "Bunday bayroq kombinatsiyasi normal TCP ulanishida uchramaydi, shuning uchun bitta holat ham shubhali"
-      - "Chunki bu port ochiq"
-      - "Chunki Xmas har doim zararli dastur"
-      - "Chunki firewall uni o'tkazib yuboradi"
+      - "Bunday bayroqlar birikmasi normal TCP'da uchramaydi"
+      - "Skanerlangan port ochiq, shuning uchun bitta paket yetarli"
+      - "Xmas paketini doim serverdagi zararli dastur yuboradi"
+      - "Firewall bunday paketni tekshirmasdan ichkariga o'tkazadi"
     answer: 0
     explain: "Normal holat mashinasida bunday segment bo'lmaydi, shuning uchun protokol anomaliyasi sifatida bitta hodisa yetarli. Threshold ko'proq qonuniy faollikka o'xshaydigan narsalar (ko'p ulanish) uchun kerak."
 task:

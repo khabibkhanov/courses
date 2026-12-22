@@ -4,13 +4,13 @@
     {
       "q": "Modular monolitni oddiy monolitdan nima ajratadi?",
       "options": [
-        "Modular monolit bir nechta process sifatida deploy qilinadi",
-        "Bitta deploy birligi, lekin domenlar orasidagi chegaralar (public API, ma'lumot egaligi) qat'iy majburlangan",
-        "Har bir modul alohida bazaga ega bo'lishi shart",
-        "Modular monolit faqat NestJS da bo'ladi"
+        "Modullar alohida process'larda deploy qilinib, tarmoq orqali gaplashadi",
+        "Bitta deploy birligi, lekin domen chegaralari qat'iy majburlanib turadi",
+        "Har bir modul o'z alohida ma'lumotlar bazasi serveriga ega bo'ladi",
+        "Kod NestJS modul papkalariga bo'lingani uchun o'zi modular bo'ladi"
       ],
       "answer": 1,
-      "why": "Deploy birligi bir xil (1 ta). Farq - modullar faqat ochiq interfeys orqali gaplashadi va boshqa modul jadvaliga to'g'ridan-to'g'ri yozmaydi."
+      "why": "Deploy birligi bir xil (1 ta). Farq - modullar faqat ochiq interfeys (public API) orqali gaplashadi, ma'lumot egaligi aniq va boshqa modul jadvaliga to'g'ridan-to'g'ri yozilmaydi."
     },
     {
       "q": "Foydalanuvchi so'rovi 6 ta servisdan parallel javob kutadi, har birining p99 qiymati 50 ms. So'rovlarning taxminan qancha qismi kamida bitta servisning sekin dumiga tushadi?",
@@ -27,9 +27,9 @@
     {
       "q": "Qaysi holat distributed monolith belgisi?",
       "options": [
-        "Servislar Kafka orqali event almashadi",
-        "Har bir servis o'z bazasiga ega va mustaqil deploy qilinadi",
-        "Uchta servis bitta PostgreSQL sxemasiga to'g'ridan-to'g'ri yozadi va har release'da birga deploy qilinadi",
+        "Servislar Kafka orqali event almashadi va bir-birini bevosita chaqirmaydi",
+        "Har bir servis o'z bazasiga ega va boshqalardan mustaqil deploy qilinadi",
+        "Uch servis bitta sxemaga yozadi va doim birga deploy qilinadi",
         "Bitta NestJS kod bazasidan api va worker rollari alohida ishga tushiriladi"
       ],
       "answer": 2,
@@ -49,21 +49,21 @@
     {
       "q": "Amazon Prime Video monitoring servisi misolining to'g'ri saboqi qaysi?",
       "options": [
-        "Microservice'lar har doim monolitdan qimmat",
-        "AWS Step Functions'dan foydalanmaslik kerak",
-        "Juda katta hajmli ma'lumot oqimini komponentlar orasida tarmoq va S3 orqali uzatish qimmat, chegarani zich oqim o'rtasidan o'tkazmaslik kerak",
-        "Prime Video butun arxitekturasini monolitga o'tkazdi"
+        "Microservice arxitekturasi har qanday tizimda monolitdan qimmatga tushadi",
+        "AWS Step Functions kabi serverless orkestrlashdan voz kechish kerak",
+        "Zich ma'lumot oqimi o'rtasidan tarmoq chegarasi o'tkazmaslik",
+        "Prime Video butun platformasini microservice'lardan monolitga o'tkazdi"
       ],
       "answer": 2,
-      "why": "Kadrlarni S3 orqali uzatish va har soniyadagi ko'p state transition narxni oshirgan. Prime Video'ning qolgan qismi microservice'larda qolgan."
+      "why": "Juda katta hajmli oqimni komponentlar orasida tarmoq va S3 orqali uzatish qimmat: kadrlarni S3 orqali uzatish va har soniyadagi ko'p state transition narxni oshirgan. Prime Video'ning qolgan qismi microservice'larda qolgan."
     },
     {
       "q": "Qaysi biri servisni ajratish uchun eng kuchli signal?",
       "options": [
-        "Kod bazasi 200 ming qatordan oshdi",
-        "Video transcoding GPU talab qiladi va CRUD API'dan butunlay boshqacha masshtablanadi",
-        "Yangi texnologiyani sinab ko'rish istagi",
-        "Kelajakda yuklama oshishi mumkin"
+        "Kod bazasi 200 ming qatordan oshib, build sekinlashgani",
+        "Transcoding GPU talab qiladi va boshqacha masshtablanadi",
+        "Jamoada yangi texnologiya va tilni sinab ko'rish istagi",
+        "Kelgusi yillarda yuklama keskin oshishi mumkinligi haqida taxmin"
       ],
       "answer": 1,
       "why": "Keskin farqli resurs profili mustaqil masshtablashni talab qiladi. Kod hajmi esa modullashtirish signali, servis signali emas."
@@ -72,9 +72,9 @@
       "q": "Og'ir hisobot generatsiyasi API latency'ni buzmoqda. Microservice'siz eng arzon birinchi qadam qaysi?",
       "options": [
         "Hisobotni darhol alohida servisga ajratib, alohida bazaga ko'chirish",
-        "Bir xil kod bazasidan alohida worker roli sifatida ishga tushirish va read replica'dan o'qish",
-        "API serverlarining CPU'sini ikki baravar oshirish va hech narsani o'zgartirmaslik",
-        "Hisobotlarni o'chirib qo'yish"
+        "Shu kodni alohida worker roli qilib ishga tushirib, read replica'dan o'qish",
+        "API serverlari CPU'sini ikki baravar oshirib, kodga umuman tegmaslik",
+        "Hisobot so'rovlarini API process ichida alohida async funksiyaga o'tkazish"
       ],
       "answer": 1,
       "why": "Alohida process resurs izolyatsiyasini beradi, read replica esa asosiy bazani yuklamadan himoya qiladi. Bu mustaqil masshtablash ehtiyojining katta qismini premiumsiz yechadi."
@@ -82,10 +82,10 @@
     {
       "q": "Strangler fig usulida eng ko'p unutiladigan, lekin muhim qadam qaysi?",
       "options": [
-        "Proxy qatlam qo'yish",
-        "Yangi servisni yozish",
-        "Trafik to'liq ko'chgach, monolitdagi eski implementatsiyani o'chirish",
-        "Monitoring qo'shish"
+        "Monolit oldiga so'rovlarni yo'naltiradigan proxy qatlamini qo'yish",
+        "Yangi servisni yozib, uni monolit yonida alohida deploy qilish",
+        "Trafik ko'chgach, monolitdagi eski kodni butunlay o'chirish",
+        "Yangi servisga monitoring, log va alert'larni ulab chiqish"
       ],
       "answer": 2,
       "why": "Eski kod o'chirilmasa ikki implementatsiya yillab yashaydi va ikkalasi ham qo'llab-quvvatlanadi, ko'chirish tugamaydi."

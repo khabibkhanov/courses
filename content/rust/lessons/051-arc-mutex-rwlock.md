@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Rust'dagi `Mutex<T>` C++ yoki Go'dagi mutex'dan qaysi muhim jihati bilan farq qiladi?"
     options:
-      - "U lock olishni tezlashtiradi"
-      - "Rust'da Mutex faqat sonlar bilan ishlaydi"
-      - "Mutex himoya qiladigan ma'lumotni o'z ichida saqlaydi, shuning uchun ma'lumotga lock olmasdan tegib bo'lmaydi"
-      - "Rust'da Mutex lock'ni dastur tugaguncha ushlab turadi"
+      - "U lock olishni OS'ga murojaat qilmasdan, ancha tez bajaradi"
+      - "Rust'da Mutex faqat sonlar kabi Copy tiplarni himoya qila oladi"
+      - "Mutex ma'lumotni o'z ichida saqlaydi: lock'siz unga tegib bo'lmaydi"
+      - "Rust'da Mutex olingan lock'ni dastur tugaguncha ushlab turadi"
     answer: 2
     explain: "C++ va Go'da mutex va uni himoya qiladigan ma'lumot alohida o'zgaruvchilar: lock olishni unutish mumkin. Rust'da `Mutex<T>` T'ni ichiga oladi va unga faqat `lock()` qaytargan guard orqali kirish mumkin, shuning uchun lock'siz kirish tip darajasida imkonsiz."
   - q: "Nima uchun `let total = Mutex::new(0); for _ in 0..3 { thread::spawn(move || { *total.lock().unwrap() += 1; }); }` kompilyatsiya bo'lmaydi?"
     options:
-      - "Mutex thread'ga o'tmaydi, chunki Send emas"
-      - "`move` closure Mutex'ni birinchi iteratsiyada ko'chirib oladi; ikkinchi iteratsiyada u yo'q (E0382). Umumiy egalik uchun Arc kerak"
-      - "lock() faqat main thread'da chaqiriladi"
-      - "`+=` Mutex ichida ishlamaydi"
+      - "Mutex Send emas, shuning uchun uni yangi thread ichiga o'tkazib bo'lmaydi"
+      - "Mutex birinchi iteratsiyada closure'ga ko'chadi (E0382), Arc kerak"
+      - "lock() faqat Mutex yaratilgan thread'da, ya'ni main'da chaqirilishi mumkin"
+      - "`+=` MutexGuard orqali ishlamaydi, buning uchun AtomicU32 bo'lishi shart"
     answer: 1
     explain: "Mutex<u32>: Send, muammo Send'da emas: egalik. Har iteratsiyada closure ko'chirib olgan qiymat keyingi iteratsiyada yo'q (E0382, 'value moved into closure here, in previous iteration of loop'). Yechim: `Arc<Mutex<u32>>` va har thread uchun `Arc::clone`."
   - q: "Quyidagi kodda nima bo'ladi (edition 2021)? `if let Some(x) = queue.lock().unwrap().first().copied() { .. } else { queue.lock().unwrap().push(1); }` Edition 2024'da-chi?"
     options:
-      - "Ikkala edition'da ham deadlock"
-      - "Ikkala edition'da ham ishlaydi"
-      - "2021 da kompilyatsiya xatosi, 2024 da deadlock"
-      - "2021 da else ichida birinchi lock hali ushlab turiladi va ikkinchi lock() deadlock qiladi; 2024 da temporary guard else'dan oldin tashlanadi va kod ishlaydi"
+      - "Ikkala edition'da ham deadlock: guard butun if let/else davomida yashaydi"
+      - "Ikkala edition'da ham ishlaydi: guard else'ga kirishdan oldin tashlanadi"
+      - "2021 da kompilyatsiya xatosi chiqadi, 2024 da esa runtime'da deadlock bo'ladi"
+      - "2021 da else'da deadlock, 2024 da guard else'dan oldin tashlanadi"
     answer: 3
     explain: "Edition 2024 `if let` scrutinee'dagi temporary'larni else shoxiga kirishdan oldin drop qiladi. 2021 da guard butun if let/else tugaguncha yashaydi, shuning uchun else ichidagi ikkinchi lock() o'sha thread o'zini kutadi. Bu tekshirib ko'rilgan xatti-harakat."
   - q: "`fn first(m: &Mutex<Vec<f64>>) -> &f64 { &m.lock().unwrap()[0] }` nima uchun xato (E0515)?"
     options:
-      - "Guard (temporary) funksiya tugaganda drop qilinadi va lock ochiladi; qaytarilayotgan reference guard ichidagi ma'lumotga ishora qilardi"
-      - "Mutex'dan reference qaytarib bo'lmaydi, faqat clone"
-      - "f64 Mutex ichida saqlanmaydi"
-      - "unwrap() reference qaytara olmaydi"
+      - "Guard funksiya oxirida drop bo'ladi, reference esa undan uzoq yashay olmaydi"
+      - "Mutex ichidagi qiymatga reference olib bo'lmaydi, faqat clone qilinadi"
+      - "f64 Copy bo'lgani uchun uni Mutex ichida reference orqali o'qib bo'lmaydi"
+      - "unwrap() qiymatni egalik bilan qaytaradi, undan reference olib bo'lmaydi"
     answer: 0
     explain: "Reference guard orqali olingan, shuning uchun u guard'dan uzoq yashay olmaydi. Guard esa ifoda tugashi bilan drop qilinadi (lock ochiladi). Bu aynan lock bilan himoya qilingan ma'lumotga lock'siz reference chiqib ketishining oldini oladi. Yechim: qiymatni qaytaring (`*guard.first()...` yoki `copied()`)."
   - q: "Qachon `RwLock<T>` `Mutex<T>`dan ko'ra mosroq?"
     options:
-      - "Ma'lumot kam o'zgaradi, juda ko'p thread o'qiydi va o'qishlar sezilarli vaqt oladi"
-      - "Ma'lumot kichik va har thread yozadi"
-      - "Har doim: RwLock Mutex'dan tezroq"
-      - "T Sync bo'lmasa"
+      - "Ma'lumot kam o'zgarib, ko'p thread uni uzoq o'qisa"
+      - "Ma'lumot kichik bo'lib, deyarli har bir thread unga tez-tez yozsa"
+      - "Deyarli har doim: RwLock har qanday yuklamada Mutex'dan tezroq"
+      - "T Sync bo'lmasa, chunki RwLock bunday tipni himoyalab beradi"
     answer: 0
     explain: "RwLock ko'p reader'ga bir vaqtda ruxsat beradi, bu faqat o'qishlar ko'p va uzoq bo'lganda foyda beradi. RwLock murakkabroq (va std hujjatiga ko'ra ustuvorlik siyosati OS'ga bog'liq), shuning uchun yozuvlar ko'p bo'lsa Mutex oddiyroq va ko'pincha tezroq. RwLock<T> Sync bo'lishi uchun T: Send + Sync kerak, shuning uchun Sync bo'lmagan T uchun Mutex mos."
   - q: "Servis har so'rovda umumiy `Mutex<Vec<Event>>`ni lock qiladi, keyin lock ushlab turilgan holda tarmoqqa ma'lumot yuboradi. Asosiy muammo nima va qanday tuzatiladi?"
     options:
-      - "Mutex Send emas; Arc bilan almashtirish kerak"
-      - "Lock tarmoq kutishi davomida ushlab turiladi va boshqa thread'larni bloklaydi; ma'lumotni lock ichida clone/take qilib, lock'ni tashlab, keyin yuborish kerak"
-      - "Tarmoq I/O thread'larda ishlamaydi"
-      - "Hech qanday muammo yo'q, guard avtomatik tashlanadi"
+      - "Mutex thread'lar orasida o'tmaydi, shuning uchun uni Arc bilan almashtirish kerak"
+      - "Lock tarmoq kutishida band qoladi: ma'lumotni olib, lock'ni tashlab yuboring"
+      - "Tarmoq I/O oddiy thread'larda ishlamaydi, shuning uchun kodni async qilish shart"
+      - "Muammo yo'q: guard tarmoq chaqiruvi boshlanganda avtomatik tashlab yuboriladi"
     answer: 1
-    explain: "Guard blok oxirigacha yashaydi, shuning uchun uzoq amal (I/O, sleep, og'ir hisob) davomida butun lock band. Qisqa kritik bo'lim qoidasi: lock ichida faqat kerakli ma'lumotni oling (clone yoki mem::take), guard'ni tashlang (blok yoki drop), ishni lock'siz bajaring."
+    explain: "Guard blok oxirigacha yashaydi, shuning uchun uzoq amal (I/O, sleep, og'ir hisob) davomida butun lock band va boshqa thread'lar bloklanadi. Qisqa kritik bo'lim qoidasi: lock ichida faqat kerakli ma'lumotni oling (clone yoki mem::take), guard'ni tashlang (blok yoki drop), ishni lock'siz bajaring."
 task:
   title: "Parallel hisoblagichda lock ushlab turish vaqtini qisqartirish"
   prompt: |

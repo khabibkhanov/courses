@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "tcpdump'da klientning SYN'idan bir necha millisoniya keyin serverdan Flags [R.] paketi keldi va Node 'connect ECONNREFUSED' berdi. Nima bo'lgan?"
     options:
-      - "Server SYN'ni oldi, lekin backlog to'lgani uchun tashladi"
-      - "Router host'ga yo'l topa olmadi va ICMP yubordi"
-      - "Host javob berdi, lekin shu portda hech kim tinglamayapti (yoki firewall REJECT with tcp-reset): kernel RST+ACK qaytardi"
-      - "Server ulanishni qabul qildi va keyin ilova uni uzdi"
+      - "Server SYN'ni oldi, lekin accept backlog to'lgani uchun uni jimgina tashladi"
+      - "Yo'ldagi router host'ga marshrut topa olmadi va ICMP unreachable xabarini yubordi"
+      - "Host javob berdi: portda hech kim tinglamayapti yoki firewall reset yubordi"
+      - "Server ulanishni qabul qilgan edi, keyin ilova uni darhol uzib, reset yubordi"
     answer: 2
     explain: "ECONNREFUSED aktiv rad etish: javob keldi, javob 'yo'q' degan RST+ACK. Backlog to'lganda SYN odatda jim tashlanadi va klient ETIMEDOUT ko'radi (57-dars). ICMP bo'lsa EHOSTUNREACH/ENETUNREACH, o'rnatilgan ulanishni ilova uzsa ECONNRESET chiqadi. Laboratoriyada: SYN'dan keyin yagona paket [R.], ack = SYN seq + 1, xato 0.0 s da."
   - q: "connect() 7 soniyadan keyin ETIMEDOUT berdi (klientda tcp_syn_retries=2, tcp_syn_linear_timeouts=0). tcpdump klient tomonda 3 ta bir xil SYN (seq bir xil) ko'rsatdi, orasi 1, 2 soniya, javob hech. Qayerdan qidirasiz?"
     options:
-      - "SYN yo'lda tashlanyapti yoki javob qaytmayapti: firewall DROP, qaytish marshruti, server tomon filtri"
-      - "Server ilovasi accept() chaqirmayapti"
-      - "Ephemeral port tugagan"
-      - "DNS noto'g'ri manzil qaytargan"
+      - "SYN yoki javob yo'lda yo'qolyapti: firewall DROP, marshrut yoki server filtri"
+      - "Server ilovasi accept() chaqirmayapti, shuning uchun kernel SYN'ga javob bermayapti"
+      - "Klientda ephemeral portlar tugagan, shu sababli SYN serverga yetib bormayapti"
+      - "DNS noto'g'ri manzil qaytargan, buni connect() ETIMEDOUT orqali bildiradi"
     answer: 0
     explain: "Bir xil seq bilan qayta yuborilgan SYN va umuman javob yo'qligi paket yo'qolishining yoki jim DROP'ning belgisi. Ilova accept() chaqirmasa kernel handshake'ni o'zi tugatadi (backlog to'lmaguncha). Ephemeral port tugasa SYN umuman chiqmaydi (EADDRNOTAVAIL, 62-dars). DNS xatosi connect'dan oldin ENOTFOUND beradi."
   - q: "Server ulanishni qabul qilib darhol destroy() qildi. Klient (allowHalfOpen) 200 ms dan keyin yozdi: birinchi write callback xatosiz, ikkinchi yozuv EPIPE berdi. Nega birinchisi o'tdi?"
     options:
-      - "Birinchi paket yo'qolgan, ikkinchisida kernel xato topdi"
-      - "Node birinchi yozuvni keshlab qo'ygan va hech qachon yubormaydi"
-      - "EPIPE faqat har ikkinchi yozuvda chiqadi"
-      - "write() ma'lumotni faqat kernel buferiga topshiradi. Server RST'ni birinchi yozuvdan keyin yubordi, shundan keyingina soket 'o'lik' bo'ldi"
+      - "Birinchi paket yo'lda yo'qolgan, kernel xatoni ikkinchi yozuvdagina sezdi"
+      - "Node birinchi yozuvni ichki keshda ushlab qolgan va uni serverga umuman yubormaydi"
+      - "EPIPE mexanizmi shunday: u yopilgan soketda har ikkinchi yozuvdagina chiqadi"
+      - "write() faqat kernel buferiga topshiradi, RST esa birinchi yozuvdan keyin keldi"
     answer: 3
     explain: "Server FIN yuborgan edi, lekin klientning yarim ochiq yozish tomoni ochiq. Birinchi yozuv paket sifatida ketdi (P., 15 bayt), yopilgan soketdan javob RST bo'ldi. Ikkinchi yozuv endi o'lik soketga: paket yuborilmaydi, EPIPE. Xulosa: write callback'ning xatosizligi yetkazilganlikni anglatmaydi."
   - q: "Klient ilovasi connect() qildi va tcpdump'da bitta ham paket chiqmadi, xato 'connect ENETUNREACH' bo'ldi. Sabab?"
     options:
-      - "Server o'chiq"
-      - "Mahalliy marshrut jadvalida manzilga yo'l yo'q (default route ham yo'q), shuning uchun kernel paket yubormasdan xato qaytardi"
-      - "Router ICMP net unreachable yubordi"
-      - "Firewall SYN'ni tashladi"
+      - "Server o'chiq: SYN'lar javobsiz qoladi va kernel tarmoqni yetib bo'lmas deb topadi"
+      - "Mahalliy jadvalda manzilga marshrut yo'q, kernel paket yubormay xato qaytardi"
+      - "Yo'ldagi router SYN'ni olib, klientga ICMP net unreachable xabarini qaytarib yubordi"
+      - "Mahalliy firewall chiqayotgan SYN'ni DROP qildi, kernel buni marshrut xatosi deb oldi"
     answer: 1
     explain: "ENETUNREACH (errno.3: Network unreachable) laboratoriyada klient namespace'dan default route olib tashlanganda chiqdi, 0.0 s va paketsiz. EHOSTUNREACH'da esa SYN ketadi va router ICMP host unreachable qaytaradi. Server o'chiq yoki DROP bo'lsa ETIMEDOUT chiqadi."
   - q: "Node servisi to'lov API'siga keep-alive ulanish orqali POST yubordi va 'read ECONNRESET' oldi. Server so'rovni qayta ishlaganmi, bilmaysiz. Eng xavfsiz qaror?"
     options:
-      - "Avtomatik qayta yuborish faqat idempotent so'rovlar yoki idempotency key bilan; aks holda xatoni yuqoriga chiqarish"
-      - "Har doim darhol qayta yuborish: yangi ulanish baribir ishlaydi"
-      - "Hech qachon qayta yubormaslik, hatto GET'ni ham"
-      - "tcp_syn_retries ni oshirish"
+      - "Faqat idempotent so'rov yoki idempotency key bilan qayta yuborish"
+      - "POST'ni darhol qayta yuborish: RST kelgani server uni ishlamaganini isbotlaydi"
+      - "Hech bir so'rovni, hatto GET'ni ham qayta yubormay, xatoni foydalanuvchiga berish"
+      - "tcp_syn_retries qiymatini oshirish: kernel uzilgan so'rovni o'zi qayta yetkazadi"
     answer: 0
     explain: "RST so'rov serverga yetib, ishlanib bo'lganidan keyin ham kelishi mumkin: klient tomondan ko'rinishi bir xil. RFC 9112 9.3.1 qayta yuborish shartlarini RFC 9110 9.2.2 ga havola qiladi: idempotent bo'lmagan metodni avtomatik qayta yuborish SHOULD NOT, agar so'rov idempotent ekani yoki asl so'rov qo'llanmagani aniq bo'lmasa. tcp_syn_retries faqat handshake'ga tegishli."
   - q: "10.63.0.77 (shu subnetdagi mavjud bo'lmagan host) ga connect 3.1 s da ETIMEDOUT berdi. tcpdump'da faqat ARP who-has so'rovlari bor, SYN yo'q, ip neigh holati FAILED. Bu nimani bildiradi?"
     options:
-      - "tcp_syn_retries 0 ga teng"
-      - "Server SYN'ni tashladi"
-      - "Xato nomi EHOSTUNREACH bo'lishi kerak edi, Node xato qilgan"
-      - "Xato nomi bir xil, sabab boshqa: manzil uchun MAC topilmagan (ARP javobi yo'q), SYN hech chiqmagan"
+      - "tcp_syn_retries 0 ga teng, shuning uchun kernel bitta ham SYN yubormagan"
+      - "Server SYN'larni jimgina DROP qildi, ARP so'rovlari esa shunga javoban chiqdi"
+      - "Xato nomi EHOSTUNREACH bo'lishi shart edi, Node uni noto'g'ri tarjima qilgan"
+      - "Manzil uchun MAC topilmagan: ARP javobi yo'q, shu sabab SYN chiqmagan"
     answer: 3
     explain: "Bu mashinaning kernel'ida (6.18) aynan shu natija o'lchandi: ARP javobi yo'q bo'lsa ETIMEDOUT (3.1 s), EHOSTUNREACH emas. Xulosa: xato nomidan emas, paketdan (va ip neigh dan) sabab topiladi. Boshqa kernel'larda boshqacha bo'lishi mumkin: bu darsda tekshirilmagan."
 task:

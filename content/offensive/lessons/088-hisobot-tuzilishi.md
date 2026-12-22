@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Bosh direktor hisobotni ochib, birinchi sahifada `TCP 8443`, CVE raqamlari va HTTP sarlavhalarini ko'rdi va hech qanday qaror qabul qilmadi. Xato nimada?"
     options:
-      - "Texnik tafsilot yetarli emas, ko'proq log qo'shish kerak edi"
-      - "Executive summary texnik tilda yozilgan: unda biznes ta'siri, umumiy holat va qaror talab qiladigan tavsiyalar bo'lishi kerak"
-      - "Hisobot PDF emas, jadval bo'lishi kerak edi"
-      - "Rahbarga hisobot berilmaydi, faqat IT ga beriladi"
+      - "Texnik tafsilot yetishmagan: har bir topilmaga ko'proq log va so'rov qo'shish kerak edi"
+      - "Executive summary texnik tilda yozilgan: unda biznes ta'siri va kerakli qarorlar yo'q"
+      - "Format xato tanlangan: hisobot PDF emas, saralanadigan jadval bo'lishi kerak edi"
+      - "Auditoriya xato: rahbarga hisobot berilmaydi, u IT bo'limiga topshirilishi kerak edi"
     answer: 1
     explain: "PTES va WSTG executive summary'ni rahbariyat uchun biznes tilida yozishni, texnik tafsilotni texnik qismga qo'yishni nazarda tutadi. Log qo'shish muammoni kuchaytiradi, rahbarni hisobotdan chiqarish esa qarorni egasiz qoldiradi."
   - q: "Uch serverda ham eski paket, ikkitasida standart parol topildi. Hisobotning umumiy holat qismida nima yozish eng foydali?"
     options:
-      - "Besh topilmaning har birini yana bir marta sanab chiqish"
-      - "Faqat eng yuqori CVSS balli"
-      - "Tizimli sabab: patch jarayoni va boshlang'ich sozlash tartibi yo'q, shuning uchun bitta tuzatish emas, jarayon o'zgarishi kerak"
-      - "Administratorlarning ismlari va xatolari"
+      - "Beshta topilmani har bir server bo'yicha yana bir marta batafsil sanab chiqish"
+      - "Eng yuqori CVSS ballini ko'rsatib, uni butun tarmoqning umumiy bahosi deb berish"
+      - "Tizimli sabab: patch va boshlang'ich sozlash jarayoni yo'q, aynan jarayon o'zgarishi kerak"
+      - "Aybdor administratorlarning ismlari va har birining yo'l qo'ygan xatolari ro'yxati"
     answer: 2
     explain: "PTES tizimli muammoni (patch boshqaruvi yo'qligi) alomatdan (bitta tizimda bitta yamoq yo'qligi) ajratadi. NIST SP 800-115 ham ildiz sababni aniqlashni muhim deb biladi. Ayblash hisobot vazifasi emas."
   - q: "Vaqt yetmagani uchun ichki tarmoqning bir segmenti sinalmadi. Hisobotda nima qilinadi?"
     options:
-      - "Cheklovlar bo'limida sinalmagan segment va sababi aniq yoziladi"
-      - "Hech narsa yozilmaydi, chunki topilma yo'q"
-      - "Segment scope'dan orqaga sanasi bilan o'chiriladi"
-      - "Segment xavfsiz deb belgilanadi"
+      - "Cheklovlar bo'limida sinalmagan segment va uning sababi aniq yoziladi"
+      - "Segmentdan topilma chiqmagani uchun u haqda hech narsa yozilmaydi"
+      - "Segment scope hujjatidan orqaga sana bilan olib tashlab qo'yiladi"
+      - "Segment qolganlariga o'xshagani uchun xavfsiz deb belgilanadi"
     answer: 0
     explain: "WSTG cheklovlarga sinalmagan joylar, buzuq funksiyalar, vaqt va kirish yetishmasligini kiritadi. Yozilmasa o'quvchi segment tekshirilgan va toza deb o'ylaydi. Scope'ni orqaga o'zgartirish soxtalashtirish."
   - q: "Mijoz \"hisobotni barcha xodimlarga pochta bilan yuboring\" dedi. Pentesterning to'g'ri javobi qaysi?"
     options:
-      - "Rozi bo'lish: shaffoflik muhim"
-      - "Hisobotni ochiq havolada joylash"
-      - "Hisobotni umuman bermaslik"
-      - "Texnik qism faqat unga muhtoj odamlarga, shifrlangan kanal bilan; keng auditoriya uchun alohida qisqa xulosa tayyorlash"
+      - "Rozi bo'lish: shaffoflik muhim, hamma xodim to'liq hisobotni o'qib xulosa chiqarsin"
+      - "Hisobotni ochiq havolaga joylab, havolani barcha xodimlarga pochta orqali tarqatish"
+      - "Hisobotni umuman topshirmasdan, natijalarni og'zaki yig'ilishda aytib berish bilan cheklanish"
+      - "Texnik qismni keraklilarga shifrlab berish, boshqalarga alohida qisqa xulosa tayyorlash"
     answer: 3
     explain: "Hisobot tizimga kirish xaritasi. WSTG uni himoyalash va shifrlashni maslahat beradi, NIST SP 800-115 turli auditoriya uchun turli format kerak bo'lishi mumkinligini aytadi."
   - q: "`pt.report.build` avtomatik yozgan summary \"Baholashda 4 ta topilma aniqlandi\" deydi. Nega buni yakuniy matn deb bo'lmaydi?"
     options:
-      - "Chunki avtomatik matn har doim noto'g'ri son beradi"
-      - "Chunki u sanoqni biladi, biznes ta'siri, sabab, umumiy holat va ustuvor qarorni bilmaydi"
-      - "Chunki summary hisobot oxirida turishi kerak"
-      - "Chunki ingliz tilida bo'lishi shart"
+      - "Chunki avtomatik yig'ilgan matndagi topilmalar soni deyarli har doim noto'g'ri chiqadi"
+      - "Chunki u sanoqni biladi, biznes ta'siri, sabab va ustuvor qarorni esa mutlaqo bilmaydi"
+      - "Chunki summary hisobot boshida emas, texnik topilmalardan keyin oxirida turishi kerak"
+      - "Chunki executive summary xalqaro talab bo'yicha faqat ingliz tilida yozilishi shart"
     answer: 1
     explain: "Son to'g'ri bo'lishi mumkin, lekin rahbar uchun savol boshqa: biznesga nima xavf, nega yuz berdi va nima qilish kerak. Buni mijoz kontekstini bilgan odam yozadi."
   - q: "Qaysi bo'lim retestdan keyingi hisobotda WSTG tavsiyasiga mos?"
     options:
-      - "Oldingi topilmalarni butunlay o'chirish"
-      - "Faqat yangi topilmalar, eskilari haqida gapirmaslik"
-      - "Oldingi topilmalar, ularning yangilangan holati va joriy test bilan o'zaro havolalar"
-      - "Faqat \"hammasi tuzatildi\" degan bitta jumla"
+      - "Oldingi topilmalarni o'chirib, hisobotni hozirgi holat bo'yicha noldan yozish"
+      - "Faqat yangi topilmalarni berib, oldingilarining holati haqida to'xtalmaslik"
+      - "Oldingi topilmalar, ularning holati va joriy test bilan o'zaro havolalar"
+      - "Oldingi ro'yxat o'rniga \"hammasi tuzatildi\" degan bitta umumiy jumla yozish"
     answer: 2
     explain: "WSTG retest bo'lsa oldingi topilmalar, ularning holati va joriy test bilan bog'lanishini alohida kichik bo'limda berishni taklif qiladi (93-darsda batafsil)."
 task:

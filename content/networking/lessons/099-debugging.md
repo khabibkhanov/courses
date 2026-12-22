@@ -24,42 +24,42 @@ quiz:
   explain: '`ECONNREFUSED` - mijoz `SYN`iga javoban `RST` kelgani: host tirik, lekin portda tinglovchi yo''q (yoki firewall `reject` qiladi). Javobsiz qayta yuborilgan `SYN`lar timeout belgisi. `SYN-ACK` kelsa ulanish o''rnatilgan bo''lardi. `time exceeded` TTL tugaganda yuboriladi va bu holatga aloqasi yo''q.'
 - q: '`curl -w` natijasi: `dns=0.000030 connect=0.000160 ttfb=2.400000 total=2.400400`. Qaysi xulosa to''g''ri?'
   options:
-  - DNS sekin, resolver'ni tekshirish kerak
-  - 'TCP ulanish o''rnatilgan va so''rov serverga yetgan, 2.4 soniya server javobi uchun ketgan: ilova yoki uning bog''liqliklari (DB, tashqi servis) tekshiriladi'
-  - Paket yo'qolishi bor, `SYN` qayta yuborilgan
-  - TLS handshake sekin, sertifikatni tekshirish kerak
+  - "DNS sekin: 2.4 soniyaning asosiy qismi nomni hal qilishga ketgan"
+  - "Tarmoq va TCP joyida, 2.4 soniya esa asosan server javobini kutishga ketgan"
+  - "Paket yo'qolgan: `SYN` bir necha marta qayta yuborilib, vaqt ketgan"
+  - "TLS handshake sekin: sertifikat zanjirini tekshirish 2.4 s olgan"
   answer: 1
   explain: '`dns` va `connect` mikrosekundlar, demak nom va TCP ulanish yaxshi. Farq `ttfb`da: so''rov yuborilgandan keyin birinchi bayt 2.4 s da keldi. Yo''qolish `connect`ni oshirardi. HTTP (TLS yo''q) uchun TLS bosqichi umuman bo''lmaydi.'
 - q: Server tomonda `tcpdump 'tcp[tcpflags] == tcp-syn'` bir xil mijoz porti va bir xil `seq` bilan 1 soniya oraliqda takrorlanayotgan `SYN`larni ko'rsatadi, `SYN-ACK` esa chiqmayapti. Eng to'g'ri keyingi qadam?
   options:
-  - Mijozning DNS sozlamasini tekshirish
-  - Mijozda MTU'ni kamaytirish
-  - Load balancer'da keepalive'ni o'chirish
-  - 'Serverda `SYN` qabul qilinayotgan interfeys va firewall (`nft`) qoidalarini, ilovaning backlog''ini tekshirish: paket serverga yetib kelgan, lekin javob chiqmayapti'
+  - "Mijozning DNS sozlamasini tekshirish: takroriy `SYN` noto'g'ri IP'dan dalolat"
+  - "Mijozda MTU'ni kamaytirish: takrorlanayotgan `SYN` yo'ldagi MTU'ga sig'mayapti"
+  - "Load balancer'da keepalive'ni o'chirish: u eski ulanishni qayta ochyapti"
+  - "Serverdagi `nft` qoidalari va backlog'ni tekshirish: `SYN` yetib kelgan"
   answer: 3
   explain: '`SYN` serverda ko''rindi, demak yo''l ishlayapti. Javob chiqmasa, host ichida paket tashlanayotgan joy qidiriladi: firewall `drop`, to''lgan SYN yoki accept queue (57-dars). DNS bu holatda allaqachon hal bo''lgan (IP bilan ulanilyapti), MTU `SYN` kabi kichik paketga ta''sir qilmaydi, keepalive o''rnatilmagan ulanishga aloqador emas.'
 - q: '`tcpdump ''tcp[tcpflags] & tcp-syn != 0''` va `tcpdump ''tcp[tcpflags] == tcp-syn''` farqi nima?'
   options:
-  - Farq yo'q, ikkalasi bir xil paketlarni tanlaydi
-  - Birinchisi `SYN` yoqilgan hamma paketni (`SYN` va `SYN-ACK`), ikkinchisi faqat `SYN`ni (boshqa flag'larsiz) tanlaydi
-  - Birinchisi faqat mijozning `SYN`ini, ikkinchisi `SYN` va `SYN-ACK`ni tanlaydi
-  - '`==` faqat IPv6 uchun ishlaydi'
+  - "Farq yo'q: ikkalasi ham `SYN` biti yoqilgan bir xil paketlarni tanlaydi"
+  - "Birinchisi `SYN` va `SYN-ACK`ni, ikkinchisi sof `SYN`ni tanlaydi"
+  - "Birinchisi mijoz yuborgan `SYN`ni, ikkinchisi `SYN` va `SYN-ACK`ni tanlaydi"
+  - "Birinchisi IPv4'dagi `SYN`ni, `==` yozilgani esa IPv6'dagi `SYN`ni tanlaydi"
   answer: 1
   explain: '`& tcp-syn != 0` faqat `SYN` biti yoqilganini tekshiradi, boshqa bitlar qanday bo''lsa ham. `== tcp-syn` butun flag baytini solishtiradi: faqat `SYN`, `ACK`siz. Shuning uchun birinchisi `SYN-ACK`ni ham oladi. IPv6''da esa har ikkisi ham ishlamaydi (pcap-filter(7)).'
 - q: Mijoz va server o'rtasida `ping` ishlaydi, 5 router orqali ulanish ba'zan osilib qoladi. `ping -c1 -M do -s 1472 <server>` javob bermaydi, `-s 1372` javob beradi. Eng ehtimoliy sabab?
   options:
-  - Yo'lda MTU 1500 dan kichik link bor (tunnel yoki PPPoE kabi), DF bilan 1500 baytli paket o'tmaydi; PMTUD xabari filtrlangan bo'lishi mumkin
-  - Server ilovasi sekin, `ttfb` katta
-  - DNS cache eskirgan
-  - '`tcp_syn_linear_timeouts` juda katta'
+  - "Yo'lda MTU 1500 dan kichik link bor, DF bitli katta paket u yerdan o'ta olmaydi"
+  - "Server ilovasi sekin ishlayapti, shuning uchun katta javoblarda `ttfb` o'sadi"
+  - "DNS keshi eskirgan va katta so'rovlar boshqa, sekin serverga yo'naltirilyapti"
+  - "`tcp_syn_linear_timeouts` juda katta, shuning uchun qayta yuborish kechikyapti"
   answer: 0
   explain: DF bilan yuborilgan katta paket yo'qolib, kichigi o'tishi yo'l MTU'si kichikligining klassik belgisi (20-dars). Ilova sekinligi `ping`ga ta'sir qilmaydi. DNS ping'da IP bilan sinalganda ishtirok etmaydi. SYN timer'lari ma'lumot paketlari o'lchamiga aloqador emas.
 - q: '`tcpdump -nn -ttt -r x.pcap` da so''rov va javob orasida `00:00:01.000911` oralig''i bor, undan oldin va keyin barcha oraliqlar mikrosekundlar. Bu oraliq nimani anglatadi va nega?'
   options:
-  - 'Tarmoq kechikishi: signal Toshkentdan Frankfurtgacha 1 soniyada yetadi'
-  - Mijoz kompyuteri sekin ishladi, chunki `ACK` yuborishni kechiktirdi
-  - 'Serverdan keyingi qiymat 1 soniya: server ilovasi so''rovni 1 soniya qayta ishlagan; `ACK` darhol kelgan, demak tarmoq va TCP stack ishlagan, kechikish ilovada'
-  - Paket yo'qolgan va TCP uni 1 soniyadan keyin qayta yubordi
+  - "Tarmoq kechikishi: signal Toshkentdan Frankfurtgacha borishiga 1 soniya ketgan"
+  - "Mijoz sekin ishlagan: javobga `ACK` yuborishni 1 soniyaga kechiktirib turgan"
+  - "Server ilovasi so'rovni 1 soniya ishlagan, `ACK` esa darhol kelgan"
+  - "Paket yo'qolgan va TCP uni RTO tugagach, 1 soniyadan keyin qayta yuborgan"
   answer: 2
   explain: 'Agar yo''qolish bo''lganida bir xil `seq` qayta yuborilgan qator ko''rinardi. Bu yerda serverning bo''sh `ACK`i mikrosekundlarda keldi (kernel so''rovni qabul qilgan), ma''lumotli javob esa 1 soniyadan keyin: ilova ishlagan vaqt. Propagation kechikish 1 soniya bo''la olmaydi, mijoz esa so''rovni yuborgan va javobni kutayotgan.'
 task:

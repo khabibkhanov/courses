@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ruxsat tekshiruvi funksiyasi `try { return policy[role].includes(action) } catch { return true }` ko'rinishida. Qaysi tamoyil buzilgan?"
     options:
-      - "Fail-safe defaults: xato yuz berganda ruxsat beriladi"
-      - "Open design: kod ochiq"
-      - "Economy of mechanism: kod juda qisqa"
-      - "Least common mechanism: ikkita funksiya bor"
+      - "Fail-safe defaults: xato chiqsa, ruxsat beriladi"
+      - "Open design: policy jadvali kodda ochiq turibdi"
+      - "Economy of mechanism: tekshiruv juda qisqa yozilgan"
+      - "Least common mechanism: ikki yo'l bitta joyda"
     answer: 0
     explain: "Ruxsat bermaslik default bo'lishi kerak; xato, noma'lum rol yoki policy'ning ishlamay qolishi rad etishga olib kelishi shart. Fail-open tekshiruv xatoni hujumga aylantiradi."
   - q: "Hisobot servisi bazadan faqat o'qiydi, lekin unga `DELETE` huquqi ham berilgan. Bu qaysi tamoyilga zid va nega xavfli?"
     options:
-      - "Complete mediation; chunki tekshiruv kech bajariladi"
-      - "Least privilege; servis egallansa yoki xato qilsa, keraksiz huquq ham ishlatiladi"
-      - "Separation of privilege; chunki ikkita kalit kerak"
-      - "Open design; chunki huquqlar hujjatlangan"
+      - "Complete mediation: `DELETE` chaqirig'ida tekshiruv kech ishga tushadi"
+      - "Least privilege: egallangan servis ortiqcha huquqni ishlatadi"
+      - "Separation of privilege: o'chirish uchun ikkinchi tasdiq talab qilinadi"
+      - "Open design: berilgan huquqlar hujjatda yozilgani hujumchiga yo'l ochadi"
     answer: 1
     explain: "Least privilege: har bir komponent faqat vazifasi uchun kerakli huquqqa ega bo'lsin. Ortiqcha huquq xatoni yoki egallangan servisni katta zararga aylantiradi."
   - q: "Defense in depth haqida qaysi gap to'g'ri?"
     options:
-      - "Bitta kuchli nazorat yetarli, qolganlari ortiqcha"
-      - "Bir nechta mustaqil nazorat qatlami: bittasi buzilsa ham boshqasi ushlab qoladi"
-      - "Bu Saltzer va Schroeder ro'yxatidagi sakkizinchi tamoyil"
-      - "Hamma qatlam bir xil kod va bir xil kalitdan foydalanishi kerak"
+      - "Bitta kuchli nazorat yetarli, qo'shimcha qatlamlar ortiqcha"
+      - "Mustaqil qatlamlar: bittasi buzilsa ham, boshqasi ushlab qoladi"
+      - "Bu Saltzer va Schroeder ro'yxatidagi sakkizinchi tamoyil nomi"
+      - "Qatlamlar bir xil kod va bir xil kalitga tayanishi kerak"
     answer: 1
     explain: "Defense in depth qatlamlar mustaqil bo'lgandagina ishlaydi; bir xil kalitga yoki bir kod yo'liga tayangan qatlamlar bitta nuqtada birga yiqiladi. Bu atama Saltzer va Schroeder ro'yxatida emas, umumiy muhandislik tamoyili."
   - q: "Endpoint'lar tekshiruvni har biri o'zicha yozadi; ba'zilari unutilgan. Qaysi tamoyil tuzatishni ko'rsatadi?"
     options:
-      - "Psychological acceptability"
-      - "Economy of mechanism"
-      - "Complete mediation: har bir kirish markaziy tekshiruvdan o'tishi kerak"
-      - "Work factor"
+      - "Psychological acceptability: tekshiruvni yozish qulayroq bo'lsin"
+      - "Economy of mechanism: har tekshiruv qisqaroq yozilsin"
+      - "Complete mediation: har kirish markaziy tekshiruvdan o'tadi"
+      - "Work factor: tekshiruvni aylanib o'tish qimmatlashsin"
     answer: 2
     explain: "Complete mediation har ob'ektga har murojaat tekshirilishini talab qiladi; buni ta'minlashning amaliy yo'li - tekshiruvni bitta markaziy joyga (guard, middleware) qo'yish, har endpoint'ga qo'lda emas."
   - q: "Parol tiklash oqimi shunchalik murakkab bo'lib ketdiki, support xodimlari uni chetlab o'tadigan yo'l ochishdi. Bu qaysi tamoyil buzilishining natijasi?"
     options:
-      - "Fail-safe defaults"
-      - "Least privilege"
-      - "Open design"
-      - "Psychological acceptability: ishlatish qiyin nazorat odamlar tomonidan aylanib o'tiladi"
+      - "Fail-safe defaults: xato paytida oqim ruxsat berib yuboradi"
+      - "Least privilege: support xodimlariga kerakdan ortiq huquq berilgan"
+      - "Open design: oqim tafsilotlari xodimlarga oshkor bo'lgan"
+      - "Psychological acceptability: noqulay nazorat aylanib o'tiladi"
     answer: 3
     explain: "Xavfsizlik mexanizmi foydalanuvchi va operator uchun qulay bo'lmasa, ular uni aylanib o'tadilar. Bu tamoyil xavfsizlikni qulaylikka qurbon qilmaydi, balki nazorat ishlatiladigan darajada sodda bo'lishini talab qiladi."
   - q: "\"Tuzatish yetarli\" deganda eng to'g'ri xulosa qaysi? Default-deny `authorize` funksiyasi joriy qilindi."
     options:
-      - "Endi hamma avtorizatsiya muammolari yopilgan"
-      - "Noma'lum rol va tekshiruv xatosi bo'yicha ruxsat berish yopildi; to'g'ri rol-huquq jadvali alohida masala"
-      - "Endi tenant izolyatsiyasi kafolatlangan"
-      - "Autentifikatsiya endi kerak emas"
+      - "Endi hamma avtorizatsiya muammolari yopildi, chunki rad etish standart bo'ldi"
+      - "Fail-open yopildi; rol-huquq jadvalining to'g'riligi alohida masala"
+      - "Endi tenant izolyatsiyasi ham kafolatlangan: begona rad etiladi"
+      - "Endi autentifikatsiya shart emas: noma'lum rol rad qilinadi"
     answer: 1
     explain: "Default-deny faqat ko'rsatilgan fail-open holatni yopadi. Jadvalning to'g'riligi, tenant izolyatsiyasi va autentifikatsiya alohida nazoratlar."
 task:

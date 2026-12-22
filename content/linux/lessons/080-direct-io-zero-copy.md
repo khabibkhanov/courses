@@ -16,60 +16,60 @@ sources:
 quiz:
 - q: O_DIRECT bilan ochilgan faylda `pread(fd, buf, 100, 0)` `EINVAL` qaytardi. Sinovda 512 baytlik so'rov ishladi. Eng to'g'ri tuzatish?
   options:
-  - '`O_SYNC` flagini ham qo''shish, shunda kernel nomuvofiq o''lchamni o''zi to''g''rilaydi'
-  - 'offset, uzunlik (va bufer adresi) qurilmaga mos qadamga tekislash: `statx(STATX_DIOALIGN)` bergan qiymatlar (bu yerda 512) bo''yicha kattaroq tekis oraliqni o''qib, kerakli qismini kesib olish'
-  - '`EINVAL` ni e''tiborsiz qoldirib qayta urinish, chunki u vaqtinchalik xato'
-  - Faylni O_DIRECT'siz qayta ochish mumkin emas, shuning uchun uzunlikni 100 dan 1 baytga kamaytirish
+  - "`O_SYNC` ham qo'shish: shunda kernel nomos uzunlikni o'zi blokka to'ldirib oladi"
+  - "offset, uzunlik va buferni `STATX_DIOALIGN` bergan qadamga tekislash"
+  - "`EINVAL` vaqtinchalik xato: `pread` muvaffaqiyatli bo'lguncha qayta urinish"
+  - "Uzunlikni 99 baytga tushirish: toq qiymat sektor chegarasidan oshib ketmaydi"
   answer: 1
-  explain: 'man open: O_DIRECT offset, uzunlik va bufer adresiga alignment cheklovi qo''yishi mumkin; mos kelmasa so''rov `EINVAL` bilan yiqiladi yoki buffered I/O''ga qaytadi (fayl tizimiga va yadroga bog''liq). Linux 6.1 dan beri cheklov `statx` + `STATX_DIOALIGN` bilan so''raladi. Darsdagi sinovda len=100 va offset=100 `EINVAL` berdi, 512 ga karralilari ishladi. `O_SYNC` alignment''ga aloqasiz, `EINVAL` doimiy xato, bir baytga qisqartirish esa eng noto''g''ri tekislik.'
+  explain: "man open: O_DIRECT offset, uzunlik va bufer adresiga alignment cheklovi qo'yishi mumkin; mos kelmasa so'rov `EINVAL` bilan yiqiladi yoki buffered I/O'ga qaytadi (fayl tizimiga va yadroga bog'liq). Linux 6.1 dan beri cheklov `statx` + `STATX_DIOALIGN` bilan so'raladi. Darsdagi sinovda len=100 va offset=100 `EINVAL` berdi, 512 ga karralilari ishladi. Kattaroq tekis oraliqni o'qib, kerakli qismini kesib olish kerak. `O_SYNC` alignment'ga aloqasiz, `EINVAL` doimiy xato."
 - q: '`dd oflag=direct bs=4k count=16384` 0.63 s (107 MB/s), `bs=1M count=64` esa 0.054 s (1.2 GB/s) oldi. 4 KB variantda har yozuvga o''rtacha qancha vaqt ketdi va asosiy sabab nima?'
   options:
-  - 'Qariyb 38 mikrosekund: har yozuv sinxron bitta so''rov bo''lib, oldingisi tugamaguncha keyingisi boshlanmaydi, shuning uchun vaqt = so''rovlar soni x kechikish'
-  - 'Qariyb 0.6 sekund: dd sekin ishlaydi'
-  - 'Qariyb 38 millisekund: disk aylanuvchi bo''lgani uchun'
-  - 'Hech qancha: kesh yozuvni yutib yuboradi'
+  - "~38 mikrosekund: har so'rov sinxron, keyingisi oldingisi tugashini kutib turadi"
+  - "~0.6 sekund: `dd` har 4 KB blok uchun buferni qaytadan sekin ajratib turadi"
+  - "~38 millisekund: har yozuvda aylanuvchi disk boshi yangi sektorga ko'chadi"
+  - "Deyarli nol: page cache yozuvni yutadi, vaqt esa `dd` ishga tushishiga ketadi"
   answer: 0
-  explain: 0.629 s / 16384 = 38.4 us. O_DIRECT yozuvi page cache'ga yig'ilmaydi (birlashtiruvchi writeback yo'q), har `write` bitta alohida so'rov va chaqiruvchi tugashini kutadi. 1 MB bo'laklarda atigi 64 ta kutish bor. Millisekund javobi qurilma turiga zid (tasodifiy o'qish ketma-ketdan sekin emas edi), oxirgi variant esa O_DIRECT ma'nosiga ziddir.
+  explain: "0.629 s / 16384 = 38.4 us. O_DIRECT yozuvi page cache'ga yig'ilmaydi (birlashtiruvchi writeback yo'q), har `write` bitta alohida so'rov va chaqiruvchi tugashini kutadi, shuning uchun vaqt = so'rovlar soni x kechikish. 1 MB bo'laklarda atigi 64 ta kutish bor. Millisekund javobi ham hisobga, ham qurilma xatti-harakatiga zid (tasodifiy o'qish ketma-ketdan sekin emas edi), page cache yozuvni yutadi degan fikr esa O_DIRECT ma'nosiga zid."
 - q: Ilova 64 MB faylni 4 KB'lik `pread` bilan ketma-ket o'qiydi. `posix_fadvise(RANDOM)` bilan diskka 16384 ta 4 KB so'rov bordi, odatiy rejimda esa 518 ta ~127 KB so'rov. Qaysi dastur uchun `RANDOM` to'g'ri tanlov?
   options:
-  - Log faylni boshidan oxirigacha o'qiydigan arxivator uchun
-  - Video faylni ketma-ket uzatadigan statik server uchun
-  - 'Katta fayl ichidagi tasodifiy 4 KB sahifalarni o''qiydigan va keshni o''zi boshqaradigan ma''lumotlar bazasi uchun: har sahifaga 128 KB readahead isrof va keshni to''ldiradi'
-  - 'Hech qaysi dastur uchun: RANDOM diskni sekinlashtiradi'
+  - "Log faylni boshidan oxirigacha o'qib chiqadigan arxivator dasturi uchun"
+  - "Video faylni ketma-ket bo'laklab uzatadigan statik fayl serveri uchun"
+  - "Tasodifiy sahifalar o'qiydigan, keshni o'zi boshqaradigan baza uchun"
+  - "Butun faylni xotiraga oldindan yuklab olmoqchi bo'lgan dastur uchun"
   answer: 2
-  explain: 'man posix_fadvise (Linux): NORMAL readahead oynasini qurilma default''iga qo''yadi, SEQUENTIAL uni ikki baravar qiladi, RANDOM readahead''ni butunlay o''chiradi. Tasodifiy 4 KB o''qishda katta oyna foydasiz: har o''qishga 128 KB diskdan keladi va foydali keshni siqib chiqaradi. Ketma-ket yuklar uchun esa SEQUENTIAL yoki NORMAL kerak (264 so''rov, 249 KB; 518 so''rov, 127 KB).'
+  explain: "man posix_fadvise (Linux): NORMAL readahead oynasini qurilma default'iga qo'yadi, SEQUENTIAL uni ikki baravar qiladi, RANDOM readahead'ni butunlay o'chiradi. Tasodifiy 4 KB o'qishda katta oyna foydasiz: har o'qishga 128 KB diskdan keladi va foydali keshni siqib chiqaradi. Ketma-ket yuklar yoki faylni oldindan yuklash uchun esa RANDOM mos emas (SEQUENTIAL: 264 so'rov, 249 KB; NORMAL: 518 so'rov, 127 KB)."
 - q: 512 MB faylni non-blocking TCP socketga `sendfile(s, fd, &off, qolgan)` bilan yuborishda 63 chaqiruvdan 31 tasi `EAGAIN`, 31 tasi qisman natija (kamroq bayt) qaytardi. Kodda nima bo'lishi shart?
   options:
-  - Birinchi qisman natijada yuborishni to'xtatish, chunki fayl tugagan
-  - Qisman natijani xato deb hisoblab qayta urinmaslik
-  - Har chaqiruvdan keyin `fsync(fd)` chaqirish
-  - Qaytgan bayt sonini offset va qolganga qo'shib sikl davom ettirish; `EAGAIN`da `POLLOUT` (yoki epoll) bilan socket yozishga tayyor bo'lishini kutib, qayta urinish
+  - "Birinchi qisman natijada to'xtash: kam qaytgani fayl oxiriga yetilganini bildiradi"
+  - "Qisman natijani xato deb, faylni `off=0` dan boshlab qaytadan to'liq yuborish"
+  - "`EAGAIN` dan keyin `fsync(fd)` chaqirib, so'ng darhol qayta urinib ko'rish"
+  - "Qolganini siklda yuborish, `EAGAIN` da `POLLOUT` kutib qayta urinish"
   answer: 3
-  explain: 'man sendfile: muvaffaqiyatli chaqiruv so''ralganidan kam bayt yuborishi mumkin, chaqiruvchi qayta urinishi kerak; `EAGAIN` non-blocking socketda yozuv bloklanishini bildiradi. Blocking socketda esa o''lchovda butun 512 MB bitta chaqiruvda ketdi. `fsync` socketga aloqasiz. Birinchi va ikkinchi variantlar ma''lumotni yo''qotadi.'
+  explain: "man sendfile: muvaffaqiyatli chaqiruv so'ralganidan kam bayt yuborishi mumkin, chaqiruvchi qolganini qayta yuborishi kerak (offset va qolgan sonni yangilab); `EAGAIN` non-blocking socketda yozuv bloklanishini bildiradi. Blocking socketda esa o'lchovda butun 512 MB bitta chaqiruvda ketdi. `fsync` socketga aloqasiz. Qisman natijada to'xtash ma'lumotni yo'qotadi, boshidan yuborish esa uni takrorlab, oqimni buzadi."
 - q: 512 MB uchun `read+send` (64 KB bo'laklar) sys vaqti qariyb 214 ms, `sendfile` qariyb 152 ms va user space orqali o'tgan bayt 1024 MB va 0 MB bo'ldi. 'Zero-copy' haqida nima to'g'ri?
   options:
-  - Ma'lumot hech qayerda nusxalanmaydi, hatto kernel ichida ham
-  - sendfile ma'lumotni kernel va user space o'rtasida ko'chirmaydi (nusxa kernel ichida bajariladi); nusxalarning umumiy soni nolga tushmaydi, tejash user/kernel chegarasidan o'tishda va syscall'larda
-  - sendfile faqat NIC DMA ishlatganda ishlaydi, aks holda read+send'ga o'tadi
-  - sendfile faylni xotiraga ko'chirib, keyin o'chiradi
+  - "Ma'lumot hech qayerda nusxalanmaydi: disk baytlari to'g'ridan-to'g'ri NIC'ga boradi"
+  - "User/kernel orasida ko'chirilmaydi, lekin kernel ichidagi nusxa qoladi"
+  - "`sendfile` faqat NIC DMA bilan ishlaydi, aks holda `read`+`send` ga o'tib ketadi"
+  - "`sendfile` faylni user space'ga `mmap` qiladi va sahifalarni nusxasiz `send` qiladi"
   answer: 1
-  explain: 'man sendfile: nusxa kernel ichida bajariladi, shuning uchun u read+write''dan samaraliroq (ma''lumot user space''ga va undan qaytib o''tmaydi). Bu ''nol nusxa'' emas: sahifa keshidan socket buferiga kernel o''zi o''tkazadi. O''lchovda user vaqti 0, syscall soni 16384 o''rniga 1, sys vaqti ham kamaydi. DMA haqidagi va xotiraga ko''chirish haqidagi variantlar mexanizmni noto''g''ri tasvirlaydi.'
+  explain: "man sendfile: nusxa kernel ichida bajariladi, shuning uchun u read+write'dan samaraliroq (ma'lumot user space'ga va undan qaytib o'tmaydi). Bu 'nol nusxa' emas: sahifa keshidan socket buferiga kernel o'zi o'tkazadi. O'lchovda user vaqti 0, syscall soni 16384 o'rniga 1, sys vaqti ham kamaydi. DMA haqidagi va user space'ga `mmap` qilish haqidagi fikrlar mexanizmni noto'g'ri tasvirlaydi."
 - q: 'Node.js''da `fs.copyFileSync` 512 MB faylni nusxaladi: strace faqat 1 ta `copy_file_range` (va bir nechta boshqa chaqiruvlar) ko''rsatdi. Xuddi shu fayl `createReadStream().pipe(socket)` bilan yuborilganda 16396 ta `write` chiqdi. Xulosa?'
   options:
-  - Ikkala holat ham bir xil mexanizm ishlatadi, farq strace hisobida
-  - copyFileSync xotira ichida 512 MB bufer ajratadi
-  - copyFile fayldan faylga ko'chirishni kernelning o'ziga topshiradi (user space orqali o'tmaydi), stream.pipe esa ma'lumotni JS buferlariga o'qib, socket'ga yozadi; Node'ning stream pipe yo'lida sendfile yo'q
-  - stream.pipe `sendfile` ishlatadi, strace uni `write` deb ko'rsatadi
+  - "Ikkalasi bir xil mexanizm: `strace` bitta chaqiruvni har xil sanab ko'rsatadi"
+  - "`copyFileSync` 512 MB bufer ajratib, faylni bitta `write` bilan yozib chiqadi"
+  - "copyFile ishni kernelga beradi, stream esa baytlarni JS buferidan o'tkazadi"
+  - "`pipe` ichida `sendfile` ishlaydi, `strace` uni ko'p `write` qilib ko'rsatadi"
   answer: 2
   explain: 'man copy_file_range: fayllar orasida kernel ichidagi nusxa, user space''ga o''tmasdan. Izda copyFile uchun 1 ta `copy_file_range`, stream uchun esa o''nlab ming `read`/`write` chiqdi va `sendfile` chaqiruvi umuman ko''rinmadi. Shuning uchun katta statik fayllarni yuborishda user space buferlari orqali o''tish CPU''ni ko''proq oladi. Qolgan variantlar izga zid.'
 - q: Ma'lumotlar bazasi 16 GB mashinada 10 GB o'z bufer pulini ushlaydi, lekin jadval fayllarini oddiy (buffered) I/O bilan o'qiydi. Asosiy muammo va to'g'ri yondashuv qaysi?
   options:
-  - 'Muammo yo''q: sahifa keshi bufer pulni tezlashtiradi, shuning uchun O_DIRECT har doim zarar'
-  - O_DIRECT yoqilsa, fayllarni `mmap` bilan ham o'qish xavfsiz bo'ladi
-  - O_DIRECT'ni yoqib, bir faylga buffered va direct yozuvlarni aralash ishlatish eng tez variant
-  - Ma'lumot ikki marta keshlanadi (bufer pul va sahifa keshi); `O_DIRECT` ikkinchi nusxani olib tashlaydi, lekin keshni, readahead va alignment'ni ilovaning o'zi zimmasiga oladi va man open uni 'sukut bo'yicha o'chiq performance opsiyasi' deb tavsiya qiladi
+  - "Muammo yo'q: page cache bufer pulni tezlashtiradi, shuning uchun `O_DIRECT` zarar"
+  - "Swap xavfi: `O_DIRECT` yoqib, fayllarni `mmap` bilan ham parallel o'qish kerak"
+  - "Yozish sekin: `O_DIRECT` yoqib, bir faylga buffered va direct yozuvni aralashtirish"
+  - "Ma'lumot ikki marta keshlanadi: `O_DIRECT` yordam beradi, lekin kesh ilovaga o'tadi"
   answer: 3
-  explain: 'Buffered I/O''da bir xil ma''lumot DB''ning bufer pulida ham, sahifa keshida ham turadi. O_DIRECT ikkinchisini chetlab o''tadi, lekin man open ogohlantiradi: bu sukut bo''yicha o''chiq tursin, alignment cheklovlari bor, buffered va direct''ni (va mmap''ni) bir faylda aralashtirmaslik kerak. ''Muammo yo''q'' deyish ikki marta keshlashni ko''rmaydi, mmap bilan aralashtirish va bir faylda buffered hamda direct yozuvni aralash ishlatish esa man''dagi ogohlantirishlarga zid.'
+  explain: "Buffered I/O'da bir xil ma'lumot DB'ning bufer pulida ham, sahifa keshida ham turadi. O_DIRECT ikkinchisini chetlab o'tadi, lekin keshlash, readahead va alignment ilova zimmasiga tushadi. man open ogohlantiradi: bu sukut bo'yicha o'chiq tursin, alignment cheklovlari bor, buffered va direct'ni (va mmap'ni) bir faylda aralashtirmaslik kerak. 'Muammo yo'q' deyish ikki marta keshlashni ko'rmaydi, aralashtirish variantlari esa man'dagi ogohlantirishlarga zid."
 task:
   title: O_DIRECT uchun diapazonni tekislash
   prompt: |

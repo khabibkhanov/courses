@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Statik `app.3f9c1a.js` fayli nomida kontent xeshi bor va hech qachon o'zgarmaydi. Qaysi `Cache-Control` mantiqli?"
     options:
-      - "`no-cache`: har safar tekshirilsin"
-      - "`no-store`: hech qachon saqlanmasin"
-      - "`private, max-age=0`"
-      - "`public, max-age=31536000, immutable`: bir yil yangi hisoblanadi, `immutable` esa qayta yuklashda ham tekshirmaslikni aytadi; yangilansa fayl nomi (xesh) o'zgaradi"
+      - "`no-cache`: har safar originda tekshiriladi"
+      - "`no-store`: hech qanday keshga saqlanmaydi"
+      - "`private, max-age=0`: brauzer qayta tekshiradi"
+      - "`public, max-age=31536000, immutable`"
     answer: 3
     explain: "Nomi xeshdan iborat fayl o'zgarmaydi, o'zgarsa yangi URL bo'ladi, shuning uchun uzoq max-age xavfsiz. immutable (RFC 8246) yangi muddat ichida klientga shartli so'rov yubormaslikni aytadi. no-cache va no-store keraksiz tekshiruv yoki saqlamaslik beradi, max-age=0 esa har safar revalidation talab qiladi."
   - q: "`GET /api/price` javobida `Cache-Control: no-cache` va `ETag: \"v7\"` bor. Kesh ikkinchi so'rovda nima qiladi?"
     options:
-      - "Javobni umuman saqlamaydi"
-      - "Saqlaydi, lekin ishlatishdan oldin `If-None-Match: \"v7\"` bilan originga so'raydi: `304` kelsa saqlangan body'ni beradi, aks holda yangisini oladi"
-      - "Saqlaydi va 1 soat qayta so'ramasdan beradi"
-      - "Faqat brauzer keshida saqlaydi, CDN'da saqlamaydi"
+      - "Javobni umuman saqlamaydi va ikkinchi so'rovda body'ni originning o'zidan oladi"
+      - "Saqlaydi, lekin ishlatishdan oldin har safar `If-None-Match` bilan originda tekshiradi"
+      - "Saqlaydi va bir soat davomida originga so'rov yubormasdan shu nusxani beraveradi"
+      - "Faqat brauzerda saqlaydi: CDN va proxy `no-cache` javobni hech qachon saqlamaydi"
     answer: 1
     explain: "no-cache 'saqlama' degani emas: u saqlangan javobni har safar originda tekshirmasdan ishlatmaslikni bildiradi. Tekshiruv ETag bilan arzon: body o'tmaydi. Saqlamaslik uchun no-store kerak. Darsdagi curl chiqishida shartli so'rovga server 304 qaytardi."
   - q: "Foydalanuvchining shaxsiy `GET /api/me` javobi CDN keshida boshqa foydalanuvchiga berildi. Eng ishonchli to'g'rilash qaysi?"
     options:
-      - "Javobga `Cache-Control: private` (kerak bo'lsa `no-store`) qo'shish va shaxsiy javoblarni cookie yoki Authorization bo'yicha keshlamaslikni CDN'da sozlash: shared cache `private` javobni saqlamasligi shart"
-      - "`Cache-Control: public, max-age=60` qo'yish"
-      - "`Vary: Accept` qo'yish"
-      - "`Expires` header'ini olib tashlash"
+      - "`Cache-Control: private` yoki `no-store` qo'yib, CDN'ni ham shunga sozlash"
+      - "`Cache-Control: public, max-age=60` qo'yib, saqlanish muddatini qisqartirish"
+      - "`Vary: Accept` qo'yib, har foydalanuvchi javobini CDN keshida alohida saqlash"
+      - "`Expires` header'ini olib tashlab, CDN javobni keshlamaydigan holatga keltirish"
     answer: 0
     explain: "private shared cache (CDN, reverse proxy) javobni saqlashini taqiqlaydi, brauzer keshi esa saqlashi mumkin. Haqiqatan sezgir ma'lumot uchun no-store. public aksincha, keshlashga ruxsat beradi. Vary: Accept faqat Accept bo'yicha ajratadi, foydalanuvchini emas. RFC 9111 3.5 ham Authorization bilan kelgan javoblar uchun shared cache cheklovlarini qo'yadi."
   - q: "Javobda `Cache-Control: max-age=60`, `Date` 10:00:00, kesh javobni 10:00:00 da olgan. 10:01:00 da (age 60 s) so'rov keldi. Kesh nima qiladi?"
     options:
-      - "Hali yangi: 60 soniyaga teng"
-      - "Javobni tashlab, har doim to'liq so'raydi"
-      - "Eskirgan: yangilik sharti `freshness_lifetime > current_age`, 60 > 60 emas; kesh revalidation qiladi (ETag yoki Last-Modified bo'lsa shartli so'rov bilan)"
-      - "Kesh stale-while-revalidate ishlatadi"
+      - "Hali yangi deb beradi: age `max-age` ga teng bo'lsa, muddat tugamagan hisoblanadi"
+      - "Javobni tashlab yuboradi va validator bo'lsa ham to'liq javobni qaytadan so'raydi"
+      - "Eskirgan deb revalidation qiladi: yangilik uchun 60 > 60 bo'lishi kerak edi"
+      - "`stale-while-revalidate` qo'llab, eski javobni beradi va fonda yangilab qo'yadi"
     answer: 2
     explain: "RFC 9111 4.2: javob yangi bo'lishi uchun lifetime age'dan qat'iy katta bo'lishi kerak. Age 60 da 60 > 60 yolg'on, demak eskirgan. Keyingi qadam validator'ga bog'liq: ETag/Last-Modified bo'lsa 304 olish mumkin, bo'lmasa to'liq javob. stale-while-revalidate faqat shu direktiva yuborilgan bo'lsa ishlaydi."
   - q: "Server `Vary: Accept-Language` bilan `/feed` ni qaytaradi. Kesh bir mijoz `uz` uchun saqlagan javobni `ru` so'ragan mijozga bera oladimi?"
     options:
-      - "Ha: URL bir xil, kesh kaliti URL'dan iborat"
-      - "Ha, agar max-age tugamagan bo'lsa"
-      - "Yo'q (revalidation yoki originga so'rovsiz): Vary ko'rsatgan header'lar bir xil bo'lsagina saqlangan javob mos keladi; `Accept-Language` farq qilgani uchun kesh originga murojaat qilishi kerak"
-      - "Faqat brauzer keshida yo'q, CDN'da ha"
+      - "Ha: URL bir xil, kesh kaliti esa faqat URL va metoddan iborat bo'ladi"
+      - "Ha, `max-age` tugamagan bo'lsa: `Vary` faqat eskirgan javobga qo'llanadi"
+      - "Yo'q: `Accept-Language` farqi sabab kesh originga so'rov yuboradi"
+      - "CDN bera oladi, brauzer keshi esa yo'q: `Vary` faqat private keshga tegishli"
     answer: 2
     explain: "Vary kesh kalitini kengaytiradi: URL bilan birga nomlangan so'rov header'lari qiymati mos bo'lishi kerak (RFC 9111 4.1). Aks holda javob mos kelmaydi. Vary'ni unutish esa teskari xavf: bir tilda saqlangan javob boshqalarga ham beriladi."
   - q: "`/api/feed`: `Cache-Control: max-age=60, stale-while-revalidate=30`. Javob 75 soniya oldin olingan va origin hozir sekin (2 s). Mijoz so'rov yubordi. Nima bo'ladi?"
     options:
-      - "Mijoz 2 soniya kutadi, chunki javob eskirgan"
-      - "Kesh eskirgan javobni darhol beradi va fonda yangilaydi: 75 < 60 + 30"
-      - "Kesh xato qaytaradi"
-      - "Kesh javobni o'chirib, yangi so'raydi"
+      - "Mijoz 2 soniya kutadi: javob eskirgan, origin javobisiz berib bo'lmaydi"
+      - "Eskirgan javob darhol beriladi va fonda yangilanadi, chunki 75 < 60 + 30"
+      - "Kesh `504` qaytaradi: javob eskirgan va origin belgilangan vaqtda javob bermadi"
+      - "Kesh nusxani o'chirib, yangisini so'raydi: 30 soniyalik oyna allaqachon tugagan"
     answer: 1
     explain: "RFC 5861: max-age tugagandan keyin stale-while-revalidate oynasi ichida (60 + 30 = 90 s gacha) kesh eskirgan javobni kutmasdan berishi va fonda tekshirishi mumkin. 90 soniyadan keyin esa javob 'haqiqatan eskirgan' va so'rov originni kutadi. Qiymat: kechikish yo'q, narxi: 90 soniyagacha eskirgan ma'lumot."
   - q: "Origin 503 qaytarmoqda, kesh esa 10 daqiqa oldin saqlagan javob (`max-age=60, stale-if-error=1200`) bor. Kesh nima qila oladi?"
     options:
-      - "Faqat 503'ni mijozga uzatadi"
-      - "Origin tiklanguncha kutadi"
-      - "Javobni abadiy ishlatadi"
-      - "Eskirgan javobni berishi mumkin: 500/502/503/504 xatolarida stale-if-error ko'rsatgan muddat (1200 s) ichida saqlangan nusxa xizmat qiladi; 600 s < 60 + 1200"
+      - "503'ni mijozga uzatadi: `max-age` tugagan nusxani berish mumkin emas"
+      - "Origin tiklanguncha so'rovni ushlab turadi va `304` kelishini kutadi"
+      - "Nusxani cheksiz beradi: `stale-if-error` muddatni umuman olib tashlaydi"
+      - "Eskirgan nusxani bera oladi: `stale-if-error` ko'rsatgan oyna hali tugamagan"
     answer: 3
     explain: "RFC 5861 stale-if-error: xato holatida eskirgan javobni berishga ruxsat, eskirish chegarasi direktiva qiymati bilan belgilanadi. Javob 600 s oldin saqlangan, u max-age'dan 540 s eskirgan, bu 1200 s chegaradan kichik. Abadiy emas: chegaradan keyin kesh 503 uzatadi."
 task:

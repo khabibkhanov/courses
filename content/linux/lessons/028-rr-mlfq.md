@@ -20,42 +20,42 @@ quiz:
     explain: "RR'da navbatdagi job oldindagilarning to'liq slice'ini kutadi: (n - 1) * q = 3 * 20 = 60 ms. Bu response time'ning yuqori chegarasi, shuning uchun interaktiv tizimda slice qisqa bo'ladi. Birinchi job tugashini kutish FIFO xatti-harakati, RR'da bunday emas."
   - q: "Context switch 1 ms, time slice 1 ms bo'lsa CPU vaqtining necha foizi foydali ishga ketadi, va slice 100 ms bo'lsa-chi?"
     options:
-      - "100% va 100%: switch narxi ahamiyatsiz"
-      - "Slice 1 ms bo'lsa 90%, 100 ms bo'lsa 99%"
-      - "50% va 100%: switch'ga ketgan vaqt qolmaydi"
-      - "50% va 99% atrofida: foydali ulush slice / (slice + switch)"
+      - "100% va 100%: switch kernel ichida bo'lgani uchun narxi hisobga kirmaydi"
+      - "90% va 99% atrofida: switch har slice'ning kichik qismini oladi, xolos"
+      - "50% va 100%: uzun slice'da switch umuman sodir bo'lmaydi deb hisoblanadi"
+      - "50% va 99% atrofida: foydali ulush slice / (slice + switch) bilan topiladi"
     answer: 3
     explain: "Har slice'dan keyin switch kerak: 1 / (1 + 1) = 50% va 100 / (100 + 1) = 99%. Shu sabab juda qisqa slice CPU'ni switch'ga sarflaydi, juda uzun slice esa response'ni buzadi. Darsdagi laboratoriyada quantum=1 da CPU'ning atigi 50.3% i ishga ketdi. Boshqa variantlar switch narxini e'tiborsiz qoldiradi yoki formulani noto'g'ri qo'llaydi (1 ms slice va 1 ms switch bilan 90% chiqmaydi)."
   - q: "MLFQ'da CPU-bound job yangi kelganda qaysi navbatga tushadi va nega?"
     options:
-      - "Eng pastga: u uzun ishlashini oldindan biladi"
-      - "Eng yuqori navbatga: scheduler uning qisqa job ekanini taxmin qiladi; agar allotment'ni tugatsa, pastga tushadi va shu bilan uzun ekani aniqlanadi"
-      - "Tasodifiy navbatga, adolat uchun"
-      - "Foydalanuvchi belgilagan navbatga"
+      - "Eng pastki navbatga: CPU-bound job uzun ishlashi oldindan ma'lum bo'ladi"
+      - "Eng yuqori navbatga: qisqa deb olinadi, keyin pastga tushadi"
+      - "O'rta navbatga: turi noma'lum, keyin yuqoriga yoki pastga suriladi"
+      - "`nice` qiymatiga mos navbatga: scheduler job turini shundan biladi"
     answer: 1
     explain: "MLFQ burst'ni bilmaydi, shuning uchun har yangi job'ni qisqa deb hisoblaydi (eng yuqori navbat). Haqiqatan qisqa bo'lsa tez tugaydi, aks holda allotment'ni sarflab pastga tushadi. Shunday qilib scheduler job turini kuzatuvdan o'rganadi, SJF kabi oldindan bilishni talab qilmasdan."
   - q: "MLFQ'da priority boost bo'lmasa, interaktiv va uzun job'lar aralash tizimda qanday muammo chiqadi?"
     options:
-      - "Interaktiv job'lar sekinlashadi"
-      - "Context switch ko'payadi"
-      - "Pastga tushgan uzun job qisqa job'lar oqimi to'xtamasa hech qachon ishlay olmaydi (starvation); job'ning xatti-harakati o'zgarsa (CPU-bound'dan interaktivga) ham u past navbatda qoladi"
-      - "Hech qanday muammo yo'q"
+      - "Interaktiv job'lar eng pastga tushib, uzun job'lardan keyin ishlaydi"
+      - "Context switch keskin ko'payadi, chunki hamma job bitta navbatda aylanadi"
+      - "Pastga tushgan uzun job qisqa job'lar oqimi ostida och qolishi mumkin"
+      - "Muammo chiqmaydi: allotment tugagach job yuqoriga o'zi qaytadi"
     answer: 2
     explain: "Boost har S millisekundda hamma job'ni yuqori navbatga qaytaradi. U ikki muammoni hal qiladi: starvation va job turi o'zgarishi (hisoblash tugab, interaktiv fazaga o'tgan job past navbatda qolib ketmasin). Darsdagi laboratoriyada boost'siz 'long' job 125 ms ichida bor-yo'g'i 10 ms CPU oldi, boost bilan 30 ms."
   - q: "Dastur har safar quantum tugashiga sal qolganda (masalan 99% da) bitta kichik `read()` chaqirib CPU'ni qaytarib beradi. Qoida 4 faqat 'bitta uzluksiz slice'ni hisoblasa, nima bo'ladi?"
     options:
-      - "Hech narsa: scheduler buni payqaydi"
-      - "Dastur doim yuqori navbatda qoladi va CPU'ning deyarli hammasini oladi: scheduler'ni aldash"
-      - "Dastur pastga tushadi, chunki read() sekin"
-      - "Dastur o'ladi"
+      - "Hech narsa: scheduler quantum'ga yaqin kelgan `read()` ni payqaydi"
+      - "Dastur doim yuqori navbatda qolib, CPU'ning deyarli hammasini oladi"
+      - "Dastur pastga tushadi, chunki `read()` kutishi slice'ga qo'shib hisoblanadi"
+      - "Kernel dasturni to'xtatadi, chunki takroriy `read()` suiiste'mol sanaladi"
     answer: 1
     explain: "Allotment'ni job qancha marta CPU'ni bergan bo'lishidan qat'i nazar jami sarfi bo'yicha hisoblash kerak (OSTEP qoida 4). Aks holda gaming mumkin. Darsdagi laboratoriya modeli ham shunday: job I/O'dan qaytganda sarflangan vaqti nolga tushmaydi."
   - q: "`sched_rr_get_interval()` oddiy (SCHED_OTHER) jarayon uchun 0.0, SCHED_RR jarayon uchun 0.1 s qaytardi. Bundan nima kelib chiqadi?"
     options:
-      - "Oddiy jarayon uchun time slice yo'q, ya'ni u hech qachon siqib chiqarilmaydi"
-      - "Oddiy jarayonlarning slice'i 0.1 s dan katta"
-      - "SCHED_RR uchun slice sozlanadigan sobit son (default 100 ms); SCHED_OTHER uchun interfeys slice'ni butun jiffy'larga kesib qaytaradi, bu yerda slice (2.1 ms) tick'dan (4 ms) qisqa, shuning uchun 0.0"
-      - "Bu bug"
+      - "Oddiy jarayonga slice berilmaydi, u boshqalarga siqib chiqarilmaydi"
+      - "Oddiy jarayonlarning slice'i SCHED_RR'nikidan, ya'ni 0.1 s dan katta"
+      - "SCHED_OTHER slice'i tick'dan qisqa, butun jiffy'ga kesilib 0 bo'lgan"
+      - "Kernel bug'i: ikkala siyosatda ham interfeys 0.1 s qaytarishi shart edi"
     answer: 2
     explain: "sched(7) bo'yicha sched_rr_get_interval(2) SCHED_RR bo'lagini qaytaradi. Kernel manbasida SCHED_OTHER uchun `se->slice` jiffy'ga o'tkaziladi (butun songa kesiladi): bu mashinada slice 2.1 ms, tick esa 4 ms (`CONFIG_HZ=250`), shuning uchun natija 0.0. Real o'lchovda (darsda) SCHED_OTHER jarayonlar bir-birini 4 ms atrofida almashtirdi, ya'ni ularning bo'lagi bor. 0.0 'siqib chiqarilmaydi' degani emas."
 task:

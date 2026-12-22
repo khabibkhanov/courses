@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Knuth'ning \"premature optimization\" haqidagi gapining to'liq kontekstiga eng mos talqin qaysi?"
     options:
-      - "Optimallashtirish har doim zararli, faqat o'qilishga e'tibor berish kerak"
-      - "Optimallashtirishni loyiha oxiriga qoldirish kerak"
-      - "Kichik samaradorlik haqida ko'p vaqt qayg'urmaslik, lekin muhim kichik qismni o'lchov bilan topib, u yerda imkoniyatni o'tkazib yubormaslik"
-      - "Faqat assembler'da optimallashtirish kerak"
+      - "Optimallashtirish har doim zararli, dasturchi faqat o'qilishni o'ylashi kerak"
+      - "Optimallashtirishni loyiha oxiriga qoldirib, keyin butun kodni tezlashtirish kerak"
+      - "Mayda tezlikka berilmaslik, lekin muhim qismni o'lchab topib, optimallashtirish"
+      - "Optimallashtirish faqat assembler darajasida ma'noga ega, yuqori tillarda emas"
     answer: 2
     explain: "Knuth taxminan 97% holatda kichik samaradorlikni unutishni aytadi, lekin darhol muhim 3% dagi imkoniyatlarni qo'ldan bermaslikni qo'shadi. U muhim kodni sezgi bilan emas, o'lchov bilan aniqlashni ta'kidlaydi."
   - q: "Casey Muratori o'z maqolasida qanday natija ko'rsatadi?"
     options:
-      - "Clean code qoidalari performance'ga ta'sir qilmaydi"
-      - "Virtual funksiyali \"toza\" versiyadan switch versiyasi taxminan 1.5 baravar, jadval versiyasi taxminan 10 baravar va undan ko'p tezroq"
-      - "Clean code har doim 100 baravar sekin"
-      - "Polimorfizm switch'dan tezroq"
+      - "Clean code qoidalariga amal qilish performance'ga deyarli ta'sir qilmaydi"
+      - "`switch` va jadval versiyalari \"toza\" polimorfizmdan tezroq"
+      - "Clean code qoidalari bilan yozilgan har qanday dastur 100 baravar sekin"
+      - "Virtual funksiyali polimorfizm `switch` versiyasidan sezilarli tezroq chiqadi"
     answer: 1
     explain: "Muratori shakl maydonlarini hisoblashda polimorfizmni switch bilan almashtirish taxminan 1.5x, ma'lumot va amalni jadvalga birlashtirish 10x va undan ko'p tezlik berganini o'lchaydi. Burchak vaznli variantda farq taxminan 15x gacha o'sadi."
   - q: "NestJS endpoint 800 ms javob beradi. Profiling ko'rsatdiki, 740 ms ma'lumotlar bazasini kutishga ketadi. Dasturchi esa DTO mapper'dagi `map`/`filter` zanjirini `for` sikliga almashtirishni taklif qilmoqda. Baho?"
     options:
-      - "Yaxshi taklif, har qanday tezlashtirish foydali"
-      - "for har doim tezroq, darhol qilish kerak"
-      - "Mapper'ni C++ addon'ga ko'chirish kerak"
-      - "Noto'g'ri nishon: vaqtning 90% dan ortig'i so'rovda, avval so'rov, indeks va N+1'ni ko'rib chiqish kerak, mapper o'zgarishi o'qilishni yomonlashtirib, deyarli foyda bermaydi"
+      - "Yaxshi taklif: har qanday tezlashtirish javob vaqtiga sezilarli foyda beradi"
+      - "`for` doim `map`/`filter`dan tez, shuning uchun uni darhol qilish kerak"
+      - "Mapper asosiy to'siq: uni C++ addon'ga ko'chirib, 800 ms'ni qisqartirish kerak"
+      - "Noto'g'ri nishon: vaqtning 90%+ qismi bazada, avval so'rovni ko'ring"
     answer: 3
     explain: "Amdahl qonuni mantig'i: umumiy vaqtning 60 ms dan kam qismini tezlashtirish javobni sezilarli o'zgartirmaydi. Knuth ham aynan shu haqda ogohlantiradi: sezgi qayerda vaqt ketishini noto'g'ri bashorat qiladi."
   - q: "Ousterhout va Martin munozarasida PrimeGenerator bo'yicha performance masalasi qanday hal bo'ldi?"
     options:
-      - "Ousterhout Martin'ning qayta yozgan versiyasi sezilarli sekinlashganini o'lchadi, Martin profiling qilmaganini tan oldi va sikllarni qayta birlashtirdi"
-      - "Ikkalasi ham performance muhim emas degan xulosaga keldi"
-      - "Martin Ousterhout'ning versiyasi sekin ekanini isbotladi va Ousterhout rozi bo'ldi"
-      - "Performance umuman muhokama qilinmadi"
+      - "Martin profiling qilmaganini tan olib, ajratilgan sikllarni qayta birlashtirdi"
+      - "Ikkalasi ham PrimeGenerator uchun performance muhim emas degan xulosaga keldi"
+      - "Martin Ousterhout versiyasi sekinroq ekanini isbotladi va Ousterhout bunga rozi bo'ldi"
+      - "Performance masalasi ko'tarilmadi, bahs nomlar va kommentlar bilan cheklandi"
     answer: 0
     explain: "Ousterhout ikki siklga bo'lingan versiya bir necha baravar sekin ekanini o'lchadi. Martin profiling qilmaganini tan oldi va sikllarni birlashtirdi. Bu bahsning darsi: tuzilma o'zgarishi performance'ga ta'sir qilishi mumkin va buni faqat o'lchov ko'rsatadi."
   - q: "Qaysi holatda Muratori'ning tanqidi Node.js backend uchun eng to'g'ridan-to'g'ri qo'llanadi?"
     options:
-      - "Har bir CRUD endpoint'ida"
-      - "DTO validatsiyasida"
-      - "Millionlab GPS nuqtalarini bitta jarayonda qayta ishlaydigan issiq siklda, masalan, marshrut masofasini yoki geofence tekshiruvini hisoblashda"
-      - "Konfiguratsiya fayllarini o'qishda"
+      - "Har bir CRUD endpoint'ida, chunki ularning har biri ma'lumotni obyektlarga o'giradi"
+      - "DTO validatsiyasida, chunki u dekoratorli klasslar orqali virtual chaqiruv qiladi"
+      - "Millionlab GPS nuqtasini bitta jarayonda qayta-qayta hisoblaydigan issiq siklda"
+      - "Konfiguratsiya fayllarini ilova start bo'lganda o'qib, parse qiladigan kodda"
     answer: 2
     explain: "Muratori o'lchagan farqlar CPU-bound issiq sikllarda namoyon bo'ladi. Ko'pchilik CRUD endpoint'larida vaqt I/O'ga ketadi va obyekt tuzilishi narxi sezilmaydi. Lekin katta hajmdagi hisoblashda ma'lumot joylashuvi va abstraksiya narxi haqiqiy."
 task:

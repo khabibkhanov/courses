@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Release workflow staging uchun image'ni build qildi, production deploy'ida esa 'xuddi shu commit' uchun yana `docker build` ishga tushadi. Nega bu xavfli, hatto Dockerfile va kod bir xil bo'lsa ham?"
     options:
-      - "Ikkinchi build sekin ishlaydi, shuning uchun xavfli"
-      - "Yangi build boshqa digest beradi (vaqt tamg'asi, yangilangan base image, bog'liqliklar): production staging'da sinalgan image'dan boshqa narsani ishga tushiradi"
-      - "Docker bir xil commit'dan ikkinchi marta build qilishga ruxsat bermaydi"
-      - "Registry bir xil nomli image'ni rad etadi"
+      - "Ikkinchi build kesh'siz ancha sekin ishlaydi va release oynasini cho'zib yuboradi"
+      - "Yangi build boshqa digest berishi mumkin: production'ga sinalmagan image tushib qoladi"
+      - "Docker bir commit'dan ikkinchi build'ni eski kesh bilan majburlab, kodni yangilamaydi"
+      - "Registry bir xil nomli image'ni rad etadi va production eski versiyada qolib ketadi"
     answer: 1
     explain: "Real tajribada bir xil kontekstdan ikki `--no-cache` build ikki xil digest berdi (config'dagi `created` vaqti farq qiladi, base image yoki paketlar ham o'zgarishi mumkin). Sinalgan artifact va deploy qilinadigan artifact bir bo'lishi uchun build bir marta qilinadi va digest bilan olib o'tiladi. Tezlik qo'shimcha, asosiy muammo emas; Docker va registry qayta build'ga to'sqinlik qilmaydi."
   - q: "Kubernetes manifestida `image: ghcr.io/acme/ingest-api:latest`. Ikki node bir-biridan bir soat farq bilan pod ishga tushirdi, orada `latest` ko'chirilgan. Nima bo'ladi va nima uchun bu muammo?"
     options:
-      - "Ikkala pod ham yangi image'ni oladi, chunki Kubernetes har doim yangilaydi"
-      - "Ikkinchi pod rad etiladi"
-      - "Hech narsa: tag ma'lumotni o'zgartirmaydi"
-      - "Pod'lar turli digest'ni ishga tushirishi mumkin: bitta Deployment ichida aralash versiyalar, rollback uchun 'oldingi `latest`' degan narsa yo'q, nima ishlayotganini tag aytmaydi"
+      - "Ikkala pod ham yangi image oladi: kubelet ishlayotgan pod'larni tag bo'yicha yangilaydi"
+      - "Ikkinchi pod rad etiladi: Deployment'dagi digest birinchi pod'niki bilan solishtiriladi"
+      - "Ikkala pod bir xil image oladi: tag birinchi pull'da butun klaster uchun muzlaydi"
+      - "Pod'lar turli digest'da qolishi mumkin, qaysi kod ishlayotganini tag aytmaydi"
     answer: 3
     explain: "Tag registry'da o'zgaruvchan ko'rsatkich. Node tortgan digest tag ko'chgunga qadar eskisi bo'lib qoladi (laboratoriyada node-1 va node-2 turli digest ko'rsatdi). Muammo faqat yangilanishda emas: rollback va incident paytida 'qaysi kod ishlayapti' savoliga javob yo'q. Immutable tag (`sha-<7>`) yoki digest bilan bu savol yo'qoladi."
   - q: "`production` job'i `./promote.sh ${{ needs.build.outputs.digest }}` ishlatadi, lekin `needs: staging` yozilgan (staging esa `needs: build`). Qadam nima oladi?"
     options:
-      - "Bo'sh satr: `needs` konteksti faqat to'g'ridan-to'g'ri bog'liq (direct) job'larni o'z ichiga oladi, shuning uchun `build` ni `needs` ro'yxatiga ham qo'shish kerak"
-      - "To'g'ri digest, chunki `build` zanjirda bor"
-      - "Workflow xato bilan ishga tushmaydi"
-      - "`staging` job'ining output'i"
+      - "Bo'sh satr: `needs` kontekstida faqat bevosita bog'liq bo'lgan job'lar ko'rinadi"
+      - "To'g'ri digest: `build` zanjirda bo'lgani uchun uning output'i ham meros o'tadi"
+      - "Xato: GitHub noma'lum `needs.build` sababli workflow'ni ishga tushirmaydi"
+      - "`staging` job'ining output'i: `needs.build` eng yaqin bog'liqlikka ko'rsatadi"
     answer: 0
     explain: "`needs.<job>.outputs` faqat `needs:` da to'g'ridan-to'g'ri ko'rsatilgan job'lar uchun mavjud; bilvosita bog'liqlik kontekstga kirmaydi. Laboratoriyada ham `needs: staging` bilan digest bo'sh chiqdi, `needs: [build, staging]` bilan to'g'ri qiymat keldi. Bunday xato jim o'tadi va noto'g'ri deploy buyrug'iga olib keladi."
   - q: "`ingest-api:1.4.2` tag'i registry'ga ikki marta push qilindi: ikkinchisida boshqa image. Registry (OCI distribution) nima qiladi?"
     options:
-      - "Ikkinchi push'ni rad etadi, chunki tag allaqachon bor"
-      - "Ikkala image'ni ham `1.4.2` ostida saqlaydi va pull'da tasodifiy birini beradi"
-      - "Tag'ni yangi manifest digest'iga ko'chiradi; eski manifest digest bilan hamon olinadi, lekin tag'siz qoladi va keyingi garbage collection'da o'chirilishi mumkin"
-      - "Eski image'ni darhol o'chiradi"
+      - "Ikkinchi push'ni rad etadi, chunki standart bo'yicha tag bir marta yoziladi"
+      - "Ikkala image'ni `1.4.2` ostida saqlaydi va pull'da platformaga qarab birini beradi"
+      - "Tag yangi digest'ga ko'chadi, eski manifest esa tag'siz qoladi"
+      - "Eski manifest va uning layer'larini push paytidayoq darhol o'chirib tashlaydi"
     answer: 2
     explain: "Spetsifikatsiyada tag manifest digest'iga ko'rsatkich: yangi push uni almashtiradi. Immutable tag'lar registry'ning qo'shimcha sozlamasi (masalan GHCR yoki ECR'da), standart xatti-harakat emas. Eski manifest esa bloblari bilan GC'gacha qoladi (laboratoriyada `gc({ deleteUntagged: true })` bilan ko'rsatilgan)."
   - q: "Fork'dan kelgan PR'da image build qilinadi. Qaysi sozlama to'g'ri?"
     options:
-      - "`push: true`, chunki PR'da ham image kerak"
-      - "`push: ${{ github.event_name != 'pull_request' }}`: PR'da faqat build (testlar uchun), push va registry login'siz; fork PR'da secret'lar va yozish huquqi yo'q"
-      - "`push: true` va `GITHUB_TOKEN`ni `packages: write` bilan"
-      - "Fork PR'larda build umuman qilinmasin"
+      - "`push: true` doim, chunki PR image'i registry'da turmasa testlab bo'lmaydi"
+      - "`push: ${{ github.event_name != 'pull_request' }}`: PR'da image faqat build qilinadi"
+      - "`push: true` va `permissions: packages: write` bilan fork token'iga huquq berish"
+      - "Fork PR'larda build'ni butunlay o'chirib, Dockerfile'ni merge'dan keyin tekshirish"
     answer: 1
     explain: "Docker hujjatidagi namuna aynan shu: PR'da push o'chiriladi. Fork'dan ishga tushganda `GITHUB_TOKEN`dan boshqa secret'lar berilmaydi va token ham faqat o'qish uchun, shuning uchun push muvaffaqiyatsiz bo'ladi, qayta urinish va yozish huquqi berish esa xavfli. PR'da build qilish esa foydali: Dockerfile xatolari merge'dan oldin ko'rinadi."
   - q: "`cache-to: type=gha,mode=max` bilan `mode=min` (default) farqi nimada?"
     options:
-      - "`max` multi-stage build'ning oraliq bosqich layer'larini ham kesh qiladi: kesh hajmi kattaroq, lekin `build` bosqichi ham keshdan tiklanadi; `min` faqat yakuniy image layer'larini"
-      - "`max` keshni tezroq yuklaydi, `min` sekinroq"
-      - "`max` registry'ga image'ni ikki marta push qiladi"
-      - "Farq yo'q, ular sinonim"
+      - "`max` oraliq bosqich layer'larini ham keshlaydi, `min` yakuniylarini"
+      - "`max` keshni maksimal siqib saqlaydi, `min` esa siqmasdan tez yozadi"
+      - "`max` image'ni ham kesh bilan birga registry'ga push qiladi, `min` esa yo'q"
+      - "`max` kesh hajmi limitini o'chiradi, `min` esa eski yozuvlarni tozalab turadi"
     answer: 0
     explain: "BuildKit cache export rejimlari: `min` natijaga kirgan layer'larni, `max` hamma bosqichlarning layer'larini eksport qiladi. Multi-stage Dockerfile'da (19-dars) bosqichlar oraliq bo'lgani uchun `min` ko'pincha kam foyda beradi. Kesh GitHub'ning umumiy kesh hajmi chegarasiga kiradi, shuning uchun hajmni kuzatish kerak (34-dars)."
 task:

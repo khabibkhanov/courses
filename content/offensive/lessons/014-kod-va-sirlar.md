@@ -19,49 +19,49 @@ quiz:
   - q: "Dasturchi `scripts/backup.env` dagi access key'ni keyingi commit'da bo'sh qiymatga almashtirdi va \"muammo yopildi\" dedi. To'g'ri baho qaysi?"
     options:
       - "Yopildi: oxirgi versiyada kalit yo'q"
-      - "Yopilmadi: qiymat oldingi commit'da turibdi, kalit bekor qilinib almashtirilishi kerak"
-      - "Faqat repo'ni yopiq qilib qo'yish yetarli"
-      - "Fayl nomini o'zgartirsa, tarix tozalanadi"
+      - "Yopilmadi: kalitni bekor qilish kerak"
+      - "Yopildi, agar repo endi yopiq (private) qilib qo'yilsa"
+      - "Fayl nomini o'zgartirsa, tarix ham tozalanadi"
     answer: 1
     explain: "Git har commit holatini saqlaydi, shuning uchun eski commit'dagi qiymat o'qiladi. Repo'ni yopiq qilish yoki faylni ko'chirish oldin klonlanganlarga ta'sir qilmaydi. Ishonchli chora kalitni ishlamaydigan qilish."
   - q: "Skaner `package-lock.json` dagi `sha512-...` qatorida entropiyasi 5.8 bo'lgan satr topdi. Eng to'g'ri xulosa?"
     options:
-      - "Bu aniq sir: entropiya 4.5 dan yuqori"
-      - "Barcha lock fayllarni skandan butunlay chiqarib, unutish kerak"
-      - "Entropiya yuqori bo'lsa, qiymatni ishlatib ko'rib tekshirish kerak"
-      - "Bu paket yaxlitlik hash'i bo'lishi mumkin; kontekst tekshiriladi va sabab yozilib false positive deb belgilanadi"
+      - "Aniq sir: entropiya 4.5 dan yuqori bo'lgan har qanday satr maxfiy kalit"
+      - "Lock fayllarni barcha kelgusi skanlardan butunlay chiqarib, unutish kerak"
+      - "Entropiya yuqori, shuning uchun qiymatni xizmatda ishlatib tekshirish kerak"
+      - "Paket hash'i bo'lishi mumkin: tekshirib, sababi bilan false positive belgilash"
     answer: 3
     explain: "Entropiya tasodifiylikni o'lchaydi, maxfiylikni emas. Hash, minifikatsiyalangan kod va identifikatorlar ham tasodifiy ko'rinadi. Faylni ko'r-ko'rona chiqarib tashlash esa haqiqiy sirni ham yashirishi mumkin."
   - q: "Pentester engagement paytida mijozning ochiq repo'sida cloud access key topdi. RoE'da kalitlardan foydalanish haqida hech narsa yozilmagan. Nima qiladi?"
     options:
-      - "Kalit bilan akkauntni tekshirib, ta'sirini isbotlaydi"
-      - "Hisobot yakunlanguncha kutadi"
-      - "Kalitni ishlatmaydi, favqulodda aloqa orqali darhol xabar beradi va dalilni niqoblab saqlaydi"
-      - "Repo egasining kodiga o'zi tuzatish commit qiladi"
+      - "Kalit bilan akkauntga kirib, ta'sirini isbotlab, hisobotga qo'shadi"
+      - "Topilmani yozib qo'yib, hisobot topshirilguncha kutib turadi"
+      - "Kalitni ishlatmaydi, darhol xabar beradi va dalilni niqoblab saqlaydi"
+      - "Sirni yo'qotish uchun repo'ga o'zi tuzatish commit'ini kiritadi"
     answer: 2
     explain: "Kalit bilan kirish tizimdan foydalanish bo'lib, alohida yozma ruxsat talab qiladi (2-dars). Faol sir hisobot sanasini kutmaydi. Mijoz repo'siga yozish ham scope'da yo'q amal."
   - q: "Sizgan AWS access key uchun egasi qaysi tartibda ish tutgani to'g'riroq?"
     options:
-      - "Kalitni bekor qilish (Inactive) va yangisini joylashtirish, ishlatilganini log'dan tekshirish, keyin eskisini o'chirish"
+      - "Bekor qilib yangilash, log'ni tekshirish, keyin o'chirish"
       - "Avval git tarixini qayta yozish, keyin kalitni almashtirish"
-      - "Faqat parolni o'zgartirish"
-      - "Kalit ishlatilmagan bo'lsa, hech narsa qilmaslik"
+      - "AWS konsol parolini o'zgartirib, kalitni o'z holicha qoldirish"
+      - "Log'da ishlatilgani ko'rinmasa, kalitni o'zgarishsiz qoldirish"
     answer: 0
     explain: "Xavf kalit ishlab turganida. Tarixni tozalash klon va fork'lardagi nusxani yo'q qilmaydi. Konsol paroli access key'ga aloqador emas. Ishlatilmagan ko'ringan kalit ham ochiq bo'lgan va bekor qilinishi kerak."
   - q: "Push protection va repo tarixini davriy skanerlash bir-birini nega almashtirmaydi?"
     options:
-      - "Push protection faqat ochiq repo'larda ishlaydi"
-      - "Tarix skani sirlarni avtomatik o'chiradi"
-      - "Ikkalasi bir xil ishni qiladi, biri yetarli"
-      - "Push protection yangi sirni kirishda to'sadi, tarix skani esa allaqachon kirgan yoki qoida qo'shilishidan oldingi sirlarni topadi"
+      - "Push protection faqat ochiq repo'da, tarix skani esa faqat yopiqlarida ishlaydi"
+      - "Tarix skani sirni topib o'zi o'chiradi, push protection esa faqat ogohlantirish beradi"
+      - "Ikkalasi bir xil pattern va bir xil vaqtda ishlaydi, faqat hisobot shakli boshqacha"
+      - "Biri yangi sirni kirishda to'sadi, ikkinchisi avval kirib qolganlarini ham topadi"
     answer: 3
     explain: "Oldini olish va aniqlash boshqa vaqtda ishlaydi. Push protection qo'llab-quvvatlanadigan pattern'larni to'sadi, lekin eski tarixdagi va pattern'ga tushmagan qiymatlar uchun skan kerak. Skan sirni o'chirmaydi."
   - q: "`AKIA` va `ASIA` bilan boshlanadigan ID'lar haqida qaysi fikr to'g'ri?"
     options:
-      - "`AKIA` uzoq muddatli access key ID, `ASIA` vaqtinchalik (STS) credential ID; har ikkalasi ham faqat maxfiy qism bilan birga ishlaydi"
-      - "Ikkalasi ham maxfiy kalitning o'zi"
-      - "`ASIA` Osiyo regionidagi akkauntni bildiradi"
-      - "`AKIA` faqat namuna kalitlarda uchraydi"
+      - "`AKIA` uzoq muddatli, `ASIA` vaqtinchalik (STS) credential ID'si"
+      - "Ikkalasi ham maxfiy kalitning o'zi, ID alohida qiymat bo'ladi"
+      - "`AKIA` global akkauntni, `ASIA` Osiyo regionidagini bildiradi"
+      - "`AKIA` faqat namuna kalitlarda, `ASIA` esa haqiqiylarida uchraydi"
     answer: 0
     explain: "AWS IAM identifiers sahifasi shu prefikslarni access key va STS vaqtinchalik key deb beradi. ID sirning o'zi emas, lekin u qaysi kalit ekanini aytadi va juft qiymat yonida turgan bo'ladi."
 task:

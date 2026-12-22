@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega har bir oynaning xeshini noldan (m ta belgi bo'yicha) hisoblash qidiruvni tezlashtirmaydi?"
     options:
-      - "Chunki xeshlar hamma vaqt bir-biriga teng chiqadi"
-      - "Chunki modul juda katta bo'ladi"
-      - "Har oyna uchun O(m) ish qilinadi: jami O(n * m), naive bilan bir xil. Foyda faqat oyna siljiganda xeshni O(1) da yangilashdan keladi"
-      - "Chunki xeshni faqat bir marta hisoblash mumkin"
+      - "Chunki kichik oynalarning xeshlari ko'pincha teng chiqib, baribir tekshiruv kerak bo'ladi"
+      - "Chunki katta modul bo'yicha hisoblash bitta belgi taqqoslashdan bir necha barobar qimmat"
+      - "Chunki har oynaga O(m) ish ketib, jami O(n * m) bo'ladi: foyda O(1) da yangilashdan keladi"
+      - "Chunki noldan hisoblangan xesh oynalar orasida taqqoslab bo'lmaydigan qiymat beradi"
     answer: 2
     explain: "Xeshning maqsadi taqqoslashni O(1) ga tushirish, lekin xeshni topishning o'zi O(m) bo'lsa, umumiy narx o'zgarmaydi. Rolling hash eski belgi hissasini ayirib, yangisini qo'shadi: O(1). Shuning uchun n - m + 1 oynaning hammasi O(n) da hisoblanadi."
   - q: "JavaScript'da M = 10^9 + 7, h va BASE ikkalasi ~ 10^9 bo'lsa, (h * BASE) % M nima uchun xato natija beradi?"
     options:
-      - "Ko'paytma ~ 10^18 > 2^53, Number butun sonlarni 2^53 dan keyin aniq saqlay olmaydi: pastki bitlar yo'qoladi, istisno chiqmaydi, % esa noto'g'ri qiymat beradi"
-      - "JavaScript'da % operatori sonlar katta bo'lganda ishlamaydi va xato tashlaydi"
-      - "Ko'paytma 2^32 dan oshgani uchun 32 bitga kesiladi va natija 0 bo'ladi"
-      - "BASE ni modul bilan solishtirib bo'lmaydi"
+      - "Ko'paytma 2^53 dan oshib yaxlitlanadi va % noto'g'ri qoldiq qaytaradi"
+      - "% operatori 2^53 dan katta sonlarda ishlamaydi va RangeError tashlaydi"
+      - "Ko'paytma 32 bitga kesiladi, shuning uchun % har doim 0 qaytaradi"
+      - "% operatori avval h va BASE ni 32 bitli butun songa aylantiradi"
     answer: 0
     explain: "Number - 64 bitli double: 53 bit mantissa. 2^53 dan katta sonlar orasidagi qadam 2, 4, ... bo'ladi, ya'ni ko'paytma yaxlitlanadi. Darsdagi misolda (M - 1)^2 ning aniq qiymati ...036 bilan tugaydi, Number esa ...000 beradi va qoldiq 1 o'rniga 999999972 chiqadi. 32 bitga kesish faqat Math.imul va bit amallarida bo'ladi, oddiy * da emas."
   - q: "Rabin-Karp'da xesh mos kelganda nega substring'ni belgima-belgi tekshirish kerak?"
     options:
-      - "Aks holda oyna siljimaydi"
-      - "Xesh funksiyasi o'zgarmas bo'lgani uchun"
-      - "Tekshirish matn indekslarini to'g'rilaydi"
-      - "Har xil satrlar bir xil xeshga ega bo'lishi mumkin (to'qnashuv): tekshirmasak yolg'on moslik natijaga tushadi"
+      - "Aks holda oyna siljimaydi va keyingi pozitsiyalar o'tkazib yuboriladi"
+      - "Rolling hash qayta hisoblanganda bir xil oynaga har xil qiymat beradi"
+      - "Xesh mosligi satr bor joyni aytadi, lekin boshlanish indeksini aytmaydi"
+      - "Har xil satrlar bir xil xesh berishi mumkin: yolg'on moslik chiqadi"
     answer: 3
     explain: "Satrlar soni xesh qiymatlari sonidan ko'p, shuning uchun to'qnashuv muqarrar (kaptar uyasi prinsipi). Tekshiruv natijani to'g'ri qiladi (Las Vegas variant): xato faqat vaqtga ta'sir qiladi. Tekshirmaslik algoritmni Monte Carlo qiladi: tez, lekin kichik ehtimol bilan noto'g'ri."
   - q: "M = 11, BASE = 10, pattern uzunligi 3, BASE^2 mod 11 = 1. Oyna xeshi h = 1 va chiqayotgan belgi qiymati 2, kiruvchi belgi 3 bo'lsa, JavaScript'da (h - 2 * 1) * 10 + 3 va to'g'ri yangi xesh nima?"
     options:
-      - "17 va 17"
-      - "-7 va 4: JavaScript'da -7 % 11 = -7 (manfiy qoldiq), to'g'ri xesh 4, shuning uchun M qo'shib qayta olish kerak"
-      - "-7 va -7: manfiy xesh normal"
-      - "4 va 4: JavaScript % har doim musbat"
+      - "17 va 17: ayirma ishorasi qoldiqqa ta'sir qilmaydi"
+      - "-7 va 4: JavaScript qoldig'i manfiy bo'lib chiqadi"
+      - "-7 va -7: modul arifmetikasida manfiy xesh to'g'ri"
+      - "4 va 4: JavaScript'da % doim musbat qoldiq beradi"
     answer: 1
     explain: "(1 - 2) * 10 + 3 = -7. JavaScript'da % ning ishorasi bo'linuvchiniki bilan bir xil, shuning uchun -7 % 11 = -7, 4 emas. To'g'ri qiymat 4 (= -7 + 11). Kodda ayirishdan keyin M qo'shiladi: (h - out * pw % M + M) % M. Bu xato kichik testlarda ko'rinmasligi mumkin va faqat ayirma manfiy bo'lganda chiqadi."
   - q: "Bitta M ~ 10^8 modul bilan 10^6 ta oynani naqsh bilan solishtiramiz. Yolg'on moslik soni qancha kutiladi va ikkinchi mustaqil modul nimani o'zgartiradi?"
     options:
-      - "Nol: xesh to'qnashmaydi; ikkinchi modul kerak emas"
-      - "Yarmi: ikkinchi modul uni yana ikki baravar kamaytiradi"
-      - "10^6 / 10^8 = 10^-2 tartibida kutiladi; ikkinchi mustaqil modul ehtimollarni ko'paytiradi va jami kutilgan soni ~ 10^-10 ga tushadi"
-      - "Hammasi: 10^6 ta yolg'on moslik"
+      - "Nol: 10^8 modul oynalardan ko'p, ikkinchi modul hech narsani o'zgartirmaydi"
+      - "Taxminan 10^3 ta: ikkinchi modul bu sonni ikki baravar, ~500 gacha tushiradi"
+      - "Taxminan 10^-2 ta; ikkinchi mustaqil modul bilan bu son ~10^-10 gacha tushadi"
+      - "Taxminan 10^4 ta; ikkinchi mustaqil modul bilan bu ~10^2 gacha tushadi"
     answer: 2
     explain: "Har bir oyna uchun to'qnashuv ehtimoli ~ 1/M (tasodifiy baza bilan chegara (m - 1)/M). 10^6 oyna uchun kutilgan soni ~ 10^6 / 10^8 = 10^-2. Ikki mustaqil modulda ikkalasi ham to'qnashishi kerak: ehtimollar ko'paytiriladi, bitta oyna uchun ~ 10^-16, 10^6 oyna uchun jami ~ 10^-10. Tekshiruv bilan natija baribir to'g'ri, ikkinchi modul tekshiruv sonini kamaytiradi."
   - q: "text = a^n, pattern = a^m. Har bir xesh moslikda substring tekshiriladigan Rabin-Karp qancha vaqt oladi?"
     options:
-      - "Theta((n - m + 1) * m): har bir oyna haqiqiy moslik va tekshiruv m belgi oladi, m ~ n/2 da kvadratik"
-      - "O(n + m): xesh hamma narsani hal qiladi"
-      - "O(n log n)"
-      - "O(m): faqat naqsh bir marta o'qiladi"
+      - "Theta((n - m + 1) * m): har oyna m belgi tekshiriladi"
+      - "O(n + m): rolling hash bilan tekshiruv O(1)"
+      - "O(n log m): har tekshiruv binary search kabi qisqaradi"
+      - "O(n): naqsh bir marta xeshlanib, matn bir marta o'qiladi"
     answer: 0
     explain: "Hamma n - m + 1 oynada xesh mos keladi va moslik haqiqiy, shuning uchun tekshiruv har safar to'liq m belgini o'qiydi. Natija KMP'ning O(n + m) ga nisbatan sekin. Bunday kirish uchun faqat 'bormi?' savolida birinchi haqiqiy moslikda to'xtash kerak, hamma pozitsiyalar kerak bo'lsa KMP yoki ikkita xeshga ishonib tekshirishni o'tkazib yuborish (Monte Carlo)."
 task:

@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Server tomonida ushlangan paketda `ttl 57` ko'rinyapti. Mijoz Linux, TTL'ni 64 dan boshlaydi. Bu nimani bildiradi?"
     options:
-      - "Paket 57 soniya yo'lda bo'lgan"
-      - "Paket mijozdan serverga yetguncha 7 ta router uni uzatgan (har biri TTL'ni 1 ga kamaytirgan), yo'l 7 hop atrofida"
-      - "Server paketning 57 baytini qabul qildi"
-      - "Mijozning TTL'i 57 ga o'rnatilgan, yo'ldagi router'lar uni o'zgartirmaydi"
+      - "Paket yo'lda 7 soniya bo'lgan: TTL har soniyada 1 ga kamayadi"
+      - "Paketni 7 ga yaqin router uzatgan: har biri TTL'ni 1 ga kamaytiradi"
+      - "Server paketning 57 baytini qabul qildi, qolgan 7 bayti yo'lda kesilgan"
+      - "Mijoz TTL'i aslida 57: yo'ldagi router'lar bu maydonni o'zgartirmaydi"
     answer: 1
     explain: "TTL har uzatuvchi router'da 1 ga kamayadi, soniyalarni o'lchamaydi (RFC 791 dagi 'soniya' ma'nosi amalda hop hisoblagichiga aylangan). 64 - 57 = 7 router. Faqat mijozning boshlang'ich TTL'i 64 ekani ma'lum bo'lsa shu xulosa to'g'ri: boshqa tizimlar boshqa boshlang'ich qiymat ishlatishi mumkin, shuning uchun bu yo'l uzunligining bahosi, aniq o'lchov emas."
   - q: "Router paketni bir interfeysdan olib boshqasiga uzatdi. Header'dagi qaysi maydonlar albatta o'zgargan bo'ladi (NAT va options yo'q deb oling)?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Router TTL'ni 1 ga kamaytiradi, TTL header'ning bir qismi bo'lgani uchun header checksum ham o'zgaradi. Identification, total length, protocol va manzillar paket bilan birga o'zgarmay boradi (laboratoriyada ikki nusxa solishtirilgan). Manzillarni faqat NAT o'zgartiradi (23-dars), u router'ning oddiy uzatish ishi emas."
   - q: "Ikki router orasidagi link'da paketning payload qismida bir bit buzildi, IP header sog'. IP header checksum buni aniqlaydimi?"
     options:
-      - "Ha, checksum butun paketni qoplaydi"
-      - "Yo'q, u faqat header'ni qoplaydi; buzilishni link qatlamining FCS'i yoki transport qatlamining (TCP/UDP) checksum'i aniqlaydi"
-      - "Ha, lekin faqat DF bit yoqilgan bo'lsa"
-      - "Yo'q, buzilishni hech kim aniqlay olmaydi, ilova bilmay qoladi"
+      - "Ha: checksum header'ni ham, payload'ni ham to'liq qoplaydi"
+      - "Yo'q: u faqat header'niki; payload'ni FCS yoki TCP/UDP checksum'i tekshiradi"
+      - "Ha, lekin DF biti yoqilgan paketlarda: shunda checksum payload'ni ham hisobga oladi"
+      - "Yo'q, payload'dagi buzilishni hech bir qatlam aniqlamaydi va ilova uni o'zi topishi kerak"
     answer: 1
     explain: "IPv4 header checksum faqat header baytlarini qoplaydi (RFC 791). Link'dagi buzilishni Ethernet FCS (8-dars) ushlaydi va frame tashlanadi; undan o'tib ketgan xatoni TCP yoki UDP checksum'i aniqlaydi (37, 39-darslar). Ilovagacha buzilgan ma'lumot yetmasligining sababi shu qatlamli himoya."
   - q: "Paket header'ida `IHL = 8`, `total length = 100`. Transport qatlami ma'lumoti (payload) necha bayt va qayerdan boshlanadi?"
     options:
-      - "68 bayt, paketning 32-baytidan"
-      - "92 bayt, 8-baytdan"
-      - "80 bayt, 20-baytdan"
-      - "100 bayt, 0-baytdan"
+      - "68 bayt, paketning 32-baytidan boshlab"
+      - "92 bayt, paketning 8-baytidan boshlab (IHL = 8)"
+      - "80 bayt, 20 baytlik header'dan keyin, 20-baytdan"
+      - "100 bayt, total length header'siz, 0-baytdan"
     answer: 0
     explain: "IHL 32-bitli so'zlarda o'lchanadi: 8 * 4 = 32 bayt header (20 bayt asosiy qism + 12 bayt options). Payload 32-baytdan boshlanadi va total length header'ni ham o'z ichiga oladi: 100 - 32 = 68 bayt. 20 baytni qat'iy deb hisoblagan parser options bor paketlarda payload'ni noto'g'ri joydan o'qiydi."
   - q: "tcpdump -v chiqishida `tos 0xbb` ko'rindi. Bu nimani bildiradi?"
     options:
-      - "DSCP 46 (EF), ECN maydoni 11 (CE): paket ECN-capable bo'lgan, yo'ldagi router tiqilishni paketni tashlamasdan belgilab qo'ygan"
-      - "DSCP 187, ECN yo'q: yuqori ustuvorlik so'ralgan"
-      - "Paket ikki marta fragmentatsiya qilingan"
-      - "DSCP 11 va ECN 46: noto'g'ri sozlangan header"
+      - "DSCP 46 (EF), ECN = CE: router tiqilishni belgilagan"
+      - "DSCP 187, ECN yo'q: butun 0xbb bayti ustuvorlik sinfi deb o'qiladi"
+      - "Paket ikki marta fragmentlangan: `tos` fragmentlar sonini saqlaydi"
+      - "DSCP 11 va ECN 46: header noto'g'ri, ECN bunday katta bo'lmaydi"
     answer: 0
     explain: "0xbb = 1011 1011. Yuqori 6 bit 101110 = 46 (DSCP EF), pastki 2 bit 11 = CE (RFC 3168 5-bo'lim). CE belgisi ECN yoqilgan oqimda router navbati to'lib borayotganini xabar qiladi (53-dars). 187 butun baytning qiymati, DSCP emas; maydonlar teskari tartibda emas."
   - q: "Router TTL'ni 1 ga kamaytirdi, lekin header checksum'ni yangilashni unutdi. Keyingi router nima qiladi?"
     options:
-      - "Hech narsa: checksum faqat host'lar tomonidan tekshiriladi"
-      - "TTL'ni yana bir bor kamaytiradi va jim o'tkazadi"
-      - "Paketni buzilgan header sifatida tashlaydi (checksum tekshiruvi to'g'ri chiqmaydi); yuboruvchi buni faqat kutish va timeout orqali sezadi"
-      - "Checksum'ni o'zi tuzatib, paketni uzatadi"
+      - "Paketni uzataveradi: header checksum'ni yo'ldagi router'lar emas, oxirgi host tekshiradi"
+      - "TTL'ni yana kamaytiradi va paketni jim o'tkazib yuboradi"
+      - "Header checksum mos kelmagani uchun paketni buzilgan deb tashlaydi"
+      - "TTL o'zgarganini sezib, checksum'ni o'zi qayta hisoblab tuzatadi va paketni uzatadi"
     answer: 2
     explain: "Har router paketni uzatishdan oldin header checksum'ni tekshiradi (shu sababli u qayta hisoblanadi, RFC 791). Mos kelmasa paket tashlanadi: yo'qolish ilova uchun timeout yoki qayta yuborish ko'rinishida chiqadi. Router checksum'ni 'tuzata' olmaydi, chunki qaysi bit buzilganini bilmaydi."
 task:

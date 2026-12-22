@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "`ip route add 10.20.0.0/16 via 10.0.5.1` buyrug'i `Error: Nexthop has invalid gateway` bilan rad etildi. Server `10.0.7.0/24` tarmog'ida, interfeysi `10.0.7.4/24`. Sabab nima?"
     options:
-      - "Prefiks `/16` juda katta, Linux faqat `/24` marshrutlarni qabul qiladi"
-      - "`10.20.0.0/16` private manzil, uni jadvalga yozib bo'lmaydi"
-      - "Next hop `10.0.5.1` serverning birorta ulangan tarmog'ida emas, shuning uchun kernel unga ARP bilan to'g'ridan-to'g'ri yeta olmaydi (kerak bo'lsa `onlink` bayrog'i yoki to'g'ri shlyuz)"
-      - "`ip_forward` yoqilmagan"
+      - "`/16` juda katta: Linux shlyuzli marshrutda `/24` dan keng prefiksni qabul qilmaydi"
+      - "`10.20.0.0/16` private diapazon, shuning uchun uni shlyuz bilan jadvalga yozib bo'lmaydi"
+      - "Next hop `10.0.5.1` serverning birorta ham ulangan tarmog'iga (`10.0.7.0/24`) kirmaydi"
+      - "`ip_forward` yoqilmagan, shuning uchun kernel shlyuzli marshrut qo'shishga ruxsat bermaydi"
     answer: 2
     explain: "Next hop interfeys prefikslaridan biriga tegishli bo'lishi kerak: kernel paketni next hop'ning MAC manziliga link qatlamida yuboradi. `10.0.5.1` esa `10.0.7.0/24` tarmog'ida emas. Prefiks uzunligi cheklanmagan, private manzillar ham yoziladi va `ip_forward` marshrut qo'shishga emas, paketlarni uzatishga ta'sir qiladi."
   - q: "Jadvalda `default via 192.0.2.1 metric 1` va `10.20.0.0/16 via 10.0.5.1 metric 500` bor. `10.20.3.4` ga paket qaysi next hop'ga ketadi?"
     options:
-      - "`10.0.5.1`: prefiks uzunroq (aniqroq), metric faqat prefiks uzunligi teng bo'lganda hal qiladi"
-      - "`192.0.2.1`: metric kichikroq, shuning uchun u afzal"
-      - "Kernel ikkalasiga nusxa yuboradi"
-      - "Qaysi qator avval yozilgan bo'lsa, shu"
+      - "`10.0.5.1`: `/16` prefiksi `default` dan aniqroq, metric bu yerda hal qilmaydi"
+      - "`192.0.2.1`: uning metric qiymati ancha kichik, shuning uchun u afzal ko'riladi"
+      - "Ikkalasiga ham: kernel paketdan nusxa olib, har bir next hop'ga yuboradi"
+      - "Jadvalga qaysi qator avval yozilgan bo'lsa, paket o'sha next hop'ga ketadi"
     answer: 0
     explain: "Birinchi qoida longest prefix match: `/16` qatori `/0` dan aniqroq. Metric faqat bir xil prefiks uchun bir nechta qator bo'lganda tanlaydi. Kernel paketni nusxalamaydi (ECMP bu boshqa mexanizm) va yozilish tartibi hal qilmaydi."
   - q: "`r1` da `10.28.2.0/24` uchun ikki static qator: `via r2 metric 10` va `via r3 metric 20`. `r2` ishlamay qoldi, lekin `r1` bilan link'i tirik (`r2` shunchaki paket uzatmayapti). Nima bo'ladi?"
     options:
-      - "`r1` Hello paketlari orqali `r2` o'lganini bilib, `r3` ga o'tadi"
-      - "Kernel ICMP unreachable olib zaxira qatorga o'tadi"
-      - "Metric 10 qator vaqtinchalik o'chiriladi, 30 soniyadan keyin qaytadi"
-      - "Hech narsa o'zgarmaydi: qator jadvalda turadi, paketlar `r2` ga ketaveradi va yo'qoladi"
+      - "`r1` Hello paketlari to'xtaganidan `r2` o'lganini bilib, `r3` ga o'tadi"
+      - "Kernel `r2` dan ICMP unreachable kutib, o'zi zaxira qatorga o'tib oladi"
+      - "Metric 10 qatori vaqtincha o'chadi va 30 soniyadan keyin qayta tiklanadi"
+      - "Hech narsa o'zgarmaydi: paketlar avvalgidek `r2` ga ketaveradi va yo'qoladi"
     answer: 3
-    explain: "Static route next hop'ning ishlashini tekshirmaydi. Qator faqat interfeys yoki manzil yo'qolganda (va sozlamaga qarab ham u paytda ham yo'q) o'zgaradi. Hello paketlari OSPF kabi protokollarning ishi, static routing'da bunday mexanizm yo'q, 30 soniyalik taymer ham yo'q."
+    explain: "Static route next hop'ning ishlashini tekshirmaydi. Qator odatda interfeys o'chganda yoki manzil yo'qolganda o'zgaradi, bu ham sozlamaga bog'liq. Hello paketlari OSPF kabi protokollarning ishi, static routing'da bunday mexanizm yo'q, 30 soniyalik taymer ham yo'q."
   - q: "Ikkita marshrut: `unreachable 10.28.7.0/24` va `blackhole 10.28.8.0/24`. Klient ikkalasiga ping qilganda nima farq ko'radi?"
     options:
-      - "Farq yo'q, ikkalasi ham ICMP xato qaytaradi"
-      - "`unreachable` da darhol ICMP 'Destination Host Unreachable' keladi, `blackhole` da hech narsa kelmaydi va dastur timeout kutadi"
-      - "`blackhole` ICMP qaytaradi, `unreachable` jim tashlaydi"
-      - "`unreachable` paketni boshqa router'ga yo'naltiradi"
+      - "Farq yo'q: ikkalasi ham ICMP xato qaytaradi, faqat xato kodi bir oz boshqacha"
+      - "`unreachable` ICMP xato qaytaradi, `blackhole` esa paketni hech narsa demay tashlaydi"
+      - "`blackhole` ICMP xato qaytaradi, `unreachable` esa paketni jimgina tashlab yuboradi"
+      - "`unreachable` paketni boshqa router'ga buradi, `blackhole` esa uni jim tashlaydi"
     answer: 1
     explain: "`unreachable` paketni tashlaydi va yuboruvchiga ICMP xato yuboradi, shuning uchun dastur tez xato oladi. `blackhole` jim tashlaydi: yuboruvchi faqat timeout ko'radi, diagnostika qiyinlashadi. Hech biri paketni yo'naltirmaydi."
   - q: "Sizning ping javobingiz `From 10.28.12.2 icmp_seq=1 Time to live exceeded`. `tcpdump` shu paketni bir link'da TTL 5, 4, 3, 2, 1 bilan ko'rsatdi. Bu nimani bildiradi?"
     options:
-      - "Yo'lda MTU kichik va paket bo'lingan"
-      - "Server paketni qabul qildi, lekin javobni kechiktirdi"
-      - "Ikki router bir-biriga marshrut ko'rsatgan: paket ular orasida aylanib, TTL tugaguncha yurdi (routing loop)"
-      - "TTL ni klient noto'g'ri qo'ygan, shuning uchun hech qanday tarmoqda ishlamaydi"
+      - "Yo'lda MTU kichik: paket har router'da yana bo'lakka bo'linyapti"
+      - "Manzil server paketni oldi, lekin javobni TTL tugaguncha kechiktirdi"
+      - "Routing loop: paket ikki router orasida TTL tugaguncha aylangan"
+      - "Klient TTL'ni 5 qilib qo'ygan, manzil esa 6 hop uzoqlikda, loop yo'q"
     answer: 2
     explain: "Bir link'dan bitta paketning kamayib boruvchi TTL bilan qayta-qayta o'tishi loop belgisi: har uzatishda TTL 1 ga kamayadi, nolda router paketni tashlab ICMP time exceeded yuboradi. MTU muammosi 'fragmentation needed' beradi, server esa ICMP time exceeded yubormaydi."
   - q: "Linux server ikki tarmoq o'rtasida router vazifasida: marshrutlar to'g'ri, ikkala tomondan ping server o'zining manzillariga o'tadi, lekin tarmoqdan tarmoqqa paket o'tmayapti. Birinchi tekshiriladigan sozlama?"
     options:
-      - "`net.ipv4.tcp_syn_retries`"
-      - "`net.ipv4.rp_filter` ni 0 qilish"
-      - "`net.ipv4.tcp_keepalive_time`"
-      - "`net.ipv4.ip_forward`: default 0, ya'ni kernel o'ziga mo'ljallanmagan paketni uzatmaydi"
+      - "`net.ipv4.tcp_syn_retries`: uzatiladigan SYN'lar qayta yuborilishi soni"
+      - "`net.ipv4.rp_filter`: uni 0 qilmasa, Linux umuman paket uzatmaydi"
+      - "`net.ipv4.tcp_keepalive_time`: uzatilayotgan sessiyalarni tirik saqlaydi"
+      - "`net.ipv4.ip_forward`: default 0 bo'lsa, kernel begona paketni uzatmaydi"
     answer: 3
     explain: "Marshrut jadvali yo'lni ko'rsatadi, uzatishni esa `ip_forward` yoqadi (default 0). `rp_filter` ba'zi paketlarni tashlashi mumkin, lekin avval uzatish yoqilgan bo'lishi kerak. TCP sozlamalari router'ning uzatishiga ta'sir qilmaydi."
   - q: "Server ikkita Internet provayderiga ulangan va jadvalda ikkita `default` bor (metric 100 va 200). Nega bu odatda 'ikki kanalni birga ishlatish' degani emas?"
     options:
-      - "Linux ikkita default route'ni qabul qilmaydi"
-      - "Metric 200 qator tanlanmaydi: bir vaqtda faqat kichik metric qator ishlaydi, ikkinchisi faqat birinchisi jadvaldan yo'qolganda; yuklamani bo'lish va javob paketlarini to'g'ri provayderdan chiqarish uchun ECMP yoki policy routing kerak (34 va 35-darslar)"
-      - "Ikkala default route har paketga navbat bilan ishlaydi, shuning uchun hamma narsa tez ishlaydi"
-      - "Ikkinchi default faqat IPv6 uchun"
+      - "Linux bitta jadvalda ikkita default route'ni, metric har xil bo'lsa ham, qabul qilmaydi"
+      - "Faqat kichik metric'li qator ishlaydi, ikkinchisi u yo'qolgandagina tanlanadi"
+      - "Ikkalasi har paketga navbat bilan ishlaydi, lekin javoblar tartibsiz kelib tezlik pasayadi"
+      - "Metric 200 qatori faqat IPv6 trafikka ishlatiladi, IPv4 esa metric 100 qatoridan ketadi"
     answer: 1
     explain: "Bir xil prefiks va har xil metric: kichigi tanlanadi, ikkinchisi zaxira. Tanlov tartibga emas, metric'ga qarab bo'ladi. Yuklamani bo'lish (ECMP) yoki manba manzilga qarab yo'l tanlash (policy routing) alohida sozlanadi."
 task:

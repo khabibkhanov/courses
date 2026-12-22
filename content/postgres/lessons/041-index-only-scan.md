@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Index-only scan ishlashi uchun qaysi shartlar kerak?"
     options:
-      - "Indeks B-tree bo'lsa yetarli"
-      - "Jadval VACUUM qilingan bo'lsa yetarli"
-      - "Faqat WHERE dagi ustun indeksda bo'lishi kerak"
-      - "Indeks turi qiymatni qaytara olishi (B-tree har doim) va so'rovda ishlatilgan hamma ustunlar indeksda bo'lishi; heap'ga qancha borilishi esa visibility map'ga bog'liq"
+      - "Indeks B-tree bo'lsa yetarli: B-tree qiymatni saqlaydi, so'rov ustunlari muhim emas"
+      - "Jadval yaqinda VACUUM qilingan bo'lsa yetarli: indeks tarkibining ahamiyati yo'q"
+      - "WHERE dagi ustun indeksda bo'lishi kifoya: SELECT ustunlari heap'siz ham olinadi"
+      - "Indeks turi qiymatni qaytara olishi va so'rovdagi hamma ustunlar indeksda bo'lishi"
     answer: 3
-    explain: "Ikki asosiy cheklov: indeks qiymatni saqlashi yoki qayta tiklay olishi (B-tree har doim, GiST va SP-GiST ba'zi operator class'lar, GIN va boshqalar yo'q) va so'rov faqat indeksdagi ustunlarni ishlatishi (SELECT va WHERE ikkalasi). Ammo bu imkoniyat; samarasi VM da all-visible sahifalar ulushiga bog'liq."
+    explain: "Ikki asosiy cheklov: indeks qiymatni saqlashi yoki qayta tiklay olishi (B-tree har doim, GiST va SP-GiST ba'zi operator class'lar, GIN yo'q) va so'rov faqat indeksdagi ustunlarni ishlatishi (SELECT va WHERE ikkalasi). Ammo bu imkoniyat; heap'ga qancha borilishi va samara visibility map'dagi all-visible sahifalar ulushiga bog'liq."
   - q: "10 qator UPDATE qilingandan keyin Index Only Scan 210 ta mos qator uchun Heap Fetches: 211 ko'rsatdi (VACUUM'dan keyin 0 edi). Nega qatorlar soniga yaqin?"
     options:
-      - "Visibility map biti sahifa darajasida: UPDATE tegishli sahifalarning all-visible bitini o'chirdi va shu sahifalardagi hamma mos qatorlar heap'ni tekshirishi kerak"
-      - "UPDATE 211 qatorni o'zgartirgan"
-      - "Indeks buzilgan va qayta qurilishi kerak"
-      - "Index-only scan UPDATE'dan keyin har doim hamma qatorlar uchun heap'ga boradi"
+      - "UPDATE o'sha sahifalarning all-visible bitini o'chirdi, ular heap'da tekshiriladi"
+      - "UPDATE aslida 10 ta emas, 211 ta qatorni o'zgartirgan: har biri uchun heap o'qiladi"
+      - "Indeks UPDATE'dan keyin buzilgan: u qayta qurilmaguncha heap'ga borishga majbur"
+      - "Index-only scan istalgan UPDATE'dan keyin jadvaldagi hamma qatorlar uchun heap'ga boradi"
     answer: 0
     explain: "VM bitta bitda butun sahifani kuzatadi. Mos qatorlar bir necha sahifada zich turgan va ularning 10 tasi o'zgargani sababli o'sha sahifalar not all-visible bo'ldi: ulardagi 210 qatorning hammasi uchun heap tekshiriladi. VACUUM bitlarni qayta o'rnatgach Heap Fetches 0 ga qaytdi. Boshqa sahifalar ta'sirlanmaydi."
   - q: "Yangi yuklangan jadvalda (VACUUM qilinmagan) planner indeks bo'yicha ustun so'roviga Index Only Scan emas, Bitmap Heap Scan tanladi. VACUUM'dan keyin Index Only Scan chiqdi. Sabab?"
     options:
-      - "VACUUM indeksni qayta quradi"
-      - "Planner Index Only Scan'ni faqat unique indekslarda tanlaydi"
-      - "VACUUM'gacha pg_class.relallvisible = 0: planner hamma heap sahifalariga borishni hisoblaydi va index-only scan'ning afzalligini ko'rmaydi; VACUUM VM bitlarini o'rnatgach narx tushadi"
-      - "VACUUM so'rovni qayta yozadi"
+      - "VACUUM indeksni qayta quradi, undan oldin indeks index-only scan uchun yaroqsiz edi"
+      - "Planner Index Only Scan'ni unique indekslarda tanlaydi, VACUUM indeksni unique qildi"
+      - "VACUUM'gacha relallvisible = 0 edi: planner hamma heap sahifasiga borishni hisoblagan"
+      - "VACUUM so'rov matnini qayta yozadi va planner boshqa shakldagi so'rovni rejalaydi"
     answer: 2
-    explain: "costsize.c heap sahifalari sonini (1 - allvisfrac) ga ko'paytiradi, allvisfrac = relallvisible / relpages. VACUUM'gacha u nol, shuning uchun index-only scan oddiy index scan'dan arzon emas va bitmap yaxshiroq ko'rinadi. Katta jadvalda yangi yuklashdan keyin VACUUM (yoki ANALYZE) shuning uchun muhim."
+    explain: "costsize.c heap sahifalari sonini (1 - allvisfrac) ga ko'paytiradi, allvisfrac = relallvisible / relpages. VACUUM'gacha u nol, shuning uchun index-only scan oddiy index scan'dan arzon emas va bitmap yaxshiroq ko'rinadi. Katta jadvalda yangi yuklashdan keyin VACUUM shuning uchun muhim: ANALYZE statistikani yangilaydi, lekin VM bitlarini o'zi o'rnatmaydi."
   - q: "CREATE UNIQUE INDEX u ON t (x) INCLUDE (y) yaratilgan. (1, 'a') mavjud. INSERT (1, 'b') natijasi?"
     options:
-      - "Muvaffaqiyatli: (x, y) juftligi boshqa"
-      - "Xato: unique cheklov faqat kalit ustun x ga tegishli, y shunchaki yuk"
-      - "Xato, lekin faqat y turi indeks tomonidan qo'llab-quvvatlanmasa"
-      - "Indeks avtomatik (x, y) ga aylanadi"
+      - "Muvaffaqiyatli: (x, y) juftligi mavjud qatordagidan farq qiladi"
+      - "Xato: unique cheklov kalit ustun x ga tegishli, y esa hisobga olinmaydi"
+      - "Xato, lekin y ning turi B-tree operator class'iga ega bo'lmagan holdagina"
+      - "Muvaffaqiyatli: indeks birinchi to'qnashuvda (x, y) kalitiga aylanadi"
     answer: 1
     explain: "Hujjat: unique indeksda yagonalik faqat kalit ustunlar uchun, INCLUDE ustunlari unga kirmaydi. Shuning uchun (1, 'b') ikkinchi 1 bilan to'qnashadi. UNIQUE (x, y) esa kombinatsiyani noyoblaydi, ya'ni boshqacha cheklov. Laboratoriyada ikkala holat ko'rsatilgan."
   - q: "50000 qatorli jadvalda (grp, name) indeksida ichki sahifa yozuvlari o'rtacha 46.4 bayt, (grp) INCLUDE (name) indeksida esa 23.6 bayt. Sabab?"
     options:
-      - "INCLUDE indeksi sahifani siqadi"
-      - "INCLUDE indeksi kamroq qatorni indekslaydi"
-      - "name uzunligi INCLUDE da hisobga olinmaydi"
-      - "Suffix truncation INCLUDE ustunlarni yuqori darajalardan har doim olib tashlaydi; kalit ustun name esa grp takrorlanganda pivot'ni farqlash uchun kerak bo'lib qoladi"
+      - "INCLUDE indeksi ichki sahifalarni siqib saqlaydi, oddiy indeks esa siqmaydi"
+      - "INCLUDE indeksi kamroq qatorni indekslaydi: takrorlangan grp bir marta yoziladi"
+      - "INCLUDE ustunidagi name uzunligi yozuv o'lchamini hisoblashda e'tiborga olinmaydi"
+      - "INCLUDE ustunlari yuqori darajalarda saqlanmaydi, kalit name esa saqlanadi"
     answer: 3
     explain: "grp 100 xil qiymatli, shuning uchun pivot'ni (grp, name) bilan farqlash kerak: name ichki sahifalarga ham kiradi va yozuvlar kattalashadi. INCLUDE ustunlari esa kalit emas, ichki darajalarda hech qachon saqlanmaydi. Bu hujjatdagi 'explicit payload columns reliably keep upper level tuples small' ning isboti. Narxi: leaf sahifalarda deduplication ishlamaydi."
   - q: "Index-only scan visibility map biti yo'q bo'lgani uchun heap'ga bordi. Natijaviy qatordagi qiymatlar qayerdan olinadi?"
     options:
-      - "Indeks yozuvidan: heap faqat qator ko'rinishini tekshirish uchun ochiladi, ma'lumot manbai doim indeks tuple'i"
-      - "Heap'dan, indeks qiymatlari ishonchsiz"
-      - "Ikkala joydan yig'iladi"
-      - "Visibility map'dan"
+      - "Indeks yozuvidan: heap bu yerda qator ko'rinishini tekshirish uchun ochiladi"
+      - "Heap tuple'dan: heap ochilgach, indeksdagi nusxa eskirgan deb hisoblanib tashlanadi"
+      - "Ikkala joydan: kalit ustunlar indeksdan, INCLUDE ustunlari esa heap'dan olinadi"
+      - "Visibility map'dan: u sahifadagi ko'rinadigan qiymatlarning nusxasini saqlaydi"
     answer: 0
     explain: "nodeIndexonlyscan.c izohi: heap'ga borilganda ham 'we'll use the index tuple not the heap tuple as the data source'. Heap tuple faqat ko'rinish uchun kerak. Shuning uchun IOS qaytaradigan qiymatlar indeksda saqlanganicha bo'lishi kerak (yuk ustunlari va operator class qaytara oladigan turlar)."
   - q: "GIN indeksi bo'yicha index-only scan nega ishlamaydi?"
     options:
-      - "GIN umuman MVCC'ni bilmaydi"
-      - "GIN faqat unique qiymatlarni saqlaydi"
-      - "Har yozuvda asl qiymatning faqat bir qismi (masalan, jsonb kaliti yoki so'z) saqlanadi: indeks qiymatni qaytara olmaydi"
-      - "GIN'da visibility map yo'q"
+      - "GIN MVCC'ni bilmaydi, shuning uchun qator ko'rinishini heap'siz tekshirib bo'lmaydi"
+      - "GIN unique qiymatlarni saqlaydi, takrorlangan qiymatli qatorlar heap'dan o'qiladi"
+      - "GIN yozuvida asl qiymatning bir qismi (kalit yoki so'z) bor: qiymat qaytarilmaydi"
+      - "GIN'da o'z visibility map'i yo'q, shuning uchun u all-visible bitlarini ko'rmaydi"
     answer: 2
     explain: "Index-only scan uchun indeks asl qiymatni jismonan saqlashi yoki tiklay olishi kerak (hujjat: GIN yozuvida odatda qiymatning faqat qismi bor). Visibility map heap'ga tegishli, indekslarda VM yo'q, shuning uchun 'GIN da VM yo'q' degan javob sababni noto'g'ri qo'yadi. GIN va BRIN faqat bitmap scan beradi (36-dars)."
 task:

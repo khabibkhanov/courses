@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Unlogged jadvalda 10 mln qator bor. Server OOM killer tomonidan o'ldirildi va qayta ishga tushdi. Jadval bilan nima?"
     options:
-      - "Hamma qator saqlanadi: INSERT commit qilingan edi"
-      - "Faqat oxirgi checkpoint'dan keyingi qatorlar yo'qoladi"
-      - "Jadval bo'sh holatga qaytariladi: crash recovery uni init fork'dagi bo'sh holatga tiklaydi"
-      - "Server ishga tushmaydi, chunki WAL yo'q"
+      - "Hamma qator saqlanadi, chunki INSERT'lar commit qilingan va durable bo'lgan"
+      - "Oxirgi checkpoint'gacha yozilgan qatorlar qoladi, keyingilari esa yo'qoladi"
+      - "Jadval bo'shatiladi: crash recovery uni init fork'dagi bo'sh holatga qaytaradi"
+      - "Server ishga tushmaydi, chunki jadvalni tiklash uchun WAL yozuvlari yo'q"
     answer: 2
     explain: "Hujjat: unlogged jadval crash yoki toza bo'lmagan to'xtatishdan keyin avtomatik bo'shatiladi, chunki uning o'zgarishlari WAL'da yo'q va diskdagi holati noma'lum. Recovery uni init fork'dagi bo'sh holatga qaytaradi (76-dars). Toza to'xtatishda (shutdown checkpoint) esa ma'lumot saqlanadi. Server ishga tushadi, faqat jadval bo'sh."
   - q: "Hisobot uchun oraliq natijalarni saqlaydigan jadval faqat bitta sessiyada kerak va sessiya tugagach ahamiyatsiz. Eng mos tanlov?"
     options:
-      - "TEMP jadval: WAL yozilmaydi, boshqa sessiyalar ko'rmaydi, sessiya tugaganda o'chadi"
-      - "UNLOGGED jadval: sessiya tugagach u o'z-o'zidan o'chadi"
-      - "Oddiy jadval va keyin DROP"
-      - "wal_level = minimal"
+      - "TEMP jadval: WAL yozmaydi, o'z sessiyasiga ko'rinadi va oxirida o'chadi"
+      - "UNLOGGED jadval: WAL yozmaydi va sessiya tugagach server uni o'zi o'chirib tashlaydi"
+      - "Oddiy jadval va DROP: oxirida o'chirilsa, unga WAL umuman yozilmaydi"
+      - "`wal_level = minimal`: shunda oddiy jadval sessiya oxirida o'zi o'chadi"
     answer: 0
     explain: "Temp jadval ham WAL yozmaydi, lekin faqat o'z sessiyasiga ko'rinadi va sessiya (yoki tranzaksiya) oxirida o'chadi. Unlogged jadval esa doimiy: u tozalanmaydi, boshqa sessiyalarga ko'rinadi va faqat crash'dan keyin bo'shatiladi. Bu ikkinchisi to'plangan va ko'p sessiya o'qiydigan, lekin qayta yaratilishi mumkin bo'lgan ma'lumot uchun."
   - q: "ETL staging jadvali har kecha 100 mln qator yuklaydi. Jamoa jadvalni UNLOGGED qilishni o'ylayapti. Standby ham bor. Qaysi gap to'g'ri?"
     options:
-      - "Standby'da jadval ko'rinadi, faqat bo'sh bo'ladi"
-      - "Unlogged jadval standby'ga to'liq replikatsiya qilinadi, faqat WAL'siz"
-      - "Unlogged jadval indekslarsiz bo'lishi shart"
-      - "Standby'da jadval ma'lumoti yo'q va unga standby'da murojaat xato beradi; primary crash bo'lsa jadval bo'sh qoladi. Bu staging uchun maqbul, agar ma'lumot manbadan qayta yuklanishi mumkin bo'lsa"
+      - "Standby'da jadval xatosiz o'qiladi, lekin replikatsiya bo'lmagani uchun bo'sh ko'rinadi"
+      - "Jadval standby'ga replikatsiya qilinadi: streaming uni WAL'siz ko'chiradi"
+      - "Jadvalda indeks yaratib bo'lmaydi, chunki indeks WAL'ni talab qiladi"
+      - "Standby'da unga murojaat xato beradi, primary crash bo'lsa jadval bo'sh qoladi"
     answer: 3
     explain: "Hujjat: unlogged jadval mazmuni standby serverlarga replikatsiya qilinmaydi, standby'da unga murojaat 'cannot access temporary or unlogged relations during recovery' xatosini beradi. Indekslar ham avtomatik unlogged bo'ladi. Shuning uchun faqat qayta yaratish mumkin bo'lgan ma'lumot (staging, kesh, sessiya holati) uchun yaroqli."
   - q: "wal_level = minimal bilan CREATE TABLE va COPY bir tranzaksiyada bajarilsa, nega WAL yozilmaydi va bunga nima uchun hamma serverda ruxsat yo'q?"
     options:
-      - "Server hamma narsani xotirada saqlaydi, shuning uchun WAL kerak emas"
-      - "Server fayllarni commit'da fsync qiladi, WAL esa yozilmaydi. Lekin minimal PITR va oqimli replikatsiyani imkonsiz qiladi: max_wal_senders nolga teng bo'lmasa server ishga tushmaydi, oldingi base backup'lar yaroqsiz bo'ladi"
-      - "WAL yozilmaydi, chunki jadval unlogged'ga aylanadi"
-      - "Faqat COPY WAL'siz ishlaydi, CREATE TABLE har doim yozadi"
+      - "Server ma'lumotni commit'dan keyin ham faqat xotirada saqlaydi, bunga esa juda katta RAM kerak"
+      - "Fayllar commit'da fsync qilinadi, lekin `minimal` PITR va replikatsiyani imkonsiz qiladi"
+      - "Jadval vaqtincha unlogged'ga aylanadi, bunga esa superuser huquqisiz serverda ruxsat berilmaydi"
+      - "CREATE TABLE katalog uchun WAL yozgani sababli COPY qatorlari ham `minimal`da WAL'ga tushadi"
     answer: 1
     explain: "Yangi yaratilgan jadvalning fayllari xato bo'lsa baribir o'chiriladi, shuning uchun uning crash-xavfsizligini WAL o'rniga commit'dagi fsync bilan ta'minlash arzonroq. Bu faqat wal_level = minimal da ishlaydi. Minimal PITR va replikatsiya uchun yetarli ma'lumot yozmaydi, shu sababli ularni (archive_mode, max_wal_senders) o'chirish va server qayta ishga tushishi kerak. Natijada oldingi base backup'lar arxiv tiklash uchun yaroqsiz."
   - q: "Katta unlogged jadvalni ALTER TABLE ... SET LOGGED qilmoqchisiz. Nima kutish kerak?"
     options:
-      - "Bir lahzada tugaydi: faqat katalogdagi belgi o'zgaradi"
-      - "Jadval bo'shatiladi, chunki logged jadvalda eski ma'lumot qolmaydi"
-      - "Jadval qayta yoziladi va uning butun mazmuni WAL'ga tushadi: WAL hajmi jadvalni oddiy usulda yuklash hajmiga yaqin bo'ladi"
-      - "Faqat indekslar WAL'ga yoziladi, jadval o'zi emas"
+      - "Bir lahzada tugaydi, chunki faqat katalogdagi persistence belgisi o'zgaradi"
+      - "Jadval bo'shatiladi, chunki eski qatorlar WAL'da umuman yo'q"
+      - "Jadval qayta yoziladi va uning butun mazmuni WAL'ga tushadi"
+      - "Faqat indekslar WAL'ga yoziladi, jadval fayllari esa o'z joyida qoladi"
     answer: 2
     explain: "SET LOGGED jadvalni qayta yozadi va yangi nusxa WAL'ga yoziladi: laboratoriyada bu 5000 qatorli yuklashning WAL hajmiga yaqin chiqdi. Jadval shu vaqt davomida qulflanadi. Shuning uchun logged bo'lishi ehtimol jadvalni boshidanoq oddiy yarating. SET UNLOGGED esa arzonroq: yangi nusxa WAL'siz yoziladi."
   - q: "WAL hajmini kamaytirishning qaysi usuli ma'lumot yo'qotish yoki buzilish xavfini keltirmaydi?"
     options:
-      - "full_page_writes = off"
-      - "fsync = off"
-      - "unlogged jadvalni hamma jadvallarga qo'llash"
-      - "wal_compression yoqish va checkpoint intervalini oshirish (FPI kamayadi), ortiqcha indekslarni olib tashlash"
+      - "`full_page_writes = off` qilish: sahifa nusxalari o'rnini keyingi checkpoint to'liq bosadi"
+      - "`fsync = off` qilish: WAL diskka majburan tushirilmaydi va shu sababli hajmi kamayadi"
+      - "Hamma jadvalni unlogged qilish: WAL yozilmasa, buziladigan narsa ham bo'lmaydi"
+      - "`wal_compression`, uzunroq checkpoint intervali va ortiqcha indekslarni olib tashlash"
     answer: 3
     explain: "wal_compression sahifa nusxalarini siqadi (qo'shimcha CPU narxida) va hujjat bu tiklab bo'lmaydigan buzilish xavfini oshirmasligini aytadi. Checkpoint oralig'i oshsa, FPI kamayadi, lekin tiklash uzayadi (75-76-darslar). Ortiqcha indeks har yozuvda qo'shimcha WAL beradi. full_page_writes va fsync o'chirish esa buzilish xavfini keltiradi (77-dars), unlogged esa crash'da ma'lumotni yo'qotadi."
 task:

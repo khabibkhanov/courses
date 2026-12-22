@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "orders jadvalida 8 ta indeks bor. Qaysi operatsiya indekslarning hammasiga yozadi?"
     options:
-      - "Faqat SELECT"
-      - "Faqat VACUUM, chunki INSERT indeksni kutadi"
-      - "Faqat UPDATE, INSERT esa faqat primary key indeksiga yozadi"
-      - "Har bir INSERT: yangi qator uchun har indeksga bittadan yozuv qo'shiladi"
+      - "SELECT: o'qilgan qatorlar har bir indeksda qayd etiladi"
+      - "VACUUM FREEZE: u yangi qatorlarni indekslarga qo'shadi"
+      - "INSERT: u primary key indeksiga yozadi, qolganiga emas"
+      - "INSERT: yangi qator har bir indeksga bittadan yozuv qo'shadi"
     answer: 3
     explain: "INSERT yangi qatorning har indekslangan ustuni uchun mos indeksga yozuv qo'shadi. Shuning uchun 8 indeksli jadvalga yozuv 8 ta qo'shimcha B-tree yozuvi demak. Laboratoriyada 4 indeksli jadvalga INSERT 181400 buffer'ni, indekssiz jadvalga 20370 buffer'ni ishlatdi."
   - q: "accounts jadvalida balance ustunida indeks yo'q, status ustunida B-tree indeks bor. UPDATE accounts SET balance = balance + 1 WHERE id = 5 nima uchun odatda arzon bo'ladi?"
     options:
-      - "Chunki indekslangan ustun o'zgarmaydi va sahifada joy bo'lsa, update HOT bo'ladi: yangi indeks yozuvlari kerak emas"
-      - "Chunki UPDATE hech qachon yangi tuple yaratmaydi"
-      - "Chunki balance butun son"
-      - "Chunki indekslar update paytida o'chirib qo'yiladi"
+      - "Indekslangan ustun o'zgarmaydi va sahifada joy bo'lsa, update HOT bo'lib qoladi"
+      - "UPDATE yangi tuple yaratmaydi, balance qiymati eski qatorning o'zida yoziladi"
+      - "balance butun son bo'lgani uchun u qatorda joyida, versiyasiz almashtiriladi"
+      - "Indekslar update davomida vaqtincha o'chiriladi va COMMIT'da qayta quriladi"
     answer: 0
     explain: "HOT uchun ikki shart: update jadval indekslari ishlatadigan ustunni (BRIN'dan tashqari) o'zgartirmasligi va eski qator turgan sahifada yangi versiya uchun joy bo'lishi. Shunda yangi versiya shu sahifada qoladi va indekslarga yangi yozuv qo'shilmaydi."
   - q: "pg_stat_user_indexes da idx_scan = 0 ko'rsatilgan indeksni darhol DROP INDEX qilish nima uchun xavfli?"
     options:
-      - "Xavfsiz: idx_scan = 0 indeks hech qachon kerak emasligini isbotlaydi"
-      - "idx_scan = 0 faqat primary key uchun bo'ladi"
-      - "Hisoblagich oxirgi reset yoki noto'g'ri yopilishdan keyingi davrni qamrab oladi, replikada alohida yuritiladi va oylik hisobot yoki constraint indeksini ko'rsatmasligi mumkin"
-      - "DROP INDEX har doim butun bazani bloklaydi"
+      - "Xavfsiz: idx_scan = 0 indeksning serverlarning hech birida kerak emasligini isbotlaydi"
+      - "Xavfli emas, chunki primary key bo'lmagan indekslarda idx_scan doim 0 turadi"
+      - "Hisoblagich davri va bitta serverni qamraydi, constraint esa scan'siz ham kerak"
+      - "DROP INDEX istalgan holatda butun bazadagi so'rovlarni tugaguncha bloklaydi"
     answer: 2
-    explain: "Statistika noto'g'ri yopilishdan (crash, immediate shutdown) keyin nolga tushadi, pg_stat_reset bilan ham nollanadi, va har server o'zinikini yuritadi: replikada ishlatiladigan indeks asosiy serverda 0 bo'lishi mumkin. Unique va primary key indekslari esa scan bo'lmasa ham cheklovni ta'minlaydi."
+    explain: "Statistika noto'g'ri yopilishdan (crash, immediate shutdown) keyin nolga tushadi, pg_stat_reset bilan ham nollanadi, va har server o'zinikini yuritadi: replikada ishlatiladigan indeks asosiy serverda 0 bo'lishi mumkin. Kuzatuv davri oylik hisobot kabi kam ishlaydigan so'rovlarni qamramasligi ham mumkin. Unique va primary key indekslari esa scan bo'lmasa ham cheklovni ta'minlaydi."
   - q: "Quyidagi indekslardan qaysi biri (city, created) ustidagi indeks mavjud bo'lganda ortiqcha hisoblanadi (odatda)?"
     options:
-      - "(created) ustidagi alohida indeks"
-      - "(city) ustidagi indeks: boshlang'ich ustuni bo'yicha qidiruvni (city, created) indeksi ham bajaradi"
-      - "(created, city) ustidagi indeks"
-      - "city ustidagi UNIQUE indeks"
+      - "(created) ustidagi alohida indeks: created unda allaqachon bor"
+      - "(city) indeksi: uning qidiruvlarini (city, created) ham bajaradi"
+      - "(created, city) indeksi: unda xuddi o'sha ikki ustun turibdi"
+      - "city ustidagi UNIQUE indeks: cheklovni (city, created) beradi"
     answer: 1
     explain: "B-tree ko'p ustunli indeksi boshlang'ich ustunlar bo'yicha qidiruvni bajara oladi (40-darsda), shuning uchun (city) indeksi (city, created) ning prefiksi bo'lib, odatda ortiqcha. (created) va (created, city) boshqa tartibda, UNIQUE esa cheklov beradi, shuning uchun ularni avtomatik o'chirib bo'lmaydi."
   - q: "Katta UPDATE oqimidan keyin indeks hajmi 57 sahifadan 221 sahifagacha o'sdi. VACUUM'dan keyin ham 221 qoldi. Nima qilish kerak?"
     options:
-      - "Hech narsa: VACUUM keyingi safar hajmni qaytaradi"
-      - "Indeksni qayta qurish: REINDEX (yozuvlarni bloklamasligi kerak bo'lsa REINDEX CONCURRENTLY)"
-      - "Jadvalni TRUNCATE qilish"
-      - "pg_stat_reset() chaqirish"
+      - "Hech narsa: keyingi autovacuum faylni 57 sahifaga qaytaradi"
+      - "REINDEX (yozuvlarni bloklamaslik kerak bo'lsa CONCURRENTLY)"
+      - "Jadvalni TRUNCATE qilib, qatorlarni zaxiradan qayta yuklash"
+      - "pg_stat_reset() chaqirib, indeks hajmini qayta hisoblatish"
     answer: 1
     explain: "VACUUM o'lik indeks yozuvlarini bo'shatadi, lekin yarim bo'sh B-tree sahifalarni birlashtirmaydi va fayl odatda qisqarmaydi. Laboratoriyada REINDEX'dan keyin indeks 57 sahifaga qaytdi. Bloklamaslik kerak bo'lsa REINDEX CONCURRENTLY (47-darsda)."
   - q: "Jadvaldagi status ustida BRIN indeks bor. status ustunini o'zgartiradigan UPDATE HOT bo'ladimi (sahifada joy yetarli deb hisoblang)?"
     options:
-      - "Yo'q: indekslangan ustun o'zgargan bo'lsa HOT hech qachon bo'lmaydi"
-      - "Faqat fillfactor 100 bo'lsa"
-      - "Faqat jadvalda primary key bo'lmasa"
-      - "Ha: BRIN summarizing indeks, hujjatga ko'ra HOT'ni bloklamaydi; indeks faqat diapazon xulosasini yangilashi mumkin"
+      - "Yo'q: indekslangan ustun o'zgarsa, BRIN bo'lsa ham HOT bo'lmaydi"
+      - "Ha, lekin fillfactor = 100 bo'lib, sahifa to'liq zichlangan bo'lsa"
+      - "Ha, lekin jadvalda primary key bo'lmasa, boshqa hollarda bo'lmaydi"
+      - "Ha: BRIN summarizing indeks bo'lgani uchun HOT'ni to'sib qo'ymaydi"
     answer: 3
     explain: "Hujjat HOT shartidan summarizing indekslarni chiqarib tashlaydi, va yadrodagi yagona summarizing metod BRIN. Laboratoriyada BRIN indeksli jadvalda status o'zgargan 1000 update'ning hammasi HOT bo'ldi, B-tree indeksli jadvalda esa 0."
   - q: "Ikkita indeks: CREATE INDEX a ON t (email) va CREATE UNIQUE INDEX b ON t (email). Qaysi birini o'chirish mantiqli?"
     options:
-      - "UNIQUE bo'lmagan a ni o'chirish: b ham xuddi shu qidiruvni bajaradi va cheklovni saqlaydi"
-      - "Ikkalasini ham o'chirish"
-      - "UNIQUE b ni o'chirish, chunki unique indeks sekinroq"
-      - "Hech birini: PostgreSQL ikkalasini ham ishlatadi"
+      - "UNIQUE bo'lmagan a ni: b o'sha qidiruvni ham bajaradi, cheklovni ham beradi"
+      - "Ikkalasini ham: email qidiruvi uchun planner Seq Scan'ni tanlayveradi"
+      - "UNIQUE b ni: unique tekshiruvi qidiruvni sekinlashtiradi, a yetarli"
+      - "Hech birini: a qidiruvlarga, b esa cheklovga alohida xizmat qiladi"
     answer: 0
     explain: "Bir xil ustun, opclass va shartli indeksda unique versiya ham qidiruvga, ham cheklovga xizmat qiladi, non-unique nusxa esa faqat yozuv narxini oshiradi. Nusxani CONCURRENTLY bilan o'chirish qisqa lock talab qiladi."
 task:

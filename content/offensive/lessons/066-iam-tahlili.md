@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "IAM user'ga identity policy `s3:*` beradi, permissions boundary esa faqat `ec2:*` ga ruxsat beradi. `s3:GetObject` natijasi?"
     options:
-      - "Allow, chunki identity policy yetarli"
-      - "Implicit deny, chunki boundary bilan identity policy kesishmasi ishlaydi"
-      - "Explicit deny, chunki boundary'da S3 yo'q"
-      - "Allow, boundary faqat role'larga tegishli"
+      - "Allow: identity policy `s3:*` bergani yetarli, boundary esa faqat `ec2` ga taalluqli"
+      - "Implicit deny: identity policy va boundary'ning kesishmasida S3 yo'q"
+      - "Explicit deny: boundary ro'yxatida S3 yozilmagani aniq taqiqqa teng hisoblanadi"
+      - "Allow: permissions boundary role'larga qo'llanadi, IAM user'ga esa ta'sir qilmaydi"
     answer: 1
     explain: "Boundary huquq bermaydi, balki yuqori chegarani belgilaydi: ikkalasida ham Allow bo'lishi kerak. Boundary'da aniq Deny yo'q, shuning uchun bu implicit, explicit emas."
   - q: "`Deny` statement'ida `Bool: aws:MultiFactorAuthPresent = false` sharti bor. IAM user uzoq muddatli access key bilan so'rov yuborsa nima bo'ladi?"
     options:
-      - "So'rov rad etiladi, chunki MFA yo'q"
-      - "AWS avtomatik MFA so'raydi"
+      - "So'rov rad etiladi: kalit bilan MFA bo'lmagani uchun shart `false` ga mos keladi"
+      - "AWS so'rovni to'xtatib turib, access key egasidan MFA kodini avtomatik so'raydi"
       - "Kalit so'rov kontekstida yo'q, shart mos kelmaydi va Deny ishlamaydi"
-      - "So'rov 401 bilan qaytadi"
+      - "Shartni baholab bo'lmagani uchun so'rov autentifikatsiya xatosi (401) bilan qaytadi"
     answer: 2
     explain: "AWS hujjatiga ko'ra bu kalit uzoq muddatli access key bilan imzolangan so'rovlarda mavjud emas. Oddiy Bool operatori yo'q kalitga mos kelmaydi. Niyatni `BoolIfExists` amalga oshiradi."
   - q: "Policy `iam:PassRole` ni `Resource: \"*\"` bilan beradi. Auditor buni qanday baholaydi?"
     options:
-      - "Xavfsiz, chunki PassRole faqat role nomini ko'rsatadi"
-      - "Faqat CloudTrail'da PassRole chaqiruvi ko'rinsa xavfli"
-      - "Faqat root akkauntda muhim"
-      - "Ortiqcha ruxsat: egasi servisga istalgan role'ni biriktira oladi, resurs aniq role bilan va iam:PassedToService sharti bilan toraytirilishi kerak"
+      - "Xavfsiz: `iam:PassRole` role nomini servisga ko'rsatadi, role huquqlari egasiga o'tmaydi"
+      - "CloudTrail'da `PassRole` chaqiruvi ko'rinmaguncha bu nazariy holat, topilma yozilmaydi"
+      - "Bu root akkauntda muhim: boshqa IAM subyektlari role'ni servisga biriktira olmaydi"
+      - "Ortiqcha: istalgan role'ni biriktirish mumkin, resurs va shartni toraytirish kerak"
     answer: 3
     explain: "PassRole API chaqiruvi emas, ruxsat: CloudTrail'da alohida yozuv bo'lmaydi, role biriktirilgan resurs yaratish yoki o'zgartirish yozuvini ko'rish kerak. Shuning uchun uni konfiguratsiyada topish kerak."
   - q: "Laboratoriyada `s.tursunov` uchun `iam:CreatePolicyVersion` o'ziga biriktirilgan policy'da ruxsat etilgan. Hisobotda to'g'ri yozuv qaysi?"
     options:
-      - "Konfiguratsiya topilmasi: user o'z ruxsatlarini o'zgartira oladi; dalil policy va baholash natijasi; tuzatish bu ruxsatni olib tashlash"
-      - "Kritik emas, chunki hali hech narsa o'zgartirilmagan"
-      - "Zaiflikni isbotlash uchun yangi version yaratish kerak"
-      - "Bu topilma emas, developer'ga kerak bo'lishi mumkin"
+      - "Topilma: user o'z ruxsatini o'zgartira oladi; dalil policy va natija, tuzatish ruxsatni olib tashlash"
+      - "Kritik emas: user hali yangi version yaratmagan, demak huquq oshirilishi sodir bo'lmagan"
+      - "Avval yangi policy version yaratib isbotlash kerak, aks holda bu shunchaki taxmin"
+      - "Topilma emas: developer'ga o'z policy'sini yangilab turish ishi uchun kerak bo'lishi mumkin"
     answer: 0
     explain: "Xavf konfiguratsiyaning o'zida. Yozadigan amal bajarish shart emas: policy va baholash natijasi yetarli dalil. O'z ruxsatini o'zgartira olish amalda administrator darajasiga teng."
   - q: "Bir akkaunt ichida bucket policy IAM user ARN'iga to'g'ridan-to'g'ri Allow beradi, identity policy'da esa hech narsa yo'q. Natija?"
     options:
-      - "Implicit deny, identity policy'da Allow bo'lishi shart"
-      - "Explicit deny"
-      - "Faqat cross-account'da ruxsat bo'ladi"
+      - "Implicit deny: IAM user uchun identity policy'da ham Allow bo'lishi shart"
+      - "Explicit deny: identity policy'da yozilmagan amal aniq taqiqlangan hisoblanadi"
+      - "Allow faqat cross-account so'rovda: bir akkaunt ichida bucket policy o'qilmaydi"
       - "Allow: bir akkauntda identity va resource policy birlashmasi ishlaydi"
     answer: 3
     explain: "Bir akkaunt ichida ikkalasidan biri Allow bersa yetadi (explicit Deny bo'lmasa). Istisno: IAM role trust policy va KMS key policy aniq ruxsat talab qiladi. Cross-account'da esa ikkalasi ham kerak."
   - q: "Auditor nega so'rovlarni yuborish o'rniga policy'larni o'qib baholashni afzal ko'radi?"
     options:
-      - "Chunki API chaqiruvlari jurnalga yozilmaydi"
-      - "Chunki IAM sinovi AWS tomonidan butunlay taqiqlangan"
-      - "Chunki konfiguratsiyani o'qish natijani o'zgartirmaydi va buzmaydi; yozadigan amallarni sinash resurs holatini o'zgartiradi"
-      - "Chunki baholash har doim haqiqiy natijaga teng"
+      - "API chaqiruvlari jurnalga yozilmagani uchun amaliy sinovni keyin isbotlab bo'lmaydi"
+      - "IAM ruxsatlarini amalda sinash mijozning o'z akkauntida ham AWS tomonidan taqiqlangan"
+      - "Konfiguratsiyani o'qish hech narsani o'zgartirmaydi, yozish amali esa holatni o'zgartiradi"
+      - "Policy'dan hisoblangan natija SCP va session policy'ni hisobga olmasa ham haqiqiyga teng"
     answer: 2
     explain: "Policy tahlili yon ta'sirsiz. U har doim ham to'liq emas (SCP, session policy, shart kalitlari), shuning uchun IAM policy simulator va CloudTrail ma'lumoti bilan tekshiriladi."
 task:

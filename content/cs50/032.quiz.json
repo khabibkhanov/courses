@@ -4,10 +4,10 @@
     {
       "q": "Max-priority queue (eng katta ustuvorlik birinchi chiqadi) yordamida stack (LIFO) ni ifodalamoqchisiz. Yangi elementlarga qanday ustuvorlik berish kerak?",
       "options": [
-        "Hamma elementga bir xil ustuvorlik",
-        "Har yangi elementga avvalgilaridan kattaroq ustuvorlik (masalan, o'sib boruvchi hisoblagich)",
-        "Har yangi elementga avvalgilaridan kichikroq ustuvorlik",
-        "Tasodifiy ustuvorlik, chunki heap o'zi tartiblaydi"
+        "Hamma elementga bir xil ustuvorlik berish, heap tartibni o'zi saqlaydi",
+        "Har yangi elementga avvalgilaridan kattaroq ustuvorlik berish",
+        "Har yangi elementga avvalgilardan kichikroq ustuvorlik berish",
+        "Tasodifiy ustuvorlik berish, chunki heap kirish tartibini eslab qoladi"
       ],
       "answer": 1,
       "why": "Eng katta ustuvorlik birinchi chiqsa, oxirgi kirgan eng katta ustuvorlikka ega bo'lishi kerak: bu LIFO. Kamayuvchi ustuvorlik esa queue (FIFO) beradi."
@@ -70,10 +70,10 @@
     {
       "q": "Sift-down da ota kalit nega chap bola bilan emas, ikki bolaning **kichigi** bilan almashtiriladi (min-heap)?",
       "options": [
-        "Chap bola doim o'ngdan katta bo'ladi",
-        "Kichik bola bilan almashtirish massivni qisqartirishga imkon beradi",
-        "Bu faqat tezlik uchun, to'g'rilikka ta'sir qilmaydi",
-        "Katta bola ota bo'lib qolsa, u o'z akasidan katta bo'lib, heap xossasi buziladi"
+        "Min-heap'da chap bola o'ngdan katta bo'ladi, shuning uchun u ko'tarilmaydi",
+        "Kichik bola bilan almashtirish heap massivini qisqartirishga imkon beradi",
+        "Bu faqat tezlik uchun: katta bola bilan ham heap to'g'ri qolaveradi",
+        "Katta bola ota bo'lsa, u ikkinchi boladan katta bo'lib, heap xossasi buziladi"
       ],
       "answer": 3,
       "why": "Kichik bola yangi ota bo'lsa, u o'z akasidan ham, pastga tushgan kalitdan ham kichik: xossa saqlanadi. Katta bola bilan almashtirilsa, aka-uka orasida ota > bola holati paydo bo'ladi."
@@ -81,21 +81,21 @@
     {
       "q": "Nega n elementli massivdan heap qurish (Floyd heapify) O(n log n) emas, O(n)?",
       "options": [
-        "Chunki har `sift_down` O(1) vaqt oladi",
-        "Chunki heapify faqat ildizni tuzatadi",
-        "Chunki tugunlarning ko'pi pastda: balandligi h bo'lgan tugunlar ~n / 2^(h+1) ta va yig'indi h / 2^h = 2 ga yaqinlashadi",
-        "Chunki massiv oldindan saralangan bo'ladi"
+        "Chunki har `sift_down` balandlikdan qat'i nazar O(1) vaqt oladi",
+        "Chunki heapify ildizni tuzatadi, qolgan tugunlar o'zi joylashadi",
+        "Chunki tugunlarning ko'pchiligi pastda va ular juda kam sath pastga tushadi",
+        "Chunki heapify massivni avval saralaydi, keyin daraxt tayyor bo'ladi"
       ],
       "answer": 2,
-      "why": "Yarmi barglar (narxi 0), to'rtdan biri 1 sath tushadi va hokazo. Jami almashtirishlar n ni oshmaydi, taqqoslashlar 2n ni. n ta `insert` esa eng yomon holatda n log n."
+      "why": "Yarmi barglar (narxi 0), to'rtdan biri 1 sath tushadi va hokazo: balandligi h bo'lgan tugunlar ~n / 2^(h+1) ta, h / 2^h yig'indisi esa 2 ga yaqinlashadi. Jami almashtirishlar n ni oshmaydi, taqqoslashlar 2n ni. n ta `insert` esa eng yomon holatda n log n."
     },
     {
       "q": "Cheklangan xotirada eng yomon holatda ham O(n log n) kafolat kerak, stable bo'lish shart emas. Qaysi saralash mos?",
       "options": [
-        "Merge sort: u in-place va stable",
+        "Merge sort: u in-place va stable, har qanday holatda O(n log n)",
         "Heapsort: O(1) qo'shimcha xotira, eng yomon holat Θ(n log n)",
-        "Insertion sort: tasodifiy kirishda Θ(n) ishlaydi",
-        "Selection sort: u stable va tez"
+        "Insertion sort: in-place va eng yomon holatda ham Θ(n log n) ishlaydi",
+        "Selection sort: in-place va eng yomon holatda ham Θ(n log n)"
       ],
       "answer": 1,
       "why": "Heapsort in-place va eng yomon holatda ham n log n. Merge sort odatda O(n) qo'shimcha massiv talab qiladi, insertion va selection esa eng yomon holatda Θ(n²). Narxi: heapsort stable emas."
@@ -103,10 +103,10 @@
     {
       "q": "Oqimda 10⁹ ta son keladi, ularning eng katta 100 tasini topish kerak. Qaysi yondashuv eng mos?",
       "options": [
-        "Hammasini massivga yig'ib, saralash",
-        "100 elementli max-heap, har yangi son uchun ildizni almashtirish",
-        "Saralangan massiv, har yangi sonni to'g'ri joyga qo'yish",
-        "100 elementli min-heap: yangi son ildizdan katta bo'lsagina ildizni almashtirib sift-down qilish"
+        "Hamma sonni massivga yig'ib saralash va oxirgi 100 tasini olish",
+        "100 elementli max-heap: yangi son kelsa, ildizni unga almashtirish",
+        "Hamma sonni saralangan massivda to'g'ri joyiga qo'yib borish",
+        "100 elementli min-heap: son ildizdan katta bo'lsa, ildizni almashtirish"
       ],
       "answer": 3,
       "why": "Min-heap ildizida hozirgi 100 ta eng kattaning eng kichigi turadi; undan kichik son kirmaydi. Xotira O(K), vaqt O(n log K), ko'p son uchun faqat bitta taqqoslash."

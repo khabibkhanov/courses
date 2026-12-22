@@ -16,58 +16,58 @@ sources:
 quiz:
 - q: 'Workflow `on: push: branches: [main]` bilan yozilgan. Dasturchi `feature/gps-batch` branch''iga push qildi, Actions tabida hech narsa yo''q. Sabab nima?'
   options:
-  - Actions faqat pull request'larda ishlaydi
-  - Runner band, run keyinroq boshlanadi
-  - Branch filtri `feature/gps-batch` ni o'tkazmadi, shu push uchun workflow ishga tushmaydi
-  - Workflow fayli `.github/workflows` dan tashqarida bo'lishi kerak
+  - "Actions faqat pull request ochilganda ishlaydi, oddiy push'ni hisobga olmaydi"
+  - "Hamma runner band: run yaratilgan, lekin u tabda bo'shaganidan keyin ko'rinadi"
+  - "Branch filtri `feature/gps-batch` ni o'tkazmagani uchun run umuman yaratilmadi"
+  - "Workflow fayli feature branch'da `.github/workflows` dan tashqarida turishi kerak"
   answer: 2
   explain: '`branches` filtri mos kelmasa run yaratilmaydi, queued holati ham bo''lmaydi: run umuman ko''rinmaydi. Filtrga `feature/**` qo''shish yoki `pull_request` event''ini yoqish kerak. Runner band bo''lsa run navbatda ko''rinadi.'
 - q: '`build` job''i `npm run build` bilan `dist/` yaratadi. `deploy` job''i `needs: build` bilan keladi, lekin `dist/` yo''q. Nega va nima qilish kerak?'
   options:
-  - 'Har job yangi virtual mashinada ishlaydi, fayl tizimi umumiy emas: `dist/` ni artifact sifatida yuklab, ikkinchi job''da yuklab olish kerak'
-  - '`needs` fayllarni avtomatik ko''chirmaydi, shuning uchun `needs` o''rniga `after` ishlatish kerak'
-  - 'Runner `dist/` ni xavfsizlik uchun o''chirgan, `permissions: write-all` yozish kerak'
-  - Ikkala job'ni bitta `runs-on` ga bog'lash kerak
+  - "Har job yangi mashinada ishlaydi: `dist/` ni artifact qilib yuklab, keyin olish kerak"
+  - "`needs` fayllarni ko'chirmaydi, buning uchun uning o'rniga `after` yozish kerak"
+  - "Runner `dist/` ni xavfsizlik uchun tozalab yuborgan, `permissions: write-all` yozish kerak"
+  - "Ikkala job'ga bir xil `runs-on` yozilsa, ular bitta diskni bo'lishib ishlatadi"
   answer: 0
   explain: Har job o'z runner'ida (yangi VM) ishlaydi, `needs` faqat tartibni belgilaydi. Fayllar job'lar orasida artifact (yoki cache) orqali o'tadi; kichik qiymatlar `outputs` orqali. `after` kalit so'zi yo'q, `permissions` fayl tizimiga aloqasi yo'q.
 - q: 'Nightly workflow `cron: "0 * * * *"` bilan sozlangan va ko''pincha 10-20 daqiqa kech boshlanadi, ba''zan umuman o''tkazib yuboriladi. Hujjatga ko''ra nima qilish kerak?'
   options:
-  - '`cron` ni `*/1 * * * *` ga almashtirish: tez-tez ishga tushsa kechikish kamayadi'
-  - Runner'ni self-hosted qilish, shundagina schedule aniq ishlaydi
-  - Ikkala workflow nusxasini yaratish
-  - 'Soatning boshidan boshqa daqiqani tanlash: yuqori yuklama vaqtlari, jumladan har soat boshi, kechikish va tashlab yuborish ehtimolini oshiradi'
+  - "`cron` ni `*/1 * * * *` qilish: tez-tez ishga tushsa kechikish deyarli qolmaydi"
+  - "Self-hosted runner'ga o'tish: schedule event'i shunda aniq daqiqada yaratiladi"
+  - "Ikkinchi bir xil workflow ochib, ikkalasiga ham `0 * * * *` yozib qo'yish"
+  - "Soat boshidan boshqa daqiqani tanlash: yuklama past paytda kechikish kamayadi"
   answer: 3
   explain: 'Hujjat: schedule yuqori yuklama paytida (jumladan har soat boshida) kechikishi, yuklama yetarlicha katta bo''lsa ba''zi queued job''lar tashlab yuborilishi mumkin; ehtimolni kamaytirish uchun soatning boshqa daqiqasini tanlash tavsiya etiladi. Minimal interval 5 daqiqa, shuning uchun `*/1` ishlamaydi.'
 - q: 'PR ochildi, lekin main bilan konflikt bor. `on: pull_request` workflow''i ishga tushmadi. Nima bo''lyapti?'
   options:
-  - Workflow fayli sintaksis xatosiga ega
-  - '`pull_request` event''i merge ref (`refs/pull/N/merge`) ni tekshiradi, konflikt bo''lsa merge commit yo''q va workflow ishga tushmaydi; konfliktni hal qilish kerak'
-  - Konflikt bo'lsa Actions faqat `pull_request_target` ni ishga tushiradi
-  - Fork'dan kelgan PR'lar hech qachon ishga tushmaydi
+  - "Workflow YAML'ida sintaksis xatosi bor, shuning uchun PR'da run yaratilmagan"
+  - "Konflikt tufayli merge commit yo'q, shuning uchun run yaratilmagan"
+  - "Konfliktli PR'da GitHub `pull_request` ni `pull_request_target` ga almashtiradi"
+  - "PR fork'dan ochilgan, fork PR'lari uchun workflow hech qachon ishga tushmaydi"
   answer: 1
   explain: 'Hujjat: `pull_request` workflow''lari konfliktli PR''da ishga tushmaydi, chunki `GITHUB_REF` merge branch va `GITHUB_SHA` merge commit. Konflikt hal bo''lgach run boshlanadi. `pull_request_target` esa ishlashi mumkin, lekin u boshqa xavfsizlik kontekstida (37-dars).'
 - q: '`on: push: paths-ignore: [''**.md'']`. Bitta push''da `README.md` va `src/server.ts` o''zgargan. Workflow ishga tushadimi?'
   options:
-  - Yo'q, push'da `.md` fayl bor
-  - 'Ha, chunki hamma o''zgargan fayl e''tiborsiz ro''yxatga tushmagan: `src/server.ts` bor'
-  - Faqat `branches` ham berilgan bo'lsa
-  - Ha, lekin faqat `README.md` e'tiborsiz qoldiriladi va job'lar yarim ishlaydi
+  - "Yo'q: push'da bitta `.md` fayl bo'lsa ham butun workflow o'tkazib yuboriladi"
+  - "Ha: `src/server.ts` e'tiborsiz ro'yxatga tushmaydi, run uchun shu yetarli"
+  - "Faqat `branches` ham berilsa, aks holda `paths-ignore` umuman qo'llanmaydi"
+  - "Ha, lekin `README.md` ga tegishli job va step'lar skipped holatida qoladi"
   answer: 1
   explain: '`paths-ignore` bo''lsa workflow faqat barcha o''zgargan fayl e''tiborsiz naqshlarga tushganda ishga tushmaydi. Bitta mos kelmaydigan fayl yetarli. Run to''liq ishlaydi, fayl bo''yicha filtrlash job ichida emas, trigger darajasida.'
 - q: '`branches: ["!releases/**-alpha", "releases/**"]` berilgan. `releases/v2-alpha` branch''iga push qilinsa nima bo''ladi?'
   options:
-  - 'Workflow ishga tushadi: `!` dan keyingi musbat naqsh `releases/**` branch''ni qaytadan qo''shadi'
-  - 'Ishga tushmaydi: `!` har doim ustun'
-  - Hujjat bo'yicha bu konfiguratsiya xato va workflow bekor qilinadi
-  - Ishga tushmaydi, chunki `-alpha` ni `*` ushlamaydi
+  - "Ishga tushadi: keyin kelgan `releases/**` uni qayta qo'shadi"
+  - "Ishga tushmaydi: `!` naqsh qayerda tursa ham musbatdan ustun"
+  - "Xato chiqadi: `branches` ro'yxati `!` naqsh bilan boshlana olmaydi"
+  - "Ishga tushmaydi: `releases/**` defisli nomlarni qamrab olmaydi"
   answer: 0
   explain: 'Naqshlar tartib bilan qo''llanadi: `!` oldingi musbat naqshlarni bekor qiladi, undan keyingi mos musbat naqsh yana qo''shadi. Alpha''ni chiqarish uchun inkor musbatdan keyin turishi kerak: `["releases/**", "!releases/**-alpha"]`.'
 - q: 'Hosted runner''da `runs-on: ubuntu-latest` job''i private repo''da ishlayapti. Hujjat bo''yicha qaysi bayonot to''g''ri?'
   options:
-  - Public va private repo'larda bir xil spetsifikatsiya, farq faqat narxda
-  - Runner doimiy mashina bo'lib, oldingi job'ning fayllari qolishi mumkin
-  - Job har safar yangi VM'da boshlanadi; standart runner spetsifikatsiyasi public va private repo'lar uchun jadvalda alohida beriladi
-  - '`ubuntu-latest` har doim eng yangi Ubuntu relizini ishlatadi, vendor yangi chiqargan zahoti'
+  - "Public va private repo'larda standart runner CPU va RAM'i bir xil, narxi boshqa"
+  - "Runner doimiy mashina: oldingi job'ning fayllari keyingisiga qolishi mumkin"
+  - "Har job yangi VM'da boshlanadi, spetsifikatsiya public va private uchun alohida"
+  - "`ubuntu-latest` vendor yangi Ubuntu chiqargan kunning o'zida unga o'tadi"
   answer: 2
   explain: 'Hosted runner har job uchun yangi VM (bitta CPU''li `ubuntu-slim` bundan mustasno: u konteyner). Public va private repo''lar uchun standart runner''lar jadvali alohida (CPU va RAM farq qiladi). `-latest` eng yangi barqaror image, vendor''ning eng yangi relizi bo''lishi shart emas.'
 task:

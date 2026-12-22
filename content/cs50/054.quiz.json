@@ -15,10 +15,10 @@
     {
       "q": "Izohlar sahifasida foydalanuvchi matni `comment.innerHTML = text` bilan chiqariladi. Hujumchi matn sifatida `<img src=x onerror=\"...\">` yuboradi. Nima sodir bo'ladi va qanday tuzatiladi?",
       "options": [
-        "Brauzer innerHTML dagi barcha atributlarni bloklaydi, xavf yo'q",
-        "Faqat <script> teglari xavfli, img xavfsiz",
-        "Rasm sahifada ko'rinmaydi, boshqa hech narsa bo'lmaydi; tuzatish shart emas",
-        "Satr HTML sifatida tahlil qilinadi, rasm yuklanmay onerror dagi kod boshqa foydalanuvchilar sahifasida bajariladi (XSS); matnni textContent bilan qo'yish kerak"
+        "Brauzer innerHTML orqali kelgan hodisa atributlarini o'zi o'chiradi, shuning uchun tuzatish kerak emas",
+        "innerHTML'da faqat <script> teglari kod bajara oladi, shuning uchun ularni matndan olib tashlash kifoya",
+        "Rasm yuklanmaydi va sahifada ko'rinmaydi, onerror esa innerHTML'da ishlamaydi, tuzatish shart emas",
+        "onerror dagi kod boshqa foydalanuvchilar sahifasida bajariladi (XSS); textContent bilan qo'yish kerak"
       ],
       "answer": 3,
       "why": "innerHTML satrni HTML sifatida tahlil qiladi. innerHTML orqali qo'shilgan <script> bajarilmaydi, lekin onerror kabi atributlardagi kod bajariladi. textContent esa satrni oddiy matn sifatida qo'yadi."
@@ -59,10 +59,10 @@
     {
       "q": "Ro'yxatga elementlar JavaScript orqali doim qo'shilib turadi va har birida \"o'chirish\" tugmasi bor. Eng ishonchli yondashuv qaysi?",
       "options": [
-        "Sahifa yuklanganda document.querySelectorAll(\".delete\") ga listener qo'shish",
-        "Ro'yxatning o'ziga bitta click listener qo'yib, e.target.closest(\".delete\") bilan bosilgan tugmani aniqlash (event delegation)",
-        "Har bir tugmaga onclick atributini innerHTML bilan yozish",
-        "setInterval bilan har soniyada yangi tugmalarga listener qo'shish"
+        "Sahifa yuklanganda document.querySelectorAll(\".delete\") natijasidagi har bir tugmaga listener qo'shish",
+        "Ro'yxatning o'ziga bitta click listener qo'yib, bosilgan tugmani e.target.closest(\".delete\") bilan topish",
+        "Har bir yangi element uchun tugmaning onclick atributini innerHTML satri ichida yozib chiqish",
+        "setInterval bilan har soniyada barcha tugmalarni qayta topib, ularga yangidan listener qo'shib turish"
       ],
       "answer": 1,
       "why": "querySelectorAll faqat chaqiruv paytidagi elementlarni topadi, keyin qo'shilganlar listener'siz qoladi. Bubbling tufayli otadagi bitta listener barcha, jumladan kelajakdagi tugmalarni ham ushlaydi."
@@ -81,10 +81,10 @@
     {
       "q": "Forma uchun `button.addEventListener(\"click\", save)` yozildi, save ichida ma'lumot ro'yxatga qo'shiladi. Foydalanuvchi maydonda Enter bossa, sahifa qayta yuklanib, ro'yxat yo'qoladi. To'g'ri tuzatish qaysi?",
       "options": [
-        "Formaga action=\"#\" qo'shish",
-        "keydown listener'ida Enter ni bloklash",
-        "form ga submit listener qo'yib, uning boshida e.preventDefault() chaqirish",
-        "save funksiyasini setTimeout ichiga o'rash"
+        "Formaga action=\"#\" atributini qo'shib, sahifa yuklanishini to'xtatish",
+        "Maydonga keydown listener qo'yib, Enter tugmasini butunlay bloklash",
+        "form'ga submit listener qo'yib, e.preventDefault() chaqirish",
+        "save funksiyasini setTimeout ichiga o'rab, qayta yuklashdan keyinga surish"
       ],
       "answer": 2,
       "why": "Enter formani tugma bosilmasdan yuboradi va standart harakat - sahifani qayta yuklash. submit eventi tugma va Enter ikkalasini ushlaydi, preventDefault esa standart yuborishni bekor qiladi."
@@ -92,10 +92,10 @@
     {
       "q": "Formada required maydon bo'sh. Foydalanuvchi tugmani bosadi. form.addEventListener(\"submit\", ...) listener'i ishlaydimi?",
       "options": [
-        "Ishlaydi, e.target.checkValidity() esa true qaytaradi",
-        "Ishlaydi, lekin faqat preventDefault bilan",
-        "Ishlaydi, chunki submit doim chiqadi",
-        "Ishlamaydi: brauzer tekshiruvi submit dan oldin to'xtatadi (form.submit() esa tekshiruvni chetlab o'tadi)"
+        "Ishlaydi, e.target.checkValidity() esa listener ichida true beradi",
+        "Ishlaydi, lekin brauzer maydon xatosini faqat preventDefault bo'lsa ko'rsatadi",
+        "Ishlaydi, chunki tugma bosilganda submit eventi tekshiruvdan oldin chiqadi",
+        "Ishlamaydi: brauzer tekshiruvi uni submit eventidan oldin to'xtatadi"
       ],
       "answer": 3,
       "why": "Tugma yoki requestSubmit() yuborishda brauzer constraint validation o'tkazadi; xato bo'lsa submit eventi chiqmaydi. form.submit() esa tekshiruvsiz va submit eventisiz yuboradi."
@@ -103,10 +103,10 @@
     {
       "q": "Formada <input type=\"checkbox\" name=\"full\"> belgilanmagan. Object.fromEntries(new FormData(form)) natijasida full qanday bo'ladi?",
       "options": [
-        "full: false",
-        "full kaliti umuman bo'lmaydi",
-        "full: \"off\"",
-        "full: \"\""
+        "full: false qiymati bilan keladi",
+        "full kaliti natijada umuman bo'lmaydi",
+        "full: \"off\" satr qiymati bilan keladi",
+        "full: \"\" bo'sh satri bilan keladi"
       ],
       "answer": 1,
       "why": "FormData ga faqat belgilangan checkbox kiradi (value atributi bo'lmasa, qiymati \"on\"). Belgilanmagan checkbox va disabled maydonlar yo'q."

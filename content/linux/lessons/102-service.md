@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Node.js servisi `Restart=on-failure` bilan yozilgan. Kimdir `kill -TERM <pid>` yubordi va jarayon tugadi. systemd nima qiladi?"
     options:
-      - "Qayta ishga tushiradi: jarayon signal bilan o'ldi"
-      - "Qayta ishga tushirmaydi: SIGTERM systemd.service hujjatiga ko'ra toza chiqish hisoblanadi, `on-failure` esa toza chiqishda qayta ishga tushirmaydi"
-      - "Qayta ishga tushirmaydi, chunki `kill` komandasi systemd orqali emas"
-      - "`StartLimitBurst` tugamaguncha qayta ishga tushiradi"
+      - "Qayta ishga tushiradi: jarayon signal olib tugagani uchun bu failure sanaladi"
+      - "Tushirmaydi: SIGTERM toza chiqish sanaladi, `on-failure` esa bunday holda ishlamaydi"
+      - "Tushirmaydi: `kill` systemd'ni chetlab o'tgani uchun u tugaganini sezmaydi"
+      - "`StartLimitBurst` tugaguncha qayta tushiradi, chunki stop systemd'dan kelmagan"
     answer: 1
     explain: "Toza chiqishga 0 exit kodi, SIGHUP, SIGINT, SIGTERM, SIGPIPE signallari (`oneshot` dan tashqari) va `SuccessExitStatus=` kiradi. `on-failure` faqat noto'g'ri chiqish kodi, boshqa signal, timeout va watchdog'da ishlaydi. Shuning uchun OOM killer'ning SIGKILL'i qayta ishga tushiriladi, SIGTERM esa yo'q. Hamma narsada qayta ishga tushirish kerak bo'lsa `Restart=always`."
   - q: "Servisda `Restart=always`, `RestartSec` yozilmagan. Kod startda portni band deb `EADDRINUSE` bilan 50 ms da yiqiladi. 1 soniyadan keyin `systemctl status` nima ko'rsatadi?"
@@ -29,45 +29,45 @@ quiz:
       - "`failed`: start limit tugadi, systemd boshqa urinmaydi"
       - "`inactive`: `Restart=always` start paytidagi xatoda ishlamaydi"
     answer: 2
-    explain: "Default `RestartSec=100ms`, `StartLimitIntervalSec=10s`, `StartLimitBurst=5`: oltinchi start oynada 5 martadan oshadi va systemd uni rad etadi. Servis `failed` holatida qoladi va `systemctl reset-failed` yoki interval o'tgach qo'lda start kerak. Birinchi va ikkinchi variantlar rate limiting'ni hisobga olmaydi. `always` start xatosiga ham ishlaydi, shuning uchun to'rtinchisi noto'g'ri."
+    explain: "Default `RestartSec=100ms`, `StartLimitIntervalSec=10s`, `StartLimitBurst=5`: oltinchi start oynada 5 martadan oshadi va systemd uni rad etadi. Servis `failed` holatida qoladi va `systemctl reset-failed` yoki interval o'tgach qo'lda start kerak. Cheksiz urinish haqidagi javoblar (`active (running)` yoki soniyasiga o'nlab `activating (auto-restart)`) rate limiting'ni hisobga olmaydi. `always` start xatosiga ham ishlaydi, shuning uchun `inactive` degan javob ham noto'g'ri."
   - q: "Servis `LimitNOFILE=65536` bilan, lekin `MemoryMax=512M` ham bor. Tegishli sozlamalar qaysi mexanizmga aylanadi?"
     options:
-      - "Ikkalasi ham cgroup fayliga yoziladi"
-      - "`LimitNOFILE` cgroup'ga (`pids.max`), `MemoryMax` setrlimit'ga"
-      - "Ikkalasi ham `setrlimit()` bilan jarayonga qo'yiladi"
-      - "`LimitNOFILE` `setrlimit(RLIMIT_NOFILE)` bilan jarayonga, `MemoryMax` cgroup v2 `memory.max` fayliga yoziladi"
+      - "Ikkalasi ham cgroup fayli bo'lib, butun unit uchun jami hisoblanadi"
+      - "`LimitNOFILE` cgroup'ning `pids.max` iga, `MemoryMax` esa setrlimit'ga"
+      - "Ikkalasi ham `setrlimit()` bilan har bir jarayonga alohida qo'yiladi"
+      - "`LimitNOFILE` `setrlimit()` ga, `MemoryMax` cgroup `memory.max` ga"
     answer: 3
     explain: "`LimitXXX=` jarayon resurs limitlari (`setrlimit`, 26-dars), har jarayon uchun alohida. `MemoryMax=`, `CPUQuota=`, `TasksMax=` cgroup fayllari (`memory.max`, `cpu.max`, `pids.max`), butun unit uchun jami. `pids.max` `TasksMax=` ga tegishli, `LimitNOFILE` ga emas."
   - q: "Servisda `ProtectSystem=strict` bor, lekin ilova `/var/lib/telemetry` ga yoza olmay `EROFS` oladi. Qaysi tuzatish to'g'ri?"
     options:
-      - "`ProtectSystem=no` qilish"
-      - "`ReadWritePaths=/var/lib/telemetry` yoki `StateDirectory=telemetry` qo'shish"
-      - "Servisni root sifatida ishga tushirish"
-      - "`PrivateTmp=no` qilish"
+      - "`ProtectSystem=no` qilib, fayl tizimini servis uchun yana to'liq yozishga ochish"
+      - "`ReadWritePaths=` yoki `StateDirectory=telemetry` qo'shib, shu yo'lni ochish"
+      - "Servisni `User=root` bilan ishga tushirib, faqat o'qish cheklovini chetlab o'tish"
+      - "`PrivateTmp=no` qilib, `/var` ostidagi vaqtinchalik kataloglarni yozishga ochish"
     answer: 1
     explain: "`strict` butun fayl tizimini faqat o'qish uchun qiladi (`/dev`, `/proc`, `/sys` dan tashqari), yozish kerak bo'lgan yo'llar ro'yxatga qo'shiladi. `StateDirectory=` katalogni yaratadi, egasini beradi va yozish ruxsatini ham o'zi ochadi. Sandbox'ni butunlay o'chirish yoki root berish muammoni hal qilmaydi, balki himoyani yo'qotadi. `PrivateTmp` `/tmp` ga tegishli, `/var/lib` ga emas."
   - q: "Deploy paytida `systemctl restart api` har safar 90 soniya osilib turadi, keyin servis SIGKILL bilan o'ladi. Node.js'da SIGTERM handler bor va u `server.close()` ni chaqiradi. Nima bo'layotgan bo'lishi mumkin va nima qilish kerak?"
     options:
-      - "systemd SIGTERM yubormaydi, to'g'ridan-to'g'ri SIGKILL beradi"
-      - "systemd Node.js'ning SIGTERM'ini e'tiborsiz qoldiradi, `KillSignal=SIGINT` kerak"
-      - "`server.close()` keep-alive ulanishlar yopilmaguncha tugamaydi: idle ulanishlarni yopish va chegarali kutish kerak, `TimeoutStopSec` esa shu chegaradan sal katta bo'lsin"
-      - "`TimeoutStopSec=0` qo'yish kerak: shunda systemd kutmaydi"
+      - "systemd SIGTERM yubormaydi: `server.close()` qo'shilgani bilan darhol SIGKILL"
+      - "systemd Node'ning SIGTERM'ini yo'qotadi: `KillSignal=SIGINT` qo'yish yetarli"
+      - "`server.close()` keep-alive'larni kutib qolgan: idle'larni yopib, muddat qo'yish"
+      - "systemd juda uzoq kutyapti: `TimeoutStopSec=0` qo'yib, kutishni o'chirish kerak"
     answer: 2
     explain: "Default `TimeoutStopSec` 90 soniya, shundan keyin SIGKILL keladi. Servis shuncha vaqt tirik bo'lsa, handler tugamayapti: Node.js'da `server.close()` hali ochiq (keep-alive) ulanishlar bor ekan callback qaytarmaydi. To'g'ri yo'l 59-darsdagidek: yangi ulanishni to'xtatish, idle ulanishlarni yopish, ishlayotgan so'rovlarga chegarali vaqt berish. systemd SIGTERM'ni yuboradi va Node.js uni ushlaydi, `KillSignal` bilan aloqasi yo'q. `TimeoutStopSec=0` systemd manba kodida `infinity` ga aylanadi: kutish chegarasi o'chadi, systemd cheksiz kutadi va SIGKILL yubormaydi, ya'ni osilib qolish yomonlashadi."
   - q: "`systemd-analyze security` bare unit uchun 9.4 UNSAFE, `DynamicUser`, `ProtectSystem=strict` va boshqalar qo'shilgandan keyin 1.3 OK ko'rsatdi. Bu raqam nimani anglatadi?"
     options:
-      - "Servis hujumdan himoyalangan degani: kafolat"
-      - "Servisning CPU yuki 1.3 baravar kam"
-      - "systemd servisning real xavfsizlik testini o'tkazdi"
-      - "Unit faylidagi sandboxing direktivalariga qarab hisoblangan exposure (hujum yuzasi) bahosi: ilovadagi zaifliklarni baholamaydi"
+      - "Servis hujumdan himoyalangani va kodda zaiflik topilmagani kafolatlanadi"
+      - "Servisga qo'yilgan himoyalar CPU'ga 1.3 foiz qo'shimcha yuk berayotgani o'lchandi"
+      - "systemd ishlab turgan servisga sinov hujumi qilib, 9 tadan 1 tasi o'tganini aytdi"
+      - "Unit sozlamalari bo'yicha hujum yuzasi bahosi, kod zaifligini ko'rmaydi"
     answer: 3
     explain: "`security` unit konfiguratsiyasini statik tahlil qiladi: har yoqilmagan himoya uchun og'irlik qo'shadi. U ilova kodidagi zaiflikni ko'rmaydi va 1.3 'xavfsiz' degani emas, faqat servisga kernel tomonidan juda kam imkoniyat berilgani. CPU yoki real hujum testi bilan aloqasi yo'q."
   - q: "Servis `User=nobody` bilan yozilgan, `systemd-analyze` 'Special user nobody configured, this is not safe!' dedi. Nega va nima qilish kerak?"
     options:
-      - "`nobody` ko'p servis bilan umumiy: ular bir-birining fayl va jarayonlariga kira oladi; `DynamicUser=yes` yoki servis uchun alohida foydalanuvchi ishlatish kerak"
-      - "`nobody` root huquqiga ega"
-      - "`nobody` mavjud emas, uni yaratish kerak"
-      - "`nobody` faqat grafik sessiyalar uchun"
+      - "`nobody` ko'p servisga umumiy: `DynamicUser=yes` yoki alohida foydalanuvchi kerak"
+      - "`nobody` aslida root huquqiga ega: uni `User=root` kabi xavfli deb sanash kerak bo'ladi"
+      - "`nobody` tizimda mavjud emas: servisdan oldin uni `useradd` bilan yaratish kerak"
+      - "`nobody` faqat grafik sessiyalar uchun: o'rniga `Group=nogroup` yozish kerak"
     answer: 0
     explain: "UID 65534 ko'p servis ishlatadigan umumiy identifikator; bitta servis buzilsa, boshqa `nobody` servislarning fayllari va jarayonlari ochiladi. `DynamicUser=yes` har unit uchun vaqtinchalik UID ajratadi, doimiy ma'lumot uchun `StateDirectory=` bilan. Root huquqi `nobody` da yo'q, u mavjud va grafik sessiyaga aloqasi yo'q."
 task:

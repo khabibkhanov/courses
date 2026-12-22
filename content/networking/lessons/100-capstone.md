@@ -14,50 +14,50 @@ sources:
 quiz:
 - q: Treker uchta frame'ni bitta `write` bilan yubordi, server esa `data` hodisasida ba'zan bitta frame, ba'zan 2.5 frame oldi va `JSON.parse` xato berdi. Sabab va to'g'ri davo?
   options:
-  - Treker xato yuborgan; trekerni yangilash kerak
-  - 'TCP xabarlar chegarasini saqlamaydi, bayt oqimi beradi: server har ulanish uchun bufer saqlab, uzunlik prefiksi bo''yicha to''liq frame''larni ajratib olishi kerak'
-  - '`data` hodisasi har `write` uchun bir marta chaqiriladi, xato Node''da; `setNoDelay(true)` qilish kerak'
-  - Server `highWaterMark`ni oshirishi kerak, shunda bo'laklar katta bo'ladi
+  - "Treker frame'larni xato kodlagan: har frame'ni alohida `write` bilan yuborsa yetadi"
+  - "TCP bayt oqimi: server bufer yig'ib, uzunlik prefiksi bilan ajratishi kerak"
+  - "Node `data` hodisasida baytlarni xato bo'lyapti: `setNoDelay(true)` tuzatadi"
+  - "Server buferi kichik: `highWaterMark`ni oshirsa, frame'lar butun holda keladi"
   answer: 1
   explain: 'TCP baytlar oqimi: yuboruvchining `write` chegaralari qabul tomonida saqlanmaydi (segmentatsiya, qayta yuborish, kernel buferi). Dekoder to''liq bo''lmagan oxirini saqlab, keyingi bo''lakni kutishi shart. `data` hodisasi `write` bilan mos tushmaydi. `setNoDelay` yuborish tezligiga ta''sir qiladi, framing''ga emas. `highWaterMark` bo''laklar o''lchamini kafolatlamaydi.'
 - q: Server har trekerga 16 KiB lik bo'laklarni yozmoqda va `write()` ning natijasiga qaramaydi. Bir treker o'qishni to'xtatdi. Server xotirasi o'sa boshladi. Qaysi kod tuzatishi to'g'ri?
   options:
-  - '`socket.setTimeout(0)`, chunki timeout xotirani to''ldiradi'
-  - '`socket.setKeepAlive(true)`, chunki o''lik ulanishni yopadi va xotira bo''shaydi'
-  - '`server.maxConnections` ni kamaytirish'
-  - '`write()` `false` qaytarganda shu ulanishga yozishni to''xtatib, `''drain''` hodisasini kutish (yoki ulanishni yopish)'
+  - "`socket.setTimeout(0)` qo'yish: aynan timeout taymerlari xotirani to'ldiradi"
+  - "`socket.setKeepAlive(true)` qo'yish: o'qimayotgan ulanish darhol yopiladi"
+  - "`server.maxConnections` ni kamaytirish: shunda har ulanish navbati cheklanadi"
+  - "`write()` `false` qaytarsa, `'drain'` kelguncha yozmaslik (yoki uni yopish)"
   answer: 3
   explain: '`false` - ma''lumot foydalanuvchi xotirasidagi navbatga tushdi degani; yozishni davom ettirsangiz navbat cheksiz o''sadi. `drain` navbat bo''shaganini bildiradi. Keepalive uzoq vaqtdan keyin ishlaydi (standart idle 2 soat) va o''qimayotgan, lekin tirik ulanishni yopmaydi. `setTimeout(0)` timeout''ni o''chiradi. `maxConnections` ulanishlar sonini cheklaydi, bitta ulanishning navbatini emas.'
 - q: Server `socket.setKeepAlive(true)` chaqiradi (`initialDelay`siz). Trekerlar NAT ortida, NAT bo'sh ulanishni 15 minutdan keyin unutadi. 20 minutdan keyin treker yuborgan nuqtalar yo'qolmoqda. Nega keepalive yordam bermadi va nima qilish kerak?
   options:
-  - '`initialDelay` berilmasa tizim standarti ishlaydi (Linux''da 7200 s): birinchi probe NAT yozuvi o''chgandan keyin ketadi. `initialDelay`ni NAT timeout''idan ancha kichik qo''ying va trekerga ilova heartbeat''ini qo''shing'
-  - Keepalive faqat UDP uchun ishlaydi
-  - '`setTimeout` ni 20 minutga qo''yish kifoya: u probe yuboradi'
-  - '`setNoDelay(true)` keepalive''ni tezlashtiradi'
+  - "`initialDelay`siz probe 7200 s da ketadi: uni kamaytirib, heartbeat qo'shish"
+  - "Keepalive faqat UDP'da ishlaydi: TCP uchun NAT timeout'ini router'da oshirish"
+  - "`setTimeout` probe yubormagan: uni 20 minutga qo'yish kifoya qiladi"
+  - "Nagle probe'larni ushlab qolgan: `setNoDelay(true)` ularni vaqtida chiqaradi"
   answer: 0
   explain: Node hujjatiga ko'ra `initialDelay` 0 bo'lsa standart (tizim) qiymati saqlanadi; Linux'da `tcp_keepalive_time` 7200 s. NAT 15 minutda unutadi, probe esa 2 soatdan keyin. Heartbeat NAT yozuvini ma'lumot paketi bilan yangilaydi. Keepalive TCP uchun. `setTimeout` faqat hodisa yuboradi, probe yubormaydi. `setNoDelay` Nagle'ga tegishli.
 - q: Server tomonda ushlangan trace'da klient 100 baytlik segment yubordi (t=41), keyin ikkinchi 100 baytlik segmentni t=121 da yubordi. Oralig'ida server birinchisiga `ACK` yuborgan. Tarmoq bo'sh, yo'qolish yo'q. Nima sodir bo'lgan va qanday tuzatiladi?
   options:
-  - 'Yo''qolish: ikkinchi segment RTO''dan keyin qayta yuborilgan'
-  - Server qabul oynasini 0 qilgan, klient kutgan
-  - 'Klientda Nagle yoqilgan: birinchi segment tasdiqlanmaguncha kichik ikkinchi segment kutgan, server esa `ACK`ni kechiktirgan (delayed ACK). Klientda `setNoDelay(true)` yoki yozishlarni birlashtirish kerak'
-  - Router paketni navbatda ushlab turgan, bufer kattaligini oshirish kerak
+  - "Ikkinchi segment yo'lda yo'qolgan va RTO tugagach qayta yuborilgan: SACK yoqish"
+  - "Server qabul oynasini 0 qilib, klient kutgan: serverda qabul buferini oshirish"
+  - "Nagle va delayed ACK to'qnashgan: klientda `setNoDelay(true)` yoki birlashtirish"
+  - "Router segmentni navbatda 80 ms ushlab turgan: router buferini kattalashtirish"
   answer: 2
   explain: 'Belgilar: ikkita kichik segment, oralig''ida 80 ms, ikkinchisi `ACK` kelgan zahoti ketgan. Yo''qolishda bir xil `seq` takrorlanardi. Oyna 0 bo''lsa `win 0` ko''rinardi. Navbat kechikishi oldingi paketlarga ham ta''sir qilardi va `ACK`ga bog''liq bo''lmasdi.'
 - q: Trace'da javobning oxirgi segmenti (`seq 13141`) 72 ms da yuborilgan, undan keyin yangi segment yo'q, klientdan takroriy `ACK` kelmagan va 352 ms da o'sha `seq` qayta yuborilgan. Nega fast retransmit ishlamadi?
   options:
-  - Chunki SACK o'chirilgan edi
-  - Chunki klient oynasi to'lgan edi
-  - Chunki server Nagle'ni yoqqan edi
-  - 'Chunki yo''qolgan segmentdan keyin boshqa segment yo''q: qabul qiluvchi takroriy ACK yubora olmadi, shuning uchun faqat RTO taymeri qayta yuborishni boshlaydi'
+  - "SACK o'chirilgan bo'lgan, fast retransmit esa SACK'siz umuman ishlay olmaydi"
+  - "Klientning qabul oynasi to'lgan, shuning uchun server darhol qayta yubora olmagan"
+  - "Serverda Nagle yoqilgan va u qayta yuboriladigan segmentni ushlab turgan"
+  - "Keyin boshqa segment yo'q, takroriy ACK chiqmadi: RTO taymeri kutildi"
   answer: 3
-  explain: Fast retransmit uchta takroriy `ACK` talab qiladi, ular esa yo'qolgan segmentdan keyin kelgan segmentlardan hosil bo'ladi. Oxirgi segment yo'qolsa, RTO kutiladi (tail loss). Oyna 0 bo'lsa `win 0` ko'rinardi. SACK bu holatda ham yordam bermaydi (tasdiqlanadigan keyingi segment yo'q). Nagle kichik segmentlarni kechiktiradi, to'liq o'lchamli segmentni emas.
+  explain: "Fast retransmit uchta takroriy `ACK` talab qiladi, ular esa yo'qolgan segmentdan keyin kelgan segmentlardan hosil bo'ladi. Oxirgi segment yo'qolsa, RTO kutiladi (tail loss; real Linux'da TLP bu kutishni qisqartirishi mumkin, 44-dars). Oyna 0 bo'lsa `win 0` ko'rinardi. SACK bu holatda ham yordam bermaydi (tasdiqlanadigan keyingi segment yo'q). Nagle kichik segmentlarni kechiktiradi, to'liq o'lchamli segmentni emas."
 - q: Server `socket.setTimeout(30000)` ni o'rnatdi va `'timeout'` hodisasiga `console.log` yozdi. Log to'lib ketdi, lekin fayl deskriptorlari soni kamaymayapti. Nega?
   options:
-  - '`setTimeout` faqat `''timeout''` hodisasini yuboradi, ulanishni uzmaydi: handler ichida `socket.destroy()` yoki `end()` chaqirish kerak'
-  - '`setTimeout` faqat chiquvchi ulanishlar uchun ishlaydi'
-  - Fayl deskriptorlari faqat `server.close()` bilan bo'shaydi
-  - 'Hodisa nom noto''g''ri: `''idle''` bo''lishi kerak'
+  - "`'timeout'` hodisasi ulanishni o'zi uzmaydi: `socket.destroy()` chaqirish kerak"
+  - "`setTimeout` chiquvchi socket'larda ishlaydi, kiruvchilarida esa ishlamaydi"
+  - "Deskriptorlar `server.close()` chaqirilgandagina bo'shaydi, undan oldin emas"
+  - "Hodisa nomi noto'g'ri: uzish uchun `'idle'` hodisasini tinglash kerak edi"
   answer: 0
   explain: Node hujjatiga ko'ra idle timeout socket'da faqat `'timeout'` hodisasini chiqaradi, ulanish uzilmaydi; uzishni foydalanuvchi qiladi. Server ulanishlarini bu bilan chiqaradi va deskriptorlarni `destroy()` bo'shatadi. `server.close()` yangi ulanishlarni to'xtatadi, mavjudlarini yopmaydi. Hodisa nomi `'timeout'`.
 task:

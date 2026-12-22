@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Executor modeli haqida qaysi gap to'g'ri?"
     options:
-      - "Har tugun o'z kirishini to'liq o'qiydi va natijani bir vaqtda ota tugunga beradi"
-      - "Planner qatorlarni oldindan hisoblab, executor faqat ularni klientga yuboradi"
-      - "Har tugun uchun alohida jarayon ishga tushadi va qatorlar ular o'rtasida oqadi"
-      - "Executor reja daraxtining ildizini chaqiradi, har tugun chaqirilganda keyingi qatorni yoki NULL qaytaradi va kerak bo'lsa bolalarini chaqiradi"
+      - "Har bir tugun o'z kirishini to'liq o'qib bo'lgach, natijani ota tugunga bir yo'la beradi"
+      - "Planner natija qatorlarini oldindan hisoblaydi, executor esa ularni klientga yuboradi xolos"
+      - "Har bir reja tuguni uchun alohida jarayon ochilib, qatorlar shu jarayonlar orasida oqib o'tadi"
+      - "Har tugun chaqirilganda keyingi qatorni yoki NULL qaytaradi, kerak bo'lsa bolasini chaqiradi"
     answer: 3
     explain: "executor README: reja daraxti demand-pull konveyer, har tugun chaqirilganda keyingi chiqish qatorini yoki qator qolmasa NULL qaytaradi, skan bo'lmagan tugun esa kirish qatorlarini olish uchun bolalarini chaqiradi. Bu Volcano (iterator) modeli; parallel bajarishdagina alohida jarayonlar ishtirok etadi (60-darsda)."
   - q: "SELECT * FROM events WHERE kind = 'k3' LIMIT 5 so'rovida EXPLAIN ANALYZE da Seq Scan actual rows=5 va Rows Removed by Filter: 26 ko'rsatdi, jadvalda 30 000 qator bor. Bu nimani isbotlaydi?"
     options:
-      - "Statistika noto'g'ri"
-      - "Seq Scan faqat zarur qatorlarni oldi: Limit beshta qatorni olgach ota tugunni to'xtatdi, jadvalning qolgani o'qilmadi (demand-pull)"
-      - "Filtr indeks bo'yicha ishladi"
-      - "Rows Removed by Filter doim 26 chiqadi"
+      - "Statistika noto'g'ri: planner 30 000 o'rniga 31 ta qator bor deb hisoblagan"
+      - "Limit beshta qatorni olgach skanni to'xtatdi, jadvalning qolgan qismi o'qilmadi"
+      - "Filtr aslida indeks bo'yicha ishladi, EXPLAIN esa uni Seq Scan deb ko'rsatdi"
+      - "Jadval to'liq o'qildi, Rows Removed by Filter esa oxirgi sahifani sanaydi"
     answer: 1
     explain: "Limit beshinchi qatorni olgach bolasini boshqa chaqirmaydi, shuning uchun skan to'xtaydi: 5 mos qatorga 26 mos kelmagan qator o'qilgan, qolgan 30 000 dan ko'pi tegilmagan. Bu demand-pull modelning to'g'ridan-to'g'ri natijasi."
   - q: "SELECT * FROM events ORDER BY user_id LIMIT 5 so'rovida user_id bo'yicha indeks yo'q. EXPLAIN ANALYZE da Limit ostida Sort bor, Sort ostidagi Seq Scan esa actual rows=30000. Nega Limit erta to'xtatolmadi?"
     options:
-      - "Sort pipeline'ni uzadigan (blocking) tugun: birinchi qatorni qaytarishdan oldin hamma kirishni o'qishi kerak, shuning uchun LIMIT faqat Sort'dan keyin ishlaydi"
-      - "Limit faqat Seq Scan bilan ishlaydi"
-      - "Planner Limit'ni e'tiborsiz qoldirdi"
-      - "work_mem yetmadi"
+      - "Sort blocking tugun: birinchi qatorni berishdan oldin butun kirishni o'qiydi"
+      - "Limit erta to'xtatishni bevosita Seq Scan ustida turgandagina bajaradi"
+      - "Planner LIMIT'ni Sort'dan keyinga surib qo'ygan, ANALYZE qilinsa to'xtaydi"
+      - "work_mem yetmadi: sort xotiraga sig'sa, Seq Scan besh qatordan keyin to'xtardi"
     answer: 0
     explain: "Eng kichik user_id qaysi qatorda ekanini hamma qatorni ko'rmasdan bilib bo'lmaydi. Sort (top-N heapsort bilan bo'lsa ham) birinchi chiqish qatorini berishdan oldin butun kirishni o'qiydi. Indeks tartiblangan o'qishni beradi va Limit konveyerni erta to'xtatadi."
   - q: "Reja daraxti (Plan) va PlanState daraxti nega ikkita?"
     options:
-      - "Biri SELECT uchun, ikkinchisi UPDATE uchun"
-      - "PlanState faqat parallel so'rovlar uchun yaratiladi"
-      - "Reja daraxti faqat o'qiladi (plan caching va qayta ishlatish uchun qulay), bajarish paytida o'zgaruvchan hamma ma'lumot PlanState daraxtida saqlanadi"
-      - "Planner ikki variantni solishtirish uchun ikkita daraxt quradi"
+      - "Biri SELECT so'rovlari uchun, ikkinchisi ma'lumot yozadigan so'rovlar uchun quriladi"
+      - "PlanState daraxti parallel so'rovlarda worker'larga holat uzatish uchungina yaratiladi"
+      - "Reja daraxti faqat o'qiladi va qayta ishlatiladi, o'zgaruvchan holat PlanState'da turadi"
+      - "Planner ikkita nomzod rejani alohida daraxt qilib quradi va ijroda arzonini tanlaydi"
     answer: 2
     explain: "executor README: ijro boshlanishida reja daraxtiga parallel PlanState daraxti quriladi; reja daraxti executor uchun to'liq read-only, ijro davomida o'zgaradigan hamma ma'lumot state daraxtida. Read-only reja daraxti plan cache uchun hayotni ancha osonlashtiradi (62-darsda)."
   - q: "jit = on, so'rov narxi 40 000, jit_above_cost = 100000. EXPLAIN ANALYZE da JIT bo'limi chiqadimi?"
     options:
-      - "Chiqmaydi: JIT qarori reja narxi bo'yicha plan paytida qabul qilinadi va narx jit_above_cost dan past"
-      - "Chiqadi: jit = on bo'lsa hamma so'rov kompilyatsiya qilinadi"
-      - "Chiqadi, lekin faqat Inlining bilan"
-      - "Qaror ijro paytida real vaqtga qarab qabul qilinadi"
+      - "Chiqmaydi: JIT qarori plan paytida olinadi, narx esa jit_above_cost dan ancha past"
+      - "Chiqadi: jit = on bo'lsa narxidan qat'i nazar har bir so'rov kompilyatsiya qilinadi"
+      - "Chiqadi, lekin jit_above_cost dan past narxda faqat inlining qismi ko'rsatiladi"
+      - "Ijro vaqtiga bog'liq: so'rov uzoq ishlasa, JIT ijro o'rtasida o'zi yoqiladi"
     answer: 0
     explain: "pg-jit: qaror reja umumiy narxining jit_above_cost bilan solishtirilishi orqali plan paytida qabul qilinadi; narx past bo'lsa JIT ishlamaydi. Narx jit_inline_above_cost dan yuqori bo'lsa inlining, jit_optimize_above_cost dan yuqori bo'lsa qimmat optimizatsiya qo'shiladi."
   - q: "PostgreSQL 19 da yangi o'rnatilgan serverda katta analitik so'rov JIT ishlatmayapti, EXPLAIN ANALYZE da JIT bo'limi yo'q. Birinchi tekshiriladigan narsa?"
     options:
-      - "work_mem yetarli emas"
-      - "jit sozlamasi (PostgreSQL 19 da default off), pg_jit_available() (server --with-llvm bilan qurilganmi) va jit_above_cost"
-      - "max_parallel_workers"
-      - "ANALYZE ishlatilmagan"
+      - "work_mem yetarlimi: xotira kichik bo'lsa LLVM kompilyatsiyasi jimgina bekor bo'ladi"
+      - "jit yoqilganmi (19 da default off), pg_jit_available() va jit_above_cost qiymati"
+      - "max_parallel_workers: JIT kompilyatsiyasi alohida worker jarayonida bajariladi"
+      - "ANALYZE ishlatilganmi: statistikasiz jadvalda JIT o'chib qoladi"
     answer: 1
     explain: "PostgreSQL 19 da jit default'da o'chirilgan (release notes: jit default off). Undan tashqari JIT faqat LLVM bilan qurilgan serverda mavjud, ya'ni pg_jit_available() true bo'lishi kerak, va reja narxi jit_above_cost dan yuqori bo'lishi kerak."
 task:

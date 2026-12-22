@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "`X=1` yozdingiz (export'siz), keyin `bash script.sh` ni ishga tushirdingiz va u `echo \"[$X]\"` chop etdi. Natija?"
     options:
-      - "`[1]`: bola jarayon ota shell'ning hamma o'zgaruvchisini ko'radi"
-      - "Xato: `X` aniqlanmagan"
-      - "`[]`: `X` oddiy shell o'zgaruvchisi, `execve` ga faqat export qilingan o'zgaruvchilar (envp) beriladi. `export X` dan keyin bola `[1]` ni ko'radi"
-      - "`[X]`"
+      - "`[1]`: bola bash ota shell'ning hamma o'zgaruvchisini meros qilib oladi"
+      - "Xato: `X` bola shell'da e'lon qilinmagan, bash skriptni shu yerda to'xtatadi"
+      - "`[]`: export qilinmagan o'zgaruvchi bola jarayonga berilmaydi"
+      - "`[$X]`: bola shell qo'shtirnoq ichidagi begona o'zgaruvchini kengaytirmaydi"
     answer: 2
     explain: "Real bash: export'dan oldin `bola ko'radi: X=[]`, `export X` dan keyin `X=[1]`. Bola envp'ning nusxasini oladi, shuning uchun u `X=2` qilsa ham ota shell'da `X=1` qoladi."
   - q: "Nega skriptdagi `export PATH=/opt/tools:$PATH` yoki `cd` buyrug'i uni chaqirgan shell'ning PATH va joriy katalogini o'zgartirmaydi?"
     options:
-      - "Skript bola jarayonda ishlaydi: u ota environment'ning nusxasini oladi va o'zining o'zgarishlari faqat shu nusxada qoladi. Ota shell'da kerak bo'lsa skriptni `source` (`. skript`) bilan joriy shell'da bajaring"
-      - "Skriptlar PATH'ga yoza olmaydi"
-      - "`export` faqat interaktiv shell'da ishlaydi"
-      - "O'zgarish keyingi login'da kuchga kiradi"
+      - "Skript bola jarayonda ishlaydi: o'zgarishlar uning nusxasida qoladi"
+      - "Shell xavfsizlik uchun skriptdagi `PATH` va `cd` ni bajarmay, e'tiborsiz qoldiradi"
+      - "`export` va `cd` faqat interaktiv shell'da ta'sir qiladi, skriptda esa o'chirilgan"
+      - "O'zgarish ota shell'ga yoziladi, lekin faqat keyingi login'dan keyin kuchga kiradi"
     answer: 0
     explain: "fork environ'ning nusxasini beradi (environ(7)), execve uni yangi dasturga uzatadi. Bola ota jarayon xotirasini o'zgartira olmaydi. `source` esa skriptni yangi jarayonsiz joriy shell'da bajaradi."
   - q: "`PATH=/d1:/d2:/usr/bin hello` buyrug'ida `/d1/hello` ijro huquqisiz fayl, `/d2/hello` ijro etiladigan fayl. Nima ishga tushadi?"
     options:
-      - "`/d1/hello`: `Permission denied`, kod 126"
-      - "Ikkalasi ham"
-      - "`command not found`"
-      - "`/d2/hello`: ijro etib bo'lmaydigan yozuvlar o'tkazib yuboriladi. Faqat ijro etiladigan nomzod umuman bo'lmasa bash birinchi topilgan nomzodni ishlatib ko'radi va `Permission denied` (126) beradi"
+      - "`/d1/hello`: birinchi topilgan nom olinadi, `Permission denied`, kod 126"
+      - "`/d1/hello` skript sifatida `sh` bilan, keyin `/d2/hello` ham ishga tushadi"
+      - "`command not found`, kod 127: bash birinchi yaroqsiz faylda qidiruvni to'xtatadi"
+      - "`/d2/hello`: ijro etib bo'lmaydigan `/d1/hello` qidiruvda o'tkazib yuboriladi"
     answer: 3
     explain: "Real bash: `/d1:/d2:/usr/bin` bilan `d2 hello` chop etildi. `/d1:/usr/bin` bilan (ijro etiladigan nomzod yo'q) esa `Permission denied` va kod 126 bo'ldi. Shu sababli 127 (topilmadi) bilan 126 (topildi, ishga tushmadi) ni ajrating."
   - q: "Ubuntu'dagi grafik terminal oynasi odatda `bash` ni login qilmasdan interaktiv ochadi. U qaysi faylni o'qiydi?"
     options:
-      - "`~/.bash_profile`"
-      - "`/etc/bash.bashrc` va `~/.bashrc`: interaktiv, lekin login bo'lmagan shell shularni o'qiydi (`~/.bash_profile` esa o'qilmaydi)"
-      - "Hech narsa"
-      - "`~/.profile`"
+      - "`~/.bash_profile`: har qanday interaktiv bash ishga tushishda avval shuni o'qiydi"
+      - "`/etc/bash.bashrc` va `~/.bashrc`: interaktiv, login bo'lmagan shell fayllari"
+      - "Hech qaysi faylni: login bo'lmagan shell faqat ota jarayonning envp'sini oladi"
+      - "`/etc/profile` va `~/.profile`: grafik terminal oynasi ularni har ochilishda o'qiydi"
     answer: 1
     explain: "Real tajriba: `bash -i -c true` faqat `.bashrc` markerini chop etdi, `bash -l -c true` esa faqat `.bash_profile` markerini. Ubuntu'da `/etc/bash.bashrc` ham o'qiladi (strace'da ko'rindi). Shell login ekanini `shopt login_shell` ko'rsatadi."
   - q: "`~/.profile` ga `PATH` qo'shdingiz, lekin SSH orqali kirgan login shell'da yangi PATH yo'q. `~/.bash_profile` ham mavjud. Sabab?"
     options:
-      - "Login shell `~/.profile` ni o'qimaydi"
-      - "PATH `/etc/environment` bilan almashtirib yuboriladi"
-      - "SSH environment'ni tozalaydi"
-      - "bash login shell'da `~/.bash_profile`, `~/.bash_login`, `~/.profile` dan faqat BIRINCHI mavjudini o'qiydi. `.bash_profile` bor bo'lsa `.profile` o'qilmaydi (agar `.bash_profile` uni o'zi chaqirmasa)"
+      - "Login bash `~/.profile` ni umuman o'qimaydi: u faqat `sh` uchun mo'ljallangan"
+      - "`/etc/environment` `~/.profile` dan keyin o'qilib, `PATH` ni qayta yozib yuboradi"
+      - "SSH serveri login shell ochishdan oldin profil fayllaridagi `PATH` ni tozalaydi"
+      - "bash `.bash_profile`, `.bash_login`, `.profile` fayllaridan faqat birinchi borini o'qiydi"
     answer: 3
     explain: "Real tajriba: `.bash_profile` o'chirilganda `.bash_login`, ikkalasi ham bo'lmaganda `.profile` o'qildi. Ubuntu'ning /etc/skel/.profile sharhida ham aynan shu yozilgan. Yechim: `.bash_profile` ichida `. ~/.profile` va `. ~/.bashrc` ni chaqiring."
   - q: "`PATH=:/usr/bin` (boshida bo'sh yozuv) xavfli deyiladi. Nega?"
     options:
-      - "Bo'sh yozuv joriy katalogni bildiradi: o'sha katalogga qo'yilgan `ls` kabi nomli fayl tizim buyrug'idan oldin ishga tushadi. Real bash'da `PATH=:/usr/bin hello` joriy katalogdagi `hello` ni ishlatdi"
-      - "Bo'sh yozuv PATH'ni bekor qiladi"
-      - "Bo'sh yozuv `/` ni bildiradi"
-      - "Bash bo'sh yozuvni rad etadi"
+      - "Bo'sh yozuv joriy katalog demak: u yerdagi soxta `ls` tizimnikidan oldin ishlaydi"
+      - "Bo'sh yozuv qidiruvni to'xtatadi: tizim buyruqlari umuman topilmay qoladi"
+      - "Bo'sh yozuv `/` katalogini bildiradi: ildizdagi fayllar buyruq bo'lib qoladi"
+      - "Bo'sh yozuv `$HOME` ni bildiradi: uy katalogidagi fayllar root huquqi bilan ishlaydi"
     answer: 0
     explain: "environ(7) bo'sh prefiksni joriy katalog deb belgilaydi (eskirgan qoida). Real chiqish: `PATH=:/usr/bin hello` `cwd hello` chop etdi. Odatiy xato: `PATH=$PATH:$NEWDIR` da `PATH` bo'sh bo'lsa ham shunday yozuv hosil bo'ladi."
   - q: "`env -i bash -c 'env | sort'` (stdin `/dev/null`) nima chop etadi?"
     options:
-      - "Hech narsa: `env -i` hamma o'zgaruvchini o'chirdi"
-      - "`PWD`, `SHLVL` va `_`: bash'ning o'zi ularni o'rnatadi, shuning uchun envp bo'sh bo'lmaydi"
-      - "To'liq environment"
-      - "Xato"
+      - "Hech narsa: `env -i` bergan bo'sh environment'ga bash ham hech narsa qo'shmaydi"
+      - "`PWD`, `SHLVL` va `_`: bu o'zgaruvchilarni bash'ning o'zi ishga tushganda o'rnatadi"
+      - "Ota shell'ning to'liq environment'i: `-i` faqat interaktiv rejimni yoqadi, o'chirmaydi"
+      - "`env: -i: command not found` xatosi: bo'sh envp bilan `bash` dasturi topilmaydi"
     answer: 1
     explain: "Real chiqish: `PWD=/tmp/l14`, `SHLVL=1`, `_=/usr/bin/env`. strace'da ham bash'ning o'zi `1 var` bilan ishga tushdi, uning bolalari esa `4 vars` bilan: bash `PWD`, `SHLVL`, `_` ni qo'shgan."
 task:

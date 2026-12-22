@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "k3s klasterida `kubectl apply` bilan `stringData.password: s3cr3t-l115` bo'lgan Secret yaratildi. Kine (SQLite) bazasidagi `/registry/secrets/l115/db` yozuvi baytlarida nima topiladi?"
     options:
-      - "Faqat base64 satr `czNjcjN0LWwxMTU=`, chunki API shunday qaytaradi"
-      - "Oddiy matn `s3cr3t-l115`, chunki encryption at rest yoqilmagan; u hatto `last-applied-configuration` annotatsiyasida ham ikkinchi marta bor"
-      - "Hech narsa topilmaydi: kubelet qiymatni faqat tmpfs'da saqlaydi"
-      - "AES-CBC bilan shifrlangan bayt'lar, chunki Secret maxsus tur"
+      - "Faqat base64 satr `czNjcjN0LWwxMTU=`, chunki API obyektni shunday saqlaydi"
+      - "Oddiy matn `s3cr3t-l115`, chunki encryption at rest yoqilmagan"
+      - "Hech narsa: qiymat bazaga yozilmaydi, kubelet uni faqat tmpfs'da tutadi"
+      - "AES-CBC bilan shifrlangan baytlar, chunki Secret turi default shifrlanadi"
     answer: 1
     explain: "Default `identity` provayder qiymatni shifrlamaydi. base64 faqat API'dagi JSON/YAML ko'rinishi, saqlashda esa xom bayt'lar yoziladi. `kubectl apply` qiymatni annotatsiyaga ham ko'chiradi, shuning uchun `stringData`ni `apply` bilan emas, tashqi menejer yoki `create secret` orqali bering. tmpfs faqat pod'ga yetkazish usuli."
   - q: "Monitoring ServiceAccount'iga namespace'dagi Secret'lar uchun faqat `list` ruxsati berildi, `get` yo'q. Xavfsizlik nuqtai nazaridan bu nimani anglatadi?"
     options:
-      - "Hech narsa: `list` faqat nomlarni qaytaradi, qiymatlarni emas"
-      - "U Secret'larni o'qiy olmaydi, chunki o'qish `get` bilan bog'liq"
-      - "`list` javobi barcha Secret obyektlarini to'liq qaytaradi, ya'ni `data` ham: amalda bu o'qish ruxsati"
-      - "`list` faqat `kubectl get secrets -A` uchun ishlaydi, API orqali emas"
+      - "Zarari yo'q: `list` javobi faqat Secret nomlari va metadata'sini qaytaradi"
+      - "Qiymatlarni o'qiy olmaydi, chunki `data` maydoni `get` ruxsatisiz bo'shatiladi"
+      - "Bu amalda o'qish ruxsati: `list` javobida `data` maydoni ham to'liq qaytadi"
+      - "`list` faqat `kubectl` jadvalini beradi, API orqali qiymat so'rab bo'lmaydi"
     answer: 2
     explain: "Kubernetes hujjati `list` va `watch` Secret mazmunini ochishini alohida ogohlantiradi. RBAC verb'larni alohida tekshiradi (laboratoriyada `get` rad etiladi), lekin `list` javobining o'zida qiymatlar bor. Qiymatni cheklash uchun `resourceNames` bilan `get` bering."
   - q: "`ExternalSecret`da `refreshInterval: 1h`. Vault'da parol 10:05 da almashtirildi, oxirgi sinxronlash 10:00 da bo'lgan edi. Ilova pod'i parolni env orqali oladi. Nima bo'ladi?"
     options:
-      - "Pod 10:05 da yangi parolni ko'radi, chunki ESO Vault'ni kuzatib turadi"
-      - "Secret 11:00 da yangilanadi va env ham avtomatik yangilanadi"
-      - "Parol hech qachon yangilanmaydi, chunki `refreshInterval` faqat yaratishda ishlaydi"
-      - "Secret 11:00 da yangilanadi (interval bo'yicha), env o'zgarmaydi: yangi qiymat uchun pod qayta ishga tushishi kerak"
+      - "ESO Vault'ni kuzatib turadi: pod 10:05 ning o'zida yangi parolni ko'radi"
+      - "Secret 11:00 da yangilanadi va pod'dagi env ham avtomatik yangilanadi"
+      - "Secret yangilanmaydi: `refreshInterval` faqat birinchi yaratishga ta'sir qiladi"
+      - "Secret 11:00 da yangilanadi, env esa pod restart'igacha eski qoladi"
     answer: 3
     explain: "ESO davriy ravishda (`refreshPolicy: Periodic`) qiymatni solishtiradi, shuning uchun eskirgan oyna interval bilan chegaralanadi. Env jarayon boshlanganda bir marta o'qiladi, volume esa kubelet sinxronlashidan keyin yangilanadi (laboratoriyada 1 daqiqa chamasi). Tezroq yangilash uchun qisqa interval va volume, yoki qayta ishga tushirish kerak."
   - q: "Jamoa SOPS bilan `secret.enc.yaml`ni Git'ga qo'ymoqchi. Fayldagi `metadata.name` ochiq turishi xavflimi va nega `encrypted_regex: ^(data|stringData)$` ishlatiladi?"
     options:
-      - "Xavfli: SOPS har qanday kalitni shifrlashi shart, aks holda MAC buziladi"
-      - "Xavfli emas, lekin regex'siz SOPS umuman ishlamaydi"
-      - "Xavfsiz, `metadata` ni shifrlash shart emas; regex faqat maxfiy qiymatlarni shifrlab, fayl tuzilishi va diff'lar o'qiladigan qoladi"
-      - "Xavfsiz, chunki SOPS kalit nomlarini faqat klasterga yuklaganda ochadi"
+      - "Xavfli: SOPS hamma maydonni shifrlamasa, MAC tekshiruvi decrypt'ni to'xtatadi"
+      - "`metadata` ochiq qolishi xavfli, lekin regex'siz SOPS YAML'ni ocha olmaydi"
+      - "Xavfli emas: regex qiymatlarni shifrlab, tuzilishni o'qiladigan qoldiradi"
+      - "Xavfli emas: regex `metadata` ni ham shifrlaydi va uni klasterda ochadi"
     answer: 2
     explain: "SOPS default'da hamma qiymatni shifrlaydi, kalitlarni ochiq qoldiradi; `encrypted_regex` bilan faqat tanlangan bo'limlar shifrlanadi, shunda `kubectl` manifest tuzilishi va code review o'qiladi. MAC esa butun fayl butunligini tekshiradi (laboratoriyada namespace o'zgartirilsa decrypt xato beradi), regex'ga bog'liq emas."
   - q: "Sealed Secrets'da `kubeseal` bilan `prod` namespace uchun yopilgan `SealedSecret` YAML'i `dev` namespace'ga ko'chirildi. Default scope'da nima bo'ladi?"
     options:
-      - "Controller ochmaydi (decryption error): strict scope'da name va namespace shifrlangan ma'lumotning bir qismi"
-      - "Controller uni `dev`da ochadi, chunki sertifikat butun klaster uchun bitta"
-      - "Controller uni ochadi, lekin `prod` kalitini o'chiradi"
-      - "Kubernetes API uni `SealedSecret` sifatida rad etadi"
+      - "Controller ochmaydi: name va namespace shifrlangan ma'lumotning ichiga bog'langan"
+      - "Controller `dev` da ochadi, chunki sertifikat va kalit butun klasterga bitta"
+      - "Controller `dev` da ochadi, lekin `prod` dagi asl Secret'ni o'chirib yuboradi"
+      - "API server ko'chirilgan `SealedSecret` ni `kubectl apply` paytida rad etadi"
     answer: 0
     explain: "Sealed Secrets hujjati: `strict` (default) scope'da secret aynan shu name va namespace bilan yopilgan bo'lishi kerak, bu atributlar shifrlangan ma'lumot ichiga kiradi. Boshqa namespace'ga ko'chirib, o'sha Secret'ni o'qib bo'lmaydi. `cluster-wide` esa ataylab bu cheklovni olib tashlaydi."
   - q: "Vault database secrets engine'dan `database/creds/my-role` bilan olingan PostgreSQL login `lease_duration 1h`. Nima uchun bu statik parol'dan xavfsizroq?"
     options:
-      - "Chunki parol Vault'da AES bilan shifrlangan"
-      - "Chunki Vault parolni Git'da saqlaydi"
-      - "Chunki parol pod'ga env orqali emas, ssh orqali beriladi"
-      - "Chunki har so'rovga alohida login yaratiladi, u lease tugaganda yoki bekor qilinganda bazadan o'chadi: sizib chiqqan parol oynasi qisqa va kimga tegishliligi ma'lum"
+      - "Parol Vault'da AES bilan shifrlangani uchun bazadan sizib chiqa olmaydi"
+      - "Parol Git'da versiyalanadi va har o'zgarishi commit tarixida ko'rinib turadi"
+      - "Parol pod'ga env orqali emas, fayl orqali berilgani uchun o'g'irlab bo'lmaydi"
+      - "Har mijozga alohida, qisqa muddatli va istalgan payt bekor qilinadigan login beriladi"
     answer: 3
     explain: "Dynamic secret mantig'i: qisqa muddatli, har mijozga alohida credential. Sizib chiqishi bo'lsa lease tugashi yoki revoke bilan yaroqsiz bo'ladi va audit'da kim olgani ko'rinadi. Shifrlash yoki yetkazish usuli bu xususiyatni bermaydi."
   - q: "Klasterda encryption at rest `aescbc` bilan yoqildi (kalit `EncryptionConfiguration` faylida, API server hostida). Qaysi hujum endi to'xtatiladi va qaysi biri yo'q?"
     options:
-      - "Etcd zaxira nusxasi o'g'irlansa o'qib bo'lmaydi; lekin control plane hostiga kirgan odam kalit faylini o'qiy oladi"
-      - "Hech qaysi: aescbc faqat nom, baribir identity"
-      - "Control plane hostiga kirgan odam ham o'qiy olmaydi, chunki kalit xotirada"
-      - "Etcd o'g'irlanishi va host buzilishi ikkalasi ham to'xtatiladi"
+      - "Etcd zaxirasi o'g'irlansa himoya qiladi, control plane hosti buzilsa esa yo'q"
+      - "Hech qaysi hujumni: `aescbc` yozuvi bo'lsa ham `identity` ishlayveradi"
+      - "Host buzilishidan himoya qiladi, etcd zaxirasi o'g'irlansa yo'q"
+      - "Ikkalasidan ham himoya qiladi, chunki kalit faqat xotirada turadi"
     answer: 0
     explain: "Hujjat: lokal kalit etcd buzilishidan himoya qiladi, lekin host buzilishidan emas, chunki kalit hostdagi faylda. KMS provayderi (envelope encryption, KEK klaster tashqarisida) buni yaxshilaydi: hujumchi etcd'ni ham, KMS'ni ham egallashi kerak."
 task:

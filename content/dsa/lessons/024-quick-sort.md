@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Oxirgi element pivot bo'lgan quick sort allaqachon saralangan 1000 elementli massivni saralaydi. Birinchi partition'da pivot qayerga tushadi va jami taqqoslashlar soni qancha bo'ladi?"
     options:
-      - "O'rtaga tushadi, jami 10 000 atrofida taqqoslash"
-      - "Oxirgi o'ringa (hamma element undan kichik), qolgan 999 elementlik masala qoladi: jami n(n-1)/2 = 499 500 ta taqqoslash"
-      - "Birinchi o'ringa, jami 1000 ta taqqoslash"
-      - "Massiv saralangani uchun partition hech narsa qilmaydi, jami 1000 ta taqqoslash"
+      - "O'rtaga tushadi, jami taqqoslashlar 10 000 atrofida bo'ladi"
+      - "Oxirgi o'ringa tushadi, jami n(n-1)/2 = 499 500 ta taqqoslash"
+      - "Birinchi o'ringa tushadi, jami 1000 ta atrofida taqqoslash"
+      - "Joyida qoladi va rekursiya tugaydi, jami 999 ta taqqoslash"
     answer: 1
-    explain: "Pivot maksimum, shuning uchun partition uni oxirgi o'ringa qoldiradi, bir tomoni bo'sh, ikkinchi tomoni n - 1 element. T(n) = T(n - 1) + (n - 1) dan T(n) = n(n - 1)/2 = 499 500. Saralangan kirish bu sxema uchun eng yomon holat (quick sort uchun nomaqbul kirish). Birinchi variant pivot o'rtada bo'lganda to'g'ri, bu esa tasodifiy yoki o'rta pivotga xos."
+    explain: "Pivot maksimum, shuning uchun hamma element undan kichik va partition uni oxirgi o'ringa qoldiradi, bir tomoni bo'sh, ikkinchi tomoni n - 1 element. T(n) = T(n - 1) + (n - 1) dan T(n) = n(n - 1)/2 = 499 500. Saralangan kirish bu sxema uchun eng yomon holat. Pivot o'rtaga tushishi tasodifiy yoki o'rta pivotga xos. Partition'dan keyin algoritm to'xtamaydi: u massiv saralanganini bilmaydi."
   - q: "Lomuto partition (`a[j] < pivot` sharti bilan, pivot = oxirgi) 1000 ta bir xil qiymatli massivga qo'llanadi. Nima bo'ladi?"
     options:
-      - "Har partition'da hamma element pivotga teng, shart `<` rost bo'lmaydi: pivot oxirida qoladi va masala n - 1 ga kamayadi. Jami Theta(n^2)"
-      - "Massiv to'liq ikkiga bo'linadi, Theta(n log n)"
-      - "Algoritm cheksiz rekursiyaga tushadi"
-      - "Bitta partition'dan keyin tugaydi, Theta(n)"
+      - "Pivot oxirida qoladi, masala n - 1 ga kamayadi: Theta(n^2)"
+      - "Massiv har safar teng ikkiga bo'linib boradi: Theta(n log n)"
+      - "Pivot joyidan qimirlamay, cheksiz rekursiya boshlanib ketadi"
+      - "Bitta partition hammasini joylab, ishni tugatadi: Theta(n)"
     answer: 0
     explain: "Teng elementlar `a[j] < pivot` sharti bo'yicha 'kichik' emas, shuning uchun hammasi o'ng tomonga o'tadi va pivot ro'yxat oxirida qoladi: bo'linish n - 1 va 0. Bu aynan saralangan kirish holati, faqat sababi boshqa. Cheksiz rekursiya yo'q: har chaqiruvda pivot joyiga o'tadi va masala kamida 1 ga kamayadi. 3-way partition bunday kirishni bir o'tishda tugatadi (n ta taqqoslash)."
   - q: "Tasodifiy pivotli quick sort'da saralangan massivning i-chi va (i + 1)-chi eng kichik elementlari bir-biri bilan solishtirilish ehtimoli qancha?"
     options:
-      - "1/2"
-      - "2/n"
-      - "1/n"
-      - "1: ular orasida boshqa element yo'q, shuning uchun bittasi pivot bo'lmaguncha ajralmaydi va pivot bo'lganda ikkinchisi bilan solishtiriladi"
+      - "1/2: ikki element yo solishtiriladi, yo solishtirilmaydi"
+      - "2/n: n ta elementdan shu ikkitasi pivot bo'lishi kerak"
+      - "1/n: ulardan biri birinchi pivot bo'lish ehtimoli shu"
+      - "1: ularni ajratadigan oraliq qiymatli element yo'q"
     answer: 3
     explain: "Umumiy formula: z_i va z_j ularning orasidagi (z_i ... z_j) qiymatlardan birinchi tanlangan pivot ulardan biri bo'lsagina solishtiriladi: ehtimol 2/(j - i + 1). j = i + 1 da bu 2/2 = 1. Chunki ularni ajratadigan boshqa element yo'q. Eng uzoq juftlik (z_1 va z_n) uchun 2/n. Jami taqqoslashlarning kutilgani shu ehtimollar yig'indisi: 2n ln n atrofida."
   - q: "Quick sort rekursiyasining eng yomon holatdagi stek chuqurligi O(n) bo'lishi mumkin. Uni kafolatli O(log n) ga tushirishning standart usuli qaysi?"
     options:
-      - "Pivotni har doim median qilib tanlash (bu har holatda o'zi O(n) qimmat)"
-      - "Kichikroq qismni rekursiv saralab, kattasini sikl bilan (tail call) davom ettirish: har rekursiv chaqiruv hajmni kamida ikki baravar kamaytiradi"
-      - "Rekursiyani butunlay olib tashlab, massivni oldin saralab olish"
-      - "Faqat tasodifiy pivot: u chuqurlikni O(log n) ga kafolatlaydi"
+      - "Pivotni har safar to'liq saralash orqali aniq median qilib tanlash"
+      - "Kichik qismga rekursiya, kattasini esa sikl bilan davom ettirish"
+      - "Rekursiyani butunlay olib tashlash uchun massivni oldindan saralab olish"
+      - "Tasodifiy pivot tanlash: u chuqurlikni O(log n) bo'lishini kafolatlaydi"
     answer: 1
-    explain: "Rekursiv chaqiruv faqat kichik qismga qilinsa, uning hajmi <= n/2, demak chuqurlik <= log2 n, kattasi esa siklda qayta ishlanadi va stek ishlatmaydi. Tasodifiy pivot chuqurlikni faqat kutilgan ma'noda O(log n) qiladi, kafolat bermaydi. Median pivot ishlaydi, lekin uni topish alohida qimmat ish (27-dars). To'rtinchi variant mantiqsiz: saralash masalaning o'zi."
+    explain: "Rekursiv chaqiruv faqat kichik qismga qilinsa, uning hajmi <= n/2, demak chuqurlik <= log2 n, kattasi esa siklda qayta ishlanadi (tail call) va stek ishlatmaydi. Tasodifiy pivot chuqurlikni faqat kutilgan ma'noda O(log n) qiladi, kafolat bermaydi. Medianni har safar to'liq saralab topish o'zi qimmat ish (27-dars). Massivni oldin saralab olish mantiqsiz: saralash masalaning o'zi."
   - q: "n = 1 000 000 ta element faqat 3 xil qiymatdan iborat. 3-way quick sort qancha vaqt oladi?"
     options:
-      - "Theta(n log n): 3-way tahlilga ta'sir qilmaydi"
-      - "Theta(n^2), chunki takrorlanishlar ko'p"
-      - "O(n * 3) = O(n): har partition pivotga teng hamma elementni bir o'tishda chiqarib tashlaydi, qiymatlar 3 ta bo'lgani uchun rekursiya chuqurligi ko'pi bilan 3"
-      - "Hech qachon tugamaydi"
+      - "Theta(n log n): 3-way partition asimptotik bahoni o'zgartirmaydi"
+      - "Theta(n^2): takror qiymatlar ko'p, bo'linish doim yomon chiqadi"
+      - "O(n): teng elementlar chiqib ketadi, chuqurlik ko'pi bilan 3"
+      - "Tugamaydi: teng elementlar qayta-qayta rekursiyaga tushaveradi"
     answer: 2
     explain: "Har partition'da pivotning qiymati yo'q bo'lib, rekursiv chaqiruvlarga faqat qolgan qiymatlar o'tadi. k = 3 xil qiymatda chuqurlik <= 3, har daraja jami n ta taqqoslash: O(nk) = O(n). Oddiy Lomuto bunday kirishda kvadratik (har bir bir xil qiymatli guruh o'zi bilan n^2/2 ish qiladi). Bu 3-way partition'ning aynan foydasi."
   - q: "Tasodifiy pivot tanlash quick sort uchun aniq nimani kafolatlaydi?"
     options:
-      - "Eng yomon holat Theta(n log n) bo'lishini"
-      - "Algoritm barqaror bo'lishini"
-      - "Har qanday aniq kirish uchun kutilgan vaqt O(n log n), pivot tanlash tasodifiyligi hisobiga: 'yomon kirish' tushunchasi yo'qoladi, lekin kam ehtimolli yomon ish yuritishi mumkin"
-      - "Partition'ning O(1) ga tushishini"
+      - "Eng yomon holatda ham vaqt Theta(n log n) dan oshmasligini"
+      - "Teng elementlarning nisbiy tartibi saqlanishini"
+      - "Har bir kirishda kutilgan vaqt O(n log n) bo'lishini"
+      - "Har bir partition bosqichi O(1) ishda yakunlanishini"
     answer: 2
-    explain: "Tasodifiylik kirish ustidan emas, o'zimizning tanlovimiz ustidan: har kirishda ehtimol bir xil taqsimlanadi va kutilgan taqqoslash 2n ln n atrofida. Eng yomon holat (juda kam ehtimolli) saqlanib qoladi, shuning uchun kafolat 'kutilgan' ma'noda. Barqarorlikka ta'siri yo'q: quick sort almashtirishlar sabab barqaror emas. Partition har holda O(n) ish."
+    explain: "Tasodifiylik kirish ustidan emas, o'zimizning tanlovimiz ustidan: har kirishda ehtimol bir xil taqsimlanadi va kutilgan taqqoslash 2n ln n atrofida. 'Yomon kirish' tushunchasi yo'qoladi, lekin eng yomon holat (juda kam ehtimolli) saqlanib qoladi, shuning uchun kafolat 'kutilgan' ma'noda. Barqarorlikka ta'siri yo'q: quick sort almashtirishlar sabab barqaror emas. Partition har holda O(n) ish."
 task:
   title: "3-way quick sort"
   prompt: |

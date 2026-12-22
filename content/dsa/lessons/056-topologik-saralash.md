@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Yo'nalishli graf: a->b, b->c, c->a. Kahn algoritmi qanday natija beradi?"
     options:
-      - "Hamma tugunni chiqaradi, tartib a, b, c"
-      - "Boshida navbat bo'sh (hech bir tugunning kiruvchi darajasi 0 emas), chiqarilgan tugunlar soni 3 dan kam: sikl bor, topologik tartib yo'q"
-      - "Cheksiz siklga tushadi"
-      - "Faqat a ni chiqaradi va to'xtaydi"
+      - "Uchala tugunni ham chiqaradi: tartib a, b, c bo'ladi"
+      - "Navbat boshidanoq bo'sh: chiqqanlar 3 dan kam, sikl bor"
+      - "Cheksiz siklga tushadi: daraja 0 bo'lishini kutaveradi"
+      - "Faqat a ni chiqaradi, keyin navbat bo'shab to'xtaydi"
     answer: 1
     explain: "Sikldagi har tugunda sikldan kiruvchi qirra bor, shuning uchun kiruvchi daraja 0 ga tushmaydi. Navbat boshida bo'sh, chiqarilganlar soni 0 < 3. Algoritm cheksiz ishlamaydi: navbat tugagan zahoti to'xtaydi. 'Chiqarilgan tugunlar soni V dan kam' - sikl belgisi."
   - q: "DFS yordamida topologik tartib qanday olinadi?"
     options:
-      - "Tugunlarni kirish vaqti (disc) o'sish tartibida chiqarish"
-      - "Tugunlarni tugash vaqti (fin) o'sish tartibida chiqarish"
-      - "Tugunlarni nomi bo'yicha saralash"
-      - "Tugunlarni tugash vaqti (fin) kamayish tartibida chiqarish: oxirgi tugagan birinchi turadi"
+      - "Tugunlarni kirish vaqti (disc) o'sishi tartibida chiqarish"
+      - "Tugunlarni tugash vaqti (fin) o'sishi tartibida chiqarish"
+      - "Tugunlarni kirish vaqti (disc) kamayishi tartibida chiqarish"
+      - "Tugash vaqti (fin) kamayishi tartibida chiqarish"
     answer: 3
     explain: "Har u -> v qirra uchun (sikl bo'lmasa) fin[u] > fin[v]: v ga yoki u ning ichidan kirilib u tugashidan oldin tugaydi, yoki u dan oldin tugagan. Shuning uchun tugash vaqtining kamayish tartibi hamma qirralarni 'oldin -> keyin' qiladi. Kirish vaqti bu kafolatni bermaydi: u va v boshqa shoxlarda bo'lsa disc tartibi qirraga mos kelmasligi mumkin."
   - q: "Kahn ishlayotganda har qadamda navbatda ko'pi bilan bitta tugun turdi. Bu haqda nima aytish mumkin?"
     options:
-      - "Topologik tartib yagona: har qadamda keyingi tugun aniq, tanlov yo'q"
-      - "Graf siklli"
-      - "Graf daraxt"
-      - "Tartib bir nechta, chunki Kahn har doim navbat bilan ishlaydi"
+      - "Topologik tartib yagona: har qadamda boshqa tanlov yo'q"
+      - "Graf siklli: navbat muddatidan oldin torayib qolgan"
+      - "Graf daraxt: har bir tugunda bittadan bola bor xolos"
+      - "Tartib bir nechta: navbat FIFO bo'lsa ham almashadi"
     answer: 0
     explain: "Navbatda bir nechta tugun bo'lsa, ularning har biri keyingi bo'lishi mumkin, ya'ni bir nechta to'g'ri tartib bor. Har qadamda faqat bittasi bo'lsa, tanlov yo'q va tartib yagona (graf Hamilton yo'li bo'yicha zanjir). Siklli grafda esa navbat erta bo'shab qoladi, yagonalik haqida gap bo'lmaydi."
   - q: "Kahn algoritmining murakkabligi nega Theta(V + E)?"
     options:
-      - "Har tugun uchun hamma boshqa tugunlar kiruvchi darajasi qayta hisoblanadi: O(V * E)"
-      - "Navbat saralanadi: O(V log V)"
-      - "Boshida kiruvchi darajalar E qadamda hisoblanadi, har tugun navbatga bir marta tushadi va har qirra bitta kiruvchi darajani bir marta kamaytiradi"
-      - "Faqat tugunlar bo'yicha sikl: O(V)"
+      - "Har tugun chiqqanda hamma tugunlarning kiruvchi darajasi qayta hisoblanadi"
+      - "Navbat kiruvchi daraja bo'yicha saralanib turiladi va bu V + E ga tushadi"
+      - "Har tugun navbatga bir marta tushadi va har qirra aniq bir marta ko'riladi"
+      - "Ish faqat tugunlar bo'yicha bitta sikldan iborat, qirralar tekin o'qiladi"
     answer: 2
     explain: "Daraja hisobi E qadam, har tugun V marta navbatga kiradi-chiqadi, har qirra u chiqarilganda aniq bir marta ko'riladi (v ning darajasi kamayadi). Jami V + E. Navbat saralanmaydi (oddiy FIFO). Faqat V bo'lmaydi: qirralarni ko'rish ham ish."
   - q: "Kurslar ro'yxatida [x, y] 'x kursni o'qish uchun avval y kerak' degan ma'noda. Topologik tartib uchun graf qirralarini qanday yo'naltirish kerak?"

@@ -20,58 +20,58 @@ sources:
 quiz:
   - q: "Server UEFI bilan yoqildi va GRUB o'rnatilgan. Zanjirning to'g'ri tartibi qaysi?"
     options:
-      - "firmware (UEFI) - bootloader - kernel - initramfs'dagi `/init` (PID 1) - haqiqiy root'dagi init"
-      - "bootloader - firmware - kernel - PID 1"
-      - "kernel - bootloader - initramfs - firmware"
-      - "PID 1 - kernel - bootloader - firmware"
+      - "firmware (UEFI) - bootloader - kernel - initramfs'dagi `/init` - haqiqiy root'dagi init"
+      - "bootloader (GRUB) - firmware (UEFI) - kernel - initramfs'dagi `/init` - haqiqiy root'dagi init"
+      - "firmware (UEFI) - bootloader - initramfs'dagi `/init` - kernel - haqiqiy root'dagi init"
+      - "firmware (UEFI) - bootloader - kernel - haqiqiy root'dagi init - initramfs'dagi `/init`"
     answer: 0
     explain: "bootup(7): firmware minimal ishga tushirishni qilib boot loader'ga o'tadi, boot loader kernel va initramfs'ni xotiraga yuklaydi, kernel initramfs'ni ochib `/init` ni PID 1 qilib ishga tushiradi, u haqiqiy root'ni topib mount qilgach system manager'ga (systemd yoki boshqa init) o'tadi. Firmware EFI stub bilan kernel'ni to'g'ridan-to'g'ri ham yuklay oladi (bootup(7) buni aytadi), shunda alohida bootloader bosqichi tushib qoladi."
   - q: "Kernel buyruq qatori: `console=ttyS0 quiet myflag TERM=xterm fsck.mode=force -- --addr 0.0.0.0:2024`. `console` va `quiet` kernel'ga tanish. init'ga nima o'tadi?"
     options:
-      - "Faqat `--addr 0.0.0.0:2024`; qolganlari kernel'da yo'qoladi"
-      - "`myflag` va `TERM=xterm` ikkalasi ham argument bo'lib o'tadi, `fsck.mode=force` muhitga tushadi"
-      - "Argumentlar: `myflag`, `--addr`, `0.0.0.0:2024`. Muhit o'zgaruvchisi: `TERM=xterm`. `fsck.mode=force` nuqtasi bor, modul parametri hisoblanadi va init'ga o'tmaydi"
-      - "Hamma narsa argument sifatida o'tadi, muhit o'zgarmaydi"
+      - "Argument: `--addr`, `0.0.0.0:2024`. Muhit: `TERM=xterm`. `myflag` va `fsck.mode` kernel'da qoladi"
+      - "Argument: `myflag`, `TERM=xterm`, `--addr`, `0.0.0.0:2024`. Muhit: `fsck.mode=force` tushadi"
+      - "Argument: `myflag`, `--addr`, `0.0.0.0:2024`. Muhit: `TERM=xterm`. `fsck.mode` o'tmaydi"
+      - "Argument: `myflag`, `--`, `--addr`, `0.0.0.0:2024`. Muhit: `TERM=xterm`, `fsck.mode=force`"
     answer: 2
     explain: "kernel-parameters qoidasi: tanilmagan va nuqta saqlamaydigan parametr init'ga beriladi; `=` li bo'lsa muhitga, `=` siz bo'lsa argumentga. `--` dan keyingi hamma narsa argument bo'ladi, `--` ning o'zi emas (bu mashinada `/proc/1/cmdline` shuni ko'rsatadi). Nuqtali `fsck.mode=force` esa modulga mo'ljallangan, `modprobe` uni `/proc/cmdline` dan o'zi topadi."
   - q: "Konteynerda ilova PID 1 sifatida ishlayapti va `docker stop` yuborgan SIGTERM uni to'xtatmadi. Sabab nima?"
     options:
-      - "Konteyner ichida signallar umuman ishlamaydi"
-      - "PID 1 ga boshqa jarayonlardan faqat u o'zi handler o'rnatgan signallar yetadi (kill(2), pid_namespaces(7)); ilova SIGTERM handler'ini o'rnatmagan, shuning uchun signal e'tiborsiz qoladi"
-      - "SIGTERM faqat systemd tomonidan yuboriladi"
-      - "PID 1 hech qanday signal qabul qilmaydi"
+      - "Konteynerda signallar ishlamaydi: namespace tashqarisidan kelgan har qanday signal yo'qoladi"
+      - "PID 1 ga faqat o'zi handler o'rnatgan signallar yetadi, ilovada SIGTERM handler yo'q"
+      - "`docker stop` SIGTERM'ni konteynerdagi shell'ga yuboradi, PID 1 ga esa faqat SIGKILL boradi"
+      - "PID 1 kernel himoyasida: handler o'rnatsa ham, unga SIGTERM va boshqa signallar yetmaydi"
     answer: 1
     explain: "kill(2) NOTES: PID 1 ga faqat u o'zi handler o'rnatgan signallar yuboriladi; pid_namespaces(7) buni root uchun ham o'rinli deydi. Laboratoriyada ham `SIGTERM e'tiborsiz: PID 1 da handler yo'q` yozuvi chiqdi. Shuning uchun `docker stop` muddatidan keyin SIGKILL yuboradi. SIGKILL va SIGSTOP istisno: pid_namespaces(7) bo'yicha ular ota namespace'dan yuborilganda majburan yetkaziladi. Yechim: ilovada SIGTERM handler yoki `tini` kabi init."
   - q: "Mashinani qayta yoqdingiz, kernel xabari: `No working init found. Try passing init= option to kernel.` Birinchi navbatda nima tekshirasiz?"
     options:
-      - "Disk to'lib ketgan bo'lishi mumkin, faqat `df -h`"
-      - "Tarmoq sozlamalari noto'g'ri"
-      - "Kernel versiyasi juda yangi"
-      - "Root fayl tizimi mount bo'ldimi, unda `/sbin/init` (yoki `init=` ko'rsatgan fayl) bor va ishga tushadimi: dinamik kutubxonalari, arxitektura, shebang. Qutqarish uchun `init=/bin/sh` bilan yuklab ko'rish"
+      - "Disk to'lmaganini: `df -h` bilan bo'sh joyni ko'rib, eski loglarni o'chirish kifoya"
+      - "Tarmoqni: kernel init'dan oldin tarmoq interfeysi sozlanishini kutib turadi"
+      - "Kernel versiyasini: xabar kernel juda yangi ekanini va eski init rad etilganini bildiradi"
+      - "Root mount bo'ldimi, `/sbin/init` yoki `init=` fayli bor va ishga tushadimi"
     answer: 3
     explain: "admin-guide/init.rst sabablarni sanaydi: root FS mount bo'lmadi, init fayli yo'q, console buzilgan, kutubxona yo'q, binar yuklanmaydi. Kernel avval `rdinit=`, keyin `init=`, so'ng `/sbin/init`, `/etc/init`, `/bin/init`, `/bin/sh` ni sinaydi va hammasi muvaffaqiyatsiz bo'lsa panic qiladi. Tarmoq va disk to'liqligi bu bosqichda sabab emas."
   - q: "initramfs nima va nega kerak?"
     options:
-      - "gzip qilingan cpio arxivi: kernel uni xotiradagi rootfs'ga ochadi, ichidagi `/init` real root'ni topish uchun kerak drayverlarni yuklab, uni mount qiladi va boshqaruvni haqiqiy init'ga beradi"
-      - "Bu qattiq diskdagi `/boot` bo'limining nomi"
-      - "Kernel'ning swap fayli"
-      - "Faqat parollarni saqlaydigan shifrlangan fayl"
+      - "gzip cpio arxivi: kernel uni xotiraga ochadi, `/init` real root'ni topib mount qiladi"
+      - "Diskdagi `/boot` bo'limining nomi: bootloader kernel image'ini va sozlamalarini shundan o'qiydi"
+      - "Diskdagi vaqtinchalik swap fayli: boot paytida RAM yetmasa, kernel sahifalarni shunga yozadi"
+      - "Shifrlangan kalitlar arxivi: root diskni ochadigan parollar saqlanadi, kod bo'lmaydi"
     answer: 0
     explain: "ramfs-rootfs-initramfs hujjati: 2.6 kernel'lari gzip qilingan cpio arxivini rootfs'ga ochadi; `init` fayli bo'lsa u PID 1 sifatida ishga tushadi va tizimni qolgan qismigacha ko'taradi, shu jumladan real root qurilmani topib mount qilishni. Root'ni topish uchun drayver yoki shifrni ochish kerak bo'lganda aynan shu kerak. Bu mashinada ham shunday: `rdinit=/process_api` ko'rsatilgan, lekin hozirgi `/` da bu fayl yo'q."
   - q: "`/sys/firmware/efi` katalogi serverda mavjud emas, `/boot` bo'sh. Nimani xulosa qilasiz?"
     options:
-      - "Server buzilgan"
-      - "Kernel EFI firmware orqali yuklanmagan va bu tizimda `/boot` da kernel fayllari yo'q: bu VM kernel'ni to'g'ridan-to'g'ri hypervisor orqali yuklagan (bootloader ham, UEFI ham ishtirok etmagan)"
-      - "Bu tizim hech qachon qayta yoqilmagan"
-      - "Kernel yangilanmagan"
+      - "Server buzilgan: UEFI yozuvlari o'chgan va `/boot` dagi kernel yo'qolgan"
+      - "EFI'siz yuklangan, `/boot` bo'sh: kernel'ni hypervisor bevosita yuklagan"
+      - "UEFI bilan yuklangan, lekin `/boot` fayllari boot tugagach avtomatik o'chiriladi"
+      - "Tizim hech qayta yoqilmagan: bu yozuvlar faqat birinchi reboot'da paydo bo'ladi"
     answer: 1
     explain: "EFI bilan yuklangan tizimda `/sys/firmware/efi` bo'ladi (ABI/testing/sysfs-firmware-efi uning yozuvlarini tasvirlaydi). Bu Firecracker VM'da faqat `acpi` va `memmap` bor, `/boot` bo'sh, buyruq qatorida `rdinit=` va kernel versiyasi `6.18.44-fc-v1782`: kernel hypervisor tomonidan to'g'ridan-to'g'ri yuklangan. Bu normal; xulosa serverga emas, boot yo'liga tegishli."
   - q: "Quyidagilardan qaysi biri `init=/bin/sh` va `rdinit=/bin/sh` farqini to'g'ri aytadi?"
     options:
-      - "Farqi yo'q, ikkalasi ham bir xil"
+      - "Farqi yo'q: `rdinit=` shunchaki `init=` ning eski nomi, ikkalasi ham haqiqiy root'da ishlaydi"
       - "`init=` initramfs ichidagi dasturni, `rdinit=` esa haqiqiy root'dagi dasturni belgilaydi"
-      - "`rdinit=` initramfs (ramdisk) ichida ishga tushadigan `/init` ni, `init=` esa haqiqiy root fayl tizimidagi init'ni almashtiradi"
-      - "`rdinit=` faqat Ubuntu'da ishlaydi"
+      - "`rdinit=` initramfs ichidagi `/init` ni, `init=` esa haqiqiy root'dagi init dasturini almashtiradi"
+      - "`init=` PID 1 dasturini beradi, `rdinit=` esa o'sha dasturga uzatiladigan argumentni"
     answer: 2
     explain: "kernel-parameters: `init=` standart `/sbin/init` o'rniga, `rdinit=` esa ramdisk'dagi standart `/init` o'rniga ishga tushadigan dasturni beradi. initramfs hujjati ham aytadi: oddiy root uchun `init=/bin/sh`, initramfs uchun `rdinit=/bin/sh`. Kernel manbasida ikkalasi ham oldin yig'ilgan argumentlarni tashlaydi (LILO'ning `auto` argumenti tarixi)."
 task:

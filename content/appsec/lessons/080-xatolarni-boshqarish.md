@@ -25,50 +25,50 @@ sources:
 quiz:
   - q: "Policy xizmati javob bermay qoldi va kod `try { allowed = policy(r) } catch {}` bilan yozilgan, `allowed` boshida `true`. Nima bo'ladi?"
     options:
-      - "Xizmat qaytguncha so'rovlar rad etiladi"
-      - "Hamma so'rov 500 oladi"
-      - "Hech narsa: try/catch xavfsiz"
-      - "Xato yutiladi va `allowed` true bo'lib qoladi: tekshiruv ishlamay qolgan payt hamma so'rov ruxsat oladi (fail open). Default `false` bo'lishi va xato rad etishga olib kelishi kerak"
+      - "Xizmat qaytguncha so'rovlar rad etiladi, chunki `catch` ruxsatni bekor qiladi"
+      - "Hamma so'rov 500 oladi, chunki bo'sh `catch` xatoni yuqoriga qayta uzatadi"
+      - "Hech narsa bo'lmaydi: `try/catch` xatoni ushlagani uchun tekshiruv xavfsiz"
+      - "`allowed` `true` bo'lib qoladi va hamma so'rovga ruxsat beriladi (fail open)"
     answer: 3
-    explain: "A10:2025 va CWE-636 aynan shu holatni 'failing open' deb ataydi. Tekshiruvchi mexanizm xato bersa, tizim ruxsat bermaslik tomonga yiqilishi kerak (fail-safe defaults)."
+    explain: "A10:2025 va CWE-636 aynan shu holatni 'failing open' deb ataydi: xato yutiladi va ruxsat ochiq qoladi. Default `false` bo'lishi kerak; tekshiruvchi mexanizm xato bersa, tizim ruxsat bermaslik tomonga yiqilishi kerak (fail-safe defaults)."
   - q: "Production'da 500 javob tanasida `connect ECONNREFUSED 10.0.3.7:8181` va SQL matni qaytyapti. Asosiy xavf nima?"
     options:
-      - "Faqat foydalanuvchi tajribasi yomonlashadi"
-      - "Hujumchiga razvedka: ichki manzillar, jadval nomlari va texnologiya versiyalari ma'lum bo'ladi, bu keyingi hujumni aniqlashtiradi"
-      - "Hech qanday xavf yo'q, chunki manzil ichki"
-      - "Faqat log hajmi oshadi"
+      - "Faqat foydalanuvchi tajribasi yomonlashadi: texnik matn mijozni chalkashtiradi"
+      - "Ichki tafsilotlar hujumchiga keyingi hujum uchun razvedka beradi"
+      - "Jiddiy xavf yo'q: ichki manzilga tashqaridan to'g'ridan-to'g'ri ulanib bo'lmaydi"
+      - "Asosiy xavf log hajmida: uzun xato matnlari diskni tezda to'ldirib yuboradi"
     answer: 1
     explain: "Error Handling Cheat Sheet hujum razvedka bosqichidan boshlanishini va ochilgan xato tafsilotlari shu bosqichga yordam berishini aytadi. A10 ssenariy 2: xato matni keyingi SQL injection uchun razvedka bo'ladi."
   - q: "Mijozga qaytariladigan umumiy xato javobida server logidagi yozuv bilan bog'lash uchun nima bo'lishi kerak?"
     options:
-      - "Stack trace'ning birinchi qatori"
-      - "Foydalanuvchi ismi"
-      - "Tasodifiy, ma'noga ega bo'lmagan korrelyatsiya identifikatori (masalan `e-1042`): mijoz uni qo'llab-quvvatlashga aytadi, siz logdan topasiz"
-      - "Ichki xato kodi va xato sinfi nomi"
+      - "Stack trace'ning birinchi qatori, ya'ni xato chiqqan fayl va funksiya"
+      - "Foydalanuvchi ismi va email'i: logdan uning yozuvini qidirib topish uchun"
+      - "Ma'noga ega bo'lmagan, tasodifiy korrelyatsiya identifikatori (ID)"
+      - "Ichki xato kodi va xato sinfi nomi, masalan `SqlTimeoutException`"
     answer: 2
     explain: "Umumiy javob debug'ni qiyinlashtirmasligi uchun interaksiya identifikatori ishlatiladi (Logging Cheat Sheet 'interaction identifier'). Identifikator ichki tafsilotni ochmaydi, lekin logdagi to'liq yozuvga olib boradi."
   - q: "Tranzaksiya o'rtasida xato yuz berdi: kvota kamaytirilgan, xabar esa yuborilmagan. A10:2025 nima deydi?"
     options:
-      - "Tranzaksiyaning hamma qismini rollback qilib, boshidan boshlash (failing closed); yarim yo'lda tiklashga urinish ko'pincha tuzatib bo'lmaydigan xatolarga olib keladi"
-      - "Davom ettirib, qolgan qadamlarni qayta urinish"
-      - "Xatoni e'tiborsiz qoldirish"
-      - "Faqat xatoni yozib qo'yish"
+      - "Butun tranzaksiyani rollback qilib, boshidan boshlash (fail closed)"
+      - "Bajarilgan qadamlarni saqlab qolib, faqat qolgan qadamlarni qayta urinib ko'rish"
+      - "Xatoni e'tiborsiz qoldirish: kvota farqi keyingi hisobda tuzaladi"
+      - "Xatoni logga yozib, yarim holatni keyinroq qo'lda tuzatishga qoldirib ketish"
     answer: 0
     explain: "A10:2025 yarim yo'lda tiklashga urinish ko'pincha tuzatib bo'lmaydigan xatolarni keltirib chiqarishini va to'liq rollback kerakligini aytadi. Biz misolda kvotani qaytaramiz."
   - q: "Global exception filter bor. Nega xatolarni yuz bergan joyda ham ushlash kerak?"
     options:
-      - "Global filter yetarli, joyda ushlash ortiqcha"
-      - "Joyda ushlash tezroq ishlaydi"
-      - "Global handler faqat development uchun"
-      - "Joyda ushlangan xato mazmunli qayta ishlanadi (rollback, resursni bo'shatish, aniq javob). Global handler esa o'tkazib yuborilgan holatlar uchun oxirgi chora (last resort)"
+      - "Global filter yetarli: joyida ushlash faqat takroriy va ortiqcha kod beradi"
+      - "Joyida ushlash asosan unumdorlik uchun: global filtrga yetguncha vaqt ketadi"
+      - "Global filter faqat development'da ishlaydi, production'da u o'chirib qo'yiladi"
+      - "Joyida rollback va aniq javob mumkin; global filter oxirgi chora"
     answer: 3
-    explain: "A10:2025 har bir tizim xatosini yuz bergan joyda ushlashni va global handler'ni o'tkazib yuborilgan holatlar uchun saqlashni aytadi. ASVS 16.5.4 ham 'last resort' handler talab qiladi."
+    explain: "A10:2025 har bir tizim xatosini yuz bergan joyda ushlab, mazmunli qayta ishlashni (rollback, resursni bo'shatish, aniq javob) va global handler'ni o'tkazib yuborilgan holatlar uchun saqlashni aytadi. ASVS 16.5.4 ham 'last resort' handler talab qiladi."
   - q: "Quyidagilardan qaysi biri fail closed qarori bo'lishi mumkin emas?"
     options:
-      - "Avtorizatsiya xizmati ishlamasa so'rovni rad etish (503)"
-      - "Validatsiya xato bersa tranzaksiyani bajarmaslik"
-      - "Rate limit uchun Redis ishlamasa hamma so'rovni o'tkazish, chunki 'foydalanuvchi to'xtamasin'"
-      - "Tekshirish tugallanmasa buyruqni navbatga qo'ymaslik"
+      - "Avtorizatsiya xizmati ishlamasa, so'rovni rad etib, 503 qaytarish"
+      - "Validatsiya kutilmagan xato bersa, tranzaksiyani umuman bajarmaslik"
+      - "Rate limit uchun Redis ishlamasa, hamma so'rovni cheklovsiz o'tkazib yuborish"
+      - "Tekshiruv oxirigacha tugallanmasa, buyruqni navbatga qo'shmaslik"
     answer: 2
     explain: "Bu fail open: himoya mexanizmi ishlamay qolganda u o'chirilgan bo'ladi. Ba'zan bu ongli tanlov (75-dars), lekin u aniq qaror, hodisa sifatida loglanishi va ogohlantirish berishi kerak, 'tasodifan' emas."
 task:

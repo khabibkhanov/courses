@@ -4,10 +4,10 @@
     {
       "q": "Raft serveri ovoz berdi, `votedFor` ni faqat xotirada saqladi, qulab qayta turdi va o'sha termning o'zida boshqa candidate'dan RequestVote oldi. Nima xavf bor?",
       "options": [
-        "Hech qanday xavf yo'q",
-        "U ikkinchi candidate'ga ham ovoz berishi va bitta termda ikki lider paydo bo'lishi mumkin",
-        "Log yo'qoladi, lekin saylov to'g'ri",
-        "Faqat performance pasayadi"
+        "Xavf yo'q: candidate har bir serverning ovozini o'zi eslab qoladi",
+        "U yana ovoz berishi va bitta termda ikki lider paydo bo'lishi mumkin",
+        "Uning logi yo'qoladi, lekin saylov qoidalari buzilmaydi",
+        "Faqat saylov cho'ziladi, chunki server termni qayta o'rganadi"
       ],
       "answer": 1,
       "why": "Election Safety har bir server bitta termda bitta ovoz berishiga tayanadi. Shuning uchun currentTerm va votedFor javobdan oldin diskka yoziladi."
@@ -21,10 +21,10 @@
     {
       "q": "Nega Raft election timeout'ni intervaldan (masalan 150-300 ms) tasodifiy tanlaydi?",
       "options": [
-        "Tarmoq trafigini kamaytirish uchun",
-        "Bir nechta follower bir vaqtda candidate bo'lib, ovozlar cheksiz bo'linishining oldini olish uchun",
-        "Soatlarni sinxronlash uchun",
-        "Snapshot vaqtini tanlash uchun"
+        "Heartbeat trafigini va serverlar orasidagi tarmoq yukini kamaytirish uchun",
+        "Ovozlar qayta-qayta bo'linib qolishining oldini olish uchun",
+        "Serverlar soatlaridagi farqni asta-sekin tekislab sinxronlash uchun",
+        "Follower'lar snapshot'ni bir vaqtda olib, diskni band qilmasligi uchun"
       ],
       "answer": 1,
       "why": "Odatda bitta server boshqalardan oldin uyg'onib, saylovda g'olib bo'ladi. Maqoladagi tajribada tasodifiylik yo'q bo'lganda saylov 10 soniyadan oshgan."
@@ -32,10 +32,10 @@
     {
       "q": "Lider term 4 da. Uning logidagi term 2 yozuvi endi majority serverlarda bor. Lider uni darhol commit deb hisoblay oladimi?",
       "options": [
-        "Ha, majority'da bo'lgani yetarli",
-        "Yo'q: oldingi term yozuvi faqat joriy term yozuvi majority'ga yozilgandan keyin bilvosita commit bo'ladi",
-        "Ha, agar barcha serverlarda bo'lsa ham",
-        "Faqat snapshot olingandan keyin"
+        "Ha: majority'da turgan yozuv termidan qat'i nazar commit bo'lgan",
+        "Yo'q: joriy term yozuvi majority'ga yetsa, bilvosita commit bo'ladi",
+        "Ha, agar lider uning replikalarini sanab, majority borligini tasdiqlagan bo'lsa",
+        "Yo'q: u faqat barcha serverlarning har biriga yozilgandan keyin commit bo'ladi"
       ],
       "answer": 1,
       "why": "Maqoladagi 8-rasm: bunday yozuvni keyinroq boshqa lider ustiga yozishi mumkin. Shuning uchun yangi lider no-op commit qiladi."
@@ -43,13 +43,13 @@
     {
       "q": "Follower AppendEntries(prevLogIndex=7, prevLogTerm=3) oldi, lekin uning 7-indeksidagi yozuv termi 2. U nima qiladi?",
       "options": [
-        "Yangi yozuvlarni baribir qo'shadi",
-        "success=false qaytaradi; lider nextIndex'ni kamaytirib, moslik nuqtasini topadi va undan keyingi ziddiyatli yozuvlar o'chiriladi",
-        "O'zini lider deb e'lon qiladi",
-        "Liderdan snapshot so'raydi va logni saqlab qoladi"
+        "Yangi yozuvlarni log oxiriga qo'shadi, lider ziddiyatni keyin tuzatib oladi",
+        "success=false qaytaradi; lider nextIndex'ni kamaytirib, moslikni topadi",
+        "Yangi saylov boshlaydi, chunki lider logi o'zinikiga mos emasligi ma'lum bo'ldi",
+        "7-indeksdagi yozuvni o'z termi bilan qoldirib, yangilarini 8-indeksdan yozadi"
       ],
       "answer": 1,
-      "why": "Log Matching tekshiruvi. Lider logi haqiqat; follower'ning commit qilinmagan ziddiyatli yozuvlari o'chiriladi."
+      "why": "Log Matching tekshiruvi. Lider logi haqiqat: moslik nuqtasi topilgach, follower'ning commit qilinmagan ziddiyatli yozuvlari o'chiriladi."
     },
     {
       "q": "etcd tugunlari orasida RTT 75 ms. Hujjat tavsiyasiga ko'ra election timeout kamida qancha bo'lishi kerak?",
@@ -60,10 +60,10 @@
     {
       "q": "Partition'ning minority tomonida qolgan eski lider klientning o'qish so'roviga o'z lokal holatidan javob berdi. Qaysi mexanizm buni oldini olardi?",
       "options": [
-        "PreVote",
-        "ReadIndex: javobdan oldin majority bilan heartbeat almashib, liderlikni tasdiqlash",
-        "Snapshot",
-        "Joint consensus"
+        "PreVote: saylovdan oldin majority roziligini so'rab olish",
+        "ReadIndex: javobdan oldin majority bilan liderlikni tasdiqlash",
+        "Snapshot: holatni davriy saqlab, o'qishni o'shandan berish",
+        "Joint consensus: a'zolikni ikki bosqichda xavfsiz almashtirish"
       ],
       "answer": 1,
       "why": "Majority bilan tasdiq olmasdan lider o'zining eskirganini bilmaydi. Lease alternativasi ham bor, lekin u soat taxminiga tayanadi."
@@ -83,13 +83,13 @@
     {
       "q": "Lider buyruqni commit qildi va state machine'ga qo'lladi, lekin klientga javob yuborishdan oldin qulab tushdi. Klient qayta yuboradi. Raft maqolasi ikki marta bajarilmasligi uchun nimani tavsiya qiladi?",
       "options": [
-        "Klientga hech qachon qayta yubormaslikni aytish",
-        "Har bir buyruqqa klient seriya raqami; state machine har klient uchun oxirgi raqam va javobni saqlab, takrorga saqlangan javobni qaytaradi",
-        "Election timeout'ni oshirish",
-        "Logni har safar to'liq qayta yuborish"
+        "Klient qayta yubormasin: javobsiz qolgan buyruq bajarilmagan deb hisoblansin",
+        "Klient seriya raqami: takrorga saqlangan javob qaytariladi",
+        "Election timeout'ni oshirish: lider javob yuborishga doim ulgurib qoladi",
+        "Logni har safar to'liq qayta yuborish: follower'lar takrorni shunda sezadi"
       ],
       "answer": 1,
-      "why": "Bu idempotency: takroriy buyruq aniqlanadi va qayta bajarilmaydi."
+      "why": "Bu idempotency: har bir buyruqqa klient seriya raqami beriladi, state machine har klient uchun oxirgi raqam va javobni saqlaydi. Takroriy buyruq aniqlanadi va qayta bajarilmaydi."
     }
   ]
 }

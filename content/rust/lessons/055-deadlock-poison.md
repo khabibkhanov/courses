@@ -14,44 +14,44 @@ sources:
 quiz:
   - q: "T1: lock(A) so'ng lock(B). T2: lock(B) so'ng lock(A). Eng ishonchli tuzatish qaysi?"
     options:
-      - "Ikkala lock'ni ham RwLock bilan almashtirish"
-      - "Ikkala thread ham lock'larni bir xil global tartibda olishi (masalan, doim A keyin B, yoki id bo'yicha o'sish tartibida)"
-      - "Thread'lar orasiga sleep qo'yish"
-      - "lock() o'rniga unwrap_or_else ishlatish"
+      - "Ikkala Mutex'ni ham RwLock bilan almashtirib, `write()` bilan lock olish"
+      - "Ikkala thread ham ikkala lock'ni doim bir xil global tartibda olishi kerak"
+      - "Ikki lock orasiga `sleep` qo'yib, thread'lar to'qnashuvining oldini olish"
+      - "`lock().unwrap()` o'rniga `unwrap_or_else(PoisonError::into_inner)` yozish"
     answer: 1
     explain: "Deadlock sikli (T1 B'ni kutadi, T2 A'ni kutadi) tsiklni bartaraf qiladigan yagona tartib bilan yo'qoladi. RwLock bu muammoni hal qilmaydi (writer'lar baribir bir-birini kutadi), sleep tasodifiy yashiradi, unwrap_or_else poisoning bilan bog'liq."
   - q: "Thread Mutex guard'ini ushlab turgan paytda panic qildi. Keyin boshqa thread `m.lock()` chaqirsa nima bo'ladi?"
     options:
-      - "Abadiy kutadi, chunki lock ochilmagan"
-      - "Panic qiladi"
-      - "Lock muvaffaqiyatli olinadi va hech narsa bo'lmaydi"
-      - "Err(PoisonError) qaytadi; unwrap() panic qiladi, lekin e.into_inner() orqali guard va ma'lumotni baribir olish mumkin"
+      - "Abadiy kutadi, chunki panic bo'lgan thread lock'ni ochmay qoladi"
+      - "`lock()` chaqiruvining o'zi panic qiladi, ma'lumotni qutqarib bo'lmaydi"
+      - "`Ok(guard)` qaytadi: unwind lock'ni ochgan, panic esa iz qoldirmaydi"
+      - "Err(PoisonError) qaytadi, `into_inner()` guard'ni beradi"
     answer: 3
-    explain: "Guard unwind paytida drop qilinadi (lock ochiladi), lekin Mutex zaharlangan deb belgilanadi. lock() `Err(PoisonError)` qaytaradi; PoisonError guard'ni ichida saqlaydi. Poisoning faqat ogohlantirish (advisory): ma'lumot noizchil (invariant buzilgan bo'lishi mumkin) degani."
+    explain: "Guard unwind paytida drop qilinadi (lock ochiladi), lekin Mutex zaharlangan deb belgilanadi. lock() `Err(PoisonError)` qaytaradi, unwrap() esa panic qiladi; PoisonError guard'ni ichida saqlaydi, uni e.into_inner() bilan olish mumkin. Poisoning faqat ogohlantirish (advisory): ma'lumot noizchil (invariant buzilgan bo'lishi mumkin) degani."
   - q: "`let g = m.lock().unwrap(); thread::spawn(move || println!(\"{}\", *g));` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "MutexGuard Send emas (E0277): lock'ni ochgan thread uni ochishi kerak, shuning uchun guard'ni boshqa thread'ga ko'chirib bo'lmaydi"
-      - "println! guard bilan ishlamaydi"
-      - "Mutex Arc'siz ishlamaydi"
-      - "move closure'da deref mumkin emas"
+      - "MutexGuard Send emas, uni boshqa thread'ga ko'chirib yuborib bo'lmaydi"
+      - "MutexGuard Display emas, shuning uchun uni `println!` chiqara olmaydi"
+      - "Mutex Arc ichiga o'ralmagan bo'lsa, undan guard olishning o'zi mumkin emas"
+      - "`move` closure ichida `*g` orqali guard'ni deref qilish taqiqlangan"
     answer: 0
-    explain: "MutexGuard: !Send (50-darsdagi jadval). Sabab: ba'zi platformalarda lock'ni faqat uni olgan thread ocha oladi. Guard'ni yuborish o'rniga, ma'lumotni clone/copy qilib yuboring yoki Arc<Mutex<T>> ni thread'ga bering."
+    explain: "MutexGuard: !Send (50-darsdagi jadval), xato E0277. Sabab: ba'zi platformalarda lock'ni faqat uni olgan thread ocha oladi. Guard'ni yuborish o'rniga, ma'lumotni clone/copy qilib yuboring yoki Arc<Mutex<T>> ni thread'ga bering."
   - q: "Servis har so'rovda `Mutex<Vec<Event>>`ni lock qiladi va lock ushlab turgan holda tashqi callback `on_event(&event)` ni chaqiradi. Eng xavfli oqibat?"
     options:
-      - "Callback sekin bo'ladi"
-      - "Callback ichida kod bir xil Mutex'ni yoki boshqa lock'ni olishi mumkin: bir thread'li self-deadlock yoki yashirin lock tartibi buzilishi; lock ushlab turib begona kodni chaqirmang"
-      - "Callback Send emas"
-      - "Mutex Fn bilan ishlamaydi"
+      - "Callback sekin ishlasa, faqat shu so'rovning javobi biroz kechikadi, xolos"
+      - "Callback ichida lock olinsa, self-deadlock yoki lock tartibi buzilishi mumkin"
+      - "Callback Send bo'lmagani uchun lock ostida chaqirilganda data race beradi"
+      - "MutexGuard tirikligida closure chaqirilsa, lock muddatidan oldin ochiladi"
     answer: 1
-    explain: "Begona kod nima qilishini bilmaysiz: u bir xil lock'ni olsa (self-deadlock), boshqa lock'ni olsa (tartib buziladi, tsikl) yoki sekin I/O qilsa (hamma kutadi). Qoida: ma'lumotni lock ichida oling (clone/take), lock'ni tashlang, keyin callback'ni chaqiring."
+    explain: "Begona kod nima qilishini bilmaysiz: u bir xil lock'ni olsa (self-deadlock), boshqa lock'ni olsa (tartib buziladi, tsikl) yoki sekin I/O qilsa (hamma kutadi). Qoida: lock ushlab turib begona kodni chaqirmang; ma'lumotni lock ichida oling (clone/take), lock'ni tashlang, keyin callback'ni chaqiring."
   - q: "Poisoned Mutex'dan keyin `unwrap_or_else(PoisonError::into_inner)` qachon oqilona (ma'qul) qaror?"
     options:
-      - "Har doim: poisoning'ni e'tiborsiz qoldirish xavfsiz"
-      - "Hech qachon"
-      - "Faqat Mutex<i32> uchun"
-      - "Ma'lumot invariantlari oddiy (har amal alohida yaroqli, yarim holat mumkin emas) yoki siz holatni tekshirib/tiklab ishlatsangiz; aks holda poison'ni panic bilan tarqatish xavfsizroq"
+      - "Deyarli har doim: poisoning'ni e'tiborsiz qoldirish xavfsiz odat"
+      - "Bunday holat yo'q: poisoned ma'lumotni qayta ishlatish UB beradi"
+      - "Mutex ichidagi tip Copy bo'lsa, masalan `Mutex<i32>` kabi holatda"
+      - "Invariant buzilishi mumkin bo'lmasa yoki holatni o'zingiz tiklasangiz"
     answer: 3
-    explain: "Poisoning buzilgan invariant xavfi haqida ogohlantiradi. Agar amal yarim holatda qolishi mumkin bo'lmasa (masalan, bitta push) yoki siz tiklash mantig'ini yozsangiz, into_inner ma'qul. Murakkab invariantli holatda (ikki yozuv birga o'zgarishi kerak) panic'ni tarqatish yoki holatni tekshirish xavfsizroq. Bu qaror holatga bog'liq."
+    explain: "Poisoning buzilgan invariant xavfi haqida ogohlantiradi. Agar amal yarim holatda qolishi mumkin bo'lmasa (masalan, bitta push) yoki siz holatni tekshirish va tiklash mantig'ini yozsangiz, into_inner ma'qul. Murakkab invariantli holatda (ikki yozuv birga o'zgarishi kerak) panic'ni tarqatish yoki holatni tekshirish xavfsizroq. Bu qaror holatga bog'liq."
   - q: "Ikki hisob o'rtasida o'tkazma: `transfer(a, b)` va parallel `transfer(b, a)`. Qaysi dizayn deadlock'dan xoli?"
     options:
       - "Har transfer avval 'from', keyin 'to' hisobni lock qiladi"
@@ -59,7 +59,7 @@ quiz:
       - "Har transfer lock'larni yo'nalishidan qat'i nazar hisob id'sining o'sish tartibida oladi"
       - "Har transfer 'from'ni lock qiladi, 'to' uchun try_lock qilib, bo'lmasa kutmaydi (lekin hech qachon qayta urinmaydi)"
     answer: 2
-    explain: "Birinchi va ikkinchi variant yo'nalishga bog'liq: qarama-qarshi transfer'lar teskari tartibda oladi va deadlock bo'lishi mumkin. Id bo'yicha tartib hamma uchun bir xil, shuning uchun tsikl hosil bo'lmaydi. To'rtinchi variant deadlock'ni yo'q qiladi, lekin o'tkazmani bajarmay qoldiradi (qayta urinishsiz yo'qotish), bu to'g'ri dizayn emas."
+    explain: "Har doim 'from'dan yoki har doim 'to'dan boshlash yo'nalishga bog'liq: qarama-qarshi transfer'lar hisoblarni teskari tartibda oladi va deadlock bo'lishi mumkin. Id bo'yicha tartib hamma uchun bir xil, shuning uchun tsikl hosil bo'lmaydi. try_lock'li, qayta urinmaydigan yechim deadlock'ni yo'q qiladi, lekin o'tkazmani bajarmay qoldiradi, bu to'g'ri dizayn emas."
 task:
   title: "Zaharlangan Mutex'dan tiklanadigan registr"
   prompt: |

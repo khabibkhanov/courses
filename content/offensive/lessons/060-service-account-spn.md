@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "Auditda `svc_sql` uchun uchta dalil bor: SPN mavjud, RC4 ruxsat etilgan, akkauntda domen replikatsiya huquqi bor. Nega bu kritik topilma?"
     options:
-      - "Chunki SPN mavjudligining o'zi zaiflik"
-      - "Chunki RC4 bilan DC ishlamay qoladi"
-      - "Chunki parol taxmini imkoniyati va juda yuqori huquq birlashgan: parol topilsa oqibat butun domenga tegadi"
-      - "Chunki service account'larga SPN yozish taqiqlangan"
+      - "SPN mavjudligining o'zi zaiflik: oddiy xizmat akkauntida SPN bo'lmasligi kerak"
+      - "RC4 yoqilgani DC'ning butun domen uchun ticket berishini to'xtatib qo'yishi mumkin"
+      - "Taxmin imkoniyati va yuqori huquq birlashgan: oqibati domenga tegadi"
+      - "Replikatsiya huquqi bor akkauntga SPN yozilishi protokol darajasida taqiqlangan"
     answer: 2
     explain: "SPN o'z-o'zidan normal holat: xizmat Kerberos ishlatishi uchun kerak. Xavf uch narsaning birikmasidan: istalgan foydalanuvchi ticket so'ray oladi, RC4 oflayn taxminni arzonlashtiradi, akkauntning huquqi esa topilgan parolning narxini belgilaydi."
   - q: "`4769` hodisasida `ServiceName` = `fs01$`, `TicketEncryptionType` = `0x17`. Kerberoasting qoidasi nega bunga alert bermasligi mumkin?"
     options:
-      - "Kompyuter akkaunti paroli uzun va tasodifiy, shuning uchun oflayn taxmin amaliy emas; lekin RC4 ishlatilayotgani alohida tekshiriladi"
-      - "Kompyuter akkauntlariga ticket berilmaydi"
-      - "0x17 AES degani"
-      - "4769 faqat foydalanuvchi xizmatlari uchun yoziladi"
+      - "Kompyuter paroli uzun va tasodifiy, taxmin amaliy emas; RC4 esa alohida tekshiriladi"
+      - "Kompyuter akkauntlari uchun DC service ticket bermaydi, demak bu yozuv xato hisoblanadi"
+      - "`0x17` AES256 ticket'ni bildiradi, qoida esa faqat RC4 so'rovlarini kuzatadi"
+      - "`4769` faqat foydalanuvchi turidagi xizmatlarga yoziladi, `fs01$` qoidaga yetib bormaydi"
     answer: 0
     explain: "Kompyuter akkaunti parolini Windows o'zi yaratadi. Kerberoasting qoidalari shuning uchun nomi `$` bilan tugaydigan xizmatlarni ko'pincha chiqarib tashlaydi. RC4 esa baribir eskirgan sozlama belgisi."
   - q: "`b.aliyev` akkauntida pre-authentication o'chirilgan. Uning oddiy ertalabki logon'i ham `PreAuthType` 0 beradi. To'g'ri xulosa qaysi?"
     options:
-      - "Har `PreAuthType` 0 hujum isboti, akkaunt darhol bloklanadi"
-      - "Alert konfiguratsiya xavfini ko'rsatadi; hujum bor-yo'qligi manba, vaqt va takrorlanish bilan tekshiriladi, sozlama esa tuzatiladi"
-      - "`PreAuthType` 0 normal, kuzatish kerak emas"
-      - "Bu `4771` bilan bir xil hodisa"
+      - "`PreAuthType` 0 hujum isboti: akkaunt har safar darhol bloklanishi kerak"
+      - "Alert konfiguratsiya xavfi: hujum manba va vaqtdan tekshiriladi, sozlama tuzatiladi"
+      - "Akkauntda bayroq yoqilgani uchun `PreAuthType` 0 normal, uni kuzatish kerak emas"
+      - "Bu `4771` bilan bir xil hodisa: foydalanuvchi parolni noto'g'ri kiritganini bildiradi"
     answer: 1
     explain: "Microsoft `PreAuthType` 0 ni kuzatishni tavsiya qiladi, lekin o'chirilgan akkauntning o'z mijozi ham shunday so'rov yuboradi. Asosiy chora alertni o'qish emas, pre-authentication'ni yoqib parolni almashtirish."
   - q: "Xizmat jamoasi `svc_sql` parolini almashtirishdan qo'rqadi: ilova qayerda ishlatilishi noma'lum. Eng to'g'ri tavsiya?"
     options:
-      - "Parolni hozir almashtirib, nima sinsa shuni tuzatish"
-      - "SPN'ni darhol o'chirish"
-      - "Akkauntni Domain Admins'dan qoldirib, faqat logni kuzatish"
-      - "Ishlatilish joylarini inventarlash, keraksiz huquqni olib tashlash, so'ng gMSA'ga rejali o'tkazish va rollback'ni kelishish"
+      - "Parolni hoziroq almashtirib, ishlamay qolgan ilovalarni keyin birma-bir tuzatish"
+      - "SPN'ni darhol o'chirish: shunda parolni almashtirmasa ham akkaunt xavfsiz bo'ladi"
+      - "Domain Admins'da qoldirib, parolga tegmay, faqat `4769` hodisalarini kuzatib turish"
+      - "Ishlatilish joylarini inventarlab, huquqni toraytirib, gMSA'ga rejali ravishda o'tkazish"
     answer: 3
     explain: "Ko'r-ko'rona o'zgarish production'ni to'xtatishi mumkin. Huquqni toraytirish va inventar tez, gMSA esa rejali: bu risk va uzluksizlik orasidagi muvozanat."
   - q: "Akkauntda `msDS-SupportedEncryptionTypes` = `0x18`. Bu nimani anglatadi?"
     options:
-      - "Faqat RC4"
-      - "AES128 va AES256, RC4 yo'q"
-      - "DES va RC4"
-      - "Akkaunt o'chirilgan"
+      - "Faqat RC4 ruxsati"
+      - "AES128 va AES256"
+      - "DES va RC4 birga"
+      - "RC4 va AES256"
     answer: 1
     explain: "Bitlar: RC4 `0x4`, AES128 `0x8`, AES256 `0x10`. `0x8 + 0x10 = 0x18`. `0x1c` esa RC4 ni ham qo'shadi."
   - q: "gMSA ga o'tkazish Kerberoasting xavfini nega keskin kamaytiradi?"
     options:
-      - "gMSA'da SPN umuman bo'lmaydi"
-      - "DC gMSA uchun ticket bermaydi"
-      - "gMSA parolini Windows yaratadi va davriy almashtiradi, uni odam tanlamaydi va eslamaydi"
-      - "gMSA faqat NTLM ishlatadi"
+      - "gMSA akkauntida SPN bo'lmaydi, shuning uchun unga ticket so'rab bo'lmaydi"
+      - "DC gMSA uchun service ticket'ni istalgan foydalanuvchiga bermay, rad etadi"
+      - "gMSA parolini Windows uzun tasodifiy yaratadi va o'zi davriy almashtiradi"
+      - "gMSA Kerberos o'rniga NTLM ishlatadi, shuning uchun oflayn taxmin yo'qoladi"
     answer: 2
     explain: "Xavf parol taxmin qilinishida. Uzun, tasodifiy va avtomatik almashtiriladigan parol oflayn taxminni amaliy bo'lmagan qiladi. SPN va ticket esa oddiy tartibda ishlayveradi."
 task:

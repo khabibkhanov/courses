@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "isBalanced(s) funksiyasida har bir yopuvchi qavs uchun stack.pop() natijasi mos kelmasa false qaytariladi, sikl tugagach esa stack.length === 0 tekshiriladi. Qaysi kirishda sikl mos kelmaslik topmaydi, lekin javob baribir false?"
     options:
-      - "Kirish (() : sikl xatosiz tugaydi, stackda bitta ochuvchi qavs qoladi"
-      - "Kirish )( : birinchi belgida stack bo'sh"
-      - "Kirish ([)] : ikkinchi yopuvchida tur mos kelmaydi"
-      - "Kirish () : hammasi juftlangan"
+      - "Kirish `(()`: oxirida stackda bitta ochuvchi qavs qoladi"
+      - "Kirish `)(`: birinchi belgidayoq stack bo'sh bo'lib chiqadi"
+      - "Kirish `([)]`: yopuvchi qavs turi tepadagiga mos emas"
+      - "Kirish `()[]`: ikki juft ketma-ket kelib, stackni bo'shatadi"
     answer: 0
-    explain: "'(()' da har bir yopuvchi qavs o'z ochuvchisini topadi, mos kelmaslik yo'q, lekin bitta '(' yopilmay qoladi: oxirgi stack.length === 0 shartisiz bu xato o'tkazib yuborilardi. ')(' da pop bo'sh stackdan undefined qaytaradi (birinchi belgidayoq xato), '([)]' da pop '[' beradi va '(' kutiladi, '()' esa to'g'ri."
+    explain: "'(()' da har bir yopuvchi qavs o'z ochuvchisini topadi, mos kelmaslik yo'q, lekin bitta '(' yopilmay qoladi: oxirgi stack.length === 0 shartisiz bu xato o'tkazib yuborilardi. ')(' da pop bo'sh stackdan undefined qaytaradi (birinchi belgidayoq xato), '([)]' da pop '[' beradi va '(' kutiladi, '()[]' esa to'g'ri."
   - q: "Ifodani hisoblashda operator uchun while (top operatorning ustuvorligi > joriy operator ustuvorligi) apply() sharti yozilsa (>= o'rniga), '8 - 3 - 2' qancha chiqadi?"
     options:
-      - "3, chunki ustuvorlik teng bo'lsa chapdan o'ngga bajariladi"
-      - "-3"
-      - "7: teng ustuvorlikda eski operator stackda qoladi va ifoda 8 - (3 - 2) deb hisoblanadi"
-      - "Xato tashlaydi"
+      - "3, chunki teng ustuvorlikdagi amallar baribir chapdan bajariladi"
+      - "-3, chunki stack amallarni ham, operandlarni ham teskari oladi"
+      - "7: eski '-' stackda qoladi va ifoda 8 - (3 - 2) bo'lib hisoblanadi"
+      - "Xato: oxirida stackda ikkita operator qolib, operand yetmaydi"
     answer: 2
     explain: "Qo'shish va ayirish chapdan o'ngga bog'langan (left associative): 8 - 3 - 2 = (8 - 3) - 2 = 3. Joriy '-' kelganda stackdagi '-' ni darhol bajarish uchun shart >= bo'lishi kerak. Qat'iy > bilan ikkinchi '-' kelganda birinchisi stackda qoladi va oxirida 3 - 2 = 1 hisoblanib, 8 - 1 = 7 chiqadi."
   - q: "daysUntilWarmer ichida for ichida while sikli bor. Nega umumiy murakkablik O(n^2) emas, O(n)?"
     options:
-      - "Chunki while har doim bir marta ishlaydi"
-      - "Chunki stack saralangan"
-      - "Chunki kiritilgan massiv saralangan deb faraz qilinadi"
-      - "Har bir indeks stackka bir marta kiradi va bir martadan ko'p chiqmaydi: while'dagi pop'larning umumiy soni push'lar sonidan oshmaydi (amortizatsiya)"
+      - "Chunki while har bir i uchun ko'pi bilan bir marta ishga tushadi"
+      - "Chunki stack saralangani uchun while binary search kabi ishlaydi"
+      - "Chunki kirish massivi oldindan saralangan deb faraz qilingan"
+      - "Har indeks ko'pi bilan bir marta push va pop qilinadi"
     answer: 3
     explain: "Ichki sikl alohida iteratsiyada ko'p marta ishlashi mumkin, lekin jami pop'lar soni n dan oshmaydi, chunki har bir element bir marta kiradi. Jami ish: n ta push + eng ko'pi bilan n ta pop + n ta taqqoslash chiqishi = O(n). Bu 5-darsdagi amortizatsiyalangan tahlil."
   - q: "Haroratlar [5, 5, 6] va 'qat'iy iliqroq kun' kerak. Stackdan pop sharti temps[top] < temps[i] o'rniga temps[top] <= temps[i] yozilsa natija qanday bo'ladi?"
     options:
-      - "O'zgarmaydi: [2, 1, 0]"
-      - "[1, 1, 0]: teng haroratli kun ham 'iliqroq' sanaladi, birinchi 5 uchun javob 2 emas, 1 bo'lib qoladi"
-      - "[0, 0, 0]"
-      - "Cheksiz sikl"
+      - "O'zgarmaydi, [2, 1, 0]: teng qiymatlar javobga ta'sir qilmaydi"
+      - "[1, 1, 0]: teng haroratli keyingi kun ham iliqroq deb sanaladi"
+      - "[0, 0, 0]: teng qiymatda hamma indeks javobsiz qoladi"
+      - "Cheksiz sikl: teng element pop qilinib, stackka qaytadi"
     answer: 1
     explain: "To'g'ri javob [2, 1, 0]: birinchi 5 uchun qat'iy iliqroq kun 6 (2 kundan keyin). <= bilan i = 1 da temps[0] = 5 <= 5 pop qilinadi va javob 1 - 0 = 1 bo'ladi, bu teng harorat. Qat'iy yoki qat'iy emas taqqoslash masala shartiga qarab tanlanadi va chegara tengliklarda xato aynan shu joyda chiqadi."
   - q: "daysUntilWarmer stackida (indekslar bo'yicha) haroratlar pastdan yuqoriga qanday tartibda turadi?"
     options:
-      - "O'sish tartibida"
-      - "Tartib yo'q, kiritilish tartibida"
-      - "Kamaymaydigan (non-increasing) tartibda: pastda eng katta"
-      - "Faqat bir xil haroratlar"
+      - "Qat'iy o'sish tartibida: eng kichik harorat eng pastda turadi"
+      - "Tartibsiz: indekslar faqat kiritilish ketma-ketligida turadi"
+      - "O'smaydigan (non-increasing) tartibda: pastda eng katta"
+      - "Faqat bir xil qiymat: stackda teng haroratli kunlar to'planadi"
     answer: 2
     explain: "Yangi kunning harorati stack tepasidagidan katta bo'lsa, tepadagi pop qilinadi (uning javobi topildi). Shuning uchun tepada qoladigan har bir element yangisiga teng yoki undan katta: stack pastdan yuqoriga kamayuvchi (monotonic). Javobi hali topilmagan kunlar aynan shular."
   - q: "Stack elementlarini push va pop qilib borayotganda hozirgi minimumni O(1) da bilish kerak. Qaysi usul to'g'ri?"
     options:
-      - "Faqat bitta o'zgaruvchida minimumni saqlash: pop'da u yangilanmaydi, shuning uchun to'g'ri ishlamaydi"
-      - "Har bir elementni 'shu joygacha (pastdan) minimum' bilan juftlab saqlash: pop'da juft ham chiqadi, tepadagi juft minimumni beradi"
-      - "Har safar butun stackni aylanib minimumni topish"
-      - "Stackni doim saralangan holatda ushlash"
+      - "Bitta min o'zgaruvchisi: push'da yangilanadi, pop'da o'zgarmaydi"
+      - "Har elementni shu joygacha bo'lgan minimum bilan juftlab saqlash"
+      - "Har safar so'ralganda butun stackni aylanib, minimumni topish"
+      - "Stackni saralangan holda tutish: har push'da joyiga qo'yish"
     answer: 1
     explain: "Min stack: har bir push'da (qiymat, min(qiymat, avvalgi tepaning minimumi)) juftini yozamiz. Tepadagi juftning ikkinchi qismi hozirgi minimum, pop esa juftni olib tashlaydi va avvalgi minimum avtomatik tiklanadi. Bitta o'zgaruvchi minimum o'chirilganda yangi minimumni bilmaydi, to'liq aylanish O(n), saralangan stack esa push narxini oshiradi."
 task:

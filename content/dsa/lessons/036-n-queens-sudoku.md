@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "N-Queens'da (qator, ustun) = (2, 5) va (4, 3) joylarda ikkita farzin turibdi. Ular bir-birini uradimi?"
     options:
-      - "Yo'q: qatorlari ham, ustunlari ham har xil"
-      - "Ha, ular r - c bir xil bo'lgani uchun bir diagonalda"
-      - "Ha, ular r + c bir xil (2 + 5 = 4 + 3 = 7) bo'lgani uchun bir diagonalda"
-      - "Yo'q: diagonal faqat r - c bilan aniqlanadi"
+      - "Yo'q: ikkala farzinning qatori ham, ustuni ham har xil"
+      - "Ha: ularning r - c qiymati bir xil, demak bitta diagonalda"
+      - "Ha: r + c ikkalasida ham 7, demak bitta diagonalda turibdi"
+      - "Yo'q: diagonalda urish faqat r - c qiymati bilan aniqlanadi"
     answer: 2
     explain: "Bir '/' diagonalidagi kataklarda r + c bir xil: (2,5) va (4,3) ning yig'indisi 7. r - c: -3 va 1, ya'ni boshqa '\\' diagonal. Qator va ustun har xil bo'lsa ham diagonal urishi mumkin. Shuning uchun tekshiruv ustun, r + c va r - c uchun uchta alohida belgilash massivi talab qiladi."
   - q: "n = 8 uchun backtracking'da jami 2057 ta tugun ko'rildi, 8^8 = 16 777 216 ta to'liq joylashtirishning hammasini tekshirish o'rniga. Asosiy sabab nima?"
     options:
-      - "Cheklov har qadamda, farzinni qo'yishdan oldin tekshiriladi: buzilgan joylashtirishning hamma davomi darhol tashlanadi"
-      - "Rekursiya iterativ siklga qaraganda tezroq"
-      - "JavaScript massivlarni tez ishlaydi"
-      - "Faqat simmetrik joylashtirishlar ko'riladi"
+      - "Cheklov har qadamda tekshirilib, yaroqsiz shoxlar erta kesiladi"
+      - "Rekursiya iterativ sikllarga qaraganda ancha kam holat hosil qiladi"
+      - "JavaScript takrorlangan joylashtirishlarni keshlab, qayta ko'rmaydi"
+      - "Simmetrik joylashtirishlarning faqat bittasi ko'rilib, qolgani tashlanadi"
     answer: 0
     explain: "Agar 8 ta farzin qo'yib, oxirida tekshirsak, 8^8 (yoki C(64, 8) = 4 426 165 368) holat ko'rilardi. Backtracking har qatorda faqat hozirgi qismiy yechimga zid kelmaydigan ustunlarni sinaydi: zid kelsa, shu shoxning hamma davomi (potentsial millionlab holat) ko'rilmaydi. Simmetriya kesilmaydi, rekursiya hisobga kirmaydi."
   - q: "N-Queens kodida rekursiyadan qaytganda cols[c] va d1[a] tiklandi, lekin d2[b] = false qatori unutildi. n = 8 da natija qanday bo'ladi?"
     options:
-      - "Hammasi to'g'ri: d2 faqat tezlashtirish uchun"
-      - "92 dan ortiq yechim chiqadi"
-      - "Cheksiz rekursiya"
-      - "92 dan kam yechim topiladi: ishlatilgan '\\' diagonallar keyingi shoxlarda ham band qoladi va to'g'ri joylar bloklanadi"
+      - "Natija to'g'ri: d2 massivi faqat qidiruvni tezlashtirish uchun kerak"
+      - "92 dan ko'p yechim chiqadi: ba'zi diagonallar tekshirilmay qoladi"
+      - "Cheksiz rekursiya: bitta qator uchun ustunlar qayta-qayta sinaladi"
+      - "92 dan kam yechim chiqadi: ba'zi '\\' diagonallar band bo'lib qoladi"
     answer: 3
     explain: "Tiklanmagan d2[b] belgisi shu diagonalni abadiy band deb ko'rsatadi. Keyingi shoxlarda mos katak 'urilgan' deb rad etiladi, ya'ni to'g'ri yechimlar yo'qoladi. Yechimlar ortiqcha chiqmaydi (belgi faqat ortiqcha cheklaydi), rekursiya ham cheksiz bo'lmaydi (qator har chaqiruvda ortadi). Backtracking invarianti: qaytganda holat chaqiruvdan oldingi holatga teng."
   - q: "Sudoku solver'da 'eng kam nomzodli katakni birinchi to'ldirish' (MRV) joriy etilganda darsdagi puzzle uchun tugunlar soni 4391 dan 88 ga tushdi. Bu o'zgarish yechimlar soniga qanday ta'sir qiladi?"
     options:
-      - "Yechimlar kamayadi: MRV ba'zi yechimlarni o'tkazib yuboradi"
-      - "Yechimlar to'plami o'zgarmaydi: MRV faqat katakni tanlash tartibini o'zgartiradi, qidiruv maydoni va javoblar bir xil"
-      - "Yechimlar ko'payadi"
-      - "Puzzle yagona yechimli bo'lsa ham MRV boshqa javob topadi"
+      - "Yechimlar kamayadi: MRV nomzodi ko'p kataklarga tegishli javoblarni o'tkazib yuboradi"
+      - "Yechimlar o'zgarmaydi: MRV faqat kataklarni to'ldirish tartibini o'zgartiradi"
+      - "Yechimlar ko'payadi: kam nomzodli katakdan boshlash yangi shoxlarni ochib beradi"
+      - "Yagona yechimli puzzle'da ham MRV boshqa javob topadi: tekshiruv tartibi o'zgaradi"
     answer: 1
     explain: "Har bir to'g'ri yechim hamma katakni to'ldiradi, qaysi katakdan boshlashimizning farqi yo'q: daraxt boshqa shaklda bo'ladi, lekin barglari (yechimlar) o'sha. MRV muvaffaqiyatsizlikni erta topadi (nomzodi 0 ta katak darhol rad etadi) va tarmoqlanishni kamaytiradi. Natija: tezlik farq qiladi, to'g'rilik emas."
   - q: "Sudoku'da 3x3 bloklar 0..8 raqamlanadi (chapdan o'ngga, yuqoridan pastga). Katak (r = 4, c = 7) qaysi blokka tegishli?"
     options:
       - "5: floor(4 / 3) * 3 + floor(7 / 3) = 3 + 2"
-      - "4: markaziy blok"
-      - "7"
-      - "6"
+      - "4: floor(4 / 3) * 3 + floor(4 / 3) = 3 + 1"
+      - "7: floor(7 / 3) * 3 + floor(4 / 3) = 6 + 1"
+      - "6: floor(4 / 3) * 4 + floor(7 / 3) = 4 + 2"
     answer: 0
     explain: "Blok raqami floor(r / 3) * 3 + floor(c / 3). r = 4 uchun floor = 1, ya'ni ikkinchi blok-qator (bloklar 3, 4, 5); c = 7 uchun floor = 2, ya'ni uchinchi blok-ustun. Natija 3 + 2 = 5. 4 - markaziy blok (r va c 3..5 oralig'ida), katak esa ustun 7 da, markazdan o'ngda."
   - q: "firstQueens(n) birinchi topilgan joylashtirishni qaytaradi. Rekursiv funksiya boolean qaytaradi va `if (place(r + 1)) return true;` yozilgan. Nega muvaffaqiyatli holda `path.pop()` chaqirilmaydi?"
     options:
-      - "Bu xato: har doim pop kerak"
-      - "Chunki pop faqat oxirgi qatorda kerak"
-      - "Chunki path massivi o'zgarmas"
-      - "Muvaffaqiyatda yechim path ichida turishi kerak: true qaytarish zanjiri yuqoriga uzatiladi va tanlovlar bekor qilinmaydi; bekor qilish faqat muvaffaqiyatsiz shoxlar uchun"
+      - "Bu xato: har bir push'ga pop mos kelishi kerak, aks holda holat buziladi"
+      - "Chunki pop faqat oxirgi qatordan qaytayotganda kerak, yuqorida esa ortiqcha"
+      - "Chunki `true` qaytganda JavaScript path'ning nusxasini avtomatik saqlab qoladi"
+      - "Chunki topilgan yechim path'da qolishi kerak; bekor qilish faqat muvaffaqiyatsizda"
     answer: 3
     explain: "Birinchi yechimni topgach qidiruvni to'xtatamiz va uni saqlab qolish kerak. Rekursiv chaqiruv true qaytarsa, hamma ota-chaqiruvlar ham darhol true qaytaradi va path to'liq qoladi. Pop faqat chaqiruv false qaytarganda bajariladi, ya'ni shu tanlov yechimga olib bormaganda. Agar har doim pop qilsak, path oxirida bo'sh bo'lardi."
 task:

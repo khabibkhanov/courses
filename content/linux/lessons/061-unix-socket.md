@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Servis qulab tushdi va uni qayta ishga tushirganda `bind: Address already in use` xatosi chiqdi, lekin portni hech kim tinglamayapti. Servis `/run/app.sock` pathname socket'ida ishlagan. Sabab va to'g'ri chora nima?"
     options:
-      - "Kernel socket'ni 60 soniya ushlab turadi (TIME_WAIT), shuncha kutish kerak"
-      - "Boshqa jarayon `/run/app.sock` ni tinglayapti, uni `kill -9` qilish kerak"
-      - "Pathname socket fayl tizimida fayl sifatida yashaydi va `close()` uni o'chirmaydi: qulagan servis `unlink` qilmagan. Ishga tushishda eski faylni `unlink` qilish (yoki systemd socket activation, yoki abstract nom) kerak"
-      - "Fayl tizimi to'lgan, joy bo'shatish kerak"
+      - "Kernel socket faylini TIME_WAIT'da 60 soniya ushlab turadi, shuncha kutish kerak"
+      - "Ko'rinmas jarayon `/run/app.sock` ni hali tinglayapti, uni topib `kill -9` qilish kerak"
+      - "Socket fayli qulashdan keyin qolib ketgan: `bind` dan oldin uni `unlink` qilish kerak"
+      - "Fayl tizimi to'lgan va yangi socket yaratib bo'lmayapti: diskdan joy bo'shatish kerak"
     answer: 2
     explain: "Real tajribada qolgan fayl bilan `connect` ECONNREFUSED (111), `bind` EADDRINUSE (98) berdi. Pathname socket - fayl tizimida yozuv, ochiq socket yopilganda u o'zi yo'qolmaydi, `unlink` kerak (Node'da `server.close()` o'chiradi, lekin SIGKILL'dan keyin qolib ketadi). Abstract nomda fayl yo'q va oxirgi fd yopilganda nom o'zi yo'qoladi."
   - q: "`sendmsg` bilan `SCM_RIGHTS` orqali ochiq fayl fd'si boshqa jarayonga yuborildi. Qabul qiluvchi `recvmsg` dan fd 8 oldi, yuboruvchida u fd 5 edi. Qabul qiluvchi o'qiganda nima ko'radi?"
     options:
-      - "Yuboruvchi qaysi joygacha o'qigan bo'lsa, shu joydan davom etadi: ikkala fd bitta open file description'ga ishora qiladi, offset umumiy"
-      - "Fayl boshidan o'qiydi, chunki fd yangi nusxa"
-      - "Hech narsa: fd raqami boshqa jarayonda ma'noga ega emas, shuning uchun `EBADF`"
-      - "Faylning o'zi nusxalanadi va qabul qiluvchi alohida nusxani o'qiydi"
+      - "Yuboruvchi to'xtagan joydan davom etadi: offset ikkala fd uchun umumiy"
+      - "Faylni boshidan o'qiydi, chunki yangi fd o'z alohida offset'iga ega bo'ladi"
+      - "`EBADF` oladi, chunki fd raqami boshqa jarayonda hech qanday ma'noga ega emas"
+      - "Faylning alohida nusxasini o'qiydi, chunki kernel uzatishda faylni nusxalaydi"
     answer: 0
     explain: "SCM_RIGHTS fd raqamini emas, kernel ichidagi open file description'ni (offset, bayroqlar) qabul qiluvchi jadvaliga qo'shadi. Real o'lchovda yuboruvchi 7 bayt o'qib uzatdi, qabul qiluvchi (fd 8) qolgan `12345\\n` ni o'qidi. Yuboruvchi o'z fd'sini yopsa ham, qabul qiluvchidagi ishlashda davom etadi."
   - q: "Nega `sendmsg` bilan fd uzatganda ham kamida bitta bayt oddiy ma'lumot yuborish tavsiya qilinadi (stream socket'da esa shart)?"
     options:
-      - "Chunki cmsghdr o'zi 1 bayt joy egallaydi"
-      - "Stream socket'da ancillary data oddiy ma'lumotga bog'lanib yetkaziladi: bo'sh `iov` bilan yuborilsa qabul qiluvchi `recvmsg` da hech narsa olmaydi (real tajribada timeout)"
-      - "Chunki kernel bo'sh xabarni drop qiladi va socket yopiladi"
-      - "Chunki fd raqami ma'lumot sifatida iov ichida yuborilishi kerak"
+      - "`cmsghdr` sarlavhasi iov'dan 1 bayt joy oladi, aks holda u xabarga sig'maydi"
+      - "Stream'da ancillary data oddiy baytlarga bog'lanib yetkaziladi"
+      - "Kernel bo'sh xabarni ko'rsa, uni xato deb hisoblab, socket'ni darhol yopadi"
+      - "Fd raqami `iov` ichidagi oddiy bayt sifatida ham yuborilishi shart bo'ladi"
     answer: 1
     explain: "unix(7): Linux'da stream socket orqali ancillary data yuborish uchun kamida 1 bayt real ma'lumot kerak. Datagram'da Linux'da shart emas, ammo portativlik uchun baribir 1 bayt qo'shiladi. Tajribada bo'sh iov bilan `sendmsg` xato bermadi, lekin qabul tomonda `recvmsg` hech narsa qaytarmadi."
   - q: "Server SO_PEERCRED bilan mijoz PID/UID/GID'ini oldi va mijoz UID 0 bo'lsa ruxsat beradi. Bu nega alohida parol yoki token'dan ishonchliroq (shu socket uchun)?"
     options:
-      - "Chunki kernel'ning o'zi tomon haqida yozadi: u connect() paytidagi haqiqiy kredensiallar, mijoz ularni soxtalashtira olmaydi"
-      - "Chunki UID 0 hamma tizimda eng yuqori ruxsat"
-      - "Chunki PID har doim noyob"
-      - "Chunki socket shifrlangan"
+      - "Kredensialni kernel'ning o'zi beradi, mijoz uni matn kabi soxtalashtira olmaydi"
+      - "UID 0 hamma tizim va namespace'da eng yuqori ruxsatni bildiradi, uni tekshirish shart emas"
+      - "PID hech qachon qayta ishlatilmaydi, shuning uchun u mijozning doimiy shaxsini bildiradi"
+      - "`AF_UNIX` kanali shifrlangan, shu sabab mijoz yuborgan UID yo'lda o'zgartirilmaydi"
     answer: 0
     explain: "unix(7): SO_PEERCRED qaytaradigan kredensiallar connect(), listen() yoki socketpair() chaqirilgan paytdagi haqiqiy qiymatlar va ularni kernel beradi, mijoz matn sifatida yubormaydi. Real tajribada server mijozning PID'ini (22672) to'g'ri ko'rdi. Cheklov: faqat connected stream socket'lar va socketpair uchun ishlaydi, shuningdek mijoz keyin UID'ini o'zgartirsa, qiymat connect paytidagicha qoladi."
   - q: "Ikkita jarayon uchun bitta `socketpair(AF_UNIX, SOCK_STREAM)` va ikkita `pipe()` o'rtasida asosiy farq nima?"
     options:
-      - "Farq yo'q, socketpair ichida baribir ikkita pipe bor"
-      - "socketpair faqat bitta jarayon ichida ishlaydi"
-      - "socketpair ikki tomonlama (har fd'dan ham o'qiladi, ham yoziladi), ancillary data va SCM_RIGHTS'ni qo'llaydi, pipe esa bir yo'nalishli va fd uzatolmaydi"
-      - "pipe tezroq, shuning uchun u har doim ustun"
+      - "Farq yo'q: `socketpair` ichkarida ikkita pipe, API'si ham aynan bir xil ishlaydi"
+      - "`socketpair` bitta jarayon ichida ishlaydi, `fork` dan keyin bola uni ishlata olmaydi"
+      - "`socketpair` ikki tomonlama va fd uzata oladi, pipe esa bir yo'nalishli"
+      - "pipe ikki tomonlama va fd ham uzatadi, `socketpair` esa bir yo'nalishli kanal"
     answer: 2
     explain: "pipe(7) bir yo'nalishli, `fd[0]` faqat o'qiydi, `fd[1]` faqat yozadi. socketpair(2) nomsiz ulangan juft yaratadi: ikkala uch ikki tomonlama, `sendmsg/recvmsg` va ancillary data ishlaydi. Shu sabab Node.js `child_process` stdio va IPC kanali socketpair ishlatadi (60-darsdagi `socket:[...]` kuzatuvi)."
   - q: "Abstract socket (`@mysock`, `sun_path[0] == 0`) pathname socket'dan nimasi bilan farq qiladi va qaysi hol uchun xavfli?"
     options:
-      - "Fayl tizimida fayl yaratmaydi, oxirgi fd yopilganda o'zi yo'qoladi va fayl ruxsatlari ma'nosiz. Shu sabab unga `chmod` bilan himoya qo'yib bo'lmaydi (ruxsat tekshiruvi yo'q)"
-      - "Shifrlangan va faqat root ulanadi"
-      - "Faqat bitta mijozga ruxsat beradi"
-      - "Faqat datagram bilan ishlaydi"
+      - "Fayl yaratmaydi va fayl ruxsatlari bilan himoyalanmaydi, `chmod` qo'yib bo'lmaydi"
+      - "Fayl yaratadi, ammo u shifrlangan bo'lib, unga faqat root jarayonlar ulana oladi"
+      - "Fayl yaratmaydi va bir vaqtda bitta mijozni qabul qiladi, qolganlari rad etiladi"
+      - "Fayl yaratmaydi va datagram rejimida ishlaydi, xabarlar yo'qolishi mumkin bo'ladi"
     answer: 0
     explain: "unix(7): abstract nom Linux'ga xos, `sun_path[0]` NUL, manzil uzunligi addrlen bilan belgilanadi, ruxsatlar ma'nosiz. `/proc/net/unix` da `@l61-abstract` ko'rinadi, fayl yo'q. Shuning uchun ularda `chmod` bilan himoya yo'q: autentifikatsiyani SO_PEERCRED bilan o'zingiz qilasiz."
   - q: "`sendmsg` ga `SCM_RIGHTS` bilan 254 ta fd berildi va u `EINVAL` bilan qaytdi, 253 ta bilan esa ishladi. Nima bu?"
     options:
-      - "Jarayonning `ulimit -n` chegarasi 253"
-      - "Socket buferi to'lgan"
-      - "Fd'lar orasida yopilgani bor"
-      - "Kernel'ning `SCM_MAX_FD` konstantasi: bitta xabarda uzatiladigan fd soni 253 (Linux 2.6.38 dan, avval 255)"
+      - "Jarayonning `ulimit -n` chegarasi 253 ga teng, shuning uchun 254-fd ochilmaydi"
+      - "Socket buferi aynan 253 ta fd'ga mo'ljallangan va 254-si sig'may `EINVAL` beradi"
+      - "254 fd orasida yopilgan bittasi bor, kernel esa shunday holatda `EINVAL` qaytaradi"
+      - "Kernel'ning `SCM_MAX_FD` chegarasi: bitta xabarda ko'pi bilan 253 ta fd uzatiladi"
     answer: 3
     explain: "unix(7): `SCM_MAX_FD` qiymati 253, undan ko'p fd bilan `sendmsg` `EINVAL` beradi. Real o'lchovda 253 o'tdi, 254 `Invalid argument` (22) berdi. Ko'p fd kerak bo'lsa bir necha xabarga bo'lib yuboring."
 task:

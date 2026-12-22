@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Zaiflik skani `CVE-2024-6387` ni banner bo'yicha ikki serverda ko'rsatdi, autentifikatsiyali tekshiruv esa paket versiyasi tuzatilganini aytdi. Reestrga nima yoziladi?"
     options:
-      - "Ikkala topilma high bo'lib qoladi, skaner birinchi aytgan"
-      - "Qayddan butunlay o'chiriladi"
-      - "Info darajasiga tushirilib, tuzatish talab qilinadi"
-      - "Topilma sifatida emas, tekshirilgan va ta'sir qilmaydi deb dalili bilan qayd qilinadi"
+      - "Ikkala topilma high bo'lib qoladi, chunki skaner natijasi qo'lda tekshiruvdan ustun"
+      - "CVE reestr va ilovalardan butunlay o'chiriladi, go'yo u hech qachon ko'rinmagandek"
+      - "Info darajasiga tushirilib, mijozdan paketni baribir zudlik bilan yangilash talab qilinadi"
+      - "Topilma emas: tekshirilgan va ta'sir qilmaydi deb, dalili bilan alohida qayd qilinadi"
     answer: 3
     explain: "Tasdiqlanmagan (backport tuzatgan) holat topilma emas. Lekin mijozning o'z skaneri ham uni ko'rsatadi, shuning uchun nima tekshirilgani va natijasi ilovada saqlanadi."
   - q: "`beta` tenanti fakturasini `alfa` dispetcheri o'qiy oldi. Ta'sirni isbotlash uchun eng to'g'ri dalil qaysi?"
     options:
-      - "Barcha fakturalarni id bo'yicha yuklab olish"
-      - "Sinov tenantlari orasida bitta so'rov va javobning minimal qismi: rol, obyekt egasi, status"
-      - "Real mijoz fakturasining skrinshoti"
-      - "Faqat \"IDOR bor\" degan gap"
+      - "`beta` tenantining barcha fakturalarini id bo'yicha ketma-ket yuklab olingan arxivi"
+      - "Sinov tenantlari orasidagi bitta so'rov va javobning minimal kerakli qismi"
+      - "Real mijozga tegishli fakturaning barcha maydonlari ko'rinib turgan to'liq skrinshoti"
+      - "So'rov va javob ilova qilinmagan, \"IDOR bor\" degan pentester tasdig'ining o'zi"
     answer: 1
     explain: "Bitta juftlik authorization tekshiruvi yo'qligini isbotlaydi. Ommaviy yuklash ruxsat doirasidan chiqadi va shaxsga doir ma'lumotni ko'paytiradi, real mijoz ma'lumoti sinov akkaunti bor joyda kerak emas."
   - q: "AD grafida dispetcher akkauntidan Domain Admins gacha sakkiz bo'g'inli yo'l bor. Hisobotda eng foydali tavsiya qaysi?"
     options:
-      - "Yo'lni bitta topilma sifatida ko'rsatib, eng arzon uziladigan bo'g'inlarni (masalan yuqori tier sessiyasi va ortiqcha GenericAll) nomlash"
-      - "Sakkiz bo'g'inning har birini alohida kritik topilma qilib yozish"
-      - "Barcha foydalanuvchilar parolini almashtirish"
-      - "Domenni qayta o'rnatish"
+      - "Yo'lni bitta topilma qilib ko'rsatib, eng arzon uziladigan bo'g'inlarni nomlash"
+      - "Sakkiz bo'g'inning har birini alohida kritik topilma qilib ro'yxatga kiritish"
+      - "Domendagi barcha foydalanuvchi va servis akkauntlari parolini almashtirish"
+      - "Butun domenni noldan qayta o'rnatib, akkauntlarni yangidan yaratishni so'rash"
     answer: 0
     explain: "Yo'lning qiymati zanjirda: bitta to'g'ri bo'g'inni uzish butun yo'lni yopadi (59 va 62-darslar). Bo'g'inlar alohida ko'paytirilsa, ustuvorlik yo'qoladi."
   - q: "Cloud auditda mijoz `pentest-auditor` identifikatsiyasini berdi, ochiq repo'da esa `ci-deployer` kaliti topilgan. Sinovda qaysi biri ishlatiladi?"
     options:
-      - "Sizgan kalit: hujumchi shuni ishlatadi"
-      - "Ikkalasi ham, natija to'liqroq bo'lsin"
-      - "Berilgan audit identifikatsiyasi; sizgan kalit ta'siri uning policy'sini o'qish va simulyatsiya bilan baholanadi"
-      - "Hech biri, cloud sinalmaydi"
+      - "Sizgan `ci-deployer` kaliti: haqiqiy hujumchi ham aynan shu kalitni ishlatgan bo'lardi"
+      - "Ikkalasi ham, chunki natija to'liqroq bo'ladi va kalit allaqachon ochiq"
+      - "Audit identifikatsiyasi; sizgan kalit ta'siri uning policy'sidan baholanadi"
+      - "Hech biri: kalit sizgani aniqlangach, cloud qismi sinovdan chiqariladi"
     answer: 2
     explain: "RoE audit identifikatsiyasini beradi. Kimdir sizdirgan kalit bilan ishlash egasining ruxsatisiz akkauntdan foydalanish bilan bir xil ko'rinadi va log'da ham shunday. Uning huquqlari policy'dan o'qiladi."
   - q: "Prioritet jadvalida `CVE-2025-32463` (ichki host, CVSS 9.3, KEV'da) va ichki Redis (autentifikatsiyasiz, CVE yo'q) bor. To'g'ri fikr qaysi?"
     options:
-      - "CVE'si yo'q topilma prioritetga kirmaydi"
-      - "Faqat CVSS ball muhim"
-      - "EPSS yo'q bo'lsa topilma past"
-      - "KEV va paket versiyasi bilan tasdiqlangan CVE yuqoriroq turishi mumkin, Redis esa ma'lumot qiymati va yetib borish yo'liga qarab baholanadi"
+      - "CVE raqami yo'q Redis prioritet jadvaliga kirmaydi, chunki unga ball berib bo'lmaydi"
+      - "Tartibni CVSS balli belgilaydi: ball yo'q topilma avtomatik eng past o'ringa tushadi"
+      - "Ikkalasining ham EPSS qiymati ko'rsatilmagan, demak ular past prioritet sifatida yoziladi"
+      - "KEV va versiya tasdiqlagan CVE ustun bo'lishi mumkin, Redis kontekstga qarab baholanadi"
     answer: 3
     explain: "CVSS jiddiylik, KEV ekspluatatsiya dalili, aktiv qiymati va yetib borish esa kontekst (31 va 36-darslar). Konfiguratsiya xatosi CVE'siz ham jiddiy bo'lishi mumkin."
   - q: "Linux hostda 20 ga yaqin konfiguratsiya topilmasi chiqdi. Mijozga qanday taqdim qilasiz?"
     options:
-      - "Tizimli sabab bo'yicha guruhlab (masalan root ishga tushiradigan yoziladigan fayllar), har guruhga bitta tuzatish va dalillar ilovada"
-      - "Har birini bir xil ahamiyatda ro'yxat qilib"
-      - "Faqat eng birinchisini"
-      - "Umumiy \"host zaif\" degan gap bilan"
+      - "Tizimli sabab bo'yicha guruhlab, har guruhga bitta tuzatish va dalillar ilovada"
+      - "Yigirmatasini ham bir xil ahamiyatda, guruhlamasdan, skaner tartibida ro'yxatlab"
+      - "Eng birinchi topilganini batafsil berib, qolganlarini hisobotga umuman kiritmasdan"
+      - "Tafsilot va dalillarni bermay, \"host yetarlicha himoyalanmagan\" degan umumiy gap bilan"
     answer: 0
     explain: "Bir xil ildizdan chiqqan topilmalar bitta jarayon tuzatishi bilan yopiladi. Dalillar yo'qolmaydi, ular guruh ichida qoladi."
 task:

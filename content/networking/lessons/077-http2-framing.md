@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "HTTP/2 mijozi bitta ulanishda uchta so'rov yubordi. Server javobda HEADERS(3), DATA(3), DATA(1), DATA(5), DATA(1) frame'larini qaytardi. Bu holat nimani ko'rsatadi?"
     options:
-      - "Server xato qildi: javoblar so'rov tartibida qaytishi shart"
-      - "Frame'lar stream raqami bilan belgilanadi, shuning uchun bir ulanishdagi javoblar aralashib kelishi mumkin va mijoz ularni stream bo'yicha yig'adi"
-      - "Uchta alohida TCP ulanish bitta ulanish bo'lib ko'ringan"
-      - "DATA(1) qayta yuborilgan, chunki birinchisi yo'qolgan"
+      - "Server xato qildi: javob frame'lari so'rovlar yuborilgan tartibda kelishi shart"
+      - "Frame'lar stream raqami bilan belgilangan: javoblar aralashib kelishi mumkin"
+      - "Aslida uchta alohida TCP ulanish bor, ular bitta ulanish bo'lib ko'rinib turibdi"
+      - "DATA(1) qayta yuborilgan: birinchisi yo'qolgan va HTTP/2 uni takror jo'natgan"
     answer: 1
     explain: "HTTP/2'da tartib stream ichida saqlanadi, streamlar orasida emas. Har frame headerida 31 bitli stream identifier bor, qabul qiluvchi shu bo'yicha xabarni yig'adi. Tartibni majburlash HTTP/1.1 xususiyati edi. Qayta yuborish TCP'ning ishi va frame darajasida ko'rinmaydi."
   - q: "Mijoz HEADERS frame'ini flags=0x05 bilan yubordi (stream 7). Bu nimani anglatadi?"
     options:
-      - "Header block tugadi (END_HEADERS) va so'rovda body yo'q, chunki END_STREAM ham o'rnatilgan"
-      - "Header block davom etadi, keyingi frame CONTINUATION bo'ladi"
-      - "Frame padding bilan to'ldirilgan va priority maydoni bor"
-      - "Stream 7 serverga tegishli: flags 0x05 server push belgisi"
+      - "Header block tugadi va so'rovda body yo'q: END_HEADERS va END_STREAM o'rnatilgan"
+      - "Header block davom etadi: keyingi frame shu stream uchun CONTINUATION bo'ladi"
+      - "Frame padding bilan to'ldirilgan va ichida priority maydoni ham qo'shib yuborilgan"
+      - "Stream 7 serverga tegishli: flags 0x05 bu yerda server push boshlanishini bildiradi"
     answer: 0
     explain: "HEADERS flag'lari: END_STREAM 0x01, END_HEADERS 0x04, PADDED 0x08, PRIORITY 0x20. 0x05 = 0x01 + 0x04. Odatiy GET so'rovi shunday ko'rinadi: header block bitta frame'da va body yo'q. Davom etish uchun END_HEADERS o'rnatilmagan bo'lardi. Toq stream raqami (7) mijoz boshlagan stream degani."
   - q: "Server SETTINGS_MAX_CONCURRENT_STREAMS=100 e'lon qilgan. Mijozda 100 ta ochiq stream bor, 101-so'rov kerak. Mijoz nima qilishi kerak?"
     options:
-      - "101-streamni baribir ochadi, server uni navbatga qo'yadi"
-      - "Yangi TCP ulanish ochishi shart: bitta ulanishda 100 dan ortiq stream bo'lmaydi"
-      - "Biror stream tugaguncha yangi stream ochmasdan kutadi: limitdan oshgan HEADERS stream xatosi bilan rad etiladi"
-      - "Birinchi streamni RST_STREAM bilan yopib, o'rniga yangisini ochadi"
+      - "101-streamni baribir ochadi: server uni bo'sh joy chiqquncha o'z navbatida saqlaydi"
+      - "Yangi TCP ulanish ochishi shart: RFC bitta ulanishda 100 tadan ortiqni taqiqlaydi"
+      - "Biror stream tugashini kutadi: limitdan oshgan HEADERS stream xatosi bilan qaytadi"
+      - "Eng eski stream'ni RST_STREAM bilan yopadi: uning javobi baribir keyinroq yetib keladi"
     answer: 2
     explain: "Endpoint peer'ning limitidan oshmasligi shart; oshgan HEADERS PROTOCOL_ERROR yoki REFUSED_STREAM stream xatosiga olib keladi. HTTP kutubxonalari shuning uchun ortiqcha so'rovlarni ichki navbatda ushlab turadi. Yangi ulanish ochish mumkin, lekin shart emas. Ochiq streamni RST_STREAM bilan yopish so'rovni bekor qiladi."
   - q: "Laboratoriyada 600 KB javob va ikkita kichik javob 10 Mbit/s kanalda ketma-ket yuborilganda kichiklari 484 va 486 ms da tugadi, HTTP/2 round-robin'da esa 17 va 19 ms da. Katta javob esa atigi 6.7 ms kechikdi. Nega?"
     options:
-      - "HTTP/2 kanal tezligini oshiradi, shuning uchun hamma javob tezlashadi"
-      - "HTTP/2 kichik javoblarni siqadi"
-      - "Kanal tezligi o'zgarmadi: kichik javoblar katta javobning o'rtasida o'z frame'lari bilan o'tdi, katta javob esa faqat ular frame'lari va header'lar vaqtiga kechikdi"
-      - "Katta javob boshqa ulanishga o'tkazildi"
+      - "HTTP/2 kanal tezligini oshiradi, shuning uchun hamma javob bir xil tezlashadi"
+      - "HTTP/2 kichik javoblarni kuchli siqadi, shuning uchun ular deyarli vaqt olmaydi"
+      - "Kichik javoblar frame'lari katta javob orasidan o'tdi, sig'im esa o'zgarmadi"
+      - "Katta javob ikkinchi TCP ulanishga o'tkazilib, birinchisi kichiklarga bo'shatildi"
     answer: 2
     explain: "Multiplexing sig'imni oshirmaydi, uni qayta taqsimlaydi. Jami uzatiladigan bayt deyarli o'zgarmaydi (qo'shimcha 9 baytlik frame header'lar), shuning uchun umumiy tugash vaqti bir xil, lekin kichik javoblar navbat orqasida kutmaydi. Shu sababli HTTP/2'ning foydasi odatda ko'p mayda so'rovda seziladi."
   - q: "nghttp2 asosidagi mijoz ketma-ket ikki so'rov yubordi. Birinchi HEADERS frame'i 28 bayt, ikkinchisi 5 bayt. Eng to'g'ri izoh qaysi?"
     options:
-      - "Ikkinchi so'rovda header'lar yo'q edi"
-      - "Ikkinchi frame'da faqat stream raqami bor, qolganini server birinchidan oladi"
-      - "Ikkala so'rov bir xil ulanishda, shuning uchun ikkinchisi birinchisining nusxasi deb hisoblanadi"
-      - "Header block HPACK bilan siqilgan: ikkinchi so'rovda takrorlangan header'lar jadvaldagi indeks sifatida (bir baytdan) yuborildi (78-darsda batafsil)"
+      - "Ikkinchi so'rov header'siz ketdi: HTTP/2 da keyingi so'rovlarda header shart emas"
+      - "Ikkinchi frame'da faqat stream raqami bor, qolganini server birinchidan taxmin qiladi"
+      - "Server ikkinchisini birinchi so'rovning nusxasi deb oladi, header yuborish kerak emas"
+      - "HPACK: takrorlangan header'lar ikkinchi so'rovda jadval indeksi sifatida yuborilgan"
     answer: 3
     explain: "Header'lar HPACK bilan siqiladi va ulanish bo'yicha umumiy jadval saqlanadi. Ikkinchi so'rovdagi :method, :scheme, :authority va accept birinchidan jadvalga tushgan, shuning uchun bir baytlik indeks yetadi. Header yo'q emas va server ularni 'taxmin' qilmaydi: ikki tomon bir xil jadvalni yuritadi."
   - q: "Server tomonda p99 kechikish 2 sekundga chiqdi. Loglarda GOAWAY va REFUSED_STREAM ko'p, mijoz tomonda esa so'rovlar ichki navbatda kutmoqda. Birinchi nimani tekshirasiz?"
     options:
-      - "Server e'lon qilgan MAX_CONCURRENT_STREAMS qiymati va ochiq streamlar soni: stream'lar to'lib, yangilari rad etilayotgan bo'lishi mumkin"
-      - "TCP congestion control algoritmini BBR'ga almashtirish"
-      - "DNS TTL qiymatini oshirish"
-      - "MTU qiymatini 9000 ga ko'tarish"
+      - "MAX_CONCURRENT_STREAMS qiymatini va ochiq stream'lar shu limitga yetganligini"
+      - "TCP congestion control algoritmini: Cubic o'rniga BBR yoqilgan-yoqilmaganini"
+      - "DNS TTL qiymatini: kichik TTL sabab mijoz so'rovlarni navbatda ushlayotganini"
+      - "Interfeys MTU qiymatini: 9000 o'rniga 1500 bo'lgani uchun frame rad etilishini"
     answer: 0
     explain: "REFUSED_STREAM va mijoz navbati stream limiti belgisi. Sekin handler'lar stream'larni band qilib turadi va limit to'ladi. Qolgan variantlar boshqa qatlam muammolari: ularning belgilari retransmission, DNS xatolari yoki fragmentation bo'lardi."
   - q: "Nega h2c (shifrlanmagan HTTP/2) brauzerlarda ishlamaydi, lekin curl --http2-prior-knowledge va ichki mikroservislar orasida ishlaydi?"
     options:
-      - "Brauzerlar HTTP/2'ni TLS ustida ALPN bilan kelishadi, ochiq TCP'da esa mijoz serverning h2 bilishini oldindan bilishi (prior knowledge) kerak: brauzerlar buni qilmaydi, ichki xizmatlar sozlamada belgilaydi"
-      - "h2c ning frame formati HTTP/2'dan boshqacha"
-      - "h2c faqat IPv6 da ishlaydi"
-      - "Brauzerlar HTTP/2 frame'larini tushunmaydi"
+      - "Brauzer h2 ni TLS'da ALPN bilan kelishadi; ochiq TCP'da prior knowledge kerak"
+      - "h2c ning frame formati TLS ustidagi HTTP/2'nikidan boshqacha, brauzer uni o'qimaydi"
+      - "h2c faqat IPv6 ustida ishlaydi, brauzerlar esa lokal tarmoqda IPv4 ishlatib ulanadi"
+      - "Brauzerlar HTTP/2 binary frame'larini o'zi tushunmaydi, buni TLS kutubxonasi qiladi"
     answer: 0
     explain: "RFC 9113 3.2-3.3: https URI'lar TLS + ALPN 'h2' bilan, cleartext TCP'da esa 'prior knowledge' bilan boshlanadi. HTTP/1.1 Upgrade orqali h2c deprecated. Frame formati ikkala holatda bir xil. Laboratoriyadagi barcha ushlashlar shu sababli TLS'siz o'qiladi."
 task:

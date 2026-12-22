@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "A topilma: CVSS 9.8, ichki izolyatsiyalangan test serveri, KEV'da yo'q. B topilma: CVSS 7.5, internetga qaragan VPN, KEV'da. Qaysi biri oldin?"
     options:
-      - "A, chunki CVSS yuqori"
-      - "B: faol ekspluatatsiya va ekspozitsiya real xavfni oshiradi, CVSS esa og'irlikni o'lchaydi"
-      - "Ikkalasi teng, ikkalasi ham high yoki critical"
-      - "Ko'proq host'da uchragani"
+      - "A: CVSS 9.8 xavf darajasining o'zi, ekspozitsiya uni o'zgartirmaydi"
+      - "B: faol ekspluatatsiya va internetga ochiqlik real xavfni oshiradi"
+      - "Ikkalasi teng: critical va high bir xil muddatda, tartibsiz tuzatiladi"
+      - "Ko'proq host'da uchragani: tartibni faqat zaif host'lar soni belgilaydi"
     answer: 1
     explain: "CVSS base balli zaiflikning ichki og'irligi. KEV va ekspozitsiya tahdid va yetib borishni ko'rsatadi."
   - q: "EPSS 0.02 bo'lgan CVE KEV katalogida bor. Nima qilinadi?"
     options:
-      - "Past EPSS sabab kechiktiriladi"
-      - "KEV va EPSS zid, shuning uchun ikkalasi ham e'tiborga olinmaydi"
-      - "KEV ustun: ekspluatatsiya tasdiqlangan, EPSS esa keyingi 30 kun bashorati"
-      - "Ikkalasining o'rtachasi olinadi"
+      - "Past EPSS sababli tuzatish keyingi rejali yangilanishgacha kechiktiriladi"
+      - "KEV va EPSS zid kelgani uchun ikkala signal ham e'tibordan chiqariladi"
+      - "KEV ustun: ekspluatatsiya tasdiqlangan, EPSS esa faqat bashorat"
+      - "Ikki signalning o'rtachasi olinib, o'rta prioritet bilan navbatga qo'yiladi"
     answer: 2
     explain: "Ular turli narsani o'lchaydi. FIRST ham faol ekspluatatsiya dalili EPSS'dan ustun turishini aytadi."
   - q: "`CR:H/IR:H/AR:H` qo'shilganda CVSS ballga nima bo'ladi?"
     options:
-      - "Aktiv uchun xavfsizlik talablari hisobga olinadi va ball CVSS-BE bo'ladi; qiymatlar muhitga bog'liq"
-      - "Ball o'zgarmaydi, bu supplemental metrikalar"
-      - "Ball EPSS'ga aylanadi"
-      - "Ball har doim 10 bo'ladi"
+      - "Aktiv talablari hisobga olinib, muhitga bog'liq CVSS-BE bali hisoblanadi"
+      - "Ball o'zgarmaydi: bular faqat ma'lumot beradigan supplemental metrikalar"
+      - "Ball EPSS kabi ehtimollikka aylanadi va keyingi 30 kunlik bashoratni beradi"
+      - "Ball har doim 10.0 bo'ladi, chunki uchala talab ham eng yuqori qiymatda"
     answer: 0
     explain: "CR, IR, AR environmental metrikalar. Ular ballni o'zgartirishi mumkin, supplemental metrikalar esa yo'q."
   - q: "Ikki o'rtacha topilma birgalikda internetdan baza serverigacha yo'l ochadi. Har birining bali past. To'g'ri yondashuv?"
     options:
-      - "Har birini alohida past prioritetda qoldirish"
-      - "Ballarni qo'shib, 10 dan oshganini kritik deyish"
-      - "Faqat yuqori ballilarni tuzatish"
-      - "Zanjirni alohida tavsiflash va uni eng arzon joyidan uzadigan topilmaning prioritetini ko'tarish"
+      - "Har birini alohida baholab, ikkalasini ham past prioritetli navbatda qoldirish"
+      - "Ikki topilma ballini qo'shib, yig'indi 10 dan oshsa, uni kritik deb yozish"
+      - "Zanjirni e'tiborsiz qoldirib, faqat yuqori balli topilmalarni tuzatish"
+      - "Zanjirni tavsiflab, uni eng arzon uzadigan topilma prioritetini ko'tarish"
     answer: 3
     explain: "Ball bitta zaiflikni baholaydi, yo'lni emas. Ballarni qo'shish ma'nosiz; zanjir alohida dalil bilan yoziladi."
   - q: "Kurs formulasi `P` ni mijozga qanday taqdim etasiz?"
     options:
-      - "Xalqaro standart sifatida"
-      - "O'z modelimiz sifatida: omillari, vaznlari va noma'lum qiymat uchun taxmini ochiq yozilgan"
-      - "Faqat yakuniy son sifatida"
-      - "EPSS bilan almashtirib"
+      - "Xalqaro standart sifatida: shunda mijoz vaznlar haqida bahslashmaydi"
+      - "O'z modelimiz sifatida: omil, vazn va taxminlari ochiq yozilgan"
+      - "Faqat yakuniy son sifatida: omil va vaznlar mijozni chalg'itishi mumkin"
+      - "EPSS o'rnini bosuvchi ko'rsatkich sifatida: ekspluatatsiya ehtimolini beradi"
     answer: 1
     explain: "Formula standart emas. Mijoz vazn va taxminni ko'rsa, o'z sharoitiga moslaydi va natijani tekshira oladi."
   - q: "Mijoz: \"Bu server muhim emas\". Aktiv qiymatini kim belgilaydi?"
     options:
-      - "Pentester o'z fikri bilan"
-      - "Skaner"
-      - "Tizim va biznes egasi; pentester unda qanday ma'lumot va ulanish borligini dalil bilan ko'rsatib, bahoni tekshirishga yordam beradi"
-      - "CVSS balli"
+      - "Pentester o'z fikri bilan: texnik tahlil qilgan odam ahamiyatni yaxshi biladi"
+      - "Skaner: ochiq portlar va o'rnatilgan paketlar sonidan qiymatni hisoblab beradi"
+      - "Tizim va biznes egasi; pentester bahoni dalil bilan tekshirishga yordam beradi"
+      - "CVSS balli: undagi eng yuqori ball aktiv qiymatini avtomatik belgilaydi"
     answer: 2
     explain: "Biznes ahamiyatini egasi biladi. Pentester egasi bilmagan faktlarni (masalan, serverdan bazaga yo'l) qo'shadi."
 task:

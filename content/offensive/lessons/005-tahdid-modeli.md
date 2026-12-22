@@ -16,26 +16,26 @@ sources:
 quiz:
   - q: "Avtopark'ning eng katta xavfi GPS telemetriyasining to'xtashi. Pentester hammasini teng sinamoqchi. Tahdid modeli nima beradi?"
     options:
-      - "Kritik aktivga olib boradigan yo'llarni va ularga mos hujumchi imkoniyatlarini birinchi sinashni ko'rsatadi"
-      - "Faqat hisobotni uzaytiradi"
-      - "Scope'ni avtomatik kengaytiradi"
-      - "CVSS o'rnini bosadi"
+      - "Kritik aktivga olib boradigan yo'llarni birinchi sinashni ko'rsatadi"
+      - "Barcha nishonlarni teng sinab, hisobotga tahdidlar bo'limini qo'shadi"
+      - "Kritik aktivga aloqador tizimlarni ruxsatsiz scope'ga qo'shib beradi"
+      - "Har bir zaiflikka CVSS o'rniga yangi jiddiylik bahosini beradi"
     answer: 0
     explain: "Model vaqtni aktiv qiymati va haqiqiy tahdidga mos taqsimlaydi. U scope yoki ruxsat bermaydi va CVSS kabi zaiflik bahosi emas."
   - q: "PTES bo'yicha \"ikkilamchi aktiv\" nimani anglatadi?"
     options:
-      - "Arzon server"
-      - "Zaxira nusxa"
-      - "Scope tashqarisidagi tizim"
-      - "Sinalayotgan tizim orqali yetiladigan, unga bog'langan qiymat (masalan CRM bilan bir serverdagi HR bazasi)"
+      - "Asosiy serverdan arzonroq bo'lgan va ikkinchi navbatda sinaladigan server"
+      - "Asosiy aktivning tiklash uchun alohida saqlanadigan zaxira nusxasi"
+      - "Scope tashqarisida qoldirilgan va shuning uchun sinalmaydigan tizim"
+      - "Sinalayotgan tizim orqali yetiladigan, unga bog'langan boshqa qiymat"
     answer: 3
     explain: "PTES misolida CRM orqali bir xil serverdagi HR bazasiga o'tish mumkin: u ikkilamchi aktiv. Bu tahdid manzarasini o'zgartiradi."
   - q: "ATT&CK guruhi sahifasida ma'lum texnika ko'rsatilmagan. Qaysi xulosa to'g'ri?"
     options:
-      - "Guruh bu texnikani hech qachon ishlatmaydi"
-      - "Ma'lumot ochiq manbalardagi xabarlar bilan cheklangan: yo'qligi ishlatilmasligini isbotlamaydi"
-      - "Bu texnikani aniqlash shart emas"
-      - "ATT&CK xato"
+      - "Guruh bu texnikani ishlatmaydi, chunki sahifada uning barcha usullari sanab chiqiladi"
+      - "Ochiq xabarlar cheklangan: texnikaning yo'qligi ishlatilmasligini isbotlamaydi"
+      - "Bu texnikani aniqlash shart emas, himoya faqat sanalganlarga qurilsa bo'ladi"
+      - "ATT&CK sahifasi xato, chunki har bir guruh barcha texnikalarni ishlatadi"
     answer: 1
     explain: "ATT&CK guruh sahifalari o'zi ham faqat ochiq xabarlardan olingan qism ekanini aytadi. Yo'qlik dalil emas."
   - q: "TIBER-EU testida testning o'tishidan xabardor kichik guruh qaysi?"
@@ -48,16 +48,16 @@ quiz:
     explain: "Control team tashkilot ichida testni biladigan va boshqaradigan yagona kichik jamoa; blue team'ning aniqlash va javob qobiliyati oldindan xabarsiz sinaladi."
   - q: "Mijoz: \"bizni faqat davlat darajasidagi hujumchi sifatida sinang\". Kompaniya kichik, patch jarayoni yo'q. Eng to'g'ri javob?"
     options:
-      - "Rozi bo'lish, chunki eng kuchli hujumchi hamma narsani qamraydi"
-      - "Ehtimoliy tahdidlar (moliyaviy motivli tashqi hujumchi, ichki xato, ochiq panel) bilan boshlashni taklif qilish va sababini hujjatlash"
-      - "Tahdid modelisiz sinash"
-      - "Faqat fizik kirishni sinash"
+      - "Rozi bo'lish, chunki eng kuchli model qolgan hammasini qamraydi"
+      - "Ehtimoliy tahdidlardan boshlashni taklif qilib, sababini hujjatlashtirish"
+      - "Tahdid modelini chetga qo'yib, barcha tizimlarni bir xil chuqurlikda sinash"
+      - "Davlat hujumchisi odatda ichkaridan kiradi deb, faqat fizik kirishni sinash"
     answer: 1
     explain: "Eng kuchli hujumchi modeli qimmat va ko'pincha asosiy teshiklarni yashiradi. Model ehtimollik, imkoniyat va motivatsiyaga asoslanadi va mijoz bilan kelishiladi."
   - q: "OWASP bo'yicha tahdid modellashning to'rtinchi savoli qaysi?"
     options:
-      - "Kim aybdor?"
-      - "Qancha turadi?"
+      - "Zaiflik uchun kim javobgar bo'ladi?"
+      - "Himoya qancha turadi?"
       - "Qaysi vosita ishlatiladi?"
       - "Yetarlicha yaxshi ish qildikmi?"
     answer: 3

@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Ousterhout bo'yicha modulning \"chuqurligi\" nimani anglatadi?"
     options:
-      - "Klasslar ierarxiyasining balandligi"
-      - "Modul taqdim etadigan funksionallik va uning interfeysi narxi o'rtasidagi nisbat"
-      - "Modul ichidagi kod qatorlari soni"
-      - "Modul nechta boshqa modulga bog'liqligi"
+      - "Klasslar ierarxiyasining balandligi, ya'ni meros zanjiri nechta bosqichli ekani"
+      - "Modul bergan funksionallik va uning interfeysi narxi o'rtasidagi nisbat"
+      - "Modul ichidagi kod qatorlari soni: qator qancha ko'p bo'lsa, shuncha chuqur"
+      - "Modul nechta boshqa modulga bog'liqligi, ya'ni import grafidagi chuqurligi"
     answer: 1
     explain: "Chuqur modul - interfeysi kichik va oddiy, lekin orqasida ko'p ish bajariladigan modul. Uzunlik yoki meros ierarxiyasi bu o'lchov emas: uzun, lekin interfeysi murakkab modul ham sayoz bo'lishi mumkin."
   - q: "Quyidagi metod haqida nima deyish mumkin? `class FleetService { getVehicle(id: string) { return this.vehicleRepo.getVehicle(id); } }`"
     options:
-      - "Bu yaxshi, chunki u qatlamlarni ajratadi"
-      - "Bu Strategy pattern"
-      - "Bu chuqur modulning namunasi"
-      - "Bu pass-through metod: interfeys qo'shadi, lekin hech qanday abstraksiya yoki funksionallik qo'shmaydi"
+      - "Bu yaxshi qatlamlash: service repository'ni yashirib, abstraksiya qo'shadi"
+      - "Bu Strategy pattern: repository'ni almashtirib, service xatti-harakati o'zgartiriladi"
+      - "Bu chuqur modul namunasi: interfeysi kichik, implementatsiyasi bitta qator"
+      - "Bu pass-through metod: interfeys qo'shadi, abstraksiya yoki funksiya qo'shmaydi"
     answer: 3
     explain: "Ousterhout pass-through metodlarni sayozlik belgisi deb biladi: qo'shni qatlamlar bir xil abstraksiyani taqdim etmoqda. Agar `FleetService` bu yerda hech qanday qoida, ruxsat yoki transformatsiya qo'shmasa, u faqat o'quvchi tushunishi kerak bo'lgan yana bir sahifa."
   - q: "\"Classitis\" nima?"
     options:
-      - "Kichik klasslar ko'payishi tufayli har biri sayoz bo'lib, tizimda jami interfeyslar va ular orasidagi bog'lanishlar ko'payishi"
-      - "Klasslarni umuman ishlatmaslik"
-      - "Bitta klassda juda ko'p metod bo'lishi"
-      - "Meros zanjirining uzunligi"
+      - "Kichik sayoz klasslar ko'payib, jami interfeys va bog'lanishlar o'sishi"
+      - "Klasslardan voz kechib, hamma mantiqni erkin funksiyalarda yozish odati"
+      - "Bitta klassda juda ko'p metod va mas'uliyat to'planib, u shishib ketishi"
+      - "Meros zanjiri uzayib, xatti-harakatni topish uchun ota klasslarni kezish"
     answer: 0
     explain: "Ousterhout \"klasslar kichik bo'lishi kerak\" degan maslahat o'z-o'zidan qo'llanganda ko'plab sayoz klasslarga olib kelishini ta'kidlaydi. Har bir klass alohida oddiy, lekin tizim murakkablashadi."
   - q: "Konfiguratsiya parametrlari haqida Ousterhout'ning tavsiyasi qanday?"
     options:
-      - "Hamma qiymatni tashqariga parametr qilib chiqarish, foydalanuvchi o'zi tanlasin"
-      - "Konfiguratsiyani umuman taqiqlash"
-      - "Imkon bo'lsa, modul o'zi oqilona qiymatni hisoblasin yoki yaxshi default bersin: murakkablikni pastga torting"
-      - "Har bir parametr uchun alohida klass yaratish"
+      - "Har bir qiymatni parametr qilib chiqarsin, foydalanuvchi o'zi tanlasin"
+      - "Konfiguratsiyani taqiqlab, barcha qiymatlarni kodga qattiq yozib qo'ysin"
+      - "Iloji bo'lsa, modul qiymatni o'zi hisoblasin yoki yaxshi default bersin"
+      - "Har bir parametr uchun alohida klass yaratib, konstruktor orqali bersin"
     answer: 2
     explain: "Har bir konfiguratsiya parametri murakkablikni modul foydalanuvchisiga o'tkazadi. Modul muallifi muammoni yaxshiroq biladi va bu murakkablikni o'zi ko'tarishi kerak. Parametr faqat foydalanuvchi haqiqatan yaxshiroq qiymat bila oladigan joyda kerak."
   - q: "Nima uchun Ousterhout umumiy maqsadli (somewhat general-purpose) interfeysni tavsiya qiladi?"
     options:
-      - "Chunki u har qanday kelajakdagi talabni qo'llab-quvvatlaydi"
-      - "Chunki u odatda soddaroq va chuqurroq bo'ladi: maxsus holatlar uchun alohida metodlar o'rniga kam sonli umumiy amallar"
-      - "Chunki generiklar har doim tezroq"
-      - "Chunki u test yozishni talab qilmaydi"
+      - "U kelajakdagi har qanday talabni interfeysni o'zgartirmasdan qo'llab-quvvatlaydi"
+      - "U odatda soddaroq va chuqurroq: maxsus metodlar o'rniga kam sonli umumiy amal"
+      - "Generik kod engine tomonidan yaxshiroq optimallashtirilib, tezroq ishlaydi"
+      - "U test yozishni kamaytiradi: umumiy amallarni alohida tekshirish shart emas"
     answer: 1
     explain: "Ousterhout matn muharriri misolida maxsus metodlar (backspace, deleteSelection) o'rniga umumiy insert/delete amallari interfeysni kichraytirishini ko'rsatadi. Bu YAGNI'ga zid emas: maqsad hozirgi ehtiyoj uchun, lekin maxsus holatlarga bog'lanmagan interfeys."
   - q: "Ikki modulni tanlayapsiz. A: 12 ta ommaviy metod, har biri 3-5 qator. B: 2 ta ommaviy metod, ichida 300 qator. Qaysi xulosa to'g'ri?"
     options:
-      - "A har doim yaxshiroq, chunki metodlar qisqa"
-      - "B har doim yaxshiroq, chunki interfeys kichik"
-      - "Ularni solishtirib bo'lmaydi: chuqurlik faqat runtime profiling bilan o'lchanadi"
-      - "Chaqiruvchi uchun B kamroq bilim talab qiladi va bu chuqurlik belgisi, lekin B ichidagi 300 qator ham o'qiluvchan tashkil etilgan bo'lishi kerak"
+      - "A yaxshiroq: qisqa metodlar chaqiruvchiga ham sodda interfeys beradi"
+      - "B yaxshiroq: kichik interfeys ichki kod sifatini ahamiyatsiz qilib qo'yadi"
+      - "Solishtirib bo'lmaydi: chuqurlikni faqat runtime profiling bilan o'lchasa bo'ladi"
+      - "B kam bilim talab qiladi (chuqurlik), lekin ichi ham o'qiluvchan bo'lsin"
     answer: 3
     explain: "Chuqurlik interfeys narxi va funksionallik nisbati. B chaqiruvchidan kam bilim talab qiladi. Lekin bu ichki tuzilishni e'tiborsiz qoldirishga ruxsat emas: implementatsiya ham o'qiladigan bo'lishi kerak. Javob B'ni avtomatik oqlamaydi, uni chuqurlik nuqtai nazaridan baholaydi."
 task:

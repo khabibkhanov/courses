@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Auditda `.env` faylida ma'lumotlar bazasi parolini topdingiz. Keyingi to'g'ri qadam qaysi?"
     options:
-      - "Parol bilan bazaga kirib, haqiqiyligini tasdiqlaysiz"
-      - "Niqoblangan qiymat, fayl yo'li va ruxsatlarini dalil qilib yozasiz va egasiga almashtirishni tavsiya qilasiz; kirib tekshirish faqat alohida ruxsat bilan"
-      - "Parolni hisobotga to'liq ko'chirasiz, mijoz taniy olsin"
-      - "Faylni o'zingiz o'chirasiz"
+      - "Parol bilan bazaga kirib, topilma haqiqiyligini tasdiqlab, natijani dalil qilasiz"
+      - "Niqoblangan qiymat, yo'l va ruxsatlarni yozib, almashtirishni tavsiya qilasiz"
+      - "Parolni hisobotga to'liq ko'chirasiz, mijoz qaysi sir ekanini aniq taniy olishi uchun"
+      - "Sir boshqalarga tushmasligi uchun `.env` faylini o'zingiz o'chirib, keyin xabar berasiz"
     answer: 1
     explain: "Topilgan sir bilan boshqa tizimga kirish alohida amal va alohida ruxsat talab qiladi. Dalil uchun joylashuv, ruxsat va niqoblangan qiymat yetarli. Faylni o'chirish ilovani buzadi."
   - q: "PowerShell tarixida parolli buyruq topildi. Tuzatish tartibi qanday?"
     options:
-      - "Avval parolni almashtirish, keyin tarixni tozalash va usulni o'zgartirish"
-      - "Faqat tarix faylini o'chirish"
-      - "Faqat PSReadLine'ni o'chirib qo'yish"
-      - "Fayl ruxsatini toraytirish yetarli"
+      - "Avval parolni almashtirish, keyin tarixni tozalab, usulni o'zgartirish"
+      - "Tarix faylini o'chirish: parol boshqa joyda saqlanmaydi"
+      - "PSReadLine modulini o'chirib, tarix yozilishini to'xtatish"
+      - "Tarix fayli ruxsatini egasiga toraytirib, parolni qoldirish"
     answer: 0
     explain: "Sir oshkor bo'lgan deb hisoblanadi: nusxasi zaxira, EDR yoki boshqa joyda qolgan bo'lishi mumkin. Almashtirmasdan o'chirish xavfni yopmaydi."
   - q: "`C:\\Windows\\Panther\\unattend.xml` da parol `Hide Sensitive Data` bilan yashirilgan. Nima to'g'ri?"
     options:
-      - "Parol shifrlangan, topilma yo'q"
-      - "Yashirish faqat domen parollari uchun ishlaydi"
-      - "Fayl faqat o'rnatish paytida o'qiladi, keyin o'chadi, shuning uchun xavf yo'q"
-      - "Microsoft hujjatiga ko'ra bu yashirish shifrlash bermaydi, fayl maxfiy deb qaralishi kerak"
+      - "Parol kuchli shifrlangan, shuning uchun uni topilma sifatida yozish shart emas"
+      - "Yashirish domen parollarida ishlaydi, lokal parol esa faylda ochiq matnda qolaveradi"
+      - "Fayl o'rnatish tugashi bilan har doim o'zi o'chadi, shuning uchun amalda xavf yo'q"
+      - "Microsoft'ga ko'ra bu yashirish shifrlash bermaydi: faylni maxfiy deb qarash kerak"
     answer: 3
     explain: "Hujjat buni ochiq aytadi: yashirish himoya emas, va boshqa maxfiy ma'lumot ochiq qolishi mumkin. Qolib ketgan fayl tekshiriladi va o'chiriladi."
   - q: "Winlogon kalitida `AutoAdminLogon=1` va `DefaultPassword` bor. Nega xavfli?"
     options:
-      - "Kompyuter sekin yuklanadi"
-      - "Qiymat faqat LocalSystem uchun ko'rinadi, xavf yo'q"
-      - "Parol registry'da ochiq matnda saqlanadi va hostga kirish huquqi bor akkauntlar uni o'qiy oladi"
-      - "UAC o'chib qoladi"
+      - "Avtomatik kirish yuklanishni sekinlashtiradi va sessiya cheksiz ochiq qoladi"
+      - "Qiymat LocalSystem'ga ko'rinadi, oddiy akkauntlar esa uni o'qiy olmaydi"
+      - "Parol registry'da ochiq matnda turadi va hostga kirgan akkauntlar uni o'qiy oladi"
+      - "Bu sozlama yoqilganda UAC o'chadi va barcha jarayonlar to'liq token oladi"
     answer: 2
     explain: "Microsoft hujjati parol ochiq matnda saqlanishini va kalitni autentifikatsiyalangan foydalanuvchilar masofadan ham o'qiy olishi mumkinligini ogohlantiradi."
   - q: "MS14-025 o'rnatilgan domenda `SYSVOL` ichida eski `cpassword` maydonli XML topildi. Xulosa?"
     options:
-      - "Yangilanish o'rnatilgani uchun xavf yo'q"
-      - "Yangilanish yangi parol kiritishni to'xtatadi, mavjud fayllar qoladi: ularni qo'lda o'chirish va parolni almashtirish kerak"
-      - "Faylni faqat domain admin o'qiy oladi"
-      - "Bu faqat lokal hostga tegishli"
+      - "Yangilanish o'rnatilgani uchun eski `cpassword` qiymatlarini endi ishlatib bo'lmaydi"
+      - "Mavjud fayllar qolaveradi: ularni qo'lda o'chirib, parolni ham almashtirish kerak"
+      - "Xavf past: `SYSVOL` ichidagi siyosat fayllarini faqat Domain Admins o'qiy oladi"
+      - "Qiymat AES bilan shifrlangani uchun uni tiklab bo'lmaydi, fayl arxiv bo'lib qolaveradi"
     answer: 1
     explain: "Byulletenda yangilanish oldindan yaratilgan GPO'larni o'chirmasligi yozilgan. SYSVOL domen foydalanuvchilariga o'qiladi, shuning uchun qoldiq fayl xavfi saqlanadi."
   - q: "Sirni muhit o'zgaruvchisi sifatida unit fayliga `Environment=` bilan yozish haqida nima to'g'ri?"
     options:
-      - "Unit fayllari ko'pincha hammaga o'qiladi; sir `LoadCredential=` yoki faqat root o'qiydigan fayl orqali berilishi kerak"
-      - "Muhit o'zgaruvchisi diskda saqlanmaydi, shuning uchun xavfsiz"
-      - "Bu faqat Windows muammosi"
-      - "Unit faylini faqat servis o'qiydi"
+      - "Unit fayli ko'pincha hammaga o'qiladi: `LoadCredential=` yoki root fayli kerak"
+      - "Muhit o'zgaruvchisi diskka yozilmaydi, shuning uchun bu usul xavfsiz"
+      - "Bu Windows'ga xos muammo, systemd muhitni shifrlab saqlaydi"
+      - "Unit faylini shu servis akkaunti o'qiy oladi, boshqalarga yopiq"
     answer: 0
     explain: "Unit fayli diskdagi oddiy matn va odatda 644. Muhit o'zgaruvchisi jarayon xotirasida ham turadi va log yoki crash dump'ga tushishi mumkin."
 task:

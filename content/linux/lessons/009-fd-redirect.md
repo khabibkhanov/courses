@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ikki buyruq: `ls /yoq /etc/hostname > out 2>&1` va `ls /yoq /etc/hostname 2>&1 > out`. Ikkinchisida xato xabari qayerga tushadi?"
     options:
-      - "`out` fayliga, chunki ikkalasi ham bir xil buyruq"
-      - "Terminalga: `2>&1` bajarilganda stdout hali terminal edi, stderr terminalga nusxalandi, keyin faqat stdout faylga o'tdi"
-      - "Hech qayerga, xato yo'qoladi"
-      - "`out` fayliga, chunki `2>&1` har doim eng oxirida hisoblanadi"
+      - "`out` fayliga: `2>&1` ikkala oqimni birlashtiradi, uning turgan o'rni ahamiyatsiz"
+      - "Terminalga: `2>&1` paytida fd 1 hali terminal edi, `> out` keyin keldi"
+      - "Hech qayerga: stderr yopilgan fd 1 ga nusxalanadi va xato xabari butunlay yo'qoladi"
+      - "`out` fayliga: shell `> out` kabi fayl redirect'ini avval, `2>&1` ni keyin bajaradi"
     answer: 1
     explain: "Redirect'lar chapdan o'ngga ketma-ket bajariladi. `2>&1` \"fd 2 hozirgi fd 1 ning ko'rsatgan joyiga ishora qilsin\" degani, joriy lahzada fd 1 terminal. Keyingi `> out` faqat fd 1 ni o'zgartiradi. Birinchi buyruqda tartib teskari, shuning uchun ikkalasi faylga tushadi."
   - q: "Oddiy foydalanuvchi `sudo echo 1 > /etc/l09.conf` ni bajaradi va `Permission denied` oladi. Sudo parol so'ramagan bo'lsa ham nega?"
     options:
-      - "`echo` buyrug'i sudo ostida ishlamaydi"
-      - "`/etc` ga hech kim yoza olmaydi"
-      - "sudo `>` operatorini taqiqlaydi"
-      - "Redirect'ni sudo emas, foydalanuvchining shell'i fork'dan keyin, sudo exec qilinishidan oldin bajaradi: fayl oddiy foydalanuvchi huquqi bilan ochiladi. To'g'ri yo'li: `echo 1 | sudo tee /etc/l09.conf`"
+      - "`echo` shell builtin'i, sudo uni root huquqi bilan emas, oddiy `sh` ichida ishlatadi"
+      - "`/etc` fayl tizimi himoyalangan: unga yozish uchun sudo ham yetmaydi, `su -` kerak"
+      - "sudo xavfsizlik uchun `>` operatorini filtrlaydi va faylni ochishga ruxsat bermaydi"
+      - "`>` ni sudo emas, foydalanuvchining shell'i sudo'dan oldin o'z huquqi bilan bajaradi"
     answer: 3
-    explain: "Shell har redirect'ni buyruqni exec qilishdan oldin o'zi bajaradi. Shuning uchun `open` chaqiruvi sudo'ning huquqi bilan emas, shell'ning (oddiy foydalanuvchi) huquqi bilan ketadi. `tee` esa sudo ostida ishlaydi va faylni root sifatida ochadi."
+    explain: "Shell har redirect'ni buyruqni exec qilishdan oldin o'zi bajaradi. Shuning uchun `open` chaqiruvi sudo'ning huquqi bilan emas, shell'ning (oddiy foydalanuvchi) huquqi bilan ketadi. To'g'ri yo'li: `echo 1 | sudo tee /etc/l09.conf`, bunda `tee` sudo ostida ishlaydi va faylni root sifatida ochadi."
   - q: "Ikkita cron vazifa bitta `/var/log/jobs.log` ga yozadi. Biri `> jobs.log`, ikkinchisi `>> jobs.log` ishlatadi va ikkalasi bir vaqtda ishlaydi. Nima uchun `>>` ishonchli, `>` esa yozuvlarni bir-birining ustidan yozadi?"
     options:
-      - "`>>` ma'lumotni xotirada yig'ib, oxirida yozadi"
-      - "`>` faylni bloklab qo'yadi, `>>` esa yo'q"
-      - "`>>` faylni O_APPEND bilan ochadi: har `write` oldidan offset oxiriga qo'yilishi va yozish bitta atomik amal. `>` esa O_TRUNC bilan ochib, har jarayonning o'z offseti 0 dan boshlanadi"
-      - "`>>` ni faqat root ishlata oladi"
+      - "`>>` ma'lumotni xotirada yig'ib, jarayon tugaganda bir marta yozadi, `>` esa darhol yozadi"
+      - "`>` faylni faqat bitta yozuvchiga bloklaydi, `>>` esa navbat (lock) bilan birga ochadi"
+      - "`>>` O_APPEND bilan har yozuvni oxiriga qo'yadi, `>` da offsetlar alohida"
+      - "`>>` ikkala jarayonga umumiy bitta offset beradi, `>` esa har biriga alohida fayl yaratadi"
     answer: 2
     explain: "Ikki alohida `open` ikkita alohida open file description beradi, har birida o'z offseti. Append rejimida kernel har yozuvdan oldin offsetni fayl oxiriga qo'yadi va yozadi (bir atomik qadam), shuning uchun yozuvlar aralashmaydi. `>` bilan ikkinchi jarayon boshiga qaytib, oldingisini bosib ketadi."
   - q: "`ls -l /proc/<pid>/fd` da `4 -> /var/log/app.log (deleted)` ko'rinadi, `df` esa disk to'la ekanini ko'rsatadi, `du` esa kam. Nima bo'lgan?"
     options:
-      - "`app.log` o'chirilgan (masalan, logrotate), lekin jarayon fd'ni ochiq tutib turibdi: inode va bloklar fd yopilguncha bo'shamaydi"
-      - "Fayl tizimi buzilgan, `fsck` kerak"
-      - "Kernel o'chirilgan faylni 24 soat saqlaydi"
-      - "`du` faylning yarmini hisoblaydi"
+      - "Log o'chirilgan, lekin ochiq qolgan fd uning bloklarini hali ushlab turibdi"
+      - "Fayl tizimi buzilgan: inode yo'qolib, bloklar band qolgan, `fsck` kerak"
+      - "Kernel o'chirilgan fayllarni tiklash uchun 24 soat davomida diskda saqlaydi"
+      - "`du` ochiq fayllarni yarim hajmda sanaydi, chunki ularning buferi xotirada"
     answer: 0
     explain: "unlink faqat katalog yozuvini olib tashlaydi. Inode va bloklar hech bir nom va hech bir ochiq description qolmaganda bo'shaydi. Ochiq fd ushlab turgani uchun `df` band joyni ko'rsatadi, `du` esa nomlari bor fayllarni yuradi va shu faylni ko'rmaydi. Yechim: jarayonni log faylini qayta ochishga majburlash (signal, reload) yoki restart."
   - q: "`python3 yozuvchi.py > out.txt 2>&1` ishlatganda faylda stderr satrlari stdout satrlaridan oldin turadi, garchi dastur ularni teskari tartibda yozgan. Buyruq tartibi to'g'ri. Sabab?"
     options:
-      - "Kernel stderr'ni ustun qo'yadi"
-      - "Dastur ichidagi stdio buffer: stdout fayl yoki pipe'ga ulanganda blok bo'yicha buferlanadi (terminalda satr bo'yicha), stderr esa buferlanmaydi, shuning uchun u oldin yetib boradi"
-      - "`2>&1` ikki oqimni tartiblab yozishni kafolatlamaydi, shuning uchun shell ularni almashtiradi"
-      - "Fayl tizimi yozuvlarni alifbo bo'yicha tartiblaydi"
+      - "Kernel stderr'ni ustuvor oqim deb biladi va uni diskka stdout'dan oldin yozadi"
+      - "stdout faylda blok bo'yicha buferlanadi, stderr esa darhol yoziladi"
+      - "`2>&1` faylni ikki marta ochadi va ikki offset tufayli satrlar o'rni almashadi"
+      - "Shell stderr redirect'ini avval ulaydi, shuning uchun uning satrlari boshga tushadi"
     answer: 1
     explain: "Redirect ikkala fd'ni bitta description'ga ulaydi, tartib esa dasturning `write` chaqiruvlari ketma-ketligiga bog'liq. Python (va C stdio) stdout'ni terminal bo'lmasa katta blok bilan buferlaydi, chiqish chiqish vaqtida yoki bufer to'lganda `write` qilinadi. `PYTHONUNBUFFERED=1`, `python3 -u` yoki `stdbuf` bilan tartib tiklanadi."
-  - q: "Skript boshida `exec <&-` (stdin yopildi), keyin `exec 5< ma'lumot.txt` emas, oddiy `open` bilan fayl ochiladi. Kutilmagan xatti-harakat nima bo'lishi mumkin?"
+  - q: "Dastur stdin'i yopilgan holda ishga tushirildi (`exec <&-`), keyin u oddiy `open` bilan fayl ochadi. Kutilmagan xatti-harakat nima bo'lishi mumkin?"
     options:
-      - "Fayl albatta fd 5 oladi"
-      - "`open` har doim xato beradi"
-      - "Fayl eng kichik bo'sh fd, ya'ni 0 ni oladi, endi dastur stdin deb o'ylab o'qigan joy shu fayl bo'lib qoladi"
-      - "Kernel yopilgan stdin'ni avtomatik `/dev/null` ga ulaydi"
+      - "Fayl fd 3 ni oladi: 0, 1, 2 raqamlari yopilgan bo'lsa ham kernel'da band turadi"
+      - "`open` xato beradi: stdin yopilgan jarayon yangi fayl deskriptori ola olmaydi"
+      - "Fayl eng kichik bo'sh fd 0 ni oladi va stdin'dan o'qiydigan kod endi shu faylni o'qiydi"
+      - "Kernel yopilgan fd 0 ni `/dev/null` ga ulaydi, fayl esa odatdagidek fd 3 ni oladi"
     answer: 2
     explain: "open va dup har doim eng kichik bo'sh fd raqamini qaytaradi (open(2)). Agar 0 yopilgan bo'lsa, birinchi ochilgan fayl 0 bo'ladi. Shu sababli demonlar stdin, stdout, stderr ni yopmasdan `/dev/null` ga yo'naltirishadi: yopilgan standart fd'lar keyin ochilgan fayl yoki socket'ni tasodifan o'z o'ringa oladi."
 task:

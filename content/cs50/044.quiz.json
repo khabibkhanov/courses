@@ -15,10 +15,10 @@
     {
       "q": "SQLite'da `books.author_id INTEGER REFERENCES authors(id)` e'lon qilingan, lekin `INSERT INTO books VALUES (1, 'X', 99)` mavjud bo'lmagan 99-muallif bilan xatosiz o'tdi. Sabab?",
       "options": [
-        "INTEGER ustunlarda foreign key tekshirilmaydi",
-        "REFERENCES faqat ON DELETE CASCADE bilan ishlaydi",
-        "authors.id UNIQUE emas",
-        "Foreign key majburlash sukut bo'yicha o'chiq, shu ulanishda PRAGMA foreign_keys = ON berilmagan"
+        "INTEGER tipidagi ustunlarda SQLite foreign key'ni umuman tekshira olmaydi",
+        "REFERENCES ON DELETE CASCADE yozilgan bo'lsagina tekshiruvni yoqadi",
+        "authors.id UNIQUE bo'lmagani uchun 99 qiymati tekshirilmay o'tadi",
+        "Ulanishda PRAGMA foreign_keys = ON berilmagan, u sukut bo'yicha o'chiq"
       ],
       "answer": 3,
       "why": "SQLite eski bazalar bilan moslik uchun foreign key'larni sukut bo'yicha majburlamaydi. PRAGMA har bir ulanishda alohida yoqiladi."
@@ -26,10 +26,10 @@
     {
       "q": "Kitobxonlar va kitoblar orasidagi many-to-many bog'lanishni, olish sanasi bilan birga, qanday saqlash to'g'ri?",
       "options": [
-        "readers jadvaliga book_ids TEXT ustunini qo'shib, '1,3,7' ko'rinishida yozish",
-        "books jadvaliga reader_id ustunini qo'shish",
-        "reader_id va book_id foreign key'lari hamda taken_on ustuni bor alohida loans jadvali",
-        "readers va books ni bitta jadvalga birlashtirish"
+        "readers ga book_ids TEXT ustunini qo'shib, '1,3,7' deb yozish",
+        "books ga reader_id va taken_on ustunlarini qo'shib qo'yish",
+        "reader_id, book_id va taken_on bor alohida loans jadvali",
+        "readers va books ni bitta umumiy katta jadvalga birlashtirish"
       ],
       "answer": 2,
       "why": "Many-to-many bog'lovchi jadval bilan ifodalanadi. Olish sanasi kitobxonga ham, kitobga ham emas, ularning bog'lanishiga tegishli, shuning uchun shu jadvalda."
@@ -37,10 +37,10 @@
     {
       "q": "`authors a LEFT JOIN books b ON b.author_id = a.id WHERE b.year >= 2020` so'rovida kitobsiz mualliflar natijaga tushmadi. Barcha mualliflarni saqlab, faqat 2020-yildan beri chiqqan kitoblarni juftlash uchun nima qilish kerak?",
       "options": [
-        "WHERE ga OR b.year IS NULL emas, shartni ON ga ko'chirish: ON b.author_id = a.id AND b.year >= 2020",
-        "LEFT JOIN o'rniga INNER JOIN yozish",
-        "GROUP BY a.id qo'shish",
-        "DISTINCT qo'shish"
+        "b.year >= 2020 shartini WHERE dan ON qismiga ko'chirish",
+        "LEFT JOIN o'rniga INNER JOIN yozib, WHERE ni qoldirish",
+        "WHERE dan keyin GROUP BY a.id qo'shib, mualliflarni yig'ish",
+        "SELECT ga DISTINCT qo'shib, yo'qolganlarni qaytarish"
       ],
       "answer": 0,
       "why": "WHERE JOIN dan keyin ishlaydi va NULL'li qatorlarda b.year >= 2020 UNKNOWN bo'lib, ular tashlanadi. ON dagi shart faqat qaysi juftlar qo'shilishini belgilaydi."
@@ -48,21 +48,21 @@
     {
       "q": "`SELECT name FROM authors WHERE id NOT IN (SELECT author_id FROM books)` bo'sh natija berdi, garchi kitobsiz muallif bor bo'lsa ham. Eng to'g'ri tuzatish?",
       "options": [
-        "Subquery'ga ORDER BY qo'shish",
-        "IN o'rniga = ishlatish",
-        "PRAGMA foreign_keys = ON yozish",
-        "NOT IN o'rniga NOT EXISTS (SELECT 1 FROM books b WHERE b.author_id = authors.id) ishlatish"
+        "Subquery'ga ORDER BY qo'shib, author_id'larni tartiblab solishtirish",
+        "NOT IN o'rniga `!=` yozib, id ni subquery natijasi bilan solishtirish",
+        "Avval PRAGMA foreign_keys = ON yozib, bog'lanishni yoqish",
+        "NOT IN o'rniga mos kitob qatorini tekshiradigan NOT EXISTS yozish"
       ],
       "answer": 3,
-      "why": "books.author_id da NULL bor, va x NOT IN (..., NULL) hech qachon TRUE bo'lmaydi. NOT EXISTS qiymat solishtirmaydi, faqat qator borligini tekshiradi."
+      "why": "books.author_id da NULL bor, va x NOT IN (..., NULL) hech qachon TRUE bo'lmaydi. NOT EXISTS (SELECT 1 FROM books b WHERE b.author_id = authors.id) qiymat ro'yxatini solishtirmaydi, faqat qator borligini tekshiradi."
     },
     {
       "q": "Anvar 2 marta, Barno 2 marta, Sardor 1 marta mos kitob olgan. `readers JOIN loans` bilan yozilgan so'rov 5 qator, `WHERE id IN (SELECT reader_id FROM loans ...)` bilan yozilgani 3 qator berdi. Nega?",
       "options": [
-        "IN subquery NULL'larni tashlab yuboradi",
-        "JOIN har bir mos loans qatori uchun alohida natija qatori beradi, IN esa faqat borligini tekshiradi va kitobxonni takrorlamaydi",
-        "JOIN Cartesian product beradi",
-        "IN faqat birinchi 3 qatorni qaytaradi"
+        "IN subquery'dagi NULL reader_id'larni tashlab, 2 qatorni yo'qotadi",
+        "JOIN har mos loans qatoriga qator beradi, IN esa borligini tekshiradi",
+        "JOIN Cartesian product qurib, har kitobxonni har bir loan bilan juftlaydi",
+        "IN subquery sukut bo'yicha natijadan dastlabki 3 ta qatorni qaytaradi"
       ],
       "answer": 1,
       "why": "One-to-many bo'ylab JOIN 'bir' tomonni 'ko'p' tomondagi har bir juft uchun takrorlaydi: 2 + 2 + 1 = 5. IN esa har kitobxon uchun ha/yo'q savoli."
@@ -70,10 +70,10 @@
     {
       "q": "`readers(id)` va `loans(reader_id REFERENCES readers(id) ON DELETE CASCADE)`, foreign key yoqilgan. 1-kitobxonning 2 ta loans yozuvi bor. `DELETE FROM readers WHERE id = 1` dan keyin nima bo'ladi?",
       "options": [
-        "Kitobxon va uning 2 ta loans yozuvi o'chadi, changes() esa 1 qaytaradi",
-        "Buyruq FOREIGN KEY xatosi bilan rad etiladi",
-        "Kitobxon o'chadi, uning loans yozuvlarida reader_id NULL bo'ladi",
-        "Faqat loans yozuvlari o'chadi, kitobxon qoladi"
+        "Kitobxon va 2 ta loans yozuvi o'chadi, changes() esa 1 qaytaradi",
+        "Buyruq FOREIGN KEY xatosi bilan rad etiladi, changes() 0 qoladi",
+        "Kitobxon o'chadi, loans dagi reader_id NULL bo'ladi, changes() 1",
+        "2 ta loans yozuvi o'chadi, kitobxon qoladi, changes() 2 qaytaradi"
       ],
       "answer": 0,
       "why": "CASCADE o'chirishni bola qatorlarga uzatadi. changes() faqat to'g'ridan-to'g'ri o'chirilgan qatorlarni sanaydi, shuning uchun 1."
@@ -81,10 +81,10 @@
     {
       "q": "SQLite'da `CREATE TABLE t (code TEXT PRIMARY KEY, name TEXT)` yaratilgan (WITHOUT ROWID emas, `NOT NULL` yozilmagan). `INSERT INTO t (code, name) VALUES (NULL, 'x')` nima qiladi?",
       "options": [
-        "Doim NOT NULL constraint xatosini beradi",
-        "Qatorni jimgina o'tkazib yuboradi",
-        "Qatorni qo'shadi: tarixiy xato tufayli INTEGER PRIMARY KEY bo'lmagan primary key NULL qabul qiladi",
-        "code ga avtomatik 1 qiymatini beradi"
+        "NOT NULL xatosini beradi, chunki PRIMARY KEY doim NULL'ni rad etadi",
+        "Qatorni jimgina o'tkazib yuboradi: NULL kalit indeksga tushmaydi",
+        "Qatorni qo'shadi: bunday TEXT PRIMARY KEY NULL qiymatni qabul qiladi",
+        "code ustuniga AUTOINCREMENT kabi 1 qiymatini o'zi berib qo'shadi"
       ],
       "answer": 2,
       "why": "SQLite hujjatiga ko'ra eski versiyalardagi xato tufayli INTEGER PRIMARY KEY bo'lmagan, NOT NULL deb yozilmagan primary key ustuni NULL ni qabul qiladi. Shuning uchun matn kalitga NOT NULL qo'shiladi."

@@ -22,42 +22,42 @@ quiz:
     explain: "Shell va konteyner runtime'lari signal bilan o'lgan jarayon uchun 128 + signal raqamini ko'rsatadi: SIGTERM 15, shuning uchun 143. SIGKILL 9 va 137 beradi (OOM kill ham shunday), segmentation fault SIGSEGV 11 va 139. Kernel wait status'da 'exit code' va 'signal' alohida maydonlar; 128+n shell kelishuvi."
   - q: "Jarayon SIGUSR1 ni blokladi. Boshqa jarayon unga shu signal'ni 5 marta yubordi, keyin jarayon blokni olib tashladi. Handler necha marta ishlaydi?"
     options:
-      - "5 marta: har signal navbatga turadi"
-      - "0 marta: bloklangan signal yo'qoladi"
-      - "1 marta: standart signal'lar navbatga turmaydi, pending to'plamda bitta bit"
-      - "2 marta: birinchisi va oxirgisi saqlanadi"
+      - "5 marta: blok paytida kelgan har bir signal navbatga yozilib, keyin yetkaziladi"
+      - "0 marta: bloklangan paytda yuborilgan signal'lar saqlanmasdan tashlab yuboriladi"
+      - "1 marta: standart signal navbatga turmaydi, pending'da bitta bit"
+      - "2 marta: kernel birinchi va oxirgi signal'ni saqlab, oradagilarini tashlaydi"
     answer: 2
     explain: "Standart signal'lar uchun pending to'plam oddiy bit maskasi: signal allaqachon pending bo'lsa, yangisi yo'qoladi. Real-time signal'lar (SIGRTMIN va undan yuqori) esa navbatga turadi va har biri alohida yetkaziladi. Shuning uchun signal bilan 'hodisalarni sanab' bo'lmaydi."
   - q: "Konteynerda Node.js ilovasi PID 1. Tashqaridan `kill -TERM 1` yuborildi, ilovada `process.on('SIGTERM')` yo'q. Nima bo'ladi?"
     options:
-      - "Ilova darhol o'ladi, chunki SIGTERM default harakati Term"
-      - "Signal e'tiborsiz qoladi: PID 1 ga handler o'rnatilmagan signal'lar yetkazilmaydi"
-      - "Kernel signal'ni keyingi jarayonga yo'naltiradi"
-      - "Docker avtomatik SIGKILL yuboradi"
+      - "Ilova darhol o'ladi, chunki SIGTERM'ning default harakati PID 1 uchun ham Term bo'ladi"
+      - "Signal e'tiborsiz: PID 1 ga handler'siz signal'ning default harakati qo'llanmaydi"
+      - "Kernel signal'ni PID 1 o'rniga uning birinchi bola jarayoniga yo'naltiradi"
+      - "Docker buni sezib, jarayonga darhol SIGKILL yuboradi va konteynerni yopadi"
     answer: 1
     explain: "kill(2) bo'yicha PID 1 ga faqat u handler o'rnatgan signal'lar yetib boradi (SIGKILL va SIGSTOP istisno: ota namespace'dan yuborilsa majburan yetkaziladi). Shu sabab handler yozmagan PID 1 SIGTERM ga javob bermaydi va `docker stop` 10 soniya kutib SIGKILL yuboradi (59-darsda batafsil)."
   - q: "`kill -0 4242` buyrug'i 0 qaytardi. Bu nimani isbotlaydi?"
     options:
-      - "4242 jarayoni ishlayapti va sog'lom"
-      - "4242 jarayoni signal'ga javob beradi"
-      - "4242 jarayoni to'xtatildi (Stop holatida)"
-      - "4242 PID mavjud (zombie ham bo'lishi mumkin) va sizda unga signal yuborish huquqi bor, lekin u ishlayotganini yoki sog'lomligini isbotlamaydi"
+      - "4242 jarayoni ishlayapti va so'rovlarga javob bera oladigan sog'lom holatda"
+      - "4242 jarayonida signal handler bor va u kelgan signal'ga javob qaytardi"
+      - "4242 jarayoni hozir `T` holatida to'xtatilgan va `SIGCONT` ni kutib turibdi"
+      - "4242 PID mavjud va signal yuborishga ruxsat bor, sog'lomligi isbotlanmaydi"
     answer: 3
     explain: "sig=0 hech narsa yubormaydi, faqat mavjudlik va ruxsat tekshiriladi. Zombie jarayon ham mavjud, shuning uchun u ham 0 beradi, osilib qolgan jarayon ham. Sog'lomlik uchun aniq health tekshiruv (HTTP, socket) kerak. Ruxsat yo'q bo'lsa EPERM, mavjud bo'lmasa ESRCH."
   - q: "Worker jarayoni `kill -9` bilan o'ldirilgandan keyin vaqtinchalik fayllari va lock fayli qolib ketdi. Nega?"
     options:
-      - "SIGKILL jarayonga yetkazilmaydi, shuning uchun u o'lmaydi"
-      - "Kernel SIGKILL da jarayonning fayllarini o'chirmaydi, lekin buni jarayon o'zi qilishi kerak edi"
-      - "SIGKILL ushlanmaydi va bloklanmaydi: jarayon hech qanday cleanup kodini bajarmaydi, ochiq fd'lar yopiladi, lekin fayl tizimidagi lock fayli va temp fayllar qoladi"
-      - "SIGKILL faqat bola jarayonlarni o'ldiradi"
+      - "SIGKILL ilova kodiga yetib bormagan: jarayon hali tirik va fayllarni ushlab turibdi"
+      - "Kernel SIGKILL paytida ilovaning cleanup handler'ini chaqiradi, lekin u ulgurmagan"
+      - "SIGKILL'ni ushlab bo'lmaydi: cleanup kodi ishlamaydi va fayllar diskda qoladi"
+      - "SIGKILL fd'larni yopmay qoldiradi, shu sabab kernel ochiq fayllarni o'chira olmaydi"
     answer: 2
     explain: "SIGKILL kernel tomonidan bajariladi: handler yo'q, finally yo'q, `exit` event yo'q. Kernel fd'larni yopadi va xotirani qaytaradi, lekin ilova darajasidagi tozalash (lock fayli, temp fayl, ochiq tranzaksiya) bajarilmaydi. Shuning uchun avval SIGTERM, faqat kutish muddati tugagandan keyin SIGKILL."
   - q: "`ps` chiqishida jarayon holati `T`. Uni qanday davom ettirasiz va nima bo'lganini qanday bilasiz?"
     options:
       - "`kill -CONT <pid>`: jarayon SIGSTOP yoki SIGTSTP (Ctrl+Z) bilan to'xtatilgan"
-      - "`kill -TERM <pid>`: T - terminated degani"
-      - "`kill -HUP <pid>`: T holatdagi jarayonni faqat HUP uyg'otadi"
-      - "Hech narsa qilib bo'lmaydi, jarayon o'lgan"
+      - "`kill -TERM <pid>`: `T` terminated degani, jarayonni yakuniy o'chirish kerak"
+      - "`kill -HUP <pid>`: `T` uzilgan terminal degani, HUP uni qayta ulab beradi"
+      - "Davom ettirib bo'lmaydi: `T` jarayon tugagan va ota `wait` qilishini kutyapti"
     answer: 0
     explain: "T - stopped. Uni SIGSTOP, SIGTSTP, SIGTTIN yoki SIGTTOU to'xtatadi va SIGCONT davom ettiradi. SIGKILL esa to'xtatilgan jarayonni ham o'ldiradi. SIGTERM handler yoki default harakat bilan o'ldirishi mumkin, lekin 'T = terminated' noto'g'ri tasavvur: o'lgan jarayon Z (zombie) holatida bo'ladi."
 task:

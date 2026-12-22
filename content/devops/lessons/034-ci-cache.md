@@ -14,50 +14,50 @@ sources:
 quiz:
 - q: 'Kesh key''i `npm-${{ hashFiles(''**/package-lock.json'') }}`, `restore-keys: npm-`. Dasturchi yangi bog''liqlik qo''shdi va `package-lock.json` o''zgardi. Keyingi run''da nima bo''ladi?'
   options:
-  - Eski kesh yangi key bilan qayta yoziladi va tarkibi yangilanadi
-  - Aniq key topilmaydi (miss), `restore-keys` prefiksi bilan eng yangi kesh tiklanadi (`cache-hit` false), job muvaffaqiyatli bo'lsa yangi key bilan yangi kesh saqlanadi
-  - 'Run xato bilan tugaydi: key o''zgarganda action to''xtaydi'
-  - Hech narsa tiklanmaydi, chunki prefiks mos kelishi faqat bir xil branch ichida ishlaydi
+  - "Eski kesh topilib, shu key ostida yangi paketlar bilan joyida qayta yoziladi"
+  - "Aniq key miss, `npm-` prefiksi bo'yicha eski kesh tiklanib, yangisi saqlanadi"
+  - "Run yiqiladi: key o'zgarganda `fail-on-cache-miss` default holatda yoqilgan"
+  - "Hech narsa tiklanmaydi: `restore-keys` faqat aynan bir xil hash'da ishlaydi"
   answer: 1
   explain: 'Kesh o''zgarmas: mavjud key''ning tarkibini yangilab bo''lmaydi, faqat yangi key bilan yangi kesh yaratiladi. Aniq mos kelmasa restore-keys prefiksi bo''yicha eng yangi kesh tiklanadi (npm uchun bu ko''pchilik paketlarni yuklamaslik degani), `cache-hit` esa faqat aniq key mos kelganda true. Branch scope qoidasi alohida: joriy va default branch ichida qidiriladi.'
 - q: '`feature/a` branch''ida kesh saqlandi. Yaqinda ochilgan `feature/b` (ikkalasi `main` dan tarqalgan) shu keshni topa olmaydi. Sabab?'
   options:
-  - Kesh faqat 24 soat yashaydi
-  - Kesh faqat bir xil workflow faylida ko'rinadi
-  - Key'lar hash tufayli har safar farq qiladi
-  - Workflow run'i faqat joriy branch, base branch va default branch keshlarini ko'radi; qo'shni (sibling) branch keshi ko'rinmaydi
+  - "Kesh saqlangandan 24 soat o'tib o'chadi, `feature/b` esa keyinroq ochilgan"
+  - "Kesh uni yozgan workflow run'iga bog'langan, boshqa run uni o'qiy olmaydi"
+  - "`hashFiles` key'ga branch nomini qo'shadi, shuning uchun key'lar farq qiladi"
+  - "Run joriy, base va default branch keshini ko'radi, qo'shni branch'nikini emas"
   answer: 3
   explain: 'Hujjat: run joriy branch''dagi yoki default branch''dagi keshni tiklay oladi (PR bo''lsa base branch ham); bola va qo''shni branch keshlari ko''rinmaydi. Shuning uchun main''da ishlaydigan CI''ni cache''ni yangilab turishi muhim: boshqa hamma branch''lar undan boshlaydi.'
 - q: 'Matrix''dagi ikkita job `actions/upload-artifact@v4` bilan bir xil `name: coverage` ga yuklamoqchi bo''ldi. Ikkinchisi yiqildi. Nega va qanday tuzatiladi?'
   options:
-  - 'v4 da artifact o''zgarmas: bir run ichida nom noyob bo''lishi kerak (409 Conflict); nomga matrix qiymatini qo''shing, keyin birlashtirib yuklab oling'
-  - Ikkinchi job birinchisining artifact'ini avtomatik qo'shib oladi, xato runner xotirasi to'lganidan
-  - '`retention-days` ni oshirish kerak'
-  - Artifact faqat `needs` bilan bog'langan job'larga yuklanadi
+  - "v4 da artifact o'zgarmas: har job'ga noyob nom berish kerak"
+  - "Ikkinchisi birinchisiga qo'shilayotganda hajm limiti to'lgan"
+  - "Ikkala job'da `retention-days` ni har xil qilib yozish kerak"
+  - "Matrix job'lari `needs` bilan bog'lanib, navbat bilan yuklashi kerak"
   answer: 0
   explain: 'Artifact''lar v4 da o''zgarmas deb hisoblanadi; bir workflow run''da bir nom ikki marta yuklansa konflikt chiqadi. Odatiy yechim: `coverage-${{ matrix.n }}` kabi noyob nomlar va keyingi job''da barchasini yuklab olish (`download-artifact` nomsiz hamma artifact''ni oladi). Retention muddati nomlar to''qnashuviga aloqasi yo''q.'
 - q: 'Cache action''dan keyin: `if: steps.npm-cache.outputs.cache-hit != ''true''` bilan `npm ci` ishlaydi. Kesh `restore-keys` prefiksi bilan tiklangan bo''lsa (aniq key topilmagan), bu step ishlaydimi?'
   options:
-  - 'Yo''q: kesh tiklangan, demak `cache-hit` true'
-  - Faqat `fail-on-cache-miss` berilsa
-  - 'Ha: `cache-hit` faqat aniq key mos kelganda true, partial tiklashda false, shuning uchun o''rnatish bajariladi va yangilangan bog''liqliklar saqlanadi'
-  - Ha, lekin faqat Windows'da
+  - "Yo'q: prefiks bo'yicha kesh tiklandi, demak `cache-hit` `'true'` bo'ladi"
+  - "Faqat `fail-on-cache-miss: true` berilsa, aks holda step skipped bo'ladi"
+  - "Ha: `cache-hit` faqat aniq key mos kelganda `'true'` bo'ladi"
+  - "Yo'q: partial tiklashda `npm ci` keraksiz, `node_modules` tayyor sanaladi"
   answer: 2
   explain: 'Hujjat: `cache-hit` aniq key topilganini bildiradi. restore-keys orqali tiklangan kesh eski bo''lishi mumkin, shuning uchun step''lar keyingi o''rnatishni qayta ishga tushiradi (u tezroq bo''ladi, chunki ko''p narsa keshda bor) va job muvaffaqiyatli bo''lsa yangi kesh yoziladi.'
 - q: '`docker/build-push-action` da `cache-to: type=gha` (mode ko''rsatilmagan), Dockerfile esa ikki stage''li. Keyingi build''larda `npm ci` qatlami har safar qayta bajariladi. Eng ehtimoliy sabab?'
   options:
-  - '`mode` default''i `min`: faqat yakuniy image''ga kirgan qatlamlar eksport qilinadi, builder stage''dagi `npm ci` qatlami kesh''ga tushmaydi; `mode=max` kerak'
-  - '`type=gha` faqat bitta stage''li Dockerfile bilan ishlaydi'
-  - GitHub kesh'ni 1 soatdan keyin o'chiradi
-  - '`cache-from` ni qo''shish shart emas, `cache-to` o''zi yetadi'
+  - "`mode` default'i `min`: builder stage qatlamlari kesh'ga umuman yozilmaydi"
+  - "`type=gha` multi-stage'ni qo'llamaydi, u faqat bitta stage'li faylda ishlaydi"
+  - "GitHub Actions keshi har bir run tugagach tozalanadi, keyingisiga hech narsa qolmaydi"
+  - "`npm ci` tarmoqqa chiqadigan `RUN` bo'lgani uchun BuildKit uni keshlamaydi"
   answer: 0
   explain: Docker hujjatida `gha` backend'ining `mode` default'i `min`. `min` rejimida faqat natijaviy image qatlamlari eksport qilinadi, multi-stage'da oraliq (builder) stage qatlamlari tushmaydi. `max` hamma stage'lar qatlamlarini eksport qiladi (kesh hajmi katta bo'ladi). Kesh'ni tiklash uchun `cache-from` ham kerak.
 - q: Public repo'da `pull_request_target` workflow'i `actions/cache` bilan `npm ci` natijasini saqlamoqchi. Hujjatga ko'ra nima bo'ladi?
   options:
-  - Kesh default branch scope'iga yoziladi va keyingi hamma workflow'lar undan foydalanadi
-  - Workflow ishga tushmaydi
-  - 'Job yiqiladi: `pull_request_target` da kesh umuman mavjud emas'
-  - Tiklash ishlaydi, lekin saqlash faqat o'qish huquqi bo'lgani uchun muvaffaqiyatsiz bo'ladi (ogohlantirish), step va job yiqilmaydi
+  - "Kesh default branch scope'iga yoziladi va keyingi barcha workflow'lar uni oladi"
+  - "`actions/cache` step'i ko'rinishidayoq workflow ishga tushmay, rad etiladi"
+  - "Job yiqiladi: `pull_request_target` da kesh xizmati butunlay o'chirilgan"
+  - "Tiklash ishlaydi, saqlash esa ogohlantirish bilan o'tmaydi"
   answer: 3
   explain: 'Kesh zaharlashdan himoya: `push`, `workflow_dispatch`, `schedule` kabi ishonchli trigger''lar default branch keshini yoza oladi; `pull_request_target`, `issue_comment`, `workflow_run` default branch kontekstida faqat o''qiydi. Saqlash muvaffaqiyatsiz bo''ladi, lekin step va job yiqilmaydi: log''da ogohlantirish. Yechim: keshni `push` workflow''i yozsin, bu workflow esa `actions/cache/restore` ishlatsin.'
 task:

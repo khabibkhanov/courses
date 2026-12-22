@@ -26,50 +26,50 @@ sources:
 quiz:
   - q: "AS64496 o'z mijozi AS64500 dan `192.0.2.0/24` marshrutini oldi va peer AS64497 dan `198.51.100.0/24` ni oldi. Odatdagi siyosatga ko'ra AS64496 ularni qaysi qo'shnilarga e'lon qiladi?"
     options:
-      - "Ikkalasini hamma qo'shnilarga: peer, provayder va mijozlarga"
-      - "Ikkalasini faqat provayderiga"
-      - "Mijozdan olinganini hammaga, peer'dan olinganini faqat mijozlariga (peer va provayderga yo'q)"
-      - "Hech birini e'lon qilmaydi: AS faqat o'z prefikslarini e'lon qiladi"
+      - "Ikkalasini ham hamma qo'shniga: peer, provayder va mijozlariga"
+      - "Ikkalasini ham provayderiga, peer va mijozlariga esa hech birini"
+      - "Mijoznikini hammaga, peer'nikini faqat mijozlariga"
+      - "Hech birini: AS faqat o'ziga tegishli prefikslarni e'lon qiladi"
     answer: 2
     explain: "Mijozdan o'rganilgan marshrut daromad keltiradi (mijoz sizga to'laydi), shuning uchun hammaga beriladi. Peer yoki provayderdan o'rganilgani boshqa peer yoki provayderga berilsa, siz ularga bepul transit xizmat qilib qo'yasiz, shu sababli faqat mijozlarga beriladi. Aks holda yo'l valley-free bo'lmaydi va route leak paydo bo'ladi."
   - q: "Yo'l `E > M1 > M2 > T2 > T1` bo'yicha: E mijoz, M1 va M2 peer, M2 ning provayderi T2, T1 va T2 peer. Bu yo'l nega noto'g'ri deb hisoblanadi?"
     options:
-      - "Yo'l juda uzun"
-      - "Chunki T1 va T2 peer'lar"
-      - "AS yo'lida bir ASN ikki marta uchraydi"
-      - "M1-M2 peering qadamidan keyin yana yuqoriga (provayder T2 ga) chiqildi: bu vodiy, ya'ni M2 peer'dan o'rgangan marshrutini provayderiga e'lon qilgan (route leak)"
+      - "Yo'l juda uzun: valley-free qoidasi AS yo'lida to'rttadan ko'p qadamga ruxsat bermaydi"
+      - "T1 va T2 peer: Tier 1 peering qadami orqali o'tgan har qanday yo'l noto'g'ri sanaladi"
+      - "E mijoz bo'lgani uchun uning trafigi M1'dan keyin faqat provayderlar orqali yurishi kerak"
+      - "M1-M2 peering'dan keyin yana yuqoriga chiqilgan: M2 route leak qilgan"
     answer: 3
     explain: "Valley-free yo'lda yuqoriga chiqish faqat peering qadamigacha bo'ladi, undan keyin faqat pastga. M2 ning peer marshrutini provayderga berishi qoidani buzadi. Uzunlik yo'lning to'g'riligini hal qilmaydi; takrorlangan ASN yo'q; T1-T2 peering ham bitta peering qadami bo'lishi mumkin edi, lekin yo'lda ikkinchi peering qadami ham bor."
   - q: "Laboratoriyada M1 va M2 peering qilgandan keyin E -> C yo'li qisqardi (5 dan 3 AS), lekin RTT 72 ms dan 92 ms ga oshdi. Sabab?"
     options:
-      - "Peer'dan olingan marshrut provayderdan olinganiga afzal ko'riladi (iqtisodiy siyosat), hatto peering link'i sekinroq bo'lsa ham; BGP kechikishni bilmaydi"
-      - "Qisqa yo'l doim sekin"
-      - "Simulyator xato hisoblagan"
-      - "Peering sessiyasi har paketga qo'shimcha kechikish qo'shadi"
+      - "Peer marshruti provayder marshrutidan afzal, BGP esa kechikishni hisobga olmaydi"
+      - "AS yo'li qisqarganda paketlar ko'proq router'dan o'tadi va shu sabab RTT oshadi"
+      - "BGP RTT'ni o'lchaydi, lekin yangilanmagan eski o'lchov bo'yicha yo'lni noto'g'ri tanlagan"
+      - "Peering sessiyasidagi BGP xabarlari har bir paketga qo'shimcha kechikish qo'shadi"
     answer: 0
     explain: "Yo'l tanlashda avval sinf (mijoz, peer, provayder) hisobga olinadi, keyin yo'l uzunligi; kechikish umuman yo'q. Peering link'i 40 ms, transit yo'li esa umumiy 34 ms'da: siyosat sekinroq yo'lni tanladi. Qisqa yo'l doim sekin degani emas, peering sessiyasi paketga kechikish qo'shmaydi."
   - q: "Ikki tarmoq o'rtasida peering uchun alohida kabel tortish o'rniga IXP'ga ulanishning asosiy foydasi nima?"
     options:
-      - "IXP trafikni shifrlaydi"
-      - "Bitta umumiy Layer 2 segmentga ulanib ko'p AS bilan peering qilish mumkin: mahalliy trafik chet el transitiga chiqmaydi, kechikish va xarajat kamayadi"
-      - "IXP o'z trafigiga o'zi 'Tier 1' maqomini beradi"
-      - "IXP butun Internet'ga bepul transit beradi"
+      - "IXP a'zolari o'rtasidagi trafikni shifrlab, uni yo'lda tinglashdan himoya qiladi"
+      - "Bitta ulanishda ko'p AS bilan peering: transit xarajati va kechikish kamayadi"
+      - "IXP'ga ulangan tarmoq 'Tier 1' maqomini oladi va provayderga ehtiyoji qolmaydi"
+      - "IXP har bir a'zosiga butun Internet'ga bepul transit beradi, provayder o'rnini bosadi"
     answer: 1
     explain: "IXP umumiy Ethernet tarmog'i: bitta ulanish orqali ko'p peering sessiyasi ochiladi, mahalliy almashinuv qisqa yo'ldan o'tadi. Shifrlash, maqom berish va bepul transit IXP vazifasi emas: peering faqat o'z mijoz konusi uchun."
   - q: "A va B peering qilgan. B ning provayderi T. A paketni B orqali T tomonga, ya'ni `203.0.113.0/24` ga, yubora oladimi (A da B orqali marshrut yozilgan, B da T ga default bor)?"
     options:
-      - "Yo'q, B peering bo'yicha hech narsa uzatmaydi"
-      - "Ha, ammo faqat BGP bo'lsa"
-      - "Texnik jihatdan ha (B kernel'i uzatadi), lekin bu B uchun bepul transit: siyosat bo'yicha B A ga T prefikslarini e'lon qilmaydi, A bunday marshrutni olmaydi"
-      - "Faqat B ning mijozi bo'lsa"
+      - "Yo'q: B ning kernel'i peering link'idan kelgan paketni provayderga uzatolmaydi"
+      - "Ha, lekin faqat A va B o'rtasida BGP sessiyasi bo'lsa, static marshrut ishlamaydi"
+      - "Texnik jihatdan ha, lekin bu B uchun bepul transit bo'lib, siyosatga zid"
+      - "Ha, bu peering'ning odatiy qismi: B provayder yo'llarini ham A ga e'lon qiladi"
     answer: 2
     explain: "Qo'lda marshrut yozilsa, B uzatishi mumkin (qoida marshrutda emas, e'londa). Peering qoidasi B T'dan o'rgangan marshrutni A ga e'lon qilmasligini talab qiladi, shunda A'da bunday qator paydo bo'lmaydi. 'Hech narsa uzatmaydi' va 'faqat BGP bilan' noto'g'ri, mijoz bo'lish esa transit shartiga kiradi."
   - q: "Sizning serveringizdan bir provayder abonentlariga RTT 40 ms, boshqasiga 160 ms; masofa bir xil. `traceroute` ikkinchisida boshqa qit'adagi hop'ni ko'rsatdi. Eng ehtimoliy tushuntirish?"
     options:
-      - "Ikkinchi provayder abonentlarining routerlari sekin"
-      - "Provayderlar (yoki ularning transit'lari) o'zaro mahalliy peering qilmaydi, trafik uzoq transit orqali aylanib o'tadi; yo'lni siyosat belgilaydi, masofa emas"
-      - "Server TCP'ni noto'g'ri sozlagan"
-      - "DNS sekin"
+      - "Ikkinchi provayder abonentlarining uy routerlari sekin va har paketni ushlab turadi"
+      - "Provayderlar mahalliy peering qilmaydi, trafik uzoq transit orqali aylanadi"
+      - "Server TCP'ni noto'g'ri sozlagan, shuning uchun SYN uzoq qit'a orqali yuboriladi"
+      - "DNS sekin javob beryapti, shuning uchun paketlar uzoqroq yo'ldan yuborilyapti"
     answer: 1
     explain: "Bir xil masofada keskin farq va yo'lda uzoq hop AS'lararo marshrutlash (peering yo'qligi, siyosat) belgisi. Abonent router'lari 100+ ms qo'shmaydi, TCP sozlamasi yoki DNS esa traceroute'dagi yo'lni o'zgartirmaydi."
 task:

@@ -18,60 +18,60 @@ sources:
 quiz:
   - q: "Flame graph'da `scan` bloki eng keng, uning ustida boshqa blok yo'q. Bu nimani bildiradi?"
     options:
-      - "`scan` eng tez ishlaydigan funksiya"
-      - "`scan` eng oxirgi chaqirilgan funksiya, shuning uchun x o'qi vaqtni ko'rsatadi"
-      - "Namunalarning katta ulushida stack'ning eng yuqorisida `scan` bo'lgan: CPU vaqti aynan `scan`ning o'zida sarflangan (self time), u boshqa funksiyani chaqirmagan"
-      - "`scan` eng ko'p marta chaqirilgan funksiya"
+      - "`scan` tez ishlaydi: keng blok shu funksiyaning samaradorligini bildiradi"
+      - "`scan` profil oxirida chaqirilgan: x o'qi chapdan o'ngga vaqtni ko'rsatadi"
+      - "CPU vaqtining katta qismi `scan` ning o'zida ketgan (self)"
+      - "`scan` eng ko'p marta chaqirilgan: blok kengligi chaqiruvlar soni"
     answer: 2
-    explain: "Kenglik namunalar ulushi, ya'ni CPU'da o'tkazilgan vaqt ulushi, chaqiruvlar soni emas va tezlik emas. Bloklar tepasi bo'sh bo'lsa, vaqt funksiyaning o'zida o'tgan. x o'qi vaqt bo'yicha emas, alifbo tartibida joylashadi, shuning uchun ikkinchi variant ham noto'g'ri."
+    explain: "Kenglik namunalar ulushi, ya'ni CPU'da o'tkazilgan vaqt ulushi, chaqiruvlar soni emas va tezlik emas. Blok ustida boshqa blok bo'lmasa, vaqt funksiyaning o'zida o'tgan (self time). x o'qi vaqt bo'yicha emas, alifbo tartibida joylashadi."
   - q: "`perf stat -e cycles,instructions ./app` VM ichida `<not supported>` chiqardi, lekin `task-clock` ishladi. Nima qilish kerak?"
     options:
-      - "Hardware PMU virtual mashinaga ulanmagan; profiling uchun software hodisa (`task-clock`, `cpu-clock`) bilan sampling qilish yetarli: `perf record` o'zi shuni tanlaydi"
-      - "perf'ni qayta o'rnatish kerak"
-      - "Kernel versiyasini yangilash kerak, aks holda perf ishlamaydi"
-      - "`perf_event_paranoid` ni -1 qilish hamma counter'larni ochadi"
+      - "PMU VM'ga berilmagan: `task-clock` kabi software hodisa bilan sampling yetadi"
+      - "perf kernel versiyasiga mos emas: `linux-tools` paketini qayta o'rnatish kerak"
+      - "Guest kernel eski: hardware hodisalar uchun kernel'ni yangilash shart bo'ladi"
+      - "Huquq yetmayapti: `perf_event_paranoid = -1` hamma counter'ni ochib beradi"
     answer: 0
     explain: "Ko'p virtual mashinalarda hypervisor guest'ga hardware performance counter'larini ko'rsatmaydi. Taymer asosidagi software hodisalar (`task-clock`) har holda ishlaydi va flame graph uchun yetarli. Faqat IPC, cache-miss kabi mikroarxitektura raqamlari yo'qoladi. `paranoid` huquqni boshqaradi, PMU yo'qligini tuzatmaydi."
   - q: "`perf report --no-children` da `scan` 60% self, `parse_json` 0%. `--children` da `parse_json` 51.7% ni ko'rsatadi. `parse_json` ni tezlashtirish kerakmi?"
     options:
-      - "Yo'q, uning self vaqti 0%, demak unda muammo yo'q"
-      - "Ha, faqat `parse_json`ni qayta yozish kerak, `scan` tegmaydi"
-      - "`--children` xato, ishonib bo'lmaydi"
-      - "`parse_json` vaqtni o'zi sarflamaydi, lekin uning `scan` chaqiruvi 51.7% ni oladi: optimizatsiya nuqtasi `scan`ning o'zi yoki uni chaqirish usuli (kamroq chaqirish, algoritmni almashtirish)"
+      - "Yo'q: self vaqti 0% bo'lgan shoxda optimizatsiya qiladigan hech narsa yo'q"
+      - "Ha: `parse_json` ichki kodini qayta yozish kerak, `scan` ga tegmaslik lozim"
+      - "`--children` foizlari 100% dan oshishi mumkin, demak ularga ishonib bo'lmaydi"
+      - "Vaqt uning `scan` chaqiruvida: `scan` ni yoki chaqirish usulini tuzating"
     answer: 3
-    explain: "Self vaqt - funksiyaning o'z kodi, children (total) - uning ostidagi chaqiruvlar bilan birga. `parse_json` shu daraxtning bir shoxi: vaqt uning ichidagi `scan` chaqiruvida ketadi. Self 0% 'muammo yo'q' degani emas, shuning uchun birinchi variant noto'g'ri; ikkinchisi ildizni (`scan`) o'tkazib yuboradi; to'rtinchisi uchun asos yo'q."
+    explain: "Self vaqt - funksiyaning o'z kodi, children (total) - uning ostidagi chaqiruvlar bilan birga. `parse_json` shu daraxtning bir shoxi: vaqt uning ichidagi `scan` chaqiruvida ketadi. Self 0% 'muammo yo'q' degani emas; faqat `parse_json` ichki kodiga qarash esa asl sarfni (`scan`) o'tkazib yuboradi. `--children` xato emas, shunchaki boshqacha hisoblaydi."
   - q: "Node.js jarayonini `perf record -g` bilan profil qildingiz, lekin hisobotda JavaScript funksiya nomlari o'rniga `[JIT] tid 1234` va hex manzillar bor. Nima yetishmaydi?"
     options:
-      - "`perf record` ga `-a` flag'i"
-      - "V8 JIT kodi uchun symbol map: `node --perf-basic-prof` bilan ishga tushirsa `/tmp/perf-<pid>.map` yoziladi va perf JIT manzillarini funksiya nomiga aylantiradi"
-      - "Kernel'ni qayta kompilyatsiya qilish"
-      - "JavaScript'ni profil qilib bo'lmaydi, faqat C++ ni"
+      - "`perf record` ga `-a` flag'i: u JIT symbol'larini ham yig'adi"
+      - "V8 symbol map'i: `node --perf-basic-prof` bilan yurgizish"
+      - "Kernel'ni `CONFIG_DEBUG_INFO` bilan qayta kompilyatsiya qilish"
+      - "`node` binary'sining debug symbol paketini alohida o'rnatib qo'yish"
     answer: 1
-    explain: "JIT kodi diskdagi ELF faylda yo'q, shuning uchun perf symbol topa olmaydi. `--perf-basic-prof` V8 bergan har funksiya manzilini perf kutadigan map faylga yozadi. `-a` system-wide qiladi, symbol masalasini hal qilmaydi. To'rtinchi variant noto'g'ri: shu usul bilan JS funksiyalari ko'rinadi."
+    explain: "JIT kodi diskdagi ELF faylda yo'q, shuning uchun perf symbol topa olmaydi. `--perf-basic-prof` V8 bergan har funksiya manzilini perf kutadigan `/tmp/perf-<pid>.map` fayliga yozadi. `-a` system-wide qiladi, binary yoki kernel debug symbol'lari esa JIT manzillarini qamramaydi. Shu usul bilan JS funksiyalari ko'rinadi."
   - q: "30 soniya davomida `perf record -F 99` bilan bitta yadroda ishlayotgan jarayon profili olindi. Nechta namuna kutiladi va nega 99, 100 emas?"
     options:
-      - "30 ta namuna; perf sekundiga bir marta oladi"
-      - "99 ta namuna, har soniya uchun bittadan"
-      - "Cheksiz namuna: perf har instruktsiyani yozadi"
-      - "3000 ta namuna atrofida (99 Hz × 30 s); 99 tanlanadi, chunki 100 Hz taymer chastotasi bilan sinxron bo'lib, davriy ish bilan 'lockstep' xatosini beradi"
+      - "Taxminan 30 ta: perf har soniyada bitta namuna oladi, 99 esa stack chuqurligi"
+      - "Aniq 99 ta: `-F 99` butun yozuv davomida olinadigan namunalar sonini belgilaydi"
+      - "Millionlab: `-F 99` har 99-instruktsiyada namuna olib, deyarli hammasini yozadi"
+      - "Taxminan 3000 ta; 99 Hz esa davriy ishlar bilan sinxron tushib qolmaslik uchun"
     answer: 3
     explain: "99 Hz × 30 s ≈ 2970 namuna (bir yadro to'liq band bo'lsa). 99 ni tanlash amaliyoti: ko'p periodik faoliyat 100 yoki 1000 Hz ga mos keladi, namuna doim bir xil joyga tushib qolishi mumkin. Boshqa variantlar sampling mexanizmini noto'g'ri tushunadi: perf instruktsiya bo'yicha emas, chastota bo'yicha namuna oladi."
   - q: "Jarayon `perf_event_paranoid = 2` bo'lgan serverda, root bo'lmagan foydalanuvchi sifatida `perf record -a -g -- sleep 5` ishga tushirdi va rad etildi. Eng to'g'ri izoh?"
     options:
-      - "`-a` system-wide monitoring, uni oddiy foydalanuvchi uchun `perf_event_paranoid` darajasi (yoki `CAP_PERFMON`) cheklaydi; o'z jarayonini profil qilish ruxsat etiladi"
-      - "Server perf'ni qo'llamaydi"
-      - "Faqat 5 soniya juda qisqa"
-      - "`sleep` perf bilan ishlamaydi"
+      - "`-a` butun tizimni kuzatadi, paranoid 2 da esa buning uchun `CAP_PERFMON` kerak"
+      - "Paranoid 2 oddiy foydalanuvchiga perf'ni, o'z jarayonini ham butunlay yopadi"
+      - "`-g` stack yig'ish faqat root'ga ochiq, `-g` siz buyruq bemalol ishlaydi"
+      - "`perf record` child sifatida `sleep` ni olmaydi, unga mavjud PID berish shart"
     answer: 0
     explain: "perf_event'larning ruxsati `perf_event_paranoid` va `CAP_PERFMON`/`CAP_SYS_ADMIN` bilan boshqariladi. Paranoid 2 da oddiy foydalanuvchi faqat user-space o'lchovlarini qila oladi, kernel va system-wide monitoring uchun capability (yoki sozlamani pasaytirish) kerak. Boshqa variantlarda asos yo'q."
   - q: "Flame graph ikki yangi deploy orasida solishtirildi: bitta funksiya bloki 2 baravar kengaydi. Bu nimani anglatadi?"
     options:
-      - "Funksiya 2 baravar sekinlashgan, deb xulosa qilish mumkin"
-      - "Funksiya endi 2 baravar ko'p chaqirilgan"
-      - "Funksiya CPU namunalarining 2 baravar ko'p ulushini oldi; bu sekinlashish, chaqiruvlar ko'payishi yoki boshqa qismlar tezlashgani sababli bo'lishi mumkin (ulush nisbiy), mutlaq vaqt uchun namunalar umumiy sonini ham solishtirish kerak"
-      - "Bu ikkala flame graph'ning vaqti bir xil degani"
+      - "Funksiyaning har bir chaqiruvi 2 baravar sekinlashgani aniq isbotlandi"
+      - "Funksiya 2 baravar ko'p chaqirilgani aniq, chunki kenglik chaqiruvlar soni"
+      - "Ulushi 2 baravar oshgan; bu nisbiy, umumiy namunalar sonini ham solishtiring"
+      - "Deploy umuman 2 baravar sekinlashgan: bitta blok kengligi butun vaqtga teng"
     answer: 2
-    explain: "Kenglik umumiy namunalarga nisbatan ulush. Qolgan qismlar tezlashsa ham bu funksiyaning ulushi o'sadi. Mutlaq vaqt uchun umumiy namunalar soni va yuk (so'rov/s) bilan solishtirish yoki differential flame graph kerak. Shuning uchun birinchi va ikkinchi variantlar ortiqcha xulosa chiqaradi."
+    explain: "Kenglik umumiy namunalarga nisbatan ulush. Funksiya sekinlashgani, ko'proq chaqirilgani yoki qolgan qismlar tezlashgani sababli ulushi o'sishi mumkin. Mutlaq vaqt uchun umumiy namunalar soni va yuk (so'rov/s) bilan solishtirish yoki differential flame graph kerak. Bitta blokdan aniq sekinlashish yoki chaqiruvlar soni haqida xulosa chiqarib bo'lmaydi."
 task:
   title: "Folded stack'lardan self va total"
   prompt: |

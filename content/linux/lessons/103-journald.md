@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Node.js servisi `console.error(err.stack)` chaqirdi. `journalctl -u api` da bitta stack trace 12 ta alohida yozuv bo'lib ko'rindi. Nega?"
     options:
-      - "journald Node.js stack trace'ni maxsus formatda saqlaydi"
-      - "Node.js har satrni alohida syscall bilan yozadi va journald ularni birlashtira olmaydi"
-      - "stdout/stderr journal'ga stream socket orqali boradi va journald uni yangi qator belgisi bo'yicha alohida yozuvlarga bo'ladi"
-      - "`RateLimitBurst` uni bo'laklarga ajratadi"
+      - "journald Node.js stack trace'ini taniydi va har frame'ni alohida indekslab saqlaydi"
+      - "Node har satrni alohida syscall bilan yozadi, journald yozuvlarni syscall bo'yicha ajratadi"
+      - "stdout/stderr oqimini journald har yangi qatorda alohida yozuvga bo'ladi"
+      - "`RateLimitBurst` uzun xabarni limitga sig'ishi uchun bir necha bo'lakka ajratadi"
     answer: 2
     explain: "Stream rejimida o'qilgan ma'lumot newline (va NUL) bo'yicha yozuvlarga bo'linadi (journald.conf `LineMax=` tavsifi). Shu mashinadagi tajribada ham uch satrli stack stdout orqali alohida yozuvlar bo'ldi. Bir yozuv kerak bo'lsa, native protokol (`sd_journal_send`) yoki JSON formatda bitta satr yozish kerak. Node.js alohida syscall'lari bilan aloqasi yo'q: bo'lishni journald qiladi."
   - q: "Server reboot qilindi va `journalctl -b -1` 'no persistent journal' yoki bo'sh natija berdi. `/var/log/journal` yo'q edi. Sabab va tuzatish?"
     options:
-      - "`Storage=auto` da katalog bo'lmasa journal `/run/log/journal` da (xotirada) saqlanadi va reboot'da yo'qoladi; katalogni yaratib journald'ni qayta ishga tushirish yoki `Storage=persistent` qo'yish kerak"
-      - "journald default holda hech narsa saqlamaydi; `Storage=none` ni almashtirish kerak"
-      - "Loglar `/var/log/syslog` ga o'tgan; `ForwardToSyslog=no` qilish kerak"
-      - "`MaxRetentionSec` 0 bo'lgani uchun eski loglar o'chdi"
+      - "`auto` rejimida bu katalog yo'q bo'lsa, journal xotirada turib, reboot'da yo'qoladi"
+      - "Default `Storage=none`: journald diskka ham, xotiraga ham hech narsa saqlamaydi"
+      - "Loglar syslog'ga o'tib ketgan: `ForwardToSyslog=no` qo'yilsa, qoladi"
+      - "`MaxRetentionSec` default'i 0: reboot paytida hamma eski yozuv o'chirib tashlanadi"
     answer: 0
-    explain: "man journald.conf: `auto` faqat `/var/log/journal` mavjud bo'lsa persistent, aks holda volatile (`/run/log/journal`). `none` default emas. `MaxRetentionSec=0` vaqt bo'yicha o'chirishni o'chiradi, aksincha. Syslog'ga forward'lash saqlash joyini o'zgartirmaydi."
+    explain: "man journald.conf: `Storage=auto` faqat `/var/log/journal` mavjud bo'lsa persistent, aks holda volatile (`/run/log/journal`, ya'ni xotirada) bo'lib, reboot'da yo'qoladi. Tuzatish: katalogni yaratib journald'ni qayta ishga tushirish yoki `Storage=persistent` qo'yish. `none` default emas. `MaxRetentionSec=0` vaqt bo'yicha o'chirishni o'chiradi. Syslog'ga forward'lash saqlash joyini o'zgartirmaydi."
   - q: "Servis 30 soniyada 15000 ta log yozdi, default sozlamalar. Nima bo'ladi?"
     options:
-      - "Hammasi saqlanadi: journald limit qo'ymaydi"
-      - "Faqat birinchi 10000 tasi saqlanadi, qolganlari interval tugaguncha tashlanadi va 'Suppressed N messages' xabari yoziladi"
-      - "Servis SIGKILL bilan to'xtatiladi"
-      - "Faqat ERR va undan yuqori priority saqlanadi"
+      - "Hammasi saqlanadi: default'da journald hech qanday tezlik limiti qo'ymaydi"
+      - "10000 dan oshgani tashlanadi va 'Suppressed N messages' xabari yoziladi"
+      - "Limitdan oshgan servisni journald SIGKILL bilan to'xtatib, xabar yozadi"
+      - "Limitdan keyin faqat ERR va undan yuqori priority'dagi yozuvlar saqlanadi"
     answer: 1
     explain: "Default: 30 soniyada 10000 xabar, har servis uchun alohida (journald.conf). Oshganda qolganlari interval oxirigacha tashlanadi va tashlangan soni haqida xabar yoziladi. Haqiqiy limit bo'sh joyga qarab logarifmik ko'paytiriladi. Servis to'xtatilmaydi, priority bo'yicha filtr ham yo'q (u `MaxLevelStore=`)."
   - q: "`journalctl -p err -t api DEVICE_ID=gps-7 DEVICE_ID=gps-9` qaysi yozuvlarni ko'rsatadi?"
@@ -43,21 +43,21 @@ quiz:
       - "Priority 3 (err) yoki muhimroq, identifikator `api`, DEVICE_ID `gps-7` yoki `gps-9`"
       - "Faqat DEVICE_ID `gps-7`, ikkinchi shart e'tiborsiz qoldiriladi"
     answer: 2
-    explain: "`-p err` shu daraja va undan muhimroqlarini (emerg-err) ko'rsatadi. Har xil maydonlar (priority, identifikator, DEVICE_ID) VA bilan, bir maydon takrorlansa (`DEVICE_ID` ikki marta) YOKI bilan birlashadi (man journalctl). Bitta yozuvda DEVICE_ID ikki qiymatga teng bo'la olmasligi uchun birinchi variant hech narsa qaytarmasdi."
+    explain: "`-p err` shu daraja va undan muhimroqlarini (emerg-err) ko'rsatadi. Har xil maydonlar (priority, identifikator, DEVICE_ID) VA bilan, bir maydon takrorlansa (`DEVICE_ID` ikki marta) YOKI bilan birlashadi (man journalctl). Bitta yozuvda DEVICE_ID ikki qiymatga teng bo'la olmasligi uchun ikkala DEVICE_ID bir vaqtda bo'lsin degan talqin hech narsa qaytarmasdi."
   - q: "Ilova o'z logiga `_SYSTEMD_UNIT=other.service` maydonini qo'shib yubordi (native protokol), boshqa servis nomidan ko'rinish uchun. Natija?"
     options:
-      - "journald qiymatni qabul qiladi, yozuv `other.service` ga tegishli ko'rinadi"
-      - "Ilovaning maydoni e'tiborsiz qoldiriladi: underscore bilan boshlanuvchi maydonlarni faqat journald o'zi (kernel bergan credentials bo'yicha) qo'shadi"
-      - "Yozuv butunlay rad etiladi va xato qaytariladi"
-      - "journald uni `_SYSTEMD_UNIT_USER` ga ko'chiradi"
+      - "journald qiymatni qabul qiladi va yozuv `other.service` niki bo'lib ko'rinadi"
+      - "`_` bilan boshlanuvchi maydonni journald o'zi qo'yadi, ilovaning soxtasi o'tmaydi"
+      - "journald butun yozuvni rad etadi va ilovaning yuborish chaqiruvi xato qaytaradi"
+      - "journald qiymatni `_SYSTEMD_USER_UNIT` ga ko'chirib, ikkala nomni ham saqlaydi"
     answer: 1
     explain: "Hujjatga ko'ra underscore bilan boshlanadigan maydonlar ishonchli: ularni journald yuboruvchining credentials'idan (PID, UID, cgroup) o'zi qo'shadi, mijoz yuborganlari esa ishonchli sifatida saqlanmaydi. Shu sabab `journalctl -u api` boshqa servis loglarini soxtalashtirib bo'lmaydi. Underscore'siz maydonlar (masalan `PRIORITY`, `DEVICE_ID`) tekshirilmaydi."
   - q: "`journalctl --disk-usage` 4.0G ko'rsatdi va disk to'layapti. Eng to'g'ri chora qaysi?"
     options:
-      - "`/var/log/journal` dagi fayllarni `rm` qilish"
-      - "journald'ni `kill -9` qilish"
-      - "`Storage=volatile` qo'yib hech narsa qilmaslik"
-      - "`journalctl --vacuum-size=500M` (yoki `SystemMaxUse=500M` qo'yib journald'ni qayta ishga tushirish)"
+      - "`/var/log/journal` dagi barcha fayllarni, jumladan faolini ham `rm` bilan o'chirish"
+      - "journald'ni `kill -9` bilan to'xtatib, disk o'sishini shu yerning o'zida tugatish"
+      - "`Storage=volatile` qo'yish: diskdagi eski 4G fayllar shunda o'zi o'chib ketadi"
+      - "`journalctl --vacuum-size=500M` yoki `SystemMaxUse=500M` chegarasini qo'yish"
     answer: 3
     explain: "`--vacuum-size` eng eski arxivlangan fayllarni belgilangan hajmgacha o'chiradi. Doimiy chegara uchun `SystemMaxUse=`. Qo'lda `rm` ishlayotgan fayllarni buzishi mumkin, `kill -9` ma'lumot yo'qotadi, `volatile` esa reboot'dan keyin loglarni yo'qotadi, hajm muammosini emas. Eslatma: default `SystemMaxUse` fayl tizimining 10%, lekin 4G dan oshmaydi."
 task:

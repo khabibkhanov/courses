@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`ingest-api` chart'ida `pre-upgrade` hook sifatida `db-migrate` Job'i bor. Migratsiya xato bilan tugadi (`BackoffLimitExceeded`). `helm upgrade` natijasi qanday bo'ladi?"
     options:
-      - "Upgrade davom etadi: hook'lar faqat ma'lumot beradi"
-      - "Yangi Deployment qo'llanadi, faqat Job qizil qoladi"
-      - "Upgrade yangi revision `failed` bilan to'xtaydi, Deployment va boshqa obyektlar qo'llanmaydi; oldingi revision ishlashda davom etadi"
-      - "Helm avtomatik `kubectl delete job` qilib upgrade'ni qayta urinadi"
+      - "Upgrade davom etadi: hook natijasi ma'lumot uchun bo'lib, manifestlarga ta'sir qilmaydi"
+      - "Yangi Deployment baribir qo'llanadi, xato holatda faqat migratsiya Job'i qolib ketadi"
+      - "Revision `failed` bo'ladi, obyektlar qo'llanmaydi, eskisi ishlayveradi"
+      - "Helm Job'ni avtomatik o'chirib, upgrade muvaffaqiyatli bo'lguncha qayta urinadi"
     answer: 2
     explain: "Pre-hook'lar manifestlardan oldin bajariladi va Helm ularning tugashini kutadi. Real klasterda Job `Failed` bo'lgach upgrade xato berdi, 2-revision `failed` bo'ldi, `web-cache` replikasi o'zgarmadi. Avtomatik qayta urinish yo'q: Job yangi upgrade'da `before-hook-creation` policy bilan o'chiriladi."
   - q: "Release `web` o'rnatilgandan keyin `helm get manifest web` chiqishida migratsiya Job'i yo'q, lekin chart'da u bor. Bu nimani anglatadi?"
     options:
-      - "Job yaratilmagan, hook ishlamagan"
-      - "Hook obyektlari release manifestining qismi emas: ular alohida saqlanadi (`helm get hooks`) va Helm ularning hayot siklini faqat delete policy orqali boshqaradi"
-      - "Job `helm get manifest` da faqat `--all` bilan ko'rinadi"
-      - "Job Secret ichiga yashirilgan"
+      - "Job umuman yaratilmagan, ya'ni `pre-install` hook o'rnatishda ishlamay qolgan"
+      - "Hook'lar release manifestiga kirmaydi, ular `helm get hooks` orqali ko'rinadi"
+      - "Job manifestda bor, lekin uni ko'rish uchun `helm get manifest --all` kerak"
+      - "Job manifesti release Secret'iga yashirilgan va Helm buyruqlarida ko'rinmaydi"
     answer: 1
     explain: "Real klasterda `helm get manifest` ConfigMap, Service, Deployment'ni ko'rsatdi, `helm get hooks` esa Job'ni. Hook ishlagan (o'rnatish 8 soniya davom etdi), `hook-succeeded` policy esa uni o'chirdi. Shuning uchun hook yaratgan obyektlar `helm uninstall` bilan avtomatik o'chmaydi, policy'ni yozish shart."
   - q: "CI'da `helm lint` o'tdi, lekin `helm template` shu chart va shu qiymatlar bilan `Error: execution error ... image.tag kerak` berdi. Sabab?"
     options:
-      - "Lint faqat Chart.yaml'ni o'qiydi, shablonlarga qaramaydi"
-      - "`required` faqat `helm install` paytida ishlaydi"
-      - "Lint Helm 4'da olib tashlangan"
-      - "Lint rejimida `required` xatosi fatal emas: ogohlantirish chiqadi va bo'sh qiymat bilan davom etadi, shuning uchun majburiy qiymat tekshiruvi lint'da o'tib ketadi"
+      - "Lint Chart.yaml va values'ni o'qiydi, shablon fayllarini esa render qilmaydi"
+      - "`required` funksiyasi haqiqiy `helm install` paytidagina ishlashga mo'ljallangan"
+      - "Helm 4'da lint shablon tekshiruvini `values.schema.json`ga butunlay topshirgan"
+      - "Lint rejimida `required` xatosi fatal emas, u ogohlantirish bo'lib o'tib ketadi"
     answer: 3
     explain: "Real `helm lint` `level=WARN msg=\"missing required values\"` chop etdi va `0 chart(s) failed` bilan tugadi, `helm template` esa xato berdi. Lint shablonlarni render qiladi (sintaksis xatosini topadi), lekin `required`ni qat'iy tekshirmaydi. Majburiy qiymatlarni `helm template -f values-prod.yaml` yoki `values.schema.json` bilan tekshiring."
   - q: "Parent chart'da `condition: cache.enabled` yozilgan dependency bor. Foydalanuvchi values'da `cache:` bo'limini umuman yozmagan. Subchart o'rnatiladimi?"
     options:
-      - "Yo'q, `enabled` aniq `true` bo'lishi shart"
-      - "Xato: yo'l topilmadi"
-      - "Faqat `--set cache.enabled=true` bilan"
-      - "Ha: condition yo'li values'da bo'lmasa (yoki boolean bo'lmasa) e'tiborga olinmaydi va dependency yoqilgan hisoblanadi"
+      - "Yo'q: `cache.enabled` values'da aniq `true` qilib berilishi shart"
+      - "Xato chiqadi: condition'da ko'rsatilgan yo'l values'da topilmaydi"
+      - "Yo'q: u faqat `--set cache.enabled=true` berilsa o'rnatiladi"
+      - "Ha: condition yo'li topilmasa, dependency yoqilgan deb hisoblanadi"
     answer: 3
     explain: "Manba kodida (`processDependencyConditions`) `Enabled` default true; faqat yo'l mavjud va boolean bo'lsa qiymat olinadi. Vergul bilan berilgan bir nechta yo'ldan birinchi boolean topilgani ustun. Yo'l yo'q yoki boolean emas bo'lsa keyingisiga o'tiladi. Shuning uchun `cache.enabled: false`ni ataylab yozish kerak."
   - q: "Chart yangilanishida `cache` subchart'ining Deployment selector label'i `app: web-cache` dan `app: web-redis` ga o'zgartirildi. `helm upgrade` qanday xato beradi va to'g'ri chora?"
     options:
-      - "`spec.selector ... field is immutable`: selector yaratilgandan keyin o'zgarmaydi, upgrade'ni selector'ni o'zgartirmasdan yozish yoki Deployment'ni qayta yaratish kerak"
-      - "Xato bermaydi, Helm eski ReplicaSet'ni o'zi o'chirib yangisini yaratadi"
-      - "`invalid ownership metadata`: `helm upgrade --take-ownership` yordam beradi"
-      - "`another operation is in progress`: bir necha daqiqa kutish kerak"
+      - "`field is immutable`: selector'ni o'zgartirmaslik yoki obyektni qayta yaratish"
+      - "Xato bermaydi: Helm eski ReplicaSet'ni o'zi o'chirib, yangi selector bilan yaratadi"
+      - "`invalid ownership metadata`: `helm upgrade --take-ownership` bilan egalikni olish"
+      - "`another operation is in progress`: bir necha daqiqa kutib, upgrade'ni takrorlash"
     answer: 0
     explain: "Real klasterda server-side apply `Deployment.apps \"web-cache\" is invalid: spec.selector: ... field is immutable` bilan rad etdi va 4-revision `failed` bo'ldi. Selector'ga versiya yoki o'zgaruvchan label qo'ymang (`app.kubernetes.io/name` va `instance` kabi barqaror juftlik). Egalik xatosi boshqa vaziyat (begona obyekt)."
   - q: "Parent values'da `global: {env: staging}` va `cache: {global: {env: override}}` yozilgan. Subchart shablonida `.Values.global.env` nima qaytaradi?"
     options:
-      - "`override`: subchart o'z qiymatini ustun qo'yadi"
-      - "`staging`: `global` parentdan keladi va subchart'ga o'zining `global` yozuvidan ustun qo'yiladi"
-      - "Bo'sh, chunki ziddiyat bor"
-      - "Xato: `global` ikki joyda berilgan"
+      - "`override`: subchart uchun yozilgan qiymat parentning umumiy qiymatidan ustun"
+      - "`staging`: parentning `global` qiymati subchart'nikidan ustun keladi"
+      - "Bo'sh satr: ikki `global` to'qnashganda Helm ikkala qiymatni ham tashlaydi"
+      - "Xato: `global` kaliti parent va subchart bo'limida bir vaqtda berilmaydi"
     answer: 1
     explain: "Bu darsda real `helm template` bilan tekshirildi: `--set cache.global.env=override` berilsa ham subchart `staging`ni ko'rdi. Parent'ning `global` qiymatlari barcha subchart'larga kiradi va ularning ichidagi `global` yozuvini bosib o'tadi. `override` va 'bo'sh' variantlar real natijaga mos emas, xato ham chiqmaydi."
   - q: "Jamoa `helm diff upgrade` ni upgrade'dan oldin ishlatmoqchi. U haqida to'g'ri gap qaysi?"
     options:
-      - "Bu `helm-diff` nomli uchinchi tomon plugin'i: u joriy release manifestini yangi render bilan solishtiradi, lekin uni o'rnatish kerak va plugin'ning manbasini ishonchli deb tekshirish jamoa javobgarligi"
-      - "Bu Helm'ning o'zida bor buyruq, `helm diff` barcha o'rnatishlarda ishlaydi"
-      - "U klasterdan hech narsa o'qimaydi, faqat ikki chart papkasini solishtiradi"
-      - "U upgrade'ni bajarib, keyin qaytaradi"
+      - "U uchinchi tomon plugin'i: uni o'rnatish va manbasini tekshirish kerak"
+      - "U Helm'ning ichki buyrug'i: `helm diff` har bir o'rnatishda ishlaydi"
+      - "U klasterdan hech narsa o'qimaydi, ikki chart papkasini solishtiradi"
+      - "U upgrade'ni bajarib farqni ko'rsatadi, keyin rollback bilan qaytaradi"
     answer: 0
     explain: "`helm-diff` Helm'ga kirmagan plugin (manba: github.com/databus23/helm-diff). Bu muhitda o'rnatilmadi: plugin tekshiruvsiz manbadan keladi va xavfsizlik siyosati buni rad etdi. Plugin'siz muqobil: `helm get manifest` ni `helm template` natijasi bilan `diff -u` qilish yoki `helm upgrade --dry-run=server`."
 task:

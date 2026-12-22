@@ -26,52 +26,52 @@ sources:
 quiz:
   - q: "Ilovada RCE bor. Konteyner `-v /var/run/docker.sock:/var/run/docker.sock` bilan ishga tushirilgan. Nima uchun bu konteyner chegarasi emas?"
     options:
-      - "Socket faqat o'qish uchun, hujumchi hech narsa qila olmaydi"
-      - "Docker API socket orqali ochiq, uning yordamida hujumchi yangi konteynerlar yaratib host fayl tizimini ulashi va host darajasida boshqaruvga ega bo'ladi"
-      - "Socket faqat log yozadi"
-      - "Socket faqat tarmoq trafigini cheklaydi"
+      - "Socket faqat o'qiladigan fayl, hujumchi undan konteyner ma'lumotinigina oladi"
+      - "Docker API ochiq: hujumchi host'ni ulagan konteyner yarata oladi"
+      - "Socket faqat daemon loglarini uzatadi, u orqali buyruq berib bo'lmaydi"
+      - "Socket faqat konteyner tarmog'ini boshqaradi, host fayllariga yetib bormaydi"
     answer: 1
-    explain: "Socket Docker daemon'ning asosiy API kirish nuqtasi va daemon root huquqi bilan ishlaydi. OWASP cheat sheet unga kirishni host'ga cheklanmagan root kirishiga tenglashtiradi; socketni :ro qilish API'ni faqat o'qishga aylantirmaydi."
+    explain: "Socket Docker daemon'ning asosiy API kirish nuqtasi va daemon root huquqi bilan ishlaydi: host fayl tizimini ulagan yangi konteyner yaratib, host darajasida boshqaruv olinadi. OWASP cheat sheet unga kirishni host'ga cheklanmagan root kirishiga tenglashtiradi; socketni :ro qilish API'ni faqat o'qishga aylantirmaydi."
   - q: "Dockerfile'da `USER node` bor, lekin `COPY . /app` oddiy. Nima uchun ilova fayllarni yoza olmasligi yoki huquq muammosi bo'lishi mumkin va xavfsizlik uchun bu nimani anglatadi?"
     options:
-      - "COPY fayllarni default root egaligida qo'yadi; to'g'ri ish: COPY --chown=node:node va fayllarni kerak darajada o'qish-yozish huquqi bilan berish"
-      - "COPY hamma fayllarni node egaligida qoldiradi"
-      - "USER faqat ENV bilan ishlaydi"
-      - "USER buyrug'i ishlamaydi"
+      - "COPY fayllarni default root egaligida qo'yadi; kerak joyda `--chown` berish lozim"
+      - "COPY fayllarni `USER node` egaligida qo'yadi; muammo faqat volume'da bo'ladi"
+      - "USER faqat ENV bilan ishlaydi, shu sabab jarayon hamon root bo'lib qoladi"
+      - "USER build'da amal qiladi, runtime'da esa jarayon yana root bo'lib ishlaydi"
     answer: 0
-    explain: "USER faqat jarayon egasini o'zgartiradi. Fayl egaligi COPY --chown bilan beriladi. Maqsad: jarayon minimal huquq bilan ishlasin, lekin ilova fayllari yozilishi mumkin bo'lmagan (read-only) holatda bo'lsin."
+    explain: "USER faqat jarayon egasini o'zgartiradi, COPY esa fayllarni default root egaligida qo'yadi. Egalik COPY --chown=node:node bilan beriladi. Maqsad: jarayon minimal huquq bilan ishlasin va ilova fayllari imkon qadar yozib bo'lmaydigan bo'lsin, yozish huquqi faqat kerakli joyga berilsin."
   - q: "Build vaqtida npm token kerak. Qaysi usul token'ni image'da qoldirmaydi?"
     options:
-      - "`ARG NPM_TOKEN` va `RUN npm ci`"
-      - "`ENV NPM_TOKEN=...` va keyin `RUN unset NPM_TOKEN`"
-      - "Token'ni `.npmrc` ga yozib COPY qilish"
-      - "BuildKit secret mount: `RUN --mount=type=secret,id=npmrc ...`"
+      - "`ARG NPM_TOKEN` berib, `RUN npm ci` ichida ishlatish"
+      - "`ENV NPM_TOKEN=...` qo'yib, keyin `RUN unset NPM_TOKEN`"
+      - "`.npmrc` ni COPY qilib, keyingi `RUN rm` bilan o'chirish"
+      - "BuildKit secret: `RUN --mount=type=secret,id=npmrc ...`"
     answer: 3
     explain: "Docker hujjati build argument va environment variable'lar final image'da saqlanishini aytadi, shuning uchun ular sir uchun mos emas. Secret mount sirni faqat shu RUN davomida fayl sifatida beradi. unset oldingi qatlamlardagi qiymatni olib tashlamaydi."
   - q: "`FROM node:22-alpine` ni `FROM node:22-alpine@sha256:...` ga almashtirish nima beradi?"
     options:
-      - "Image kichikroq bo'ladi"
-      - "Tag keyinchalik boshqa image'ga ko'chirilsa ham aynan o'sha image ishlatiladi: build takrorlanuvchi va auditga yaroqli"
-      - "Image avtomatik yangilanadi"
-      - "Image imzolanadi"
+      - "Image hajmi kichrayadi va registry'dan yuklab olish ancha tezlashadi"
+      - "Teg keyin ko'chirilsa ham, build aynan o'sha bitta image'ni ishlataveradi"
+      - "Base image'ga xavfsizlik tuzatishlari chiqqanda avtomatik yangilanadi"
+      - "Image kriptografik imzolanadi va zaifliklari yo'qligi kafolatlanadi"
     answer: 1
     explain: "Tag'lar o'zgaruvchan; digest o'zgarmas. Narxi: qo'lda yoki avtomatik yangilash kerak, aks holda base image'dagi tuzatishlar kelmaydi. Digest o'zi image xavfsiz ekanini kafolatlamaydi."
   - q: "Konteyner `--privileged` bilan ishga tushirilgan. Cheat sheet buni nima deb baholaydi?"
     options:
-      - "Kerak bo'lganda xavfsiz, chunki izolyatsiya saqlanadi"
-      - "Faqat tarmoq huquqini beradi"
-      - "Konteynerga barcha Linux capability'larini qo'shadi, shuning uchun uni ishlatmaslik tavsiya etiladi"
-      - "Faqat Windows'da ta'sir qiladi"
+      - "Izolyatsiya saqlanadi, shuning uchun kerak bo'lganda bemalol ishlatsa bo'ladi"
+      - "Faqat tarmoq sozlash huquqini qo'shadi, fayl tizimiga bunday kirish bermaydi"
+      - "Barcha capability'larni beradi, shuning uchun ishlatmaslik kerak"
+      - "Faqat Windows konteynerlarida ta'sir qiladi, Linux'da bu flag e'tiborsiz"
     answer: 2
-    explain: "OWASP Docker cheat sheet --privileged ALL capability qo'shishini va undan qochishni aytadi; eng xavfsiz sozlama: barcha capability'larni tashlab, faqat kerakligini qo'shish."
+    explain: "OWASP Docker cheat sheet --privileged barcha Linux capability'larini qo'shishini va undan qochishni aytadi; eng xavfsiz sozlama: barcha capability'larni tashlab, faqat kerakligini qo'shish."
   - q: "`--read-only` fayl tizimi nima himoya qiladi va nima himoya qilmaydi?"
     options:
-      - "RCE'ni to'liq yopadi"
-      - "Sirlarni RAM'dan o'chiradi"
-      - "Tarmoq kirishini bloklaydi"
-      - "Hujumchi konteyner fayl tizimiga zararli fayl qoldirishini qiyinlashtiradi, lekin RCE'ning o'zini, xotiradagi kodni va tarmoq orqali chiqishni yopmaydi"
+      - "RCE'ni to'liq yopadi, chunki hujumchi konteynerda hech qanday kod ishga tushira olmaydi"
+      - "Xotiradagi sirlarni himoyalaydi, lekin fayl yozishga umuman ta'sir qilmaydi"
+      - "Tarmoq orqali chiqishni bloklaydi, lekin fayl yozishga ruxsat beraveradi"
+      - "Fayl yozishni qiyinlashtiradi, lekin RCE va tarmoq orqali chiqishni yopmaydi"
     answer: 3
-    explain: "Read-only chuqurlikdagi himoya qatlami: yozishga ruxsat kerak bo'lsa tmpfs bilan cheklangan joyga beriladi. U zaiflikni tuzatmaydi."
+    explain: "Read-only chuqurlikdagi himoya qatlami: hujumchiga konteyner fayl tizimida zararli fayl qoldirishni qiyinlashtiradi; yozish kerak bo'lsa tmpfs bilan cheklangan joy beriladi. RCE'ning o'zini, xotiradagi kodni va tarmoq orqali chiqishni yopmaydi."
 task:
   title: "Dockerfile linter: to'rtta qoida"
   prompt: |

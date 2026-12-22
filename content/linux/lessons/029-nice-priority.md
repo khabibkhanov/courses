@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Ikki CPU-bound jarayon bitta yadroda, bir sessiyada: biri nice 0, ikkinchisi nice 5. Darsdagi og'irliklar jadvaliga ko'ra ularning CPU ulushi qanday bo'ladi?"
     options:
-      - "50% va 50%: nice faqat ustuvorlikni belgilaydi, ulushni emas"
-      - "90% va 10%: har nice qadami 10% beradi"
-      - "100% va 0%: nice 5 jarayon umuman ishlamaydi"
-      - "Og'irliklar 1024 va 335 bo'lgani uchun 1024 / 1359 = 75% va 25% atrofida"
+      - "50% va 50%: nice faqat navbat tartibini belgilaydi, ulushni emas"
+      - "90% va 10%: ikki jarayon orasida har bir nice qadami 8% qo'shadi"
+      - "100% va 0%: nice 0 jarayon bor ekan, nice 5 jarayon navbat olmaydi"
+      - "75% va 25% atrofida: og'irliklar 1024 va 335 ga mutanosib bo'ladi"
     answer: 3
     explain: "nice 0 ning og'irligi 1024, nice 5 niki 335 (sched_prio_to_weight jadvali). Ulush og'irlik / jami og'irlik: 1024 / 1359 = 75.3% va 24.7%. Real o'lchovda 3 soniyada 2.25 s va 0.74 s CPU olishdi (nisbat 3.04, jadvalda 3.06). nice quota emas, nisbiy og'irlik, shuning uchun hech qaysi jarayon nolga tushmaydi."
   - q: "Backup skripti `nice -n 19` bilan ishga tushirilgan, lekin API baribir sekin: `top` da skript hali ham CPU'ning ~50% ini yeyapti. Eng ehtimolli sabab?"
     options:
-      - "nice 19 haqiqatda hech narsa o'zgartirmaydi"
-      - "nice faqat I/O uchun ishlaydi"
-      - "Skript va API turli sessiyalarda (autogroup'larda): CPU avval guruhlar o'rtasida teng bo'linadi, nice esa faqat guruh ichida ishlaydi"
-      - "Skript SCHED_RR'da ishlayapti"
+      - "nice 19 eng kichik og'irlik bermaydi: buning uchun `renice 20` kerak edi"
+      - "nice faqat disk I/O navbatiga ta'sir qiladi, CPU ulushini o'zgartirmaydi"
+      - "Ular turli autogroup'da: nice qiymati faqat guruh ichida ta'sir qiladi"
+      - "Skript SCHED_RR'ga o'tib qolgan: `nice -n 19` real-time siyosatini yoqadi"
     answer: 2
     explain: "sched(7): autogroup yoqilgan bo'lsa (bu mashinada `/proc/sys/kernel/sched_autogroup_enabled` = 1) har sessiya o'z task group'iga ega va CPU guruhlar o'rtasida teng taqsimlanadi. Darsdagi o'lchovda alohida sessiyalardagi nice 0 va nice 5 jarayonlar 1.51 s dan teng CPU oldi. Yechim: guruh nice'ini `/proc/<pid>/autogroup` orqali o'zgartirish yoki cgroup `cpu.weight` (35-dars) ishlatish."
   - q: "`ps -o pid,cls,ni,pri,rtprio,comm` da jarayon `FF  -  50  10` ko'rsatdi, `/proc/<pid>/sched` da esa `prio : 89`. Bu jarayon haqida nima deyish to'g'ri?"
     options:
-      - "SCHED_FIFO, real-time priority 10; kernel ichki prio'si 99 - 10 = 89 (kichik raqam - yuqori ustuvorlik)"
-      - "SCHED_RR, priority 89"
-      - "SCHED_OTHER, nice 10"
-      - "SCHED_FIFO, priority 50, chunki PRI ustuni shuni ko'rsatadi"
+      - "SCHED_FIFO, RT priority 10; kernel ichida prio 89"
+      - "SCHED_RR, RT priority 89; kernel ichida prio 10"
+      - "SCHED_OTHER, nice 10; kernel ichida prio 89"
+      - "SCHED_FIFO, RT priority 50; kernel ichida prio 89"
     answer: 0
     explain: "`cls FF` SCHED_FIFO. `rtprio 10` foydalanuvchi ko'radigan RT priority (1-99, katta - ustun). Kernel ichida real-time priority teskari: 99 - rtprio = 89, oddiy jarayonlar 100-139 (120 + nice). `ps` ning PRI ustuni boshqa formula, shuning uchun uni kernel prio'si bilan adashtirmang."
   - q: "Servis `SCHED_FIFO` priority 20 da, tsiklda bloklanmasdan ishlayapti va bir yadroda. Boshqa oddiy jarayonlar (ssh, cron) uchun nima kutiladi?"
     options:
-      - "Ular har 100 ms da navbat oladi"
-      - "Ular faqat qoldiq vaqtda, kernel ularga ajratgan kichik ulush (default 5%) bilan ishlaydi; qolgan hamma CPU RT servisniki"
-      - "Ular to'liq to'xtaydi: kernel RT jarayonni hech qachon to'xtatmaydi"
-      - "Kernel RT jarayonni avtomatik oddiy sinfga o'tkazadi"
+      - "Ular RT servis bilan har 100 ms da teng navbat oladi"
+      - "Ular kernel qoldirgan kichik ulushda (default 5%) ishlaydi"
+      - "Ular butunlay to'xtaydi: RT jarayon uchun chegara yo'q"
+      - "Kernel servisni 1 s dan keyin o'zi SCHED_OTHER'ga tushiradi"
     answer: 1
     explain: "sched_rt_runtime_us (950000, period 1 s) RT va deadline jarayonlar uchun 95% chegara qo'yadi, qolgan 5% oddiy jarayonlarga. Darsdagi o'lchovda bir yadroda RT hog bilan raqobatlashgan oddiy jarayon har ~1 s da ~53 ms oldi. Bu 'aqlli adolat' emas, falokatga qarshi minimal zaxira: ssh orqali kirib jarayonni o'ldirishga yetadi, lekin servislar uchun emas."
   - q: "Ikkita SCHED_FIFO job bir xil priority'da, bir yadroda: A boshlangan va to'xtamay hisoblayapti, B navbatda. B qachon ishlaydi?"
     options:
-      - "100 ms dan keyin, FIFO ham time slicing qiladi"
-      - "Darhol, chunki B yangiroq"
-      - "A bloklanmaguncha, tugamaguncha yoki sched_yield() chaqirmaguncha; yuqoriroq priority'li job kelsa A to'xtatiladi, lekin teng priority'li B uni siqib chiqara olmaydi"
-      - "Hech qachon: priority teng bo'lsa kernel bittasini o'chiradi"
+      - "100 ms dan keyin, chunki FIFO ham teng priority'da time slicing qiladi"
+      - "Darhol, chunki navbatga keyin kelgan task'ga kernel ustunlik beradi"
+      - "`A` bloklanganda, tugaganda yoki `sched_yield()` funksiyasini chaqirganda"
+      - "Hech qachon: A ishlayotgan yadroda kernel teng priority'li B ni o'chiradi"
     answer: 2
     explain: "sched(7): FIFO time slicing'siz; teng priority'dagi job navbat oxirida kutadi. SCHED_RR farqi faqat shunda: teng priority'dagi job'lar o'rtasida quantum (default 100 ms) bilan aylanadi. Shu sabab FIFO job'ning cheksiz sikli bir yadroni bloklaydi."
   - q: "Priority scheduling'da (kichik raqam - yuqori ustuvorlik) past ustuvorlikdagi job hech qachon ishga tushmayapti, yuqori ustuvorlikdagilar oqimi to'xtamayapti. Nima qilinadi?"
     options:
-      - "Past job'ning priority'sini qo'lda eng yuqoriga ko'tarish"
-      - "Aging: job kutgan sari uning samarali priority'si oshib boradi, shunda oxiri navbat unga yetadi"
-      - "Yuqori job'larga nice berish"
-      - "Hech narsa: starvation priority scheduling'ning normal holati va uni tuzatib bo'lmaydi"
+      - "Past job'ning priority'sini administrator qo'lda eng yuqoriga ko'taradi"
+      - "Aging: job kutgan sari uning samarali priority'si oshib boradi"
+      - "Yuqori job'larga manfiy nice berib, ularni tezroq tugatib yuboriladi"
+      - "Hech narsa: starvation priority scheduling'da tuzatib bo'lmaydigan holat"
     answer: 1
     explain: "Aging starvation'ning klassik davosi: kutish vaqti samarali priority'ga qo'shiladi. Darsdagi mashqda aging'siz past job 120 ms da ishga tushdi (oqim tugagach), aging bilan 80 ms da. Linux'ning fair sinfi bu muammoni boshqacha hal qiladi: har job og'irligiga mutanosib ulush oladi, hech kim nolga tushmaydi (30-dars)."
   - q: "`chrt -d --sched-runtime 50000000 --sched-deadline 10000000 --sched-period 10000000 0 cmd` nega `Invalid argument` bilan rad etiladi?"
     options:
-      - "Deadline siyosati root'dan boshqa hech kimga ruxsat etilmaydi"
-      - "chrt SCHED_DEADLINE'ni qo'llamaydi"
-      - "cmd mavjud emas"
-      - "Kernel runtime <= deadline <= period shartini talab qiladi, bu yerda runtime (50 ms) deadline (10 ms) dan katta"
+      - "SCHED_DEADLINE faqat root'ga ruxsat etilgan, huquqsizlikka `EINVAL` qaytadi"
+      - "`chrt` SCHED_DEADLINE'ni qo'llamaydi, `-d` bayrog'ini noto'g'ri deb biladi"
+      - "Priority argumenti 0 berilgan, SCHED_DEADLINE esa 1-99 ni talab qiladi"
+      - "runtime (50 ms) deadline (10 ms) dan katta, shart esa `runtime <= deadline`"
     answer: 3
     explain: "sched(7): sched_runtime <= sched_deadline <= sched_period bo'lishi shart, aks holda sched_setattr(2) EINVAL qaytaradi. Real mashinada runtime 5 ms, deadline va period 10 ms bilan buyruq muvaffaqiyatli bajarildi. Ruxsat masalasi (CAP_SYS_NICE) boshqa xato (EPERM) beradi, admission control esa EBUSY."
 task:

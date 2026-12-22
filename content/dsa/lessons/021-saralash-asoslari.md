@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Quyidagi algoritmlardan qaysi biri o'z tabiatiga ko'ra barqaror (stable)?"
     options:
-      - "Selection sort: har qadamda eng kichigini topib, boshiga almashtiradi"
-      - "Heap sort: massivni heap'ga aylantirib, maksimumni oxiriga almashtiradi"
-      - "Merge sort: ikki yarmini birlashtirishda teng elementlarda chap yarmidagini oladi"
-      - "Quick sort: pivot atrofida massivni ikkiga bo'lib, elementlarni almashtiradi"
+      - "Selection sort: minimumni topib, boshidagi element bilan almashtiradi"
+      - "Heap sort: heap qurib, maksimumni oxirgi element bilan almashtiradi"
+      - "Merge sort: birlashtirishda teng elementlarda chapdagisini oladi"
+      - "Quick sort: pivot atrofida bo'lib, uzoq elementlarni almashtiradi"
     answer: 2
     explain: "Merge sort teng elementlarda chap yarmidagini oldin yozsa, teng elementlarning nisbiy tartibi saqlanadi. Selection, heap va quick sort esa bir-biridan uzoq indekslarga almashtirish (swap) qiladi va teng elementni boshqa teng elementning ustidan sakratib o'tkazishi mumkin. Barqarorlik algoritmning g'oyasidan keladi: uni swap'siz yoki qo'shimcha kalit bilan qayta yozish mumkin, lekin oddiy shaklida bu uchtasi barqaror emas."
   - q: "Beshta turli elementni faqat taqqoslash bilan saralash kerak. Eng yomon holatda kamida nechta taqqoslash zarur (decision tree quyi chegarasi)?"
@@ -30,18 +30,18 @@ quiz:
     explain: "Daraxtda 5! = 120 ta barg bo'lishi shart, balandligi h bo'lgan ikkilik daraxtda esa ko'pi bilan 2^h barg. 2^6 = 64 yetmaydi, 2^7 = 128 yetadi, demak h >= 7. Hamma juftlikni solishtirish shart emas (10 ta), tranzitivlik ko'p natijani o'zi beradi. Bu faqat quyi chegara: 7 ta taqqoslash yetishi uchun alohida algoritm kerak."
   - q: "Counting sort butun sonlarni O(n + k) vaqtda saralaydi. Bu n log n quyi chegarasiga nega zid emas?"
     options:
-      - "Counting sort elementlarni bir-biri bilan solishtirmaydi: qiymatni indeks sifatida ishlatadi, shuning uchun comparison model unga tegishli emas"
-      - "Chegara faqat o'rtacha holatga tegishli, counting sort esa eng yomon holatda ham tez"
-      - "Counting sort aslida O(n log n), faqat konstantasi kichik"
-      - "Chegara faqat katta n uchun ishlaydi, counting sort kichik n uchun mo'ljallangan"
+      - "Elementlarni solishtirmaydi: qiymatni indeks sifatida ishlatadi"
+      - "Chegara o'rtacha holatniki, counting sort eng yomon holatda ham tez"
+      - "Counting sort aslida O(n log n), faqat konstantasi juda kichik"
+      - "Chegara faqat katta n uchun, counting sort esa kichik n uchun"
     answer: 0
-    explain: "Quyi chegara isboti algoritm faqat 'a < b?' savoliga javob olishiga tayanadi: har bir taqqoslash daraxtda ikki tarmoqqa bo'ladi. Counting sort qiymatni massiv indeksi sifatida ishlatadi, bu taqqoslash emas, shuning uchun model chegarasidan tashqarida. Ikkinchi variant xato: chegara eng yomon holatga ham, o'rtacha holatga ham tegishli. Uchinchisi va to'rtinchisi isbotni noto'g'ri tushunadi: n ham, k ham o'zgaruvchi, qo'shimcha shart k = O(n) kerak (26-dars)."
+    explain: "Quyi chegara isboti algoritm faqat 'a < b?' savoliga javob olishiga tayanadi: har bir taqqoslash daraxtda ikki tarmoqqa bo'ladi. Counting sort qiymatni massiv indeksi sifatida ishlatadi, bu taqqoslash emas, shuning uchun comparison model chegarasidan tashqarida. Chegarani o'rtacha holatga bog'lash xato: u eng yomon holatga ham, o'rtacha holatga ham tegishli. 'Aslida O(n log n)' va 'faqat katta n uchun' degan javoblar isbotni noto'g'ri tushunadi: n ham, k ham o'zgaruvchi, chiziqli bo'lishi uchun k = O(n) sharti kerak (26-dars)."
   - q: "Kimdir massivni shunday saraladi: arr.sort((a, b) => a > b). Nega bu ishonchsiz?"
     options:
-      - "a > b JS'da xato beradi, chunki taqqoslash natijasi son emas"
-      - "Funksiya faqat true (1) yoki false (0) qaytaradi, hech qachon manfiy emas: bu consistent comparator emas, natija implementatsiyaga bog'liq bo'lib qoladi"
-      - "Saralash faqat kamayish tartibida ishlaydi"
-      - "Faqat massivda undefined bo'lsa muammo chiqadi"
+      - "a > b boolean qaytaradi, sort esa bunda TypeError tashlaydi"
+      - "Manfiy son hech qaytmaydi: comparator consistent emas"
+      - "Bunday comparator massivni faqat kamayish tartibida saralaydi"
+      - "Muammo faqat massivda undefined qiymatlar bo'lsa chiqadi"
     answer: 1
     explain: "sort true ni 1 ga, false ni 0 ga aylantiradi. 'a b dan oldin kelsin' degan javob (manfiy son) hech qachon bermaydi, antisimmetriya buzilgan. ECMA-262 bo'yicha bunday comparator uchun saralash tartibi implementation-defined. Xato tashlanmaydi, shuning uchun nuqson jim o'tadi: bir dvigatelda 'ishlab' ketadi, boshqasida emas. To'g'ri variant: (a, b) => (a < b ? -1 : a > b ? 1 : 0) yoki sonlar uchun a - b."
   - q: "Buyurtmalarni avval shahar bo'yicha, har shahar ichida vaqt bo'yicha tartiblash kerak. Barqaror sort bilan qaysi tartibda saralash to'g'ri?"
@@ -51,15 +51,15 @@ quiz:
       - "Avval vaqt bo'yicha, keyin shahar bo'yicha: oxirgi saralash eng muhim kalit"
       - "Tartib farq qilmaydi, barqarorlik faqat natija to'g'riligiga ta'sir qilmaydi"
     answer: 2
-    explain: "Oxirgi saralash eng muhim kalit bo'yicha bo'lishi kerak. Shahar bo'yicha saralashda teng shaharlar o'z nisbiy tartibini saqlaydi, bu tartib esa oldingi saralashdan (vaqt bo'yicha) kelgan. Birinchi variant teskari: vaqt bo'yicha oxirgi saralash shahar guruhlarini buzadi. Barqaror bo'lmasa, shahar ichidagi vaqt tartibi tasodifiy bo'lib qoladi. Aynan shu g'oya radix sort'ning asosi (26-dars)."
+    explain: "Oxirgi saralash eng muhim kalit bo'yicha bo'lishi kerak. Shahar bo'yicha saralashda teng shaharlar o'z nisbiy tartibini saqlaydi, bu tartib esa oldingi saralashdan (vaqt bo'yicha) kelgan. 'Avval shahar, keyin vaqt' tartibi teskari: vaqt bo'yicha oxirgi saralash shahar guruhlarini buzadi. Barqaror bo'lmasa, shahar ichidagi vaqt tartibi tasodifiy bo'lib qoladi. Aynan shu g'oya radix sort'ning asosi (26-dars)."
   - q: "Massiv deyarli saralangan (hamma element o'z joyidan bir-ikki o'ringa surilgan). Insertion sort bunda O(n) ishlaydi. Bu n log n quyi chegarasini buzadimi?"
     options:
-      - "Ha, shuning uchun chegara isbotida xato bor"
-      - "Yo'q: chegara 'hamma kirishlar ichida eng yomoni' (va o'rtachasi) uchun, aniq kirishlar sinfi uchun emas; adaptiv algoritm yaxshi kirishda tez bo'lishi mumkin"
-      - "Yo'q, chunki insertion sort comparison model'da ishlamaydi"
-      - "Ha, lekin faqat n 1000 dan kichik bo'lganda"
+      - "Ha: O(n) < n log n, demak decision tree isbotida xato bor"
+      - "Yo'q: chegara eng yomon kirish uchun, ayrim kirishlar tez bo'lishi mumkin"
+      - "Yo'q: insertion sort qo'shni elementlarni suradi, comparison model'ga kirmaydi"
+      - "Ha, lekin faqat kichik n da: katta n da u ham n log n qiladi"
     answer: 1
-    explain: "Decision tree'da bir kirishga bitta barg to'g'ri keladi va uning chuqurligi o'sha kirish uchun taqqoslashlar soni. Eng chuqur barg kamida log2(n!) chuqurlikda, lekin ba'zi barglar sayoz bo'lishi mumkin: deyarli saralangan kirish aynan shunday barg. Chegara: har qanday algoritm uchun eng yomon kirish bor va u kamida log2(n!) taqqoslash talab qiladi. Insertion sort comparison model'da ishlaydi, shuning uchun uchinchi variant xato."
+    explain: "Decision tree'da bir kirishga bitta barg to'g'ri keladi va uning chuqurligi o'sha kirish uchun taqqoslashlar soni. Eng chuqur barg kamida log2(n!) chuqurlikda, lekin ba'zi barglar sayoz bo'lishi mumkin: deyarli saralangan kirish aynan shunday barg. Chegara: har qanday algoritm uchun eng yomon (va o'rtacha) holatda kamida log2(n!) tartibidagi taqqoslash kerak, aniq kirishlar sinfi uchun emas. Insertion sort comparison model'da ishlaydi, shuning uchun uni modeldan tashqari deyish xato."
 task:
   title: "Saralash natijasi barqarormi: tekshiruvchi yozing"
   prompt: |

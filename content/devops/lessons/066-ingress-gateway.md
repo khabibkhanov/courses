@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Klasterda `kind: Ingress` obyekti bor, lekin hech qaysi Ingress controller o'rnatilmagan. `kubectl get ingress` nima ko'rsatadi va trafik ishlaydimi?"
     options:
-      - "ADDRESS to'ladi, kube-proxy Ingress'ni o'zi bajaradi"
-      - "ADDRESS bo'sh qoladi va trafik yo'naltirilmaydi: Ingress faqat qoidalar to'plami, ularni o'qib amalga oshiradigan controller kerak"
-      - "API server Ingress'ni rad etadi"
-      - "Ishlaydi, lekin faqat `kubectl port-forward` bilan"
+      - "ADDRESS to'ladi: kube-proxy qoidalarni o'zi bajarib, trafik ishlaydi"
+      - "ADDRESS bo'sh qoladi: controller'siz qoidalar amalga oshmaydi"
+      - "Obyekt yaratilmaydi: controller yo'qligida API server uni rad etadi"
+      - "ADDRESS bo'sh, lekin CoreDNS host qoidalarini o'qib yo'naltiradi"
     answer: 1
     explain: "Ingress API server'da oddiy ma'lumot sifatida saqlanadi. Controller yo'q bo'lsa hech kim uni o'qimaydi, shuning uchun ADDRESS bo'sh. Real klasterda (Traefik o'chirilgan k3s) aynan shunday: obyekt yaratildi, ADDRESS bo'sh, bir necha soniyadan keyin kichik controller ishga tushganda to'ldirildi."
   - q: "Ingress'da `path: /api` (`pathType: Prefix`). Qaysi so'rov yo'li shu qoidaga mos KELMAYDI?"
@@ -32,34 +32,34 @@ quiz:
     explain: "Prefix `/` bilan ajratilgan elementlar bo'yicha solishtiriladi: `/api` elementi `api`, `/apiv2` esa `apiv2`, ular teng emas. Oddiy satr prefiksi (`startsWith`) bu yerda xato beradi. `/api/` va `/api/users` mos keladi."
   - q: "Bir Ingress'da `/shop` (Prefix) va `/shop` (Exact) bor. So'rov `/shop`. Qaysi qoida tanlanadi?"
     options:
-      - "Aniq (Exact): uzunligi teng bo'lganda Exact Prefix'dan ustun"
-      - "Prefix, chunki u oldin yozilgan"
-      - "Ikkalasi ham, trafik bo'linadi"
-      - "Hech biri: API bunday ikki qoidani rad etadi"
+      - "Exact: uzunlik teng bo'lsa u ustun"
+      - "Prefix: manifestda oldin yozilgan"
+      - "Ikkalasi: trafik ikkiga bo'linadi"
+      - "Hech biri: API bu juftlikni rad etadi"
     answer: 0
     explain: "Hujjat qoidasi: avval eng uzun mos kelgan path, uzunlik teng bo'lsa Exact tur Prefix'dan ustun. Yozilish tartibi hal qilmaydi."
   - q: "`*.example.test` host qoidasi qaysi `Host` sarlavhasiga mos keladi?"
     options:
-      - "`example.test`, `api.example.test` va `a.b.example.test`"
-      - "Faqat bitta label qo'shilgan nomlarga (`api.example.test`), `example.test` va `a.b.example.test` ga emas"
-      - "`api.example.test` va `a.b.example.test`, lekin `example.test` ga emas"
-      - "Hech qanday host'ga, wildcard Ingress'da ishlamaydi"
+      - "`example.test`, `api.example.test` va `a.b.example.test` nomlariga"
+      - "Aynan bitta label qo'shilgan nomlarga, masalan `api.example.test` ga"
+      - "`api.example.test` va `a.b.example.test`ga, `example.test`ga emas"
+      - "`example.test` va `api.example.test`ga, `a.b.example.test`ga emas"
     answer: 1
     explain: "Hujjat jadvaliga ko'ra wildcard faqat bitta DNS label'ni qamrab oladi: `bar.foo.com` mos, `baz.bar.foo.com` va `foo.com` mos emas."
   - q: "Gateway API'da Gateway obyekti shu darsdagi klasterda `gatewayClassName: l66-none` bilan yaratildi, shunday GatewayClass yo'q. Gateway holati qanday?"
     options:
-      - "`Programmed=True`, chunki CRD o'rnatilgan"
-      - "API server rad etadi: GatewayClass mavjud bo'lishi shart"
-      - "Accepted va Programmed shartlari `Unknown` (`Waiting for controller`), ADDRESS bo'sh: obyekt saqlanadi, lekin uni boshqaradigan controller yo'q"
-      - "ADDRESS node IP'si bilan to'ladi"
+      - "`Programmed=True`, ADDRESS bo'sh: CRD o'rnatilgani controller uchun yetarli"
+      - "Obyekt yaratilmaydi: API server mavjud bo'lmagan GatewayClass'ni rad etadi"
+      - "`Accepted`/`Programmed` `Unknown`, ADDRESS bo'sh: boshqaradigan controller yo'q"
+      - "`Accepted=True`, ADDRESS node IP'si bilan to'ladi: kube-proxy uni bajaradi"
     answer: 2
     explain: "Gateway API CRD'lari faqat sxema. Gateway'ning holatini GatewayClass'ni amalga oshiruvchi controller yozadi. Controller yo'q: shartlar `Unknown`, sabab `Pending`."
   - q: "HTTPRoute'da bir nechta qoida bir so'rovga mos keladi: bittasi `PathPrefix /v1` (header yo'q), ikkinchisi `Exact /v1/status`, uchinchisi `PathPrefix /v1/status` va 2 ta header. Spetsifikatsiya bo'yicha qaysi biri ustun?"
     options:
-      - "Eng uzun prefiks"
-      - "Eng ko'p header"
-      - "Birinchi yozilgan"
-      - "`Exact /v1/status`: Exact path moslik Prefix'dan ustun"
+      - "`PathPrefix /v1`: kengroq yo'l boshqalardan oldin turadi"
+      - "Header'li `PathPrefix /v1/status`: shartlari ko'proq"
+      - "Birinchi yozilgan qoida: tartib ustunlikni belgilaydi"
+      - "`Exact /v1/status`: Exact moslik Prefix'dan ustun"
     answer: 3
     explain: "Gateway API tartibi: 1) Exact path, 2) eng uzun Prefix, 3) method, 4) header soni, 5) query soni. Teng bo'lsa eng eski Route, keyin `{namespace}/{name}` alifbo tartibi, bitta Route ichida esa birinchi qoida."
 task:

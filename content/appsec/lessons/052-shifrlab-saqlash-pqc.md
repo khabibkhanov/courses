@@ -26,50 +26,50 @@ sources:
 quiz:
   - q: "Ma'lumotlar bazasi disklari apparat darajasida shifrlangan. Hujumchi ilova serveriga masofadan kirib, ilovaning o'z hisobi bilan SQL so'rovlar yubordi. Disk shifrlashi nimaga yordam beradi?"
     options:
-      - "Hamma narsani himoya qiladi, chunki ma'lumot shifrlangan"
-      - "Faqat parollarni himoya qiladi"
-      - "Deyarli yordam bermaydi: ilova disk kalitini allaqachon ochgan, shuning uchun ma'lumot ochiq holda qaytadi"
-      - "SQL injection'ni to'xtatadi"
+      - "Ma'lumotni to'liq himoyalaydi: so'rov natijasi shifrlangan qaytadi"
+      - "Parol ustunlarini himoyalaydi, qolgan ustunlar ochiq qaytadi"
+      - "Deyarli yordam bermaydi: ma'lumot ilovaga ochiq holda qaytadi"
+      - "Hujumchi so'rovlarini disk kalitisiz bajarilmaydigan qilib to'xtatadi"
     answer: 2
-    explain: "Cryptographic Storage cheat sheet: hardware darajasidagi shifrlash serverning jismoniy o'g'irlanishidan himoya qiladi, lekin hujumchi serverni masofadan buzsa hech narsa bermaydi. Qatlam tahdid modeliga qarab tanlanadi."
+    explain: "Cryptographic Storage cheat sheet: hardware darajasidagi shifrlash serverning jismoniy o'g'irlanishidan himoya qiladi, lekin hujumchi serverni masofadan buzsa hech narsa bermaydi: disk allaqachon ochilgan. Qatlam tahdid modeliga qarab tanlanadi."
   - q: "Nega saqlanayotgan shifrmatnga format versiyasi, algoritm identifikatori va kalit ID'si qo'shiladi?"
     options:
-      - "Algoritm va kalitni keyinroq xavfsiz almashtirish mumkin bo'lishi uchun (crypto agility), eski yozuvlar o'qiladi va yangisiga o'tkaziladi"
-      - "Hujumchi algoritmni bilsin deb"
-      - "Shifrmatnni qisqartirish uchun"
-      - "Nonce'ni almashtirish uchun"
+      - "Algoritm va kalitni keyin xavfsiz almashtirish uchun (crypto agility)"
+      - "Hujumchi algoritmni oldindan bilib, buzishga urinmay qo'yishi uchun"
+      - "Shifrmatnni siqib, bazada egallaydigan joyini sezilarli qisqartirish uchun"
+      - "Har o'qishda nonce o'rniga kalit ID'sidan foydalanib, uni saqlamaslik uchun"
     answer: 0
-    explain: "ASVS 11.2.2 algoritm, kalit uzunligi va rejimlarni istalgan vaqtda almashtirish imkonini talab qiladi. Versiyasiz format bo'lsa, qaysi yozuv qaysi algoritm bilan shifrlangani noma'lum bo'ladi. Header AAD'ga kiritilishi kerak, aks holda downgrade mumkin."
+    explain: "ASVS 11.2.2 algoritm, kalit uzunligi va rejimlarni istalgan vaqtda almashtirish imkonini talab qiladi: eski yozuvlar o'qiladi va yangisiga o'tkaziladi. Versiyasiz format bo'lsa, qaysi yozuv qaysi algoritm bilan shifrlangani noma'lum bo'ladi. Header AAD'ga kiritilishi kerak, aks holda downgrade mumkin."
   - q: "Ilova trafikni hybrid X25519MLKEM768 bilan almashtirdi, lekin server sertifikati hamon ECDSA imzosiga ega. Qaysi gap manbaga mos?"
     options:
-      - "Endi butun TLS post-quantum xavfsiz"
-      - "Sertifikat imzolari endi kerak emas"
-      - "Hybrid ECDSA'ni ML-DSA'ga aylantiradi"
-      - "Hybrid kalit almashinuvi sertifikat imzolarini quantum-chidamli qilmaydi: autentifikatsiya alohida migratsiya qilinadi"
+      - "Endi butun TLS, jumladan server autentifikatsiyasi ham post-quantum xavfsiz"
+      - "Sertifikat imzosi endi kerak emas: ML-KEM serverni ham autentifikatsiya qiladi"
+      - "Hybrid rejim sertifikatdagi ECDSA imzosini avtomatik ML-DSA'ga aylantiradi"
+      - "Imzolar bu bilan quantum-chidamli bo'lmaydi: ular alohida migratsiya qilinadi"
     answer: 3
     explain: "PQC cheat sheet (RFC 9794 5-bo'limiga tayanib): hybrid TLS key exchange maxfiylikni beradi, lekin klassik sertifikat imzolarini quantum-chidamli qilmaydi. Imzolar alohida migratsiya."
   - q: "Qaysi ma'lumot PQC migratsiyasida birinchi navbatda ustuvor (cheat sheet 2-bosqich)?"
     options:
-      - "Bir daqiqada yaroqsiz bo'ladigan sessiya cache'i"
-      - "Bir necha yil maxfiy qolishi kerak bo'lgan va RSA/ECC'ga bog'liq kalitlar bilan himoyalangan, tarmoqdan ushlab olinishi mumkin bo'lgan ma'lumot"
-      - "Ochiq hujjatlar"
-      - "Test muhiti loglari"
+      - "Bir daqiqada yaroqsiz bo'lib qoladigan sessiya cache'idagi vaqtinchalik qiymatlar"
+      - "Uzoq vaqt maxfiy qolishi shart bo'lgan, RSA yoki ECC bilan himoyalangan ma'lumot"
+      - "Saytda ochiq e'lon qilingan va RSA imzosi bilan tarqatiladigan hujjatlar"
+      - "Sintetik ma'lumot ishlatiladigan test muhitining qisqa muddatli loglari"
     answer: 1
-    explain: "Cheat sheet: uzoq muddat maxfiy qolishi kerak bo'lgan ma'lumotni birinchi ustuvor qiling, chunki keyinroq shifrlashni yangilash hujumchi allaqachon to'plagan nusxalarni himoya qila olmaydi."
+    explain: "Cheat sheet: bir necha yil maxfiy qolishi kerak bo'lgan, tarmoqdan ushlab olinishi mumkin bo'lgan ma'lumotni birinchi ustuvor qiling, chunki keyinroq shifrlashni yangilash hujumchi allaqachon to'plagan nusxalarni himoya qila olmaydi."
   - q: "ML-KEM (FIPS 203) haqida qaysi gap to'g'ri?"
     options:
-      - "U ma'lumotni bevosita shifrlaydi va AES'ni almashtiradi"
-      - "U peer'ni autentifikatsiya qiladi"
-      - "U simmetrik shifrlash uchun umumiy maxfiy qiymat o'rnatadi; saqlanayotgan ma'lumotni shifrlash uchun baribir AES kabi simmetrik shifr kerak"
-      - "U faqat imzo uchun"
+      - "U ma'lumotni bevosita shifrlaydi va AES'ning o'rnini to'liq egallaydi"
+      - "U kalit o'rnatish bilan birga peer'ni ham autentifikatsiya qiladi"
+      - "Umumiy maxfiy kalit o'rnatadi; ma'lumotni baribir AES shifrlaydi"
+      - "U raqamli imzo algoritmi bo'lib, RSA-PSS o'rniga sertifikatda ishlatiladi"
     answer: 2
     explain: "Cryptographic Storage cheat sheet: ML-KEM simmetrik shifrlash uchun umumiy maxfiy qiymat o'rnatadi, saqlanayotgan ma'lumotni shifrlashda AES o'rnini bosmaydi. Imzo uchun ML-DSA (FIPS 204)."
   - q: "Dual-signature (klassik va post-quantum imzo birga) sxemasida tekshiruv qanday bo'lishi kerak?"
     options:
-      - "Ikkala imzo ham muvaffaqiyatli tekshirilishi shart; birini qabul qilish klassik-only qabulga yo'l ochadi"
-      - "Istalgan bitta imzo yetarli"
-      - "Faqat klassik imzo tekshiriladi"
-      - "Faqat post-quantum imzo tekshiriladi, klassik e'tiborsiz"
+      - "Ikkala imzo ham muvaffaqiyatli tekshirilishi shart"
+      - "Ikkitadan istalgan bittasi to'g'ri bo'lsa yetarli"
+      - "Klassik imzo tekshiriladi, ikkinchisi zaxira bo'ladi"
+      - "Post-quantum imzo tekshirilib, klassigi tashlanadi"
     answer: 0
     explain: "Cheat sheet: ikkala imzo talab qilinadigan sxemada ikkalasini ham tekshiring; birini qabul qilish klassik-only qabulga yo'l ochadi. Mavjud formatga o'zingizcha qo'shimcha imzo maydoni qo'shmang."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "sudoers'da `deploy` uchun bitta qator `ALL` buyruqlarga ruxsat beradi, undan keyingi mos qatorda bitta buyruq `!` bilan taqiqlangan. O'sha taqiqlangan buyruq uchun qaysi qoida kuchga kiradi?"
     options:
-      - "Birinchi mos qator, chunki u umumiyroq"
-      - "Oxirgi mos qator: buyruq rad etiladi, lekin `ALL` ichidagi boshqa yo'llar ochiq qoladi"
-      - "Eng aniq qator har doim yutadi, tartib ahamiyatsiz"
-      - "Ikkalasi ham bekor bo'ladi"
+      - "Birinchi mos qator: u `ALL` bilan umumiyroq ruxsat bergani uchun buyruq o'tadi"
+      - "Oxirgi mos qator: buyruq rad etiladi, `ALL` dagi boshqa yo'llar ochiq qoladi"
+      - "Eng aniq qator yutadi: tartib ahamiyatsiz va taqiq boshqa yo'llarni ham yopadi"
+      - "Ikki zid qator bir-birini bekor qiladi va sudo butun yozuvni e'tiborsiz qoldiradi"
     answer: 1
     explain: "sudoers'da bir necha yozuv mos kelsa, oxirgisi qo'llanadi (eng aniqrog'i emas). `ALL` dan bitta buyruqni ayirish esa zaif himoya: boshqa dasturlar orqali shu ishni qilish imkoni qoladi. Ruxsat ro'yxati taqiq ro'yxatidan ishonchli."
   - q: "`/etc/sudoers.d/old-rules.bak` faylida `s.tursunov` uchun `NOPASSWD: ALL` yozilgan. Audit xulosasi qanday?"
     options:
-      - "Critical: bu foydalanuvchida cheklanmagan sudo bor"
-      - "Topilma emas, fayl e'tiborga olinmaydi"
-      - "Hozir kuchda emas (nomida nuqta bor, sudo o'qimaydi), lekin eski fayl sifatida past darajada yozib, o'chirishni tavsiya qilish"
-      - "Hozir kuchda, chunki barcha fayllar o'qiladi"
+      - "Critical: `s.tursunov` da hozir parolsiz va cheklanmagan sudo huquqi bor"
+      - "Topilma emas: `.bak` fayl zaxira nusxa, uni hisobotda eslatish kerak emas"
+      - "Kuchda emas (nomda nuqta bor), lekin past darajada yozib, o'chirish tavsiya qilinadi"
+      - "High: katalogdagi barcha fayllar o'qiladi, shuning uchun qoida hozir kuchda"
     answer: 2
     explain: "`#includedir` katalogida nomi `~` bilan tugaydigan yoki `.` bor fayllar o'tkazib yuboriladi. Qoida ishlamaydi, ammo nomi o'zgarsa kuchga kiradi va auditni chalg'itadi. Uni critical deb yozish false positive."
   - q: "`monitor ALL=(root) NOPASSWD: /usr/bin/tail /var/log/ingest/*` qoidasi nega mo'ljaldan keng?"
     options:
-      - "Argumentlar bitta satr sifatida solishtiriladi va `*` bo'sh joyni ham qamraydi, ya'ni boshqa fayl argumentlari ham o'tadi"
-      - "`tail` faqat root uchun mo'ljallangan"
-      - "`*` hech narsaga mos kelmaydi"
-      - "NOPASSWD bo'lgani uchun `*` e'tiborga olinmaydi"
+      - "Argumentlar bitta satr: `*` bo'sh joyni ham qamrab, boshqa fayllar ham o'tadi"
+      - "`tail` faqat root ishlatadigan buyruq, uni `monitor` ga berishning o'zi xato"
+      - "`*` sudoers'da hech narsaga mos kelmaydi va qoida cheklovsiz bo'lib qoladi"
+      - "NOPASSWD bilan sudo argumentlarni solishtirmaydi, `*` e'tiborsiz qoladi"
     answer: 0
     explain: "Sudoers hujjati buyruq argumentlaridagi wildcard so'z chegaralaridan o'tishini alohida ogohlantiradi. Yechim: aniq fayl nomlari yoki (1.9.10 dan) regular expression, yoki umuman sudo'siz guruh orqali o'qish huquqi."
   - q: "Auditda SUID ro'yxatida `/usr/bin/passwd`, `/usr/bin/mount` va `/usr/bin/find` chiqdi. Qaysi biri topilma?"
     options:
-      - "Uchalasi ham, chunki SUID har doim xavfli"
-      - "Hech biri: paketdan kelgan fayllarga ishoniladi"
-      - "Faqat `passwd`, chunki u parol bilan ishlaydi"
-      - "`find`: umumiy maqsadli dasturga SUID kutilmagan; `passwd` va `mount` bazaviy ro'yxatda"
+      - "Uchalasi ham: SUID biti bo'lgan har qanday fayl alohida topilma sifatida yoziladi"
+      - "Hech biri: uchalasi ham distributiv paketidan kelgani uchun ishonchli hisoblanadi"
+      - "`passwd`: u parol fayliga yozadi, shuning uchun eng xavfli dastur aynan shu"
+      - "`find`: umumiy maqsadli dasturda SUID kutilmagan, `passwd` va `mount` bazaviy"
     answer: 3
     explain: "SUID ro'yxati distributivning toza o'rnatmasi bilan solishtiriladi. Parol almashtirish uchun `passwd` ga SUID zarur. Umumiy maqsadli dasturga SUID esa har lokal foydalanuvchiga egasi huquqini beradi."
   - q: "`getcap` natijasida `/usr/bin/python3.12 cap_setuid=ep` chiqdi, fayl mode'i oddiy `755`. Nega bu jiddiy?"
     options:
-      - "Jiddiy emas, chunki SUID biti yo'q"
-      - "Faylni ishga tushira olgan har kim interpretator orqali UID o'zgartirish huquqini oladi; capability mode'da ko'rinmaydi"
-      - "Faqat python skriptlari uchun xavfli emas"
-      - "Capability faqat root'ga amal qiladi"
+      - "Jiddiy emas: SUID biti bo'lmagan `755` fayl chaqirgan foydalanuvchi huquqida qoladi"
+      - "Uni ishga tushirgan har kim UID o'zgartira oladi, mode'da bu ko'rinmaydi"
+      - "Xavf yo'q: capability interpretatorga berilsa, python skriptlariga o'tmay qoladi"
+      - "Capability faqat root ishga tushirganda amal qiladi, boshqa foydalanuvchiga ta'sirsiz"
     answer: 1
     explain: "Fayl capability'lari extended attribute'da saqlanadi, `ls -l` ularni ko'rsatmaydi. Shuning uchun SUID tekshiruvi yetarli emas, `getcap -r` ham kerak. Interpretatorga berilgan `cap_setuid` amalda to'liq huquqqa teng."
   - q: "Konfiguratsiya faylini `deploy` tahrirlashi kerak. Qaysi yechim yaxshiroq?"
     options:
-      - "`sudo` orqali muharrir, NOPASSWD bilan"
-      - "`sudo` orqali muharrir, parol bilan"
-      - "`sudoedit`: muharrir foydalanuvchining o'z huquqida vaqtinchalik nusxa ustida ishlaydi"
-      - "Muharrirga SUID bitini qo'yish"
+      - "`sudo` orqali muharrirni NOPASSWD bilan ochishga faqat shu faylga ruxsat berish"
+      - "`sudo` orqali muharrirni ochish, lekin har safar `deploy` parolini so'rash"
+      - "`sudoedit`: muharrir faylning nusxasini foydalanuvchining o'z huquqida tahrirlaydi"
+      - "Muharrir binariga SUID bitini qo'yib, uni faqat `deploy` guruhiga ochish"
     answer: 2
     explain: "sudo orqali ishga tushgan muharrir root huquqida boshqa dasturlarni ishga tushira oladi. `sudoedit` faylning nusxasini foydalanuvchi huquqida tahrirlatadi va o'zgarsa, joyiga qaytaradi. Parol so'rash muharrirning imkoniyatlarini cheklamaydi."
 task:

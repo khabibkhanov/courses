@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Serverda `ss -tan state syn-recv | wc -l` 7 000 chiqdi, CPU bo'sh, ilova normal. Mijozlar esa ulana olmayapti deb shikoyat qilmoqda. Eng ehtimolli tushuntirish?"
     options:
-      - "Ilova `accept()` ni sekin chaqiryapti, shuning uchun ulanishlar SYN-RECV'da kutmoqda"
-      - "Mijozlar ulanishni yopishni unutdi"
-      - "Server TIME_WAIT'ni tozalay olmayapti"
-      - "Serverga SYN keldi va u SYN-ACK yubordi, lekin uchinchi ACK kelmayapti: SYN flood yoki mijozdan serverga qaytish yo'li ishlamayapti (asimmetrik yo'l, firewall)"
+      - "Ilova `accept()` ni sekin chaqiryapti, shuning uchun tayyor ulanishlar SYN-RECV'da to'planyapti"
+      - "Mijozlar eski ulanishlarni yopishni unutgan, ular serverda SYN-RECV bo'lib qolib ketgan"
+      - "Server TIME_WAIT yozuvlarini tozalay olmayapti, ular SYN-RECV navbatini band qilib turibdi"
+      - "SYN-ACK'ga uchinchi ACK kelmayapti: SYN flood yoki mijozlardan serverga qaytish yo'li buzilgan"
     answer: 3
     explain: "SYN-RECV (SYN_RECEIVED) holatida ulanish faqat uchinchi ACK'ni kutadi. Ilova accept qilolmay qolsa, ulanishlar ESTABLISHED'ga o'tib accept navbatida turadi, SYN-RECV'da emas. TIME_WAIT va yopilmagan ulanish bu holatga aloqasiz."
   - q: "Mijoz `shutdown(SHUT_WR)` qilib javob kutmoqda, `ss` esa uning socket'ini FIN-WAIT-2 da ko'rsatmoqda va u soatlab shunday turibdi. Linux uni `tcp_fin_timeout` (60 s) dan keyin uzadimi?"
     options:
-      - "Ha: FIN-WAIT-2 hamma socket uchun 60 soniya"
-      - "Yo'q: `tcp_fin_timeout` faqat orphan (ilova ushlab turmagan, to'liq yopilgan) socket'larga tegishli; ilova hali socket'ni ushlab tursa, FIN-WAIT-2 to'g'ri 'faqat qabul qilish' holati"
-      - "Ha, lekin 2 daqiqadan keyin (2*MSL)"
-      - "Yo'q: FIN-WAIT-2 ni faqat server tomoni uzishi mumkin"
+      - "Ha: FIN-WAIT-2 hamma socket uchun 60 soniya davom etadi, keyin kernel uni yopadi"
+      - "Yo'q: `tcp_fin_timeout` faqat orphan socket'ga tegishli, bu orphan emas"
+      - "Ha, lekin 2 daqiqadan keyin: kernel `tcp_fin_timeout` o'rniga 2*MSL ni kutadi"
+      - "Yo'q: FIN-WAIT-2 holatini faqat server tomoni RST yuborib uzishi mumkin, xolos"
     answer: 1
     explain: "Hujjat `tcp_fin_timeout` ni orphan ulanish uchun beradi: aks holda narigi tomon yopishini abadiy kutardi. Un-orphaned ulanishda FIN-WAIT-2 'faqat qabul qilish' uchun qonuniy holat. Darsdagi ss ushlashidagi FIN-WAIT-2 yozuvida `timewait` taymeri ko'rinsa, bu orphan socket (ilova yopgan)."
   - q: "Ikki tomon aynan bir vaqtda `close()` chaqirdi: har biri FIN yubordi, ikkinchisining FIN'ini ACK'ni olishdan oldin oldi. Holatlar ketma-ketligi qanday?"
@@ -38,26 +38,26 @@ quiz:
     explain: "FIN-WAIT-1'da o'z FIN'ining ACK'idan oldin narigi tomonning FIN'ini olgan tomon ACK yuboradi va CLOSING'ga o'tadi; o'z FIN'i tasdiqlangach TIME-WAIT. Ikkalasi ham faol yopuvchi, shuning uchun ikkalasi TIME-WAIT'da turadi. Simulyatorda aynan shu yo'l ko'rinadi."
   - q: "Klient mashinada `ss -tan state syn-sent` bitta serverga 300 ta yozuv ko'rsatmoqda va ular soniyalar davomida turibdi. Bu nimani bildiradi?"
     options:
-      - "Server portida hech kim tinglamayapti (ECONNREFUSED)"
-      - "Server ilova qatlamida sekin"
-      - "SYN'larga javob kelmayapti: paketlar yo'lda tashlanmoqda (firewall DROP, yo'l yo'q) yoki server javobi qaytmayapti; mijoz SYN'ni qayta yuboryapti"
-      - "Mijoz ulanishlarni yopmayapti"
+      - "Server portida hech kim tinglamayapti va mijoz har safar ECONNREFUSED olyapti"
+      - "Server ilovasi sekin: handshake tugagan, mijoz javob kelishini SYN-SENT'da kutyapti"
+      - "SYN'larga javob kelmayapti: SYN yoki SYN-ACK yo'lda yo'qolyapti"
+      - "Mijoz ulanishlarni yopmayapti, eski socket'lar SYN-SENT holatida yig'ilib qolgan"
     answer: 2
     explain: "Yopiq port RST bilan darhol rad etiladi va SYN-SENT'da qolmaydi. SYN-SENT'da turib qolish SYN yoki SYN-ACK yo'qolayotganini ko'rsatadi: Linux'da qayta yuborishlar 1, 1, 1, 1, 1, 2, 4, ... soniya oralig'ida davom etib, yakuniy timeout hujjatga ko'ra 131 soniya."
   - q: "Serverda ko'p LAST-ACK yozuvlari `timer:(on,...,5)` bilan turibdi (qayta yuborish soni oshib bormoqda). Nima bo'layotgan bo'lishi mumkin?"
     options:
-      - "Ilova socket'larni yopmayapti"
-      - "TIME_WAIT yozuvlari ko'p"
-      - "Mijozlar ulanishni ochishga ulgurmayapti"
-      - "Server o'z FIN'ini yuborgan va uning ACK'ini olmayapti: mijoz yo'qolgan (uzildi, o'chdi) yoki ACK yo'lda yo'qolmoqda; server FIN'ni qayta yuboryapti"
+      - "Ilova socket'larni yopmayapti, shuning uchun ular LAST-ACK'da taymer bilan turibdi"
+      - "Bu oddiy TIME_WAIT: 2*MSL kutilyapti, taymer esa qolgan soniyalarni ko'rsatadi"
+      - "Mijozlar yangi ulanish ochishga ulgurmayapti, server SYN-ACK'ni qayta yuboryapti"
+      - "Server yuborgan FIN'ga ACK kelmayapti va u FIN'ni qayta yuboryapti"
     answer: 3
     explain: "LAST-ACK passiv tomonning ilova yopgandan keyingi holati: FIN yuborilgan, ACK kutiladi. `on` taymeri qayta yuborish taymeri, oxirgi raqam qayta yuborishlar soni. Ilova yopmaganda socket CLOSE-WAIT'da turardi, LAST-ACK'ga o'tmasdi."
   - q: "RFC 9293 diagrammasida CLOSED holati bor, lekin `ss -tan` uni hech qachon ko'rsatmaydi. Nega?"
     options:
-      - "CLOSED fiktiv holat: ulanish bloki (TCB) yo'q, demak ulanish ham yo'q, ko'rsatiladigan narsa yo'q"
-      - "ss yopilgan ulanishlarni filtr bilan yashiradi, ularni `ss -a` bilan ko'rsa bo'ladi"
-      - "CLOSED faqat UDP uchun"
-      - "Yadro CLOSED ulanishlarni 60 soniya TIME_WAIT sifatida ko'rsatadi"
+      - "CLOSED fiktiv holat: TCB yo'q, demak ko'rsatadigan ulanishning o'zi ham yo'q"
+      - "ss yopilgan ulanishlarni filtr bilan yashiradi, ular `ss -a` da ko'rinadi"
+      - "CLOSED faqat UDP socket'lari uchun, TCP ulanishlar bu holatga o'tmaydi"
+      - "Yadro CLOSED ulanishlarni 60 soniya davomida TIME_WAIT nomi bilan ko'rsatadi"
     answer: 0
     explain: "RFC 9293 CLOSED'ni 'fiktiv' deydi: TCB yo'q. Yozuvi yo'q ulanishni ss ko'rsata olmaydi. `ss -a` TCP'da faqat LISTEN'dagilarni qo'shadi, TIME_WAIT esa alohida, haqiqiy holat."
 task:

@@ -4,32 +4,32 @@
     {
       "q": "Push worker APNs ga so'rov yubordi va 200 OK oldi. Bu nimani anglatadi?",
       "options": [
-        "Foydalanuvchi xabarni o'qidi",
-        "Xabar qurilmaga albatta yetkazildi",
-        "APNs so'rovni qabul qildi; yetkazish best-effort, kechikishi, guruhlanishi yoki yetkazilmasligi mumkin",
-        "Xabar 30 kun saqlanadi va albatta yetkaziladi"
+        "Foydalanuvchi bildirishnomani o'qiganini APNs shu javob bilan tasdiqladi",
+        "Xabar qurilmaga yetdi: APNs 200 ni qurilma ack idan keyin qaytaradi",
+        "APNs so'rovni qabul qildi, lekin yetkazilishi kafolatlanmaydi",
+        "Xabar APNs da 30 kun saqlanib, qurilmaga albatta yetkaziladi"
       ],
       "answer": 2,
-      "why": "APNs va FCM provayder darajasidagi qabulni bildiradi. Kritik xabar uchun ilova ichidagi ack va eskalatsiya kerak."
+      "why": "APNs va FCM javobi faqat provayder qabul qilganini bildiradi: yetkazish best-effort, xabar kechikishi, guruhlanishi yoki yetib bormasligi mumkin. Kritik xabar uchun ilova ichidagi ack va eskalatsiya kerak."
     },
     {
       "q": "SMS agregatorga so'rov timeout bilan tugadi. Xabar 'to'qnashuv ogohlantirishi'. Eng to'g'ri yondashuv qaysi?",
       "options": [
-        "Hech qachon qayta yubormaslik, dublikat xavfli",
-        "Agregatorga bir xil mijoz xabar ID si (idempotency kaliti) bilan qayta yuborish; agar dedup qo'llanmasa ham at-least-once ni tanlash",
-        "Darhol 5 marta parallel yuborish",
-        "Xabarni email ga o'zgartirish"
+        "Qayta yubormaslik, chunki timeout xabar ketganini bildiradi, dublikat esa xavfli",
+        "Bir xil xabar ID si (idempotency kaliti) bilan agregatorga qayta yuborish",
+        "Har urinishga yangi xabar ID si berib, darhol 5 marta parallel qayta yuborish",
+        "SMS urinishini yopib, faqat email yuborish, chunki email da timeout bo'lmaydi"
       ],
       "answer": 1,
-      "why": "Kritik ogohlantirishda yo'qolish dublikatdan yomonroq. Provayder dedup kaliti dublikat xavfini kamaytiradi."
+      "why": "Kritik ogohlantirishda yo'qolish dublikatdan yomonroq, shuning uchun provayder dedup'ni qo'llamasa ham qayta yuboriladi (at-least-once). Provayder dedup kaliti dublikat xavfini kamaytiradi."
     },
     {
       "q": "Barcha kanallar (push, SMS, email) bitta navbat va bitta worker pool da. SMS agregator sekinlashdi. Nima bo'ladi?",
       "options": [
-        "Faqat SMS kechikadi",
-        "Worker'lar SMS chaqiruvlarida band bo'lib, push va email ham kechikadi; kanal bo'yicha bulkhead kerak edi",
-        "Navbat avtomatik ravishda SMS ni o'tkazib yuboradi",
-        "Hech narsa, navbat buni hal qiladi"
+        "Faqat SMS kechikadi: push va email boshqa provayderga ketadi",
+        "Worker'lar SMS kutib band bo'lib, push va email ham kechikadi",
+        "Navbat sekin SMS vazifalarini o'zi aniqlab, ularni eng oxiriga suradi",
+        "Hech narsa sezilmaydi: navbat yuklamani to'liq bufer qilib, tekislaydi"
       ],
       "answer": 1,
       "why": "Umumiy resurs pool bitta sekin bog'liqlik tufayli to'ladi. Alohida navbat va worker pool izolyatsiya beradi."
@@ -48,10 +48,10 @@
     {
       "q": "APNs 410 Unregistered qaytardi. Worker nima qilishi kerak?",
       "options": [
-        "Exponential backoff bilan qayta urinish",
-        "Token ni bekor deb belgilab o'chirish va unga boshqa yubormaslik",
-        "Xabarni DLQ ga qo'yib, ertaga qayta yuborish",
-        "Payload ni kichraytirib qayta yuborish"
+        "Exponential backoff va jitter bilan o'sha tokenga qayta urinish",
+        "Token ni bekor deb belgilab, unga boshqa yubormaslik",
+        "Xabarni DLQ ga qo'yib, ertaga o'sha token bilan qayta yuborish",
+        "Payload hajmini kichraytirib, qayta yuborib ko'rish"
       ],
       "answer": 1,
       "why": "410 doimiy xato: ilova o'chirilgan yoki token eskirgan. Retry ma'nosiz, tokenni tozalash kerak."
@@ -59,10 +59,10 @@
     {
       "q": "Navbat 3 soat to'lib qoldi va endi 'mashina hozir taqiqlangan zonaga kirdi' degan eski ogohlantirishlar ketmoqda. Qaysi mexanizm buni oldini olardi?",
       "options": [
-        "Kattaroq navbat",
-        "Xabar turiga mos TTL (expires_at): muddati o'tgan xabar yuborilmaydi",
-        "Ko'proq SMS agregator",
-        "Ogohlantirishlarni email ga o'tkazish"
+        "Kattaroq navbat: joy yetsa, xabarlar to'planib qolmaydi",
+        "Xabar turiga mos TTL (expires_at): eskirgani yuborilmaydi",
+        "Ko'proq SMS agregator: zaxira eskisini filtrlaydi",
+        "Ogohlantirishni email qilish: server eskisini o'chiradi"
       ],
       "answer": 1,
       "why": "Eskirgan real vaqt ogohlantirishi chalg'itadi. TTL va kerak bo'lsa eskirgan holatni tarixga yozish yetarli."
@@ -70,10 +70,10 @@
     {
       "q": "Telegram guruhiga daqiqasiga 60 ta ogohlantirish yuborish kerak bo'lib qoldi, guruh limiti taxminan 20/daqiqa. To'g'ri yechim qaysi?",
       "options": [
-        "429 xatolarini e'tiborsiz qoldirib qayta-qayta yuborish",
-        "Guruhga daqiqalik digest yuborish, kritik hodisalarni alohida shaxsiy chatlarga yo'naltirish",
-        "Bir nechta bot yaratib limitni aylanib o'tish",
-        "Xabarlarni o'chirib qo'yish"
+        "429 javobidagi retry_after ni e'tiborsiz qoldirib, o'tguncha qayta-qayta yuborish",
+        "Guruhga daqiqalik digest, kritik hodisalarni esa alohida shaxsiy chatlarga yuborish",
+        "Guruhga bir nechta bot qo'shib, xabarlarni navbat bilan yuborib limitni aylanib o'tish",
+        "Limitdan oshgan ogohlantirishlarni, kritiklarini ham, jimgina tashlab yuborish"
       ],
       "answer": 1,
       "why": "Agregatsiya ham limitga mos keladi, ham ogohlantirish charchog'ini kamaytiradi. Limitni aylanib o'tish bloklanishga olib keladi."
@@ -81,10 +81,10 @@
     {
       "q": "Geofence servisi bazaga hodisani yozdi va shu kod ichida Kafka ga NotificationRequested yubordi. Tranzaksiya keyin rollback bo'ldi. Muammo va yechim?",
       "options": [
-        "Muammo yo'q",
-        "Mavjud bo'lmagan hodisa haqida xabar ketdi; transactional outbox bilan hodisa tranzaksiya ichida yoziladi va commitdan keyin relay chiqaradi",
-        "Kafka avtomatik rollback qiladi",
-        "Faqat Kafka acks=all qo'yish kerak"
+        "Muammo yo'q: rollback bo'lsa, consumer hodisani bazadan topmay tashlab yuboradi",
+        "Mavjud bo'lmagan hodisa haqida xabar ketdi; transactional outbox kerak",
+        "Kafka xabari DB rollback bilan birga bekor bo'ladi; idempotent producer kifoya",
+        "Xabar yo'qolishi mumkin; producer da `acks=all` qo'yib, commitdan oldin kutish kerak"
       ],
       "answer": 1,
       "why": "Baza va broker orasida dual write muammosi. Outbox ikkalasini bitta tranzaksiyaga bog'laydi."
@@ -103,13 +103,13 @@
     {
       "q": "Kritik SOS ogohlantirishi uchun 3 daqiqada tasdiq talab qilinadi. Qaysi dizayn mos?",
       "options": [
-        "Faqat push yuborish",
-        "Bir vaqtda barcha kanallarga 10 martadan yuborish",
-        "Push va in-app, ack bo'lmasa taymer bo'yicha Telegram, keyin SMS va qo'ng'iroqqa eskalatsiya; ack kelsa zanjir to'xtaydi",
-        "Kunlik email digest"
+        "Faqat push yuborish, chunki APNs va FCM kritik xabarni kafolatlaydi",
+        "Barcha kanallarga birdan 10 martadan yuborib, tasdiqni kuzatmaslik",
+        "Ack bo'lmasa, taymer bo'yicha keyingi kanalga eskalatsiya qilish",
+        "Kunlik email digest ga qo'shib, tasdiqni ertasi kuni so'rab olish"
       ],
       "answer": 2,
-      "why": "Eskalatsiya zanjiri kafolatsiz kanallarni ack va taymerlar bilan ishonchli jarayonga aylantiradi, shu bilan birga keraksiz SMS narxini kamaytiradi."
+      "why": "Zanjir: push va in-app, ack bo'lmasa taymer bo'yicha Telegram, keyin SMS va qo'ng'iroq; ack kelsa zanjir to'xtaydi. Bu kafolatsiz kanallarni ishonchli jarayonga aylantiradi va keraksiz SMS narxini kamaytiradi."
     }
   ]
 }

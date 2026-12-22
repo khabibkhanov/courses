@@ -4,17 +4,17 @@
     {
       "q": "Klient serverga \"balansdan 100 so'm yech\" so'rovini yubordi va timeout oldi. Qaysi xulosa to'g'ri?",
       "options": [
-        "Operatsiya bajarilmagan, xavfsiz qayta yuborish mumkin",
-        "Operatsiya bajarilgan bo'lishi ham, bajarilmagan bo'lishi ham mumkin - klient buni ajrata olmaydi",
-        "Server qulab tushgan, failover kerak",
-        "TCP paketni qayta yuborgani uchun operatsiya aniq bir marta bajarilgan"
+        "Operatsiya bajarilmagan, shuning uchun xavfsiz qayta yuborish mumkin",
+        "Bajarilgan ham, bajarilmagan ham bo'lishi mumkin: klient ajrata olmaydi",
+        "Server aniq qulab tushgan, so'rovni yuborishdan oldin failover kerak",
+        "TCP paketlarni qayta yuborgani uchun operatsiya aniq bir marta bajarilgan"
       ],
       "answer": 1,
       "why": "Javob yo'qolishi va so'rov yo'qolishi klient uchun bir xil ko'rinadi. Shuning uchun retry faqat idempotent operatsiya bilan xavfsiz."
     },
     {
       "q": "Downstream servis latency'si: p50 = 10 ms, p99 = 60 ms, p99.9 = 180 ms. Siz 0.1% gacha noto'g'ri timeout'ga rozisiz. AWS tavsiyasiga ko'ra timeout taxminan qancha bo'ladi?",
-      "options": ["10 ms", "60 ms", "180 ms atrofida (kichik zaxira bilan)", "30 soniya"],
+      "options": ["Taxminan 10 ms", "Taxminan 60 ms", "Taxminan 180 ms", "Taxminan 30 soniya"],
       "answer": 2,
       "why": "Qabul qilinadigan noto'g'ri timeout ulushi 0.1% bo'lsa, unga mos percentile p99.9 olinadi."
     },
@@ -27,10 +27,10 @@
     {
       "q": "Raft safety'si qaysi model ostida ham saqlanadi, liveness esa qaysi taxminni talab qiladi?",
       "options": [
-        "Safety faqat synchronous modelda, liveness asynchronous'da",
-        "Safety asynchronous modelda ham saqlanadi, liveness esa partial synchrony (tarmoq oxir-oqibat barqarorlashishi) ni talab qiladi",
-        "Ikkalasi ham faqat synchronous modelda",
-        "Ikkalasi ham Byzantine modelda"
+        "Safety faqat synchronous modelda; liveness esa asynchronous modelda ham saqlanadi",
+        "Safety asynchronous modelda ham saqlanadi; liveness partial synchrony talab qiladi",
+        "Ikkalasi ham synchronous modelni talab qiladi: xabar kechikishi chegaralangan bo'lsin",
+        "Ikkalasi ham Byzantine modelda saqlanadi; liveness faqat ko'pchilik tirikligini so'raydi"
       ],
       "answer": 1,
       "why": "Consensus algoritmlari xabar kechikishidan qat'i nazar noto'g'ri qaror qabul qilmaydi, lekin progress uchun vaqt chegaralari vaqtincha bajarilishi kerak."
@@ -38,10 +38,10 @@
     {
       "q": "Phi accrual detector'da φ = 3 nimani anglatadi?",
       "options": [
-        "Tugun 3 soniyadan beri javob bermayapti",
-        "Tugunni hozir o'lik deb e'lon qilsak, xato bo'lish ehtimoli taxminan 0.1%",
-        "3 ta heartbeat yo'qolgan",
-        "Tugun 3 marta qayta ishga tushgan"
+        "Tugun 3 soniyadan beri heartbeat'ga umuman javob bermayapti",
+        "Hozir o'lik deb e'lon qilsak, xato ehtimoli taxminan 0.1%",
+        "Ketma-ket 3 ta heartbeat yo'qolgan va tugun shubha ostida",
+        "Tugun kuzatuv oynasi ichida 3 marta qayta ishga tushgan"
       ],
       "answer": 1,
       "why": "φ = -log10(P), demak φ = 3 da P = 10^-3, ya'ni heartbeat hali kelishi ehtimoli 0.1%."
@@ -49,10 +49,10 @@
     {
       "q": "Load balancer health check'i 200 qaytaradi, lekin foydalanuvchilarning 30% so'rovlari shu instance'da timeout bo'lyapti. Bu qanday hodisa?",
       "options": [
-        "Network partition",
-        "Byzantine failure",
-        "Gray failure - detector va klient ko'rinishi farq qiladi",
-        "Crash-stop"
+        "Network partition: instance klientlardan ham, LB'dan ham uzilgan",
+        "Byzantine failure: instance ataylab soxta 200 javob qaytaradi",
+        "Gray failure: detector va klientlar ko'rgan holat farq qiladi",
+        "Crash-stop: instance to'xtagan va boshqa hech qachon javob bermaydi"
       ],
       "answer": 2,
       "why": "Gray failure differential observability: failure detector sog'lom deb ko'radi, klientlar esa nosozlikni his qiladi."
@@ -60,10 +60,10 @@
     {
       "q": "Tugun lease'ni tekshirdi (\"lease amal qiladi\"), keyin 20 soniyalik GC pause bo'ldi, keyin yozuv qildi. Asosiy muammo nima?",
       "options": [
-        "GC pause faqat Java'da bo'ladi, boshqa tillarda muammo yo'q",
-        "Tekshiruv va yozuv orasida lease tugagan va boshqa tugun egalik qilgan bo'lishi mumkin - tugun o'zining eskirganini bilmaydi",
-        "Lease mexanizmi umuman ishlamaydi",
-        "Disk yozuvi sekin bo'lgan"
+        "GC pause faqat Java'ga xos: boshqa tildagi servisda bu muammo yuzaga kelmaydi",
+        "Pauza paytida lease tugab, egalik boshqaga o'tgan bo'lishi mumkin, tugun bilmaydi",
+        "Lease mexanizmi prinsipial ishlamaydi: tekshiruv hech qachon to'g'ri javob bermaydi",
+        "Pauzadan keyin disk yozuvi sekinlashib, lease muddatidan kech yakunlanadi xolos"
       ],
       "answer": 1,
       "why": "Process pause tugunning o'zi haqidagi bilimini eskirtiradi. Yechim saqlash tomonida tekshiriladigan fencing token (42-dars)."
@@ -71,13 +71,13 @@
     {
       "q": "Data-markaz ichida network partition haqida qaysi gap real ma'lumotlarga mos?",
       "options": [
-        "Zamonaviy data-markazlarda partition deyarli bo'lmaydi",
-        "Redundant tarmoq yo'llari barcha nosozliklarni bartaraf qiladi",
-        "Partition va link nosozliklari muntazam bo'ladi; Microsoft tadqiqotida redundancy median trafikni faqat 43% ga yaxshilagan",
-        "Partition faqat regionlararo aloqada bo'ladi"
+        "Zamonaviy data-markazlarda ichki network partition deyarli umuman kuzatilmaydi",
+        "Redundant tarmoq yo'llari link va qurilma nosozliklari ta'sirini to'liq bartaraf qiladi",
+        "Link nosozliklari muntazam bo'ladi, redundancy ularni faqat qisman yopadi",
+        "Partition regionlararo aloqada bo'ladi, bitta data-markaz ichida esa sodir bo'lmaydi"
       ],
       "answer": 2,
-      "why": "Gill va boshq. (SIGCOMM 2011) kuniga o'nlab link nosozligini va redundancy'ning cheklangan samarasini ko'rsatgan."
+      "why": "Gill va boshq. (SIGCOMM 2011) kuniga o'nlab link nosozligini va redundancy'ning cheklangan samarasini ko'rsatgan: median trafikni faqat 43% ga yaxshilagan."
     },
     {
       "q": "Byzantine nosozliklarga chidamli bo'lish uchun f ta nosoz tugunga nechta tugun kerak, crash nosozligi uchun-chi?",

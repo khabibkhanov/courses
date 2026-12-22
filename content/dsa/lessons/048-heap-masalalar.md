@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Oqimdagi eng katta k ta elementni saqlash kerak. Qaysi heap va qanday hajmda?"
     options:
-      - "Max-heap, hamma elementlar bilan: ildiz eng kattasi"
-      - "Min-heap, hajmi k: ildiz hozirgi top-k ichidagi eng kichigi, yangi element undan katta bo'lsa almashadi"
-      - "Max-heap, hajmi k: ildiz eng kattasi"
-      - "Min-heap, hamma elementlar bilan, oxirida k marta pop"
+      - "Max-heap, hamma element bilan: ildizda eng kattasi turadi"
+      - "Min-heap, hajmi k: ildizda top-k ning eng kichigi turadi"
+      - "Max-heap, hajmi k: ildizda chiqariladigan eng kattasi turadi"
+      - "Min-heap, hamma element bilan: oxirida k marta pop qilinadi"
     answer: 1
     explain: "Top-k ichidagi eng kichigi chiqib ketadigan nomzod, shuning uchun u ildizda turishi kerak: bu min-heap. Hajm k bo'lgani uchun xotira O(k), har element O(log k). Hamma elementlarni heap'ga solish O(n) xotira va O(n log n) vaqt, ya'ni saralashdan farq qilmaydi. Max-heap k hajmda ildizni (eng kattani) chiqarar edi, bu noto'g'ri element."
   - q: "n = 10^6 ta element oqimidan eng katta k = 10 tasini min-heap bilan topish murakkabligi?"
     options:
-      - "O(n log n)"
-      - "O(k log n)"
-      - "O(n)"
-      - "O(n log k): har bir element ildiz bilan solishtiriladi va faqat ba'zilari O(log k) ga qimmatga tushadi"
+      - "O(n log n): barcha elementlar heap'ga kirib, keyin chiqariladi"
+      - "O(k log n): faqat k ta element uchun heap amali bajariladi"
+      - "O(n): har element faqat ildiz bilan solishtirilib, heap o'zgarmaydi"
+      - "O(n log k): har bir element uchun ko'pi bilan O(log k) lik ish qilinadi"
     answer: 3
     explain: "Har bir element uchun ildiz bilan bitta taqqoslash O(1), ildizdan katta bo'lsa pop va push O(log k). Eng yomon holatda (o'suvchi kirish) hammasi almashadi: O(n log k). log2(10) 3.3 ga teng, log2(10^6) esa 20 ga yaqin. O(n) faqat quickselect kabi o'rtacha holat usullarida (27-dars). O(k log n) heap hajmini n deb adashtirishdan chiqadi."
   - q: "Oqim medianasida past qism max-heap'da (3 element), yuqori qism min-heap'da (1 element) bo'lib qoldi. Keyingi qadam?"
     options:
-      - "Past heap'ning ildizini (eng kattasini) yuqori heap'ga ko'chiramiz: o'lchamlar 2 va 2 bo'ladi"
-      - "Hech narsa: o'lchamlar farqi 2 gacha ruxsat etiladi"
-      - "Yuqori heap'ning ildizini past heap'ga ko'chiramiz"
-      - "Ikkala heap'ni birlashtirib qayta quramiz"
+      - "Past heap ildizini yuqori heap'ga ko'chirib, 2 va 2 qilamiz"
+      - "Hech narsa qilmaymiz: o'lchamlar farqi 2 gacha ruxsat etiladi"
+      - "Yuqori heap ildizini past heap'ga ko'chirib, 4 va 0 qilamiz"
+      - "Ikkala heap'ni bitta massivga birlashtirib, qaytadan quramiz"
     answer: 0
     explain: "Invariant: past qism eng ko'pi bilan bitta ortiq elementga ega. 3 va 1 farqi 2 bo'lgani uchun muvozanat buzilgan. Past qismdagi eng katta element o'rta tomonga yaqin, uni yuqori qismga o'tkazish tartibni (past <= yuqori) saqlaydi. Aks tomondagi ko'chirish farqni 4 va 0 ga oshirardi."
   - q: "k ta saralangan ro'yxatda jami N ta element. Heap bilan birlashtirish murakkabligi?"
     options:
-      - "O(N log N)"
-      - "O(k log N)"
-      - "O(N log k): heap'da har doim ko'pi bilan k ta nomzod (har ro'yxatdan bittadan)"
-      - "O(N + k)"
+      - "O(N log N): barcha elementlar bitta heap'ga solinadi"
+      - "O(k log N): heap amallari faqat ro'yxatlar soniga teng"
+      - "O(N log k): heap'da ko'pi bilan k ta nomzod turadi"
+      - "O(N + k): har element heap'dan O(1) vaqtda chiqadi"
     answer: 2
     explain: "Heap'da har bir ro'yxatning joriy boshi turadi: o'lcham k dan oshmaydi, shuning uchun har pop va push O(log k), jami N ta element uchun N log k. Hamma elementni birlashtirib saralash O(N log N) bo'lardi: ro'yxatlarning saralangani ishlatilmaydi. O(N + k) ikkita ro'yxat uchun (k = 2) to'g'ri keladi, umumiy k uchun emas."
   - q: "Stream'da k = 3 eng katta element heap'da: min-heap [4, 5, 8] (ildiz 4). Yangi element 3 keldi. Nima bo'ladi?"
     options:
-      - "3 qo'shiladi, ildiz 3 bo'ladi"
-      - "Hech narsa o'zgarmaydi: 3 ildizdan (4) kichik, demak top-3 ga kirmaydi; k-chi eng katta element 4 bo'lib qoladi"
-      - "4 chiqariladi va 3 qo'shiladi"
-      - "Heap qayta quriladi"
+      - "3 heap'ga qo'shiladi va yangi ildiz 3 bo'lib qoladi"
+      - "Hech narsa: 3 ildizdagi 4 dan kichik, top-3 ga kirmaydi"
+      - "Ildizdagi 4 chiqariladi va uning o'rniga 3 qo'yiladi"
+      - "Eng katta 8 chiqariladi, 3 qo'shilib, heap qayta quriladi"
     answer: 1
     explain: "3 hozirgi uchinchi eng kattadan kichik, shuning uchun top-3 ga kirmaydi. Heap'ga qo'shilsa ham hajm 4 bo'lib, 3 darhol chiqib ketardi: ortiqcha ish. Yangi element ildizdan katta bo'lgandagina almashtiramiz. k-chi eng katta element doim ildizda."
   - q: "Massiv bir marta berilgan va unda k-chi eng katta elementni topish kerak (oqim emas). Qaysi yo'l o'rtacha holatda eng tez?"
     options:
-      - "k marta max-heap'dan pop: O(n + k log n)"
-      - "Massivni saralash: O(n log n), har doim eng yaxshi"
-      - "Quickselect (27-dars): o'rtacha O(n), massivni joyida o'zgartiradi; heap esa O(n log k) bo'ladi"
-      - "Binary search butun massivda"
+      - "k marta max-heap'dan pop qilish: har qanday k uchun eng tez yo'l"
+      - "Massivni to'liq saralash: O(n log n) o'rtachada eng tez natija"
+      - "Quickselect: o'rtacha O(n), massivni joyida qayta tartiblaydi"
+      - "Saralanmagan massivda binary search qilish: o'rtacha O(log n)"
     answer: 2
     explain: "Statik massivda quickselect o'rtacha O(n) beradi. k marta pop yoki hajmi k bo'lgan heap ham ishlaydi (n log k), lekin oqim, xotira cheklovi yoki massivni o'zgartirish mumkin emasligida heap qulay. Saralash eng sodda, lekin ortiqcha. Saralanmagan massivda binary search ishlamaydi."
 task:

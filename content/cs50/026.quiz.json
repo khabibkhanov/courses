@@ -4,10 +4,10 @@
     {
       "q": "`void swap(int a, int b)` funksiyasi ichida `tmp = a; a = b; b = tmp;` bajariladi va `main` da `swap(x, y)` chaqiriladi (`x = 1, y = 2`). Chaqiruvdan keyin nima bo'ladi va nega?",
       "options": [
-        "x = 2, y = 1: almashtirish to'g'ri yozilgan",
-        "x = 1, y = 2: swap o'z stack frame'idagi nusxalarni almashtirdi, frame return bilan yo'qoldi",
-        "Kompilyatsiya xatosi: int parametrni o'zgartirib bo'lmaydi",
-        "x = 2, y = 2: tmp o'zgaruvchisi qaytarilmagan"
+        "x = 2, y = 1: tmp orqali almashtirish to'g'ri yozilgani uchun ishlaydi",
+        "x = 1, y = 2: swap faqat o'zining nusxalarini almashtiradi",
+        "Kompilyatsiya xatosi, chunki int parametr qiymatini o'zgartirib bo'lmaydi",
+        "x = 2, y = 2: tmp dagi eski qiymat main ga qaytarilmagani uchun"
       ],
       "answer": 1,
       "why": "C da argument qiymat bo'yicha uzatiladi: a va b - x va y ning alohida nusxalari. Ular almashadi, lekin main frame'idagi kataklarga hech narsa yozilmaydi."
@@ -15,10 +15,10 @@
     {
       "q": "To'g'ri `swap(int *a, int *b)` ishlaganda `a` va `b` parametrlarining o'zi (manzil qiymatlari) funksiya davomida qanday o'zgaradi?",
       "options": [
-        "Ular almashadi: a endi y ning manzilini saqlaydi",
-        "Ular NULL ga aylanadi",
-        "Ular o'zgarmaydi; o'zgargani ular ko'rsatgan main dagi kataklar",
-        "Ular chaqiruvchidagi &x va &y ning o'zi, nusxa emas"
+        "Ular almashadi: a endi y ning, b esa x ning manzilini saqlaydi",
+        "Ular funksiya oxirida NULL ga aylanib, manzillar bo'shatiladi",
+        "Ular o'zgarmaydi, ular ko'rsatgan main dagi qiymatlar o'zgaradi",
+        "Ular chaqiruvchidagi &x va &y ning o'zi, shuning uchun almashadi"
       ],
       "answer": 2,
       "why": "a va b ham qiymat bo'yicha olingan nusxalar, ular o'zgarmaydi. Funksiya *a = ... va *b = ... orqali manzil bo'yicha yozadi."
@@ -32,10 +32,10 @@
     {
       "q": "`candidate *c` parametrida `*c.votes = 0;` yozildi. Nima bo'ladi?",
       "options": [
-        "Kompilyatsiya xatosi: nuqta * dan oldin bajariladi, c esa struct emas pointer; c->votes yoki (*c).votes kerak",
-        "Ishlaydi, (*c).votes bilan bir xil",
-        "Ishlaydi, lekin faqat struct nusxasi o'zgaradi",
-        "Runtime xatosi: NULL pointer"
+        "Kompilyatsiya xatosi: nuqta * dan oldin bajariladi",
+        "Ishlaydi: ma'nosi (*c).votes = 0 bilan bir xil",
+        "Ishlaydi, lekin struct nusxasigina o'zgaradi",
+        "Runtime xatosi: c NULL pointer deb olinadi"
       ],
       "answer": 0,
       "why": "Nuqta operatorining ustuvorligi * dan yuqori, shuning uchun bu *(c.votes) deb o'qiladi. clang to'g'ridan-to'g'ri '->' ni taklif qiladi."
@@ -60,10 +60,10 @@
     {
       "q": "Kirish `10 abc 30` bo'lganda `scanf(\"%d %d %d\", &a, &b, &c)` nimani qaytaradi va `abc` qayerda qoladi?",
       "options": [
-        "2 qaytaradi, abc tashlab yuboriladi",
-        "1 qaytaradi, abc kirishda qoladi va keyingi o'qishga tushadi",
-        "EOF qaytaradi, kirish tozalanadi",
-        "0 qaytaradi, chunki hamma qiymat o'qilmadi"
+        "2 qaytaradi, abc esa tashlanib, 30 o'qiladi",
+        "1 qaytaradi, abc o'qilmay qoladi",
+        "EOF qaytaradi va butun kirish tozalanadi",
+        "0 qaytaradi, abc bilan 10 ham qaytariladi"
       ],
       "answer": 1,
       "why": "scanf muvaffaqiyatli o'zlashtirilgan qiymatlar sonini qaytaradi: faqat a. Mos kelmagan belgi o'qilmaydi va kirishda qoladi; EOF faqat birinchi qiymatdan oldin kirish tugasa."
@@ -71,10 +71,10 @@
     {
       "q": "`while (scanf(\"%d\", &x) != 1) printf(\"Qayta kiriting: \");` sikliga `abc` kiritildi. Nima bo'ladi?",
       "options": [
-        "Foydalanuvchidan yangi qator so'raladi va hammasi joyida",
-        "scanf abc ni tashlab, 0 ni x ga yozadi",
-        "Sikl cheksiz aylanadi: abc kirishda turib qoladi va har safar yana 0 qaytadi",
-        "Dastur darhol EOF bilan tugaydi"
+        "Foydalanuvchidan yangi qator so'raladi va keyingi son o'qiladi",
+        "scanf abc ni tashlab yuborib, x ga 0 yozadi va sikl tugaydi",
+        "Sikl cheksiz aylanadi, chunki abc kirishda turib qoladi",
+        "scanf EOF qaytarib, sikl va dastur shu yerda tugaydi"
       ],
       "answer": 2,
       "why": "Matching failure da noto'g'ri belgi o'qilmaydi. Qatorning qolganini (masalan, getchar sikli bilan) tashlamasdan qayta urinish har safar o'sha a ga uriladi."
@@ -93,10 +93,10 @@
     {
       "q": "`bool stats(const int *v, int n, int *min, int *max)` imzosidan chaqiruvchi nimani bilib oladi?",
       "options": [
-        "Funksiya v massivini saralaydi va min, max ni qaytaradi",
-        "v faqat o'qiladi; min va max - natija yoziladigan out-parametrlar; bool esa muvaffaqiyat belgisi",
+        "Funksiya v massivini saralaydi va natijani min, max orqali qaytaradi",
+        "v faqat o'qiladi, min va max out-parametr, bool esa muvaffaqiyat belgisi",
         "min va max funksiyaga boshlang'ich qiymat beradi, funksiya ularni o'qiydi",
-        "Funksiya natijalarni global o'zgaruvchilarga yozadi"
+        "Funksiya min va max ni global o'zgaruvchilarga yozib, bool qaytaradi"
       ],
       "answer": 1,
       "why": "const pointer - faqat o'qish va'dasi, const siz pointer parametr - yozish joyi. Holat return orqali, natijalar out-parametrlar orqali qaytadi."

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Grid 3 qator va 5 ustundan iborat. Katak (r, c) ning bitta raqamli id'si r * C + c (C = 5). id = 12 qaysi katakka mos?"
     options:
-      - "(4, 2): 12 / 3 = 4 qator"
-      - "(2, 4)"
-      - "(2, 2): qator 12 / 5 = 2 (butun qismi), ustun 12 % 5 = 2"
+      - "(4, 2): qator 12 / 3 = 4, qatorlar soniga bo'linadi"
+      - "(2, 4): qator 2, ustun 4, chunki 12 = 2 * 4 + 4"
+      - "(2, 2): qator 12 / 5 = 2, ustun 12 % 5 = 2"
       - "(3, 2): qator 12 / 5 yuqoriga yaxlitlanadi"
     answer: 2
     explain: "r = Math.floor(id / C) = 2, c = id % C = 2. Bo'lish va qoldiq ustunlar soniga (C) nisbatan olinadi, qatorlar soniga emas. 4 qator 3 qatorli gridda umuman yo'q. (2, 4) ni tekshirsak: 2 * 5 + 4 = 14, 12 emas."
   - q: "1000 x 1000 gridda hamma katak 1 (yer). Rekursiv flood fill ishga tushirildi va RangeError berdi. Sabab nima?"
     options:
-      - "Rekursiya chuqurligi 10^6 gacha yetishi mumkin (har yangi katak yangi chaqiruv), call stack buni ko'tarmaydi"
-      - "visited massivi juda katta"
-      - "Chegara tekshiruvi yo'q, shuning uchun indeks gridan chiqib ketdi"
-      - "Algoritm O(R * C) emas, O(R * C)^2"
+      - "Rekursiya chuqurligi 10^6 gacha yetib, call stack to'ladi"
+      - "10^6 elementli visited massivi call stack'ga sig'may qoladi"
+      - "Chegara tekshiruvi yo'q, indeks griddan chiqib RangeError beradi"
+      - "Har katak qayta-qayta ko'riladi: vaqt O((R * C)^2), stack to'ladi"
     answer: 0
     explain: "Zich yer maydonida DFS bir katakdan keyingisiga chuqurlashib boradi, chaqiruvlar zanjiri minglab, yuz minglab uzunlikka yetadi. Muammo vaqt emas, chuqurlik (32-dars). Yechim: explicit stack yoki BFS navbati. Chegara tekshiruvi yo'q bo'lsa xato boshqacha (undefined bilan ishlash) bo'lardi."
   - q: "R x C gridda 4 yo'nalishli harakat. Grafning qirralari (yo'nalishsiz) soni qancha? 10 x 10 uchun hisoblang."
     options:
-      - "400: har katakdan 4 ta qirra"
-      - "360"
-      - "100: katak soni"
+      - "400: har bir katakdan to'rttadan qirra chiqadi"
+      - "360: chetdagi kataklarni ayirib, 4V - 2R - 2C"
+      - "100: har bir katakka bittadan qirra to'g'ri keladi"
       - "180: R * (C - 1) gorizontal + C * (R - 1) vertikal"
     answer: 3
     explain: "Gorizontal qirralar: har qatorda C - 1 ta, qatorlar R ta: 10 * 9 = 90. Vertikal: har ustunda R - 1 ta, ustunlar C ta: 90. Jami 180. 400 qirrani ikki marta sanash va chetdagi kataklarning kam qo'shniga ega ekanini hisobga olmaslik natijasi. Muhimi: E 2V ga yaqin, ya'ni grid siyrak graf va BFS/DFS O(R * C)."
   - q: "Labirint 4 yo'nalishda BFS bilan yechilmoqda. Endi masala diagonal harakatga ham ruxsat beradi (har diagonal qadam ham 1 qadam). Nima o'zgaradi?"
     options:
-      - "BFS ishlamaydi: diagonal qadam uzunroq, Dijkstra kerak"
-      - "Faqat yo'nalishlar massivi 8 ta juftlikka kengayadi, BFS o'sha-o'sha: qadam soni qirra soni"
-      - "DFS ga o'tish kerak"
-      - "Grid'ni oldin adjacency list'ga aylantirish shart"
+      - "BFS yaramaydi: diagonal qadam uzunroq, shuning uchun Dijkstra kerak"
+      - "Yo'nalishlar massivi 8 taga kengayadi, BFS algoritmining o'zi o'zgarmaydi"
+      - "DFS ga o'tish kerak: 8 qo'shni bilan BFS tartibi buziladi"
+      - "Grid'ni adjacency list'ga aylantirish shart: formula yetmaydi"
     answer: 1
     explain: "Agar har bir qadam (diagonal ham) bir xil narxga ega bo'lsa, masala vaznsiz graf masalasi, BFS to'g'ri. Faqat qo'shnilar soni 4 dan 8 ga oshadi. Diagonal qadam ikki baravar qimmat (yoki sqrt 2) deyilsa, vaznli graf bo'ladi va Dijkstra kerak. Adjacency list shart emas: qo'shnilar formuladan olinadi."
   - q: "Labirintda har bir katakni kesib o'tish narxi 1 yoki 5 (loy). Eng arzon yo'lni topish uchun nima to'g'ri?"
     options:
-      - "Oddiy BFS: u eng qisqa yo'lni topadi"
-      - "DFS, chunki u chuqurroq ketadi"
-      - "Dijkstra (58-dars): narxlar har xil, BFS eng kam qadamni beradi, eng kam narxni emas"
-      - "Flood fill"
+      - "Oddiy BFS: eng kam qadamli yo'l doim eng arzon bo'ladi"
+      - "DFS: chuqurroq ketib, loy kataklarni aylanib o'tadi"
+      - "Dijkstra: narxlar har xil, BFS faqat qadam sanaydi"
+      - "Flood fill: yetib boriladigan kataklar narxni beradi"
     answer: 2
     explain: "BFS qadamlar sonini minimallashtiradi, narxni emas: 3 ta loyli katak (15) 8 ta oddiy katakdan (8) qimmat, lekin BFS qisqasini tanlaydi. Narxlar faqat 0 va 1 bo'lsa 0-1 BFS (61-dars), umumiy musbat narxlarda Dijkstra."
   - q: "Orollarni sanash funksiyasi grid'ni o'zi o'zgartiradi: ko'rilgan katakni '1' dan '0' ga aylantiradi (alohida visited massivi yo'q). Qaysi muammo bor?"
     options:
-      - "Chaqiruvchining ma'lumoti buziladi: ikkinchi chaqiruvda grid bo'sh ko'rinadi va natija 0 bo'ladi"
-      - "Algoritm O(R * C) dan sekinlashadi"
-      - "Natija noto'g'ri chiqadi, chunki katak ikki marta sanaladi"
-      - "Hech qanday muammo yo'q"
+      - "Chaqiruvchining grid'i buziladi: ikkinchi chaqiruv natija sifatida 0 beradi"
+      - "Algoritm sekinlashadi: yozish amallari sababli O((R * C)^2) bo'ladi"
+      - "Birinchi natija ham noto'g'ri: bitta orol bir necha marta sanaladi"
+      - "Muammo yo'q: massiv nusxa bo'lib uzatiladi, asli o'zgarmaydi"
     answer: 0
     explain: "Kirishni o'zgartirish yon ta'sir: funksiyani ikkinchi marta chaqirsak yoki grid boshqa joyda ishlatilsa, ma'lumot allaqachon buzilgan. Birinchi chaqiruv natijasi to'g'ri va tezlik o'zgarmaydi. Xavfsiz yo'l: alohida Uint8Array visited yoki gridning nusxasi."
   - q: "Gridda fire (yong'in) ko'p joyda bir vaqtda boshlanadi, har soniyada qo'shni kataklarga tarqaladi. Har katakka yong'in qachon yetishini hisoblashning eng yaxshi usuli?"
@@ -67,7 +67,7 @@ quiz:
       - "Rekursiv DFS"
       - "Har katakdan boshlab eng yaqin manbagacha DFS"
     answer: 1
-    explain: "Multi-source BFS (53-dars): to'lqin hamma manbalardan bir vaqtda tarqaladi va har katakka eng yaqin manba to'lqini birinchi yetib keladi. Bitta o'tish, O(R * C). Birinchi variant manbalar soniga ko'paytirilgan ish."
+    explain: "Multi-source BFS (53-dars): to'lqin hamma manbalardan bir vaqtda tarqaladi va har katakka eng yaqin manba to'lqini birinchi yetib keladi. Bitta o'tish, O(R * C). Har manbadan alohida BFS qilish ishni manbalar soniga ko'paytiradi."
 task:
   title: "Eng katta orol maydoni"
   prompt: |

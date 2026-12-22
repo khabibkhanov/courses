@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Prepared statement parametrli, plan_cache_mode = auto. Birinchi besh bajarishda qaysi reja ishlatiladi va keyin nima bo'ladi?"
     options:
-      - "Birinchi bajarishdan boshlab generic plan, keyin hech narsa o'zgarmaydi"
-      - "Birinchi besh bajarish custom plan bilan (har chaqiriqda aniq parametrlar bilan rejalanadi), keyin generic plan tuziladi va uning narxi o'rtacha custom narx bilan solishtiriladi; arzonroq bo'lsa generic ishlatiladi"
-      - "Hamma bajarish custom plan, generic faqat force_generic_plan bilan"
-      - "Birinchi besh bajarish generic plan, keyin custom plan"
+      - "Birinchi bajarishdan boshlab generic plan tuziladi va sessiya oxirigacha o'zgarmay qoladi"
+      - "Besh marta custom plan, keyin generic plan narxi o'rtacha custom narx bilan solishtiriladi"
+      - "Hamma bajarishda custom plan tuziladi, generic plan faqat force_generic_plan qo'yilganda ishlatiladi"
+      - "Birinchi besh bajarishda generic plan, keyin uning o'rtacha vaqti custom plan bilan solishtiriladi"
     answer: 1
     explain: "plancache.c choose_custom_plan: num_custom_plans < 5 bo'lsa custom plan. Beshtadan keyin generic plan narxi o'rtacha custom narx (rejalash charge'i bilan) bilan solishtiriladi; generic arzon bo'lsa false (generic) qaytadi. Birinchi generic plan qurilgunga qadar generic narx -1 hisoblanadi va generic tanlanadi."
   - q: "orders.customer_id bo'yicha 1 mijozga qatorlarning 90 foizi tegishli. PREPARE qilingan so'rov 5 marta oddiy mijozlar bilan, 6-marta mijoz 1 bilan chaqirildi va sekin ishladi. Eng ehtimoliy sabab?"
     options:
-      - "Statistika eskirgan va autovacuum ishlamayapti"
-      - "Indeks buzilgan"
-      - "6-bajarishda generic plan (indeks bo'yicha, $1 qiymatiga e'tiborsiz) tanlangan; mijoz 1 uchun custom plan Seq Scan bo'lardi"
-      - "pg_prepared_statements keshni to'ldirib yuborgan"
+      - "Statistika eskirgan: autovacuum ishlamagani uchun mijoz 1 ulushi noma'lum"
+      - "Indeks buzilgan: mijoz 1 qatorlarini o'qish uchun REINDEX qilish kerak"
+      - "Generic plan tanlangan: mijoz 1 uchun custom plan Seq Scan bo'lardi"
+      - "Birinchi mijoz uchun tuzilgan custom plan qayta ishlatilgan"
     answer: 2
     explain: "Birinchi beshta custom plan arzon (indeks) edi, o'rtacha narx past, generic plan (o'rtacha qiymat bo'yicha indeks) shundan arzon chiqdi va tanlandi. Generic plan skew'li qiymatni bilmaydi. Yechim: plan_cache_mode = force_custom_plan, yoki so'rovni ikki xil (alohida prepared statement) qilish."
   - q: "force_custom_plan o'rnatilgan. Bu tanlov qachon hisobga olinadi?"
     options:
-      - "Faqat PREPARE paytida, keyin sozlama o'zgarsa ham eski tanlov qoladi"
-      - "Faqat sessiya boshida"
-      - "Faqat server restartdan keyin"
-      - "Keshlangan reja bajarilayotganda (EXECUTE paytida): sozlamani PREPARE'dan keyin ham o'zgartirsa bo'ladi va keyingi bajarishga ta'sir qiladi"
+      - "PREPARE paytida: sozlama keyin o'zgarsa ham o'sha statement eski tanlovda qoladi"
+      - "Sessiya boshida: sozlamani sessiya davomida SET bilan o'zgartirish ta'sirsiz"
+      - "Server restartida: qiymat postgresql.conf dan bir marta o'qilib, o'zgarmaydi"
+      - "Keshlangan reja bajarilayotganda, ya'ni PREPARE'dan keyingi SET ham ta'sir qiladi"
     answer: 3
     explain: "Hujjat: bu sozlama keshlangan reja bajarilayotganda hisobga olinadi, tayyorlanayotganda emas. Shu sababli SET, ALTER ROLE ... SET yoki ALTER DATABASE ... SET bilan o'zgartirish mavjud prepared statement'larga ham ta'sir qiladi."
   - q: "Prepared statement ishlayotgan paytda jadvalda indeks DROP qilindi. Nima bo'ladi?"
     options:
-      - "Statement xato bilan yiqiladi, uni qayta PREPARE qilish kerak"
-      - "Keshlangan reja bekor qilinadi (definitional DDL), keyingi bajarishdan oldin statement qayta rejalanadi va yangi reja indeksiz tuziladi"
-      - "Eski reja indeks bo'lmasa ham ishlatilaveradi"
-      - "Statement serverdan o'chiriladi"
+      - "Statement keyingi EXECUTE'da xato bilan yiqiladi, uni qayta PREPARE qilish kerak bo'ladi"
+      - "Keshlangan reja bekor bo'ladi va keyingi bajarishda statement indekssiz qayta rejalanadi"
+      - "Eski reja ishlatilaveradi: DROP INDEX statement deallocate bo'lguncha indeksni saqlab turadi"
+      - "Statement serverdan avtomatik o'chiriladi va EXECUTE uni topilmadi deb xabar beradi"
     answer: 1
     explain: "Hujjat: DDL o'zgarishi yoki statistika yangilanishi statement ishlatilishidan oldin qayta tahlil va qayta rejalashni majburlaydi. Natija: statement ishlayveradi, reja yangilanadi. Faqat semantik jihatdan farqli holatlarda (masalan search_path) xato yoki boshqa jadval ko'rinishi mumkin."
   - q: "EXPLAIN EXECUTE natijasida filtr 'customer_id = $1' ko'rinishida chiqdi. Bu nimani bildiradi?"
     options:
-      - "Generic plan ishlatilmoqda: parametr qiymati rejaga qo'yilmagan, $1 belgisi qoladi"
-      - "Statement xato bilan parse qilingan"
-      - "Custom plan ishlatilmoqda"
-      - "Parametr NULL"
+      - "Generic plan ishlatilmoqda: parametr qiymati rejaga qo'yilmagan holda"
+      - "So'rov xato parse qilingan: parametr o'rniga hech narsa bog'lanmagan"
+      - "Custom plan ishlatilmoqda: qiymat $1 orqali ijro paytida olinadi"
+      - "Parametr o'rniga NULL berilgan: EXPLAIN bunda $1 belgisini qoldiradi"
     answer: 0
     explain: "Hujjat: generic plan EXPLAIN'da $n parametr belgilarini, custom plan esa berilgan qiymatlar o'rniga qo'yilgan holda ko'rsatadi. Shu usul bilan sessiyada qaysi rejadan foydalanilayotganini bilsa bo'ladi."
   - q: "PL/pgSQL funksiya ichida `SELECT ... WHERE customer_id = p_id` so'rovi bor. Funksiya bir sessiyada ko'p chaqiriladi. Nima haqiqat?"
     options:
-      - "PL/pgSQL so'rovni birinchi bajarilganda prepared statement sifatida tayyorlaydi, sessiya davomida qayta ishlatadi va xuddi shu custom/generic qoidalari amal qiladi"
-      - "PL/pgSQL har chaqiriqda so'rovni qayta parse qilib qayta rejalaydi"
-      - "PL/pgSQL hech qachon reja keshlamaydi"
-      - "Faqat EXECUTE bilan dinamik so'rovlar keshlanadi"
+      - "So'rov birinchi bajarilganda prepared statement bo'ladi va custom/generic qoidalari amal qiladi"
+      - "PL/pgSQL har chaqiriqda so'rov matnini qayta parse qilib, p_id qiymati bilan qayta rejalaydi"
+      - "PL/pgSQL CREATE FUNCTION paytida bitta generic plan tuzib, uni hamma sessiyalarga ulashadi"
+      - "Faqat EXECUTE bilan yozilgan dinamik so'rov keshlanadi, oddiy SELECT esa har safar rejalanadi"
     answer: 0
     explain: "plpgsql hujjati: har bir SQL buyrug'i birinchi bajarilganda SPI orqali prepared statement qilinadi va keyingi chaqiriqlarda qayta ishlatiladi; SPI generic plan tuzishni ko'rib chiqadi. Dinamik EXECUTE esa har safar rejalanadi."
 task:

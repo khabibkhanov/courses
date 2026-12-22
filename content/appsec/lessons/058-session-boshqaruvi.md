@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Hujumchi saytga kirib, anonim sessiya identifikatori oladi va uni qurbonga yuboradi (cookie sifatida o'rnatadi). Qurbon shu sessiya bilan kiradi. Server kirishda identifikatorni almashtirmaydi. Nima bo'ladi?"
     options:
-      - "Hech narsa: hujumchi parolni bilmaydi"
-      - "Qurbonning sessiyasi avtomatik bekor bo'ladi"
-      - "Hujumchi parolsiz qurbonning brauzeri bilan bir xil autentifikatsiyalangan sessiyaga ega bo'ladi"
-      - "Hujumchi faqat anonim sahifalarni ko'radi"
+      - "Hech narsa: hujumchi parolni bilmagani uchun identifikator unga hech qanday huquq bermaydi"
+      - "Server anonim identifikatorni kirishda bekor qiladi va qurbon qayta kirishga majbur bo'ladi"
+      - "Hujumchi parolni bilmasdan turib qurbonning autentifikatsiyalangan sessiyasiga ega bo'ladi"
+      - "Hujumchi faqat anonim sahifalarni ko'radi: kirish huquqi qurbon brauzerida qoladi, xolos"
     answer: 2
     explain: "Bu session fixation: autentifikatsiyadan oldin ma'lum bo'lgan identifikator autentifikatsiyadan keyin ham o'sha sessiyani ifodalaydi. Himoya: kirishda (va har imtiyoz o'zgarganda) yangi identifikator berib, eskisini bekor qilish."
   - q: "Sessiyada faqat 30 daqiqalik idle timeout bor. Hujumchi o'g'irlangan sessiyada har 10 daqiqada so'rov yuborib turadi. Nima uchun bu yetarli emas?"
     options:
-      - "Idle timeout faol sessiyani to'xtatmaydi; sessiyaning umumiy umri uchun absolute timeout kerak"
-      - "Idle timeout har doim 5 daqiqa bo'lishi kerak"
-      - "Idle timeout faqat mobil ilovalarga tegishli"
-      - "Cookie muddati buni hal qiladi"
+      - "Faol sessiya to'xtamaydi: umumiy umrni cheklaydigan absolute timeout kerak"
+      - "Idle timeout juda uzun: uni 15 daqiqaga tushirish bu muammoni to'liq hal qiladi"
+      - "Idle timeout faqat mobil ilovaga mos: brauzerda uni foydalanuvchi o'zi uzaytira oladi"
+      - "Cookie'ga `Max-Age` qo'yilsa yetadi: hujumchining so'rovlari ham shu muddatda to'xtaydi"
     answer: 0
     explain: "Cheat sheet idle timeout o'g'irlangan sessiyada hujumchi faollik yaratib turishining oldini olmasligini ta'kidlaydi. Absolute timeout sessiyaning umumiy umrini chegaralaydi. NIST ham umumiy va harakatsizlik timeout'larini alohida belgilaydi."
   - q: "Ilova timeout'ni faqat cookie'ning `Max-Age` atributi bilan boshqaradi. Hujumchi ushlab olgan cookie qiymatini qo'lda saqlab, muddat o'tgandan keyin yuborsa nima bo'ladi?"
     options:
-      - "Brauzer rad etadi"
-      - "Server o'zi muddatni bilmasa, qabul qiladi: cookie muddati faqat brauzerga ta'sir qiladi, hujumchi brauzeriga emas"
-      - "Server avtomatik bekor qiladi"
-      - "Hujum ishlamaydi, chunki HttpOnly"
+      - "Brauzer so'rovni rad etadi: muddati o'tgan qiymatni hech qaysi mijoz qayta yubora olmaydi"
+      - "Server qabul qiladi: cookie muddati faqat brauzerga ta'sir qiladi, serverga emas"
+      - "Server avtomatik rad etadi: so'rovdagi cookie bilan birga kelgan `Max-Age` qiymatini tekshiradi"
+      - "Hujum ishlamaydi: `HttpOnly` cookie qiymatini boshqa mijozdan yuborishni ham taqiqlaydi"
     answer: 1
     explain: "Max-Age brauzerga cookie'ni qachon o'chirishni aytadi; hujumchi qiymatni boshqa mijozdan yuboradi. Timeout serverda majburlanishi kerak: sessiya yozuvida yaratilish va oxirgi faollik vaqti saqlanadi."
   - q: "Foydalanuvchi parolini almashtirdi. Eski qurilmada ochiq qolgan boshqa sessiyalar nima bo'lishi kerak?"
     options:
-      - "Davom etadi, chunki foydalanuvchi o'zi yaratgan"
-      - "Faqat joriy sessiya qoladi, qolganlari bekor qilinadi (yoki foydalanuvchiga tanlov beriladi)"
-      - "Hamma sessiyalar saqlanib, parol faqat keyingi kirish uchun amal qiladi"
-      - "Faqat cookie muddati tugaguncha kutiladi"
+      - "Davom etadi: ularni foydalanuvchi o'zi ochgan, parol almashtirish ularga tegishli emas"
+      - "Joriy sessiyadan boshqalari bekor qilinadi yoki foydalanuvchiga tanlov beriladi"
+      - "Hamma sessiyalar saqlanadi, yangi parol esa faqat keyingi kirish urinishlariga qo'llanadi"
+      - "Cookie muddati tugaguncha kutiladi: serverda boshqa qurilma sessiyasini yopib bo'lmaydi"
     answer: 1
     explain: "Parol almashtirish ko'pincha hisob buzilganda amalga oshiriladi; boshqa qurilmalardagi sessiyalar hujumchida bo'lishi mumkin. Buning uchun server har foydalanuvchining sessiyalarini bekor qila olishi kerak: stateless token'larda bu qiyin (59-dars)."
   - q: "Sessiya identifikatori `Math.random().toString(36)` bilan yaratilgan. Muammo nima?"
     options:
-      - "Uzunligi qisqa bo'lishi mumkin"
-      - "Hech qanday muammo yo'q, ID baribir tasodifiy ko'rinadi"
-      - "Kriptografik xavfsiz emas: oldingi qiymatlardan keyingisini taxmin qilish mumkin; CSPRNG kerak"
-      - "Faqat kichik harflar ishlatiladi"
+      - "ID juda uzun chiqadi: base36 satr cookie chegarasidan oshib, qirqilishi mumkin"
+      - "Muammo yo'q: ID tasodifiy ko'rinadi va har chaqiruvda yangi qiymat beradi"
+      - "CSPRNG emas: oldingi chiqishlardan keyingi ID'larni bashorat qilish ehtimoli bor"
+      - "base36 faqat kichik harf va raqam beradi, katta harf qo'shilsa xavfsiz bo'ladi"
     answer: 2
     explain: "Cheat sheet sessiya ID'si kamida 64 bit entropiyaga ega bo'lishi va kuchli CSPRNG'dan olinishini talab qiladi. Oddiy PRNG chiqishlari bashorat qilinishi mumkin; entropiya soni emas, manba ham muhim (49-dars)."
   - q: "'Chiqish' tugmasi faqat brauzerdagi cookie'ni o'chiradi, serverdagi yozuvga tegmaydi. Nima uchun noto'g'ri?"
     options:
-      - "Cookie o'chirilmaydi"
-      - "Foydalanuvchi qayta kira olmaydi"
-      - "Server cookie'ni baribir qayta yaratadi"
-      - "Ushlab olingan identifikator chiqishdan keyin ham yaroqli qoladi; OWASP A07 chiqishda sessiyani to'g'ri bekor qilmaslikni zaiflik deb sanaydi"
+      - "Cookie amalda o'chmaydi: brauzer server tasdig'isiz uni o'chirishni bajarmaydi"
+      - "Foydalanuvchi qayta kira olmaydi: serverdagi eski yozuv yangi sessiyaga to'sqinlik qiladi"
+      - "Server o'chgan cookie'ni keyingi so'rovda eski yozuvdan tiklab, foydalanuvchini qayta kiritadi"
+      - "Ushlab olingan sessiya identifikatori serverda chiqishdan keyin ham yaroqli qolaveradi"
     answer: 3
     explain: "Chiqish serverda sessiya yozuvini yo'q qilishi kerak. Faqat mijozdagi cookie'ni o'chirish, nusxasi boshqa joyda bo'lgan hujumchiga hech narsa qilmaydi."
 task:

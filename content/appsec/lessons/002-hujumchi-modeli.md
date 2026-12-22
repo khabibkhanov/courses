@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Quyidagilardan qaysi biri hujumchi modelini to'g'ri tavsiflaydi?"
     options:
-      - "Eng mashhur hujum turlarining ro'yxati"
-      - "Hujumchining kim ekani, nimaga kira olishi, nimani xohlashi va nimaga qodir ekanligi haqidagi aniq farazlar"
-      - "Barcha endpoint'larning Swagger hujjati"
-      - "Penetration test hisoboti"
+      - "Tarmoqda eng ko'p uchraydigan hujum turlari va ularga qarshi choralar ro'yxati"
+      - "Hujumchi kimligi, kirish darajasi, maqsadi va imkoniyati haqidagi farazlar"
+      - "Barcha endpoint'lar, ularning parametrlari va javoblarini sanagan Swagger hujjati"
+      - "Penetration test davomida topilgan zaifliklar va ularning og'irligi haqida hisobot"
     answer: 1
     explain: "Hujumchi modeli faraz: kim, qanday kirish darajasi bilan, qanday maqsadda va qanday imkoniyat bilan hujum qiladi. Hujum turlari ro'yxati, endpoint hujjati va pentest hisoboti boshqa narsalar; ular modelga kirish yoki undan chiqish bo'lishi mumkin, o'zi emas."
   - q: "Mijoz kompaniyasi xodimi tizimga qonuniy kirgan va o'z mashinalarini ko'ra oladi. Uni hujumchi modeliga qo'shish kerakmi?"
     options:
-      - "Yo'q, u autentifikatsiyadan o'tgan, demak ishonchli"
-      - "Faqat u administrator bo'lsa"
-      - "Ha: autentifikatsiyalangan foydalanuvchi ham boshqa tenant ma'lumotiga yoki ruxsat etilmagan funksiyaga urinishi mumkin"
-      - "Yo'q, bu faqat HR muammosi"
+      - "Yo'q: u autentifikatsiyadan o'tgan, demak so'rovlarini ishonchli deymiz"
+      - "Faqat administrator bo'lsa: oddiy xodim boshqa tenant'ga yeta olmaydi"
+      - "Ha: kirgan foydalanuvchi ham ruxsatidan tashqariga urinishi mumkin"
+      - "Yo'q: xodim suiiste'moli HR muammosi, texnik model tashqi hujumchi uchun"
     answer: 2
     explain: "Ko'p real zaiflik (masalan boshqa tenant ma'lumotiga o'tish) aynan kirgan foydalanuvchi tomonidan ishlatiladi. Autentifikatsiya shaxsni tasdiqlaydi, nima qilishga haqli ekanini emas."
   - q: "Attack surface qisqartirishning eng to'g'ri misoli qaysi?"
     options:
-      - "Debug endpoint'ni production'da o'chirib, faqat kerakli yo'llarni ro'yxat bilan ochiq qoldirish"
-      - "Endpoint'larni `/api/v2` ostiga ko'chirish"
-      - "Xatolik matnlarini uzunroq qilish"
-      - "Hamma endpoint'ga bir xil rate limit qo'yish"
+      - "Production'da debug endpoint'ni o'chirib, faqat keraklilarini ochiq qoldirish"
+      - "Hamma endpoint'ni `/api/v2` ostiga ko'chirib, manzillarni o'zgartirish"
+      - "Xatolik matnlarini uzunroq qilib, hujumchini chalg'itadigan izoh qo'shish"
+      - "Hamma endpoint'ga bir xil rate limit qo'yib, urinishlar sonini cheklash"
     answer: 0
     explain: "Attack surface kirish nuqtalari va ma'lumot chiqish nuqtalari yig'indisi; ularni kamaytirish eng ishonchli yo'l. Yo'l prefiksini o'zgartirish yoki rate limit nuqtalar sonini kamaytirmaydi."
   - q: "Gateway `req.path.startsWith(\"/internal\")` bo'lsa so'rovni rad etadi. Ilova esa yo'lni `URL` bilan normalizatsiya qilib marshrutlaydi. `/api/../internal/metrics` so'rovi nima bo'ladi?"
     options:
-      - "Rad etiladi: prefiks `/api` bilan boshlanadi, tekshiruv mos kelmaydi"
-      - "Rad etiladi, chunki `..` taqiqlangan"
-      - "Gateway tekshiruvidan o'tadi, ilova esa uni `/internal/metrics` ga normalizatsiya qiladi"
-      - "400 xato qaytadi"
+      - "Rad etiladi: gateway `..` ni avval yechib, `/internal` prefiksini topadi"
+      - "Rad etiladi: `..` segmentini HTTP so'rov yo'lida yozish taqiqlangan"
+      - "Tekshiruvdan o'tadi, ilova esa uni `/internal/metrics` deb marshrutlaydi"
+      - "400 qaytadi: normalizatsiya paytida `..` uchragan yo'l yaroqsiz sanaladi"
     answer: 2
     explain: "Ikki komponent bitta yo'lni turlicha talqin qiladi: gateway xom satrni, ilova normalizatsiya qilingan yo'lni ko'radi. Tekshiruvni marshrutlash ishlatadigan qiymatga qo'llash kerak."
   - q: "Qaysi hujumchi tavsifi foydali model qismi bo'la oladi?"
     options:
-      - "\"Hujumchi juda mohir va hamma narsani biladi\""
-      - "\"Bizga hech kim hujum qilmaydi\""
-      - "\"Autentifikatsiyalangan tenant foydalanuvchisi, brauzer va HTTP so'rovlarini erkin o'zgartira oladi, lekin serverga kod yuklay olmaydi\""
-      - "\"Hujumchi bu hacker guruhi\""
+      - "\"Hujumchi juda mohir, cheksiz resursga ega va tizim haqida hamma narsani biladi\""
+      - "\"Tizimimiz kichik va mashhur emas, shuning uchun bizga hech kim hujum qilmaydi\""
+      - "\"Kirgan tenant so'rovlarni o'zgartira oladi, serverga kod yuklay olmaydi\""
+      - "\"Hujumchi bu biror hacker guruhiga a'zo bo'lgan yomon niyatli odam\""
     answer: 2
     explain: "Foydali model aniq imkoniyat va chegarani beradi, shunda nimadan himoyalanishni va nimadan himoyalanmaslikni hal qilish mumkin. \"Hamma narsani biladi\" va \"hech kim hujum qilmaydi\" chegaralarni ko'rsatmaydi."
   - q: "Attack surface haqida qaysi gap noto'g'ri?"

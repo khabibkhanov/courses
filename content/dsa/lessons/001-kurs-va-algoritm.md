@@ -24,10 +24,10 @@ quiz:
     explain: "i < j shartli juftliklar soni n(n-1)/2 = 4000 * 3999 / 2 = 7 998 000. Takror topilmasa, sikl hamma juftlikni ko'radi. 16 000 000 har bir ID o'zi bilan va har bir juftlik ikki marta sanalgan holat bo'lardi, 4000 va 12000 esa ichki siklni hisobga olmaydi."
   - q: "Kirish hajmi ikki baravar oshdi (n dan 2n ga). Takrorni topishning Set versiyasi (bir o'tish) va ichma-ich sikl versiyasi uchun qadamlar soni qanday o'zgaradi, takror topilmaydigan holatda?"
     options:
-      - "Set versiyasida ikki baravar, ichma-ich sikl versiyasida to'rt baravarga yaqin"
-      - "Ikkalasida ham ikki baravar"
-      - "Set versiyasida o'zgarmaydi, ichma-ich sikl versiyasida ikki baravar"
-      - "Set versiyasida to'rt baravar, ichma-ich sikl versiyasida ikki baravar"
+      - "Set versiyasida taxminan 2 baravar, ichma-ich siklda taxminan 4 baravar"
+      - "Ikkala versiyada ham taxminan 2 baravar, chunki kirish hajmi 2 baravar oshgan"
+      - "Set versiyasida o'zgarmaydi, ichma-ich siklda taxminan 2 baravar oshadi"
+      - "Set versiyasida taxminan 4 baravar, ichma-ich siklda esa taxminan 2 baravar"
     answer: 0
     explain: "Set versiyasi har bir elementga bitta has + add qiladi: qadamlar n ga proporsional, n ikki baravar oshsa ish ham ikki baravar. Ichma-ich sikl n(n-1)/2 juftlik ko'radi: (2n)(2n-1)/2 deyarli 4 * n(n-1)/2. Darsdagi jadvalda 1000 dan 2000 ga o'tganda 499 500 dan 1 999 000 ga sakrash shuni ko'rsatadi."
   - q: "Quyidagi qaysi holatda ichma-ich sikl o'rniga Set ishlatish ortiqcha murakkablik bo'ladi?"
@@ -48,18 +48,18 @@ quiz:
     explain: "[\"a\", \"b\", \"a\"] da takror bor, lekin u qo'shni emas: starter hech narsa topmaydi. [\"a\", \"a\", \"b\"] da takror qo'shni, starter uni topadi. Bitta elementli va bo'sh massivda takror yo'q, starter to'g'ri null qaytaradi. Qo'shni taqqoslash faqat massiv saralangan bo'lsa to'g'ri bo'lardi."
   - q: "Intervyuer sizning O(n^2) yechimingizga 'yaxshiroq qila olasizmi?' dedi. Qaysi javob intervyuda kutilgan yo'nalishga eng yaqin?"
     options:
-      - "Darhol kodni qayta yozaman, tushuntirishga vaqt ketmaydi"
-      - "Bu yechim ishlaydi, shuning uchun optimallash shart emas"
-      - "Hozirgi yechim qayerda ishni takrorlayotganini aytaman (har bir element uchun ro'yxatni qayta skanerlash), Set bilan O(n) vaqt va O(n) xotira evaziga almashtirishni taklif qilaman va trade-off'ni nomlayman"
-      - "Massivni saralayman, chunki saralash har doim tezroq"
+      - "Darhol kodni jim qayta yozaman: intervyuda natija tushuntirishdan muhimroq"
+      - "Yechim hamma testdan o'tadi, shuning uchun optimallash shart emasligini aytaman"
+      - "Takrorlanayotgan ishni ko'rsataman, Set bilan O(n) yechim va uning trade-off'ini aytaman"
+      - "Massivni saralashni taklif qilaman, chunki saralash har qanday skanerlashdan tez"
     answer: 2
     explain: "Tech Interview Handbook'dagi tavsiya: yondashuvlarni, ularning vaqt va xotira murakkabligini va trade-off'ni ovoz chiqarib muhokama qilish. Savol: qayerda ortiqcha ish bor? Javob: qayta skanerlash, uni Set bilan olib tashlaymiz. Jim qayta yozish muloqot balini yo'qotadi, 'optimallash shart emas' esa n katta bo'lishini inobatga olmaydi, 'saralash har doim tezroq' esa noto'g'ri: saralash O(n log n)."
   - q: "Nega bu kursda algoritmlarni solishtirishda soniya o'rniga qadamlar (taqqoslashlar, qidiruvlar) soni sanaladi?"
     options:
-      - "Qadamlar soni kirish hajmi bilan qanday o'sishini ko'rsatadi va mashina, JIT va shovqinga bog'liq emas; soniyalar esa har ishga tushirishda boshqacha"
-      - "Soniyalarni o'lchab bo'lmaydi, JavaScript'da vaqt o'lchash funksiyasi yo'q"
-      - "Qadamlar soni har doim real vaqtga teng"
-      - "Chunki Big-O faqat taqqoslashlarni sanaydi, boshqa amallarni emas"
+      - "Qadamlar soni n bilan o'sishni ko'rsatadi va mashinaga bog'liq emas"
+      - "Soniyalarni o'lchab bo'lmaydi, chunki JavaScript'da vaqt o'lchash funksiyasi yo'q"
+      - "Qadamlar soni istalgan mashinada bajarilish vaqtiga aynan teng bo'lib chiqadi"
+      - "Chunki Big-O ta'rifiga ko'ra faqat taqqoslashlar sanaladi, boshqa amallar emas"
     answer: 0
     explain: "Soniyalar kompyuter, protsessor yuklamasi va JIT kompilyatsiyasiga bog'liq va takrorlanmaydi. Sanalgan qadamlar esa deterministik va n o'zgarganda o'sish qonunini ochiq ko'rsatadi. Vaqt o'lchash mumkin (Date.now()), lekin u bu maqsadga yaramaydi. Qadamlar soni real vaqtga teng emas, faqat uning o'sish shaklini beradi."
 task:

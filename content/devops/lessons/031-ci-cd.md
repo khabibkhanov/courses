@@ -14,18 +14,18 @@ sources:
 quiz:
 - q: Jamoada har dasturchi o'z branch'ida ikki hafta ishlaydi. Har push'da CI avtomatik ishlaydi va yashil. Fowler ta'rifi bo'yicha bu CI'mi?
   options:
-  - Ha, chunki har push'da avtomatik build va test bor
-  - 'Yo''q: CI''ning mohiyati mainline''ga kamida kuniga bir marta integratsiya, uzoq yashaydigan branch''dagi yashil build integratsiyani kechiktiradi'
-  - Ha, agar branch protection yoqilgan bo'lsa
-  - Yo'q, chunki CI faqat Jenkins bilan ishlaydi
+  - "Ha: har push'da avtomatik build va test ishlayapti, CI talabining o'zi shu"
+  - "Yo'q: CI har kimdan mainline'ga kamida kuniga bir marta integratsiya talab etadi"
+  - "Ha, agar branch protection yoqilib, yashil build'siz merge qilish taqiqlab qo'yilgan bo'lsa"
+  - "Yo'q: CI uchun GitHub Actions emas, alohida CI server (masalan Jenkins) kerak"
   answer: 1
   explain: CI asbob yoki 'build ishlayapti' degani emas. Branch'dagi yashil build faqat shu branch'ning o'zini tekshiradi, boshqalar o'zgarishlarini mainline'ga qo'shgan bo'lsa, konflikt va mos kelmaslik merge kuni chiqadi. Asbob (Jenkins, Actions) amaliyotni qo'llab-quvvatlaydi, uning o'rnini bosmaydi.
 - q: 'Pipeline: lint 20 s, testlar 150 s. Dasturchi lint xatosi bilan push qildi. Qaysi tuzilmada u xatoni 22 soniyada ko''radi va 150 soniyalik testlar pulga tushmaydi?'
   options:
-  - lint va test bir vaqtda, bir-biriga bog'liq emas
-  - 'lint job''i `needs: test`'
-  - Hamma qadamlar bitta job'da, testlar birinchi
-  - 'test job''i `needs: lint`: lint yiqilsa test o''tkazib yuboriladi'
+  - "lint va test job'larini bir-biriga bog'lamasdan parallel ishga tushirish"
+  - "lint job'iga `needs: test` yozib, uni testlardan keyin ishga tushirish"
+  - "Hamma qadamni bitta job'ga yig'ib, testlarni lint'dan oldinga qo'yish"
+  - "test job'iga `needs: lint` yozib, lint'dan keyin ishlatish"
   answer: 3
   explain: 'Arzon va tez tekshiruv oldin, qimmat tekshiruv keyin (fail fast). `needs: lint` bo''lsa lint yiqilganda test job''i skipped bo''ladi, laboratoriyada 22 s va 1 daqiqa billable. Parallel tuzilmada test baribir 150 soniya ishlab pul yeydi. Teskari tartib (lint test''dan keyin) xatoni 2.5 daqiqada ko''rsatadi.'
 - q: Jamoa har merge'dan keyin avtomatik tekshiruvlarni o'tkazadi, artifact tayyor bo'ladi, lekin production'ga chiqarish tugmasini mahsulot menejeri bosadi. Bu qaysi tushuncha?
@@ -38,26 +38,26 @@ quiz:
   explain: 'Continuous Delivery: har o''zgarish production''ga chiqishga tayyor holatda saqlanadi, chiqarish qarori esa biznesniki. Pipeline o''tgach hech kim aralashmasdan chiqsa, bu Continuous Deployment. CI faqat mainline''ga integratsiya va uning tekshiruvi.'
 - q: Staging uchun `npm run build` ishlatildi, production uchun tasdiqdan keyin `npm run build` yana ishga tushdi. Bu nega xavfli?
   options:
-  - 'Production''ga staging''da tekshirilmagan boshqa artifact tushishi mumkin: bog''liqlik yoki vaqt tufayli natija farq qiladi'
-  - Hech qanday xavf yo'q, build deterministik
-  - Faqat vaqt yo'qotiladi
-  - GitHub bir workflow'da ikki marta build qilishga ruxsat bermaydi
+  - "Production'ga staging'da tekshirilmagan boshqa artifact tushishi mumkin"
+  - "Xavf yo'q: bir commit'dan build natijasi doim bayt-bayt bir xil chiqadi"
+  - "Yagona zarar vaqt yo'qotish: qayta build tekshirilgan natijani takrorlaydi"
+  - "GitHub bir workflow'da ikki build'ni bloklab, deploy'ni yarimda to'xtatadi"
   answer: 0
   explain: 'Deployment pipeline tamoyili: bir marta build qilinadi, o''sha artifact hamma muhitdan o''zgarmagan holda o''tadi, farq faqat konfiguratsiyada (5-darsdagi muhitlar). Qayta build tekshirilgan artifact va chiqayotgan artifact bir xil ekaniga kafolatni yo''qotadi. Reproducible build (23-dars) buni yumshatadi, lekin o''rnini bosmaydi.'
 - q: 'Pipeline''da to''rt job bor: lint 20 s, typecheck 40 s, test 150 s (hammasi mustaqil), keyin build 60 s. Cheksiz runner bo''lsa eng qisqa davomiylik qancha?'
   options:
-  - '270 s: hammasining yig''indisi'
-  - '60 s: faqat build'
-  - '210 s: eng sekin mustaqil job (150) + build (60)'
-  - '150 s: faqat test'
+  - "270 s: to'rtala job davomiyligining yig'indisi"
+  - "150 s: eng uzun job, qolganlari unga sig'adi"
+  - "210 s: eng sekin test (150) va build (60)"
+  - "120 s: lint, typecheck va build ketma-ket"
   answer: 2
   explain: 'Davomiylikni kritik yo''l belgilaydi: build uchta job''ning eng sekini tugagach boshlanadi, ya''ni 150 + 60 = 210. Lint va typecheck parallel ishlagani uchun davomiylikka qo''shilmaydi, lekin billable vaqtga qo''shiladi (pul yig''indi bo''yicha).'
 - q: Mainline'dagi build qizil bo'ldi, kimning o'zgarishi sababi hali noma'lum, jamoa esa yangi funksiyalar ustida ishlayapti. Fowler tavsiyasi qaysi?
   options:
-  - Qizil build'ni keyingi sprintda tuzatish, yangi ishni to'xtatmaslik
-  - Testlarni vaqtincha o'chirib, build'ni yashil qilish
-  - Hammaning o'zgarishlarini birlashtirib yangi branch ochish
-  - 'Qizil mainline eng yuqori ustuvorlik: odatda aybdor commit revert qilinadi, sabab keyin tekshiriladi'
+  - "Qizil build'ni keyingi sprintga qoldirib, yangi ishni to'xtatmaslik"
+  - "Yiqilgan testlarni vaqtincha o'chirib, mainline'ni tezda yashil qilish"
+  - "Hammaning o'zgarishlarini yangi branch'ga yig'ib, o'sha yerda davom etish"
+  - "Mainline'ni darhol yashil qilish ustuvor: odatda shubhali commit revert qilinadi"
   answer: 3
   explain: 'Buzilgan build mainline''dan har kim o''z o''zgarishini ishonch bilan tekshirish imkonini olib qo''yadi. Fowler: tuzatishni birinchi o''ringa qo''ying, sabab aniq bo''lmasa commit''ni revert qiling, jamoa ishini davom ettirsin. Testni o''chirish signalni yo''qotadi.'
 task:

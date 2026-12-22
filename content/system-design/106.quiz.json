@@ -15,10 +15,10 @@
     {
       "q": "Design doc da 'Ombor qoldig'i manfiy bo'lmasin' invarianti Redis keshidagi qiymatni tekshirish orqali ta'minlangan. Rubrika bo'yicha bu nima?",
       "options": [
-        "Yaxshi optimallashtirish",
-        "Qizil bayroq: kuchli invariant eventual komponentga tayanadi",
-        "Kichik kamchilik, 1 ball kamayadi",
-        "Muammo emas, agar TTL qisqa bo'lsa"
+        "Yaxshi optimallashtirish: kesh bazani tekshiruvdan qutqaradi",
+        "Qizil bayroq: kuchli invariant eventual komponentga tayanib qolgan",
+        "Kichik kamchilik: 1 ball kamayadi, dizayn review dan o'tadi",
+        "Muammo emas, agar TTL qisqa bo'lsa: kesh ortda qolmaydi"
       ],
       "answer": 1,
       "why": "Invariantlar baza darajasida atomik yozuv yoki tranzaksiya bilan ushlanishi kerak."
@@ -26,10 +26,10 @@
     {
       "q": "Hisob-kitob bo'limida faqat o'rtacha QPS bor. Bu qanday baholanadi?",
       "options": [
-        "Yetarli",
-        "Qizil bayroq: cho'qqi yuklama yo'q",
-        "Faqat narx yo'qligi muammo",
-        "Faqat interview da muhim"
+        "Yetarli: cho'qqi yuklamani autoscaling o'zi qoplaydi",
+        "Qizil bayroq: cho'qqi yuklama hisobga olinmagan",
+        "Kamchilik faqat narx hisobida, QPS qismi to'liq",
+        "Faqat interview da muhim, design doc ga o'rtacha kifoya"
       ],
       "answer": 1,
       "why": "Tizimlar cho'qqida va ekstremal stsenariylarda sinadi; o'rtacha dizaynni belgilamaydi."
@@ -37,10 +37,10 @@
     {
       "q": "Rubrikada jami 40 balldan 29 ball, lekin bitta qizil bayroq bor. Natija?",
       "options": [
-        "Review dan o'tadi",
+        "Review dan o'tadi: 29 ball qizil bayroqni qoplaydi",
         "Balldan qat'i nazar qayta ishlashga qaytariladi",
-        "Faqat ADR qo'shish kerak",
-        "Kuchli senior darajasi"
+        "Qizil bayroqni ADR ga yozib qo'ysa, review dan o'tadi",
+        "Kuchli senior darajasi, bayroq keyingi versiyaga qoladi"
       ],
       "answer": 1,
       "why": "Qizil bayroqlar fundamental xatolarni bildiradi va ballni bekor qiladi."
@@ -48,10 +48,10 @@
     {
       "q": "Chuqur tahlilda rad etilgan alternativa ataylab zaif qilib ko'rsatilgan. Muammo nimada?",
       "options": [
-        "Muammo yo'q, tanlov yaxshi ko'rinadi",
-        "Tanlov asoslanmagan bo'lib qoladi - alternativalar haqiqiy va ishlaydigan bo'lishi kerak",
-        "Doc juda uzun bo'ladi",
-        "ADR kerak bo'lmaydi"
+        "Muammo yo'q: zaif variant tanlov afzalligini yaqqol ko'rsatadi",
+        "Tanlov asoslanmagan bo'lib qoladi: trade-off tahlili yo'q",
+        "Faqat hajm muammosi: zaif variant doc ni ortiqcha uzaytiradi",
+        "Zaif variant bilan ADR kerakmas, shu bois qaror tarixi yo'qoladi"
       ],
       "answer": 1,
       "why": "'Somon odam' alternativa reviewer ga trade-off tahlili qilinmaganini ko'rsatadi."
@@ -59,44 +59,54 @@
     {
       "q": "8-qadamda 'Kubernetes bilan avtomatik masshtablanadi' deb yozilgan. Rubrika bo'yicha qancha ball va nega?",
       "options": [
-        "4 - zamonaviy yechim",
-        "0-1 - nima birinchi sinishi, tartib va trigger metrikalari yo'q",
-        "3 - yetarli",
-        "Baholanmaydi"
+        "4 ball: Kubernetes zamonaviy va hamma qismni o'zi masshtablaydi",
+        "0-1 ball: nima birinchi sinishi va trigger metrikalari yo'q",
+        "3 ball: vosita aytilgan, qolganini kodda hal qilsa bo'ladi",
+        "Baholanmaydi: evolyutsiya bo'limi rubrika ballariga kirmaydi"
       ],
       "answer": 1,
       "why": "Evolyutsiya - aniq komponent qachon va nima uchun sinishi; stateful qismlar Kubernetes bilan o'z-o'zidan masshtablanmaydi."
     },
     {
       "q": "Yakuniy loyiha B variantida (mavjud tizimni qayta loyihalash) eng ko'p unutiladigan qism qaysi?",
-      "options": ["Diagramma", "Migratsiya rejasi - bosqichlar va har birining qaytarilishi", "API nomlari", "Manbalar"],
+      "options": [
+        "Diagramma: mavjud tizimni qayta chizish shart emas deyiladi",
+        "Migratsiya rejasi: bosqichlar va ularni ortga qaytarish yo'li",
+        "API nomlari: eski endpoint nomlarini almashtirish esdan chiqadi",
+        "Manbalar: mavjud tizim kodi manbalarsiz ham tushunarli deyiladi"
+      ],
       "answer": 1,
       "why": "Migratsiyasiz dizayn yangi loyiha fantaziyasiga aylanadi; real tizim to'xtamasdan o'zgarishi kerak."
     },
     {
       "q": "Haydovchi skoringi namunasida 'real-time ball' non-goal sifatida yozilgan. Bu qanday arxitektura qaroriga olib keldi?",
       "options": [
-        "Barcha hisoblar stream da",
-        "Hodisalarni aniqlash stream da, ballni hisoblash kuniga bir marta batch da",
-        "Ball hisoblash umuman yo'q",
-        "Har nuqtada ball yangilanadi"
+        "Barcha hisoblar, ball ham, stream da real vaqtda bajariladi",
+        "Hodisalarni aniqlash stream da, ball hisobi esa kuniga bir marta batch da",
+        "Ball hisoblash olib tashlandi, tizimda xom hodisalar qoldi xolos",
+        "Har GPS nuqtada ball yangilanib, dashboard kuniga bir ko'rsatadi"
       ],
       "answer": 1,
       "why": "Non-goal murakkab real-time agregatsiyani olib tashlab, oddiy va qayta hisoblanadigan batch ga imkon berdi."
     },
     {
       "q": "Formula o'zgarganda o'tgan oy ballarini qayta hisoblash talabi qaysi patternni tabiiy qiladi?",
-      "options": ["Write-through cache", "Event sourcing: xom hodisalar o'zgarmas, ball - ulardan hosila", "2PC", "Consistent hashing"],
+      "options": [
+        "Write-through cache: formula o'zgarsa, eski ballar keshda qayta chiqadi",
+        "Event sourcing: ball o'zgarmas xom hodisalardan hosila qilinadi",
+        "2PC: eski va yangi formula natijasi bitta tranzaksiyada almashadi",
+        "Consistent hashing: formula versiyalari tugunlarga taqsimlanadi"
+      ],
       "answer": 1,
       "why": "O'zgarmas hodisalar logi istalgan formula versiyasi bilan qayta hisoblashga imkon beradi."
     },
     {
       "q": "Review da reviewer sizning dizayningizda SPOF topdi. Eng to'g'ri munosabat qaysi?",
       "options": [
-        "Bu ehtimoli kam deb himoya qilish",
-        "Tasdiqlash, ta'sirni baholash, yechim va narxini taklif qilib, ochiq savollar yoki ADR ga qo'shish",
-        "Savolni keyinga qoldirish",
-        "Butun dizaynni qaytadan boshlash"
+        "Bunday nosozlik ehtimoli juda kamligini aytib, dizaynni himoya qilish",
+        "Tasdiqlab, ta'sirini baholab, yechim va uning narxini taklif qilish",
+        "Savolni implementatsiyaga qoldirib, design doc ga hech narsa yozmaslik",
+        "Butun dizaynni bekor qilib, noldan boshlash va hammasini uch nusxa qilish"
       ],
       "answer": 1,
       "why": "Topilgan zaif joy - review ning eng qimmatli natijasi; uni tuzilmali qayta ishlash kerak."

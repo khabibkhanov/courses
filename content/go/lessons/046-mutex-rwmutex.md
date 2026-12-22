@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi metodni `go vet` nega ogohlantiradi? `func (c Counter) Value() int { c.mu.Lock(); defer c.mu.Unlock(); return c.n }` (Counter ichida sync.Mutex bor)"
     options:
-      - "Defer Unlock mutex'ni ikki marta ochadi"
-      - "Value receiver bo'lgani uchun metod faqat o'qiy olmaydi"
-      - "Value receiver Counter'ni, demak mutex'ni ham nusxalaydi: lock asl obyektni himoyalamaydi"
-      - "Mutex'ni faqat pointer receiver'dan chaqirish mumkin"
+      - "`defer` va ochiq Unlock birga mutex'ni ikki marta ochib yuboradi"
+      - "Value receiver'li metodda struct maydonlarini o'qib bo'lmaydi"
+      - "Value receiver mutex'ni nusxalaydi: asl obyekt himoyasiz"
+      - "Value receiver'dan `Lock` chaqirilsa, kompilyatsiya xatosi chiqadi"
     answer: 2
     explain: "Har chaqiruvda Counter nusxasi yaratiladi, lock esa nusxaning mutex'ini oladi. Asl obyektga parallel yozuvchi esa boshqa mutex'ni ko'radi, shuning uchun himoya yo'q. vet bu holatni 'passes lock by value' deb belgilaydi. Mutex'ni birinchi ishlatilgandan keyin nusxalash taqiqlangan."
   - q: "Goroutine A `mu.RLock()` oldi. Goroutine B `mu.Lock()` ni chaqirib, navbatda kutmoqda. Endi A yana `mu.RLock()` chaqiradi. Nima bo'ladi?"
     options:
-      - "A bloklanadi: kutayotgan yozuvchi yangi reader'larni to'xtatadi, A esa birinchi RLock'ni qo'yib yuborolmaydi, ya'ni deadlock"
+      - "A bloklanadi: kutayotgan yozuvchi yangi RLock'ni to'sadi va deadlock bo'ladi"
       - "A ikkinchi RLock'ni darhol oladi, chunki reader'lar bir-biriga xalaqit bermaydi"
-      - "B Lock'ni oladi va A ning RLock'i bekor qilinadi"
-      - "Run-time xato: rekursiv RLock kompilyatsiya vaqtida rad etiladi"
+      - "B navbatsiz Lock'ni oladi va A ning oldin olingan RLock'i bekor qilinadi"
+      - "A darhol run-time xato oladi: bir goroutine'da rekursiv RLock aniqlanadi"
     answer: 0
     explain: "Hujjat: yozuvchi Lock chaqirgandan keyin yangi RLock'lar yozuvchi lock'ni olib qaytarguncha bloklanadi, shuning uchun rekursiv read-locking taqiqlangan. Dars misolida aynan shu holat 'all goroutines are asleep - deadlock!' bilan tugaydi."
   - q: "sync.Mutex haqida qaysi gap hujjatga mos?"
     options:
-      - "Unlock faqat Lock qilgan goroutine'dan chaqirilishi mumkin"
-      - "Qulflanmagan mutex'ni Unlock qilish no-op"
-      - "Mutex reentrant: bir goroutine ikki marta Lock qila oladi"
-      - "Qulflangan Mutex muayyan goroutine bilan bog'lanmagan: Lock'ni bir goroutine, Unlock'ni boshqasi qila oladi"
+      - "Unlock'ni aynan Lock qilgan goroutine'ning o'zi chaqirishi shart"
+      - "Qulflanmagan mutex'ni Unlock qilish hech narsa qilmaydigan no-op"
+      - "Mutex reentrant: bitta goroutine uni ketma-ket ikki marta qulflay oladi"
+      - "Bir goroutine Lock qilgan mutex'ni boshqasi Unlock qila oladi"
     answer: 3
     explain: "Hujjat shunday yozadi va qulflanmagan mutex'ni Unlock qilish run-time xato deb belgilanadi. Reentrant emas: bir goroutine ikkinchi Lock'da o'zini bloklaydi. Bu xususiyatni ongli ishlatish kamdan-kam kerak."
   - q: "Kesh `Lookup` metodi sekin tashqi chaqiruvni lock ushlagan holda bajaradi. Chaqiruvni lock tashqarisiga chiqargandan keyin qanday yangi xatti-harakat paydo bo'lishi mumkin?"
     options:
-      - "Kesh umuman ishlamay qoladi"
-      - "Bitta kalit uchun bir vaqtda bir nechta goroutine tashqi chaqiruvni bajarishi mumkin (takroriy ish)"
-      - "Map'ga yozish data race bo'ladi"
-      - "Deadlock paydo bo'ladi"
+      - "Kesh ishlamay qoladi: natijani lock'siz mapga saqlab bo'lmaydi"
+      - "Bir kalitga bir nechta goroutine tashqi chaqiruv qilishi mumkin"
+      - "Lock ostidagi map yozuvlari o'qishlar bilan data race bo'lib qoladi"
+      - "Ikki goroutine bir-birining lock'ini kutib, deadlock paydo bo'ladi"
     answer: 1
     explain: "Lock ochilgach, ikki goroutine bir kalit uchun keshdan miss olib, ikkalasi ham tashqi chaqiruvni bajarishi mumkin. Map'ga yozish baribir lock ostida, shuning uchun race ham deadlock yo'q. Takroriy ishni singleflight kamaytiradi (50-dars)."
   - q: "Jamoa 'o'qishlar ko'p, demak RWMutex har doim Mutex'dan tez' degan qaror qabul qildi. Dars ma'lumotlariga ko'ra eng to'g'ri baho qaysi?"
     options:
-      - "Qaror to'g'ri emas: kritik bo'lim juda qisqa bo'lsa, RWMutex Mutex'dan tezroq bo'lmasligi mumkin; tezlik o'lchab ko'rilishi kerak"
-      - "Qaror to'g'ri, RWMutex har doim tezroq"
-      - "RWMutex faqat yozuv ko'p bo'lganda tezroq"
-      - "RWMutex va Mutex orasida hech qanday farq yo'q"
+      - "Noto'g'ri: qisqa kritik bo'limda RWMutex tezroq bo'lmasligi mumkin, o'lchang"
+      - "To'g'ri: reader'lar parallel kirgani uchun RWMutex har qanday yukda tezroq"
+      - "Noto'g'ri: RWMutex aksincha yozuvlar o'qishlardan ko'p bo'lgandagina tezroq"
+      - "Noto'g'ri: ikkalasi bir xil mexanizm, tezligida farq bo'lishi mumkin emas"
     answer: 0
     explain: "Dars o'lchovida ikki yadroli mashinada qisqa o'qish bo'limlarida RWMutex Mutex'dan tez bo'lmadi (birinchi o'lchovda bir xil tartibdagi ns/op, qayta o'lchovda sekinroq). RWMutex uzun o'qish bo'limlarida va ko'p yadroda foyda berishi mumkin, lekin buni o'lchamasdan faraz qilmang."
   - q: "Bitta umumiy map va bitta mutex 64 ta goroutine uchun to'siq bo'ldi, goroutine'lar asosan turli kalitlar bilan ishlaydi. Qaysi o'zgarish eng to'g'ri?"
     options:
-      - "Mutex'ni RWMutex ga almashtirish, har doim"
-      - "Kalitlarni hash bo'yicha bir nechta shard'ga bo'lib, har biriga alohida mutex berish"
-      - "Hamma goroutine'ni bitta goroutine'ga birlashtirish"
-      - "Mutex'ni sync.Map ga almashtirishni har doim birinchi qadam qilish"
+      - "Mutex'ni RWMutex ga almashtirish: yozuvlar ham parallel bajariladigan bo'ladi"
+      - "Map'ni kalit hash'i bo'yicha shard'larga bo'lib, har biriga alohida mutex berish"
+      - "Barcha 64 ta goroutine'ning ishini bitta goroutine'ga birlashtirib yuborish"
+      - "Map va mutex'ni darhol sync.Map ga almashtirish: u doim lock'siz tezroq"
     answer: 1
     explain: "Turli kalitlar odatda turli shard'larga tushadi va lock'lar bo'linadi. Bitta 'issiq' kalit bo'lsa sharding yordam bermaydi. sync.Map esa hujjatga ko'ra ikki aniq holat uchun optimallashtirilgan va ko'p kodda oddiy map + lock afzal."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Jadvalda 800 qator DELETE qilindi, VACUUM hali ishlamagan. pg_freespace(jadval) shu qatorlar turgan sahifalar uchun nimani ko'rsatadi?"
     options:
-      - "Sahifalar to'liq bo'sh deb ko'rsatiladi, chunki DELETE joyni darhol bo'shatadi"
-      - "Avvalgi qiymatlar o'zgarmaydi: o'chirilgan qatorlar hali o'lik tuple, joy VACUUM ularni tozalaguncha bo'sh hisoblanmaydi"
-      - "FSM tozalanadi va jadval bo'sh ko'rinadi"
-      - "pg_freespace xato beradi, chunki jadvalda o'lik tuple bor"
+      - "Sahifalar to'liq bo'sh deb ko'rsatiladi: DELETE joyni darhol bo'shatib, FSM'ga yozadi"
+      - "Avvalgi qiymatlar o'zgarmaydi: o'lik tuple'lar joyi VACUUM tozalaguncha bo'sh sanalmaydi"
+      - "FSM shu sahifalar uchun nolga tushiriladi va jadval keyingi VACUUM'gacha to'la ko'rinadi"
+      - "pg_freespace xato beradi: o'lik tuple bor sahifaning bo'sh joyini hisoblab bo'lmaydi"
     answer: 1
     explain: "DELETE faqat xmax qo'yadi, tuple sahifada qoladi (9-dars). Joyni VACUUM (yoki pruning) qaytaradi va FSM'ni ham o'sha yangilaydi. Laboratoriyada DELETE'dan keyin 0-6 sahifalar hanuz 32 bayt ko'rsatdi, VACUUM'dan keyin esa to'liq tozalangan sahifalar 8160 (bo'sh sahifa sig'imi 32 baytga yaxlitlangan), qisman tozalangani 1376 bo'ldi."
   - q: "SELECT id FROM t WHERE id < 5000 Index Only Scan bilan bajarildi, lekin Heap Fetches qaytgan qatorlar soniga yaqin chiqdi. Sabab nima?"
     options:
-      - "Indeksda id ustuni yo'q"
-      - "Jadvalda FSM yo'q"
-      - "Ko'p sahifalarda visibility map'da all-visible biti o'rnatilmagan, shuning uchun tuple ko'rinishini tekshirish uchun heap'ga borishga to'g'ri keladi"
-      - "Heap Fetches doim qatorlar soniga teng bo'ladi"
+      - "Indeksda id qiymati saqlanmaydi, shuning uchun har qator heap sahifasidan o'qiladi"
+      - "Jadvalda FSM yo'q, shuning uchun executor tuple joyini heap'dan qidirib topadi"
+      - "VM'da ko'p sahifaning all-visible biti yo'q: heap tekshiriladi"
+      - "Index Only Scan'da Heap Fetches doim qaytgan qatorlar soniga teng chiqadi"
     answer: 2
     explain: "Indeks yozuvida tuple ko'rinishi haqida ma'lumot yo'q. Executor heap sahifasi VM'da all-visible bo'lsa, heap'ga bormaydi; bit yo'q bo'lsa, har qator uchun sahifani tekshiradi. Odatda bit VACUUM bilan o'rnatiladi, shuning uchun yangi yuklangan yoki ko'p o'zgargan jadvalda Heap Fetches katta bo'ladi. Laboratoriyada VACUUM'dan keyin 0, bitta UPDATE'dan keyin 1 edi."
   - q: "all-visible bit o'rnatilgan sahifada bitta qatorga UPDATE qilindi. VM'da nima bo'ladi?"
     options:
-      - "Hech narsa: VM faqat VACUUM bilan o'zgaradi"
-      - "Butun jadvalning hamma sahifalarining biti o'chadi"
-      - "Bit o'chiriladi, lekin VM faylining o'zi qayta yoziladi va qayta qurilishi uchun REINDEX kerak bo'ladi"
-      - "Faqat shu sahifaning all-visible (va all-frozen) biti o'chadi, sahifa headeridagi PD_ALL_VISIBLE bayrog'i ham tushadi"
+      - "Hech narsa: VM bitlari VACUUM ishlaganda o'zgaradi, UPDATE esa ularga umuman tegmaydi"
+      - "Butun jadvalning barcha sahifalaridagi all-visible va all-frozen bitlari birdaniga o'chadi"
+      - "Bit o'chadi va VM fayli buziladi: uni qayta qurish uchun jadvalda REINDEX qilish kerak bo'ladi"
+      - "Shu sahifaning all-visible va all-frozen biti, header'dagi PD_ALL_VISIBLE bayrog'i ham tushadi"
     answer: 3
     explain: "Bitlar sahifa bo'yicha yuritiladi va ma'lumotni o'zgartiruvchi har operatsiya (INSERT, UPDATE, DELETE, qatorni qulflash) shu sahifaning bitini o'chiradi. Laboratoriyada bitta UPDATE'dan keyin 18 sahifadan 17 tasi all-visible qoldi, 0-sahifaning page header bayroqlari 4 dan 0 ga tushdi. VM tiklash uchun REINDEX kerak emas: keyingi VACUUM sahifani qayta ko'radi."
   - q: "FSM bo'yicha backend INSERT uchun sahifa tanladi, lekin u sahifaga qator sig'madi (FSM noaniq edi). Nima bo'ladi?"
     options:
-      - "Backend sahifaning haqiqiy bo'sh joyini FSM'ga yozadi va FSM'dan boshqa sahifa so'raydi; topilmasa jadval kengaytiriladi"
-      - "INSERT xato bilan tugaydi"
-      - "Qator baribir sig'maydigan sahifaga majburan yoziladi"
-      - "Backend VACUUM'ni ishga tushiradi va kutadi"
+      - "Backend haqiqiy bo'sh joyni FSM'ga yozib, boshqa sahifa so'raydi yoki jadvalni kengaytiradi"
+      - "INSERT 'no free space' xatosi bilan tugaydi va ilova uni VACUUM'dan keyin qaytadan yuborishi kerak"
+      - "Qator tanlangan sahifaga baribir yoziladi, sig'magan qismi overflow sahifasiga ko'chiriladi"
+      - "Backend shu jadvalda VACUUM'ni o'zi ishga tushirib, tugashini kutadi va o'sha sahifaga yozadi"
     answer: 0
     explain: "FSM yo'l ko'rsatuvchi, kafolat emas: qiymatlar noaniq va doim yangilanmaydi. Backend sahifani qulflab haqiqiy bo'sh joyni tekshiradi, yetmasa shu haqiqiy qiymatni FSM'ga yozib, boshqa sahifa so'raydi (RecordAndGetPageWithFreeSpace). Mos sahifa bo'lmasa jadval oxiriga yangi sahifa qo'shiladi."
   - q: "pg_freespace('t') bir sahifa uchun avail = 6176 qaytardi. Bu nimani anglatadi?"
     options:
-      - "Sahifada 6176 qator bo'sh joyi bor"
-      - "Sahifada kamida 6176 bayt bo'sh joy bor deb hisoblanadi, FSM qiymatni 32 bayt (BLCKSZ/256) qadam bilan pastga yaxlitlaydi"
-      - "Sahifa 6176 bayt band"
-      - "6176 sahifaning tartib raqami"
+      - "Sahifada yana 6176 ta qator sig'adigan bo'sh joy bor, FSM qatorlar sonini yuritadi"
+      - "Sahifada kamida 6176 bayt bo'sh joy bor deb hisoblanadi (FSM qadami esa 32 bayt)"
+      - "Sahifaning 6176 bayti band, qolgan taxminan 2 KB qismi yangi qatorlarga ochiq"
+      - "6176 jadvaldagi bo'sh joyi eng katta sahifaning tartib raqamini bildiradi"
     answer: 1
     explain: "Har sahifa uchun bitta bayt saqlanadi, ya'ni 256 ta kategoriya, 8 KB sahifada qadam 8192/256 = 32 bayt. 6176 = 193 * 32. Qiymat 'shuncha va undan ko'p bo'sh joy bor' degan konservativ taxmin, aniq bayt soni emas."
   - q: "VACUUM (FREEZE) dan keyin pg_visibility_map_summary 18 / 18 qaytardi (all_visible / all_frozen). all-frozen bitning foydasi nima?"
     options:
-      - "Sahifadagi tuple'larni o'zgartirib bo'lmaydi"
-      - "Sahifa avtomatik ravishda boshqa tablespace'ga ko'chadi"
-      - "Index-only scan bu bit bo'lmasa ishlamaydi"
-      - "Sahifadagi hamma tuple muzlatilgan, shuning uchun anti-wraparound VACUUM ham bu sahifani qayta ko'rishi shart emas"
+      - "Sahifadagi tuple'lar o'zgarmas bo'ladi: ularga UPDATE va DELETE qilish taqiqlanadi"
+      - "Sahifa avtomatik ravishda arxiv uchun ajratilgan boshqa tablespace'ga ko'chiriladi"
+      - "Index-only scan heap'ga bormasligi uchun all-visible emas, shu bit talab qilinadi"
+      - "Hamma tuple frozen: anti-wraparound VACUUM bu sahifani qayta ko'rmasligi mumkin"
     answer: 3
     explain: "all-frozen bit 'sahifadagi hamma tuple frozen, keyingi VACUUM unga tegmaydi, tuple qo'shilmaguncha, o'zgarmaguncha yoki qulflanmaguncha' degani. Bu transaction ID wraparound himoyasini arzonlashtiradi (32-dars). Sahifa o'zgarsa bit tushadi, o'zgartirish taqiqlanmaydi. Index-only scan uchun all-visible yetadi."
   - q: "PostgreSQL 19 da yangi jadvalga INSERT qilib, VACUUM'siz SELECT count(*) bajarilgandan keyin pg_visibility_map_summary 17 ta sahifani all-visible deb ko'rsatdi (jami 18). Nima uchun bu mumkin?"
     options:
-      - "Bu xato: VM bitlarini faqat VACUUM qo'ya oladi"
-      - "autovacuum fonda ishlab ulgurdi"
-      - "PostgreSQL 19 da oddiy skan ham sahifani pruning qilganda uni all-visible deb belgilashi mumkin; to'lib qolgan 17 sahifa shunday belgilandi, deyarli bo'sh oxirgi sahifa esa yo'q"
-      - "count(*) jadvalni VACUUM FULL qiladi"
+      - "Bu VM xatosi: all-visible bitini VACUUM qo'yadi, oddiy SELECT esa qo'ya olmaydi"
+      - "autovacuum fonda ishlab ulgurgan, garchi u laboratoriyada o'chirilgan bo'lsa ham"
+      - "PG 19 da oddiy skan ham pruning paytida sahifani all-visible qila oladi"
+      - "count(*) har o'qigan sahifasini yashirincha VACUUM FULL qilib, qayta yozib chiqadi"
     answer: 2
     explain: "Release notes: PostgreSQL 19 da so'rovlar skani sahifalarni all-visible qila oladi (avval faqat VACUUM va COPY ... FREEZE). On-access pruning sahifa deyarli to'lgan (bo'sh joy 10% dan kam) bo'lsagina ishga tushadi, shuning uchun 75% bo'sh oxirgi sahifa belgilanmadi. Laboratoriyada autovacuum o'chirilgan; hujjatning 'faqat VACUUM' degan eski iborasi 19 uchun to'liq emas."
 task:

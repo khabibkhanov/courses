@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Future `Poll::Pending` qaytardi, lekin hech qayerda `cx.waker()` ni saqlamadi va chaqirmadi. Standart executor bu task'ni nima qiladi?"
     options:
-      - "Doimiy ravishda poll qilaveradi: executor busy loop'da ishlaydi"
-      - "Xato bilan to'xtatadi: Pending va wake juftligi compile vaqtida tekshiriladi"
-      - "Bir necha millisekunddan keyin avtomatik qayta poll qiladi"
-      - "Hech qachon qayta poll qilmaydi: task abadiy Pending holatida osilib qoladi va hech qanday xato chiqmaydi"
+      - "Uni to'xtovsiz qayta poll qilaveradi va executor busy loop'ga tushadi"
+      - "Xato bilan to'xtatadi: Pending va wake juftligi runtime'da tekshiriladi"
+      - "Bir necha millisekunddan keyin uni o'zi avtomatik qayta poll qiladi"
+      - "Uni qayta poll qilmaydi: task abadiy Pending holatida osilib qolaveradi"
     answer: 3
     explain: "Executor future'ni faqat wake chaqirilganda qayta poll qiladi (aks holda hamma task'ni doimiy aylantirishga to'g'ri kelardi). Compiler Pending bilan wake orasidagi bog'lanishni tekshirmaydi, bu runtime shartnomasi. Natija: ko'rinadigan panic yoki xato yo'q, task shunchaki tugamaydi. Shu sababli bunday xatolarni topish qiyin."
   - q: "Quyidagi async fn ichida ikkita `.await` bor, ikkalasi ham birinchi poll'da Pending qaytaradi. `fut.as_mut().poll(&mut cx)` ketma-ket uch marta chaqirilsa, natijalar qanday bo'ladi?"
     options:
-      - "Pending, Pending, Ready: har poll keyingi await'gacha ishlaydi va to'xtaydi"
-      - "Ready, Ready, Ready: birinchi poll butun funksiyani bajaradi"
-      - "Pending, Ready, Ready: faqat birinchi await kutadi"
-      - "Pending, Pending, Pending: Ready faqat executor wake qilganda keladi"
+      - "Pending, Pending, Ready: har poll keyingi await'da to'xtaydi"
+      - "Ready, Ready, Ready: birinchi poll butun tanani oxirigacha bajaradi"
+      - "Pending, Ready, Ready: faqat birinchi await kuttiradi"
+      - "Pending, Pending, Pending: Ready faqat wake'dan keyin keladi"
     answer: 0
     explain: "Async fn state machine: poll tanani joriy holatdan keyingi to'xtash nuqtasigacha bajaradi. Birinchi await Pending qaytarsa, poll ham Pending qaytaradi va holat saqlanadi. Ikkinchi poll shu joydan davom etadi va ikkinchi await'ga yetadi. Uchinchi poll oxirigacha yetib Ready beradi. Bu darsdagi `ish` funksiyasi tajribasi (poll #1, #2, #3) shuni ko'rsatadi."
   - q: "`fn poll(&mut self, cx: &mut Context<'_>) -> Poll<u32>` yozib `impl Future for Tayyor` qilindi. Nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi: &mut self Pin<&mut Self> ning qisqa yozuvi"
-      - "E0053: trait `self: Pin<&mut Self>` talab qiladi, `&mut self` mos kelmaydi"
-      - "E0046: Output tipi ko'rsatilmagan"
-      - "Kompilyatsiya bo'ladi, lekin faqat Unpin tiplar uchun ishlaydi"
+      - "O'tadi: `&mut self` bu `Pin<&mut Self>` ning qisqa yozuvi"
+      - "E0053: trait `self: Pin<&mut Self>` imzosini kutadi"
+      - "E0046: `Output` tipi ko'rsatilmagan, trait to'liq emas"
+      - "O'tadi, lekin bunday future faqat Unpin tiplarda ishlaydi"
     answer: 1
     explain: "Future::poll imzosi `self: Pin<&mut Self>`. Pin immovable future'larni (self-referential state machine) ifodalash uchun kerak (64-dars). `&mut self` bu imzoga mos emas, compiler E0053 beradi va to'g'ri imzoni taklif qiladi. Output ko'rsatilgan, u xato sababi emas."
   - q: "`async fn a() { let b = [0u8; 1024]; yield_now().await; println!(\"{}\", b.len()); }` va `async fn c() { { let b = [0u8; 1024]; println!(\"{}\", b.len()); } yield_now().await; }` future'lari hajmini solishtiring."
     options:
-      - "Ikkalasi teng: massiv hajmi future'ga kirmaydi, u stack'da qoladi"
-      - "`c` kattaroq: u massivni ikki marta saqlaydi"
-      - "`a` kattaroq: massiv await orqali yashaydi, shuning uchun future ichida saqlanadi"
+      - "Teng: massiv future'ga kirmaydi, u doim stack'da qoladi"
+      - "`c` kattaroq: u massivni ikki marta saqlashga majbur"
+      - "`a` kattaroq: massiv await orqali yashab, future ichiga kiradi"
       - "Hajm runtime'ga bog'liq, compile vaqtida aniqlanmaydi"
     answer: 2
     explain: "State machine faqat await nuqtasidan o'tib yashaydigan o'zgaruvchilarni o'zida saqlaydi. `a` da massiv await'dan keyin ishlatiladi, shuning uchun future 1026 bayt. `c` da massiv await'gacha tugaydi (blok yopiladi), shuning uchun future 2 bayt. Future hajmi compile vaqtida ma'lum."
   - q: "Async fn future'i `Poll::Ready` qaytargandan keyin yana poll qilinsa nima bo'ladi?"
     options:
-      - "Async fn'dan hosil bo'lgan future panic qiladi: `async fn` resumed after completion"
-      - "Yana Ready(qiymat) qaytaradi: natija keshlanadi"
-      - "Undefined behavior: xotira allaqachon bo'shatilgan"
-      - "Pending qaytaradi va task qayta ishga tushadi"
+      - "`async fn` resumed after completion xabari bilan panic chiqadi"
+      - "Yana Ready(qiymat) qaytadi, chunki natija keshlab qo'yiladi"
+      - "Undefined behavior: future xotirasi allaqachon bo'shatilgan"
+      - "Pending qaytadi va task tanasi boshidan qayta ishga tushadi"
     answer: 0
     explain: "Future shartnomasi tugagandan keyin poll qilishni taqiqlamaydi, lekin natijasini ham kafolatlamaydi (panic, Pending yoki qayta Ready bo'lishi mumkin). Compiler yaratgan async fn state machine panic qiladi. UB emas: bu xavfsiz Rust. Shuning uchun executor Ready'dan keyin future'ni tashlab yuborishi yoki qayta poll qilmasligi kerak."
   - q: "Nima uchun `Taymer` future'i har poll'da waker'ni qayta saqlaydi (`holat.waker = Some(cx.waker().clone())`)?"
     options:
-      - "Waker bir marta ishlatiladi va yo'qoladi, shuning uchun har safar nusxa kerak"
-      - "Mutex ichida turgan qiymat o'z-o'zidan o'chib ketadi"
-      - "Clone qilish waker'ni Send qiladi"
-      - "Future poll'lar orasida boshqa task'ga o'tib ketishi va natijada yangi Waker olishi mumkin: eskisi noto'g'ri task'ni uyg'otardi"
+      - "Waker bir marta ishlatilgach yaroqsiz bo'ladi, keyingisi uchun nusxa kerak"
+      - "Mutex ichidagi `Option<Waker>` har poll oxirida o'zi `None` bo'lib qoladi"
+      - "Saqlangan waker Send emas, `clone()` esa uning Send nusxasini yaratadi"
+      - "Future boshqa task'ga o'tib, keyingi poll'da yangi Waker olishi mumkin"
     answer: 3
     explain: "Waker aniq bir task'ga bog'langan. Future boshqa task'ga ko'chirilsa (masalan, boshqa task ichida await qilinsa), keyingi poll yangi Waker bilan keladi. Eski waker'ni ushlab qolish noto'g'ri task'ni uyg'otadi, to'g'risi esa abadiy uxlab qoladi. Waker'lar ko'p marta ishlatilishi mumkin va Send + Sync, shuning uchun boshqa sabablar noto'g'ri."
 task:

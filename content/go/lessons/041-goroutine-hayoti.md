@@ -16,12 +16,12 @@ sources:
 quiz:
   - q: "firstResponse(3) buferlanmagan kanal bilan uchta goroutine ishga tushiradi, chaqiruvchi esa bitta qiymat o'qiydi. Har chaqiruvdan keyin nechta goroutine abadiy bloklanib qoladi?"
     options:
-      - "Hech biri: goroutine tugagach runtime uni o'zi tozalaydi"
-      - "Bitta: faqat eng sekin goroutine"
-      - "Ikkita: qiymati o'qilmagan har bir yuboruvchi `ch <-` da qotib qoladi"
-      - "Uchtasi ham, chunki kanal yopilmagan"
+      - "Hech biri: vazifasi tugagan goroutine'larni runtime o'zi tozalaydi"
+      - "Bitta: faqat eng sekin ishlagan goroutine `ch <-` da qotib qoladi"
+      - "Ikkita: qiymati o'qilmagan yuboruvchilar `ch <-` da qotadi"
+      - "Uchalasi ham: kanal yopilmagani uchun ularning birortasi tugamaydi"
     answer: 2
-    explain: "Bitta qiymat o'qiladi, qolgan ikki goroutine yuborishga urinadi va qabul qiluvchi hech qachon kelmaydi. Runtime bloklangan goroutine'ni o'zi tugatmaydi. Birinchi variant noto'g'ri: goroutine'lar GC qilinmaydi."
+    explain: "Bitta qiymat o'qiladi, qolgan ikki goroutine yuborishga urinadi va qabul qiluvchi hech qachon kelmaydi. Runtime bloklangan goroutine'ni o'zi tugatmaydi va u GC ham qilinmaydi."
   - q: "main funksiyasi tugadi, lekin beshta goroutine hali ishlayapti. Spetsifikatsiyaga ko'ra nima bo'ladi?"
     options:
       - "Dastur chiqadi va boshqa goroutine'larni kutmaydi"
@@ -32,10 +32,10 @@ quiz:
     explain: "Program execution bo'limi: main qaytganda dastur chiqadi va main bo'lmagan goroutine'larning tugashini kutmaydi. Shu sabab goroutine'ning natijasi kerak bo'lsa, uni WaitGroup yoki kanal bilan kutish shart."
   - q: "Go 1.27 da goroutineleak profili qaysi turdagi leak'ni topa olmasligi mumkin?"
     options:
-      - "Buferlanmagan kanalda yuborishda bloklangan goroutine"
-      - "sync.Mutex da bloklangan goroutine"
-      - "sync.Cond.Wait da bloklangan goroutine"
-      - "Global o'zgaruvchi orqali yetib borish mumkin bo'lgan kanalda bloklangan goroutine"
+      - "Buferlanmagan kanalga yuborishda bloklangan goroutine"
+      - "`sync.Mutex.Lock` chaqiruvida bloklangan goroutine"
+      - "`sync.Cond.Wait` chaqiruvida bloklangan goroutine"
+      - "Global o'zgaruvchidan yetiladigan kanalda qotgani"
     answer: 3
     explain: "Aniqlash GC'dagi yetib borish tahliliga asoslangan: kanal global o'zgaruvchidan yoki ishlayotgan goroutine'ning lokal o'zgaruvchisidan yetib borsa, runtime uni 'hali ochilishi mumkin' deb hisoblaydi. Kanal, Mutex va Cond kutishlarini release notes aniq sanaydi."
   - q: "Quyidagi tuzatishlardan qaysi biri `firstResponse` dagi leak'ni to'liq yo'qotadi (n ta yuboruvchi, bitta qabul qiluvchi)?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Sig'im n bo'lsa har bir yuboruvchi qiymatini buferga qo'yib chiqib ketadi. Sig'im 1 bo'lsa n=3 da hali bitta yuboruvchi qotadi. recover() bloklanishga ta'sir qilmaydi, runtime.GC() esa bloklangan goroutine'ni tugatmaydi. Yaxshiroq yechim: kontekst bilan bekor qilishni ham qo'shish."
   - q: "Go 1.26 va Go 1.27 dagi goroutineleak profili haqida qaysi gap to'g'ri?"
     options:
-      - "Ikkalasida ham default yoqilgan"
-      - "1.26 da GOEXPERIMENT=goroutineleakprofile bilan tajriba sifatida, 1.27 da umumiy foydalanishga chiqqan"
-      - "1.26 da umumiy foydalanishga chiqqan, 1.27 da olib tashlangan"
-      - "Faqat net/http/pprof orqali ishlaydi, runtime/pprof da yo'q"
+      - "Profil ikkala versiyada ham hech qanday sozlamasiz default yoqilgan"
+      - "1.26 da GOEXPERIMENT ostida tajriba, 1.27 da umumiy foydalanishda"
+      - "1.26 da umumiy foydalanishga chiqqan, 1.27 da esa olib tashlangan"
+      - "Profil faqat net/http/pprof'da bor, runtime/pprof orqali olinmaydi"
     answer: 1
     explain: "1.26 release notes uni eksperiment deydi va GOEXPERIMENT=goroutineleakprofile talab qilinadi. 1.27 notes: profil umumiy foydalanishga chiqqan, goroutineleakprofile GOEXPERIMENT sozlamasi o'chirilgan. Profil runtime/pprof paketida ham, net/http/pprof endpoint sifatida ham mavjud."
   - q: "Servisda goroutine soni doimiy yuk ostida bir necha soat ichida sekin o'sib bormoqda. Birinchi qadam nima bo'lishi kerak?"
     options:
-      - "GOMAXPROCS ni oshirish"
-      - "Kanal sig'imlarini hamma joyda 1000 qilish"
-      - "Goroutine profilini olib, bir xil stack'li guruhlardan qaysi birining soni o'sayotganini ko'rish"
-      - "Servisni har soatda qayta ishga tushirishni rejalashtirish"
+      - "GOMAXPROCS ni oshirib, goroutine'lar tezroq tugashiga imkon berish"
+      - "Barcha kanallarning sig'imini 1000 qilib, yuboruvchilarni bo'shatish"
+      - "Goroutine profilini olib, qaysi stack guruhi o'sayotganini topish"
+      - "Servisni har soatda avtomatik qayta ishga tushirishni rejalashtirish"
     answer: 2
     explain: "pprof goroutine profili bir xil stack'dagi goroutine'larni guruhlaydi: o'sayotgan guruh leak joyini ko'rsatadi. GOMAXPROCS parallellikka ta'sir qiladi, leak'ga emas. Katta bufer muammoni yashiradi, qayta ishga tushirish esa sababni ochmaydi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Node.js servisi ishga tushganda migratsiyalarni tekshiradi va portni 45 soniyadan keyin ochadi. Manifestda faqat `livenessProbe` bor: `httpGet /healthz`, `periodSeconds: 10`, `failureThreshold: 3`, `initialDelaySeconds` yo'q. Nima bo'ladi?"
     options:
-      - "Pod 45 soniyada ishga tushadi, chunki liveness faqat ishlab turgan pod'ni tekshiradi"
-      - "Kubelet 1-2 ta probe xatosidan keyin pod'ni Service'dan chiqaradi, restart qilmaydi"
-      - "Probe 0, 10 va 20-soniyalarda xato beradi, uchinchi xatodan keyin konteyner restart qilinadi va sikl takrorlanadi (CrashLoopBackOff)"
-      - "Liveness probe port ochilguncha avtomatik kutadi"
+      - "Pod 45 soniyada tayyor bo'ladi, chunki liveness port ochilganidan keyin tekshiradi"
+      - "Kubelet uch xatodan keyin pod'ni Service'dan chiqaradi, lekin konteynerni restart qilmaydi"
+      - "Uchinchi xatodan keyin konteyner restart bo'ladi va sikl takrorlanadi"
+      - "Liveness xatolari port ochilguncha hisoblanmaydi, chunki boshlang'ich natija Success"
     answer: 2
     explain: "Liveness'ning boshlang'ich natijasi Success, lekin probe darhol tick'lay boshlaydi (initialDelay 0). Port yopiq bo'lgani uchun connection refused uch marta ketma-ket (0, 10, 20 s), shundan keyin konteyner o'ldiriladi. Ilova hech qachon 45 soniyaga yetmaydi. Yechim: startup probe (budjet `failureThreshold * periodSeconds`) yoki juda katta `initialDelaySeconds`, birinchisi yaxshiroq."
   - q: "Pod `0/1 Running`, `RESTARTS 0`, 10 daqiqadan beri shunday. Qaysi probe muvaffaqiyatsiz va nima uchun pod restart bo'lmayapti?"
     options:
-      - "Readiness probe: muvaffaqiyatsizlik pod'ni Ready'siz qiladi va endpoint'lardan chiqaradi, lekin restart qilmaydi. `kubectl describe pod` da `Unhealthy` hodisalarini qidiring"
-      - "Liveness probe: lekin `restartPolicy` buni bloklagan"
-      - "Startup probe: u har doim restart qiladi, shuning uchun bu emas"
-      - "Hech qaysi probe yo'q: `0/1` faqat image pull vaqtida ko'rinadi"
+      - "Readiness probe: uning xatosi pod'ni Ready'siz qiladi, ammo uni restart qilmaydi"
+      - "Liveness probe: xato beryapti, ammo `restartPolicy` restart'ni bloklayapti"
+      - "Startup probe: u yiqilganda pod Ready'siz qoladi, konteyner esa tegilmaydi"
+      - "Probe aybdor emas: `0/1 Running` image hali to'liq pull bo'lmaganini bildiradi"
     answer: 0
     explain: "Readiness muvaffaqiyatsizligi faqat `Ready` condition'ni False qiladi va EndpointSlice'da `ready: false` bo'ladi, konteynerga tegmaydi. Liveness va startup esa restart sabab bo'ladi (`RESTARTS` oshadi). Real klasterda aynan shu tekshirildi: endpoint `ready: false`, hodisa `Readiness probe failed`."
   - q: "`ingest-api` ning `livenessProbe`i `/healthz` orqali PostgreSQL'ga `SELECT 1` yuboradi. Baza 2 daqiqaga uzildi. Nima kutiladi?"
     options:
-      - "Faqat bazaga ulanolmagan pod'lar restart bo'ladi, qolganlari ishlaydi"
-      - "Hamma pod'lar probe xatosi tufayli restart qilinadi (bazaning o'zi tuzalmaydi), ilova qayta ulanishni boshdan o'tadi va CrashLoopBackOff backoff'lari tiklanishni cho'zadi"
-      - "Hech narsa: liveness faqat deadlock'ni aniqlaydi"
-      - "Kubernetes bazani avtomatik qayta ishga tushiradi"
+      - "Bazaga ulanolmagan bitta-ikkita pod restart bo'ladi, qolganlari bemalol trafik olaveradi"
+      - "Hamma pod'lar restart bo'ladi, backoff kutishlari esa tiklanishni yanada cho'zadi"
+      - "Hech narsa: liveness faqat deadlock'ni aniqlaydi, baza xatosi probe'ga ta'sir qilmaydi"
+      - "Kubernetes probe xatosi sababini aniqlab, PostgreSQL'ni avtomatik restart qiladi"
     answer: 1
     explain: "Liveness tashqi bog'liqlikni tekshirsa, uning uzilishi hamma replikada bir vaqtda xato beradi va hammasi restart bo'ladi. Restart bazani tuzatmaydi, faqat keraksiz ishga tushish yukini va backoff'ni qo'shadi. Liveness faqat jarayonning o'zini (event loop javob beradimi) tekshirishi kerak."
   - q: "Probe `initialDelaySeconds: 5`, `periodSeconds: 10`. Konteyner `t=0` da ishga tushdi. Kubelet birinchi marta qachon haqiqatan probe yuboradi?"
     options:
-      - "5-soniyada: initialDelay tugagach darhol"
-      - "15-soniyada: initialDelay va period qo'shiladi"
-      - "0-soniyada: initialDelay faqat Ready holatiga tegadi"
-      - "10-soniyada: tick'lar period bo'yicha ketadi, 0-soniyadagi tick initialDelay tufayli o'tkazib yuboriladi"
+      - "5-soniyada: `initialDelaySeconds` tugashi bilan darhol"
+      - "15-soniyada: initialDelay tugagach, ustiga yana bitta period qo'shiladi"
+      - "0-soniyada: initialDelay faqat Ready holatini kechiktiradi xolos"
+      - "10-soniyada: initialDelay ichidagi 0-soniyadagi tick o'tkazib yuboriladi"
     answer: 3
     explain: "Worker darhol birinchi tick'ni bajaradi, lekin `initialDelaySeconds` hali o'tmaganini ko'rib o'tkazib yuboradi, keyingi tick esa period (10 s) dan keyin. Shu sababli birinchi haqiqiy probe 10-soniyada. `5` va `15` initialDelay tick'larga qo'shiladi degan noto'g'ri tasavvur."
   - q: "Startup probe: `periodSeconds: 5`, `failureThreshold: 12`. Ilova ishga tushishi 90 soniya oladi. Nima bo'ladi va nimani o'zgartirish kerak?"
     options:
-      - "Startup budjeti 60 soniya: 12-xatodan keyin konteyner restart qilinadi. `failureThreshold` ni kamida 18 qilish yoki `periodSeconds` ni oshirish kerak"
-      - "Startup probe budjeti yo'q, u ilova ochilguncha kutadi"
-      - "Liveness probe budjetni qo'shimcha 30 soniyaga uzaytiradi"
-      - "Kubelet startup probe xatosida pod'ni Pending holatiga qaytaradi"
+      - "60-soniyada konteyner restart bo'ladi; `failureThreshold` qiymatini kamida 18 qilish kerak"
+      - "Startup probe'da vaqt budjeti yo'q: ilova ochilguncha kutadi; o'zgartirish shart emas"
+      - "Liveness budjetni 30 soniyaga uzaytiradi; shu sabab 90 soniya yetadi, o'zgartirilmaydi"
+      - "Pod `Pending` holatiga qaytadi; `initialDelaySeconds`ni 5 soniyaga qisqartirish kerak"
     answer: 0
     explain: "Startup probe qolgan probe'larni ushlab turadi, lekin o'zi `failureThreshold * periodSeconds` (12 * 5 = 60 s) ichida muvaffaqiyatli bo'lmasa, konteyner restart qilinadi. 90 soniya uchun kamida 18 ta urinish kerak. Liveness startup tugamaguncha ishlamaydi va budjetga qo'shilmaydi."
   - q: "Hamma replikalar `/ready` da Redis'ni tekshiradi. Redis 40 soniyaga uzildi, ilova esa kesh'siz ham sekin ishlay olardi. Laboratoriyada shu holat o'lchandi. Natija nima va saboq qanday?"
     options:
-      - "Faqat bitta pod chiqdi va qolganlari yukni oldi"
-      - "Kubernetes pod'larni restart qildi va Redis qaytdi"
-      - "Hamma pod endpoint'dan chiqdi, trafik 'connection refused' oldi. Readiness'ni tashqi bog'liqlikka bog'lash butun servis uzilishiga olib kelishi mumkin; kerak bo'lsa ilova degraded rejimda ready qoladi"
-      - "Hech narsa bo'lmadi, readiness faqat rollout paytida ishlaydi"
+      - "Bitta pod endpoint'dan chiqdi, qolganlari butun yukni o'ziga oldi"
+      - "Kubernetes pod'larni restart qildi, keyin Redis ulanishi tiklandi"
+      - "Hamma pod endpoint'dan chiqdi: tashqi bog'liqlik readiness'da xavfli"
+      - "Trafik uzilmadi: readiness natijasi faqat rollout paytida hisobga olinadi"
     answer: 2
     explain: "Bog'liqlik hamma replikaga umumiy bo'lsa, readiness hammasini birdan Ready'dan chiqaradi va Service'da endpoint qolmaydi: o'lchovda 40 soniya davomida deyarli hamma so'rov xato bo'ldi. Degraded rejimda javob berishi mumkin bo'lgan servis uchun readiness'ni faqat shu pod trafikni qabul qila olishiga bog'lash kerak."
 task:

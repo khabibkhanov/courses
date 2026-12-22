@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "CVE'ning EPSS qiymati 0.02, lekin u KEV katalogida. Qanday munosabat?"
     options:
-      - "EPSS past, demak KEV yozuvi xato"
-      - "O'rtacha olib o'rta prioritet beraman"
-      - "KEV kuzatilgan ekspluatatsiya: ustuvor tekshiraman, EPSS past bo'lishi ziddiyat emas"
-      - "Ikkalasini ko'paytiraman"
+      - "EPSS past, demak KEV yozuvi xato: unga e'tibor bermayman"
+      - "Ikki signalning o'rtachasini olib, o'rta prioritet beraman"
+      - "KEV kuzatilgan ekspluatatsiya: ustuvor tekshiraman, bu ziddiyat emas"
+      - "Ikkalasini ko'paytiraman: chiqqan kichik son prioritetni beradi"
     answer: 2
     explain: "KEV o'tmishda tasdiqlangan ekspluatatsiya, EPSS kelajakdagi 30 kun uchun bashorat. FIRST KEV'dagi zaiflikni EPSS'dan qat'i nazar ustuvor ko'rishni tavsiya qiladi."
   - q: "CVE KEV'da yo'q. Bundan nima kelib chiqadi?"
     options:
-      - "Ekspluatatsiya katalogda qayd etilmagan; bo'lmaganini isbotlamaydi"
-      - "Hech qachon ishlatilmaydi"
-      - "Zaiflik yo'q"
-      - "EPSS albatta nol"
+      - "Katalogda qayd etilmagan; ekspluatatsiya yo'qligini isbotlamaydi"
+      - "Zaiflik hech qachon ishlatilmaydi, chunki katalog uni qayd etmagan"
+      - "Zaiflik mavjud emas: tasdiqlangan har bir CVE albatta KEV'ga kiritiladi"
+      - "EPSS qiymati nolga teng bo'ladi, chunki u KEV ro'yxatidan hisoblanadi"
     answer: 0
     explain: "Katalog aniq mezonlarga javob bergan holatlarni yig'adi. Yo'qlik salbiy dalil emas."
   - q: "EPSS 0.10 va percentile 95% nimani bildiradi?"
     options:
-      - "Zaiflik 95% ehtimol bilan ishlatiladi"
-      - "30 kunda ekspluatatsiya ehtimoli 10%, va bu ball baholangan CVE'larning 95 foizidan yuqori"
-      - "10% hostlar zaif"
-      - "Tuzatish ehtimoli 10%"
+      - "Zaiflik 95% ehtimol bilan ishlatiladi, ta'sir darajasi esa 10% ga teng"
+      - "30 kunlik ehtimol 10%; ball CVE'larning 95 foizidan yuqori"
+      - "Hostlarning 10 foizi zaif, skaner natijasining ishonchliligi esa 95 foiz"
+      - "Tuzatish ehtimoli 10%, patch'ni 95 foiz tashkilot allaqachon o'rnatgan"
     answer: 1
     explain: "Probability mutlaq o'lchov, percentile nisbiy tartib. Ballar nolga yaqin to'plangani uchun 0.10 ham yuqori o'rinda turadi."
   - q: "Chegarani 0.3 dan 0.01 ga tushirsangiz odatda nima bo'ladi?"
     options:
-      - "Coverage ham, efficiency ham oshadi"
-      - "Ikkalasi ham o'zgarmaydi"
-      - "Coverage tushadi, efficiency oshadi"
+      - "Coverage ham, efficiency ham oshadi, ish hajmi esa kamayadi"
+      - "Ikkalasi ham o'zgarmaydi, faqat CVE'lar tartibi almashadi"
+      - "Coverage tushadi, efficiency oshadi va ish hajmi kamayadi"
       - "Coverage oshadi, efficiency tushadi va ish hajmi ko'payadi"
     answer: 3
     explain: "Past chegara ko'proq ekspluatatsiya qilinadigan CVE'ni ushlaydi, lekin ko'p keraksiz ishni ham qo'shadi."
   - q: "2026 yil holatiga ko'ra KEV muddatlari bo'yicha qaysi gap to'g'ri?"
     options:
-      - "BOD 22-01 kuchda va hamma kompaniyaga majburiy"
-      - "BOD 22-01 2026-06-10 da bekor qilingan; o'rniga BOD 26-04 federal agentliklar uchun risk o'zgaruvchilariga asoslangan muddat beradi"
-      - "KEV katalogi yopilgan"
-      - "BOD 26-04 faqat CVSS balliga qaraydi"
+      - "BOD 22-01 hali kuchda va muddatlari barcha kompaniyalarga majburiy"
+      - "BOD 22-01 bekor qilingan, BOD 26-04 esa risk asosida muddat beradi"
+      - "KEV katalogi yopilgan, muddatlar endi EPSS bo'yicha belgilanadi"
+      - "BOD 26-04 muddatni faqat CVSS base balliga qarab belgilaydi"
     answer: 1
-    explain: "BOD 26-04 ochiqlik, KEV holati, avtomatlashtirish va texnik ta'sirga qaraydi. Katalog davom etadi. Direktiva AQSh federal agentliklariga tegishli."
+    explain: "BOD 22-01 2026-06-10 da bekor qilingan. BOD 26-04 ochiqlik, KEV holati, avtomatlashtirish va texnik ta'sirga qaraydi. Katalog davom etadi. Direktiva AQSh federal agentliklariga tegishli."
   - q: "EPSS'ni CVSS'ga ko'paytirib yagona ball qilish nega yaxshi emas?"
     options:
-      - "Chunki ko'paytma talqin qilinadigan o'lchovga ega emas: ehtimollik va jiddiylik bir xil birlikda emas"
-      - "Chunki kalkulyator sekinlashadi"
-      - "Chunki EPSS har doim 1 dan katta"
-      - "Chunki CVSS manfiy bo'lishi mumkin"
+      - "Ko'paytma talqin qilinmaydi: ehtimollik va jiddiylik turli o'lchov"
+      - "Ko'paytirish minglab CVE'larda kalkulyatorni juda sekinlashtirib yuboradi"
+      - "EPSS har doim 1 dan katta, shu sabab natija CVSS shkalasidan chiqib ketadi"
+      - "CVSS ba'zan manfiy bo'ladi, shunda ko'paytma noto'g'ri ishorali chiqadi"
     answer: 0
     explain: "FIRST bunday ko'paytmani ma'nosiz deb ogohlantiradi. Signallarni alohida saqlang va qoida (masalan KEV, keyin EPSS, keyin ta'sir) bilan birlashtiring."
 task:

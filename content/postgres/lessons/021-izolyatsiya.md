@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Ilova bir tranzaksiyada SELECT bal (100), keyin kodda +10 hisoblab UPDATE bal = 110 qiladi. Shu vaqtda boshqa sessiya ham shu qatorni o'qib 110 yozib commit qildi. Read Committed'da nima bo'ladi?"
     options:
-      - "Ikkinchi UPDATE qiymatni qayta hisoblaydi va 120 bo'ladi"
-      - "Ikkinchi tranzaksiya 40001 xatosini oladi"
-      - "Ikkala UPDATE ham 110 yozadi: bitta qo'shilgan 10 yo'qoladi (lost update), chunki 110 ilovada hisoblangan va PostgreSQL uni qayta hisoblamaydi"
-      - "Ikkinchi UPDATE deadlock bilan tugaydi"
+      - "Ikkinchi UPDATE yangi versiyani ko'rib, 10 ni qayta qo'shadi va bal 120 bo'ladi"
+      - "Ikkinchi tranzaksiya 40001 xatosini oladi, chunki qator u o'qigandan keyin o'zgargan"
+      - "Ikkalasi ham 110 yozadi: bitta qo'shilgan 10 yo'qoladi (lost update)"
+      - "Ikkinchi UPDATE deadlock bilan tugaydi, chunki ikkalasi bir-birining qulfini kutadi"
     answer: 2
     explain: "EvalPlanQual faqat UPDATE ichidagi ifodalarni (bal = bal + 10) va WHERE shartini yangi versiya bo'yicha qayta baholaydi. Ilovada oldindan hisoblangan 110 literal sifatida keladi, shuning uchun u 110 ni yozadi. Yechim: UPDATE acc SET bal = bal + 10, yoki SELECT ... FOR UPDATE, yoki Repeatable Read va qayta urinish."
   - q: "PostgreSQL'da BEGIN ISOLATION LEVEL READ UNCOMMITTED bilan ochilgan tranzaksiyada boshqa sessiyaning commit qilinmagan o'zgarishi ko'rinadimi?"
     options:
-      - "Yo'q: PostgreSQL'da Read Uncommitted Read Committed kabi ishlaydi, dirty read hech qaysi darajada mumkin emas"
-      - "Ha, faqat SELECT'da"
-      - "Ha, agar boshqa sessiya ham Read Uncommitted bo'lsa"
-      - "Ha, agar ikkala sessiya bir xil rolda bo'lsa"
+      - "Yo'q: bu yerda u Read Committed kabi ishlaydi"
+      - "Ha, lekin faqat SELECT'da, UPDATE esa commit'ni kutadi"
+      - "Ha, agar boshqa sessiya ham Read Uncommitted'da bo'lsa"
+      - "Ha, lekin faqat o'sha o'zgarish hali diskka yozilmagan bo'lsa"
     answer: 0
     explain: "Hujjat jadvalida 'Allowed, but not in PG' deyiladi va matn Read Uncommitted rejimi Read Committed kabi ishlashini aytadi: MVCC arxitekturasida tugamagan tranzaksiya tuple'lari hech qachon snapshot'ga kirmaydi. SHOW transaction_isolation hamon 'read uncommitted' ko'rsatadi, xatti-harakat esa Read Committed."
   - q: "Ikki shifokor bir vaqtda 'navbatchi kamida bittasi qolishi kerak' degan tekshiruvdan o'tdi (har biri 2 ni ko'rdi), keyin har biri o'zining qatorini 'navbatchi emas' qildi va ikkalasi commit bo'ldi. Bu qaysi anomaliya va u qaysi darajada yo'qoladi?"
     options:
-      - "Lost update: Repeatable Read yo'q qiladi"
-      - "Write skew: tranzaksiyalar turli qatorlarni yozadi va to'qnashmaydi, Repeatable Read'da ham chiqadi, faqat Serializable (SSI) yo'q qiladi"
-      - "Phantom read: Repeatable Read yo'q qiladi"
-      - "Dirty read: Read Committed yo'q qiladi"
+      - "Lost update: ikkinchi yozuv birinchisini bosib ketadi, Repeatable Read uni yo'q qiladi"
+      - "Write skew: turli qatorlar yozilib to'qnashuv bo'lmaydi, uni faqat Serializable yo'q qiladi"
+      - "Phantom read: tekshiruv natijasi o'zgarib qoladi, uni Repeatable Read yo'q qiladi"
+      - "Dirty read: har biri boshqasining commit qilinmagan qiymatini o'qiydi, Read Committed yo'q qiladi"
     answer: 1
     explain: "Ikki tranzaksiya bir-birining yozganini o'qimagan, turli qatorlarni yangilagan, shuning uchun qator darajasidagi to'qnashuv (concurrent update) yo'q va Repeatable Read ularni to'xtatmaydi. Natija hech bir ketma-ket tartibga mos kelmaydi. Faqat Serializable rw-bog'liqliklarni kuzatib bittasini 40001 bilan to'xtatadi (24-dars)."
   - q: "Repeatable Read tranzaksiyasi o'zi snapshot olgandan keyin boshqa sessiya commit qilgan qatorni UPDATE qilmoqchi. Nima bo'ladi?"
     options:
-      - "UPDATE yangi versiyani topadi va davom etadi"
-      - "UPDATE 0 qator o'zgartiradi va xato bermaydi"
-      - "Tranzaksiya kutadi, keyin ikkinchi sessiya rollback qilmaguncha xato beradi"
-      - "ERROR: could not serialize access due to concurrent update (SQLSTATE 40001): tranzaksiyani boshidan qayta bajarish kerak"
+      - "UPDATE qatorning yangi versiyasini topadi, shartni qayta tekshiradi va davom etadi"
+      - "UPDATE 0 qator o'zgartiradi va xato bermaydi, chunki eski versiya endi o'lik hisoblanadi"
+      - "Tranzaksiya ikkinchi sessiyaning qulfini kutib qoladi, garchi u allaqachon commit qilgan bo'lsa ham"
+      - "`could not serialize access due to concurrent update` (40001) xatosi chiqadi"
     answer: 3
     explain: "Repeatable Read faqat o'z snapshot'idagi versiyalarni o'zgartira oladi. Birinchi o'zgartiruvchi commit bo'lsa, ikkinchisi serialization failure oladi. Ikkinchi urinishda commit bo'lgan o'zgarish snapshot'ning bir qismi bo'ladi va to'qnashuv yo'qoladi. Birinchi o'zgartiruvchi rollback qilsa, kutgan tranzaksiya davom etadi."
   - q: "Qaysi xato kodlari uchun ilova butun tranzaksiyani avtomatik qayta bajarishi (retry) odatda to'g'ri hisoblanadi?"
     options:
-      - "40001 (serialization_failure) shartsiz, 40P01 (deadlock_detected) ham tavsiya etiladi; 23505 va 23P01 uchun ehtiyot bilan, chunki ular doimiy xato bo'lishi mumkin"
-      - "Hamma xatolar uchun, shu jumladan sintaksis xatosi"
-      - "Faqat 23505, chunki u har doim vaqtinchalik"
-      - "Hech qaysi uchun: PostgreSQL o'zi avtomatik qayta bajaradi"
+      - "40001 shartsiz, 40P01 ham tavsiya etiladi; 23505 va 23P01 esa ehtiyotkorlik bilan"
+      - "Hamma xatolar, shu jumladan sintaksis xatosi: qayta urinish zarar qilmaydi"
+      - "Faqat 23505, chunki unique buzilishi vaqtinchalik va qayta urinishda yo'qoladi"
+      - "Hech qaysi biri: PostgreSQL bunday tranzaksiyani o'zi avtomatik qayta bajaradi"
     answer: 0
     explain: "Hujjat: serialization_failure'ni shartsiz qayta urinish tavsiya etiladi, deadlock'ni ham, unique va exclusion buzilishlarini esa ehtiyot bilan. PostgreSQL avtomatik qayta bajarishni taklif qilmaydi, chunki to'g'riligini kafolatlab bo'lmaydi: qaysi SQL va qiymatlar tanlanishini hal qiladigan mantiq ham qayta bajarilishi kerak."
   - q: "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE tranzaksiya ichida SELECT dan keyin chaqirildi. Natija?"
     options:
-      - "Daraja shu paytdan boshlab o'zgaradi"
-      - "ERROR: SET TRANSACTION ISOLATION LEVEL must be called before any query"
-      - "Daraja keyingi tranzaksiyadan boshlab o'zgaradi"
-      - "Hech narsa bo'lmaydi, buyruq e'tiborsiz qoldiriladi"
+      - "Daraja shu paytdan boshlab o'zgaradi va keyingi so'rov yangi qoida bilan ishlaydi"
+      - "Xato chiqadi: daraja birinchi so'rovdan oldin tanlanishi kerak"
+      - "Daraja joriy tranzaksiyada emas, keyingi tranzaksiyadan boshlab o'zgaradi"
+      - "Buyruq e'tiborsiz qoldiriladi va tranzaksiya eski darajada xatosiz davom etadi"
     answer: 1
     explain: "Daraja tranzaksiyaning birinchi so'rovidan oldin tanlanishi kerak, chunki snapshot (Repeatable Read va Serializable uchun) birinchi so'rovda olinadi. Shuning uchun BEGIN ISOLATION LEVEL ... yoki BEGIN dan keyingi birinchi buyruq sifatida SET TRANSACTION ISOLATION LEVEL ishlatiladi. Laboratoriyada bu xato ko'rsatilgan."
   - q: "SERIALIZABLE READ ONLY DEFERRABLE tranzaksiya haqida qaysi gap to'g'ri?"
     options:
-      - "U hech qachon kutmaydi, chunki faqat o'qiydi"
-      - "U yozishga ruxsat beradi, lekin faqat commit'da"
-      - "U 'xavfsiz snapshot' olinmaguncha boshida bloklanadi va shundan keyin o'qiganlari darhol to'g'ri deb hisoblanadi; Serializable tranzaksiyalar blok bo'ladigan, Repeatable Read esa bo'lmaydigan yagona holat"
-      - "U Repeatable Read bilan bir xil, faqat nomi boshqa"
+      - "U hech qachon kutmaydi, chunki faqat o'qiydi va predicate lock'lar hech kimni bloklamaydi"
+      - "U yozishga ruxsat beradi, lekin yozuvlar commit paytigacha kechiktirib (deferred) bajariladi"
+      - "U xavfsiz snapshot olinguncha boshida bloklanadi, keyin o'qiganlari darhol ishonchli bo'ladi"
+      - "U Repeatable Read bilan bir xil ishlaydi: DEFERRABLE faqat constraint tekshiruvini kechiktiradi"
     answer: 2
     explain: "Hujjat: DEFERRABLE tranzaksiya serialization anomaliyasiga tushmaydigan snapshot topilguncha bloklanadi, shundan keyin predikat qulflarsiz ishlaydi va hech qachon 40001 bilan to'xtamaydi. Uzoq hisobotlar va dump kabi yuklar uchun mos."
 task:

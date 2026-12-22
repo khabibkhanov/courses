@@ -26,34 +26,34 @@ sources:
 quiz:
   - q: "1000 iteratsiyali tsiklda har safar `r := pool.Open(); defer r.Close()` yozilgan (bitta funksiya ichida). Resurslar qachon yopiladi?"
     options:
-      - "Funksiya qaytganda hammasi birdan; shu vaqtgacha bir vaqtda 1000 ta ochiq turadi"
-      - "Har iteratsiya oxirida, chunki defer blok bilan bog'liq"
-      - "Hech qachon, defer tsikl ichida ishlamaydi"
-      - "Garbage collector tomonidan, iteratsiya tugaganda"
+      - "Funksiya qaytganda birdan: ungacha 1000 tagacha resurs ochiq turadi"
+      - "Har iteratsiya oxirida: defer tsiklning o'rab turgan blokiga bog'liq"
+      - "Hech qachon: tsikl ichida yozilgan defer chaqiruvlari bajarilmaydi"
+      - "Iteratsiya tugagach: `r` ni garbage collector yig'ib olganda"
     answer: 0
     explain: "defer funksiya qaytganda ishlaydi, blok oxirida emas (7-dars). Darsdagi misolda bir vaqtdagi maksimum ochiq resurs 1000 chiqdi; har iteratsiyani alohida funksiyaga chiqarganda 1. Fayl deskriptorlari kabi cheklangan resurslar uchun bu 'too many open files' xatosiga olib keladi."
   - q: "Fayl yozadigan funksiya `defer f.Close()` bilan yopadi va Close natijasini tashlab yuboradi. Eng xavfli oqibat qaysi?"
     options:
-      - "Fayl hech qachon yopilmaydi"
-      - "Kompilyator ogohlantiradi"
-      - "Yozuv Close'da yuvilganda xato bo'lsa (masalan disk to'lishi), ma'lumot yo'qolgani haqida hech kim bilmaydi va funksiya muvaffaqiyat qaytaradi"
-      - "Close ikki marta chaqiriladi"
+      - "Xato e'tiborsiz qolgani uchun fayl deskriptori hech qachon yopilmaydi"
+      - "Kompilyator Close xatosi tekshirilmagani uchun kodni rad etib qo'yadi"
+      - "Close paytidagi yuvish xatosi yutiladi va funksiya muvaffaqiyat qaytaradi"
+      - "Tashlab yuborilgan xato tufayli runtime Close'ni yana bir marta chaqiradi"
     answer: 2
     explain: "Yozuvchilarda Close xatosi yozuv muvaffaqiyatsizligini bildirishi mumkin. Darsdagi `saveIgnoring` nil qaytardi, `errors.Join` bilan Close xatosini yig'adigan `save` esa xatoni ko'rsatdi. 100 Go Mistakes #54 ham defer'dagi xatoni qayta ishlash yoki aniq `_` bilan tashlashni tavsiya qiladi."
   - q: "`resp, err := http.Get(url); defer resp.Body.Close(); if err != nil { return err }`. Server ulanmasa nima bo'ladi?"
     options:
-      - "Close xato qaytaradi, lekin dastur davom etadi"
-      - "nil pointer dereference: xato bo'lsa resp nil, defer ifodasi resp.Body'ga murojaat qiladi. go vet: using resp before checking for errors"
-      - "Hech narsa, http.Get har doim bo'sh Body qaytaradi"
-      - "Kompilyatsiya xatosi"
+      - "defer'dagi Close xato qaytaradi, u tashlanadi va `err` odatdagidek qaytariladi"
+      - "nil pointer dereference panic: xato bo'lganda `resp` qiymati nil bo'lib qoladi"
+      - "Hech narsa: xato bo'lsa ham http.Get yopsa bo'ladigan bo'sh Body qaytaradi"
+      - "Kompilyatsiya xatosi: `err` tekshirilishidan oldin `resp` ishlatib bo'lmaydi"
     answer: 1
     explain: "Defer'ning ifodasi (resp.Body) defer bajarilgan paytda baholanadi (7-dars). Xato bo'lganda resp nil, shuning uchun panic. Darsda real chiqish: `runtime error: invalid memory address or nil pointer dereference` va vet ogohlantirishi. To'g'ri tartib: xatoni tekshir, keyin defer."
   - q: "Qaysi holatda `os.Root` aynan kerak?"
     options:
       - "CLI dastur foydalanuvchi buyruq satrida bergan chiqish yo'liga yozadi"
-      - "Dastur o'z konfiguratsiya faylini ochadi"
-      - "Test vaqtinchalik katalog yaratadi"
-      - "Arxiv ochuvchi: fayl nomlari ishonchsiz manbadan keladi va fayllar chiqish katalogidan tashqariga yozilmasligi kerak"
+      - "Dastur o'zining qat'iy yo'ldagi konfiguratsiya faylini ochib o'qiydi"
+      - "Test o'zi yaratgan vaqtinchalik katalogga natija faylini yozadi"
+      - "Arxiv ochuvchi ishonchsiz nomli fayllarni chiqish katalogiga yozadi"
     answer: 3
     explain: "Blogdagi qoida: katalog ichida fayl ochsangiz VA amal katalogdan tashqariga chiqmasligi kerak bo'lsa, os.Root ishlating. Arxiv ochuvchi bunga misol, foydalanuvchi o'zi tanlagan chiqish yo'li esa ishonchsiz emas va istalgan joyga ishora qilishi mumkin."
   - q: "`*os.File` ni ikki marta Close qilsangiz ikkinchi chaqiruv nima qaytaradi (Go 1.24.7, linux)?"
@@ -66,10 +66,10 @@ quiz:
     explain: "Darsdagi tajribada ikkinchi Close xato qaytardi va `errors.Is(err, os.ErrClosed)` true bo'ldi. Ikki marta Close'ning xavfsizligi tipga bog'liq; o'z tipingiz uchun hujjatda yozing."
   - q: "`os.Root` himoya qilmaydigan holat qaysi (blog bo'yicha)?"
     options:
-      - "`..` komponentlari orqali chiqish"
-      - "Oddiy foydalanuvchi yaratgan symlink orqali chiqish"
-      - "Linux bind mount orqali o'tish (root huquqi talab qilinadigan konstruksiya)"
-      - "Windows'da `NUL` va `COM1` kabi rezerv nomlar"
+      - "`..` komponentlari orqali katalogdan tashqariga chiqib ketish"
+      - "Oddiy foydalanuvchi yaratgan symlink orqali tashqariga chiqish"
+      - "Linux'dagi bind mount orqali katalogdan tashqariga o'tish"
+      - "Windows'da `NUL` va `COM1` kabi rezerv qurilma nomlarini ochish"
     answer: 2
     explain: "Blog: Root oddiy foydalanuvchilar yarata oladigan konstruksiyalardan (symlink) himoya qiladi, lekin mount nuqtalari orqali o'tishni cheklamaydi (bind mount root huquqini talab qiladi). `..`, symlink va Windows rezerv nomlari esa Root tomonidan bloklanadi."
 task:

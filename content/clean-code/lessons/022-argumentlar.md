@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`scheduleMaintenance(vehicleId, true, false)` chaqiruvidagi asosiy muammo nima?"
     options:
-      - "Argumentlar soni uchtadan oshgan"
-      - "Chaqiruv joyida boolean'lar nimani bildirishini o'qib bo'lmaydi va ularni almashtirib qo'yish tip xatosi bermaydi"
-      - "vehicleId string bo'lishi kerak"
-      - "Funksiya async emas"
+      - "Argumentlar uchta bo'lgani uchun TypeScript ularning tiplarini chaqiruv joyida to'liq tekshirib bera olmaydi"
+      - "Chaqiruv joyida boolean'lar ma'nosini o'qib bo'lmaydi va ularni almashtirib qo'ysa ham tip xatosi chiqmaydi"
+      - "`vehicleId` alohida branded tipda bo'lmagani uchun uning o'rniga boolean uzatib yuborish mumkin"
+      - "Chaqiruv `await`siz yozilgani uchun funksiya ichidagi xatolar ushlanmay, jimgina yo'qolib ketadi"
     answer: 1
     explain: "Flag argumentlar chaqiruv joyida ma'nosiz qiymatlarga aylanadi va ikkita boolean'ni almashtirib qo'ysangiz, TypeScript hech narsa demaydi. Argumentlar soni uchta, bu o'z-o'zidan chegara emas."
   - q: "Fowler'ning Remove Flag Argument refaktoringi qachon eng o'rinli?"
     options:
-      - "Flag qiymati ma'lumotdan (masalan, DB'dan) dinamik keladigan bo'lsa"
-      - "Funksiyada faqat bitta boolean parametr bo'lsa, har doim"
-      - "Chaqiruvchilar flag'ni literal (true/false) sifatida uzatadi va flag funksiya xatti-harakatini butunlay boshqa yo'lga burib yuboradi"
-      - "Flag faqat logging'ni yoqib o'chirsa"
+      - "Flag qiymati ma'lumotdan (masalan, DB'dan) dinamik kelib, chaqiruvchi uni o'zi tanlamasa"
+      - "Funksiyada boolean parametr uchrasa, uning qayerdan kelishidan qat'i nazar, har doim"
+      - "Chaqiruvchilar flag'ni literal uzatib, u xatti-harakatni butunlay boshqa yo'lga bursa"
+      - "Flag faqat qo'shimcha log yozishni yoqib o'chirib, asosiy xatti-harakatga ta'sir qilmasa"
     answer: 2
     explain: "Flag literal bo'lib uzatilsa, chaqiruvchi aslida qaysi xatti-harakat kerakligini allaqachon biladi, demak alohida nomli funksiyalar aniqroq. Qiymat dinamik bo'lsa, chaqiruvchida if-else paydo bo'ladi va flag'ni qoldirish odatda yaxshiroq."
   - q: "`transfer(from: string, to: string, amount: number)` funksiyasidagi xavfni TypeScript'da qaysi yondashuv eng yaxshi kamaytiradi?"
     options:
-      - "Parametrlarga JSDoc kommentlar yozish"
-      - "Parametrlarni `any` qilish"
-      - "Parametrlarni boshqa tartibda joylashtirish"
-      - "Nomlangan maydonli obyekt (`{ from, to, amount }`) qabul qilish yoki `from`/`to` uchun alohida branded tiplar ishlatish"
+      - "Har bir parametrga JSDoc komment yozib, ularning tartibi va ma'nosini hujjatlab qo'yish"
+      - "Parametrlar tipini `any` qilib, qiymatlarni funksiya ichida runtime'da tekshirib olish"
+      - "Parametrlar tartibini `amount, from, to` qilib o'zgartirib, raqamni boshiga chiqarish"
+      - "Nomlangan maydonli obyekt `{ from, to, amount }` qabul qilish yoki branded tiplar ishlatish"
     answer: 3
     explain: "Ikkita ketma-ket string parametr chaqiruv joyida almashtirib qo'yilishi mumkin. Obyekt parametr chaqiruvda nomlarni majburiy qiladi, branded tiplar esa almashtirishni kompilyatsiya xatosiga aylantiradi. Komment kompilyator tomonidan tekshirilmaydi."
   - q: "Martin output argumentlar haqida nima deydi?"
     options:
-      - "Ulardan qochish kerak: o'quvchi argumentni kirish deb kutadi; holatni o'zgartirish kerak bo'lsa, u egasi bo'lgan obyektning holati bo'lsin"
-      - "Ular performance uchun har doim afzal"
-      - "Ular faqat ikkitadan ko'p bo'lmasa, normal"
-      - "Ular TypeScript'da mavjud emas"
+      - "Ulardan qochish kerak: o'quvchi argumentni kirish deb kutadi, holatni esa egasi o'zgartirsin"
+      - "Ular yangi obyekt yaratmagani uchun performance jihatidan qaytariladigan qiymatdan doim afzal"
+      - "Output argument bittadan oshmasa va funksiya oxirgi parametri sifatida kelsa, bu normal holat"
+      - "JavaScript argumentlarni nusxalab uzatgani uchun output argument muammosi TypeScript'da yo'q"
     answer: 0
     explain: "`appendFooter(report)` kabi chaqiruvda o'quvchi report kirish deb o'ylaydi, aslida u o'zgartiriladi. Martin bunday holda `report.appendFooter()` ko'rinishini yoki yangi qiymat qaytarishni afzal ko'radi. JS'da obyektlar havola bo'yicha uzatilgani uchun bu muammo real."
   - q: "Introduce Parameter Object qachon haqiqiy foyda beradi, shunchaki argumentlarni o'rab qo'yish emas?"
     options:
-      - "Har doim, agar argumentlar ikkitadan ko'p bo'lsa"
-      - "Argumentlar birga bitta tushunchani tashkil qilsa (data clump) va ular bilan bog'liq xatti-harakat yoki invariant obyektga ko'chishi mumkin bo'lsa"
-      - "Faqat klass metodlari uchun"
-      - "Faqat argumentlar bir xil tipda bo'lsa"
+      - "Argumentlar ikkitadan oshsa, ularning ma'nosi va bir-biriga bog'liqligidan qat'i nazar, har doim"
+      - "Ular birga bitta tushunchani tashkil qilib (data clump), xatti-harakat unga ko'cha olsa"
+      - "Funksiya klass metodi bo'lsa, chunki parametr obyekti faqat obyektga yo'naltirilgan kodda ishlaydi"
+      - "Barcha argumentlar bir xil primitiv tipda bo'lsa, ularni bitta massivga yig'ish qulay bo'lgani uchun"
     answer: 1
     explain: "Fowler parametr obyektining asosiy qiymatini yangi tushunchani nomlash va unga xatti-harakat ko'chirishda ko'radi (masalan, DateRange va contains). Bog'liq bo'lmagan argumentlarni bitta `Options` ichiga yig'ish faqat muammoni yashiradi."
   - q: "Quyidagilardan qaysi biri flag argumentning qabul qilinadigan holati?"
     options:
-      - "`saveUser(user, true)` - true admin ekanini bildiradi"
-      - "`render(page, false)` - false sarlavhasiz chizishni bildiradi"
-      - "`setNotificationsEnabled(userId, enabled)` - enabled foydalanuvchi sozlamasidan keladi va funksiya aynan shu qiymatni saqlaydi"
-      - "`calculate(order, true, true)` - chegirma va soliqni yoqadi"
+      - "`saveUser(user, true)`, bunda `true` foydalanuvchini admin sifatida saqlash rejimini yoqadi"
+      - "`render(page, false)`, bunda `false` sahifani sarlavhasiz chizish rejimini tanlaydi"
+      - "`setNotificationsEnabled(userId, enabled)`, bunda `enabled` sozlamadan kelib, shundayligicha saqlanadi"
+      - "`calculate(order, true, true)`, bunda ikkita `true` chegirma va soliq hisobini yoqadi"
     answer: 2
     explain: "Bu yerda boolean ma'lumotning o'zi, xatti-harakatni boshqa yo'lga buradigan rejim emas. Funksiya nomi parametr ma'nosini aytadi. Qolgan uchtasida boolean funksiyani ikki xil ishga ajratadi."
 task:

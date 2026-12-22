@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "TypeScript'da `async function chargeCard(...): Promise<Receipt>` imzosi xatolar haqida chaqiruvchiga nima aytadi?"
     options:
-      - "Funksiya faqat `PaymentError` tashlashini"
-      - "Funksiya hech qachon xato tashlamasligini"
-      - "Xato haqida hech narsa: TypeScript'da throws deklaratsiyasi yo'q va catch'dagi qiymat `unknown`"
-      - "Funksiya xatoni Receipt ichida qaytarishini"
+      - "Funksiya xato holatida faqat `PaymentError` turidagi exception tashlashini"
+      - "Funksiya xato tashlamasligini, chunki Promise tipida reject turi ko'rsatilmagan"
+      - "Xato haqida hech narsa: throws deklaratsiyasi yo'q, catch qiymati `unknown`"
+      - "Funksiya xatoni tashlamay, `Receipt` obyektining ichida qaytarishi mumkinligini"
     answer: 2
     explain: "TypeScript'da exception'lar tip tizimidan tashqarida: imzo qaysi xatolar mumkinligini aytmaydi, `catch (e)` esa strict rejimda `unknown`. Shuning uchun chaqiruvchi kutilgan xatolarni hujjat yoki kod o'qish orqali bilishi kerak."
   - q: "Martin nega xato kodlari o'rniga exception'larni afzal ko'radi?"
     options:
-      - "Exception'lar tezroq ishlaydi"
-      - "Xato kodlari chaqiruvchini darhol tekshirishga majburlaydi va asosiy yo'lni ichma-ich if'lar bilan aralashtiradi; exception'lar xato ishlovini alohida joyga ajratadi"
-      - "Xato kodlari faqat C tilida mavjud"
-      - "Exception'lar kompilyator tomonidan tekshiriladi"
+      - "Exception'lar tezroq ishlaydi, chunki muvaffaqiyatli yo'lda qiymat tekshirilmaydi"
+      - "Kodlar tekshiruvni asosiy mantiqqa aralashtiradi, exception esa uni alohida ajratadi"
+      - "Xato kodlari C uslubiga xos, obyektga yo'naltirilgan tillarda ularni yozib bo'lmaydi"
+      - "Exception'larni kompilyator tekshiradi, shuning uchun birorta xato e'tibordan qolmaydi"
     answer: 1
     explain: "Martinning dalili o'qilishga oid: har bir chaqiruvdan keyin `if (err)` asosiy oqimni bo'ladi. Exception bilan asosiy yo'l va xato ishlovi alohida o'qiladi. U shuningdek xato kodlari enum'i ko'p joyni unga bog'lashini aytadi."
   - q: "Ousterhoutning \"define errors out of existence\" g'oyasiga eng mos misol qaysi?"
     options:
-      - "`deleteFile(path)` fayl mavjud bo'lmasa xato tashlamaydi, chunki maqsad - fayl yo'q bo'lishi - allaqachon bajarilgan"
-      - "Barcha xatolarni bitta global catch'da ushlash"
-      - "Har bir xato uchun alohida exception klassi yaratish"
-      - "Xatolarni log qilib, null qaytarish"
+      - "`deleteFile(path)` fayl yo'q bo'lsa xato bermaydi: maqsad allaqachon bajarilgan"
+      - "Barcha xatolarni bitta global catch'da ushlab, foydalanuvchiga umumiy xabar berish"
+      - "Har bir xato holati uchun alohida exception klassi yaratib, ularni nomlab chiqish"
+      - "Fayl o'chirishdagi xatoni log qilib, chaqiruvchiga `null` qiymatini qaytarish"
     answer: 0
     explain: "Ousterhout API semantikasini shunday belgilashni taklif qiladi: xato holat normal xatti-harakatning bir qismiga aylanadi. Mavjud bo'lmagan faylni o'chirish natijasi baribir kutilgandek. Global catch va null qaytarish xatoni yo'q qilmaydi, faqat yashiradi."
   - q: "Qaysi xato uchun Result qaytarish exception'dan ko'ra mosroq?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Promokod muddati - kutilgan, biznes ma'noli natija: chaqiruvchi uni albatta ko'rib chiqishi va foydalanuvchiga tushuntirishi kerak. DB uzilishi, bug va noto'g'ri konfiguratsiya esa kutilmagan va odatda yuqori qatlamda bir xil tarzda ishlanadi, ular uchun exception mos."
   - q: "Martinning \"Error Handling Is One Thing\" tavsiyasi nimani bildiradi?"
     options:
-      - "Har bir funksiya faqat bitta exception tashlasin"
-      - "try/catch bo'lgan funksiya faqat xato ishlovi bilan shug'ullansin: try bloki tanasini alohida funksiyaga chiqarib, try/catch'dan oldin va keyin hech narsa qoldirmaslik"
-      - "Xatolarni faqat bitta modulda ishlash"
-      - "Har bir xato bitta log qatoriga ega bo'lsin"
+      - "Har bir funksiya bitta turdagi exception tashlasin, qolganlarini o'ziga o'rasin"
+      - "Try/catch'li funksiya faqat xato bilan shug'ullansin, try tanasi alohida chiqarilsin"
+      - "Loyihadagi barcha try/catch'lar bitta umumiy xato ishlash moduliga ko'chirilsin"
+      - "Har bir xato uchun aniq bitta log qatori yozilsin, takroriy loglar olib tashlansin"
     answer: 1
     explain: "Martin try/catch bloklarini xunuk va asosiy mantiqni aralashtiruvchi deb hisoblaydi. Uning tavsiyasi: try ichidagi tanani nomli funksiyaga chiqarish, shunda xato ishlovi va asosiy ish ikki alohida funksiyada o'qiladi."
   - q: "Ousterhout exception aggregation deganda nimani tushunadi?"
     options:
-      - "Ko'p turli exception'larni ko'p joyda ushlash o'rniga ularni bitta yuqori joyda bitta handler bilan ishlash"
-      - "Barcha xatolarni massivga yig'ib, oxirida qaytarish"
-      - "Promise.allSettled bilan xatolarni yig'ish"
-      - "Har bir exception'ga sabab (cause) qo'shish"
+      - "Ko'p joydagi exception'larni yuqorida bitta umumiy handler bilan ishlash"
+      - "Sikldagi barcha xatolarni massivga yig'ib, ish oxirida birga qaytarish"
+      - "`Promise.allSettled` yordamida parallel amallarning xatolarini to'plash"
+      - "Har bir qatlamda exception'ga `cause` qo'shib, sabablar zanjirini yig'ish"
     answer: 0
     explain: "Aggregation - ishlov joylarini kamaytirish: masalan, web serverda har bir endpoint ichida emas, bitta umumiy dispatcher darajasida xatolarni HTTP javobga aylantirish. NestJS exception filter'lari shu g'oyaning amaliy ko'rinishi."
 task:

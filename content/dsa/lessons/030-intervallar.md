@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Birlashtirish kodida kesishgan holatda last[1] = cur[1] deb yozildi (Math.max o'rniga). Qaysi kirishda natija xato?"
     options:
-      - "[[1, 3], [2, 6]]"
-      - "[[1, 10], [2, 3], [20, 25]]: ikkinchi interval birinchining ichida, shuning uchun [1, 3] va [20, 25] chiqadi, to'g'risi [1, 10] va [20, 25]"
-      - "[[5, 6]]"
-      - "[[1, 2], [4, 5]]"
+      - "[[1, 3], [2, 6]]: ikki interval qisman kesishgan"
+      - "[[1, 10], [2, 3]]: biri ikkinchisining ichida"
+      - "[[5, 6]]: ro'yxatda atigi bitta interval turibdi"
+      - "[[1, 2], [4, 5]]: intervallar orasida bo'shliq bor"
     answer: 1
     explain: "[2, 3] interval [1, 10] ichida to'liq yotadi. last[1] = cur[1] qilsak oxirgi interval [1, 3] ga qisqaradi va keyingi intervallar bilan birlashtirish buziladi. To'g'risi last[1] = Math.max(last[1], cur[1]). Qolgan uch kirishda ichiga olingan interval yo'q, shuning uchun xato ko'rinmaydi: bunday xatolar oddiy testlardan o'tib ketadi."
   - q: "Yarim ochiq [start, end) intervallar uchun sweep line'da vaqti teng hodisalar qaysi tartibda ko'riladi va nega?"
     options:
-      - "Boshlanish birinchi: yangi sessiya avval qo'shiladi"
-      - "Tasodifiy tartib ham mayli, natija bir xil"
-      - "Intervalning uzunligiga qarab"
-      - "Tugash birinchi: [1, 2) va [2, 3) bir vaqtda faol bo'lmaydi, shuning uchun 2 vaqtdagi tugash boshlanishdan oldin hisoblanadi"
+      - "Boshlanish birinchi: yangi sessiya avval qo'shilsin"
+      - "Tartib ahamiyatsiz: eng katta son o'zgarmay qoladi"
+      - "Qisqa interval hodisasi birinchi: u oldin bo'shaydi"
+      - "Tugash birinchi: [1, 2) va [2, 3) birga faol emas"
     answer: 3
     explain: "Yarim ochiq [1, 2) intervalda 2 vaqti kirmaydi. t = 2 da bitta sessiya tugab, boshqasi boshlansa, ular bir vaqtda faol emas. Boshlanishni oldin ko'rsak, hisoblagich 2 ga chiqib ketadi va natija bittaga oshib ketadi. Tartib hodisalar kelishuvi bilan belgilanadi: yopiq intervallarda esa teskarisi to'g'ri."
   - q: "n ta intervalni birlashtirish (merge) algoritmining murakkabligi nima va qaysi qadam asosiy?"
@@ -38,10 +38,10 @@ quiz:
     explain: "Saralash O(n log n), keyin bitta o'tish O(n): jami O(n log n). Saralashsiz kesishuvchi intervallar tasodifiy joylashadi va har biri uchun butun ro'yxatni tekshirish kerak bo'ladi (O(n^2)). Kirish allaqachon boshlanish bo'yicha saralangan bo'lsa, vaqt O(n)."
   - q: "Saralangan (boshlanish bo'yicha) ro'yxatda yangi interval nega faqat oxirgi birlashtirilgan interval bilan solishtiriladi?"
     options:
-      - "Chunki oldingi birlashtirilganlar kichikroq uzunlikda"
-      - "Chunki intervallar soni doim ikkita"
-      - "Oldingi birlashtirilgan intervallar oxirgisidan qat'iy oldin tugagan (aks holda ular birlashgan bo'lardi), yangi boshlanish esa oxirgisining boshlanishidan kam emas, shuning uchun ular bilan kesisha olmaydi"
-      - "Chunki Math.max faqat ikkita qiymat bilan ishlaydi"
+      - "Chunki oldingi birlashtirilgan intervallar oxirgisidan qisqaroq bo'lgani uchun yetib kelmaydi"
+      - "Chunki birlashtirilgan ro'yxatda bir vaqtning o'zida faqat bitta interval ochiq holda saqlanadi"
+      - "Chunki oldingilari oxirgisidan avval tugagan, yangisi esa undan erta boshlanmaydi"
+      - "Chunki Math.max ikkita qiymatni solishtiradi va oldingi intervallarning oxiri unda yo'qoladi"
     answer: 2
     explain: "Birlashtirilgan ro'yxatda qo'shni intervallar kesishmaydi: oldingi interval oxirgi intervalning boshlanishidan oldin tugaydi. Yangi interval boshlanishi saralash tufayli oxirgi birlashganning boshlanishidan kichik emas, demak oldingilarning tugashidan ham keyin. Faqat oxirgisi bilan kesishishi mumkin."
   - q: "Saralangan boshlanishlar [1, 2, 4, 5, 10] va saralangan tugashlar [3, 5, 8, 9, 12] bo'lsa (yarim ochiq intervallar), t = 5 vaqtda nechta interval faol? (faol = start <= t va end > t)"
@@ -54,10 +54,10 @@ quiz:
     explain: "5 dan oshmaydigan boshlanishlar: 1, 2, 4, 5 (4 ta). 5 dan oshmaydigan tugashlar: 3, 5 (2 ta). Faol soni = 4 - 2 = 2. Tugash 5 ga teng interval yarim ochiq bo'lgani uchun t = 5 da faol emas va ayriladi. Bu hisob ikki saralangan massivda har t uchun binary search bilan ham, ikki pointer bilan ham bajariladi."
   - q: "Kuniga 10^6 ta band qilish so'rovi keladi, har birining vaqti 0 dan 1439 gacha butun daqiqa. Bir vaqtda maksimal band qilingan daqiqani topish uchun qaysi yondashuv eng arzon?"
     options:
-      - "Har juftlikni solishtirish: O(n^2)"
-      - "Difference array: boshlanishda +1, tugashda -1, 1440 uzunlikdagi massivda prefix sum; O(n + 1440)"
-      - "Hodisalarni saralab sweep line: O(n log n)"
-      - "Har daqiqa uchun barcha so'rovlarni tekshirish: O(1440 n)"
+      - "Har ikki so'rovni o'zaro solishtirib, kesishishlarni sanash: O(n^2)"
+      - "1440 katakli difference array qurib, prefix sum hisoblash: O(n + 1440)"
+      - "Barcha boshlanish va tugash hodisalarini saralab sweep line: O(n log n)"
+      - "Har bir daqiqa uchun barcha so'rovlarni qayta tekshirish: O(1440 n)"
     answer: 1
     explain: "Koordinatalar kichik (1440 ta), shuning uchun saralash kerak emas: difference array va prefix sum (12-dars) O(n + C). Sweep line ham to'g'ri, lekin n log n ortiqcha. Juftliklarni solishtirish 10^12, har daqiqani tekshirish 1.4 * 10^9. Koordinatalar katta yoki haqiqiy bo'lsa, sweep line (yoki koordinata siqish) kerak."
 task:

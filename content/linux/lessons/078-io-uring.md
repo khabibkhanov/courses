@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "strace'da `io_uring_enter(16, 3, 3, IORING_ENTER_GETEVENTS, NULL, 0) = 3` qatori bor. U nimani bildiradi?"
     options:
-      - "16 ta SQE'dan 3 tasi topshirildi va 3 soniya kutildi"
-      - "Ring'ning uchinchi fd'si ochildi va 16 ta CQE o'qildi"
-      - "16-fd dagi ring'ga 3 ta SQE topshirildi va kamida 3 ta completion kutildi; qaytish qiymati kernel qabul qilgan SQE soni"
-      - "Kernel 3 ta xato qaytardi, shuning uchun qaytish qiymati 3"
+      - "16 ta SQE'dan 3 tasi topshirildi va completion'lar 3 ms gacha kutildi"
+      - "Ring'da uchinchi marta kirildi va 16 ta CQE'dan 3 tasi o'qib olindi"
+      - "16-fd ring'iga 3 SQE topshirildi, kamida 3 completion kutildi"
+      - "Kernel 16-fd ring'ida 3 ta operatsiya xato bilan tugaganini qaytardi"
     answer: 2
     explain: "Argumentlar: ring fd (16), `to_submit` (3), `min_complete` (3), flag'lar (`IORING_ENTER_GETEVENTS`: completion'larni kut). Qaytish qiymati nechta SQE iste'mol qilingani. Xatolar bu qiymatda emas, har operatsiyaning CQE'sida (`res`) keladi. 16 - SQ hajmi emas, fd raqami."
   - q: "Dastur `IORING_OP_READ` ni noto'g'ri fd (999) bilan topshirdi. CQE'da `res=-9` keldi. Bu nimani bildiradi?"
     options:
-      - "Operatsiya `EBADF` (9) bilan tugadi: io_uring xatoni global `errno` orqali emas, `res` ichida manfiy errno sifatida qaytaradi"
-      - "9 bayt o'qildi, minus belgisi yo'nalishni bildiradi"
-      - "Kernel operatsiyani rad etdi va CQE'ga hech narsa yozmadi"
-      - "`errno` o'zgaruvchisini tekshirish kerak, `res` doim manfiy bo'ladi"
+      - "`EBADF` bilan tugadi: xato `errno` da emas, `res` da manfiy qaytadi"
+      - "9 bayt o'qildi: minus ishorasi o'qish yo'nalishidagi operatsiyani bildiradi"
+      - "Kernel SQE'ni qabul qilmadi: 9 navbatdagi rad etilgan yozuv raqami"
+      - "Xato kodi `errno` da turadi, `res` esa har qanday xatoda shunchaki manfiy"
     answer: 0
     explain: "CQE'dagi `res` muvaffaqiyatda natija (o'qilgan bayt soni), xatoda `-errno`. Darsdagi dasturda NOP uchun 0, to'g'ri o'qish uchun 3 (`vm\\n`) va noto'g'ri fd uchun -9 qaytdi. Syscall'ning o'zi (`io_uring_enter`) 3 qaytardi: xato batch'ning boshqa SQE'larini to'xtatmadi."
   - q: "Sahifa keshidagi (page cache) 64 MB fayldan 16384 ta 4 KB o'qish `pread64` bilan 9.3 ms, io_uring (64 tadan batch) bilan 8.9 ms oldi, garchi syscall soni 16384 dan 256 gacha kamaygan. Nega tezlik deyarli o'zgarmadi?"
     options:
-      - "io_uring har doim sekinroq ishlaydi, shuning uchun tejalgan vaqt yo'qoldi"
-      - "Kernel batch'larni baribir bitta-bitta bajaradi"
-      - "Faylni o'qish diskka bog'liq, shuning uchun CPU qismi sezilmaydi"
-      - "Keshdan nusxa ko'chirish (memcpy) vaqtning ko'p qismi; syscall chaqiruvi bu mashinada mikrosekundning bir qismini oladi, shuning uchun 16 ming marta tejash ham sezilarli emas"
+      - "io_uring o'zi sekinroq ishlaydi va syscall'dan tejalgan vaqtni yeb qo'yadi"
+      - "Kernel batch'ni ichida `pread64` chaqiruvlariga bo'lib, syscall'ni tejamaydi"
+      - "Vaqt disk kechikishiga ketadi, shuning uchun CPU'dagi farq sezilmay qoladi"
+      - "Vaqtning ko'pi `memcpy` ga ketadi, syscall'larni tejash esa oz foyda beradi"
     answer: 3
     explain: "Ma'lumot keshda bo'lgani uchun disk ishtirok etmaydi. 16384 o'qish uchun 9 ms atrofida, ya'ni bitta o'qishga 0.5 mikrosekund, bunda asosiy ish 4 KB nusxalash. io_uring afzalligi operatsiya bloklanganda (disk, tarmoq) va juda ko'p mayda operatsiyada paydo bo'ladi, keshdan tez o'qishda emas."
   - q: "fio, `direct=1`, 4 KB tasodifiy o'qish: `psync` (chuqurlik 1) 28 ming IOPS atrofida, `libaio` va `io_uring` (chuqurlik 32) ikkalasi 250-275 ming IOPS berdi. Bundan qanday xulosa?"
     options:
-      - "io_uring libaio'dan ancha tez, shuning uchun hamma joyda almashtirish kerak"
-      - "O'sishning asosiy sababi bir vaqtda kutayotgan so'rovlar soni (queue depth); O_DIRECT bilan libaio ham shuni beradi, io_uring ning farqi buffered I/O, socket va operatsiyalarni zanjirlashda"
-      - "psync noto'g'ri sozlangan, uni ham 250 ming IOPS qilish mumkin"
-      - "Chuqurlik IOPS'ga ta'sir qilmaydi, farq faqat engine nomida"
+      - "io_uring libaio'dan ancha tez: servislarning hammasini unga ko'chirish kerak"
+      - "Asosiy sabab queue depth: `O_DIRECT` da libaio ham shuni bera oladi"
+      - "`psync` yomon sozlangan: chuqurlik 1 da ham 250 ming IOPS olish mumkin edi"
+      - "O'sishni `direct=1` berdi: chuqurlikning IOPS'ga sezilarli ta'siri yo'q"
     answer: 1
-    explain: "Chuqurlik 1 da har so'rov oldingisi tugagach boshlanadi: IOPS ~ 1 / kechikish. Chuqurlik 32 da qurilma bir nechta so'rovni parallel bajaradi. Ikkala asinxron engine ham shuni ishlatgani uchun natijalari yaqin (takror o'lchovlarda ularning tartibi almashdi). io_uring ning afzalliklari kengroq operatsiyalar to'plami va zanjirlash, shuning uchun uchinchi variant ham, birinchisi ham noto'g'ri."
+    explain: "Chuqurlik 1 da har so'rov oldingisi tugagach boshlanadi: IOPS ~ 1 / kechikish. Chuqurlik 32 da qurilma bir nechta so'rovni parallel bajaradi. Ikkala asinxron engine ham shuni ishlatgani uchun natijalari yaqin (takror o'lchovlarda ularning tartibi almashdi). io_uring ning afzalliklari buffered I/O, socket va operatsiyalarni zanjirlashda, shuning uchun 'libaio'dan ancha tez' degan xulosa ham, `psync` ni shunchaki sozlash bilan tenglashtirish ham noto'g'ri."
   - q: "Servis `IORING_SETUP_SQPOLL` bilan halqa ochdi: SQE yozadi, tail'ni suradi va `io_uring_enter` chaqirmaydi. Yuk pasayganda ba'zi so'rovlar abadiy osilib qola boshladi. Nimani tekshirish kerak?"
     options:
-      - "CQ halqasi kichikligi: uni 2 barobar oshirish"
-      - "SQ thread'ni majburan har 1 ms da uyg'otish uchun taymer qo'yish"
-      - "SQE yozgandan keyin SQ flag'larida `IORING_SQ_NEED_WAKEUP` bor-yo'qligini tekshirish; bor bo'lsa `io_uring_enter(..., IORING_ENTER_SQ_WAKEUP)` chaqirish, chunki kernel thread idle vaqtidan keyin uxlab qolgan"
-      - "`io_uring_disabled` sysctl'ini 0 qilish"
+      - "CQ halqasi kichikligini: uni ikki baravar oshirib, so'rovlar yo'qolishini to'xtatish"
+      - "SQ thread'ni har 1 ms da signal bilan uyg'otadigan taymer bor-yo'qligini"
+      - "`IORING_SQ_NEED_WAKEUP` flagini: o'rnatilgan bo'lsa `SQ_WAKEUP` bilan `enter` chaqirish"
+      - "`kernel.io_uring_disabled` ni: 0 qilinmasa SQ thread yuk pasayganda to'xtaydi"
     answer: 2
     explain: "SQPOLL'da kernel thread (`iou-sqp-PID`) SQ'ni o'zi o'qiydi, lekin `sq_thread_idle` dan keyin ish bo'lmasa uxlaydi va `NEED_WAKEUP` bitini qo'yadi. Dars dasturida 0.4 s uxlagandan keyin flag 1 bo'ldi; strace ostida esa thread yozish paytida allaqachon uxlagan edi va dastur `SQ_WAKEUP` bilan enter chaqirdi. CQ hajmi yoki sysctl bu holatga aloqasiz."
   - q: "Administrator ishlab turgan serverda `sysctl kernel.io_uring_disabled=2` qildi. Servis allaqachon ochgan halqalar va yangi so'rovlar uchun nima bo'ladi?"
     options:
-      - "Hamma halqalar darhol yopiladi va servis `EPERM` oladi"
-      - "Mavjud halqalar ishlashda davom etadi, yangi `io_uring_setup` chaqiruvlari hamma uchun `EPERM` bilan tugaydi"
-      - "Faqat root bo'lmagan jarayonlar ta'sirlanadi"
-      - "O'zgarish faqat reboot'dan keyin kuchga kiradi"
+      - "Barcha halqalar darhol yopiladi va servisning kutayotgan so'rovlari `EPERM` oladi"
+      - "Eski halqalar ishlayveradi, yangi `io_uring_setup` esa hammaga `EPERM` beradi"
+      - "Faqat root bo'lmagan jarayonlarning eski va yangi halqalari to'xtab qoladi"
+      - "Hozircha hech narsa o'zgarmaydi: sysctl faqat reboot'dan keyin kuchga kiradi"
     answer: 1
     explain: "Kernel hujjati: 2 qiymati hamma jarayon uchun yangi halqa yaratishni taqiqlaydi, mavjudlari ishlashda davom etadi. 1 qiymatida esa `CAP_SYS_ADMIN` yoki `io_uring_group` a'zosi bo'lmagan jarayonlar uchun cheklov bor. Shuning uchun servis `io_uring_setup` xatosini ushlab, oddiy yo'lga (epoll/threadpool) qaytishi kerak."
   - q: "SQ halqasida `head` va `tail` erkin o'sadigan 32 bitli sanagichlar, slot indeksi esa `index & mask`. Nega indekslarni har safar `mask` bilan saqlamay, erkin o'stirishadi?"
     options:
-      - "Bu faqat tezlik uchun: `&` operatsiyasi ayirishdan tez"
-      - "32 bitli sanagich hech qachon to'lmaydi, shuning uchun o'ralish hisobga olinmaydi"
-      - "Kernel halqa hajmini bilmaydi, shuning uchun mask'ni user space beradi"
-      - "Masklangan indekslarda to'la halqa ham bo'sh halqa ham `head == tail` bo'lardi; erkin o'sganda `tail - head` (modul 2^32) band joyni beradi: 0 bo'sh, `entries` to'la"
+      - "Faqat tezlik uchun: har qadamda `&` qilmaslik ayirishdan ham arzonga tushadi"
+      - "32 bitli sanagich amalda to'lib ulgurmaydi, shuning uchun o'ralish hisoblanmaydi"
+      - "Kernel halqa hajmini bilmaydi, shuning uchun `mask` ni faqat user space qo'llaydi"
+      - "Masklansa to'la va bo'sh halqa farqlanmaydi; `tail - head` band joyni beradi"
     answer: 3
     explain: "Halqa hajmi 2 ning darajasi bo'lgani uchun `& (entries - 1)` slotni beradi, band joy esa `tail - head` ayirmasi (2^32 modulida o'ralganda ham to'g'ri). Shu sabab 8 elementli halqada 8 ta yozuv sig'adi va ayirma 8 bo'ladi. Mashqda aynan shu yoziladi, uchinchi test indekslar 2^32 ga yaqin bo'lgandagi o'ralishni tekshiradi."
 task:

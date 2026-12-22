@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Grafikda http_requests_total har deploy'dan keyin nolga tushadi. Nima bo'lyapti va uni qanday to'g'ri ko'rsatish kerak?"
     options:
-      - "Prometheus ma'lumotni yo'qotmoqda, retention oshirish kerak"
-      - "Bu counter reset: jarayon restart bo'lganda counter 0 dan boshlanadi. Xom qiymat emas, rate() yoki increase() ko'rsatiladi: ular reset'ni hisobga oladi"
-      - "Metrikani gauge'ga almashtirish kerak, gauge nolga tushmaydi"
-      - "Ilovada counter'ni diskka saqlab, restart'da tiklash kerak"
+      - "Prometheus ma'lumot yo'qotyapti: retention muddatini oshirib tuzatish kerak"
+      - "Bu counter reset: xom qiymat emas, `rate()` yoki `increase()` ko'rsatiladi"
+      - "Metrikani gauge'ga almashtirish kerak: gauge restart'da qiymatini yo'qotmaydi"
+      - "Ilova counter qiymatini diskka yozib, restart'da tiklamasa, grafik tuzalmaydi"
     answer: 1
     explain: "Counter jarayon xotirasida yashaydi, restart'da 0 dan boshlanadi. PromQL'ning rate va increase funksiyalari qiymat kamayganini reset deb biladi va hisobni davom ettiradi (96-dars). Gauge bu ma'noda mos emas: o'sish tezligini o'lchab bo'lmaydi. Diskka saqlash murakkab va kerak emas. Retention bu holatga aloqasi yo'q."
   - q: "Qaysi juftlik to'g'ri tanlangan? (a) navbatdagi xabarlar soni, (b) navbatdan hozirgacha qayta ishlangan jami xabarlar."
@@ -32,10 +32,10 @@ quiz:
     explain: "Navbat uzunligi ikki tomonga o'zgaradi (gauge). Jami qayta ishlangan xabarlar faqat o'sadi (counter) va uning rate'i tezlikni beradi. Boshqa variantlarda qiymat o'zgarish xarakteri turga mos kelmaydi: counter kamaymaydi, gauge esa o'sish tezligi uchun noqulay."
   - q: "Ikki pod'ning har biri summary bilan p99 chiqaradi: api-1 (1000 so'rov) 0.03 s, api-2 (100 so'rov) 2.4 s. Dashboard avg(p99) = 1.2 s ko'rsatadi. Nima noto'g'ri?"
     options:
-      - "Hech narsa, o'rtacha p99 to'g'ri"
-      - "avg o'rniga max olish kerak, shunda to'g'ri chiqadi"
-      - "Kvantillarni qo'shib yoki o'rtacha olib bo'lmaydi: umumiy p99 pod'lardagi so'rovlar soniga va taqsimotga bog'liq. Aggregatsiya kerak bo'lsa histogram ishlatiladi: bucket'lar qo'shiladi, keyin kvantil olinadi"
-      - "Summary o'rniga gauge ishlatish kerak"
+      - "Hech narsa: har pod'ning p99'i aniq bo'lgani uchun ularning o'rtachasi ham aniq"
+      - "`avg` o'rniga `max` olish kerak: eng katta p99 aynan umumiy p99'ga teng bo'ladi"
+      - "Kvantillarni o'rtacha olib bo'lmaydi: histogram bucket'larini qo'shish kerak"
+      - "Summary o'rniga gauge bilan p99 chiqarilsa, o'rtachasi to'g'ri natija beradi"
     answer: 2
     explain: "Kvantil chiziqli operator emas. Labda o'rtacha 1.2 s, haqiqiy p99 esa 2.3 s atrofida chiqdi. max ham umumiy p99'ni bermaydi (u eng yomon pod'ning p99'i). Histogram bucket'lari qo'shiladi (sum by (le)), shundan keyin histogram_quantile bilan umumiy kvantil olinadi."
   - q: "Quyidagi qatorlar berilgan: le=\"0.1\" - 50, le=\"0.25\" - 80, le=\"+Inf\" - 100. Qancha so'rovning davomiyligi 0.1 s dan katta va 0.25 s gacha (0.25 ni o'z ichiga oladi)?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Bucket'lar kumulyativ: le=\"0.25\" qatori 0.25 gacha bo'lgan hamma so'rovlarni (0.1 gacha bo'lganlarni ham) sanaydi. Oraliq = 80 - 50 = 30. 80 - bu 0.25 gacha jami; 20 - 0.25 dan sekinlari (100 - 80); 50 - 0.1 gacha bo'lganlar."
   - q: "http_request_duration_seconds_count = 2000, le=\"1\" bucket = 1920. Bu nimani anglatadi?"
     options:
-      - "1920 ta so'rov 1 soniyadan sekin"
-      - "So'rovlarning 96% i 1 soniyada yoki tezroq tugagan, 80 tasi (4%) 1 soniyadan sekin"
-      - "O'rtacha javob vaqti 0.96 soniya"
-      - "Bucket noto'g'ri, chunki u count'ga teng bo'lishi kerak"
+      - "1920 ta so'rov 1 soniyadan sekin tugagan, qolgan 80 tasi tezroq"
+      - "So'rovlarning 96% i 1 soniya ichida tugagan, 4% i sekinroq"
+      - "O'rtacha javob vaqti 0.96 soniya, chunki 1920 ni 2000 ga bo'lamiz"
+      - "Bucket noto'g'ri yozilgan: uning qiymati `_count`ga teng bo'lishi shart"
     answer: 1
     explain: "le='1' bucket 1 soniyaga teng yoki undan kam bo'lgan so'rovlar sonini beradi: 1920 / 2000 = 96%. Qolgan 80 tasi 1 soniyadan sekin. Count'ga faqat le='+Inf' bucket teng bo'lishi kerak. O'rtacha vaqt _sum / _count dan olinadi, bucket'lardan emas."
   - q: "Jamoa metrika yaratdi: request_latency_ms (histogram) va alohida requests_get_orders_200, requests_get_orders_500 counter'lari. Prometheus nomlash tavsiyalariga ko'ra nima o'zgarishi kerak?"
     options:
-      - "request_duration_seconds (base unit: soniya), va bitta http_requests_total{method, route, status_code} counter'i label'lar bilan"
-      - "Hamma nomlarni katta harfga o'tkazish"
-      - "Hech narsa, nomlash faqat didga bog'liq"
-      - "Label'lar o'rniga har kombinatsiya uchun alohida metrika nomi saqlash kerak"
+      - "`request_duration_seconds` va label'li bitta `http_requests_total` counter'i"
+      - "Nomlarni katta harfga o'tkazib, millisekund va alohida counter'larni saqlash"
+      - "Hech narsa: metrika nomlash didga bog'liq va query'larga ta'sir qilmaydi"
+      - "Label'larni olib tashlab, har route va status uchun alohida nom berish"
     answer: 0
     explain: "Prometheus base unit'larni (soniya, bayt) afzal ko'radi: ms/s aralashmasi hisobda xato keltiradi. O'lchamlarni (method, route, status) metrika nomiga emas, label'ga yozish kerak: shunda PromQL sum by (route) bilan kesim oladi. Nomlash tavsiyalari didga emas, query va dashboard qulayligiga xizmat qiladi."
 task:

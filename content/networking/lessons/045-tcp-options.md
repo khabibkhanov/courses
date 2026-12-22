@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "SYN segmentidagi option baytlarida `03 03 0a` ketma-ketligi bor. Bu nima?"
     options:
-      - "MSS 778"
-      - "SACK bloki: chap chegara 3"
-      - "Window scale option (kind 3, uzunlik 3), shift 10: haqiqiy oyna `win` ning 1024 baravari"
-      - "NOP, NOP va End of Option List"
+      - "MSS option: `03 03` turi va uzunligi, `0a` esa 778 baytlik segment hajmi"
+      - "SACK bloki: qabul qilingan baytlarning chap chegarasi 3 dan boshlanadi"
+      - "Window scale option, shift 10: `win` 1024 ga ko'paytiriladi"
+      - "Ikkita NOP va End of Option List: option joyini 4 baytga tekislaydi"
     answer: 2
     explain: "`kind 3` window scale, `length 3` (kind, length va bitta shift bayti), `0a` = shift 10, ya'ni oyna `win << 10` = `win * 1024`. MSS `kind 2` va uzunlik 4 bilan keladi. SACK `kind 5` va uzunlik `2 + 8n`. NOP `01`, EOL `00` kabi bitta baytlar."
   - q: "1 Gbit/s link, RTT 80 ms, server `rcvbuf` katta, lekin bitta ulanish 6.5 Mbit/s dan oshmaydi. `ss -ti` da `wscale:0,0`. Nima bo'lgan?"
     options:
-      - "Link band, router navbati to'lgan"
-      - "Window scale option SYN yoki SYN-ACK'da yo'lda yo'qolgan (yoki o'chirilgan): oyna 65535 bayt, 65535 * 8 / 0.08 = 6.5 Mbit/s"
-      - "Timestamps o'chiq, shuning uchun RTT noto'g'ri o'lchanyapti"
-      - "MSS juda katta, segmentlar fragmentatsiya qilinyapti"
+      - "Link boshqa trafik bilan band, router navbati to'lib ketyapti"
+      - "Window scaling ishlamagan: oyna 65535 baytdan oshmayapti"
+      - "Timestamps o'chiq: RTT noto'g'ri o'lchanib, tezlik cheklanyapti"
+      - "MSS haddan tashqari katta: segmentlar yo'lda fragmentatsiyalanyapti"
     answer: 1
     explain: "Ikkala SYN'da ham option bo'lmasa scaling o'chiq. Oyna 16 bit bilan 65535 ga cheklanadi va throughput `window / RTT` ga teng: 6.5 Mbit/s. Navbat yoki fragmentatsiya paydo bo'lganda yo'qolish va retransmission ko'rinardi, yo'qligi cheklov oynada ekanini bildiradi."
   - q: "Server `ack 14481` yubordi va option'larda `sack 28961:43441` bor. Yuboruvchi nimani qayta yuborishi kerak?"
     options:
-      - "Faqat 14481-28960 baytlarni: ular yetmagan, 28961-43440 esa qabul qilingan"
-      - "Hamma baytni 14481 dan boshlab, go-back-N kabi"
-      - "Faqat 28961-43440 baytlarni"
-      - "Hech narsani: SACK hammasini tasdiqlaydi"
+      - "Faqat 14481-28960 baytlarni, qolgan blok yetib borgan"
+      - "14481 dan boshlab hamma baytni, go-back-N usulidagi kabi"
+      - "Faqat SACK blokida ko'rsatilgan 28961-43440 baytlarni"
+      - "Hech narsani: SACK bloki 43440 gacha hammasini tasdiqlaydi"
     answer: 0
     explain: "Cumulative ACK 14481 gacha hamma baytni oldim, deydi. SACK bloki o'ng chegarasi blokdan keyingi birinchi bayt: 28961 dan 43440 gacha bayt tartibsiz qabul qilingan. Teshik 14481-28960. Go-back-N keraksiz bayt yuboradi; blokni qayta yuborish ortiqcha; SACK cumulative ACK o'rnini bosmaydi."
   - q: "ACK segmentida timestamps option bor. Bitta ACK'da eng ko'pi bilan nechta SACK bloki sig'adi va nega?"
     options:
-      - "4 ta: option joyi 40 bayt, har blok 8 bayt, 2 baytlik sarlavha bilan"
-      - "1 ta: timestamps bilan SACK birga ishlamaydi"
-      - "8 ta: ularning har biri 4 bayt"
-      - "3 ta: timestamps (NOP NOP bilan 12 bayt) joy oladi, qolgan 28 baytga 2 + 3 * 8 = 26 bayt sig'adi"
+      - "4 ta: 40 baytlik option joyiga timestamps bilan ham to'rt blok sig'adi"
+      - "1 ta: timestamps yoqilganda SACK uchun bir blokdan ortiq joy qolmaydi"
+      - "8 ta: har blok 4 bayt, shuning uchun qolgan joyga sakkiztasi sig'adi"
+      - "3 ta: timestamps 12 bayt oladi, qolgan 28 bayt joyga ko'pi bilan uch blok sig'adi"
     answer: 3
     explain: "Option joyi 40 bayt. Timestamps odatda `NOP NOP kind=8 len=10 ...` ko'rinishida 12 bayt oladi, qoladi 28 bayt. SACK option `2 + 8n`: n = 3 uchun 26 bayt (NOP NOP bilan 28). Timestamps'siz 4 blok sig'adi (34 bayt). Har blok 8 bayt (ikki 32 bitli son), 4 bayt emas."
   - q: "Korxona VPN'idan kichik API javoblari (2 KB) kelyapti, lekin 50 KB dan katta javoblar osilib qoladi. `tcpdump` da to'liq o'lchamdagi segmentlar yuborilmoqda, ularga ACK yo'q, ICMP 'fragmentation needed' yo'q. Eng ehtimoliy davo?"
     options:
-      - "Qabul buferini oshirish"
-      - "`tcp_timestamps` ni o'chirish"
-      - "VPN kirish nuqtasida SYN'dagi MSS'ni tunnel MTU'siga mos pasaytirish (MSS clamping), chunki PMTUD ICMP bloklanganligi uchun ishlamayapti"
-      - "`tcp_sack` ni yoqish"
+      - "Qabul buferini oshirish: katta javob hozirgi buferga sig'mayapti"
+      - "`tcp_timestamps` ni o'chirish: option'lar segmentni MTU'dan oshiryapti"
+      - "VPN kirishida MSS clamping: SYN'dagi MSS'ni tunnelga moslash"
+      - "`tcp_sack` ni yoqish: yo'qolgan katta segmentlar tanlab yuboriladi"
     answer: 2
     explain: "Kichik javob bitta kichik segmentga sig'adi, katta javob to'liq MSS'li segmentlardan iborat bo'lib, tunnelga sig'maydi va jim tashlanadi (PMTUD black hole, 20-dars). MSS clamping segmentlarni baribir kichik qiladi. Bufer, timestamps va SACK to'liq o'lchamli segmentlarning tunnelda yo'qolishini tuzatmaydi."
   - q: "Mijoz SYN'da `wscale 10` yubordi, server SYN-ACK'da window scale option yubormadi. Mijoz keyin `win 100` e'lon qiladi. Haqiqiy oyna?"
     options:
-      - "100 * 1024 = 102400 bayt, chunki mijoz o'z shift'ini yuborgan"
-      - "100 bayt: server option yubormagani uchun scaling ikkala yo'nalishda o'chiq"
-      - "65535 bayt"
-      - "Ulanish o'rnatilmaydi"
+      - "102400 bayt: mijoz SYN'da o'zi yuborgan shift 10 baribir qo'llanadi"
+      - "100 bayt: server option yubormagani uchun scaling ikkala tomonda o'chiq"
+      - "65535 bayt: scaling bo'lmasa, oyna har doim maksimal qiymatda bo'ladi"
+      - "Oyna yo'q: option mos kelmagani uchun ulanish umuman o'rnatilmaydi"
     answer: 1
     explain: "RFC 7323: window scale faqat ikkala SYN'da ham bo'lsa yoqiladi. Server yubormagan, demak shift 0 va `win` xom qiymat. Ulanish baribir o'rnatiladi, faqat scale'siz. 100 * 1024 noto'g'ri, chunki bir tomonlama scaling yo'q."
 task:

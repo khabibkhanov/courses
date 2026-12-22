@@ -28,18 +28,18 @@ quiz:
     explain: "`len()` UTF-8 baytlari sonini qaytaradi: kirill harflari 2 baytdan, jami 14. `chars().count()` Unicode skalar qiymatlar (char) sonini sanaydi: 7. ASCII matnda ikkalasi teng bo'ladi, shuning uchun xato ko'pincha faqat kirill yoki boshqa alifbolarda chiqadi."
   - q: "`let s = String::from(\"Toshkent\"); let c = s[0];` qanday natija beradi?"
     options:
-      - "'T' belgisi (`char`)"
-      - "Run-time panic"
-      - "84 (T harfining bayt qiymati)"
-      - "E0277: `str` ni butun son bilan indekslab bo'lmaydi; diapazon (`&s[0..1]`), `.chars().nth(0)` yoki `.bytes()` kerak"
+      - "`c` 'T' belgisi (`char`) bo'ladi: indeks belgilarni sanab boradi"
+      - "Run-time panic: 0-indeks char chegarasiga to'g'ri kelmaydi"
+      - "`c` 84 (`u8`) bo'ladi: indeks matnning birinchi baytini qaytaradi"
+      - "E0277: `str` qiymatini butun son bilan indekslashning iloji yo'q"
     answer: 3
     explain: "UTF-8 o'zgaruvchan uzunlikli kodlash: i-bayt i-belgi emas, va i-belgini topish O(n). Shu sababli Rust integer indeksni taqiqlaydi va compile vaqtida E0277 beradi. Diapazon bilan slice (`&s[0..1]`) bayt chegarasi bo'yicha ishlaydi va noto'g'ri chegarada run-time'da panic qiladi."
   - q: "`let shahar = String::from(\"Тошкент\"); let q = &shahar[0..3];` nima bo'ladi?"
     options:
-      - "Dastur kompilyatsiya bo'ladi, lekin ishlaganda panic: 3-bayt `о` harfining o'rtasida, char chegarasi emas"
-      - "Kompilyatsiya xatosi: kirill matnni slice qilib bo'lmaydi"
-      - "\"Тош\" qaytadi"
-      - "\"Т\" va yarim `о` qaytadi"
+      - "Run-time panic: 3-bayt `о` o'rtasida, char chegarasi emas"
+      - "Kompilyatsiya xatosi: kirill matnni diapazon bilan slice qilib bo'lmaydi"
+      - "`q` \"Тош\" bo'ladi: diapazon baytlarni emas, belgilarni sanaydi"
+      - "`q` \"Т\" va `о` ning birinchi baytidan iborat buzuq matn bo'ladi"
     answer: 0
     explain: "`Т` 2 bayt (0..2), `о` 2..4. 0..3 `о` ni o'rtasidan kesadi. str har doim to'g'ri UTF-8 bo'lishi kerak, shuning uchun slice chegarasi char chegarasi emas bo'lsa, panic bo'ladi (`end byte index 3 is not a char boundary`). Xavfsiz variant: `get(0..3)` `None` qaytaradi."
   - q: |
@@ -52,26 +52,26 @@ quiz:
       println!("{soz}");
       ```
     options:
-      - "`clear` mavjud emas"
-      - "`soz` String emas, uni chop etib bo'lmaydi"
-      - "`soz` `yozuv` ichiga qaraydi (shared borrow); `clear()` mutable borrow talab qiladi va `soz` hali ishlatilmoqda: E0502"
-      - "`birinchi_soz` egalikni olgan"
+      - "`clear()` metodi `String`da yo'q, matnni tozalash uchun `truncate` kerak"
+      - "`soz` tipi `&str`, uni println! bilan chop etib bo'lmaydi: `String` kerak"
+      - "`soz` `yozuv`dan qarz olgan, `clear()` esa mutable borrow talab qiladi: E0502"
+      - "`birinchi_soz` `yozuv`ning egaligini olgan, `clear()` da u yaroqsiz: E0382"
     answer: 2
     explain: "`&str` slice `yozuv` buferining bir qismiga ishora qiladi. `clear()` uzunlikni nolga tushiradi: slice yaroqsiz ma'lumotga qarab qolardi. Rust buni E0502 bilan to'xtatadi: slice yashaguncha manba o'zgarmaydi. Bu 12-dars qoidasining matn bilan ko'rinishi."
   - q: "`let a = String::from(\"depo\"); let b = String::from(\"-7\"); let c = a + &b; println!(\"{a}\");` nima beradi?"
     options:
-      - "\"depo\" chop etiladi, `c` esa \"depo-7\""
-      - "E0382: `+` operatori chap operandni qiymat bilan oladi (`a` ko'chiriladi), shuning uchun `a` yaroqsiz"
-      - "E0308: `&b` String emas"
-      - "Run-time panic"
+      - "\"depo\" chop etiladi: `+` chap matnni nusxalab, `c`ga \"depo-7\" yozadi"
+      - "E0382: `+` chap operand `a`ni ko'chiradi, shu sabab u endi yaroqsiz"
+      - "E0308: `&b` tipi `&String`, `+` esa o'ngda `String` qiymatni kutadi"
+      - "Run-time panic: `a` buferida `b`ni qo'shishga capacity yetmaydi"
     answer: 1
     explain: "`String + &str` aslida `add(self, other: &str) -> String`: chap String egaligi olinadi va bufer qayta ishlatilib `c` bo'ladi. Shu sababli `a` ko'chirilgan. Matnni ko'p qismdan yig'ishda `format!(\"{a}{b}\")` (hech narsani ko'chirmaydi) yoki `push_str` qulay."
   - q: "Servisda `fn tozala(nom: ???)` parametri faqat o'qiydi. Qaysi parametr tipi chaqiruvchilar uchun eng moslashuvchan?"
     options:
-      - "`String`: har doim egalik beriladi"
-      - "`&String`"
-      - "`&str`: `&String` (deref coercion orqali) ham, literal ham, slice ham uzatiladi"
-      - "`&mut String`"
+      - "`String`: egalik beriladi, chaqiruvchi istalgan matnni uzata oladi"
+      - "`&String`: chaqiruvchi literal va slice'larni ham uzata oladi"
+      - "`&str`: literal, slice va `&String` ham uzatiladi"
+      - "`&mut String`: chaqiruvchi har qanday matnni nusxasiz uzata oladi"
     answer: 2
     explain: "`&str` eng umumiy o'qish tipi: literal (`\"x\"`), `&String` (avtomatik `&str`ga aylanadi) va boshqa slice'lar uzatiladi. `&String` faqat String uchun ishlaydi, literal uchun `String::from` kerak bo'ladi. `String` parametri keraksiz egalik talab qiladi. Clippy `&String` parametrini `ptr_arg` ogohlantirishi bilan belgilaydi."
 task:

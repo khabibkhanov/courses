@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi kod nima chiqaradi? `err := fmt.Errorf(\"collect: %w\", ErrNoSignal); fmt.Println(err == ErrNoSignal, errors.Is(err, ErrNoSignal))`"
     options:
-      - "true true, chunki %w asl qiymatni o'zgartirmaydi"
-      - "false true: == o'rovchi qiymatni solishtiradi, Is esa zanjir bo'ylab qidiradi"
-      - "false false, chunki sentinel error faqat paket ichida taqqoslanadi"
-      - "true false, chunki Is faqat custom tipli xatolar uchun ishlaydi"
+      - "true true, chunki %w asl qiymatni o'zgartirmay, faqat matnga prefiks qo'shadi"
+      - "false true: == o'rovchi qiymatni ko'radi, Is zanjirni aylanadi"
+      - "false false, chunki sentinel error faqat o'z paketi ichida taqqoslanadi"
+      - "true false, chunki Is faqat custom tipli xatolar uchun"
     answer: 1
     explain: "fmt.Errorf %w bilan yangi *fmt.wrapError qiymatini yaratadi, shuning uchun == uni ErrNoSignal bilan teng deb topmaydi. errors.Is esa Unwrap orqali ichkariga tushib, ErrNoSignal'ga yetib boradi. Qolgan variantlarda %w qiymatni o'zgartirmaydi degan yoki Is'ni custom tiplar bilan cheklagan noto'g'ri taxmin bor."
   - q: "Ikkita xatoni `errors.Join(a, b)` bilan birlashtirdingiz va natijani `errors.Unwrap` ga berdingiz. Nima qaytadi?"
     options:
-      - "a, ya'ni birinchi xato"
-      - "b, ya'ni oxirgi xato"
-      - "Ikkala xatoning matni birlashgan yangi error"
-      - "nil, chunki Join natijasi Unwrap() []error metodini beradi, Unwrap() error ni emas"
+      - "a: `Unwrap` ro'yxatdagi birinchi xatoni qaytaradi"
+      - "b: `Unwrap` oxirgi qo'shilgan xatoni qaytaradi"
+      - "Ikkala xatoning matni birlashtirilgan, zanjirsiz yangi bitta error qiymati"
+      - "nil: Join natijasida `Unwrap() []error` bor, `Unwrap() error` emas"
     answer: 3
     explain: "Hujjat aniq aytadi: errors.Unwrap faqat `Unwrap() error` shakldagi metodni chaqiradi va Join qaytargan xatoni ochmaydi. Join natijasini errors.Is va errors.As bilan tekshiring, ular daraxtni to'liq aylanadi."
   - q: "Servis `fmt.Errorf(\"db: %v\", sql.ErrNoRows)` qaytaradi. Chaqiruvchi `errors.Is(err, sql.ErrNoRows)` deb tekshiradi. Natija va sabab?"
     options:
-      - "false: %v faqat matnni yozadi, Unwrap metodi yaratilmaydi, shuning uchun asl xato yashirinadi"
-      - "true, chunki Is xato matnini ham solishtiradi"
-      - "Kompilyatsiya xatosi: %v xato operandi bilan ishlatilmaydi"
-      - "true, chunki sql.ErrNoRows global o'zgaruvchi va hamma joyda bir xil"
+      - "false: `%v` faqat matn yozadi, `Unwrap` metodi yaratilmaydi"
+      - "true, chunki Is zanjir topilmasa, xato matnlarini ham solishtirib chiqadi"
+      - "Kompilyatsiya xatosi: `%v` ga xato qiymati berilmaydi"
+      - "true, chunki sentinel global va hamma joyda bir xil"
     answer: 0
     explain: "%w va %v matnni bir xil yozadi, lekin faqat %w Unwrap metodini beradi. Blog buni ongli vosita sifatida tavsiflaydi: asl xatoni API'ning bir qismiga aylantirmaslik uchun %v bilan qayta o'rash mumkin. Is matnni solishtirmaydi."
   - q: "Quyidagi kod ishga tushganda nima bo'ladi? `var se SensorError; errors.As(err, &se)`, bunda err zanjirida `*SensorError` turgan."
     options:
-      - "true qaytaradi va se to'ldiriladi, chunki maydonlar mos"
-      - "false qaytaradi, chunki tip mos kelmaydi"
-      - "Run-time panic: target error'ni amalga oshiruvchi tipga ko'rsatkich bo'lishi shart, SensorError qiymat tipi error emas, *SensorError esa error"
-      - "Kompilyatsiya xatosi, chunki As'ning ikkinchi argumenti any"
+      - "`true` qaytadi va `se` to'ldiriladi: maydonlar mos keladi"
+      - "`false` qaytadi: zanjirda qiymat tipi topilmaydi, xolos"
+      - "Run-time panic: `SensorError` qiymat tipi `error` emas"
+      - "Kompilyatsiya xatosi: `&se` ni `any` ga berib bo'lmaydi"
     answer: 2
-    explain: "Metod `*SensorError` uchun e'lon qilingan, shuning uchun error interface'ini *SensorError amalga oshiradi, SensorError qiymati emas. &se esa *SensorError emas, `**SensorError` tipidagi qiymatga ko'rsatkich. Natijada As panic qiladi (go vet buni oldindan ham ushlaydi). To'g'ri yozuv: `var se *SensorError; errors.As(err, &se)`."
+    explain: "Metod `*SensorError` uchun e'lon qilingan, shuning uchun error interface'ini `*SensorError` amalga oshiradi, `SensorError` qiymati emas. Bu yerda `&se` ning tipi `*SensorError`, u ko'rsatayotgan `SensorError` tipi esa `error` emas. Natijada As panic qiladi (go vet buni oldindan ham ushlaydi). To'g'ri yozuv: `var se *SensorError; errors.As(err, &se)`."
   - q: "Go 1.26 da qo'shilgan `errors.AsType[E error](err error) (E, bool)` haqida qaysi gap to'g'ri?"
     options:
-      - "U faqat Go 1.13 dan oldingi kodni ko'chirish uchun kerak, yangi kodda As afzal"
-      - "Natijani qiymat sifatida qaytaradi, shuning uchun alohida target o'zgaruvchi va & kerak emas; release notes uni type-safe va tezroq deb ataydi"
-      - "U As'ni almashtiradi, eski As chaqiruvlari yangi toolchain'da kompilyatsiya bo'lmaydi"
-      - "U errors.Is ning generic varianti, sentinel qiymatlarni solishtiradi"
+      - "U Go 1.13 dan oldingi kodni ko'chirish uchun, yangi kodda esa `As` afzal ko'riladi"
+      - "Natijani qiymat qilib qaytaradi, target o'zgaruvchi va `&` kerak emas"
+      - "U `As` o'rnini bosadi: eski `As` chaqiruvlari yangi toolchain'da kompilyatsiya bo'lmaydi"
+      - "U `errors.Is` ning generic varianti, sentinel qiymatni solishtiradi"
     answer: 1
     explain: "Release notes AsType'ni As'ning generic versiyasi, type-safe va tezroq deb tasvirlaydi. Go 1 compatibility sababli As o'z joyida qoladi. AsType tip bo'yicha qidiradi, sentinel qiymat bo'yicha emas: sentinel uchun Is ishlatiladi."
   - q: "Paket `LookupUser` ichida database/sql ishlatadi va `fmt.Errorf(\"accessing DB: %w\", err)` qaytaradi. Keyinchalik jamoa pgx'ga o'tmoqchi. Nima xavf tug'iladi?"
     options:
-      - "Hech narsa: wrapping ichki xatoni API'dan yashiradi"
-      - "Xato matni o'zgarib ketadi, lekin errors.Is baribir ishlayveradi"
-      - "%w faqat bitta darajagacha ishlaydi, shuning uchun zanjir uziladi"
-      - "Chaqiruvchilar errors.Is(err, sql.ErrNoRows) ga tayanib qolgan bo'lishi mumkin; wrapping bu xatoni API'ning bir qismiga aylantirgan, endi ham uni qaytarish majburiyati bor"
+      - "Hech narsa: wrapping ichki xatoni API'dan butunlay yashiradi"
+      - "pgx xatolarini `%w` bilan o'rab bo'lmaydi, kompilyatsiya xatosi"
+      - "%w faqat bitta darajani ochadi, shuning uchun zanjir uziladi"
+      - "`sql.ErrNoRows` endi API qismi, uni qaytarish shart"
     answer: 3
     explain: "Go blogidagi aynan shu misol: %w ichki xatoni chaqiruvchilarga ochadi va u API shartnomasiga kiradi. Implementatsiya tafsiloti bo'lsa, %v bilan yoki o'z xatoingizga tarjima qilib qaytaring (32-dars)."
 task:

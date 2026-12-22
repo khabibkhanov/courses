@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Tangalar [1, 3, 4], summa 6. Eng katta tangadan boshlovchi greedy nechta tanga topadi va to'g'ri javob nechta?"
     options:
-      - "2 va 2: ikkalasi bir xil"
-      - "3 (4 + 1 + 1) va 3: greedy to'g'ri"
-      - "3 (4 + 1 + 1), to'g'ri javob 2 (3 + 3): greedy mahalliy eng katta tangani olib, undan keyin yomon qoldiq qoldiradi"
-      - "2 (3 + 3), to'g'ri javob 3"
+      - "2 va 2: greedy ham 3 + 3 ni topadi"
+      - "3 va 3: greedy 4 + 1 + 1 eng yaxshisi"
+      - "3 (4 + 1 + 1), to'g'risi 2 (3 + 3)"
+      - "2 (3 + 3), to'g'risi 3 (4 + 1 + 1)"
     answer: 2
     explain: "Greedy 4 ni oladi, qoldiq 2 ni 1 + 1 bilan yopadi: 3 tanga. 3 + 3 esa 2 tanga. Jadvaldan: dp[6] = min(dp[5] + 1, dp[3] + 1, dp[2] + 1) = min(3, 2, 3) = 2. Tajribada 0..100 oralig'ida bu tizimda greedy 24 summada xato qildi, [1, 5, 10, 25] tizimida esa birortasida."
   - q: "Tangalar [1, 2, 5], summa 5. 'Ichki sikl tangalar bo'yicha, tashqi sikl summa bo'yicha' (ways[a] += ways[a - coin]) qanday son beradi?"
     options:
-      - "9: tartibi hisobga olingan ketma-ketliklar soni"
-      - "4: tangalar kombinatsiyalari soni"
-      - "5: tangalar soni"
-      - "1: faqat bitta usul"
+      - "9: tartib hisobga olingan ketma-ketliklar soni"
+      - "4: tangalarning turli kombinatsiyalari soni"
+      - "5: hosil bo'lgan yechimlardagi eng ko'p tanga"
+      - "1: bitta 5 lik tanga bilan yagona usul"
     answer: 0
     explain: "Summa tashqarida bo'lsa, har bir a uchun oxirgi tanga har xil bo'lishi mumkin va {1, 2, 2}, {2, 1, 2}, {2, 2, 1} turli usul sifatida sanaladi: 1 1 2 3 5 9. Kombinatsiyalarda (4 ta: 5; 2+2+1; 2+1+1+1; 1x5) tashqi sikl tangalar bo'yicha, ichki sikl summa bo'yicha bo'lishi shart."
   - q: "Unbounded knapsack 1D massivida sig'im sikli qanday yuritiladi va 0/1 dan farqi nimada?"
     options:
-      - "O'ngdan chapga, 0/1 bilan bir xil"
-      - "Tartibsiz, hamma yo'nalish ishlaydi"
-      - "O'ngdan chapga, lekin dp qiymatlari boshqacha boshlanadi"
-      - "Chapdan o'ngga: dp[w - weight] allaqachon shu buyum bilan yangilangan va buyum yana ishlatilishi mumkin"
+      - "O'ngdan chapga: 0/1 bilan aynan bir xil, farq faqat javobda"
+      - "Istalgan tartibda: unbounded'da ikkala yo'nalish ham to'g'ri"
+      - "O'ngdan chapga: farqi dp massivining boshlang'ich qiymatida"
+      - "Chapdan o'ngga: shu buyumni qayta olish mumkin bo'ladi"
     answer: 3
     explain: "0/1 da dp[w - weight] eski qatorda qolishi kerak, shuning uchun o'ngdan chapga. Unbounded'da esa aynan yangilangan qiymat kerak: shu buyumni yana olish mumkin. Chapdan o'ngga yurish buni beradi. Ikki masala orasidagi farq faqat shu sikl yo'nalishi."
   - q: "n ta tanga turi va summa S bo'lsa, eng kam tanga DP ning vaqti nima va qachon yaramaydi?"
     options:
-      - "O(S) va hech qachon yaramaydi"
-      - "O(n * S), S = 10^9 bo'lganda massiv va vaqt sig'maydi (psevdopolinomial)"
-      - "O(n log S), chunki har bir tangani binary search bilan topamiz"
-      - "O(2^n), chunki har bir tanga to'plamini ko'rib chiqamiz"
+      - "O(S), tanga turlari hisobga kirmaydi; hech qachon yaramaydi"
+      - "O(n * S); S = 10^9 bo'lsa massiv va vaqt sig'maydi"
+      - "O(n log S): har bir tanga soni binary search bilan topiladi"
+      - "O(2^n): tangalarning hamma to'plamlari ko'rib chiqiladi"
     answer: 1
     explain: "S + 1 holat, har birida n ta tanga bilan o'tish: O(n * S). S ning qiymatiga chiziqli, bitlariga eksponensial (69-dars). S = 10^9 da massivning o'zi sig'maydi. O(2^n) brute force qism to'plam sanash bo'lardi, bu DP emas."
   - q: "Tangalar [2], summa 3. Nega dp massivini 0 bilan emas, Infinity bilan boshlaymiz (dp[0] dan tashqari)?"
     options:
-      - "Infinity tezroq ishlaydi"
-      - "JavaScript massivlari faqat Infinity bilan to'ldiriladi"
-      - "Hali yetib bo'lmagan summalar 'ko'p tanga' emas, 'yo'q' bo'lishi kerak: 0 min'da g'olib chiqib, noto'g'ri natija chiqarardi"
-      - "dp[0] ni belgilash uchun"
+      - "Infinity bilan taqqoslash 0 ga qaraganda tezroq ishlaydi"
+      - "JavaScript'da son massivini 0 bilan to'ldirib bo'lmaydi"
+      - "Aks holda 0 min'da g'olib chiqib, yo'q summani 'bor' qiladi"
+      - "dp[0] ni alohida belgilab, asos holatni ajratib ko'rsatish uchun"
     answer: 2
     explain: "dp[3] da hech bir tanga mos kelmaydi (3 - 2 = 1 ga yetib bo'lmaydi). Boshlang'ich qiymat 0 bo'lsa, yetib bo'lmaydigan dp[1] 0 bo'lib qoladi va dp[3] noto'g'ri tanga soni (0 yoki dp[1] + 1 = 1) bo'lib chiqadi. Infinity bilan dp[3] Infinity bo'lib qoladi va biz -1 qaytaramiz. Tezlik yoki massiv xususiyati bunga aloqador emas."
   - q: "[1, 5, 10, 25] tizimida 0..100 oralig'ida greedy DP bilan mos keldi. Bu isbotmi?"
     options:
-      - "Ha, 101 ta tekshiruv yetarli, har qanday summa uchun to'g'ri"
-      - "Yo'q, bu faqat tekshirilgan oraliq uchun dalil: [1, 3, 4] da ham kichik summalar (1 dan 5 gacha) greedy bilan mos keladi va xato 6 da chiqadi"
-      - "Ha, chunki tangalar soni kichik"
-      - "Yo'q, chunki greedy hech qachon ishlamaydi"
+      - "Ha: 101 ta tekshiruv har qanday kattaroq summa uchun ham yetadi"
+      - "Yo'q: bu tekshirilgan oraliqqa dalil, umumiy isbot emas"
+      - "Ha: tanga turlari oz bo'lsa, kichik oraliq umumiy isbot bo'ladi"
+      - "Yo'q: greedy hech bir tanga tizimida to'g'ri javob bera olmaydi"
     answer: 1
     explain: "[1, 3, 4] da 1..5 summalarida greedy to'g'ri (1, 2, 1, 1, 2 tanga), birinchi xato summa 6 da chiqadi. Tekshirilgan oraliqdan tashqarida buzilish bo'lishi mumkin. Tizim uchun greedy to'g'riligi alohida isbot yoki kengroq tekshiruv talab qiladi; DP esa har qanday tizim uchun to'g'ri."
 task:

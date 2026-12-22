@@ -16,10 +16,10 @@
     {
       "q": "x = 15 bo'lganda `if (0 < x < 10)` sharti qanday baholanadi?",
       "options": [
-        "Yolg'on, chunki 15 oraliqdan tashqarida",
-        "Rost, chunki (0 < 15) natijasi 1 va 1 < 10",
-        "Kompilyatsiya xatosi",
-        "Undefined behavior"
+        "Yolg'on, chunki 15 qiymati 0 va 10 oralig'idan tashqarida",
+        "Rost, chunki (0 < 15) natijasi 1 ga teng, 1 < 10 ham rost",
+        "Kompilyatsiya xatosi, chunki C da < operatorlari zanjirlanmaydi",
+        "Undefined behavior, chunki solishtirish tartibi belgilanmagan"
       ],
       "answer": 1,
       "why": "Ifoda (0 < x) < 10 deb o'qiladi. Chap qism 0 yoki 1, u har doim 10 dan kichik, demak shart doim rost. To'g'risi: x > 0 && x < 10."

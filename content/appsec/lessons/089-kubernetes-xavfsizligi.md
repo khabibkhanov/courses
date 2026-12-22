@@ -34,44 +34,44 @@ quiz:
     explain: "warn rejimi buzilishda foydalanuvchiga ogohlantirish ko'rsatadi, lekin pod'ga ruxsat beradi. Rad etish faqat enforce rejimida; audit esa audit log annotatsiyasi uchun."
   - q: "Deployment yaratildi, namespace'da enforce: restricted. Deployment shabloni restricted'ga mos kelmaydi. Nima rad etiladi?"
     options:
-      - "Deployment'ning o'zi yaratilishda rad etiladi"
-      - "Deployment yaratiladi, lekin controller yaratadigan pod'lar enforce tufayli rad etiladi; audit va warn esa workload resource'larga ham qo'llanadi"
-      - "Hech narsa: enforce Deployment bilan ishlamaydi"
-      - "Faqat service account o'chadi"
+      - "Deployment'ning o'zi yaratilish paytidayoq admission tomonidan rad etiladi"
+      - "Deployment yaratiladi, lekin controller ochadigan pod'lar enforce'da rad etiladi"
+      - "Hech narsa: enforce Deployment orqali yaratilgan pod'larga qo'llanmaydi"
+      - "Pod'lar ishga tushadi, faqat audit logga ogohlantirish yozib qo'yiladi"
     answer: 1
     explain: "Hujjatga ko'ra enforce workload resource'larga emas, hosil bo'lgan pod obyektlariga qo'llanadi; audit va warn xatoni erta ko'rsatish uchun workload resource'larga ham qo'llanadi. Natijada Deployment yaratiladi-yu, pod'lar paydo bo'lmaydi."
   - q: "Restricted profil `capabilities.drop` uchun nimani talab qiladi?"
     options:
-      - "Hech narsani"
-      - "Faqat NET_RAW tashlansin"
-      - "ALL tashlansin; qaytarib faqat NET_BIND_SERVICE qo'shilishi mumkin"
-      - "Barcha capability'lar qo'shilsin"
+      - "Hech narsani: `drop` restricted profilda shunchaki ixtiyoriy tavsiya xolos"
+      - "Faqat `NET_RAW` tashlansin, qolganlari qolaveradi"
+      - "`ALL` tashlansin; faqat `NET_BIND_SERVICE` qaytarilishi mumkin"
+      - "`ALL` tashlansin; keyin istalgan capability'ni qaytarib qo'shish mumkin"
     answer: 2
     explain: "Restricted: konteynerlar barcha capability'larni tashlashi shart, qaytarib faqat NET_BIND_SERVICE ruxsat etiladi. 88-darsdagi `--cap-drop ALL` ning Kubernetes ko'rinishi."
   - q: "Jamoa tashqi tizimga kirish uchun bir servis hisobiga `list secrets` ruxsati berdi, 'faqat ro'yxat, get yo'q' deb. Nima uchun bu yetarli emas?"
     options:
-      - "list faqat nomlarni qaytaradi, shuning uchun xavfsiz"
-      - "list ruxsati Secret'larning kontentini ham olish imkonini beradi"
-      - "list faqat etcd'ga ta'sir qiladi"
-      - "list RBAC'da mavjud emas"
+      - "`list` faqat nomlarni qaytaradi, mazmun uchun `get` shart"
+      - "`list` javobida Secret'larning mazmuni ham to'liq qaytib keladi"
+      - "`list` faqat etcd'dagi shifrlangan qiymatni qaytaradi"
+      - "`list` Secret'larga qo'llanmaydi, RBAC uni inobatga olmaydi"
     answer: 1
     explain: "Kubernetes hujjati ogohlantiradi: Secret'larga list ruxsati sub'ektga ularning mazmunini olish imkonini beradi. Shuning uchun watch/list ham get kabi sezgir huquq."
   - q: "NetworkPolicy resursi yaratildi, lekin klasterda NetworkPolicy'ni qo'llaydigan network plugin yo'q. Natija?"
     options:
-      - "Pod'lar baribir izolyatsiyalanadi"
-      - "Barcha trafik bloklanadi"
-      - "API server policy'ni rad etadi"
-      - "Policy hech narsa qilmaydi: resurs yaratish yetarli emas, plugin uni enforce qilishi kerak"
+      - "Pod'lar baribir izolyatsiyalanadi: kube-proxy policy'ni o'zi qo'llaydi"
+      - "Barcha trafik bloklanadi: enforce bo'lmasa, default deny ishga tushadi"
+      - "API server resursni rad etadi: mos plugin bo'lmasa, uni yaratib bo'lmaydi"
+      - "Policy ta'sirsiz qoladi: uni network plugin amalda qo'llashi (enforce) shart"
     answer: 3
     explain: "OWASP cheat sheet: plugin enforce qilmasa, resurs ta'sirsiz. Default holatda pod'lar ingress va egress uchun izolyatsiyalanmagan, shuning uchun policy'ni har yo'nalish uchun alohida yozish va enforcement'ni tekshirish kerak."
   - q: "Ilova Kubernetes API bilan gaplashmaydi, lekin pod'ga service account token avtomatik ulangan. Nima qilish kerak?"
     options:
-      - "Hech narsa: token foydasiz"
-      - "automountServiceAccountToken: false qo'yish; kerak bo'lgan workload'lar tokenni alohida ulaydi"
-      - "Tokenni env'ga ko'chirish"
-      - "Cluster-admin berish"
+      - "Hech narsa: ilova API'ni chaqirmasa, token hujumchiga ham mutlaqo foydasiz bo'ladi"
+      - "`automountServiceAccountToken: false` qo'yib, tokenni pod'ga umuman ulamaslik"
+      - "Tokenni fayldan env o'zgaruvchisiga ko'chirib, fayl mount'ini o'chirish"
+      - "Token ulanganicha qolsin, lekin unga `cluster-admin` rolini biriktirish"
     answer: 1
-    explain: "Default holatda Kubernetes pod'ga tayinlangan ServiceAccount credential'larini beradi. Ilova API'ni ishlatmasa, ularni ulamaslik hujumchi RCE olgan holda API'ga kirishini oldini oladi."
+    explain: "Default holatda Kubernetes pod'ga tayinlangan ServiceAccount credential'larini beradi. Ilova API'ni ishlatmasa, ularni ulamaslik hujumchi RCE olgan holda API'ga kirishini oldini oladi; kerak bo'lgan workload'lar tokenni alohida ulaydi."
 task:
   title: "Restricted profil tekshiruvi"
   prompt: |

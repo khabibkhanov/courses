@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Eng katta qiymatni topuvchi sikl let best = 0; for (const x of arr) if (x > best) best = x; invariant 'best = arr[0..i-1] ning maksimumi' bo'yicha qaysi xossada yiqiladi?"
     options:
-      - "Maintenance: har iteratsiyada best noto'g'ri yangilanadi"
-      - "Termination: sikl tugamaydi"
-      - "Initialization: bo'sh prefiks maksimumi 0 emas; hamma element manfiy bo'lsa best = 0 hech qaysi element emas"
-      - "Hech qaysi: kod to'g'ri"
+      - "Maintenance: x > best bo'lganda best noto'g'ri elementga yangilanadi"
+      - "Termination: for...of sikli manfiy sonli massivda to'xtamay qoladi"
+      - "Initialization: hamma element manfiy bo'lsa best = 0 massivda yo'q"
+      - "Hech qaysi: 0 har qanday massiv maksimumi uchun xavfsiz boshlanish"
     answer: 2
     explain: "Invariant sikl boshida (i = 0) ham rost bo'lishi kerak. Bo'sh prefiksning maksimumi yo'q (u -Infinity yoki aniqlanmagan), 0 esa massivda umuman bo'lmasligi mumkin: [-5, -2, -9] da javob 0, bu elementlar orasida yo'q. Maintenance to'g'ri (x > best bo'lsa yangilash), lekin boshlang'ich qiymat noto'g'ri bo'lgani uchun invariant tugaganda ham noto'g'ri qiymatni beradi. To'g'ri variant best = arr[0] va i = 1 dan boshlash."
   - q: "Dutch national flag sikli (low, mid, high) da arr[mid] === 2 bo'lganda arr[mid] va arr[high] almashtiriladi va high kamayadi. Nega mid bu holda oshmaydi?"
     options:
-      - "Chunki high ham mid ni oshiradi"
-      - "Chunki almashtirishdan keyin arr[mid] ga high'dan kelgan hali ko'rilmagan element tushdi, uni tekshirish kerak"
-      - "Chunki 2 doim o'rtaga tegishli"
-      - "Chunki mid massiv oxiriga yetgan"
+      - "Chunki high kamayganda mid unga nisbatan o'z-o'zidan oldinga siljigan bo'ladi"
+      - "Chunki high'dan kelgan element hali ko'rilmagan, uni tekshirish kerak"
+      - "Chunki 2 lar o'rta qismga tegishli va mid aynan ularning boshini belgilab turadi"
+      - "Chunki bu holda mid oshirilsa, u massiv chegarasidan chiqib ketishi mumkin"
     answer: 1
     explain: "[mid, high] oralig'i hali ko'rilmagan elementlar. arr[high] ning qiymati noma'lum edi: almashtirishdan keyin u mid pozitsiyasiga tushdi va hali tekshirilmagan. mid ni oshirsak, 'low..mid-1 da 0 yoki 1' invariantini buzamiz (u yerda 2 yoki 0 qolib ketishi mumkin). Holat 0 da esa arr[low] allaqachon ko'rilgan 1 (yoki low = mid), shuning uchun u yerda mid xavfsiz oshadi."
   - q: "Induksiya 'isboti': 'n ta ot bo'lsa, hammasi bir rangda'. Baza n = 1. Qadam: n ta otdan birini olib tashlasak qolgan n - 1 tasi bir rangda, boshqasini olib tashlasak yana shunday, ikki guruh kesishadi, demak hammasi bir rangda. Xato qayerda?"
     options:
-      - "Qadam n = 2 uchun ishlamaydi: ikki guruh (har biri 1 ot) kesishmaydi; qadam n >= 3 uchun to'g'ri, lekin baza n = 2 isbotlanmagan"
-      - "Baza n = 1 noto'g'ri tanlangan"
-      - "Induksiya faraziyasi noto'g'ri yozilgan"
-      - "Isbot to'g'ri, faqat otlar rangi har xil"
+      - "n = 2 da ikki guruh kesishmaydi: induksiya qadami shu yerda uziladi"
+      - "Baza n = 1 noto'g'ri: bitta otning rangini o'zi bilan solishtirib bo'lmaydi"
+      - "Induksiya faraziyasi n - 1 ta otga emas, n + 1 ta otga yozilishi kerak edi"
+      - "Isbot to'g'ri, xato faqat amalda otlar har xil rangda bo'lishidadir"
     answer: 0
     explain: "n = 2 da ikkala 1 elementli guruh kesishmaydi, shuning uchun 'umumiy ot orqali ranglar teng' deb bo'lmaydi. Induksiya zanjiri n = 1 dan n = 2 ga o'ta olmaydi, ya'ni qadam n = 2 da yopilmaydi. Induksiyada baza va qadam birga zanjirni tashkil qiladi: qadamning har bir n uchun ishlashi (kichik n lar ham) tekshirilishi kerak."
   - q: "Quyidagi sikl for (let i = 0; i !== n; i += 2) body(); n = 5 da qanday ishlaydi va qaysi xossa buziladi?"
     options:
-      - "5 marta ishlaydi, hammasi yaxshi"
-      - "Initialization buziladi"
-      - "Maintenance buziladi, chunki i juft"
-      - "Termination: i = 0, 2, 4, 6, ... va hech qachon 5 ga teng bo'lmaydi, kamayuvchi o'lchov (loop variant) yo'q, sikl cheksiz"
+      - "5 marta ishlaydi: i = 5 bo'lganda shart yolg'on va sikl tugaydi"
+      - "Initialization buziladi: i = 0 dan boshlansa, 5 ta element qamrab olinmaydi"
+      - "Maintenance buziladi: i juft bo'lgani uchun body() noto'g'ri holatda ishlaydi"
+      - "Termination buziladi: i hech qachon 5 bo'lmaydi, shuning uchun sikl cheksiz"
     answer: 3
     explain: "Termination uchun sikl o'zgaruvchisidan manfiy bo'lmagan butun son (variant) tuzib, uning har iteratsiyada kamayishi va 0 dan pastga tushmasligini ko'rsatish kerak. Bu yerda n - i 5, 3, 1, -1, ... : 0 dan o'tib ketadi va i !== n sharti hech qachon yolg'on bo'lmaydi. Sharti i < n bo'lganda variant n - i > 0 va sikl to'xtaydi. Tenglik o'rniga tengsizlik ishlating."
   - q: "Quyidagi invariantlardan qaysi biri 'sum = arr[0..i-1] yig'indisi' sikli to'g'riligini isbotlash uchun foydali?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Yaxshi invariant ikki shartni bajaradi: sikl boshida va har iteratsiyada rost, hamda chiqish shartidan (i = n) keyin kerakli natijani (sum = hamma elementlar yig'indisi) beradi. 'i >= 0' rost, lekin natija haqida hech narsa bermaydi (zaif invariant). 'sum >= 0' manfiy sonlarda noto'g'ri, 'sum = i' esa umuman noto'g'ri."
   - q: "binary search tipidagi siklda 'lo' va 'hi' ni yarim ochiq oraliq [lo, hi) sifatida yuritish off-by-one xatolarini kamaytiradi. Bu oraliqning bo'shligi qanday ifodalanadi va nega qulay?"
     options:
-      - "lo > hi bo'lsa bo'sh; chunki hi o'zi ham kiradi"
-      - "lo === hi bo'lsa bo'sh; oraliq uzunligi hi - lo, ikki qo'shni oraliq [a, b) va [b, c) kesishmaydi va birlashmasi [a, c)"
-      - "hi - lo === 1 bo'lsa bo'sh"
-      - "Bo'sh oraliq bo'lmaydi"
+      - "lo > hi bo'lsa bo'sh: hi ham kirgani uchun uzunlik hi - lo + 1 bo'ladi"
+      - "lo === hi bo'lsa bo'sh: uzunlik hi - lo, qo'shni oraliqlar kesishmaydi"
+      - "hi - lo === 1 bo'lsa bo'sh: oxirgi element oraliqqa kirmagani uchun"
+      - "hi === 0 bo'lsa bo'sh: uzunlik hi ga teng, lo hisobga olinmaydi"
     answer: 1
     explain: "Yarim ochiq oraliqda bo'shlik lo === hi, uzunlik hi - lo, bo'lishda mid = lo + ((hi - lo) >> 1) ikki qismni [lo, mid) va [mid, hi) beradi, ular aniq kesishmaydi. Yopiq [lo, hi] da bo'shlik lo > hi bo'ladi, +1 va -1 lar ko'payadi va xato imkoni oshadi. 28-darsda binary search'ni aynan shu usulda yozamiz."
 task:

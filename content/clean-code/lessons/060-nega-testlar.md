@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Jamoada 400 ta Cypress testi bor, unit testlar deyarli yo'q. CI 40 daqiqa ishlaydi va har kuni 3-4 ta test tasodifan yiqiladi. Bu holat qanday ataladi va asosiy muammo nima?"
     options:
-      - "Testing trophy: integratsion testlar yetarli emas"
-      - "Test ice-cream cone: qimmat, sekin va beqaror testlar ko'p, tez fikr-mulohaza beradigan testlar kam"
-      - "Test piramidasi: hammasi to'g'ri, faqat CI serverini kuchaytirish kerak"
-      - "Bu muammo emas, chunki e2e testlar eng ko'p ishonch beradi"
+      - "Testing trophy: integratsion testlar ko'p, faqat parallel ishlatish kerak"
+      - "Test ice-cream cone: sekin, beqaror testlar ko'p, tez testlar esa juda kam"
+      - "Test piramidasi: hammasi to'g'ri, faqat CI kuchaytirilsa bas"
+      - "Bu muammo emas, chunki e2e testlar eng ko'p ishonch beradi va sekinlik tabiiy narx"
     answer: 1
     explain: "Ham Vocke maqolasi bunday teskari tuzilmani ice-cream cone deb ataydi. E2E testlar ko'proq ishonch berishi rost, lekin ular sekin, beqaror va qimmat. Agar ular asosiy qatlam bo'lsa, fikr-mulohaza sikli juda uzayadi va jamoa testlarga ishonchini yo'qotadi."
   - q: "Yuqori darajadagi test yiqildi, lekin hech qaysi past darajadagi test yiqilmadi. Practical Test Pyramid maqolasi nima qilishni tavsiya qiladi?"
     options:
-      - "Yuqori darajadagi testni o'chirish"
-      - "Yana bir nechta e2e test qo'shish"
+      - "Yiqilgan yuqori darajadagi testni o'chirib tashlash"
+      - "Shu ssenariyga yana bir nechta e2e test qo'shish"
       - "Xatoni past darajada ushlaydigan test yozish"
       - "Testni retry bilan qayta ishga tushirish"
     answer: 2
     explain: "Maqoladagi qoida: agar yuqori darajadagi test xatoni topsa-yu, past darajadagi testlar topmasa, past darajada test yetishmayapti. Xatoni ushlaydigan unit yoki integratsion test yozing. Retry esa muammoni yashiradi."
   - q: "Kent C. Dodds testing trophy'ga piramidada yo'q qaysi qatlamni qo'shadi va nega?"
     options:
-      - "Static: tip tekshiruvi va linting, chunki JavaScript'da bular tilning o'zida kafolatlanmagan"
-      - "Contract: chunki mikroservislar ko'paydi"
-      - "Manual: chunki avtomatlashtirish hamma narsani qamramaydi"
-      - "Performance: chunki frontend sekin"
+      - "Static: tip tekshiruvi va linting, chunki JavaScript'da ular tilda kafolatlanmagan"
+      - "Contract: chunki alohida deploy qilinadigan API'lar bir-biridan ajraladi"
+      - "Manual: chunki UX xatolarini avtomatik testlar ko'ra olmaydi"
+      - "Performance: chunki brauzerdagi sekin render foydalanuvchi ishonchiga eng ko'p zarar qiladi"
     answer: 0
     explain: "Dodds static qatlamini qo'shadi: TypeScript va ESLint kodni ishga tushirmasdan xatolarning butun bir sinfini ushlaydi. Piramida esa bu tekshiruvlar kompilyatorda bo'lgan tillar muhitida paydo bo'lgan."
   - q: "Fowler Refactoring kitobida testlarni nima uchun refaktoringning sharti deb biladi?"
     options:
-      - "Chunki testlar kod coverage'ni oshiradi"
-      - "Chunki testsiz kodni refaktoring qilish taqiqlangan standart bor"
-      - "Chunki testlar dizaynni avtomatik yaxshilaydi"
-      - "Chunki refaktoring xatti-harakatni saqlashi kerak, va buni tez tekshirishning amaliy yo'li - avtomatik testlar"
+      - "Chunki testlar coverage'ni oshiradi, yuqori coverage esa refaktoringni keraksiz qiladi"
+      - "Chunki testsiz kodni refaktoring qilishni IDE vositalari texnik jihatdan bajara olmaydi"
+      - "Chunki testlar yozilgan zahoti dizayn o'zi yaxshilanib, kod hidlari yo'qoladi"
+      - "Chunki refaktoring xatti-harakatni saqlashi kerak, testlar buni tez tekshiradi"
     answer: 3
     explain: "Refaktoring ta'rifi bo'yicha kuzatiladigan xatti-harakatni o'zgartirmaydi. Buni har kichik qadamdan keyin qo'lda tekshirib bo'lmaydi. Self-testing code bu tekshiruvni soniyalarga tushiradi va kichik qadamlar bilan ishlashni mumkin qiladi."
   - q: "Piramida va trophy o'rtasidagi bahs haqida eng to'g'ri xulosa qaysi?"
     options:
-      - "Trophy piramidani butunlay inkor qiladi"
-      - "Ikkalasi ham ishonch va narx o'rtasidagi muvozanat haqida. Asosiy farq - 'unit' va 'integratsion' so'zlariga qanday chegara qo'yilishi va qaysi stack nazarda tutilgani"
-      - "Piramida faqat Java uchun, trophy faqat React uchun"
-      - "Raqamlar muhim: 70% unit, 20% integratsion, 10% e2e qat'iy qoida"
+      - "Trophy piramidani inkor qiladi: unit test endi ishonch bermaydi"
+      - "Ikkalasi ham ishonch va narx muvozanati haqida; farq ko'proq atamalarda"
+      - "Piramida faqat backend Java uchun, trophy esa faqat React uchun, ularni ko'chirib bo'lmaydi"
+      - "Asosiy farq raqamlarda: 70% unit, 20% integratsion, 10% e2e nisbati qat'iy talab qilinadi"
     answer: 1
     explain: "Ikkala model ham turli granulyarlikdagi testlarni yozishni va qimmat testlarni kamaytirishni tavsiya qiladi. Dodds o'zi foizlar haqidagi bahslarni chalg'ituvchi deb biladi. Farq asosan atamalarning ma'nosida: sociable unit test va Dodds'ning integratsion testi ko'pincha bir xil narsa."
   - q: "NestJS loyihasida `TariffCalculator` sof funksiya, 30 ta chegaraviy holati bor. Ularni qayerda tekshirish kerak?"
     options:
-      - "Har birini supertest orqali HTTP so'rov bilan"
-      - "Faqat Playwright e2e testida"
-      - "Funksiyaning o'zini unit testlarda, HTTP qatlamida esa bitta-ikkita integratsion test bilan ulanishni tekshirish"
-      - "Hech qayerda, chunki TypeScript tiplar xatolarni ushlaydi"
+      - "Har bir holatni supertest orqali HTTP so'rov bilan, chunki real yo'l shu yerdan o'tadi"
+      - "Playwright e2e testida, chunki tarif xatosini foydalanuvchi aynan ekranda ko'radi"
+      - "Holatlarni unit testlarda, HTTP ulanishini bitta-ikkita integratsion testda"
+      - "Test shart emas, chunki TypeScript tiplari chegaraviy qiymatlardagi xatolarni ushlaydi"
     answer: 2
     explain: "Chegaraviy holatlar logika ichida yashaydi va ularni eng arzon joyda tekshirish kerak. HTTP qatlami faqat ulanish to'g'riligini ko'rsatsin. Bu 'testni piramidada iloji boricha pastga tushiring' qoidasining aynan o'zi."
 task:

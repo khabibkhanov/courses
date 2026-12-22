@@ -20,58 +20,58 @@ sources:
 quiz:
   - q: "Dockerfile'da `COPY . .` keyin `RUN npm ci` turibdi. Dasturchi faqat `README.md` dagi bitta so'zni tuzatdi, lekin CI'da `npm ci` yana butun bog'liqliklarni o'rnatdi. Nega?"
     options:
-      - "`npm ci` har safar cache'ni e'tiborsiz qoldiradi"
-      - "`COPY . .` qadamining checksum'i context'dagi barcha fayllardan hisoblanadi; README o'zgarishi uni o'zgartirdi, shu sababli undan keyingi `RUN npm ci` ham cache miss oldi"
-      - "README.md faylini Docker har doim `npm ci` bilan birga o'qiydi"
-      - "`COPY` qadamida faqat fayl nomlari tekshiriladi, shuning uchun README yangi nom oldi"
+      - "`npm ci` `node_modules`ni o'chirib o'rnatgani uchun Docker uni keshlamaydi"
+      - "README `COPY . .` checksum'ini o'zgartirdi, shuning uchun keyingi qadam miss bo'ldi"
+      - "Docker `README.md`ni npm paketining qismi deb bilib, `npm ci` kalitiga qo'shadi"
+      - "`COPY . .` fayl mtime'larini tekshiradi, CI klonida esa ular har safar yangilanadi"
     answer: 1
     explain: "Cache kaliti zanjir: har qadamning kaliti ota qadam kalitiga bog'liq. `COPY . .` miss olsa, undan keyingi barcha qadamlar ham miss. Yechim: avval faqat `package.json` va lock faylni nusxalab `npm ci` ishlatish, keyin `COPY src ./src`; shunda README o'zgarishi dependencies layer'iga tegmaydi (real build'da `COPY src` varianti README o'zgarganda 0 miss berdi)."
   - q: "Kechagi build'da `RUN apk add --no-cache curl` bor edi. Bugun xavfsizlik yangilanishi chiqdi, Dockerfile'ga tegmasdan build qildingiz va chiqishda hamma qadam `CACHED`. Yangi curl image'ga tushadimi?"
     options:
-      - "Ha, BuildKit paket indeksini tekshirib, yangilanish bo'lsa qayta o'rnatadi"
-      - "Ha, `apk` o'zi cache'ni buzadi"
-      - "Faqat `--pull` bilan tushadi"
-      - "Yo'q: `RUN` qadamining kaliti faqat buyruq satri va kirish holati bilan hisoblanadi, tarmoqdan nima kelishi kalitga kirmaydi; cache'ni `--no-cache`, `--no-cache-filter` yoki oldingi qatlamni o'zgartirib buzish kerak"
+      - "Ha: BuildKit paket indeksini tekshirib, yangilanish bo'lsa `RUN`ni qayta bajaradi"
+      - "Ha: `--no-cache` bayrog'i bor `apk add` Docker cache'ini ham avtomatik buzadi"
+      - "Ha, agar `--pull` berilsa: u base o'zgarmasa ham barcha `RUN` qadamlarini qayta bajaradi"
+      - "Yo'q: `RUN` kaliti tarmoqdan nima kelishiga qaramaydi, shuning uchun eski layer ishlatiladi"
     answer: 3
     explain: "`COPY` va `ADD` dan boshqa qadamlarda BuildKit fayllarni tekshirmaydi: faqat buyruq matni va kirish kaliti. Real tekshiruvda `RUN date +%s > /built-at` ikkinchi build'da CACHED bo'ldi va fayldagi vaqt o'zgarmadi. `--pull` base image tagini yangilaydi, lekin zanjirdagi `RUN` kalitini o'zgartirmasa cache'ni buzmaydi (base digest o'zgarsa, ota kalit o'zgaradi va hammasi qayta ketadi)."
   - q: "`git checkout` yoki CI'da repository klonlash barcha fayllarning mtime'ini yangilaydi, lekin mazmuni o'zgarmagan. `COPY src ./src` cache'ga nima bo'ladi?"
     options:
-      - "Cache saqlanadi: COPY checksum'i fayl mazmuni va metadata'sidan (nom, rejim, hajm) hisoblanadi, mtime kirmaydi"
-      - "Cache buziladi, chunki mtime o'zgargan"
-      - "Cache faqat bir kun saqlanadi"
-      - "Cache saqlanadi, lekin faqat bir xil mashinada"
+      - "Cache saqlanadi: checksum'ga mtime kirmaydi"
+      - "Cache buziladi: mtime checksum'ning bir qismi"
+      - "Cache 24 soat saqlanadi, keyin mtime tekshiriladi"
+      - "Cache buziladi: klondagi fayllar yangi inode oladi"
     answer: 0
     explain: "Hujjatga ko'ra mtime checksum'ga kirmaydi. Real tekshiruvda `touch -d 2030-01-01 src/server.js` dan keyin barcha qadamlar CACHED qoldi. Cache'ni buzadigan metadata: fayl rejimi (`chmod`), egasi, yangi yoki o'chirilgan fayl."
   - q: "Dockerfile boshida `ARG GIT_SHA` e'lon qilingan va faqat oxirida `LABEL revision=$GIT_SHA` ishlatiladi. CI har commit'da `--build-arg GIT_SHA=<yangi sha>` beradi. Nega har commit'da `npm ci` qayta ishlaydi va qanday tuzatiladi?"
     options:
-      - "`LABEL` har doim cache'ni buzadi; uni olib tashlash kerak"
-      - "Build argument'lar CI'da cache'ni o'chiradi, `--build-arg` ni ishlatmaslik kerak"
-      - "e'lon qilingan ARG keyingi `RUN` larning muhitiga kiradi va ularning cache kalitiga qo'shiladi; ARG'ni ishlatilgan joydan oldin (oxirida) e'lon qilish kerak"
-      - "`npm ci` har doim yangi sha bilan ishlashi shart"
+      - "`LABEL` qadami zanjirdagi barcha qadamlarning cache'ini buzadi, uni olib tashlash kerak"
+      - "`--build-arg` berilgan build'da cache o'chadi, sha'ni argument sifatida berib bo'lmaydi"
+      - "E'lon qilingan ARG keyingi `RUN` kalitiga kiradi: uni oxirida, `LABEL` oldidan e'lon qilish kerak"
+      - "`npm ci` git sha'ni package.json bilan solishtiradi, uni `--ignore-scripts` bilan ishlatish kerak"
     answer: 2
     explain: "ARG qiymati e'lon qilingan nuqtadan boshlab `RUN` qadamlari kalitiga kiradi. Real tekshiruvda `ARG` yuqorida bo'lganda sha o'zgarsa `npm ci` 1.3 s qayta ishladi, oxirida bo'lganda barcha qadamlar CACHED qoldi, `LABEL` esa baribir yangi qiymatni oldi."
   - q: "GitHub Actions runner har job'da toza virtual mashina. Lokal BuildKit cache bo'sh, har build 4 daqiqa ketadi. Nima yordam beradi?"
     options:
-      - "Dockerfile'dagi instruksiyalar tartibini o'zgartirish yetarli"
-      - "Cache'ni build'dan tashqarida saqlash va keyingi build'da import qilish: `--cache-to type=registry,ref=...,mode=max` va `--cache-from type=registry,ref=...` (yoki `gha`, `local` backend)"
-      - "`--no-cache` ni o'chirib qo'yish"
-      - "Runner'ni kuchliroq CPU bilan almashtirish cache'ni saqlaydi"
+      - "Instruksiyalar tartibini o'zgartirish: shunda lokal cache job'lar orasida saqlanadi"
+      - "Cache'ni tashqariga eksport (`--cache-to`) va import (`--cache-from`) qilish"
+      - "`RUN --mount=type=cache` qo'shish: u toza runner'larga o'zi ko'chib o'tadi"
+      - "Kuchliroq CPU'li runner tanlash: unda cache job tugagandan keyin ham saqlanib qoladi"
     answer: 1
     explain: "Lokal cache runner bilan birga yo'qoladi; tashqi backend uni build'lar orasida ko'chiradi. `mode=min` faqat yakuniy image layer'larini, `mode=max` oraliq qadamlarni ham yozadi (multi-stage uchun kerak). Batafsil 34-39-darslarda."
   - q: "Ilova private, `package.json` da `\"version\"` har release'da oshiriladi. Bu cache'ga qanday ta'sir qiladi va nima qilish mumkin?"
     options:
-      - "Ta'sir yo'q, version maydoni cache kalitiga kirmaydi"
-      - "Faqat `npm ci` ning o'zi o'zgaradi, Docker cache'i saqlanadi"
-      - "Faqat tarmoq bo'ylab yuklash qayta ishlaydi"
-      - "`COPY package.json package-lock.json ./` checksum'i o'zgaradi, undan keyin `npm ci` qayta ishlaydi; ilova versiyasini package.json'da emas, `ARG` yoki label orqali, oxirgi qadamlarda bering"
+      - "Ta'sir yo'q: BuildKit checksum hisoblaganda `version` maydonini e'tiborsiz qoldiradi"
+      - "`npm ci` qadami `CACHED` qoladi, `COPY src`dan keyingi qadamlar qayta ishlaydi"
+      - "Base image qayta tortiladi: `--build-arg` bilan versiya `FROM`ga berilishi kerak"
+      - "Har release'da `npm ci` qayta ishlaydi: versiyani oxirgi qadamlarda berish mumkin"
     answer: 3
     explain: "package.json faylining har bir baytiga checksum bog'liq. Real build'da `1.0.0` dan `1.0.1` ga o'tish `COPY package.json` va `npm ci` ni qayta ishlatdi (1.3 s). Dependencies o'zgarmagan bo'lsa ham. Release versiyasini oxirgi qatlamlarda bering."
   - q: "Build chiqishida `[3/6] COPY package.json ...` miss, `[4/6] RUN npm ci` ham miss, garchi `npm ci` ning buyruq satri o'zgarmagan. Bu xatomi?"
     options:
-      - "Yo'q: `RUN` kaliti ota qadam kalitiga bog'liq, ota miss bo'lsa bolalar ham miss bo'ladi"
-      - "Ha, BuildKit xatosi"
-      - "Faqat `--mount` ishlatilgan RUN larda shunday"
-      - "Faqat birinchi build'da shunday"
+      - "Yo'q: `RUN` kaliti ota qadam kalitiga bog'liq, ota miss bo'lsa bola qadam ham miss"
+      - "Ha: buyruq satri o'zgarmagan `RUN` qadami har qanday holatda ham `CACHED` bo'lishi shart"
+      - "Yo'q: `npm ci` qadami tarmoqdan paket oladi, shuning uchun BuildKit uni keshlamaydi"
+      - "Yo'q: `npm ci` `--mount=type=cache`siz yozilgani uchun Docker layer'ini saqlamaydi"
     answer: 0
     explain: "Cache zanjiri parent -> child: har qadam kalitiga ota kaliti kiradi. Laboratoriyadagi kalit jadvalida `parent` ustuni buni ko'rsatadi."
 task:

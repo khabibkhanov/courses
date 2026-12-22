@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "RIP tarmog'ida eng uzoq router'ga yo'l 14 hop. Yangi filial ulanganda yo'l 16 hop bo'ladi. Nima kutiladi?"
     options:
-      - "Marshrut jadvalga tushadi, faqat sekinroq ishlaydi"
-      - "Metric 16 'infinity' ma'nosida: shu filial tarmoqlariga yo'l yaroqsiz hisoblanadi va ular yetib bo'lmaydigan bo'ladi; RIP tarmog'ining diametri 15 hopdan oshmasligi kerak"
-      - "RIP metric'ni avtomatik 8 ga kamaytiradi"
-      - "Router 17 hop'li marshrutni ham qabul qiladi, faqat ogohlantirish beradi"
+      - "Marshrut jadvalga tushadi, faqat yangilanishi sekin bo'lib ishlayveradi"
+      - "16 metric infinity hisoblanadi: filial tarmoqlariga yetib bo'lmay qoladi"
+      - "RIP metric'ni avtomatik 8 ga bo'lib tushiradi va marshrutni saqlab qoladi"
+      - "Router 16 hop'li marshrutni ham qabul qiladi, faqat ogohlantirish yozadi"
     answer: 1
     explain: "RIP'da 16 metric 'yetib bo'lmaydi' degani: hisoblangan `min(metric + cost, 16)` 16 ga tenglashsa, marshrut qo'shilmaydi. Bu count-to-infinity'ni cheklash uchun ataylab kichik qiymat (RFC 1058). Metric avtomatik kamaymaydi va chegara ogohlantirish bilan almashtirilmaydi."
   - q: "Zanjir R1-R2-R3-R4 da R3-R4 link'i uzildi. Himoyasiz distance vector'da R2 ning `N4` metric'i 5, 7, 9... deb o'sdi. Nega aynan shunday o'sadi?"
     options:
-      - "R2 va R1 bir-birining eskirgan e'loniga ishonib, har davrada metric'ni 2 ga oshiradi (R2 R1 orqali, R1 R2 orqali), paketlar ular orasida aylanadi, to'xtash faqat 16 da"
-      - "R3 har davrada noto'g'ri metric yuboradi"
-      - "Link narxi uzilgandan keyin har davrada 2 ga oshadi"
-      - "Router'lar taymer tugashini kutayotgani uchun"
+      - "R2 va R1 bir-birining eskirgan e'loniga ishonib, har davrada metric'ni 2 ga oshiradi"
+      - "R3 har davrada R2 ga `N4` uchun avvalgisidan 2 ga katta, noto'g'ri metric yuboradi"
+      - "R3-R4 link'i uzilgach, R2-R3 link'ining narxi har davrada avtomatik 2 ga oshib boradi"
+      - "Router'lar garbage collection taymerini kutadi va u har davrada metric'ga 2 qo'shadi"
     answer: 0
     explain: "R2 R1 ning 'N4 ga 4 qadam' degan eski e'lonini yangi yo'l deb qabul qiladi, R1 esa uning joriy next hop'i R2 yomonlashgan metric aytganidan keyin o'zi ham yomonlashtiradi. Har davrada ikki hop qo'shiladi. R3 N4 ni yo'qotganini to'g'ri e'lon qiladi, link narxi o'zgarmaydi, taymer esa boshqa mexanizm."
   - q: "Split horizon va poisoned reverse orasidagi farq nima?"
     options:
-      - "Poisoned reverse faqat IPv6 uchun"
-      - "Split horizon marshrutni hamma qo'shniga yuboradi, poisoned reverse hech kimga yubormaydi"
-      - "Ikkalasi bir xil, faqat nomi farq qiladi"
-      - "Split horizon o'rgangan qo'shniga marshrutni umuman e'lon qilmaydi, poisoned reverse esa unga uni metric 16 (yetib bo'lmaydi) bilan e'lon qiladi"
+      - "Split horizon marshrutni jim saqlaydi, poisoned reverse esa uni faqat IPv6'da e'lon qiladi"
+      - "Split horizon marshrutni hamma qo'shniga yuboradi, poisoned reverse esa hech kimga yubormaydi"
+      - "Ikkalasi ham manba qo'shniga umuman yubormaydi, farqi faqat yangilanish taymerida"
+      - "Split horizon manba qo'shniga e'lon qilmaydi, poisoned reverse metric 16 bilan yuboradi"
     answer: 3
     explain: "Ikkalasi ham marshrutni o'rgatgan qo'shniga qaytib 'ishonchli yo'l' sifatida yubormaslikka qaratilgan. Sodda variant jim qoladi, poisoned reverse esa aniq 16 deydi, shuning uchun eskirgan ma'lumotni tezroq o'chiradi, lekin xabarlar kattaroq. Ikkalasi ham IPv4 RIP'ga ham tegishli."
   - q: "Laboratoriyada R1 `N5` ga 3 metric bilan R4 orqali (sekin 30 ms link) boradi, zanjir orqali esa 5 metric. RTT 68 ms chiqdi, zanjirda esa 20 ms. Nega RIP sekin yo'lni tanladi?"
     options:
-      - "Zanjir R1 jadvalida yo'q edi"
-      - "RIP faqat birinchi o'rgangan yo'lni saqlaydi"
-      - "RIP metric'i hop soni, kechikish va bandwidth hisobga olinmaydi: 3 hop 5 hop'dan 'yaxshi'"
-      - "Ping RTT'ni noto'g'ri o'lchaydi"
+      - "Zanjir orqali yo'l R1 jadvaliga tushmagan, chunki R1 uni R2 dan o'rganmagan"
+      - "RIP birinchi o'rgangan yo'lni saqlaydi va keyin kelgan yaxshirog'iga o'tmaydi"
+      - "RIP metric'i hop soni, kechikish va bandwidth hisobga olinmaydi"
+      - "RIP ping RTT'ni o'lchaydi, lekin o'lchov yuklama sabab xato chiqqan"
     answer: 2
     explain: "RIP'da har link narxi odatda 1, metric - hop soni. Qisqa, lekin sekin link ustun bo'ladi. Zanjir jadvalda bor edi (metric 5, kattaroq bo'lgani uchun tanlanmadi), RIP birinchi emas, eng kichik metric'ni oladi va RTT to'g'ri o'lchangan."
   - q: "Tarmoqda RIP xabari dump'ida ba'zi RTE'larda `metric 16` ko'rinadi. Bu nimani anglatadi?"
     options:
-      - "Yuboruvchi shu tarmoqqa yetib bo'lmasligini e'lon qilyapti (marshrutni qaytarib olish yoki poisoned reverse): qabul qiluvchi o'sha yo'lni ishlatmasligi kerak"
-      - "Yuboruvchi shu tarmoqqa aynan 16 hop'da yetishini aytyapti"
-      - "RTE buzilgan va o'tkazib yuboriladi"
-      - "Bu keyingi xabarda 16 ta RTE kelishini bildiradi"
+      - "Yuboruvchi shu tarmoqqa yetib bo'lmasligini e'lon qilyapti, yo'l ishlatilmasin"
+      - "Yuboruvchi shu tarmoqqa aynan 16 hop'da yetishini aytyapti, yo'l uzun, lekin yaroqli"
+      - "RTE xabar yo'lda buzilgani uchun shunday chiqqan, qabul qiluvchi uni o'tkazib yuboradi"
+      - "Bu maydon keyingi xabarda shu tarmoq uchun yana 16 ta RTE kelishini bildiradi"
     answer: 0
     explain: "RIP'da 16 = infinity. U marshrutni o'chirish (yoki split horizon'ning poisoned reverse varianti) uchun ishlatiladi. 16 hop'li haqiqiy yo'l bo'la olmaydi, xabar buzilmagan, RTE soni esa xabar uzunligidan aniqlanadi."
   - q: "R2 jadvalida `N4: metric 3, via R3`. R3 dan `N4: 16` keldi, R1 dan esa `N4: 5` keldi (link narxi 1). Qaysi natija RIP qoidasiga mos?"
     options:
-      - "R2 ikkalasini e'tiborsiz qoldiradi, chunki 3 eng yaxshi"
-      - "R3 xabari qabul qilinadi (joriy next hop yomonlashganini aytyapti), R1 xabari faqat yaxshiroq bo'lsagina: shuning uchun R3'ni qabul qilgach metric 16 bo'lgandan keyin R1 dan 6 qabul qilinishi mumkin"
-      - "R2 R1 xabarini darhol qabul qiladi, R3 xabarini e'tiborsiz qoldiradi"
-      - "R2 ikkalasini ham o'rtacha qiladi"
+      - "R2 ikkalasini ham e'tiborsiz qoldiradi, chunki jadvaldagi 3 eng yaxshi"
+      - "R3 ning yomon xabari qabul qilinadi, keyin R1 dan 6 olinadi"
+      - "R2 R1 xabarini darhol qabul qiladi, R3 ning yomon xabarini tashlaydi"
+      - "R2 ikki qiymatning o'rtachasini olib, `N4` metric'ini yangilaydi"
     answer: 1
     explain: "Joriy next hop (R3) dan kelgan yomon yangilik doim qabul qilinadi: metric 16 bo'lib marshrut yaroqsiz bo'ladi. Boshqa qo'shni (R1) xabari esa joriy metric'dan qat'iy kichik bo'lsagina almashtiradi; R3 dan 16 qabul qilingach, R1 dan 6 yaxshiroq bo'ladi va qabul qilinadi. O'rtacha olinmaydi."
   - q: "Branch tarmog'ida router jim o'chdi (link tirik, lekin RIP daemon to'xtagan). Nega qo'shnilar marshrutni daqiqalar davomida ishlatib yuradi?"
     options:
-      - "Triggered update faqat 1 soatdan keyin ishlaydi"
-      - "Qo'shnilar RIP xabarini ARP orqali tekshiradi"
-      - "Marshrut avtomatik 16 metric oladi, lekin paketlar baribir ketaveradi"
-      - "Router o'zi xabar bermagani uchun faqat 180 soniyalik timeout tugagach marshrut yaroqsiz bo'ladi (keyin yana 120 s garbage collection); triggered update faqat router o'zi metric o'zgarganini yuborganda ishlaydi"
+      - "Triggered update jim qolgan qo'shni uchun faqat 1 soatdan keyin yuboriladi"
+      - "Qo'shnilar router'ni ARP bilan tekshirib, javob kelgani uchun ishonaveradi"
+      - "Marshrut darhol 16 metric oladi, lekin paketlar taymer tugamaguncha ketaveradi"
+      - "Marshrut faqat 180 soniyalik timeout tugagach yaroqsiz bo'ladi"
     answer: 3
     explain: "Qo'shni jim bo'lsa, hech kim yangilik yubormaydi: yagona signal - 180 soniyali timeout. Link o'zi tushsa (carrier yo'q) triggered update darhol ketadi. Triggered update vaqt bo'yicha emas, o'zgarish bo'yicha yuboriladi, ARP RIP bilan bog'liq emas, 16 metric esa faqat timeout yoki xabar bilan beriladi."
 task:

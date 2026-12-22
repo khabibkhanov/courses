@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Production'da jadvalda indeks bor, lekin so'rov Seq Scan ishlatyapti. Kimdir SET enable_seqscan = off berdi va reja Index Scan'ga o'tdi, ammo uning cost'i seq scan'dan yuqori. Bu nimani anglatadi?"
     options:
-      - "Planner xato qilgan, indeks aslida tezroq"
-      - "Planner ikkala yo'lni ham baholadi va seq scan'ni arzonroq deb topdi; enable_seqscan = off uni jarimaladi, indeks yo'li cost jihatidan yutqazgan bo'lsa ham tanlandi"
-      - "enable_seqscan = off seq scan'ni butunlay o'chiradi va planner indeksdan boshqa yo'l topa olmaydi"
-      - "Cost indeks uchun hisoblanmaydi, shuning uchun solishtirib bo'lmaydi"
+      - "Planner xato qilgan: Index Scan tanlangani indeks aslida tezroqligini isbotlaydi"
+      - "Seq scan arzonroq deb topilgan, off esa uni jarimalab indeksga o'tkazgan"
+      - "off seq scan'ni butunlay taqiqlaydi va planner boshqa yo'lni baholay olmaydi"
+      - "off holatida indeks cost'i boshqa birlikda hisoblanadi, solishtirib bo'lmaydi"
     answer: 1
     explain: "enable_* sozlamalari yo'lni taqiqlamaydi: PostgreSQL 19 da o'chirilgan tugun ega bo'lgan yo'l (rejada Disabled: true) boshqa yo'llardan yomonroq hisoblanadi, ya'ni avval o'chirilgan tugunlar soni, keyin cost taqqoslanadi. Shuning uchun uni muqobil rejaning narxini ko'rish uchun ishlating, lekin real baho emas deb biling. Real tuzatish esa cost parametrlari yoki statistika."
   - q: "Bitta jadvalda Seq Scan (cost=0.00..570.00) hisoblangan. relpages=195, reltuples=30000, cpu_operator_cost=0.0025, filtrda bitta shart bor. 570 qanday chiqadi?"
     options:
-      - "195 * 4.0 + 30000 * 0.01"
-      - "195 * 1.0 + 30000 * 0.01"
+      - "195 * 4.0 + 30000 * (0.01 + 0.0025)"
+      - "195 * 1.0 + 30000 * 0.01 + 0.0025"
       - "195 * 1.0 + 30000 * (0.01 + 0.0025)"
-      - "195 + 30000 * 0.0025"
+      - "195 * 1.0 + 30000 * (0.005 + 0.0025)"
     answer: 2
-    explain: "Seq scan = sahifalar * seq_page_cost + qatorlar * (cpu_tuple_cost + shart narxi). Bitta shart har qator uchun bitta operator chaqiruvi: cpu_operator_cost. 195 + 375 = 570. Birinchi variant random_page_cost bilan xato, ikkinchisida shart narxi yo'q (shartsiz so'rov cost'i 495), to'rtinchisida tuple uchun cpu_tuple_cost tushib qolgan."
+    explain: "Seq scan = sahifalar * seq_page_cost + qatorlar * (cpu_tuple_cost + shart narxi). Bitta shart har qator uchun bitta operator chaqiruvi: cpu_operator_cost. 195 + 375 = 570. 195 * 4.0 bilan boshlanadigan formula sahifalarga random_page_cost qo'llaydi. 0.0025 bir marta qo'shilgan formulada shart narxi qatorlarga ko'paytirilmagan (natija 495 atrofida). 0.005 li formulada cpu_tuple_cost (0.01) o'rniga cpu_index_tuple_cost qiymati olingan."
   - q: "Jadval SSD'da va butunlay RAM'ga sig'adi. DBA random_page_cost'ni 4.0 dan 1.1 ga tushirdi. Eng ehtimoliy oqibat nima?"
     options:
-      - "Planner ko'proq index va bitmap skanlarni tanlaydi, chunki tasodifiy sahifa o'qish seq scan'ga nisbatan arzonlashdi"
-      - "Seq scan'lar tezlashadi, chunki o'qish bir xil narxda"
-      - "shared_buffers kattalashadi"
-      - "Hech narsa: random_page_cost faqat indeksni yaratishga ta'sir qiladi"
+      - "Indeks va bitmap skan ko'payadi: tasodifiy o'qish arzonlashadi"
+      - "Seq scan'lar tezlashadi: endi har bir sahifa o'qishi bir xil narxda bo'ladi"
+      - "shared_buffers kattalashadi va ko'proq indeks sahifalari keshda qoladi"
+      - "Hech narsa o'zgarmaydi: random_page_cost indeks qurishga ta'sir qiladi"
     answer: 0
     explain: "random_page_cost seq_page_cost'ga nisbatan beriladi va indeks/bitmap yo'llarining heap sahifalarini o'qish narxini belgilaydi. Uni pasaytirish indeks yo'llarini arzon qiladi, seq scan cost'i esa o'zgarmaydi (laboratoriyada 570 qoldi). Parametr real I/O ni tezlashtirmaydi, faqat planner tanlovini o'zgartiradi."
   - q: "Hujjat random_page_cost default'ini (4.0) nimaga asoslab tushuntiradi?"
     options:
-      - "Magnit disklarda tasodifiy o'qish aynan 4 marta sekin"
-      - "Planner SSD'lar uchun yozilgan va 4.0 SSD tezligini aks ettiradi"
-      - "4.0 sahifa hajmi 8 KB ekanidan kelib chiqadi"
-      - "Tasodifiy o'qish aslida 4 martadan qimmat, lekin indeks orqali o'qishlarning ko'pi keshda deb hisoblanadi va tarmoq kechikishi nisbiy farqni kamaytiradi"
+      - "Magnit disklarda tasodifiy o'qish ketma-ket o'qishdan aynan 4 marta sekin"
+      - "4.0 zamonaviy SSD'larda o'lchangan tasodifiy va ketma-ket tezlik nisbati"
+      - "4.0 qiymati 8 KB sahifa OS'ning 2 KB blokidan 4 marta kattaligidan chiqadi"
+      - "Aslida 4 martadan qimmat, ammo ko'p o'qishlar keshdan deb olinadi"
     answer: 3
     explain: "Hujjatga ko'ra tasodifiy o'qish odatda to'rt martadan ancha qimmat, lekin default past, chunki indeksli o'qishlarning aksariyati keshda bo'ladi deb olinadi. Bazaning hammasi keshda bo'lsa pasaytirish, keshda kam bo'lsa oshirish mantiqiy. Qiymatni uskuna tezligi emas, keshga tushish ehtimoli belgilaydi."
   - q: "Sort cost'i: kirish (Seq Scan) 495, Sort (cost=2725.90..2800.90 rows=30000). Sort'ning startup cost'iga 2230.90 qanday qo'shildi?"
     options:
-      - "30000 * log2(30000) * (2 * cpu_operator_cost): taqqoslashlar soni N log2 N, har taqqoslash 2 * cpu_operator_cost"
-      - "30000 * cpu_tuple_cost * 7"
-      - "Sahifalar soni * random_page_cost"
-      - "work_mem qiymatidan bevosita"
+      - "N log2 N taqqoslash, har biri 2 * cpu_operator_cost narxida hisoblanadi"
+      - "30000 * cpu_tuple_cost * 7: har qator saralashda yetti marta o'qiladi"
+      - "Saralanadigan sahifalar soni * random_page_cost: tasodifiy o'qishlar narxi"
+      - "work_mem hajmidan: ajratilgan har kilobayt xotira uchun CPU narxi olinadi"
     answer: 0
     explain: "Xotirada sort uchun planner N log2 N taqqoslashni va har taqqoslash uchun 2 * cpu_operator_cost ni oladi: 30000 * 14.87 * 0.005 = 2230.90. Total esa yana cpu_operator_cost * N = 75 qo'shadi (2800.90). work_mem faqat sort diskka to'kiladimi-yo'qmi, shuni hal qiladi (59-dars), xotirada sortning shakli o'zgarmaydi."
   - q: "Laboratoriyada user_id < 1500 so'rovi random_page_cost = 4.0 da Seq Scan (570.00), 2.0 da Bitmap Heap Scan (534.84), 1.1 da Index Scan (495.75) bo'ldi. Bu qaysi xulosani tasdiqlaydi?"
     options:
-      - "Indeks skan har doim bitmap'dan yaxshi"
-      - "Planner tanlovi cost parametrlariga sezgir: bitta so'rov uchun ham qiymat o'zgarsa tanlangan yo'l o'zgaradi, chunki qarorni cost'lar yaqinligi hal qiladi"
-      - "random_page_cost 2.0 dan past bo'lmasligi kerak"
-      - "Bitmap skan faqat 2.0 qiymatda ishlaydi"
+      - "Index Scan istalgan so'rovda bitmap va seq scan'dan arzon yo'l bo'ladi"
+      - "Tanlov cost parametrlariga sezgir: qiymat o'zgarsa, yo'l o'zgaradi"
+      - "random_page_cost 2.0 dan past qo'yilmasligi kerak, aks holda reja buziladi"
+      - "Bitmap skan random_page_cost 2.0 ga teng bo'lgandagina ishlay oladi"
     answer: 1
     explain: "Uchala yo'lning cost'lari bir-biriga yaqin (570 va 570.84 farqi 1 birlik), shuning uchun parametrning kichik o'zgarishi tanlovni o'zgartiradi. Bu 'to'g'ri' qiymat yo'qligini ham ko'rsatadi: parametrni haqiqiy keshga tushish ehtimoliga moslab, so'ng EXPLAIN ANALYZE bilan yo'llarni solishtirish kerak."
   - q: "B-tree indeksdagi Index Scan (id = 100) startup cost'i 0.29. Bu qaysi qismdan chiqadi?"
     options:
-      - "Heap sahifasini o'qish narxidan (random_page_cost)"
-      - "Qator sonining kvadrat ildizidan"
-      - "Indeks daraxti ildizidan bargigacha tushish narxidan: ceil(log2(tuples)) * cpu_operator_cost + (tree_height + 1) * 50 * cpu_operator_cost"
-      - "Planner har indeks skaniga doimiy 0.29 qo'yadi"
+      - "Birinchi heap sahifasini o'qish narxidan (random_page_cost ulushi)"
+      - "Kutilayotgan qator sonining kvadrat ildizini CPU narxiga ko'paytirishdan"
+      - "Daraxt ildizidan bargiga tushishdagi CPU xarajatlarining bahosidan"
+      - "Planner istalgan indeks skaniga qo'yadigan o'zgarmas 0.29 qiymatidan"
     answer: 2
     explain: "B-tree uchun startup cost - indeks bo'ylab tushish: ikkilik qidiruv taqqoslashlari (ceil(log2(30000)) = 15 ta) va har daraxt sathidagi sahifa uchun 50 * cpu_operator_cost. 30000 qatorli indeksda balandlik 1: 15 * 0.0025 + 2 * 50 * 0.0025 = 0.2875, ya'ni 0.29. Heap sahifasi startup'ga emas, run cost'iga kiradi."
 task:

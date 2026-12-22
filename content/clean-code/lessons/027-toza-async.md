@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Quyidagi kodning asosiy muammosi nima?\n\n```ts\nconst user = await users.find(id);\nconst vehicles = await fleet.listVehicles(companyId);\nconst tariffs = await billing.tariffs();\n```"
     options:
-      - "await faqat try/catch ichida ishlatilishi kerak"
-      - "Uchta so'rov bir-biriga bog'liq bo'lmasa ham ketma-ket bajariladi, umumiy vaqt ularning yig'indisi bo'ladi"
-      - "const o'rniga let ishlatish kerak"
-      - "Kodda xato yo'q"
+      - "`await` `try/catch`siz yozilgan, shuning uchun bitta xato butun jarayonni to'xtatadi"
+      - "Mustaqil so'rovlar ketma-ket bajarilib, umumiy vaqt uchala so'rov vaqtining yig'indisiga teng bo'ladi"
+      - "Natijalar `const` bilan e'lon qilingani uchun keyin ularni qayta yuklab, yangilab bo'lmaydi"
+      - "Xato yo'q: `await` mustaqil so'rovlarni o'zi parallel boshlab, natijani tartibda qaytaradi"
     answer: 1
     explain: "Agar so'rovlar bir-birining natijasiga bog'liq bo'lmasa, ularni Promise.all bilan parallel boshlash umumiy vaqtni eng sekin so'rov vaqtiga tushiradi. Ketma-ket await - eng ko'p uchraydigan yashirin sekinlik."
   - q: "Dashboard 5 ta widget uchun ma'lumot oladi. Bitta widget servisi ishlamasa, qolganlari baribir ko'rsatilishi kerak. Qaysi kombinator mos?"
     options:
-      - "Promise.all"
-      - "Promise.race"
-      - "Promise.any"
-      - "Promise.allSettled"
+      - "`Promise.all(...).catch()`"
+      - "`Promise.race`"
+      - "`Promise.any`"
+      - "`Promise.allSettled`"
     answer: 3
     explain: "allSettled har bir promise natijasini (fulfilled yoki rejected) qaytaradi va bitta xato boshqalarini bekor qilmaydi. Promise.all birinchi xatoda reject qiladi, any birinchi muvaffaqiyatni, race birinchi tugaganini qaytaradi."
   - q: "`Promise.all` bitta promise reject bo'lganda qolgan operatsiyalar bilan nima bo'ladi?"
     options:
-      - "Ular avtomatik bekor qilinadi"
-      - "Ular davom etadi; Promise.all faqat natijani kutishni to'xtatadi, operatsiyalarni bekor qilish uchun AbortSignal kerak"
-      - "Ular qayta boshlanadi"
-      - "Node.js jarayoni to'xtaydi"
+      - "Ular avtomatik bekor qilinadi: `Promise.all` qolgan har bir operatsiyaga o'zi abort signalini yuboradi"
+      - "Davom etadi: `Promise.all` ularni bekor qilmaydi, buning uchun `AbortSignal` kerak"
+      - "Ular to'xtatilib, boshidan qayta ishga tushiriladi, toki hammasi muvaffaqiyatli tugaguncha takrorlanadi"
+      - "Node.js jarayoni darhol to'xtaydi, chunki natijasi kutilmay qolgan promise'lar egasiz bo'lib qoladi"
     answer: 1
     explain: "Promise - natijaning ifodasi, operatsiyaning boshqaruvi emas. Promise.all reject bo'lgandan keyin ham boshqa HTTP so'rovlar va DB so'rovlari davom etadi. Ularni to'xtatish uchun umumiy AbortController signalini uzatish va xatoda abort() chaqirish kerak."
   - q: "`fetch(url, { signal: AbortSignal.timeout(5000) })` 5 soniyada tugamasa, promise qanday xato bilan reject bo'ladi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "MDN'ga ko'ra AbortSignal.timeout ishlaganda fetch TimeoutError bilan, qo'lda abort() chaqirilganda esa AbortError bilan reject qiladi. Bu farq foydalanuvchi bekor qilganini va vaqt tugaganini ajratish imkonini beradi."
   - q: "React'da `useEffect` ichida qidiruv natijalarini yuklashda race condition qanday paydo bo'ladi va uni qanday tuzatish mumkin?"
     options:
-      - "useEffect sinxron, race condition bo'lmaydi"
-      - "Faqat useMemo bilan tuzatiladi"
-      - "Eski so'rov yangisidan keyin javob qaytarib, eskirgan natijani state'ga yozadi; cleanup'da AbortController.abort() chaqirib eski so'rovni bekor qilish kerak"
-      - "async funksiyani to'g'ridan-to'g'ri useEffect'ga uzatish kerak"
+      - "useEffect sinxron ishlaydi, shuning uchun so'rovlar aralashmaydi va tuzatish shart emas"
+      - "So'rovlar har renderda qayta yuborilib, bir-biriga to'qnashadi; natijani useMemo bilan keshlash tuzatadi"
+      - "Eski so'rov kechroq qaytib state'ni eskirtiradi; cleanup'da AbortController bilan bekor qilinadi"
+      - "useEffect so'rovni kutmaydi; async funksiyani useEffect'ga to'g'ridan-to'g'ri uzatish kerak"
     answer: 2
     explain: "Foydalanuvchi tez yozganda 'ab' so'rovi 'abc' so'rovidan keyin qaytishi mumkin. Cleanup'da abort qilish eski so'rovni to'xtatadi va uning natijasi state'ga tushmaydi. useEffect'ga async funksiyani to'g'ridan-to'g'ri uzatib bo'lmaydi, chunki u cleanup emas, Promise qaytaradi."
   - q: "Node.js servisida quyidagi qator qanday xavf tug'diradi: `audit.log(event); return result;` (bu yerda audit.log async)?"
     options:
-      - "Hech qanday, chunki log muhim emas"
-      - "Kompilyatsiya xatosi"
-      - "Log ikki marta yoziladi"
-      - "Promise kutilmaydi (floating promise): rejection hech qayerda ushlanmaydi va unhandled rejection sifatida jarayonni to'xtatishi mumkin"
+      - "Xavfi yo'q: log yozuvi ikkinchi darajali, uning xatosi `return`dan keyin o'z-o'zidan e'tiborsiz qoladi"
+      - "Kompilyatsiya xatosi: async funksiyani `await`siz chaqirishga TypeScript yo'l qo'ymaydi"
+      - "Log ikki marta yoziladi: kutilmagan Promise `return`dan keyin yana bir bor ishga tushadi"
+      - "Promise kutilmaydi: rejection ushlanmay, unhandled rejection sifatida jarayonni to'xtatishi mumkin"
     answer: 3
     explain: "Kutilmagan promise'ning xatosi jim yo'qoladi yoki unhandled rejection bo'ladi; zamonaviy Node versiyalarida bu sukut bo'yicha jarayonni to'xtatadi. Agar ataylab kutilmasa, `void` va `.catch()` bilan aniq belgilash kerak; typescript-eslint'ning no-floating-promises qoidasi buni topadi."
 task:

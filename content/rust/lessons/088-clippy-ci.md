@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi guruhlardan qaysi biri default'da xato (deny) beradi va kompilyatsiyani to'xtatadi?"
     options:
-      - "clippy::style: eng ko'p ishlatiladigani"
-      - "clippy::pedantic: eng qattiqqo'li"
-      - "clippy::correctness: aniq noto'g'ri yoki ma'nosiz kod, false positive deyarli yo'q"
-      - "clippy::perf: tezlikka ta'sir qiladigan kod"
+      - "`clippy::style`: idiomatik bo'lmagan yozuv xato sanaladi"
+      - "`clippy::pedantic`: eng qattiqqo'l guruh, shuning uchun u deny holatida"
+      - "`clippy::correctness`: aniq noto'g'ri yoki ma'nosiz kodni ushlaydi"
+      - "`clippy::perf`: tezlikka zarar yetkazadigan kod default'da to'xtatiladi"
     answer: 2
     explain: "Clippy hujjatiga ko'ra correctness yagona deny-by-default guruh. style, complexity, perf, suspicious default'da warn; pedantic, restriction, nursery va cargo esa default'da o'chiq (allow)."
   - q: "`Cargo.toml`da `pedantic = \"warn\"` va `cast_precision_loss = \"allow\"` bir xil priority bilan yozilgan. Nima bo'ladi?"
     options:
-      - "cast_precision_loss o'chadi, chunki u pastroqda yozilgan"
-      - "Tartib e'tiborga olinmaydi, ikkalasi bir xil priority'da: clippy `lint_groups_priority` lint'i bilan xatolik beradi va guruhga `priority = -1` qo'yishni taklif qiladi"
-      - "Hech narsa: lint'lar o'zaro to'qnashmaydi"
-      - "Cargo birinchi yozilgan sozlamani tanlaydi"
+      - "`cast_precision_loss` o'chadi: jadvalda pastroq yozilgan sozlama har doim ustun keladi"
+      - "`lint_groups_priority` xatosi chiqadi: guruhga `priority = -1` qo'yish kerak"
+      - "Muammo yo'q: Cargo alohida lint'ni guruhdan aniqroq deb bilib, o'zi ustun qo'yadi"
+      - "Cargo jadvalda birinchi yozilgan sozlamani oladi, keyingi `allow` esa e'tiborsiz qoladi"
     answer: 1
-    explain: "Cargo jadvaldagi tartibni hisobga olmaydi (haqiqiy chiqish: 'the order of the lints in the table is ignored by Cargo'). Guruhni `{ level = \"warn\", priority = -1 }` qilsangiz, alohida lint guruhdan ustun bo'ladi."
+    explain: "Cargo jadvaldagi tartibni hisobga olmaydi (haqiqiy chiqish: 'the order of the lints in the table is ignored by Cargo'). Ikkalasi bir xil priority'da bo'lgani uchun clippy `lint_groups_priority` xatosini beradi. Guruhni `{ level = \"warn\", priority = -1 }` qilsangiz, alohida lint guruhdan ustun bo'ladi."
   - q: "`#[allow(clippy::cast_precision_loss)]` o'rniga `#[expect(clippy::cast_precision_loss, reason = \"...\")]` yozish nimasi bilan yaxshi?"
     options:
-      - "Kod o'zgarib lint endi ishga tushmay qolsa, `expect` ogohlantirish beradi (unfulfilled expectation): keraksiz istisno yig'ilib qolmaydi"
-      - "`expect` lint'ni mutlaqo o'chiradi, `allow` esa faqat bitta joyda"
-      - "`expect` faqat clippy'da ishlaydi, rustc lint'lari uchun emas"
-      - "`expect` kompilyatsiyani tezlashtiradi"
+      - "Lint ishlamay qolsa `expect` ogohlantiradi, shunda eskirgan istisno kodda qolmaydi"
+      - "`expect` lint'ni butun crate'da o'chiradi, `allow` esa faqat yozilgan item'da"
+      - "`expect` faqat clippy lint'lariga ishlaydi, `allow` esa rustc lint'lariga ham"
+      - "`expect` bostirilgan lint'ni release build'da xatoga aylantirib, majburan tuzattiradi"
     answer: 0
     explain: "`#[expect]` Rust 1.81 dan barqaror (RFC 2383): lint kutilganidek ishga tushsa, jim; ishga tushmasa, `unfulfilled_lint_expectations` ogohlantirishi. Biz tajribada `expect`ni olib tashlab, lint ishga tushishini ko'rdik: kutilma bajariladi. `reason` esa review'ga sabab ko'rsatadi."
   - q: "CI'da clippy ogohlantirishlarini xatoga aylantirishning zamonaviy usuli qaysi va nima uchun `cargo clippy -- -D warnings` dan afzal?"
     options:
-      - "`cargo clippy --fix` har PR'da: kod o'zi tuzatiladi"
-      - "`RUSTFLAGS=-Awarnings`: ogohlantirishlar yashiriladi"
-      - "`cargo clippy --release`: release'da lint kuchliroq"
-      - "`CARGO_BUILD_WARNINGS=deny` (Cargo 1.97 dan `build.warnings`): clippy hujjatiga ko'ra `-D warnings` build keshini bekor qiladi, bu esa yo'q"
+      - "CI'da har PR uchun `cargo clippy --fix`: ogohlantirishlar kodda o'zi tuzatiladi"
+      - "`RUSTFLAGS=-Awarnings`: u ham build keshini saqlab, ogohlantirishlarni xato qiladi"
+      - "`cargo clippy --release`: release rejimida ogohlantirishlar avtomatik xato bo'ladi"
+      - "`CARGO_BUILD_WARNINGS=deny`: `-D warnings` dan farqli, u build keshini bekor qilmaydi"
     answer: 3
-    explain: "Rust 1.97 release notes: `build.warnings` barqarorlashdi va CI'da `-Dwarnings` o'rnini bosadi. Chiqishda 'error: warnings are denied by `build.warnings` configuration' ko'rinadi va exit code 101 qaytadi (biz tekshirdik). `--fix` CI'da kodni jimgina o'zgartiradi, `-Awarnings` esa muammoni yashiradi."
+    explain: "Rust 1.97 release notes: `build.warnings` barqarorlashdi va CI'da `-Dwarnings` o'rnini bosadi; clippy hujjatiga ko'ra `-D warnings` build keshini bekor qiladi. Chiqishda 'error: warnings are denied by `build.warnings` configuration' ko'rinadi va exit code 101 qaytadi (biz tekshirdik). `--fix` CI'da kodni jimgina o'zgartiradi, `-Awarnings` esa muammoni yashiradi."
   - q: "PR yangi dependency qo'shdi: shaxsiy GitHub fork'dan git dependency. Qaysi cargo-deny tekshiruvi buni ushlaydi?"
     options:
-      - "advisories: RustSec bazasida bu fork yo'q"
-      - "sources: faqat ishonchli registry va git manbalarga ruxsat beradi (unknown-git = \"deny\")"
-      - "licenses: fork litsenziyasi boshqacha"
-      - "bans: bir xil crate'ning ikki versiyasi"
+      - "`advisories`: RustSec'da yo'q har qanday fork zaif sanaladi"
+      - "`sources`: registry va git manbalarni nazorat qiladi (`unknown-git`)"
+      - "`licenses`: git dependency'ni registry litsenziyasi yo'qligi uchun rad etadi"
+      - "`bans`: fork'ni crates.io nusxasining avtomatik taqiqlangan dublikati deydi"
     answer: 1
     explain: "sources tekshiruvi crate qayerdan kelayotganini nazorat qiladi: `unknown-registry` va `unknown-git` (default `warn`, CI uchun `deny`), `allow-git` ro'yxati. advisories ma'lum zaifliklar uchun, licenses ruxsat etilgan SPDX litsenziyalar uchun, bans esa taqiqlangan crate'lar va dublikat versiyalar uchun."
   - q: "Loyiha edition 2024. `rustfmt` bilan formatlash qaysi style edition'da ishlaydi?"
     options:
-      - "Doim 2015, orqaga moslik uchun"
-      - "Style edition majburiy ravishda `rustfmt.toml`da yozilishi shart, default yo'q"
-      - "Default'da Rust edition bilan bir xil (2024); kerak bo'lsa `style_edition` bilan alohida o'zgartiriladi"
-      - "Faqat nightly'da ishlaydi"
+      - "2015 style edition'da: rustfmt orqaga moslik uchun har doim eski uslubni saqlab qoladi"
+      - "Hech qaysida: `rustfmt.toml` da `style_edition` yozilmasa, rustfmt xato chiqaradi"
+      - "Default'da Rust edition bilan bir xil (2024), `style_edition` uni o'zgartiradi"
+      - "2024 uslubi faqat nightly rustfmt'da bor, stable versiya esa 2021 uslubida formatlaydi"
     answer: 2
     explain: "Edition Guide (2024): rustfmt default'da parsing edition bilan bir xil Style Edition'ni ishlatadi, uni alohida sozlash mumkin. Eski edition'da qolgan loyiha eski uslubda formatlanadi, shuning uchun edition ko'tarilganda formatlash farqlari paydo bo'lishi mumkin."
 task:

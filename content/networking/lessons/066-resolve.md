@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "tcpdump'da ilovaning so'rovi rekursiv resolverga `+` (RD) bilan boradi, resolver root, TLD va authoritative serverlarga yuborgan so'rovlarda esa `+` yo'q. Nega?"
     options:
-      - "Root va TLD serverlar RD bayrog'ini qabul qilmaydi, shuning uchun resolver uni o'chirib yuboradi"
-      - "Bu xato: rekursiv resolver har doim RD qo'yishi kerak"
-      - "RD ilova resolverdan 'ishni o'zing oxirigacha bajar' deb so'raydi; resolver o'zi esa iterativ ishlaydi: har server faqat o'zi biladigan javob yoki referral qaytaradi, shuning uchun rekursiya so'ralmaydi"
-      - "RD faqat UDP'da, resolver upstream'da TCP ishlatadi"
+      - "Root va TLD serverlar RD qo'yilgan so'rovni rad etadi, resolver shuni chetlab o'tadi"
+      - "Bu resolver xatosi: rekursiv resolver har bir upstream so'rovida RD qo'yishi shart"
+      - "RD ilovadan resolverga 'rekursiya qil' so'rovi; resolver o'zi esa iterativ ishlaydi"
+      - "RD bayrog'i faqat UDP so'rovida ishlatiladi, resolver esa upstream'da TCP ishlatadi"
     answer: 2
     explain: "RD (recursion desired) stub'dan rekursiv resolverga ketadigan so'rov: 'to'liq javobni topib ber'. Authoritative serverlar rekursiya qilmaydi, ular o'z zonasi bo'yicha javob yoki referral beradi; shu sabab resolver ularga RD qo'ymaydi. Bayroqni 'qabul qilmaslik' va TCP haqida gap yo'q: sabab rollar farqida (RFC 9499: iterative mode)."
   - q: "example.net zonasi uchun TLD serveri `example.net NS ns.provider.example.org` referral qaytardi, additional bo'limi bo'sh (glue yo'q). Resolver nima qiladi?"
     options:
-      - "ns.provider.example.org nomini alohida resolve qiladi (root'dan boshlab, org va provayder zonasi orqali), manzilni olgach asl so'rovni davom ettiradi: qo'shimcha round trip'lar bo'ladi"
-      - "SERVFAIL qaytaradi, chunki glue majburiy"
-      - "TLD serveridan keyingi bosqichga o'tmaydi va NS nomini IP deb ishlatadi"
-      - "Root serverdan example.net ning A yozuvini so'raydi"
+      - "NS nomini root'dan boshlab alohida resolve qilib, so'ng so'rovni davom ettiradi"
+      - "SERVFAIL qaytaradi, chunki referral'da glue yozuvi bo'lishi majburiy hisoblanadi"
+      - "NS nomini IP manzil o'rnida ishlatib, so'rovni bevosita o'sha nomga jo'natadi"
+      - "Root serverdan example.net ning A yozuvini so'raydi va javobni ilovaga beradi"
     answer: 0
     explain: "Glue faqat NS nomi delegation qilingan zonaning ichida bo'lganda shart (64-dars). NS nomi boshqa zonada bo'lsa, ota zona manzil bermaydi va resolver nomni o'zi topadi. Bu qo'shimcha kechikish (ichki resolve), lekin xato emas. NS nomini IP deb ishlatib bo'lmaydi, root esa example.net ning yozuvini bilmaydi."
   - q: "Zonaning ikkita NS serveridan biri o'chiq. Resolver o'chiq serverni tanlagan so'rovlarda ilova nimani ko'radi?"
     options:
-      - "Hech narsa: DNS ikkala serverga bir vaqtda so'raydi"
-      - "Darhol xato: resolver o'chiq serverni biladi"
-      - "Faqat paket yo'qolishi: ilova qayta yuboradi"
-      - "Javob resolverning timeout'ichalik kech keladi (laboratoriyada 800 ms), keyin resolver ikkinchi serverdan oladi; ilova taym-auti kichik bo'lsa ETIMEDOUT ko'radi"
+      - "Hech narsani sezmaydi: resolver ikkala serverga bir vaqtda so'rov yuboradi"
+      - "Darhol xato: resolver o'chiq serverni biladi va ikkinchisiga urinib o'tirmaydi"
+      - "Javob butunlay yo'qoladi: ilova so'rovni o'zi ikkinchi serverga qayta yuboradi"
+      - "Javob timeout'cha kechikadi; ilova taym-auti kichik bo'lsa, ETIMEDOUT bo'ladi"
     answer: 3
     explain: "Resolver so'rovni bitta serverga yuboradi va javob kelmasa timeout'dan keyin boshqasiga o'tadi (RFC 1034 5.3.3: serverlar orasida timeout bilan aylanish). Jami kechikish timeout'ga teng oshadi. Ilova esa faqat o'z resolveriga murojaat qiladi va ko'ra oladigani shu sekinlik. Bir vaqtda ikkala serverga yuborish standart emas va 'darhol xato' emas."
   - q: "Servis `/etc/resolv.conf` da root serverlardan birining manzilini nameserver sifatida yozdi. `getaddrinfo` nima qaytaradi?"
     options:
-      - "To'g'ri manzil: root hamma narsani biladi"
-      - "Xato yoki bo'sh javob: stub RD=1 bilan so'raydi, root esa rekursiya qilmaydi va faqat referral beradi (yoki rad etadi); stub referral'ga ergashmaydi"
-      - "Root so'rovni TLD ga yo'naltiradi va javob ilovaga keladi"
-      - "Resolver root'ni rekursiv deb tan oladi va keshlay boshlaydi"
+      - "To'g'ri manzil: root butun DNS daraxtini bilgani uchun javobni o'zi qaytaradi"
+      - "Xato yoki bo'sh javob: root rekursiya qilmaydi, stub referral'ga ergashmaydi"
+      - "To'g'ri manzil: root so'rovni TLD ga uzatadi va yakuniy javobni ilovaga yetkazadi"
+      - "To'g'ri manzil: stub root'ning referral'iga o'zi ergashib, TLD dan so'rab oladi"
     answer: 1
     explain: "Stub resolver faqat rekursiv xizmat so'raydigan oddiy klient: RFC 1034 5.3.1 unga rekursiv so'rovlarni bajaradigan server kerakligini aytadi. Authoritative server rekursiya qilishga majbur emas. Laboratoriyada `dig @127.64.0.1` referral qaytardi: stub shunday javobdan manzil ola olmaydi. Resolver (rekursiv) iterativ ishni shu referral'lar bilan bajaradi."
   - q: "Rekursiv resolver root serverga `www.example.com` ni to'liq yuboradi. QNAME minimisation yoqilsa nima o'zgaradi?"
     options:
-      - "Resolver root'ga faqat javob olish uchun kerakli label'larni (masalan com) yuboradi, to'liq nomni esa authoritative serverga: yuqori serverlar ilova so'ragan nomni ko'rmaydi"
-      - "Resolver so'rovlar sonini kamaytiradi"
-      - "Resolver javobni shifrlaydi"
+      - "Yuqori serverlarga faqat keraklicha label boradi, to'liq nomni ular ko'rmay qoladi"
+      - "Root va TLD bosqichlari birlashib, resolver yuboradigan so'rovlar soni kamayadi"
+      - "Resolver yuqori serverlarga nomni shifrlab yuboradi, javob ham shifrlangan bo'ladi"
       - "Resolver TLD'ni o'tkazib, root'dan to'g'ridan-to'g'ri authoritative serverga boradi"
     answer: 0
     explain: "RFC 9156: QNAME minimisation maxfiylik uchun, resolver yuqoridagi serverga to'liq nomni yuborishni to'xtatadi. Delegation bosqichlari o'zgarmaydi (root, TLD, authoritative), so'rovlar soni kamaymaydi, shifrlash ham yo'q (shifrlash DoT/DoH, 70-dars)."
   - q: "Laboratoriyada birinchi so'rov 90.1 ms, delegation keshi to'lgandan keyingi ikkinchi (boshqa nom) so'rov 22.0 ms oldi. Farq nimadan?"
     options:
-      - "Ikkinchi so'rov javob keshidan keldi"
-      - "Ikkinchi nom kichikroq"
-      - "Resolver example.com delegation'ini (NS va glue) eslab qoldi: root va TLD ga murojaat qilmay, to'g'ridan-to'g'ri authoritative serverga bordi, ya'ni to'rt o'rniga bitta tashqi round trip"
-      - "Router paketlarni tezroq uzatdi"
+      - "Ikkinchi so'rov javob keshidan olindi, tashqi serverlarga umuman chiqilmadi"
+      - "Ikkinchi nom qisqaroq, shuning uchun so'rov va javob paketlari tezroq uzatildi"
+      - "Delegation keshi: root va TLD o'tkazilib, authoritative'ga borildi"
+      - "Birinchi so'rovdan keyin router yo'lni eslab qolib, paketlarni tezroq uzatdi"
     answer: 2
     explain: "Ikkinchi nom (`api.example.com`) birinchisidan boshqa, shuning uchun javob keshi ishlamadi. Yordam bergan narsa delegation keshi: resolver eng uzun mos keladigan zona NS'ini topdi va oraliq bosqichlarni o'tkazib yubordi. 90.1 ms = ilova-resolver 4 ms + root 42 + TLD 26 + authoritative 18 (+ 0.1 uzatish); 22.0 ms = 4 + 18. Router va paket o'lchamlari ikkala holatda bir xil (68-darsda keshlar batafsil)."
 task:

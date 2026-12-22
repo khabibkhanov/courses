@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Sessiya A uzoq `SELECT` ni tugatmagan (ACCESS SHARE ushlaydi). Sessiya B `ALTER TABLE orders ADD COLUMN note text` bajaryapti va kutmoqda. Endi sessiya C oddiy `SELECT * FROM orders WHERE id = 1` yubordi. C bilan nima bo'ladi?"
     options:
-      - "Darhol bajariladi: ACCESS SHARE ACCESS SHARE bilan to'qnashmaydi va A ham shuni ushlab turibdi"
-      - "B ning ortidan navbatda kutadi: B dan oldin kelgan to'qnashuvchi so'rov bor, lock manager so'rovlarni kelish tartibida beradi"
+      - "Darhol bajariladi: ACCESS SHARE A ushlagan ACCESS SHARE bilan to'qnashmaydi"
+      - "B ortida navbatda kutadi: oldinda turgan to'qnashuvchi so'rovdan o'tolmaydi"
       - "Xato bilan tugaydi: ALTER TABLE kutayotganda jadvalga yangi so'rov qabul qilinmaydi"
-      - "B ni bekor qiladi, chunki o'qish yozishdan ustun"
+      - "Darhol bajariladi va B'ni bekor qiladi, chunki o'qish DDL'dan ustun turadi"
     answer: 1
     explain: "README qoidasi: so'rov navbatda o'zidan oldin turgan to'qnashuvchi so'rovdan o'tib ketmaydi. C ning ACCESS SHARE'i A bilan to'qnashmaydi, lekin B ning ACCESS EXCLUSIVE so'rovi bilan to'qnashadi va B ortida turadi. Natijada bitta uzoq so'rov va bitta ALTER butun jadvalni to'xtatadi."
   - q: "100 million qatorli jadvalga `ALTER TABLE events ADD COLUMN status text DEFAULT 'new'` bajariladi. Nimani kutish kerak?"
     options:
-      - "Jadval to'liq qayta yoziladi, shuning uchun soatlab ACCESS EXCLUSIVE ushlanadi"
-      - "Qulf SHARE UPDATE EXCLUSIVE bo'ladi, shuning uchun yozuvlar to'xtamaydi"
-      - "Hech qanday qulf olinmaydi: ustun qo'shish katalogga yozuv xolos"
-      - "Qayta yozish bo'lmaydi (o'zgarmas default katalogda saqlanadi), lekin buyruq baribir qisqa vaqtga ACCESS EXCLUSIVE oladi va uni olish uchun navbatda kutishi mumkin"
+      - "Jadval to'liq qayta yoziladi, shuning uchun ACCESS EXCLUSIVE soatlab ushlanadi"
+      - "SHARE UPDATE EXCLUSIVE olinadi, shuning uchun parallel yozuvlar umuman to'xtamaydi"
+      - "Jadval qulfi olinmaydi: constant default bilan ustun qo'shish katalog yozuvi xolos"
+      - "Qayta yozish bo'lmaydi, lekin qisqa ACCESS EXCLUSIVE kerak bo'lib, uni kutish mumkin"
     answer: 3
     explain: "Hujjat: o'zgarmas (non-volatile) default da qiymat metadata'da saqlanadi va jadval qayta yozilmaydi. Lekin ADD COLUMN ACCESS EXCLUSIVE oladi: ushlab turish vaqti bir zumda, xavf esa uni olish uchun lock queue'da kutish. Laboratoriyada ham har ikki ADD COLUMN AccessExclusiveLock ko'rsatadi, relfilenode esa constant default da o'zgarmaydi."
   - q: "CHECK cheklovi `NOT VALID` bilan qo'shildi va commit qilindi. Keyingi `ALTER TABLE ... VALIDATE CONSTRAINT` qaysi jadval qulfini oladi va yozuvlarga ta'siri qanday?"
     options:
-      - "SHARE UPDATE EXCLUSIVE: mavjud qatorlar tekshiriladi, lekin parallel INSERT/UPDATE/DELETE to'xtamaydi"
-      - "ACCESS EXCLUSIVE: tekshirish davomida jadval umuman yopiladi"
-      - "SHARE: yozuvlar kutadi, o'qishlar ishlayveradi"
-      - "Hech qanday qulf: tekshirish faqat snapshot bilan ishlaydi"
+      - "SHARE UPDATE EXCLUSIVE: INSERT, UPDATE va DELETE davom etadi"
+      - "ACCESS EXCLUSIVE: tekshirish davomida jadval butunlay yopiq turadi"
+      - "SHARE: tekshirish tugaguncha yozuvlar kutadi, o'qishlar ishlaydi"
+      - "Jadval qulfisiz: tekshirish faqat snapshot orqali bajariladi"
     answer: 0
     explain: "Hujjat: validatsiya SHARE UPDATE EXCLUSIVE oladi, chunki boshqa tranzaksiyalar yangi va o'zgargan qatorlar uchun cheklovni allaqachon majburlaydi, faqat eski qatorlarni tekshirish qoladi (tashqi kalitda mos jadvalda ROW SHARE ham). Laboratoriyada payments uchun ShareUpdateExclusiveLock ko'rinadi."
   - q: "Migratsiya sessiyasida `SET lock_timeout = '2s'` qo'yilgan. `ALTER TABLE` uzoq tranzaksiya ortida navbatda 2 soniya kutdi. Nima bo'ladi?"
     options:
-      - "ALTER davom etadi, 2 soniya faqat log'ga yoziladigan ogohlantirish chegarasi"
-      - "Uzoq tranzaksiya bekor qilinadi va ALTER qulfni oladi"
-      - "ALTER `canceling statement due to lock timeout` (SQLSTATE 55P03) bilan bekor qilinadi, navbatdagi boshqa so'rovlar yo'lini topadi, migratsiya esa keyinroq qayta uriniladi"
-      - "ALTER NOWAIT rejimiga o'tadi va keyingi jadvalga tegmasdan davom etadi"
+      - "ALTER kutishda davom etadi: 2 soniya log'ga ogohlantirish yozish chegarasi xolos"
+      - "Uzoq tranzaksiya bekor qilinadi va ALTER kerakli qulfni darhol oladi"
+      - "ALTER 55P03 xatosi bilan bekor bo'lib, navbatdan chiqadi"
+      - "ALTER NOWAIT rejimiga o'tib, qulfsiz bajariladigan qismini davom ettiradi"
     answer: 2
     explain: "lock_timeout faqat qulf kutish vaqtini cheklaydi va har qulf olish urinishiga alohida qo'llanadi. Chegara tugagach so'rov xato bilan bekor qilinadi (55P03), shundan so'ng B navbatdan chiqadi va uning ortida turganlar ishlay boshlaydi. Qayta urinishni ilova yoki migratsiya skripti qiladi."
   - q: "`CREATE INDEX CONCURRENTLY` deadlock yoki unique buzilishi sababli xato berdi. Jadvalda nima qoldi va nima qilish kerak?"
     options:
-      - "`INVALID` deb belgilangan indeks qoladi: u so'rovlarda ishlatilmaydi, lekin yangilanishlarga yuk beradi; uni `DROP INDEX` qilib qayta urinish (yoki `REINDEX INDEX CONCURRENTLY`) kerak"
-      - "Hech narsa qolmaydi: xato bo'lsa hamma narsa avtomatik bekor qilinadi"
-      - "Yarim tayyor indeks qoladi va so'rovlarda ishlatiladi, shuning uchun natijalar noto'g'ri chiqadi"
-      - "Jadval ACCESS EXCLUSIVE bilan qulflanib qoladi"
+      - "Yaroqsiz (`INVALID`) indeks qoladi: uni o'chirib, qayta urinish kerak"
+      - "Hech narsa qolmaydi: xatoda katalog yozuvi ham avtomatik bekor qilinadi"
+      - "Yarim indeks qoladi va so'rovlarda ishlatilib, noto'g'ri natija beradi"
+      - "Jadval ACCESS EXCLUSIVE bilan qulflangan qoladi, sessiyani uzish kerak"
     answer: 0
     explain: "CONCURRENTLY bir nechta tranzaksiyada ishlaydi (indeks katalogga INVALID sifatida kiritiladi, so'ng ikkita skan), shuning uchun xatoda yarim tayyor indeks qoladi. Hujjat: u so'rovlar uchun e'tiborga olinmaydi, lekin yangilash yukini oshiradi; tavsiya: o'chirib qayta urinish. U tranzaksiya blokida ishlamaydi."
   - q: "500 million qatorli jadvalda ustunga `SET NOT NULL` ni uzoq bloklamasdan qo'yish kerak. Hujjatga ko'ra qaysi yo'l skanni qisqartiradi?"
     options:
-      - "`SET NOT NULL` ni `lock_timeout = 0` bilan ishga tushirish: skan tezlashadi"
-      - "Avval `CHECK (col IS NOT NULL)` ni `NOT VALID` qo'shib, keyin `VALIDATE CONSTRAINT` qilish: valid CHECK borligi `SET NOT NULL` dagi jadval skanini o'tkazib yuboradi"
-      - "Ustunni o'chirib, NOT NULL bilan qayta yaratish"
-      - "`SET NOT NULL` ni `CONCURRENTLY` bilan ishlatish"
+      - "`SET NOT NULL` ni `lock_timeout = 0` bilan ishga tushirish: skan qulfsiz o'tadi"
+      - "`CHECK ... NOT VALID` qo'shib, `VALIDATE` qilish, keyin `SET NOT NULL`"
+      - "Yangi ustunni `NOT NULL` bilan default'siz qo'shib, qiymatlarni keyin ko'chirish"
+      - "`SET NOT NULL` ni `CONCURRENTLY` bilan ishlatish: skan fonda bajariladi"
     answer: 1
     explain: "alter_table.sgml: odatda SET NOT NULL butun jadvalni skanlaydi, lekin NULL bo'lishi mumkin emasligini isbotlaydigan valid CHECK bo'lsa, skan o'tkazib yuboriladi. Qimmat tekshiruv (VALIDATE) SHARE UPDATE EXCLUSIVE ostida bajariladi, ACCESS EXCLUSIVE ostidagi qadam esa qisqa. SET NOT NULL uchun CONCURRENTLY varianti yo'q."
   - q: "Quyidagilardan qaysi biri migratsiya paytida lock queue ning to'xtash xavfini kamaytiradi?"
     options:
-      - "Migratsiyani tranzaksiya ichida katta paket qilib birlashtirish: ko'p DDL bitta qulf olish urinishida"
-      - "Migratsiyani eng gavjum soatda ishga tushirish: tez tugaydi"
-      - "`deadlock_timeout` ni 1 soatga oshirish"
-      - "Qisqa `lock_timeout` bilan qulfga urinish, xatoda biroz kutib qayta urinish, hamda oldin uzoq tranzaksiyalarni (`idle in transaction` ham) tekshirish"
+      - "Ko'p DDL'ni bitta tranzaksiyaga yig'ish: qulf olishga bitta urinish kifoya bo'ladi"
+      - "Migratsiyani eng gavjum soatda ishga tushirish: kesh issiq bo'lib, DDL tez tugaydi"
+      - "`deadlock_timeout` ni 1 soatga oshirish: navbatdagi so'rovlar bekor qilinmaydi"
+      - "Qisqa `lock_timeout` va qayta urinish, undan oldin uzoq tranzaksiyalarni tekshirish"
     answer: 3
     explain: "Xavf qulfni ushlab turish vaqtida emas, uni olish uchun kutishda. Qisqa lock_timeout kutishni cheklaydi, qayta urinish esa uzoq tranzaksiya tugagach muvaffaqiyatga olib keladi. Bitta tranzaksiyada ko'p DDL qulflarni oxirigacha ushlab turadi, deadlock_timeout esa navbat to'xtashiga aloqasiz."
 task:

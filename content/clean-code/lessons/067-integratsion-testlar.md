@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Repository unit testida Prisma client mock qilingan va `findMany` tayyor massiv qaytaradi. Production'da `where` shartidagi xato tufayli arxivlangan mashinalar ham chiqyapti. Nega test buni topmadi?"
     options:
-      - "Chunki coverage past"
-      - "Chunki test SQL so'rovini umuman ishga tushirmaydi: u faqat 'repository Prisma'ni chaqiradi' degan taxminni tekshiradi"
-      - "Chunki Prisma'da xato bor"
-      - "Chunki test async emas"
+      - "Chunki coverage past: `where` qatori testda bajarilmay qolgan"
+      - "Chunki test so'rovni bazada ishga tushirmaydi, faqat chaqiruvni tekshiradi"
+      - "Chunki Prisma client `where` filtrlarini e'tiborsiz qoldiradi"
+      - "Chunki test `async` yozilmagan va assertion so'rov tugashidan oldin bajarilib ketgan"
     answer: 1
     explain: "Repository'ning butun qiymati - to'g'ri so'rov. Uni mock qilib test qilish so'rov mantiqini chetlab o'tadi. Vocke ham DB bilan integratsiya nuqtasini real (lokal yoki test) instansiyaga qarshi tekshirishni tavsiya qiladi."
   - q: "Vocke 'integratsion test' deganda qaysi tor ta'rifni ishlatadi?"
     options:
-      - "Butun tizimni brauzer orqali tekshirish"
-      - "Ikkita klassni birga test qilish"
-      - "Bir vaqtda bitta integratsiya nuqtasini (DB, tashqi servis) real bilan tekshirish, qolganlarini double bilan almashtirish"
-      - "Production'ga qarshi ishlaydigan test"
+      - "Butun tizimni brauzer orqali, foydalanuvchi ssenariylari bo'yicha tekshirish"
+      - "Ikki va undan ko'p klassni mock'siz birga, xotirada tekshiradigan har qanday test"
+      - "Bir vaqtda bitta integratsiya nuqtasini real, qolganini double bilan sinash"
+      - "Production muhitidagi real DB va tashqi servislarga qarshi ishlaydigan test"
     answer: 2
     explain: "Tor ta'rif integratsion testni fokusli qiladi: masalan, repository + real PostgreSQL. Vocke bunday testlarni production'ga emas, lokal yoki test instansiyalarga qarshi ishga tushirishni aytadi."
   - q: "Testcontainers bilan har test faylida yangi PostgreSQL konteyner ishga tushiriladi va suite 6 daqiqa ishlaydi. Eng to'g'ri birinchi qadam?"
     options:
-      - "Konteynerni bir marta global setup'da ishga tushirib, testlar orasidagi izolyatsiyani tranzaksiya, truncate yoki snapshot bilan ta'minlash"
-      - "Integratsion testlarni o'chirish"
-      - "Testlarni ketma-ket ishga tushirish"
-      - "SQLite'ga o'tish"
+      - "Konteynerni global setup'da bir marta ko'tarib, testlarni tozalash bilan ajratish"
+      - "Integratsion testlarni asosiy CI'dan olib tashlab, ularni faqat release oldidan qo'lda ishga tushirish"
+      - "Barcha test fayllarini `--runInBand` bilan ketma-ket ishga tushirib, konteynerlar yukini kamaytirish"
+      - "PostgreSQL o'rniga xotiradagi SQLite'ga o'tish, chunki SQL so'rovlari ikkalasida bir xil ishlaydi"
     answer: 0
     explain: "Konteyner ishga tushishi qimmat, so'rovlar esa arzon. Bitta konteyner va har test oldidan tozalash odatda katta tezlik beradi. SQLite PostgreSQL'ga xos xatti-harakatni (JSONB, constraint'lar, tranzaksiya izolyatsiyasi) bermaydi."
   - q: "NestJS e2e testida `app.close()` `afterAll`da chaqirilmasa nima bo'ladi?"
     options:
-      - "Hech narsa"
-      - "Testlar yiqiladi"
-      - "Supertest ishlamaydi"
-      - "Ulanishlar (DB pool, HTTP server) ochiq qoladi, test runner tugamaydi yoki 'open handles' ogohlantirishi chiqadi"
+      - "Hech narsa: runner jarayoni modul resurslarini o'zi tartib bilan yopadi"
+      - "Testlar yiqiladi: Nest yopilmagan ilovani assertion xatosi deb hisoblaydi"
+      - "Supertest keyingi faylda ishlamaydi, chunki u bitta global serverga ulanadi"
+      - "Ulanishlar ochiq qoladi: runner tugamasligi yoki 'open handles' chiqishi mumkin"
     answer: 3
     explain: "NestJS hujjati e2e misolida afterAll'da app.close() chaqiradi. U modullarning shutdown hook'larini ishga tushiradi va resurslarni bo'shatadi. Busiz jarayon osilib qoladi yoki keyingi testlar bilan resurslar to'qnashadi."
   - q: "Bir nechta test fayli parallel ishlaydi va bitta PostgreSQL bazasiga yozadi. Testlar ba'zan bir-birining yozuvlarini ko'radi. Qaysi yechim noto'g'ri?"
     options:
-      - "Har bir worker uchun alohida baza yoki sxema"
-      - "Har test o'z ma'lumotini noyob identifikatorlar bilan yaratishi va faqat ularni so'rashi"
-      - "Har test oldidan boshqa testlarning ham ma'lumotini o'chirib yuborish, parallellikni saqlagan holda"
-      - "Bu fayllarni ketma-ket ishga tushirish"
+      - "Har bir test worker'i uchun alohida baza yoki alohida sxema ochish"
+      - "Har test noyob identifikatorli ma'lumot yaratib, faqat o'shani so'rashi"
+      - "Parallel holda har test oldidan umumiy jadvallarni tozalash"
+      - "Umumiy bazani ishlatadigan test fayllarini ketma-ket ishga tushirish"
     answer: 2
     explain: "Parallel testlar ishlab turganda umumiy jadvallarni tozalash boshqa testning ma'lumotini o'rtada o'chirib yuboradi va Erratic Test beradi. Izolyatsiya worker bo'yicha baza/sxema, noyob ma'lumot yoki ketma-ketlik bilan ta'minlanadi."
   - q: "Integratsion testda tashqi to'lov provayderi (HTTP API) bilan nima qilish kerak?"
     options:
-      - "Har doim real sandbox'ga so'rov yuborish"
-      - "O'z port'ingiz ortidagi adapterni fake yoki stub bilan almashtirish. Adapterning o'zini esa alohida, kam sonli testlar (masalan, HTTP stub server yoki contract test) bilan tekshirish"
-      - "Testni o'chirish"
-      - "Provayder SDK'sining ichki metodlarini jest.spyOn bilan almashtirish"
+      - "Har testda provayderning real sandbox'iga so'rov yuborish"
+      - "Port ortidagi adapterni fake bilan almashtirib, adapterni alohida sinash"
+      - "To'lov tizimi nazoratimizda bo'lmagani uchun bu ssenariylarni test qilmaslik"
+      - "SDK'ning ichki metodlarini `jest.spyOn` bilan almashtirish"
     answer: 1
     explain: "Tor ta'rifga ko'ra bitta testda bitta integratsiya nuqtasi. Ilova testida to'lov porti double bilan almashtiriladi, adapter esa o'z testlariga ega. Vocke servislar orasidagi shartnoma uchun consumer-driven contract testlarni tavsiya qiladi."
 task:

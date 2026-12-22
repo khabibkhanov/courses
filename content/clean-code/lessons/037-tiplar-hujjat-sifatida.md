@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Vanderkam tip ma'lumotini kommentda takrorlash haqida nima deydi?"
     options:
-      - "Tip va kommentni sinxron saqlash uchun ikkalasini ham yozish kerak"
-      - "Tip ma'lumoti kommentda takrorlanmasligi kerak: tip tekshiriladi va kod bilan birga o'zgaradi, komment esa eskiradi va ziddiyatga olib keladi"
-      - "Kommentlar tiplardan muhimroq"
-      - "Tiplarni faqat kommentda yozish kerak"
+      - "Tip va kommentni sinxron saqlash uchun tip ma'lumotini ikkalasida ham yozish kerak"
+      - "Tip takrorlanmasin: u tekshiriladi, komment esa eskirib, zid bo'lib qoladi"
+      - "Komment tipdan ustun: ziddiyat chiqsa, tipni kommentga moslab o'zgartirish kerak"
+      - "Tipni kommentda (`@param name string`) yozib, koddagi annotatsiyani olib tashlash kerak"
     answer: 1
     explain: "Effective TypeScript bu fikrni alohida band sifatida beradi: \"`@param name string`\" yoki \"bu funksiya string qaytaradi\" kabi kommentlar tipni takrorlaydi. Tip kompilyator tomonidan tekshiriladi, komment esa yo'q, shuning uchun ular ajralib ketadi."
   - q: "Quyidagi qaysi tip \"status\" haqida eng ko'p hujjat beradi?"
     options:
-      - "`status: string`"
-      - "`status: number`"
-      - "`status: \"pending\" | \"paid\" | \"refunded\"`"
-      - "`status: any`"
+      - "`status: string | undefined`"
+      - "`status: number | undefined`"
+      - "`status: \"new\" | \"paid\"`"
+      - "`status: Record<string, any>`"
     answer: 2
     explain: "Literal union mumkin bo'lgan qiymatlarni sanab beradi, IDE'da avtomatik to'ldirishni yoqadi va noto'g'ri qiymatni kompilyatsiya vaqtida rad etadi. `string` yoki `number` bilan bu ma'lumot faqat kommentda yashardi."
   - q: "Ousterhout \"yaxshi kod o'zini o'zi hujjatlaydi\" degan da'voga qanday javob beradi?"
     options:
-      - "U bu da'voga to'liq qo'shiladi"
-      - "U kommentlarni butunlay rad etadi"
-      - "U faqat Java uchun to'g'ri deydi"
-      - "Yaxshi nom va tiplar ko'p narsani ifodalaydi, lekin interfeysning ko'p muhim qismi (nega, cheklovlar, abstraksiyaning ma'nosi) kodda ifodalanmaydi"
+      - "To'liq qo'shiladi: yaxshi nom va tiplar bo'lsa, interfeys kommenti ortiqcha bo'ladi"
+      - "Kommentlarni rad etadi: ular eskiradi, shuning uchun kodning o'zi yetarli deydi"
+      - "Buni statik tipli tillar uchun to'g'ri, dinamik tillar uchun esa noto'g'ri deydi"
+      - "Nom va tiplar ko'p narsani aytadi, lekin \"nega\" va cheklovlar kodda ifodalanmaydi"
     answer: 3
     explain: "Ousterhout bu da'voni komment yozmaslik uchun bahonalardan biri deb ko'radi. Uning fikricha, kod qanday ishlashini ko'rsatadi, lekin nima uchun va qanday shartnoma asosida ishlashini ko'pincha ko'rsata olmaydi."
   - q: "Funksiya `function createTrip(start: Date, end: Date, distance: number)` imzosiga ega. Masofa birligi noaniq. Eng yaxshi birinchi qadam?"
     options:
-      - "Parametr nomini `distanceMeters` qilish (birlik nomda)"
-      - "Funksiya ustiga \"masofa metrda\" kommentini yozish"
-      - "Hech narsa qilmaslik"
-      - "Masofani `string` qilish"
+      - "Parametr nomini `distanceMeters` qilib, birlikni nomga kiritish"
+      - "Funksiya ustiga \"distance metrda beriladi\" degan komment yozib qo'yish"
+      - "Qoldirish: `number` tipi masofa uchun yetarlicha aniq ma'lumot"
+      - "Masofani `string` qilib, birlikni qiymat ichida yuborish (\"5km\")"
     answer: 0
     explain: "Birlikni nomga kiritish uni har bir chaqiruv joyida ko'rinadigan qiladi va kommentdan ko'ra ishonchliroq. Effective TypeScript ham birliklarni nomga kiritishni tavsiya qiladi. Keyingi qadam branded tip bo'lishi mumkin (41-dars)."
   - q: "Qaysi ma'lumotni TypeScript tiplari bilan ifodalab BO'LMAYDI?"
     options:
-      - "Funksiya `null` qaytarishi mumkinligi"
-      - "Ob'ekt maydoni ixtiyoriy ekani"
-      - "Nega retry soni aynan 3 ta ekani va qaysi tashqi cheklov bunga sabab bo'lgani"
-      - "Qiymat faqat uchta satrdan biri bo'lishi mumkinligi"
+      - "Funksiya ba'zi hollarda natija o'rniga `null` qiymatini qaytarishi mumkinligi"
+      - "Obyektning ayrim maydoni ixtiyoriy ekani va berilmasligi mumkinligi"
+      - "Nega retry soni aynan 3 ta ekani va qaysi tashqi cheklov sabab bo'lgani"
+      - "Qiymat faqat uchta aniq satrdan biriga teng bo'lishi mumkinligi"
     answer: 2
     explain: "`null`, ixtiyoriylik va literal union'lar tipning odatiy vazifasi. Qarorning sababi va tashqi kontekst esa tip tizimining doirasidan tashqarida, ular faqat matnda (komment yoki ADR) yashaydi."
   - q: "Discriminated union ishlatilgan kodda `switch` ichida `const _exhaustive: never = event;` qatori bor. U qanday hujjat vazifasini bajaradi?"
     options:
-      - "Hech qanday, u faqat performance uchun"
-      - "Yangi variant qo'shilganda kompilyator bu joyni ko'rsatadi: \"barcha holatlar qayta ishlangan\" degan da'vo tekshiriladigan bo'ladi"
-      - "U runtime'da xatoni yashiradi"
-      - "U Prettier qoidasi"
+      - "Hujjat vazifasi yo'q: u kompilyatorga `switch`ni tezroq bajarishga yordam beradi xolos"
+      - "\"Barcha holatlar qamralgan\" da'vosi: yangi variant qo'shilsa, kompilyator ko'rsatadi"
+      - "Runtime'da noma'lum hodisa kelsa, uni jimgina e'tiborsiz qoldirishni bildiradi"
+      - "Prettier va ESLint uchun belgi: bu `switch`da `default` shart emasligini aytadi"
     answer: 1
     explain: "Exhaustiveness check \"bu switch barcha hodisa turlarini qamraydi\" degan kommentni almashtiradi va undan kuchliroq: union'ga yangi tur qo'shilsa, kompilyator xato beradi. Bu tip-hujjatning eng yaxshi namunasi (26-dars)."
 task:

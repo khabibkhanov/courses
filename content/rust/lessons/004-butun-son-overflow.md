@@ -22,10 +22,10 @@ quiz:
     explain: "Dev profilida overflow-checks yoqilgan, shuning uchun runtime'da panic bo'ladi (kod 101). Kompilyatsiya xatosi emas: kompilyator add(200, 100) argumentlarini funksiya ichida ko'rmaydi. Release'da (overflow-checks o'chirilgan) natija 44 bo'lardi, saturating faqat saturating_add bilan."
   - q: "let n: i32 = 300; let b = n as u8; println!(\"{b}\"); nima chiqaradi?"
     options:
-      - "44: katta tipdan kichigiga as qirqadi, faqat quyi 8 bit qoladi"
-      - "255: as qiymatni eng kattasiga cheklaydi"
-      - "Panic: as overflow'ni tekshiradi"
-      - "300: u8 ga sig'maganda tip avtomatik kengayadi"
+      - "44: kichik tipga as faqat quyi 8 bitni qoldiradi"
+      - "255: as sig'magan qiymatni tipning eng kattasiga cheklaydi"
+      - "Panic: as qiymat sig'ishini runtime'da tekshirib turadi"
+      - "300: qiymat u8 ga sig'magani uchun tip avtomatik kengayadi"
     answer: 0
     explain: "Butun sondan butunga as bitlarni qirqadi (300 = 0b1_0010_1100, quyi 8 bit 0b0010_1100 = 44). Hech qanday tekshiruv yo'q. Cheklash (clamp) faqat float'dan butunga as da bo'ladi. Xavfsiz yo'l: u8::try_from(n)."
   - q: "let x = 3.99_f64; let y = -5.0_f64; (x as i32, y as u8) natijasi qanday?"
@@ -38,10 +38,10 @@ quiz:
     explain: "Float'dan butunga as nolga qarab yaxlitlaydi (3.99 -> 3) va saturate qiladi: diapazondan chiqqan qiymat eng yaqin chegaraga, NaN esa 0 ga aylanadi. -5.0 u8 uchun minimum 0 dan kichik, shuning uchun 0."
   - q: "Servisda foydalanuvchi bergan i32 indeksi bo'yicha massivdan o'qimoqchisiz. Qaysi yozuv xavfsiz va nega?"
     options:
-      - "arr[idx as usize]: as har doim xavfsiz, chunki usize kattaroq"
-      - "arr[usize::from(idx)]: From har qanday butun sonni usize ga aylantiradi"
-      - "usize::try_from(idx) ni tekshirish: manfiy idx xato qaytaradi, as esa -1 ni juda katta songa aylantirib yuboradi"
-      - "idx.abs() as usize: manfiy sonni musbatga aylantiradi, shuning uchun xavfsiz"
+      - "arr[idx as usize]: as har doim xavfsiz, chunki usize i32 dan kichik emas"
+      - "arr[usize::from(idx)]: From har qanday butun sonni usize ga xavfsiz aylantiradi"
+      - "usize::try_from(idx) natijasini tekshirish: manfiy idx xato qaytaradi"
+      - "arr[idx.abs() as usize]: manfiy son musbatga aylanadi, shuning uchun xavfsiz"
     answer: 2
     explain: "-1_i32 as usize 18446744073709551615 (64-bitli platformada) bo'ladi va indeks panic'ga olib keladi. usize::from(i32) umuman mavjud emas (E0277), chunki ishora yo'qolishi mumkin. abs() ham i32::MIN uchun overflow beradi. try_from xatoni qiymat sifatida qaytaradi."
   - q: "Quyidagi qaysi chaqiruv kompilyatsiya bo'lmaydi? (u8, u16, u32, i64 o'zgaruvchilari bor)"

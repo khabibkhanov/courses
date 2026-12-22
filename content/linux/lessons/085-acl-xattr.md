@@ -12,34 +12,34 @@ sources:
 quiz:
   - q: "`getfacl` quyidagini ko'rsatdi: `user:deploy:rw-  #effective:r--`, `mask::r--`. `deploy` faylga yoza oladimi va nega?"
     options:
-      - "Ha: `user:deploy` yozuvida `w` bor"
-      - "Yo'q: mask named user va guruh yozuvlari uchun huquqlarning yuqori chegarasini belgilaydi, `rw-` va `r--` kesishmasi `r--`"
-      - "Yo'q: ACL bo'lgan faylga faqat egasi yoza oladi"
-      - "Ha, chunki `other` yozuvi ruxsat beradi"
+      - "Ha: `user:deploy` yozuvi mask'dan ustun, undagi `w` kuchda qoladi"
+      - "Yo'q: mask yuqori chegara, `rw-` bilan `r--` ning kesishmasi faqat `r--`"
+      - "Yo'q: ACL qo'yilgan faylga faqat egasi yoza oladi, boshqalar o'qiydi"
+      - "Ha: `#effective` faqat guruhlarga tegishli, named user'ga ta'sir qilmaydi"
     answer: 1
     explain: "Kernel named user, owning group va named group yozuvlari uchun `yozuv & mask` hisoblaydi. Mask `r--` bo'lgani uchun `w` kesib tashlangan (`#effective`). Egasining yozuvi (`user::`) va `other` mask'dan ta'sirlanmaydi. Ko'p holatda mask `chmod g-w` natijasida o'zgaradi."
   - q: "Fayl `rw-r-----`, unda `setfacl -m u:ali:r` bajarildi, keyin egasi `chmod 600 fayl` qildi. `ali` hali o'qiy oladimi?"
     options:
-      - "Ha: named user yozuvi `chmod` bilan o'zgarmaydi"
-      - "Ha: `chmod` faqat owner va other bitlariga tegadi"
-      - "Yo'q: ACL bor faylda `chmod` ning group bitlari mask'ni o'zgartiradi, `600` mask'ni `---` qiladi va `ali` ning huquqi kesiladi"
-      - "Yo'q: `chmod` ACL'ni to'liq o'chiradi"
+      - "Ha: named user yozuvi alohida saqlanadi, `chmod` uning kuchini o'zgartirmaydi"
+      - "Ha: `chmod` faqat owner va other bitlariga tegadi, ACL'li faylda group'ga emas"
+      - "Yo'q: bunda group bitlari mask'ni o'zgartiradi, `600` esa mask'ni `---` qiladi"
+      - "Yo'q: `chmod` faylning butun ACL'ini, shu jumladan `ali` yozuvini o'chiradi"
     answer: 2
     explain: "ACL bo'lgan faylda `st_mode` ning group triadasi guruh emas, mask'ni ifodalaydi. Shuning uchun `chmod 600` mask'ni `---` ga tushiradi va named user yozuvi saqlanib qolsa ham effektiv huquq nolga tushadi (real mashinada `#effective:---` ko'rindi). ACL'ni `setfacl -b` o'chiradi. Skriptlarda `chmod` dan keyin `setfacl` ni qayta ishlatish kerak bo'ladi."
   - q: "Umumiy `/srv/proj` katalogiga default ACL qo'yilgan (`default:group:devs:rwx`). Foydalanuvchi `umask 077` bilan `touch` qildi. Yangi fayl `devs` guruhi uchun nima oladi?"
     options:
-      - "Hech narsa: `umask 077` guruhlarni yopadi"
-      - "Default ACL'ning `devs:rwx` yozuvi saqlanadi, mask so'ralgan rejim bilan (`touch` uchun `0666`) kesiladi, umask esa e'tiborsiz qoladi: effektiv `rw-`"
-      - "To'liq `rwx`: default ACL so'rovni hisobga olmaydi"
-      - "Fayl yaratilmaydi: ACL va umask zid"
+      - "Hech narsa: `umask 077` default ACL'dan keyin qo'llanib, guruhlarni yopadi"
+      - "Effektiv `rw-`: umask qo'llanmaydi, mask `0666` so'rovidan olinadi"
+      - "To'liq `rwx`: default ACL dastur so'ragan rejimni umuman hisobga olmaydi"
+      - "Effektiv `r--`: mask `umask 022` dan olinadi, `077` esa e'tiborsiz qoladi"
     answer: 1
     explain: "Katalogda default ACL bo'lsa, umask qo'llanmaydi (umask(2)): rejim default ACL'dan va dasturning so'ralgan rejimidan olinadi. `touch` `0666` so'raydi, shuning uchun mask `rw-` bo'ladi va `devs` ning `rwx` yozuvi effektiv `rw-` bo'lib qoladi. Real mashinada aynan shu ko'rindi."
   - q: "Servis `ali` foydalanuvchisiga fayl uchun `r` bergan named user yozuvi bor, `other` esa `rwx`. `ali` yoza oladimi?"
     options:
-      - "Ha: `other` ruxsat bergan, `ali` esa qo'shimcha huquq oladi"
-      - "Ha: ruxsatlar yig'iladi (union)"
-      - "Yo'q: kernel birinchi mos kelgan yozuvni qo'llaydi: `ali` uchun named user yozuvi topildi va u `w` bermaydi, `other` ga o'tilmaydi"
-      - "Faqat mask yo'q bo'lsa yo'q"
+      - "Ha: `other` dagi `rwx` hammaga tegishli, `ali` ham shu huquqni oladi"
+      - "Ha: named user va `other` huquqlari yig'iladi (union), demak `w` bor"
+      - "Yo'q: mos kelgan named user yozuvi qo'llanadi, `other` ga o'tilmaydi"
+      - "Faqat mask `rw-` bo'lsa ha: mask `other` dagi `w` ni `ali` ga uzatadi"
     answer: 2
     explain: "Algoritm: egasi bo'lsa `user::`; aks holda mos named user bo'lsa o'sha (va mask); aks holda guruh yozuvlari; faqat hech biri mos kelmasa `other`. Named user yozuvi shuning uchun `other` dan torroq bo'lishi ham mumkin: ruxsatni cheklash uchun ham ishlatish mumkin. Bundan farq qiladigan faqat guruhlar: ularda bir nechta mos yozuvdan birortasi yetarli."
   - q: "Backup skripti `cp -r /srv/data /backup` bilan ko'chirdi, tiklangan fayllarda ACL va `user.checksum` atributlari yo'q. Nima qilish kerak?"
@@ -52,10 +52,10 @@ quiz:
     explain: "ACL va xattr faylning ma'lumoti emas, inode bilan bog'liq metama'lumot; oddiy `cp -r` ularni ko'chirmaydi (real tekshiruvda `cp` dan keyin `user.*` yo'qoldi, `cp -a` ularni saqladi). Backup vositasi ularni qo'llab-quvvatlashini va tiklashda target fayl tizimida ham yoqilganini tekshiring. Root bilan ko'chirish bu holatni o'zgartirmaydi."
   - q: "`setfattr -n trusted.tag -v 1 fayl` oddiy foydalanuvchi uchun `Operation not permitted` beradi, `user.tag` esa fayl egasi uchun ishlaydi. Nega?"
     options:
-      - "`trusted.*` faqat `CAP_SYS_ADMIN` ega jarayonlarga ko'rinadi va yoziladi; `user.*` esa oddiy fayl bitlari bo'yicha (o'qish uchun r, yozish uchun w) boshqariladi"
-      - "`user.*` har doim hamma uchun ochiq"
-      - "`trusted.*` faqat root hisobiga tegishli, UID bo'yicha"
-      - "ext4 faqat `user.*` ni qo'llaydi"
+      - "`trusted.*` `CAP_SYS_ADMIN` talab qiladi, `user.*` fayl bitlariga qaraydi"
+      - "`user.*` hamma uchun doim ochiq, `trusted.*` esa fayl egasigagina yopiq"
+      - "`trusted.*` UID bo'yicha tekshiriladi: uni faqat egasi UID 0 bo'lgan fayl oladi"
+      - "ext4 faqat `user.*` ni saqlaydi, `trusted.*` yozish uchun boshqa FS kerak"
     answer: 0
     explain: "xattr(7): `trusted` namespace `CAP_SYS_ADMIN` talab qiladi, `user` esa fayl ruxsat bitlariga bog'langan (regular fayl va katalog uchun). `security.*` (masalan `security.capability`, `security.selinux`) xavfsizlik modullari qoidasiga tayanadi, `system.*` (ACL) esa kernel tomonidan boshqariladi. Tekshiruv UID emas, capability bo'yicha."
 task:

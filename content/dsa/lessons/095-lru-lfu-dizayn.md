@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "LRU cache'da nega yakka bog'langan ro'yxat emas, doubly linked list ishlatiladi?"
     options:
-      - "Doubly ro'yxat xotirani kamroq oladi"
-      - "Hash map faqat doubly ro'yxat bilan ishlaydi"
-      - "Tugunni (kalit bo'yicha hash map'dan topilgan) ro'yxatning o'rtasidan O(1) da uzish uchun avvalgi tugunga ham ko'rsatkich kerak"
-      - "Yakka bog'langan ro'yxatda tugun qo'shib bo'lmaydi"
+      - "Doubly linked list har tugunga yakka ro'yxatdan kamroq xotira sarflaydi"
+      - "Hash map tugun havolasini faqat doubly ro'yxatda saqlab tura oladi"
+      - "Tugunni o'rtadan O(1) da uzish uchun oldingi tugunga ko'rsatkich kerak"
+      - "Yakka ro'yxatda yangi tugunni boshiga qo'shish O(n) vaqt talab qiladi"
     answer: 2
-    explain: "get yoki put paytida tugunni 'eng yangi' joyga ko'chirish uchun uni hozirgi joyidan uzish kerak. Tugun map orqali topiladi, lekin uning oldingi qo'shnisini topish yakka ro'yxatda O(n). prev ko'rsatkichi bo'lsa, uzish O(1). Doubly ro'yxat har tugunda ko'proq xotira oladi, shuning uchun birinchi variant noto'g'ri."
+    explain: "get yoki put paytida tugunni 'eng yangi' joyga ko'chirish uchun uni hozirgi joyidan uzish kerak. Tugun map orqali topiladi, lekin uning oldingi qo'shnisini topish yakka ro'yxatda O(n). prev ko'rsatkichi bo'lsa, uzish O(1). Doubly ro'yxat har tugunda ko'proq xotira oladi, shuning uchun u xotirani tejaydi degan fikr noto'g'ri."
   - q: "JS Map bilan LRU yozdingiz. put(key, value) da kalit allaqachon bor. Faqat map.set(key, value) chaqirsangiz nima xato bo'ladi?"
     options:
-      - "Xato bo'lmaydi: set har doim kalitni oxiriga suradi"
-      - "Dastur istisno tashlaydi"
-      - "Qiymat yangilanmaydi"
-      - "Qiymat yangilanadi, lekin kalit o'z joyida qoladi (eng yangi bo'lib qolmaydi), keyingi evict noto'g'ri kalitni o'chirishi mumkin"
+      - "Xato bo'lmaydi: set mavjud kalitni yangilab, uni tartib oxiriga suradi"
+      - "Istisno tashlanadi: mavjud kalitga set chaqirishdan oldin delete shart"
+      - "Qiymat yangilanmaydi: Map birinchi kiritilgan qiymatni saqlab qoladi"
+      - "Qiymat yangilanadi, lekin kalit joyida qolib, noto'g'ri evict bo'ladi"
     answer: 3
     explain: "MDN: Map kalitlarni birinchi marta kiritilgan tartibda saqlaydi; mavjud kalitga set tartibni o'zgartirmaydi. LRU'da yangilangan kalit eng yangi hisoblanishi kerak, shuning uchun avval delete, keyin set qilinadi. Aks holda yaqinda ishlatilgan kalit eskirgan deb o'chiriladi."
   - q: "LFU cache sig'imi 3. A 3 marta, B va C ikkala 1 martadan ishlatilgan (B avval, C keyin). Yangi D qo'shilganda kim chiqariladi?"
     options:
-      - "B: eng kam ishlatilganlar orasida eng uzoq vaqt ishlatilmagani"
-      - "C: eng yangi qo'shilgani"
-      - "A: eng eski kalit"
-      - "Tasodifiy biri"
+      - "B: kichik chastotalilarning eng eskisi"
+      - "C: chastotasi kichiklar ichida eng yangisi"
+      - "A: u cache'ga B va C dan oldin kirgan edi"
+      - "Tasodifan B yoki C: chastotalari bir xil"
     answer: 0
     explain: "LFU eng kam chastotali kalitni chiqaradi. B va C chastotasi 1, ular orasida tenglikni LRU qoidasi bilan hal qilamiz: kamroq vaqt oldin ishlatilgani qoladi, eskirog'i (B) chiqadi. Shuning uchun har bir chastota guruhi kiritilish tartibini saqlaydigan tuzilma (Map yoki ro'yxat)."
   - q: "Min stack'da faqat x < hozirgi minimum bo'lganda yordamchi min stack'ga yozasiz, pop'da esa asosiy stack bilan teng bo'lsa yordamchidan ham olasiz. 2, 1, 1 push qilib bir marta pop qilgandan so'ng getMin nima beradi va nega?"
     options:
-      - "1: ikkinchi 1 hali asosiy stack'da"
-      - "2: 1 qiymati ikki marta yozilmagani uchun yordamchi stack'dan 1 chiqib ketdi, garchi asosiy stack'da hali 1 bor"
-      - "Xato: bo'sh stack"
-      - "0"
+      - "1: asosiy stack'da ikkinchi 1 hali turgani uchun"
+      - "2: 1 faqat bir marta yozilgan edi va pop uni olib tashladi"
+      - "Xato chiqadi: pop yordamchi stack'ni bo'shatib qo'yadi"
+      - "Infinity: tepasi mos kelgach yordamchi stack tozalanadi"
     answer: 1
     explain: "Ikkinchi 1 uchun shart x < min yolg'on: yordamchi stack'ga yozilmaydi, lekin pop'da asosiy stack'ning tepasi (1) yordamchi tepasi (1) ga teng, shuning uchun yordamchidan 1 olib tashlanadi. Natijada min 2 bo'lib qoladi, haqiqiy min esa hali 1. To'g'risi: x <= min da yozish yoki har bir push'da (qiymat, joriy min) juftligini saqlash."
   - q: "Ichma-ich ro'yxatni oldindan to'liq yassilab massivga solish o'rniga stack bilan lazy iterator yozishning afzalligi nima?"
     options:
-      - "Vaqt murakkabligi O(1) bo'ladi hamma holatda"
-      - "Qo'shimcha xotira ro'yxat chuqurligiga mutanosib (O(d)), butun ma'lumotni nusxalamaymiz va faqat kerak bo'lganini hisoblaymiz"
-      - "next() chaqirmasdan qiymatlarni olish mumkin"
-      - "Kod doim qisqaroq bo'ladi"
+      - "Umumiy vaqt O(N) dan O(1) ga tushadi, chunki yassilash bajarilmaydi"
+      - "Qo'shimcha xotira O(d) (d - chuqurlik), ish kerak bo'lganda qilinadi"
+      - "next() chaqirilmasdan oldin ham istalgan indeksdagi qiymat olinadi"
+      - "Kod yassilashdan qisqaroq bo'ladi va stack hech qanday xotira olmaydi"
     answer: 1
     explain: "Oldindan yassilash O(N) xotira oladi (N - barcha sonlar) va hamma ishni boshida bajaradi. Lazy variant stack'da faqat joriy yo'l bo'ylab (chuqurlik d) holatni saqlaydi va har next() uchun zarur ishni qiladi. Umumiy vaqt ikkala holatda O(N), kod esa odatda uzunroq."
   - q: "Naive LRU: kalitlar ro'yxati massivda, har get'da indexOf va splice bilan boshiga olinadi. Sig'im c, har operatsiya narxi?"
     options:
-      - "O(1)"
-      - "O(log c)"
-      - "O(c): indexOf va splice massivni siljitadi"
-      - "O(c^2)"
+      - "O(1): yaqinda ishlatilgan kalit boshida tez topiladi"
+      - "O(log c): indexOf ro'yxatda binary search qiladi"
+      - "O(c): indexOf qidiradi va splice massivni siljitadi"
+      - "O(c^2): splice har siljishda indexOf'ni qayta chaqiradi"
     answer: 2
     explain: "indexOf kalitni topish uchun ro'yxatni ko'radi (O(c)), splice o'chirish va qo'shishda elementlarni siljitadi (O(c)). Bu c = 10^5 va 10^6 operatsiyada 10^11 atrofida amal. Hash map + doubly linked list har ikkisini O(1) ga tushiradi."
 task:

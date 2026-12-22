@@ -15,49 +15,49 @@ quiz:
   - q: "UPDATE jadvaldagi indekslanmagan ustunni o'zgartirdi va sahifada yangi versiya uchun joy bor. Nima sodir bo'ladi?"
     options:
       - "Yangi versiya boshqa sahifaga yoziladi va hamma indekslarga yangi yozuv qo'shiladi"
-      - "Eski versiya darhol o'chiriladi, chunki UPDATE o'z joyida yozadi"
-      - "Yangi versiya o'sha sahifada heap-only tuple sifatida yoziladi, indekslarga hech narsa qo'shilmaydi va eski versiya HOT chain'ga bog'lanadi"
-      - "UPDATE rad etiladi, chunki indekslanmagan ustun yangilanmaydi"
+      - "Eski versiya darhol o'chiriladi, chunki bunday UPDATE qiymatni joyida yozadi"
+      - "Yangi versiya shu sahifaga heap-only tuple bo'lib yoziladi, indekslarga yozuv qo'shilmaydi"
+      - "Yangi versiya shu sahifaga yoziladi, lekin har indeksga baribir yangi yozuv qo'shiladi"
     answer: 2
     explain: "Bu HOT update: eski versiya HEAP_HOT_UPDATED belgisini oladi, yangi versiya HEAP_ONLY_TUPLE bo'ladi va indekslar hamon chain boshidagi (root) line pointer'ga ishora qiladi. Hech bir indeks yozuvi qo'shilmagani uchun UPDATE arzonroq."
   - q: "Quyidagilardan qaysi biri UPDATE'ni HOT bo'lishiga to'sqinlik qiladi?"
     options:
-      - "Yangilanayotgan ustun biror indeksga kiritilgan yoki sahifada yangi versiya uchun joy yetmaydi"
-      - "Jadvalda birlamchi kalit bor"
-      - "UPDATE tranzaksiya ichida bajarilgan"
-      - "Jadval 1 GB dan katta"
+      - "O'zgargan ustun indeksda qatnashishi yoki sahifada joy yetmasligi"
+      - "Jadvalda birlamchi kalit borligi, uning qiymati o'zgarmasa ham"
+      - "UPDATE'ning BEGIN bilan ochilgan tranzaksiya ichida bajarilishi"
+      - "Jadval hajmining 1 GB dan oshib, bir nechta segmentga bo'linishi"
     answer: 0
     explain: "HOT uchun ikki shart: o'zgargan ustunlar hech bir indeksda qatnashmasligi va yangi versiya eskisi bilan bir sahifaga sig'ishi. Birlamchi kalitning mavjudligi yoki tranzaksiya HOT'ga to'sqinlik qilmaydi, qiymati o'zgarmasa indeks yozuvi kerak emas."
   - q: "Page pruning'ni kim va qachon ishga tushiradi?"
     options:
-      - "Faqat autovacuum, har naptime oralig'ida"
-      - "Jadvalga kirgan oddiy backend (SELECT, UPDATE, DELETE), agar sahifada tozalash mumkin bo'lgan eski versiya bo'lsa va bo'sh joy kam bo'lsa; VACUUM esa pruning'ni o'zi ham bajaradi"
-      - "Checkpointer, checkpoint paytida"
-      - "Faqat VACUUM FULL"
+      - "Autovacuum worker: har autovacuum_naptime oralig'ida navbatdagi sahifalarni tozalaydi"
+      - "Sahifaga kirgan oddiy backend (joy kam va eski versiya bo'lsa), VACUUM ham"
+      - "Checkpointer: checkpoint paytida dirty sahifalarni diskka yozishdan oldin tozalaydi"
+      - "Faqat VACUUM FULL: u jadvalni qayta yozayotganda eski versiyalarni tashlab ketadi"
     answer: 1
     explain: "heap_page_prune_opt sahifaga kirishda chaqiriladi va shartlar (yaroqli prune_xid, eski versiya hamma uchun ko'rinmas, bo'sh joy chegaradan kam yoki PageIsFull) bajarilsa va cleanup lock shartli olinsa, sahifani tozalaydi. VACUUM'ning heap scan bosqichi ham prune+freeze qiladi (30-dars)."
   - q: "Pruning'dan keyin HOT chain boshidagi line pointer qanday holatga tushadi va oraliqdagi o'lik heap-only tuple'lar nima bo'ladi?"
     options:
-      - "Boshi o'chiriladi (unused), oraliqdagilar dead bo'lib qoladi"
-      - "Hammasi normal holatda qoladi, faqat xmax tozalanadi"
-      - "Hamma line pointer darhol unused bo'ladi va chain yo'qoladi"
-      - "Boshi redirect bo'lib, chain'dagi birinchi tirik versiyaga ishora qiladi; oraliqdagi o'lik heap-only tuple'lar line pointer'i bilan birga unused bo'ladi"
+      - "Boshi unused bo'ladi, oraliqdagi o'lik versiyalar esa VACUUM'gacha dead bo'lib qoladi"
+      - "Hamma line pointer normal holatda qoladi, o'lik versiyalarning xmax'i tozalanadi"
+      - "Hamma line pointer darhol unused bo'ladi va indekslar tirik versiyaga qayta yoziladi"
+      - "Boshi redirect bo'ladi, oraliqdagi o'lik heap-only tuple'lar esa darhol unused bo'ladi"
     answer: 3
     explain: "Indekslar root line pointer'ga ishora qilgani uchun u o'chirilmaydi, LP_REDIRECT bo'ladi va tirik versiyaga yo'naltiradi. Heap-only tuple'larga indeks yozuvi yo'q, shuning uchun ularning line pointer'lari bevosita LP_UNUSED bo'ladi va qayta ishlatiladi. Laboratoriyada 53 versiyadan 1 redirect va 1 tirik qoldi."
   - q: "HOT bo'lmagan UPDATE'lar (indekslangan ustun o'zgargan) ko'p. Pruning ulardan keyin nima qoldiradi va oxirgi tozalashni kim bajaradi?"
     options:
-      - "Hammasini unused qiladi, VACUUM kerak emas"
-      - "Tuple tanasini o'chirib, line pointer'ni LP_DEAD qoldiradi, chunki indeks yozuvlari hali unga ishora qiladi; line pointer'ni faqat VACUUM (indekslarni tozalagandan keyin) unused qiladi"
-      - "Hech narsa: pruning faqat HOT chain'larda ishlaydi"
-      - "Tuple tanasini ham, line pointer'ni ham o'chiradi, indekslarni esa checkpointer tozalaydi"
+      - "Pruning tanani ham, uyani ham unused qiladi, shuning uchun VACUUM'ga ish qolmaydi"
+      - "LP_DEAD line pointer qoladi, uni indekslar tozalangach VACUUM unused qiladi"
+      - "Pruning bunday versiyalarga tegmaydi: u faqat HOT chain'lardagi tuple'larni tozalaydi"
+      - "Pruning tana va uyani o'chiradi, indeks yozuvlarini esa keyin checkpointer tozalaydi"
     answer: 1
     explain: "Prune dead tuple tanasini bo'shatadi (joy qaytadi), lekin line pointer LP_DEAD sifatida qoladi, chunki indekslar ishora qiladi. Indeks yozuvlarini faqat VACUUM index vacuum bosqichida tozalaydi, shundan keyin heap vacuum line pointer'ni LP_UNUSED qiladi. Laboratoriyada nohot jadvalida 52 LP_DEAD qoldi."
   - q: "Jadvalda tez-tez UPDATE bo'ladi va indekslanmagan ustun o'zgaradi, lekin deyarli hamma UPDATE'lar HOT bo'lmayapti. Eng ehtimolli sabab va yechim qaysi?"
     options:
-      - "Sahifalar to'la: sahifada yangi versiya uchun joy yo'q. Fillfactor'ni 100 dan pastga tushirish sahifada HOT uchun joy qoldiradi"
-      - "autovacuum o'chirilgan: HOT faqat autovacuum yoqilganda ishlaydi"
-      - "Jadvalda TOAST ustun bor: HOT TOAST bilan mumkin emas"
-      - "max_connections kichik"
+      - "Sahifalar to'la va yangi versiyaga joy yo'q: fillfactor'ni 100 dan pastga tushirish kerak"
+      - "autovacuum o'chirilgan: HOT u yoqilgandagina ishlaydi, shuning uchun uni yoqish kerak"
+      - "Jadvalda TOAST ustun bor: bunday jadvalda HOT bo'lmaydi, ustunni ajratish kerak"
+      - "max_connections kichik: pruning uchun backend yetishmaydi, qiymatni oshirish kerak"
     answer: 0
     explain: "Sahifa to'lib qolsa yangi versiya boshqa sahifaga ketadi va HOT bo'lmaydi. Fillfactor (masalan 80-90) sahifada joy qoldiradi. Ikkinchi mumkin bo'lgan sabab: o'zgaradigan ustun biror indeksda qatnashishi. Autovacuum HOT'ga bevosita bog'liq emas, pruning'ni backend'lar ham qiladi."
 task:

@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Jadvalning 75% qatori o'chirildi va VACUUM bajarildi, lekin o'chirilgan qatorlar jadval bo'ylab tekis tarqalgan edi. pg_relation_size deyarli o'zgarmadi. Nega?"
     options:
-      - "VACUUM faqat indeksni tozalaydi, jadval faylini umuman o'zgartirmaydi"
-      - "VACUUM bo'sh joyni faqat jadvalning oxiridagi to'liq bo'sh sahifalar bo'lsa OS'ga qaytaradi; o'rtadagi bo'sh joy jadval ichida qayta ishlatish uchun qoladi"
-      - "Server avtomatik ravishda kamaytirishni keyinga qoldiradi va keyingi checkpoint'da fayl qisqaradi"
-      - "Dead tuple'lar VACUUM dan keyin ham saqlanadi, ularni faqat ANALYZE o'chiradi"
+      - "VACUUM indekslarni tozalaydi, heap faylining hajmi va ichidagi bo'sh joyga esa tegmaydi"
+      - "OS'ga faqat fayl oxiridagi bo'sh sahifalar qaytadi, o'rtadagi joy jadval ichida qoladi"
+      - "Server faylni qisqartirishni kechiktiradi va uni keyingi checkpoint paytida bajaradi"
+      - "Dead tuple'lar VACUUM'dan keyin ham saqlanadi, ularni keyingi ANALYZE o'chiradi"
     answer: 1
     explain: "VACUUM dead tuple joyini free space map orqali qayta ishlatishga tayyorlaydi, lekin faylni qisqartira olmaydi, agar oxirgi sahifalar bo'sh bo'lmasa (truncate faqat oxiridagi bo'sh sahifalarni oladi, 30-dars). Hajmni qaytarish uchun jadvalni qayta yozish kerak."
   - q: "pgstattuple natijasida table_len = 100 MB, tuple_percent = 20, dead_tuple_percent = 5, free_percent = 70. Bu nimani bildiradi?"
     options:
-      - "Jadval asosan bo'sh joydan iborat: bloat bor, VACUUM FULL yoki REPACK hajmni 5 martaga yaqin kamaytiradi"
-      - "Jadvalda 70% dead tuple bor, shuning uchun autovacuum ishlamayapti"
-      - "Jadval sog'lom: free_percent yuqori bo'lishi normal"
-      - "Faqat 5% tuple tirik qolgan"
+      - "Jadval asosan bo'sh joy: bloat bor, qayta yozish hajmni ancha kamaytiradi"
+      - "Jadvalning 70% qismi dead tuple: autovacuum umuman ishlamayotganini bildiradi"
+      - "Jadval sog'lom: free_percent qanchalik yuqori bo'lsa, UPDATE uchun shuncha yaxshi"
+      - "Tirik tuple'lar 5% qolgan: ma'lumotning katta qismi o'chirilgan deb hisoblanadi"
     answer: 0
     explain: "Tirik tuple'lar faqat 20% joyni egallaydi, 70% bo'sh joy. Bu VACUUM allaqachon dead tuple'larni tozalagan, lekin joy jadval ichida qolgan holat. Qayta yozish jadvalni 20 MB ga yaqin hajmga qisqartiradi. Dead tuple 5% esa VACUUM kutayotgan ish."
   - q: "Production jadvalida qulfsiz bloat'ni yo'qotish kerak va PostgreSQL 19 ishlatilmoqda. Qaysi variant qulf nuqtai nazaridan to'g'ri?"
     options:
-      - "VACUUM FULL: u faqat qisqa vaqt SHARE qulf oladi"
-      - "REPACK (oddiy): u CONCURRENTLY bo'lmasa ham faqat ROW EXCLUSIVE qulf oladi"
-      - "REPACK CONCURRENTLY yoki pg_repack: asosiy ish davomida o'qish va yozish ruxsat, faqat oxirida qisqa ACCESS EXCLUSIVE qulf kerak"
-      - "REINDEX: u jadvalni qayta yozadi va hech qanday qulf olmaydi"
+      - "VACUUM FULL: u butun ish davomida faqat o'qishga xalaqit bermaydigan SHARE qulf oladi"
+      - "Oddiy REPACK: CONCURRENTLY'siz ham ish davomida ROW EXCLUSIVE qulf bilan cheklanadi"
+      - "REPACK CONCURRENTLY yoki pg_repack: eksklyuziv qulf faqat oxirida, qisqa vaqtga olinadi"
+      - "Oddiy REINDEX: u jadvalni indeks tartibida qayta yozadi va yozuvlarni bloklamaydi"
     answer: 2
     explain: "VACUUM FULL va oddiy REPACK butun ish davomida ACCESS EXCLUSIVE qulf ushlab turadi: o'qish ham bloklanadi. CONCURRENTLY (PostgreSQL 19) va pg_repack o'zgarishlarni log'lab, oxirida almashtiradi va faqat shu paytda qisqa eksklyuziv qulf oladi. Oddiy REINDEX ham jadvalga yozishni bloklaydi (REINDEX CONCURRENTLY alohida buyruq)."
   - q: "REPACK CONCURRENTLY haqida qaysi gap hujjatga mos?"
     options:
-      - "U partitioned va UNLOGGED jadvallarda ham ishlaydi"
-      - "U MVCC bo'yicha to'liq xavfsiz: eski snapshot'lar jadvalni oldingidek ko'radi"
-      - "Unga alohida sozlama kerak emas, standart sozlamalar yetadi"
-      - "U MVCC-safe emas: repack commit bo'lgandan keyin ham eski snapshot ishlatayotgan tranzaksiya jadvalni bo'sh ko'rishi mumkin, va u replikatsiya slot'larini talab qiladi"
+      - "U partitioned va UNLOGGED jadvallarda ham cheklovsiz ishlaydi"
+      - "U to'liq MVCC-safe: eski snapshot'lar jadvalni oldingidek ko'radi"
+      - "Unga alohida sozlama ham, replication slot ham kerak bo'lmaydi"
+      - "U MVCC-safe emas: eski snapshot jadvalni bo'sh ko'rishi mumkin"
     answer: 3
     explain: "Hujjatdagi ogohlantirish: CONCURRENTLY MVCC-safe emas, repack commit'idan oldin olingan snapshot jadvalni bo'sh ko'radi. Yana max_repack_replication_slots va primary key yoki replica identity kerak; partitioned, unlogged va katalog jadvallarda ishlamaydi."
   - q: "Indeks hajmi jadval hajmiga nisbatan ortiqcha o'sib ketgan (indeks bloat). Jadvalning o'zi sog'lom. Eng oddiy va aniq yechim qaysi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "B-tree sahifalari bir marta ajratilgandan keyin VACUUM ularni qayta ishlatishi mumkin, lekin bo'sh ko'p sahifali indeksni qisqartira olmaydi. REINDEX uni noldan quradi. Laboratoriyada 57 sahifali indeks REINDEX dan keyin 16 sahifaga tushdi. VACUUM FULL ham indekslarni qayta quradi, lekin keraksiz jadvalni ham qayta yozadi."
   - q: "Jadvalni qayta yozishdan oldin nimani tekshirish kerak? (REPACK, VACUUM FULL va pg_repack uchun umumiy)"
     options:
-      - "Faqat jadvalda dead tuple yo'qligini"
-      - "Faqat autovacuum yoqilganini"
-      - "Diskda jadval va uning barcha indekslari yig'indisiga teng bo'sh joy borligini, chunki yangi nusxa eskisi o'chirilishidan oldin yaratiladi"
-      - "Hech narsani: qayta yozish joyni faqat bo'shatadi"
+      - "Jadvalda dead tuple qolmaganini: aks holda ular yangi faylga ham ko'chib o'tadi"
+      - "autovacuum yoqilganini: qayta yozish oxirgi tozalashni aynan unga topshiradi"
+      - "Diskda jadval va indekslarining yangi nusxasiga yetadigan bo'sh joy borligini"
+      - "Maxsus tekshiruv shart emas: qayta yozish ish davomida joyni faqat bo'shatadi"
     answer: 2
     explain: "REPACK ref sahifasi: jadval va barcha indekslarning vaqtinchalik nusxasi yaratiladi, shuning uchun jadval va indekslar yig'indisiga teng bo'sh disk joyi kerak. Ya'ni bloat'ni yo'qotish operatsiyasi vaqtincha disk ishlatilishini oshiradi."
 task:

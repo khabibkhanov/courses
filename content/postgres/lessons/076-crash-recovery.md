@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Server OOM killer tomonidan o'ldirildi (SIGKILL) va qayta ishga tushirildi. Qaysi belgi bo'yicha PostgreSQL crash recovery kerakligini biladi?"
     options:
-      - "pg_wal ichida 'recovery.signal' fayli bor"
-      - "Postmaster log faylining oxirgi qatori 'ERROR' bilan tugagan"
-      - "pg_control faylidagi klaster holati 'toza to'xtatilgan' emas (DB_SHUTDOWNED emas); toza to'xtatishda shutdown checkpoint shu holatni yozadi"
-      - "WAL'dagi oxirgi yozuv COMMIT emas"
+      - "pg_wal ichida server o'zi qoldirgan `recovery.signal` fayli bor-yo'qligidan"
+      - "Server log faylining oxirgi qatori 'shutdown' xabari bilan tugamaganidan"
+      - "pg_control dagi klaster holati toza to'xtatilgan deb belgilanmaganidan"
+      - "WAL'dagi eng oxirgi yozuv tranzaksiyaning COMMIT yozuvi emasligidan"
     answer: 2
     explain: "Toza to'xtatishda shutdown checkpoint yoziladi va pg_control holati 'shut down' bo'ladi. SIGKILL yoki quvvat uzilishidan keyin holat 'in production' qoladi, shuning uchun startup crash recovery'ni boshlaydi ('database system was not properly shut down; automatic recovery in progress'). recovery.signal arxivdan tiklashni so'raydi, crash recovery'ni emas. Log faylini server tekshirmaydi."
   - q: "REDO paytida yozuv sahifaga tegadi, lekin shu yozuvda sahifa nusxasi (FPI) yo'q. Sahifaning diskdagi LSN'i yozuvning oxirgi LSN'idan katta yoki teng. Nima bo'ladi?"
     options:
-      - "Yozuv o'tkazib yuboriladi (BLK_DONE): o'zgarish sahifada allaqachon bor, shuning uchun REDO takroran xavfsiz"
-      - "Yozuv ikkinchi marta qo'llanadi: bu zararsiz"
-      - "Server PANIC bilan to'xtaydi, chunki sahifa WAL'dan oldinda"
-      - "Sahifa diskdan o'chiriladi va nol sahifa yaratiladi"
+      - "Yozuv o'tkazib yuboriladi: o'zgarish sahifada allaqachon bor"
+      - "Yozuv ikkinchi marta qo'llanadi: REDO takrori zararsiz"
+      - "Server PANIC beradi: sahifa WAL yozuvidan oldinda turibdi"
+      - "Sahifa nollanib, WAL boshidan qayta yig'ib chiqiladi"
     answer: 0
     explain: "xlogutils'dagi qoida: yozuvning oxiri sahifa LSN'idan katta bo'lmasa, sahifa shu yozuvdan keyingi holatda. Ikkinchi marta qo'llash, masalan, tuple'ni ikki marta qo'shar edi, shuning uchun o'tkazib yuboriladi. Sahifa LSN'i WAL'ning joriy oxiridan katta bo'lishi mumkin emas, PANIC bu holat uchun emas."
   - q: "Crash paytida tranzaksiya ichida 5000 qator INSERT qilingan, lekin COMMIT yozuvi WAL'ga yetib ulgurmagan edi. Recovery'dan keyin bu qatorlar bilan nima?"
     options:
-      - "Recovery 5000 qatorni WAL'dan qaytarib o'chiradi (undo)"
-      - "Qatorlar ko'rinadi, chunki INSERT yozuvlari WAL'da bor"
-      - "Server qatorlarni faqat standby'da saqlaydi"
-      - "REDO ularni heap'ga qaytaradi, lekin tranzaksiya pg_xact'da commit bo'lmagani uchun ular hech kimga ko'rinmaydi; keyinchalik VACUUM tozalaydi"
+      - "Recovery undo bosqichida WAL'ni o'qib, bu 5000 qatorni heap'dan o'chiradi"
+      - "Qatorlar hammaga ko'rinadi, chunki INSERT yozuvlari WAL'da saqlanib qolgan"
+      - "Recovery commit yozuvi yo'q tranzaksiyaning WAL yozuvlarini qo'llamaydi"
+      - "REDO ularni tiklashi mumkin, lekin commit yo'qligi sabab ular ko'rinmaydi"
     answer: 3
     explain: "PostgreSQL'da undo bosqichi yo'q: REDO hamma yozuvni, shu jumladan tugamagan tranzaksiyalarniki ham, qayta o'ynaydi. Commit yozuvi bo'lmagani uchun tranzaksiya abort hisoblanadi va MVCC qoidalari uning tuple'larini ko'rsatmaydi. Bu 18-20-darslardagi qoidalar. Qatorlarni jismonan VACUUM olib tashlaydi."
   - q: "Crash'dan keyin qayta ishga tushish 12 daqiqa davom etdi. checkpoint_timeout = 30min, max_wal_size = 100GB edi. Eng samarali dastlabki chora?"
     options:
-      - "fsync ni o'chirish"
-      - "Tiklash vaqti oxirgi checkpoint'dan crash'gacha yozilgan WAL hajmiga bog'liq: checkpoint_timeout va max_wal_size ni kamaytirish va o'lchash"
-      - "shared_buffers ni oshirish"
-      - "wal_level ni minimal qilish"
+      - "fsync ni o'chirib, REDO'dagi flush kutishini yo'qotish"
+      - "checkpoint_timeout va max_wal_size ni kamaytirib, o'lchash"
+      - "shared_buffers ni oshirib, REDO o'ynaydigan WAL hajmini kamaytirish"
+      - "wal_level ni minimal qilib, tiklanishda o'qiladigan WAL'ni yo'qotish"
     answer: 1
     explain: "REDO uzog'i bilan oxirgi checkpoint'dan beri yozilgan WAL'ni o'ynaydi. Interval qancha katta bo'lsa, tiklash shuncha uzoq. Shuning uchun 30 daqiqa va 100 GB bu yerda asosiy shubha. fsync o'chirish xavfsizlikni buzadi va tiklashni tezlashtirmaydi. shared_buffers REDO hajmini o'zgartirmaydi. wal_level = minimal arxivlash va replikatsiyani buzadi, bu holatda ma'nosiz."
   - q: "Startup log'ida: 'invalid record length at 0/7A3F000: expected at least 24, got 0' va undan keyin 'redo done at 0/7A3EF28'. Bu nimani anglatadi?"
     options:
-      - "Odatiy holat: WAL o'qish yaroqsiz (nol) yozuvga yetdi, ya'ni yozilgan WAL tugadi; REDO oxirgi yaroqli yozuvda to'xtadi"
-      - "WAL buzilgan, server ishga tushmaydi"
-      - "Server arxivdan yangi WAL so'rayapti"
-      - "Checkpoint yozuvi topilmadi"
+      - "Odatiy holat: yozilgan WAL oxiriga yetildi va REDO shu yerda to'xtadi"
+      - "WAL'ning o'rtasi buzilgan: server ma'lumot yo'qotib, ishga tushmaydi"
+      - "Server keyingi WAL segmentini arxivdan so'rayapti va uni kutib turibdi"
+      - "Oxirgi checkpoint yozuvi topilmadi va tiklash boshidan boshlanadi"
     answer: 0
     explain: "Crash recovery WAL oxirini maxsus belgi bilan emas, o'qib bo'lmaydigan yozuv bilan aniqlaydi: segment ichida hali yozilmagan (nol) joy, noto'g'ri CRC yoki prev-link. Bu oxirgi yaroqli yozuvdan keyingi joy. Checkpoint yozuvi topilmasa, xabar boshqa ('could not locate a valid checkpoint record') va u PANIC."
   - q: "REDO tugadi. Server ulanishlarni qabul qilishdan oldin yana nimalar bo'ladi?"
     options:
-      - "Hech narsa: ulanishlar darhol ochiladi"
-      - "Barcha jadvallarda VACUUM FULL"
-      - "Unlogged jadvallar init fork'dan bo'shatiladi va end-of-recovery checkpoint bajariladi"
-      - "Barcha indekslar qayta quriladi"
+      - "Boshqa ish qolmaydi: REDO tugashi bilan ulanish ochiladi"
+      - "Barcha jadvallar VACUUM FULL qilinib, o'lik tuple'lar tozalanadi"
+      - "Unlogged jadvallar bo'shatiladi va checkpoint bajariladi"
+      - "Barcha indekslar heap asosida boshidan qayta qurib chiqiladi"
     answer: 2
     explain: "Unlogged jadval WAL'siz, uning holati crash'dan keyin noma'lum: shuning uchun recovery ularni init fork'dagi bo'sh holatga qaytaradi. So'ngra end-of-recovery checkpoint so'raladi (tez, kutib turiladi). Indekslar WAL bilan REDO'da tiklangan, qayta qurish kerak emas, VACUUM FULL ham."
 task:

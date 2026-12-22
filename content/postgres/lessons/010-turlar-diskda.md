@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Ikki jadval: A (flag boolean, id bigint) va B (id bigint, flag boolean). Har ikkisida bitta qator. Qaysi biri va nega kichik?"
     options:
-      - "A kichik: boolean eng kichik tur, shuning uchun u birinchi turishi kerak"
-      - "Ikkalasi bir xil: ustunlar tartibi diskdagi hajmga ta'sir qilmaydi, faqat so'rov natijasida ko'rinadi"
-      - "B kichik: bigint 8 baytga tekislanadi, A da boolean'dan keyin 7 bayt padding qo'yiladi (ma'lumot 16 bayt), B da esa padding yo'q (9 bayt)"
-      - "A kichik: PostgreSQL boolean ni bigint ichiga joylaydi"
+      - "A kichik: boolean eng kichik tur, birinchi turganda bigint oldida padding talab qilinmaydi"
+      - "Ikkalasi bir xil: ustunlar tartibi diskdagi hajmga emas, so'rov natijasining tartibiga ta'sir qiladi"
+      - "B kichik: A jadvalda boolean'dan keyin bigint tekislanishi uchun 7 bayt padding qo'shiladi"
+      - "A kichik: PostgreSQL boolean'ni keyingi bigint qiymatining ortiqcha baytlari ichiga joylaydi"
     answer: 2
-    explain: "typalign = d bo'lgan bigint qiymati 8 ga karrali offsetdan boshlanishi kerak. A jadvalda boolean 0-baytda, undan keyin bigint 8-baytdan boshlanadi: 7 bayt padding, jami 16. B da bigint 0-baytda, boolean 8-baytda: jami 9 bayt. Tartib diskdagi hajmga ta'sir qiladi, birinchi va to'rtinchi variantlar noto'g'ri."
+    explain: "typalign = d bo'lgan bigint qiymati 8 ga karrali offsetdan boshlanishi kerak. A jadvalda boolean 0-baytda, undan keyin bigint 8-baytdan boshlanadi: 7 bayt padding, jami 16. B da bigint 0-baytda, boolean 8-baytda: jami 9 bayt. Tartib diskdagi hajmga ta'sir qiladi, shuning uchun A ni kichik deb ko'rsatadigan sabablar ham noto'g'ri."
   - q: "uuid ustuni (16 bayt, typalign = c) boolean ustunidan keyin keladi. Orada padding bo'ladimi?"
     options:
-      - "Yo'q: typalign = c alignment talab qilmaydi, uuid har qanday offsetdan boshlanadi"
-      - "Ha, 7 bayt: 8 baytga tekislash"
-      - "Ha, 15 bayt: 16 baytga tekislash, chunki uuid 16 bayt"
-      - "Ha, 3 bayt: 4 baytga tekislash"
+      - "Yo'q: typalign = c, istalgan offset mos"
+      - "Ha, 7 bayt: uuid 8 baytli chegaraga tekislanadi"
+      - "Ha, 15 bayt: uuid o'z hajmi 16 ga tekislanadi"
+      - "Ha, 3 bayt: uuid 4 baytli chegaraga tekislanadi"
     answer: 0
     explain: "Alignment turning hajmiga emas, typalign belgisiga bog'liq: uuid ning typalign = c (char alignment), ya'ni 1 bayt chegarasi, shuning uchun padding kerak emas. Laboratoriyada pg_type: uuid 16 bayt, c. Aksincha bigint, float8 va timestamptz 8 bayt hajmli va d alignment talab qiladi."
   - q: "Quyidagi ustunlar to'plami uchun qaysi tartib qator hajmini eng kichik qiladi: smallint, boolean, bigint, int, boolean (hammasi NOT NULL, text yo'q)?"
@@ -35,37 +35,37 @@ quiz:
       - "bigint, int, smallint, boolean, boolean"
       - "int, bigint, smallint, boolean, boolean"
     answer: 2
-    explain: "Eng katta alignment'lilardan boshlaymiz: bigint (0-8), int (8-12), smallint (12-14), boolean (14), boolean (15): jami 16 bayt, padding yo'q. Boshqa tartiblarda padding paydo bo'ladi, masalan to'rtinchi variantda int dan keyin bigint 8 ga tekislanishi uchun 4 bayt yo'qoladi."
+    explain: "Eng katta alignment'lilardan boshlaymiz: bigint (0-8), int (8-12), smallint (12-14), boolean (14), boolean (15): jami 16 bayt, padding yo'q. Boshqa tartiblarda padding paydo bo'ladi, masalan int, bigint, smallint tartibida int dan keyin bigint 8 ga tekislanishi uchun 4 bayt yo'qoladi."
   - q: "text ustunida 'abc' saqlangan. Jadvalning o'zida pg_column_size(v) = 4, lekin pg_column_size('abc'::text) = 7 chiqdi. Nega farq bor?"
     options:
-      - "Jadvalda qiymat siqiladi, literal esa siqilmaydi"
-      - "Jadvalda qiymat 1 baytli qisqa header bilan saqlanadi (1 + 3), xotiradagi literal esa 4 baytli header bilan (4 + 3)"
-      - "pg_column_size jadvaldagi qiymat uchun faqat belgilar sonini qaytaradi"
-      - "Literal uchun ikki marta hisoblanadi: matn va NULL terminator"
+      - "Jadvalga yozishda 'abc' pglz bilan siqiladi, xotiradagi literal esa siqilmagan holda qoladi"
+      - "Jadvalda qiymat header'i 1 baytli (1 + 3), literalda esa 4 baytli (4 + 3)"
+      - "Jadvaldagi qiymat uchun pg_column_size belgilarni sanab, ustiga bitta til kodi baytini qo'shadi"
+      - "Literalda matndan keyin NULL terminator va 2 bayt tur belgisi saqlanadi, jadvalda esa yo'q"
     answer: 1
     explain: "126 baytgacha qiymat diskda 1 baytli header (varatt.h: qisqa varlena, alignment talab qilmaydi) bilan yoziladi, shuning uchun 'abc' 4 bayt. Xotiradagi (hali jadvalga yozilmagan) qiymat odatiy 4 baytli header bilan turadi. Siqish bu qisqa qiymatda bo'lmaydi, NULL terminator esa PostgreSQL'ning text turida yo'q."
   - q: "50 million qatorli jadvalda har qatorda 8 bayt padding yo'qotilmoqda. Ustunlarni qayta tartiblash uchun nima qilish kerak?"
     options:
-      - "ALTER TABLE ... ALTER COLUMN ... SET POSITION bilan ustunni ko'chirish"
-      - "Hech narsa: PostgreSQL ustunlarni VACUUM paytida o'zi qayta tartiblaydi"
-      - "Ustunlarni jadvalni yaratgandan keyin pg_attribute.attnum ni UPDATE bilan o'zgartirish"
-      - "Yangi tartibda yangi jadval yaratib, ma'lumotni ko'chirish (INSERT ... SELECT yoki pg_dump/restore orqali) va eskisini almashtirish"
+      - "`ALTER TABLE ... ALTER COLUMN ... SET POSITION` bilan ustunlarni kerakli o'ringa ko'chirish"
+      - "Hech narsa: jadvalda `VACUUM FULL` ishga tushganda ustunlar hajmiga qarab o'zi qayta tartiblanadi"
+      - "Jadvalni to'xtatib, `pg_attribute.attnum` qiymatlarini `UPDATE` bilan yangi tartibga o'zgartirish"
+      - "Yangi tartibli jadval yaratib, ma'lumotni unga ko'chirish va eski jadvalni yangisiga almashtirish"
     answer: 3
     explain: "Ustunlar tartibi (attnum) jadval yaratilganda belgilanadi va mavjud jadvalda o'zgartirilmaydi, bunday ALTER TABLE buyrug'i yo'q. Katalogni qo'lda o'zgartirish diskdagi tuple'larni ma'nosiz qiladi (bu tuple'lar eski tartibda yozilgan). VACUUM tuple tuzilishiga tegmaydi. To'g'ri yo'l: yangi tartibli jadvalga ko'chirish va almashtirish, odatda ish yukini to'xtatmaslik uchun bosqichma-bosqich."
   - q: "Jadval (id int, v text, n int), qator (1, 'ab', 7). Ma'lumot qismi 12 bayt chiqdi. Agar ustunlar (id, n, v) tartibida bo'lsa, 11 bayt chiqdi. Birinchisida bir baytning yo'qolishi qayerdan?"
     options:
-      - "v dan keyin n (int, typalign = i) 4 chegarasiga tekislanadi: id 0-4, v 1 baytli header + 2 bayt = 4-7, 1 bayt padding, n 8-12"
-      - "text ustuni har doim 1 bayt qo'shimcha terminator saqlaydi"
-      - "n ustuni oxirida turganda NULL bitmap qo'shiladi"
-      - "int ustuni text'dan keyin bo'lsa 8 baytga tekislanadi"
+      - "`v` dan keyingi int 4 ga tekislanadi, shuning uchun 1 bayt padding qo'yiladi"
+      - "text qiymati oxirida 1 baytli terminator saqlaydi, (id, n, v) tartibida u tushib qoladi"
+      - "`n` oxirgi ustun bo'lgani uchun qatorga 1 baytli null bitmap ham qo'shib yoziladi"
+      - "`n` text'dan keyin kelgani uchun 8 baytga tekislanib, 1 bayt padding talab qiladi"
     answer: 0
-    explain: "Qisqa varlena 3 bayt (1 header + 2 belgi) oladi va 4-baytdan 7-baytgacha turadi. Keyingi int 4 ga karrali offsetdan boshlanishi kerak: 7 emas, 8. Bitta bayt padding. Ustunlar (id, n, v) tartibida int'lar 0-8 da yonma-yon, text 8-11 da, padding yo'q. Tekislash int uchun 4 bayt, 8 emas (to'rtinchi variant xato)."
+    explain: "Qisqa varlena 3 bayt (1 header + 2 belgi) oladi va 4-baytdan 7-baytgacha turadi. Keyingi int 4 ga karrali offsetdan boshlanishi kerak: 7 emas, 8. Bitta bayt padding. Ustunlar (id, n, v) tartibida int'lar 0-8 da yonma-yon, text 8-11 da, padding yo'q. Tekislash int uchun 4 bayt, shuning uchun int 8 baytga tekislanadi degan fikr xato."
   - q: "t_bad jadvalida tuple 64 bayt (lp_len = 64), t_good da 47 bayt. 100 000 qatordan keyin sahifalar soni 834 va 637. Nega farq 64/47 dan kamroq?"
     options:
-      - "Chunki PostgreSQL katta jadvallarni siqadi"
-      - "Sahifada har tuple MAXALIGN (8 bayt) ga yaxlitlanadi (64 va 48) va ustiga 4 baytlik line pointer qo'shiladi (68 va 52): nisbat 68/52 ga yaqin, 64/47 emas"
-      - "Chunki birinchi sahifada boshqa ma'lumot ko'p"
-      - "Chunki lp_len padding'ni hisobga olmaydi, sahifa hisoblaydi"
+      - "Katta jadvalda PostgreSQL sahifalarni fonda siqadi va t_bad ko'proq siqilib, farq kamayadi"
+      - "Har tuple 8 baytga yaxlitlanib, ustiga line pointer qo'shiladi: haqiqiy nisbat 68/52 ga yaqin"
+      - "Birinchi sahifada xizmat ma'lumoti ko'p joy oladi va bu ikki jadval nisbatini tekislab yuboradi"
+      - "lp_len padding'ni hisobga olgan, sahifada esa padding tashlanib, tuple'lar zich joylanadi"
     answer: 1
     explain: "Sahifadagi haqiqiy joy: MAXALIGN(lp_len) + 4. 47 bayt 48 ga yaxlitlanadi va 52 ga aylanadi, 64 esa 68. 8168 / 68 = 120 qator, 8168 / 52 = 157 qator: 100 000 qator uchun 834 va 637 sahifa. Hisob header va line pointer ham joy olishini ko'rsatadi, shuning uchun foiz ma'lumot qismidagi farqdan kichik. Siqish bu yerda ishtirok etmaydi."
 task:

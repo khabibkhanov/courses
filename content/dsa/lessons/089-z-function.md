@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "s = \"aabaaaba\", Z-quti [4, 8) (l = 4, r = 8), z[3] = 2. Qo'shimcha taqqoslashsiz z[7] nechaga teng?"
     options:
-      - "2: chunki z[7 - 4] = z[3] = 2"
-      - "1: quti 8 da tugaydi, 7 pozitsiyadan keyin faqat bitta belgi qoladi, shuning uchun min(r - i, z[i - l]) = min(1, 2) = 1"
-      - "0: 7 pozitsiya qutining oxirida"
-      - "3: z[3] + 1"
+      - "2: nusxa qoidasi bo'yicha z[7] = z[7 - 4] = z[3]"
+      - "1: quti 8 da tugaydi, min(8 - 7, z[3]) = 1"
+      - "0: 7-pozitsiyada moslik qolmaydi"
+      - "3: z[3] + 1, chunki quti yana bitta belgi beradi"
     answer: 1
     explain: "Nusxa qoidasi: z[i] = min(r - i, z[i - l]). Quti ichidagi simmetriya faqat qutining oxirigacha kafolatlangan: r - i = 1 belgi. z[3] = 2 esa qutidan tashqariga chiqadi, uni nusxalab bo'lmaydi. Darsdagi jadvalda z[7] = 1."
   - q: "Z-function ichida while (i + k < n && s[k] === s[i + k]) k++ sikli bor, shunga qaramay umumiy vaqt O(n). Nega?"
     options:
-      - "Chunki while sikli hamma vaqt bir marta ishlaydi"
-      - "Chunki satr tartiblangan"
-      - "Chunki z massivi oldindan to'ldirilgan"
-      - "Har bir muvaffaqiyatli taqqoslash r ni o'ngga suradi (r kamaymaydi va n dan oshmaydi), muvaffaqiyatsiz taqqoslash har i uchun ko'pi bilan bitta: jami 2n dan oshmaydi"
+      - "Chunki while sikli har bir i uchun ko'pi bilan bir marta aylanishi kafolatlangan"
+      - "Chunki Z-quti ichidagi i larda while umuman ishlamaydi, tashqaridagi i lar esa kam"
+      - "Chunki z massividagi qiymatlar yig'indisi istalgan satrda n dan oshib ketmaydi"
+      - "Chunki har muvaffaqiyatli taqqoslash r ni suradi, muvaffaqiyatsizi har i da bittadan"
     answer: 3
     explain: "Kengaytirish faqat i + k >= r bo'lgan joydan boshlanadi, shuning uchun har bir muvaffaqiyatli taqqoslash qutining o'ng chegarasi r ni kamida 1 ga oshiradi. r 0 dan n gacha o'sadi: jami n ta. Har i da bitta muvaffaqiyatsiz taqqoslash: yana n ta. Amortizatsiya (5-dars) argumenti KMP'dagi k bo'yicha argument bilan bir xil ruhda."
   - q: "z[i - l] > r - i bo'lganda z[i] aynan r - i bo'ladi va kengaytirishga hojat yo'q. Nega?"
     options:
-      - "Quti r pozitsiyada mos kelmay tugagan: s[r] != s[r - l]. z[i - l] > r - i esa s[r - i] = s[r - l] ni beradi, ya'ni s[r] != s[r - i]: moslik r da to'xtaydi"
-      - "Chunki z[i - l] hamma vaqt r - i dan kichik"
-      - "Chunki kengaytirish faqat i = l bo'lganda ishlaydi"
-      - "Chunki bu holat hech qachon uchramaydi"
+      - "s[r] != s[r - l] = s[r - i]: moslik aynan r pozitsiyada uziladi"
+      - "Chunki z[i - l] qiymati quti ichida hech qachon r - i dan oshmaydi"
+      - "Chunki kengaytirish faqat i = l bo'lgandagina yangi moslik topa oladi"
+      - "Chunki r doim n ga teng, undan keyin belgi qolmaydi"
     answer: 0
     explain: "Qutini cheklagan mos kelmaslik aynan r pozitsiyada: s[r] != s[r - l] (yoki r = n). Prefiks nusxasi z[i - l] > r - i bo'lsa, uning (r - i)-belgisi s[r - l] ga teng. Demak s[r - i] = s[r - l] != s[r], moslik ayni r da uziladi. Faqat z[i - l] = r - i bo'lganda noma'lum qoladi va kengaytiramiz."
   - q: "s = \"abcabcab\" (n = 8) uchun z = [0, 0, 0, 5, 0, 0, 2, 0]. p + z[p] = n shartini qanoatlantiradigan eng kichik p va uning ma'nosi?"
     options:
-      - "p = 6: 6 + 2 = 8, eng uzun davr"
-      - "p = 5: z[3] = 5 ning o'zi davr"
-      - "p = 3: 3 + 5 = 8, satr davri 3 (s[i] = s[i + 3]), lekin 8 % 3 != 0 bo'lgani uchun butun takror emas"
-      - "p = 8: faqat butun satr davr bo'ladi"
+      - "p = 6: 6 + z[6] = 8; bu satrning eng katta davri"
+      - "p = 5: z[3] = 5 bo'lgani uchun satr davri 5 ga teng"
+      - "p = 3: satr davri 3, lekin u butun marta takror emas"
+      - "p = 8: faqat butun satrning o'zi davr bo'la oladi"
     answer: 2
     explain: "p + z[p] = n degani s[p..] butun satrning prefiksi: s[i] = s[i + p] barcha i uchun, ya'ni p davr. p = 3 va p = 6 ikkalasi ham shartni qanoatlantiradi, eng kichigi 3. n % p = 2, shuning uchun satr 'abc' ning butun takrori emas, faqat davri 3. KMP'dagi p = n - pi[n - 1] bilan bir xil javob."
   - q: "Bir satr ichida har pozitsiya uchun 'suffix butun satr prefiksi bilan qancha mos' degan savol berilgan. Bu uchun qaysi vosita eng to'g'ridan-to'g'ri javob beradi va nega?"
     options:
-      - "Prefiks-funksiya: u hamma pozitsiyalar uchun bevosita LCP beradi"
-      - "Z-function: z[i] aynan shu kattalikning ta'rifi. Prefiks-funksiya esa border uzunligini beradi"
-      - "Suffix array: boshqa vosita yo'q"
-      - "Rolling hash: hammasini bir xil tezlikda va aniq hal qiladi"
+      - "Prefiks-funksiya: pi[i] har pozitsiyadagi shu LCP ni beradi"
+      - "Z-function: z[i] aynan shu kattalikning ta'rifi bo'ladi"
+      - "Suffix array: bu savolga boshqa hech qaysi vosita javob bermaydi"
+      - "Rolling hash: har pozitsiyaga O(1) da aniq javob beradi"
     answer: 1
     explain: "z[i] ta'rifi bo'yicha s va s[i..] ning umumiy prefiksi uzunligi. pi[i] esa s[0..i] ning eng uzun border'i: bog'liq, lekin boshqa kattalik (ikkalasi bir-biridan O(n) da hisoblanadi). Suffix array (91-dars) bu savol uchun ortiqcha og'ir, rolling hash esa ehtimoliy va binary search talab qiladi."
   - q: "t satri s ning siklik siljishi (rotatsiyasi) ekanini Z-function bilan qanday tekshiramiz?"
     options:
-      - "Uzunliklari teng bo'lsa va t ni s + s ichida qidirib topilsa (masalan t + separator + s + s ning Z massividan)"
-      - "t ni faqat s ning o'zida qidirib"
-      - "z[0] = n ekanini tekshirib"
-      - "s va t ning Z massivlari tengligini tekshirib"
+      - "Uzunliklar teng va t satri s + s ichida topilsa"
+      - "Uzunliklar teng bo'lsa va t satri s ning ichida topilsa"
+      - "s ning Z massivida z[0] = n va t uzunligi n bo'lsa"
+      - "Uzunliklar teng va s bilan t ning Z massivlari bir xil"
     answer: 0
     explain: "s ning har bir rotatsiyasi s + s ning uzunligi |s| bo'lgan substring'i. Shuning uchun uzunliklar teng va t s + s da bor bo'lsa, rotatsiya. t ni s ning o'zida qidirsak, to'ntarilgan (wrap) holatlar topilmaydi. Z massivlari teng bo'lishi rotatsiyadan ancha kuchli (va ko'pincha yolg'on) shart."
 task:

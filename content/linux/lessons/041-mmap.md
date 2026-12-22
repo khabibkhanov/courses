@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ikki Node.js worker bir xil `libnode.so` ni yuklagan. `ps` da har birining RSS'i 40 MB, `free` da esa jami o'sish 40 MB atrofida. Nega?"
     options:
-      - "RSS noto'g'ri hisoblanadi, haqiqiy qiymat har doim bitta jarayonniki"
-      - "Kutubxona kodi file-backed private mapping: ikkala jarayon bir xil page cache sahifalarini xaritalaydi, frame'lar bitta; RSS har jarayonda to'liq sanaladi, PSS esa bo'lib hisoblaydi"
-      - "Ikkinchi jarayon kutubxonani yuklamaydi"
-      - "Kernel ikkinchi nusxani siqadi"
+      - "RSS xato hisoblanadi: ikkinchi jarayonda kutubxona sahifalari sanalmaydi"
+      - "Kod sahifalari page cache'da bitta, RSS esa har jarayonda to'liq sanaydi"
+      - "Ikkinchi jarayon kutubxonani yuklamay, birinchisiga so'rov yuborib ishlaydi"
+      - "Kernel bir xil sahifalarni siqib, ikkinchi nusxani deyarli bepul saqlaydi"
     answer: 1
     explain: "File-backed sahifalar page cache'da bitta nusxada turadi va har jarayonga o'z PTE'si orqali ulanadi. RSS har jarayon uchun uni to'liq sanaydi, shuning uchun RSS yig'indisi haqiqiy sarfdan katta. PSS (proportional set size) ulashilgan sahifani jarayonlar soniga bo'ladi. Siqish yo'q, ikkala jarayon ham kutubxonani xaritalaydi."
   - q: "Dastur faylni `MAP_PRIVATE|PROT_WRITE` bilan mmap qilib, mapping orqali bir necha baytni o'zgartirdi, `munmap` qildi. Disk'dagi fayl o'zgaradimi?"
     options:
-      - "Ha: o'zgarish page cache orqali diskka yoziladi"
-      - "Faqat `msync(MS_SYNC)` chaqirilsa"
-      - "Yo'q: private mapping'ga yozish copy-on-write nusxa yaratadi, fayl va uni ko'radigan boshqa jarayonlar o'zgarishni ko'rmaydi"
-      - "Fayl o'zgaradi, lekin faqat fayl nomi bilan emas, inode bo'yicha"
+      - "Ha: o'zgarish page cache'da qolib, writeback bilan yoziladi"
+      - "Faqat `munmap` dan oldin `msync(MS_SYNC)` qilingan bo'lsa"
+      - "Yo'q: yozuv copy-on-write nusxaga tushadi, fayl o'zgarmaydi"
+      - "Ha: `munmap` shaxsiy nusxani fayl inode'iga qaytarib yozadi"
     answer: 2
     explain: "MAP_PRIVATE yozishda sahifaning shaxsiy anonymous nusxasini hosil qiladi (real chiqishda `read()` yangi qiymatni ko'rmadi). Faylni o'zgartirish uchun MAP_SHARED kerak. msync faqat shared mapping'ning dirty sahifalarini diskka yozishni tezlatadi, private uchun ma'nosi yo'q."
   - q: "Real o'lchovda 64 MiB anonymous hududga yozilgach `madvise(MADV_FREE)` dan keyin `RssAnon` o'zgarmadi, `MADV_DONTNEED` dan keyin esa 124 kB ga tushdi. Bu farq nimani bildiradi?"
     options:
-      - "MADV_FREE sahifalarni 'bo'shatish mumkin' deb belgilaydi, lekin kernel ularni faqat xotira bosimi ostida oladi; MADV_DONTNEED esa darhol tashlaydi va RSS tushadi"
-      - "MADV_FREE ishlamadi: u xatolik qaytargan"
-      - "MADV_DONTNEED sahifalarni swap'ga yozadi"
-      - "Ikkala holatda ham sahifalar RAM'da qoladi, faqat hisob farq qiladi"
+      - "MADV_FREE sahifani bosimda oladi, MADV_DONTNEED darhol tashlaydi"
+      - "MADV_FREE xato qaytargan, shuning uchun sahifalar o'zgarmay qolgan"
+      - "MADV_DONTNEED sahifalarni swap'ga yozadi, MADV_FREE esa yozmaydi"
+      - "Ikkalasida sahifalar RAM'da qoladi, farq faqat `RssAnon` hisobida"
     answer: 0
     explain: "MADV_FREE lazy: sahifa kerak bo'lguncha qoladi (yozilsa, 'bo'shatiladigan' belgisi olib tashlanadi). MADV_DONTNEED darhol sahifalarni qaytaradi va keyingi murojaat nolga to'ldirilgan sahifa beradi (real chiqishda `a[100]` 0 bo'ldi). Swap'ga yozish bu ikkalasida ham yo'q."
   - q: "Konteynerda `docker stats` xotirasi 300 MB o'sdi, lekin jarayonning `RssAnon` kichik. `RssShmem` 280 MB. Eng ehtimolli manba?"
     options:
-      - "Heap oqishi (malloc)"
-      - "Stack overflow"
-      - "Page cache faqat o'qilgan fayllar"
-      - "Shared anonymous mapping yoki `/dev/shm` / tmpfs: u RAM'da turadi, RssShmem hisoblanadi va cgroup xotirasiga kiradi"
+      - "`malloc` heap'idagi oqish: u `RssShmem` ga yozilib boradi"
+      - "Thread stack'lari: ular `RssShmem` sifatida hisoblanib boradi"
+      - "`read()` bilan o'qilgan fayllarning page cache'dagi nusxalari"
+      - "Shared anonymous mapping yoki `/dev/shm` (tmpfs)"
     answer: 3
     explain: "MAP_SHARED|MAP_ANONYMOUS (real o'lchovda `RssShmem=65540` kB chiqdi) va tmpfs fayllari shmem hisoblanadi: ular `RssAnon` ga kirmaydi, lekin cgroup'ning `memory.current` ga kiradi. Docker'da /dev/shm default 64 MiB bilan cheklangan. Heap `RssAnon` ni oshirardi."
   - q: "`mmap` bilan 64 MiB `MAP_SHARED|MAP_ANONYMOUS` olindi va `/proc/meminfo` dagi `Committed_AS` 65536 kB ga oshdi. Fayl-backed shared mapping uchun esa 0 qo'shildi. Nega farq?"
     options:
-      - "Fayl mapping'lari hisobga olinmaydi, chunki ular sekin"
-      - "Anonymous shared xotira swap'siz saqlanadigan joyi yo'q, shuning uchun uning uchun RAM yoki swap ajratilishi kafolatlanishi kerak (commit); fayl-backed shared mapping uchun zaxira fayl o'zi"
-      - "Shared anonymous Committed_AS'ni ikki marta sanaydi"
-      - "Bu faqat 64-bitli tizimlarda"
+      - "Fayl mapping'lari sekin diskda turadi, commit'ga kirmaydi"
+      - "Anonymous sahifaga fayl zaxirasi yo'q: RAM yoki swap va'da qilinadi"
+      - "`Committed_AS` shared anonymous hududni har jarayonga alohida sanaydi"
+      - "`MAP_SHARED` faylga darhol yozadi, anonymous esa RAM'ni to'liq band qiladi"
     answer: 1
     explain: "Kernel hujjatidagi qoida: fayl-backed shared yoki read-only mapping 0 narxli (fayl o'zi zaxira), private yozish mumkin bo'lgan mapping (anonymous yoki fayl) va anonymous shared o'lchamicha hisoblanadi. Bu `vm.overcommit_memory=2` da oshib ketganda mmap'ni `ENOMEM` bilan rad etishning asosi (48-dars)."
   - q: "Backend dasturchi 2 GB faylni bir marta ketma-ket o'qib, hash hisoblamoqchi. mmap + sahifalab o'qish yoki `read()` buferi (1 MiB)? Qaysi tavsiya to'g'ri?"
     options:
-      - "mmap har doim tezroq, chunki nusxa ko'chirmaydi"
-      - "mmap faqat yozish uchun"
-      - "Bir martalik ketma-ket o'qishda read() bilan katta bufer odatda yetarli va oddiy: mmap har 4 KiB (yoki fault-around) uchun page fault, jadval yozuvlari va TLB bosimini qo'shadi, SIGBUS xavfi ham bor"
-      - "read() 2 GB ni page cache'ga o'qimaydi"
+      - "`mmap` doim tezroq: nusxa ko'chirmagani uchun boshqa narxi ham qolmaydi"
+      - "`mmap` bilan o'qib bo'lmaydi desa bo'ladi: u yozish uchun mo'ljallangan"
+      - "Katta bufer bilan `read()`: oddiy va unda `mmap` dagi fault narxi yo'q"
+      - "`read()`: u page cache'ni chetlab o'tib, diskdan to'g'ri buferga o'qiydi"
     answer: 2
     explain: "mmap nusxa ko'chirishni tejaydi, lekin fault va jadval narxini to'laydi. Bir martalik oqim uchun readahead bilan read() odatda raqobatbardosh. mmap tasodifiy kirish, katta fayl ustida ko'p marta ishlash yoki jarayonlararo ulashish uchun foydali. read() ham sahifalarni page cache'ga o'qiydi."
 task:

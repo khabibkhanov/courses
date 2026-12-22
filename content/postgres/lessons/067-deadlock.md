@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Sessiya A `UPDATE accounts ... WHERE id = 1`, keyin `WHERE id = 2` bajaradi. Sessiya B teskari tartibda: avval `id = 2`, keyin `id = 1`. Ikkalasi birinchi UPDATE'ni bajarib bo'lgach ikkinchisiga o'tdi. Nima bo'ladi?"
     options:
-      - "Ikkalasi ham abadiy kutadi, chunki PostgreSQL deadlock'ni o'zi hal qilmaydi"
-      - "Birinchi kelgan A yutadi, B darhol xato oladi, chunki lock manager so'rov tartibini biladi"
-      - "Bir soniyadan keyin ulardan biri `deadlock detected` (SQLSTATE 40P01) xatosi bilan bekor qilinadi, ikkinchisi davom etadi; qaysi biri bekor bo'lishiga tayanib bo'lmaydi"
-      - "Ikkalasi ham bekor qilinadi, shunda tranzaksiyalar qulflarni bo'shatadi"
+      - "Ikkalasi abadiy kutadi, chunki PostgreSQL deadlock'ni administratorsiz hal qila olmaydi"
+      - "Birinchi boshlagan A yutadi, B darhol xato oladi, chunki lock manager tartibni biladi"
+      - "Bir soniyacha o'tgach biri `deadlock detected` xatosini oladi, ikkinchisi davom etadi"
+      - "Bir soniyacha o'tgach ikkalasi ham bekor qilinadi, shunda hamma qulflar bo'shaydi"
     answer: 2
     explain: "Ikkalasi bir-birini kutadi, shuning uchun hech biri o'zi tugamaydi. PostgreSQL optimistik kutadi: `deadlock_timeout` (default 1 soniya) o'tgach, kutayotgan jarayon deadlock tekshiruvini ishga tushiradi, sikl topsa, shu jarayonning o'z so'rovini bekor qiladi (bitta tranzaksiya yetarli). Hujjat qaysi tranzaksiya bekor bo'lishi oldindan aytib bo'lmasligini ta'kidlaydi. Ikkalasini ham o'ldirish shart emas: sikl bittasi ketsa uziladi."
   - q: "`deadlock_timeout = 1s` aniq nimani bildiradi?"
     options:
-      - "Qulf kutayotgan jarayon darhol tekshirmaydi: u shuncha kutadi va faqat shundan keyin deadlock tekshiruvini ishga tushiradi; tekshiruv qimmat, shuning uchun kutish odatda undan qisqaroq tugaydi deb taxmin qilinadi"
-      - "Har tranzaksiya 1 soniyadan uzoq ishlasa avtomatik bekor qilinadi"
-      - "Server har soniyada hamma jarayonlarni deadlock uchun skanerlaydi"
-      - "Qulf kutish maksimal 1 soniya, shundan keyin so'rov xato bilan tugaydi"
+      - "Kutayotgan jarayon shuncha vaqtdan keyingina deadlock tekshiruvini boshlaydi"
+      - "Har qanday tranzaksiya 1 soniyadan uzoq ishlasa, avtomatik ravishda bekor qilinadi"
+      - "Server har soniyada hamma jarayonlarni deadlock bor-yo'qligiga skanerlab chiqadi"
+      - "Qulf kutish ko'pi bilan 1 soniya, shundan keyin so'rov xato bilan tugaydi"
     answer: 0
-    explain: "Bu optimistic waiting: tez bo'shaydigan qulf uchun tekshiruv narxi to'lanmaydi. To'rtinchi variant `lock_timeout` ning xulqi (u default'da 0, ya'ni o'chiq). Birinchi variantdagi taxmin hujjatda ham: deadlock_timeout tipik tranzaksiya vaqtidan uzunroq bo'lishi tavsiya etiladi. Tekshiruv faqat kutayotgan jarayonning o'zida, taymer tugaganda ishga tushadi, periodik skaner yo'q."
+    explain: "Bu optimistic waiting: tekshiruv qimmat, tez bo'shaydigan qulf uchun uning narxi to'lanmaydi. Kutishni xato bilan tugatish `lock_timeout` ning xulqi (u default'da 0, ya'ni o'chiq). Hujjat deadlock_timeout tipik tranzaksiya vaqtidan uzunroq bo'lishini tavsiya etadi. Tekshiruv faqat kutayotgan jarayonning o'zida, taymer tugaganda ishga tushadi, periodik skaner yo'q."
   - q: "Ilova `40P01` xatosini oldi. To'g'ri javob qaysi?"
     options:
-      - "Xatoni e'tiborsiz qoldirib, keyingi so'rovni shu tranzaksiyada davom ettirish: PostgreSQL faqat bitta so'rovni bekor qilgan"
-      - "`deadlock_timeout` ni 0 ga tushirish, shunda deadlock bo'lmaydi"
-      - "Faqat o'sha UPDATE'ni qayta yuborish: qulf allaqachon bo'shagan"
-      - "Butun tranzaksiyani (ROLLBACK, keyin boshidan) qayta bajarish; tranzaksiya abort holatida, uning qulflari bo'shagan va natijalari yo'qolgan"
+      - "Xatoni yutib, shu tranzaksiyada davom etish: faqat bitta so'rov bekor bo'lgan"
+      - "`deadlock_timeout` ni 0 qilib qayta yuborish: shunda sikl umuman tuzilmaydi"
+      - "Faqat o'sha UPDATE'ni qayta yuborish: raqib tranzaksiyaning qulfi allaqachon bo'shagan"
+      - "ROLLBACK qilib, butun tranzaksiyani boshidan qayta bajarish (backoff va limit bilan)"
     answer: 3
     explain: "Xato tranzaksiyani abort holatiga o'tkazadi: u ROLLBACK'dan boshqa narsani qabul qilmaydi (17-dars) va barcha o'zgarishlar bekor. Faqat oxirgi buyruqni qayta yuborish bo'lmaydi, chunki oldingi qadamlar ham yo'qolgan. Butun tranzaksiya mantiqi bilan, qisqa kutish (backoff) va urinishlar chegarasi bilan qayta ishlanadi."
   - q: "Production'da deadlock'larni tezroq ko'rish uchun `deadlock_timeout` ni 10 millisekundga tushirishdi. Eng ehtimoliy oqibat qaysi?"
     options:
-      - "Deadlock umuman yo'qoladi: qisqa timeout sikl hosil bo'lishiga ulgurtirmaydi"
-      - "Oddiy uzoq qulf kutishlarda ham qimmat deadlock tekshiruvi tez-tez ishga tushadi (u hamma lock partition'larni qulflaydi), `log_lock_waits` log'i ham ko'payadi; haqiqiy deadlock'lar soni esa o'zgarmaydi"
-      - "Haqiqiy deadlock'lar soni oshadi, chunki jarayonlar tezroq bekor qilinadi"
-      - "Hech narsa o'zgarmaydi: parametr faqat log xabarlariga ta'sir qiladi"
+      - "Deadlock yo'qoladi: qisqa timeout siklning to'liq hosil bo'lishiga ulgurtirmaydi"
+      - "Oddiy kutishlarda ham qimmat tekshiruv va `log_lock_waits` yozuvlari ko'payadi"
+      - "Haqiqiy deadlock'lar soni oshadi, chunki har uzoq kutish deadlock deb hisoblanadi"
+      - "Hech narsa o'zgarmaydi: parametr faqat log xabarining chiqish vaqtiga ta'sir qiladi"
     answer: 1
     explain: "Tekshiruv hamma lock partition'larni tartib bilan qulflaydi (README), shuning uchun u arzon emas. Kichik timeout bilan har qisqa kutish ham tekshiruvni ishga tushiradi. Deadlock'larning o'zi dastur mantiqidan kelib chiqadi va timeout bilan yo'qolmaydi. Parametr faqat logga ta'sir qiladi degani ham noto'g'ri: u tekshiruv kechikishini belgilaydi. Tekshirish uchun odatda `log_lock_waits` yetarli: u allaqachon 1 soniyadan uzoq kutishlarni yozadi."
   - q: "Tranzaksiya ko'p qatorni yangilashi kerak: `UPDATE ... WHERE id IN (...)` turli worker'larda turli tartibda keladi. Deadlock'ni eng ishonchli yo'qotadigan o'zgarish qaysi?"
     options:
-      - "Har tranzaksiyaga `SET lock_timeout = '1s'` qo'shish: deadlock endi bo'lmaydi"
-      - "Worker'lar sonini kamaytirish: deadlock faqat ko'p worker bilan bo'ladi"
-      - "`SERIALIZABLE` ga o'tish: u deadlock'ga qarshi kafolat beradi"
-      - "Avval `SELECT id FROM ... WHERE id IN (...) ORDER BY id FOR UPDATE` bilan hamma qatorni bir xil tartibda qulflash, keyin yangilash"
+      - "Har tranzaksiyaga `SET lock_timeout = '1s'` qo'yish: sikl hosil bo'lmaydi"
+      - "Worker'lar sonini kamaytirish: ikki-uch worker orasida deadlock bo'lmaydi"
+      - "`SERIALIZABLE` ga o'tish: u qulflarni tartiblab, deadlock'dan kafolat beradi"
+      - "Avval `ORDER BY id FOR UPDATE` bilan qatorlarni bir tartibda qulflash"
     answer: 3
     explain: "Deadlock siklini bir xil tartib uzadi: hamma tranzaksiya qatorlarni o'sish tartibida qulflasa, siklik kutish bo'lmaydi (hujjat: izchil tartib eng yaxshi himoya). `lock_timeout` xato beradi, deadlock'ni yo'qotmaydi. Serializable yangi 40001 xatolarini qo'shadi, qulflash tartibini tuzatmaydi. Worker'lar sonini kamaytirish ehtimolni pasaytiradi, sababni yo'qotmaydi."
   - q: "Sessiya 104 sessiya 101 ni kutyapti. 101, 102, 103 o'zaro deadlock'da (101 -> 102 -> 103 -> 101). 104 ning `deadlock_timeout` taymeri tugadi va u tekshiruv o'tkazdi. Natija?"
     options:
-      - "104 xato olmaydi: sikl 104 ni o'z ichiga olmaydi, uni hal qilish sikldagilarning ishi; 104 kutishda davom etadi va sikl uzilgach navbat unga yetadi"
-      - "104 `deadlock detected` bilan bekor qilinadi, chunki u deadlock'ga bog'langan"
-      - "104 siklni uzish uchun 101 ni bekor qiladi"
-      - "104 hamma sikl a'zolarini bekor qiladi"
+      - "104 xato olmaydi: sikl uning o'zini o'z ichiga olmaydi, u kutishda davom etadi"
+      - "104 `deadlock detected` bilan bekor qilinadi, chunki u sikldagi 101 ga bog'lanib turibdi"
+      - "104 siklni uzish uchun 101 ni bekor qiladi va navbatda uning o'rniga o'tadi"
+      - "104 sikldagi uchala tranzaksiyani bekor qiladi, shunda o'ziga yo'l ochiladi"
     answer: 0
     explain: "README: tekshiruv faqat boshlovchi jarayonni o'z ichiga olgan sikllarni qidiradi; boshqa jarayonlarning sikli 'deadlock yo'q' deb hisoblanadi, chunki boshlovchini o'ldirish u siklni uzmaydi. Sikl a'zolaridan birining taymeri tugagach, u o'zini bekor qiladi va 104 ning kutishi davom etadi."
 task:

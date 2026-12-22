@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "TCP header'ining 12 va 13-baytlari `a0 02`. Bu nimani bildiradi?"
     options:
-      - "Header 10 bayt, flags 0xa0"
-      - "Header 20 bayt, options yo'q, flags ACK va PSH"
-      - "Data offset 10 so'z, ya'ni header 40 bayt (20 bayt options bor), flags faqat SYN"
-      - "Window 0xa002"
+      - "Header 10 bayt (data offset 0xa), flags qiymati esa faqat FIN"
+      - "Header 20 bayt, options yo'q, flags esa ACK va PSH birga"
+      - "Header 40 bayt (20 bayt options), flags faqat SYN"
+      - "Header 160 bayt (data offset 0xa0), flags faqat RST"
     answer: 2
     explain: "12-baytning yuqori 4 biti Data Offset: 0xa = 10 so'z * 4 = 40 bayt. Pastki 4 bit zaxira (nol). 13-bayt flags: 0x02 = SYN. Window 14-15 baytlarda. Data offset so'zlarda, baytlarda emas, shuning uchun 10 ni 10 bayt deb o'qish xato."
   - q: "Server SYN-ACK yubordi (nisbiy seq 0), keyin 2 bayt ma'lumot va FIN yubordi. FIN segmentining nisbiy `seq` i va uni tasdiqlash uchun mijoz yuboradigan `ack` qancha?"
     options:
-      - "seq 3, ack 4: SYN 1 raqam, 2 bayt ma'lumot ikkita raqam (jami 3), FIN o'zi yana bitta raqam egallaydi"
-      - "seq 2, ack 3: faqat ma'lumot baytlari sanaladi"
-      - "seq 3, ack 3: FIN raqam egallamaydi"
-      - "seq 4, ack 5"
+      - "seq 3, ack 4: SYN va 2 bayt ma'lumot 3 raqam, FIN yana bittasini oladi"
+      - "seq 2, ack 3: faqat ma'lumot baytlari sanaladi, SYN raqam egallamaydi"
+      - "seq 3, ack 3: SYN va ma'lumot sanaladi, lekin FIN raqam egallamaydi"
+      - "seq 4, ack 5: SYN ham, SYN-ACK'dagi ACK flag'i ham bittadan raqam oladi"
     answer: 0
     explain: "SYN va FIN har biri bitta sequence raqamini egallaydi, ma'lumot esa har baytga bitta. Server: SYN (raqam 0), keyin ma'lumot 1 va 2 raqamlari, FIN seq 3 da turadi. FIN 1 raqam egallagani uchun mijoz uni `ack 4` bilan tasdiqlaydi. Darsdagi ushlashda aynan shu: `seq 3` va javobdagi `ack 4`."
   - q: "SYN'da wscale 10 kelishilgan. Ma'lumotli segmentda tcpdump `win 63` ko'rsatdi. Bu segmentni yuborgan tomon qancha bayt qabul qila oladi?"
     options:
-      - "63 bayt"
-      - "63 * 2^10 = 64512 bayt: tcpdump window maydonini scale qilmasdan ko'rsatadi, SYN'dan boshqa segmentlarda maydon wscale bilan ko'paytiriladi"
-      - "63 KB, chunki 63 * 1024 = 64512 va bu SYN segmentida ham shunday"
-      - "Aniqlab bo'lmaydi: window faqat ss -ti da ko'rinadi"
+      - "63 bayt: window maydoni to'g'ridan-to'g'ri baytlarda yoziladi"
+      - "63 * 2^10 = 64512 bayt: maydon wscale bilan ko'paytiriladi"
+      - "63 * 10 = 630 bayt: maydon wscale qiymatiga ko'paytiriladi"
+      - "Aniqlab bo'lmaydi: haqiqiy window faqat `ss -ti` da ko'rinadi"
     answer: 1
-    explain: "Window maydoni 16 bit, scale option bilan chap siljitiladi. SYN va SYN-ACK'dagi window scale qilinmaydi (RFC 7323), shuning uchun uchinchi variantning oxirgi qismi noto'g'ri. tcpdump maydonning xom qiymatini ko'rsatadi. Dump'dagi SYN'dan wscale ni bilib, qiymatni o'zingiz ko'paytirasiz."
+    explain: "Window maydoni 16 bit, scale option bilan chap siljitiladi. SYN va SYN-ACK'dagi window scale qilinmaydi (RFC 7323), keyingi segmentlarda esa qo'llanadi. tcpdump maydonning xom qiymatini ko'rsatishi mumkin: dump'dagi SYN'dan wscale ni bilib, qiymatni o'zingiz ko'paytirasiz."
   - q: "Tinglovchisi yo'q portga SYN yuborildi (seq 2779340127). Server javobi qaysi?"
     options:
-      - "ICMP port unreachable, TCP javobi yo'q"
-      - "SYN-ACK, so'ng FIN"
-      - "Hech narsa: kernel jim tashlaydi"
-      - "RST va ACK, seq 0, ack 2779340128, window 0: SYN 1 raqam sanaladi"
+      - "ICMP port unreachable qaytadi, TCP darajasida javob bo'lmaydi"
+      - "SYN-ACK qaytadi, so'ng server darhol FIN bilan ulanishni yopadi"
+      - "Hech narsa qaytmaydi: kernel yopiq portga kelgan SYN'ni jimgina tashlaydi"
+      - "RST+ACK: seq 0, ack 2779340128, chunki SYN bitta raqam sanaladi"
     answer: 3
     explain: "RFC 9293 3.5.2: kelgan segmentda ACK yo'q bo'lsa, RST seq 0 va ack = kelgan seq + uzunlik (SYN 1 raqam) bilan yuboriladi. ICMP port unreachable UDP uchun. Jim tashlash firewall DROP qoidasi xatti-harakati. Mijoz buni ECONNREFUSED sifatida ko'radi."
   - q: "Ilova bitta xabarni `write` bilan yozdi va qabul tomonda dump'da PSH flag'li segment ko'rindi. PSH haqida to'g'ri xulosa qaysi?"
     options:
-      - "PSH xabar chegarasini belgilaydi: qabul qiluvchi shu segmentda to'liq xabar olgan"
-      - "PSH bo'lmasa segment yuborilmaydi"
-      - "PSH yozuv chegarasi emas: u yuboruvchi bufer bo'shatilganini bildiradi va segment chegaralaridan mustaqil, shuning uchun xabar chegaralarini ilova o'zi belgilashi kerak"
-      - "PSH qabul qiluvchini window'ni oshirishga majbur qiladi"
+      - "PSH xabar chegarasi: shu segment bilan qabulda to'liq xabar bor"
+      - "PSH majburiy: usiz TCP segmentni tarmoqqa umuman yubormaydi"
+      - "PSH chegara emas: xabarni ilovaning o'zi ajratadi"
+      - "PSH qabul qiluvchini darhol window'ni oshirishga majburlaydi"
     answer: 2
     explain: "RFC 9293 PSH yozuv markeri emasligini va segment chegaralaridan mustaqil ekanini aytadi. TCP bayt oqimi: bitta write bir necha segmentga bo'linishi yoki bir nechta write bitta segmentga qo'shilishi mumkin. Shuning uchun HTTP kabi protokollar chegarani o'zi belgilaydi (Content-Length, chunked)."
   - q: "Chiquvchi paketlarni serverning o'zida tcpdump bilan ushlaganda hamma TCP segmentda 'cksum incorrect' (bad checksum) ko'rinadi, lekin ulanishlar muammosiz ishlaydi. Eng ehtimolli sabab?"
     options:
-      - "Checksum offload: kernel checksum'ni hisoblamasdan tarmoq kartasiga qoldirgan, dump kernel va karta orasida olingan. Haqiqiy buzilishni qabul tomonda TcpInCsumErrors ko'rsatadi"
-      - "Tarmoqda paketlar buziladi, TCP ularni qayta yuborib yashiradi"
-      - "TCP checksum ixtiyoriy, shuning uchun qiymat ahamiyatsiz"
-      - "tcpdump checksum'ni noto'g'ri hisoblaydi"
+      - "Checksum offload: dump tarmoq kartasi checksum'ni to'ldirishidan oldingi nuqtada olingan"
+      - "Tarmoq paketlarni buzyapti, TCP esa qayta yuborib buni ilovadan yashirib turibdi"
+      - "TCP checksum ixtiyoriy maydon, kernel uni to'ldirmaydi va qabul tomon tekshirmaydi"
+      - "tcpdump checksum'ni pseudo-header'siz hisoblaydi, shuning uchun har doim adashadi"
     answer: 0
     explain: "Offload yoqilganda chiquvchi paketdagi checksum hali to'ldirilmagan bo'ladi. Darsdagi ushlashlarda shuning uchun `ethtool -K <if> tx off` ishlatilgan. TCP checksum hech qachon ixtiyoriy emas (RFC 9293 3.1). Haqiqiy tarmoq buzilishi bo'lsa ulanishlar sekinlashar edi va qabul tomonda `TcpInCsumErrors` o'sardi."
 task:

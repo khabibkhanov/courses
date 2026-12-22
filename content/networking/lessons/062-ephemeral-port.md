@@ -22,42 +22,42 @@ quiz:
     explain: "Chegara = port soni / 60 s: 28232 / 60 = 470 ulanish/s bitta dst uchun, 800 undan oshadi. Asosiy yechim ulanish tezligini kamaytirish (pool). Range'ni kengaytirish (64512 / 60 = 1075/s) kamdan-kam yordam beradi va faqat vaqtincha; tcp_fin_timeout orphan FIN_WAIT_2 uchun, TIME_WAIT 60 s qoladi; SO_REUSEADDR bind qoidasini o'zgartiradi, klientning port tanlashiga tegmaydi."
   - q: "Narrow range (40000-40009) bilan 10 ta ulanishdan keyin 192.0.2.2:8080 ga 11-ulanish EADDRNOTAVAIL berdi. Shu klient 192.0.2.2:8081 ga ulanganda esa ish o'tdi va local port 40002 ishlatildi (u ham 8080 ga TIME-WAIT'da). Nega?"
     options:
-      - "8081 porti Linux'da maxsus: TIME-WAIT hisobga olinmaydi"
-      - "Kernel avval 8081 ga ulanishlar uchun alohida range ajratadi"
-      - "Ulanish (local IP, local port, remote IP, remote port) 4-tuple bilan aniqlanadi: remote port boshqa bo'lsa, local port ham takrorlanishi mumkin"
-      - "Port 40002 8080 uchun TIME-WAIT'dan chiqib ketgan edi"
+      - "8081 porti Linux'da maxsus hisoblanib, unga TIME-WAIT cheklovi qo'llanmaydi"
+      - "Kernel har bir remote port uchun alohida ephemeral range ajratib qo'yadi"
+      - "Ulanish 4-tuple bilan aniqlanadi: boshqa remote portga port yana yaraydi"
+      - "40002 porti 11-ulanish paytigacha 8080 bo'yicha TIME-WAIT'dan chiqib ketgan"
     answer: 2
     explain: "TIME-WAIT yozuvi shu 4-tuple'ni band qiladi, boshqa tuple'ni emas. Shu sababli ephemeral port 'tugashi' dst manzil bo'yicha hisoblanadi: ko'p backend IP yoki port bo'lsa sig'im ko'payadi. ss'da 40002 ikki yozuvda, 8080 va 8081 bilan turibdi."
   - q: "Ephemeral range 32768-60999. Klient bitta backend'ga (bitta IP:port) ulanishni har so'rovda ochib birinchi yopadi, TIME_WAIT 60 s. Backend'lar ikkitaga ko'paytirildi (yuk teng bo'linadi). Tuzatishdan keyin chegara nechaga o'zgaradi?"
     options:
-      - "470 ulanish/s dan 235 ulanish/s ga kamayadi"
-      - "o'zgarmaydi: port soni bir xil"
-      - "28232 ulanish/s ga oshadi"
-      - "470 dan 941 ulanish/s ga oshadi, har dst tuple o'z 28232 portiga ega"
+      - "470 dan 235 ulanish/s ga kamayadi: portlar backend'lar orasida bo'linadi"
+      - "O'zgarmaydi, 470 ulanish/s: port soni va TIME_WAIT muddati o'sha-o'sha"
+      - "470 dan 28232 ulanish/s ga oshadi: TIME_WAIT endi portni band qilmaydi"
+      - "470 dan 941 ulanish/s ga oshadi: har bir dst uchun 28232 port alohida sanaladi"
     answer: 3
     explain: "Har (local IP, remote IP, remote port) uchun mahalliy port sig'imi alohida: 28232 / 60 = 470.5/s. Ikki backend ikki baravar 4-tuple maydoni beradi, shuning uchun jami 941/s. Bu hisob modelda ham ko'rsatildi: 60 ulanish/s, 30 portli range, bitta dst da xato, ikkita dst da deyarli yo'q."
   - q: "tcp_tw_reuse default qiymati (Linux, ip-sysctl hujjati) 2. Pod bir node'dagi boshqa pod'ga (boshqa IP) TIME_WAIT ko'p ulanish ochmoqda. Bu sozlama yordam beradimi?"
     options:
-      - "Ha, 2 qiymati barcha trafikda TIME_WAIT'ni qayta ishlatadi"
-      - "Yo'q: 2 faqat loopback trafik uchun; boshqa IP'ga ulanish uchun 1 (global) kerak va u TCP timestamp'larga tayanadi"
-      - "Yo'q, tcp_tw_reuse faqat serverdagi kiruvchi ulanishlarga ta'sir qiladi"
-      - "Ha, lekin faqat tcp_max_tw_buckets nolga o'rnatilsa"
+      - "Ha: 2 qiymati barcha chiqish ulanishlarida TIME_WAIT portini qayta ishlatadi"
+      - "Yo'q: 2 faqat loopback uchun, boshqa IP'ga 1 qiymati kerak"
+      - "Yo'q: tcp_tw_reuse faqat serverga kirib kelgan ulanishlarga ta'sir qiladi"
+      - "Ha, lekin faqat tcp_max_tw_buckets qiymati ham nolga o'rnatilgan bo'lsa"
     answer: 1
     explain: "ip-sysctl: 0 o'chiq, 1 global, 2 faqat loopback, default 2. Reuse faqat chiqish (connect) tomoniga tegishli va tcp_tw_reuse_delay (default 1000 ms) dan keyin ruxsat beriladi; protokol uchun xavfsizlik timestamp'larga bog'liq (45-dars). tcp_max_tw_buckets ni nolga o'rnatish TIME_WAIT'ni darhol yo'q qiladi va xavfsizlikni buzadi, hujjat buni qilmaslikni aytadi."
   - q: "HTTP/1.1 klient va server keep-alive'siz ishlaganda, ephemeral port tugashi qaysi tomonda sodir bo'ladi?"
     options:
-      - "Har doim serverda, chunki server tinglaydi"
-      - "Ulanishni birinchi yopgan tomonda TIME_WAIT qoladi: klient yopsa klient portlari band, server yopsa server TIME_WAIT yig'adi, lekin u bitta portni (80/443) ushlaydi va port tugashiga olib kelmaydi"
-      - "Hech qaysi tomonda: TIME_WAIT faqat UDP uchun"
-      - "Ikkala tomonda ham teng"
+      - "Har doim serverda: u tinglaydi va har ulanishga yangi ephemeral port sarflaydi"
+      - "Klientda, agar u birinchi yopsa; server yopsa port tugamaydi"
+      - "Hech qaysi tomonda: keep-alive'siz yopilgan ulanish TIME_WAIT qoldirmaydi"
+      - "Ikkala tomonda teng: har ulanish ikkalasidan bittadan ephemeral port oladi"
     answer: 1
     explain: "Ephemeral port'ni klient (connect qiluvchi) sarflaydi. TIME_WAIT yozuvi birinchi yopgan tomonda: serverda u server portini ushlaydi, lekin 4-tuple har xil bo'lgani uchun muammo emas (xotira va conntrack bundan mustasno). Laboratoriyada Connection: close bilan 200 so'rovdan 42 TIME_WAIT klientda, 158 serverda qoldi."
   - q: "Qaysi buyruq 'bu host port tugashiga yaqinmi?' savoliga eng to'g'ridan-to'g'ri javob beradi?"
     options:
-      - "ss -tan state time-wait ni bitta dst IP:port bo'yicha sanash va ip_local_port_range kengligi bilan solishtirish"
-      - "ss -tln"
-      - "netstat -i"
-      - "ip route get <dst>"
+      - "Bitta dst IP:port'ga TIME-WAIT sonini port range kengligi bilan solishtirish"
+      - "`ss -tln` bilan tinglayotgan portlarni sanab, port range bilan solishtirish"
+      - "`netstat -i` bilan interfeysdagi drop va xato hisoblagichlarini kuzatib borish"
+      - "`ip route get <dst>` bilan chiquvchi interfeys va manba IP'ni tekshirib ko'rish"
     answer: 0
     explain: "Chegara dst bo'yicha hisoblanadi: shu manzilga TIME-WAIT yozuvlari soni range kengligiga (28232 default) yaqinlashsa, yangi connect EADDRNOTAVAIL beradi. ss -tln faqat tinglovchilarni ko'rsatadi, netstat -i interfeys hisoblagichlari, ip route get yo'nalishni."
 task:

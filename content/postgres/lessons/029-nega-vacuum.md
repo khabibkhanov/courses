@@ -15,49 +15,49 @@ quiz:
   - q: "Jadvalda 1000 ta qator bor. Hammasi bitta UPDATE bilan o'zgartirildi va tranzaksiya commit bo'ldi. Heap sahifalarida nima bor?"
     options:
       - "1000 ta qator: UPDATE eski qiymatni joyida yangilaydi, shuning uchun hajm o'zgarmaydi"
-      - "1000 ta yangi versiya va eski 1000 ta versiya ham: eskilarida xmax o'rnatilgan, ular VACUUM tozalamaguncha sahifada qoladi"
-      - "1000 ta yangi versiya; eski versiyalar commit paytida darhol o'chiriladi"
-      - "1000 ta yangi versiya va eski versiyalar WAL'da, heap'da emas"
+      - "1000 ta yangi va 1000 ta eski versiya: eskilari VACUUM tozalamaguncha shu sahifalarda qoladi"
+      - "1000 ta yangi versiyaning o'zi: eski versiyalar commit paytida darhol o'chirib tashlanadi"
+      - "1000 ta yangi versiya; eski versiyalar undo uchun WAL'ga ko'chiriladi va heap'da qolmaydi"
     answer: 1
-    explain: "PostgreSQL UPDATE'ni 'eski versiyaga xmax qo'yish va yangi versiya qo'shish' sifatida bajaradi. Eski versiya boshqa snapshot'lar uchun kerak bo'lishi mumkin, shuning uchun commit uni o'chirmaydi. Uni tozalash VACUUM (yoki sahifa pruning, 34-dars) ishi. Birinchi variant boshqa DBMS'lardagi in-place yangilashni tasvirlaydi, PostgreSQL'da bunday emas."
+    explain: "PostgreSQL UPDATE'ni 'eski versiyaga xmax qo'yish va yangi versiya qo'shish' sifatida bajaradi. Eski versiya boshqa snapshot'lar uchun kerak bo'lishi mumkin, shuning uchun commit uni o'chirmaydi. Uni tozalash VACUUM (yoki sahifa pruning, 34-dars) ishi. Joyida (in-place) yangilash boshqa DBMS'larga xos, PostgreSQL'da bunday emas."
   - q: "Jadvaldan qatorlarning 90% o'chirildi, so'ng oddiy VACUUM ishladi. pg_relation_size deyarli o'zgarmadi. Nega?"
     options:
-      - "VACUUM xato qildi: o'chirilgan qatorlar joyi qaytarilmagan"
-      - "Statistika hali yangilanmagan, hajm keyinroq kamayadi"
-      - "Oddiy VACUUM bo'shagan joyni jadvalning o'zida qayta ishlatish uchun belgilaydi; faqat fayl oxiridagi to'liq bo'sh sahifalar operatsion tizimga qaytadi"
-      - "VACUUM faqat indekslarni tozalaydi, heap'ga tegmaydi"
+      - "VACUUM xato bilan yakunlangan: muvaffaqiyatli o'tganda u faylni albatta qisqartirgan bo'lardi"
+      - "Statistika hali yangilanmagan: ANALYZE ishlagach, pg_relation_size kamaygan hajmni ko'rsatadi"
+      - "Bo'shagan joy jadval ichida qayta ishlatiladi; OS'ga esa faqat oxiridagi bo'sh sahifalar qaytadi"
+      - "Oddiy VACUUM faqat indekslarni tozalaydi, heap'dagi o'lik tuple'lar VACUUM FULL'ni kutadi"
     answer: 2
     explain: "Plain VACUUM joyni free space map orqali yangi qatorlar uchun tayyorlaydi, faylni qisqartirmaydi (faqat oxiridagi bo'sh sahifalar, ACCESS EXCLUSIVE qulf olish mumkin bo'lsa, kesiladi). Fayl o'rtasidagi bo'sh joy fayl ichida qoladi. Hajmni kamaytirish uchun jadvalni qayta yozish kerak (33-dars)."
   - q: "Ikki bir xil jadval: 1000 ta tirik qator, har kuni har qator 10 marta yangilanadi. A jadvalida autovacuum vaqtida ishlaydi va hajm barqaror, B jadvalida vacuum o'chirilgan va hajm har kuni o'sadi. Farq nimada?"
     options:
-      - "A'da UPDATE yangi versiya yaratmaydi"
-      - "A'da eski versiyalar joyi VACUUM tufayli qayta ishlatiladi, shuning uchun yangi versiyalar o'sha joyga yoziladi; B'da bunday joy yo'q va fayl kengayadi"
-      - "B'da indekslar ko'p"
-      - "A'da dead tuple'lar operatsion tizim tomonidan tozalanadi"
+      - "A'da UPDATE yangi versiya yaratmaydi, chunki autovacuum eski qatorni joyida yangilashga ruxsat beradi"
+      - "A'da eski versiyalar joyi qayta ishlatiladi, B'da esa har yangi versiya faylni kengaytiradi"
+      - "B'da indekslar bloat bo'ladi va heap fayli aynan indekslar o'sgani sababli kengayib boradi"
+      - "A'da dead tuple'lar joyini operatsion tizim tozalaydi, B'da esa bu mexanizm ham o'chgan"
     answer: 1
     explain: "Jadval hajmi 'tirik ma'lumot + vacuum'lar orasida to'planadigan dead tuple'lar' yig'indisiga teng (steady-state). Vacuum tez-tez ishlasa, dead tuple joyi qayta ishlatiladi. Vacuum'siz esa har yangi versiya yangi joy talab qiladi va fayl faqat o'sadi."
   - q: "VACUUM (VERBOSE) chiqishida '0 are dead but not yet removable' emas, '250000 are dead but not yet removable' deb yozilgan. Eng ehtimolli sabab?"
     options:
-      - "Jadvalda indeks yo'q"
-      - "autovacuum_naptime juda katta"
-      - "Qatorlar yaqinda o'chirilgan, lekin ochiq turgan eski tranzaksiya yoki slot ularni hali ko'ra oladi: oldest xmin gorizonti orqada"
-      - "Jadval TOAST ishlatadi"
+      - "Jadvalda indeks yo'q, shuning uchun VACUUM o'lik tuple'larni topsa ham o'chira olmaydi"
+      - "autovacuum_naptime juda katta, shuning uchun qo'lda VACUUM ham bu tuple'larni o'tkazib yuboradi"
+      - "Ochiq turgan eski tranzaksiya yoki slot ularni hali ko'ra oladi: oldest xmin gorizonti orqada"
+      - "Jadval TOAST ishlatadi: TOAST tozalanmaguncha heap tuple'lari o'chirilmay turadi"
     answer: 2
     explain: "Tuple faqat uni hech bir snapshot ko'ra olmasa tozalanadi. Gorizontni eng eski faol tranzaksiya, tayyorlangan (prepared) tranzaksiya, replication slot yoki hot_standby_feedback belgilaydi (28-darsda batafsil). Gorizont orqada tursa, VACUUM ishlaydi, lekin hech narsani o'chira olmaydi."
   - q: "Quyidagilardan qaysi biri dead tuple hosil qiladi?"
     options:
-      - "Faqat UPDATE"
-      - "UPDATE va DELETE"
-      - "Faqat DELETE"
+      - "Faqat UPDATE, chunki u yangi versiya yozadi"
+      - "UPDATE va DELETE; INSERT hosil qilmaydi"
+      - "Faqat DELETE, chunki u qatorni o'chiradi"
       - "UPDATE, DELETE va rollback qilingan INSERT"
     answer: 3
-    explain: "Rollback qilingan INSERT versiyasi heap'da qoladi, uning xmin'i abort bo'lgan tranzaksiyaga tegishli va hech kimga ko'rinmaydi. Shuning uchun unique violation bilan tugaydigan INSERT'lar ko'p bo'ladigan jadvallar ham bloat to'playdi. Birinchi uch variant ro'yxatni to'liq emas qiladi."
+    explain: "Rollback qilingan INSERT versiyasi heap'da qoladi, uning xmin'i abort bo'lgan tranzaksiyaga tegishli va hech kimga ko'rinmaydi. Shuning uchun unique violation bilan tugaydigan INSERT'lar ko'p bo'ladigan jadvallar ham bloat to'playdi. Faqat UPDATE va DELETE'ni sanash ro'yxatni to'liq emas qiladi."
   - q: "Nega autovacuum hech qachon VACUUM FULL chaqirmaydi?"
     options:
-      - "VACUUM FULL jadvalga ACCESS EXCLUSIVE qulf qo'yadi va butun jadvalni qayta yozadi: u so'rovlarni to'xtatadi, shuning uchun fon jarayoni uni o'zboshimchalik bilan ishlatmaydi"
-      - "VACUUM FULL PostgreSQL 19'da olib tashlangan"
-      - "VACUUM FULL dead tuple'larni emas, faqat indekslarni tozalaydi"
-      - "Autovacuum faqat ANALYZE bajaradi, VACUUM emas"
+      - "U ACCESS EXCLUSIVE qulf olib, butun jadvalni qayta yozadi va so'rovlarni to'xtatib qo'yadi"
+      - "VACUUM FULL PostgreSQL 19'da butunlay olib tashlangan, o'rnida faqat REPACK buyrug'i qolgan"
+      - "VACUUM FULL heap'dagi dead tuple'larga tegmaydi, u faqat bloat bo'lgan indekslarni tozalaydi"
+      - "Autovacuum vazifasi faqat ANALYZE: u statistikani yangilaydi, VACUUM'ni esa bajarmaydi"
     answer: 0
     explain: "Hujjat aniq aytadi: autovacuum VACUUM FULL'ni hech qachon ishga tushirmaydi. VACUUM FULL ACCESS EXCLUSIVE qulf bilan jadvalni yangi faylga ko'chiradi. 19'da u eskirgan (deprecated) deb belgilangan va REPACK buyrug'iga teng (33-dars), lekin buyruq hali mavjud."
 task:

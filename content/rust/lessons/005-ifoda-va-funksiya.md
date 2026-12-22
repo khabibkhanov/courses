@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "fn double(x: i32) -> i32 { x * 2; } nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "Funksiya nomi double bo'lishi mumkin emas"
-      - "x * 2; nuqta-vergul tufayli statement bo'ldi: blok () qaytaradi, i32 kutilgan (E0308)"
-      - "Funksiyada return kalit so'zi yo'q, u har doim shart"
-      - "i32 ni 2 ga ko'paytirib bo'lmaydi"
+      - "double nomi f64 tipi uchun band qilingan, shuning uchun funksiyaga berilmaydi"
+      - "Nuqta-vergul tufayli blok () qaytaradi, imzoda esa i32 va'da qilingan (E0308)"
+      - "Funksiya tanasida return yo'q: qiymat qaytarish uchun u doim shart"
+      - "x * 2 natijasi i32 ga sig'masligi mumkin, buni kompilyator rad etadi"
     answer: 1
     explain: "Nuqta-vergul ifodani statement'ga aylantiradi va qiymatni tashlab yuboradi. Blokning oxirgi ifodasi bo'lmagani uchun funksiya `()` qaytaradi, imzo esa `i32` deydi. Kompilyator 'remove this semicolon' deb aniq ko'rsatadi. return shart emas: oxirgi ifoda qiymat qaytaradi."
   - q: "let status = if speed > 110 { \"oshgan\" } else { 0 }; nima uchun xato?"
     options:
-      - "if ifoda emas, shuning uchun uni let ga berib bo'lmaydi"
-      - "else bloki bo'sh bo'lishi kerak"
-      - "Ikkala shoxning tipi bir xil bo'lishi shart: bu yerda &str va butun son (E0308)"
-      - "speed ning tipi ko'rsatilmagan"
+      - "Rust'da if ifoda emas, shuning uchun uning natijasini let ga berib bo'lmaydi"
+      - "let bilan ishlatilgan if da else shoxi bo'sh bo'lishi kerak, unda 0 turibdi"
+      - "Ikkala shox bir xil tipli bo'lishi shart: bunda &str va son (E0308)"
+      - "speed tipi aniq ko'rsatilmagani uchun `speed > 110` shartini tekshirib bo'lmaydi"
     answer: 2
     explain: "Rust'da if ifoda va uning qiymati bitta tipga ega bo'lishi kerak, chunki let uchun yagona tip kerak. TypeScript'dagi 'string | number' kabi yashirin birlashma yo'q. if ifoda ekani to'g'ri, else bloki bo'sh bo'lmaydi, speed tipi esa inference bilan aniqlanadi."
   - q: "fn log_trip(id: u32) { println!(\"{id}\"); } funksiyasining qaytarish tipi qanday va let r = log_trip(1); da r nima?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Qaytarish tipi yozilmagan funksiya () qaytaradi: bu bitta qiymatli tip (unit). Shuning uchun let r = log_trip(1) ruxsat etiladi, faqat foydasiz (clippy let_unit_value bilan ogohlantiradi). bool yoki Option avtomatik qaytmaydi."
   - q: "fn abort_with(msg: &str) -> ! haqida qaysi gap to'g'ri?"
     options:
-      - "Funksiya hech qachon normal qaytmaydi (panic, process::exit, cheksiz sikl): ! qiymatsiz tip, shuning uchun u har qanday tipga mos keladi"
-      - "! funksiya xato bo'lishi mumkinligini bildiradi, xuddi Result kabi"
-      - "! faqat main funksiyasi uchun ishlatiladi"
-      - "! qaytarish tipi funksiyani unsafe qiladi"
+      - "Funksiya normal qaytmaydi: ! har qanday tipga mos keladi"
+      - "! funksiya xato bilan tugashi mumkinligini bildiradi, xuddi Result kabi"
+      - "! qaytarish tipi faqat main va undan chaqirilgan panic uchun ruxsat etiladi"
+      - "! qaytarish tipi funksiyani unsafe qiladi va unsafe blok talab qiladi"
     answer: 0
     explain: "Never type (!) qiymati bo'lmagan tip: hisoblash hech qachon tugamaydi. Rust 1.100.0 da u barqarorlashtirilgan. Bunday ifoda istalgan tip kutilgan joyga mos keladi, masalan let x: u32 = if ok { 5 } else { abort_with(\"...\") };. Result bilan bog'liq emas, unsafe emas."
   - q: "fn add_bonus(total: u32) -> u32 { total += 100; total } nima uchun kompilyatsiya bo'lmaydi va qanday tuzatiladi?"
     options:
-      - "Parametrlar default holatda o'zgarmas (E0384): parametrni `mut total` deb e'lon qiling yoki yangi o'zgaruvchiga oling"
-      - "+= operatori u32 uchun mavjud emas"
-      - "Funksiya oxirida return total; yozish kerak"
-      - "total ga o'zgartirish faqat unsafe blokda mumkin"
+      - "Parametr default o'zgarmas (E0384): uni `mut total` deb e'lon qiling"
+      - "+= operatori u32 uchun yo'q: `total = total + 100` deb yozing"
+      - "Oxirgi ifoda qiymat qaytarmaydi: `return total;` deb yozing"
+      - "Parametrni o'zgartirish xavfli amal: uni `unsafe` blokka oling"
     answer: 0
     explain: "Funksiya parametri ham oddiy bog'lash va let kabi default holatda o'zgarmas. `mut total: u32` uni funksiya ichida o'zgaruvchan qiladi (chaqiruvchi qiymatiga ta'sir qilmaydi: u nusxa yoki ko'chirilgan qiymat). Oxirgi ifoda `total` allaqachon qiymat qaytaradi, return shart emas."
   - q: "let b = if a > 3 { 10 }; nima uchun xato (E0317)?"
     options:
-      - "else bo'lmasa if ifodasi () qiymatiga ega, 10 esa butun son: ikki shox mos emas"
-      - "10 literal if ichida yozib bo'lmaydi"
-      - "a o'zgaruvchisi mut bo'lishi kerak"
-      - "if ifodalari let bilan umuman ishlatilmaydi"
+      - "else'siz if ning qiymati (), 10 esa butun son: tiplar mos emas"
+      - "10 kabi literal'ni if blokining oxirgi ifodasi qilib bo'lmaydi"
+      - "a o'zgaruvchisi mut emas, shuning uchun shartda o'qib bo'lmaydi"
+      - "if ifodasining natijasini let bilan bog'lashning iloji yo'q"
     answer: 0
     explain: "else yo'q if ifodasining qiymati () bo'lishi shart, chunki shart bajarilmasa ham ifoda biror qiymat berishi kerak. Shox esa 10 qaytaradi. Yechim: else qo'shish yoki if ni statement sifatida ishlatish (qiymatsiz)."
 task:

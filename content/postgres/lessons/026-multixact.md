@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Tuple sarlavhasida nega MultiXactId kerak bo'ladi?"
     options:
-      - "Chunki xid 32-bitli va tez tugaydi, MultiXactId esa 64-bitli xid o'rnini bosadi"
-      - "Chunki ikkita tranzaksiya bir vaqtda UPDATE qila oladi va ikkala natijani saqlash kerak"
-      - "Chunki xmax uchun sarlavhada faqat bitta xid joyi bor, bir nechta tranzaksiya qatorni qulflasa, xmax'ga bitta MultiXactId yoziladi va a'zolar ro'yxati pg_multixact'da saqlanadi"
-      - "Chunki har SELECT FOR UPDATE yangi MultiXactId yaratadi"
+      - "xid 32-bitli va tez tugaydi, MultiXactId esa uning o'rnini bosuvchi 64-bitli hisoblagich"
+      - "Ikki tranzaksiya bir vaqtda UPDATE qila oladi va ikkala natijani ham saqlash kerak bo'ladi"
+      - "xmax'da bitta xid uchun joy bor, qatorni bir vaqtda qulflovchilar esa bir nechta bo'lishi mumkin"
+      - "Har bir SELECT FOR UPDATE, yagona locker bo'lsa ham, qulfni MultiXactId orqali yozadi"
     answer: 2
     explain: "README.tuplock: sarlavhada faqat bitta xid va kam sonli infomask bit uchun joy bor. Ikkinchi locker kelganda birinchisining xid'i yangi MultiXactId bilan almashtiriladi; MultiXact xid'lar massivi va har biri uchun qulf kuchi bayrog'idan iborat. Bitta locker bo'lsa, MultiXact yaratilmaydi."
   - q: "A tranzaksiya qatorni FOR KEY SHARE bilan qulfladi (masalan, child'ga INSERT qilganda tashqi kalit tekshiruvi). B tranzaksiya shu parent qatorini kalit ustunlariga tegmasdan UPDATE qilmoqchi. Nima bo'ladi?"
     options:
-      - "B A tugaguncha kutadi, chunki UPDATE har qanday qulf bilan to'qnashadi"
-      - "B kutmaydi: kalit ustunlarsiz UPDATE FOR NO KEY UPDATE oladi, u FOR KEY SHARE bilan to'qnashmaydi; xmax'da ikkalasini saqlash uchun MultiXact paydo bo'ladi"
-      - "B deadlock oladi"
-      - "B xato oladi: 'could not serialize access'"
+      - "B A tugaguncha kutadi, chunki UPDATE har qanday qator qulfi bilan to'qnashadi"
+      - "B kutmaydi: FOR NO KEY UPDATE bilan FOR KEY SHARE to'qnashmaydi"
+      - "B deadlock xatosini oladi, chunki FK tekshiruvi va UPDATE bir-birini kutib qoladi"
+      - "B `could not serialize access` xatosini oladi, chunki qator xmax'i band"
     answer: 1
     explain: "Conflict jadvalida FOR KEY SHARE faqat FOR UPDATE bilan to'qnashadi. Kalitga tegmaydigan UPDATE esa FOR NO KEY UPDATE oladi. Shuning uchun ikkalasi birga yashaydi va ikki a'zoli MultiXact hosil bo'ladi. Laboratoriyada savepoint orqali shu holat (keysh va nokeyupd a'zolar) ko'rsatilgan."
   - q: "Quyidagilardan qaysi biri xmax'da MultiXactId turganini ko'rsatadi?"
@@ -38,34 +38,34 @@ quiz:
     explain: "HEAP_XMAX_IS_MULTI aynan 'xmax MultiXactId' degani. LOCK_ONLY bitta locker xid bo'lganda ham yoqiladi (laboratoriyada FOR SHARE xid bilan va LOCK_ONLY bilan ko'rindi). KEYS_UPDATED esa kalitni o'zgartiruvchi update/delete belgisi. t_xmax qiymati kichik bo'lishi mumkin, lekin bu ishonchli belgi emas: bayroqni o'qing."
   - q: "MultiXact a'zolari ro'yxati va MultiXactId'ning a'zolarga ko'rsatkichi qayerda saqlanadi?"
     options:
-      - "pg_multixact/offsets (MultiXactId uchun a'zolar boshlanishining offset'i) va pg_multixact/members (a'zolarning o'zi) SLRU'larida, ya'ni diskda va shared memory'dagi buferlarda"
-      - "Heap sahifasining special area'sida"
-      - "Faqat shared memory'da, crash'da yo'qoladi"
-      - "pg_xact ichida, har MultiXactId uchun alohida bit sifatida"
+      - "`pg_multixact/offsets` va `pg_multixact/members` SLRU'larida"
+      - "Heap sahifasining special area'sida, tuple'lar bilan yonma-yon"
+      - "Shared memory'dagina, crash'da a'zolar ro'yxati yo'qoladi"
+      - "`pg_xact` ichida, har bir a'zo uchun alohida holat bitlarida"
     answer: 0
     explain: "multixact.c: ikkita SLRU. Offsets MultiXactId bo'yicha indekslanadi va a'zolar boshlanadigan joyni beradi; members xid va qulf kuchini saqlaydi. MultiXact ichida update bo'lishi mumkin, shuning uchun ular crash'dan keyin ham saqlanadi (README.tuplock), pg_xact'ga bog'liq emas."
   - q: "Production'da pg_stat_activity'da juda ko'p backend LWLock:MultiXactMemberSLRU yoki MultiXactOffsetSLRU kutishida turibdi. Eng ehtimoliy sabab va birinchi chora?"
     options:
-      - "Disk sekin: shared_buffers'ni oshirish kerak"
-      - "Autovacuum o'chirilgan: uni yoqish yetarli"
-      - "Bir xil qatorlarga ko'p tranzaksiya qulf qo'yyapti (FOR SHARE, tashqi kalit tekshiruvi, savepoint'li kod), MultiXact SLRU'lariga o'qish-yozish ko'paygan. Birinchi chora: qulf naqshini kamaytirish (kodni o'zgartirish, tranzaksiyani qisqartirish); buferlarni oshirish faqat yordamchi"
-      - "pg_xact to'lgan: transaction_buffers'ni oshirish kerak"
+      - "Disk sekin ishlayapti: avvalo `shared_buffers`'ni bir necha barobar oshirish kerak"
+      - "Autovacuum o'chib qolgan: uni yoqish MultiXact SLRU raqobatini darhol to'liq yo'qotadi"
+      - "Bir xil qatorlarga ko'p locker: avvalo qulf naqshini kamaytirish kerak"
+      - "`pg_xact` SLRU'si torlik qilyapti: avvalo `transaction_buffers`'ni oshirish kerak"
     answer: 2
     explain: "Bu wait event'lar aynan MultiXact SLRU'lariga kirish raqobatini bildiradi (multixact_offset_buffers=16 va multixact_member_buffers=32 default). Buferni oshirish raqobatni yumshatishi mumkin, lekin sabab qulf naqshida: bir qatorga ko'p locker. Autovacuum alohida masala (eski MultiXact'larni tozalaydi), u raqobatni tuzatmaydi."
   - q: "Jadvalda relminmxid yoshi autovacuum_multixact_freeze_max_age (default 400 million) dan oshdi. Nima sodir bo'ladi?"
     options:
-      - "Autovacuum o'chirilgan bo'lsa ham jadval uchun aggressive vacuum ishga tushadi; u eski MultiXact'larni freeze qiladi va relminmxid'ni oldinga suradi"
-      - "Hech narsa, chunki MultiXact yoshi faqat ma'lumot uchun"
-      - "Server darhol to'xtaydi"
-      - "Jadval faqat o'qish rejimiga o'tadi"
+      - "Autovacuum o'chiq bo'lsa ham aggressive vacuum ishlab, relminmxid'ni suradi"
+      - "Amalda hech narsa bo'lmaydi: MultiXact yoshi monitoring ko'rsatkichi sifatidagina yuritiladi"
+      - "Server yangi tranzaksiyalarni qabul qilishni darhol to'xtatib, qo'lda VACUUM talab qiladi"
+      - "Jadval faqat o'qish rejimiga o'tadi va superuser VACUUM FREEZE qilguncha shunday qoladi"
     answer: 0
     explain: "maintenance.sgml: multixact-age shu chegaradan oshgan jadval uchun autovacuum o'chiq bo'lsa ham aggressive scan bo'ladi. VACUUM tuple'larni freeze qilganda eski MultiXact'larni olib tashlaydi (yoki oddiy xid bilan almashtiradi) va relminmxid ni suradi; keyin checkpoint eski pg_multixact segmentlarini o'chiradi. To'xtash esa MultiXact tugashiga juda yaqin qolganda (3 million qolganda rad etish)."
   - q: "PostgreSQL 19'da MultiXact faolligini kuzatish uchun nima qo'shildi?"
     options:
-      - "pg_stat_multixact view"
-      - "pg_multixact_dump() jadval-funksiyasi"
-      - "mxid_age() funksiyasi, u PG19'da birinchi marta paydo bo'ldi"
-      - "pg_get_multixact_stats() funksiyasi: ishlatilgan MultiXact'lar soni, a'zolar soni, members hajmi va eng eski MultiXact'ni qaytaradi"
+      - "`pg_stat_multixact` nomli tizim view'i"
+      - "`pg_multixact_dump()` jadval-funksiyasi"
+      - "`mxid_age()`, avval bunday funksiya yo'q edi"
+      - "`pg_get_multixact_stats()` funksiyasi"
     answer: 3
     explain: "Release notes: pg_get_multixact_stats() qo'shildi (laboratoriyada num_mxids, num_members, members_size, oldest_multixact ustunlari ko'rinadi). mxid_age() esa PG19'dan oldin ham bor edi. Shuningdek PG19'da member offset'lar 64-bitli bo'ldi va wraparound ogohlantirishi 40 milliondan 100 millionga ko'tarildi."
 task:

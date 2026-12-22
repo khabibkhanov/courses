@@ -10,50 +10,50 @@ sources:
 quiz:
   - q: "10 replikali Deployment'da default strategiya (`25%` va `25%`). Rolling update boshlanganda bir vaqtda eng ko'pi bilan nechta pod bo'lishi mumkin va eng kamida nechta pod available bo'lishi kerak?"
     options:
-      - "12 va 8: ikkala foiz ham yuqoriga yaxlitlanadi"
-      - "13 va 8: surge 2.5 dan yuqoriga (3), unavailable 2.5 dan pastga (2) yaxlitlanadi"
-      - "12 va 7: ikkala foiz ham pastga yaxlitlanadi"
-      - "13 va 7: ikkala foiz ham yuqoriga yaxlitlanadi"
+      - "12 va 8: surge va unavailable 2 pod bo'ladi"
+      - "13 va 8: surge 3, unavailable 2 pod"
+      - "12 va 7: surge 2 pod, unavailable 3 pod"
+      - "13 va 7: surge 3 pod, unavailable 3 pod"
     answer: 1
     explain: "`ResolveFenceposts` `maxSurge` ni yuqoriga (`ceil(2.5) = 3`), `maxUnavailable` ni pastga (`floor(2.5) = 2`) yaxlitlaydi. Jami `10 + 3 = 13`, available kamida `10 - 2 = 8`. Boshqa variantlar yaxlitlash yo'nalishini noto'g'ri qo'llaydi."
   - q: "`kubectl set image` dan keyin `kubectl get rs` ko'rsatadi: eski ReplicaSet `DESIRED 3 READY 3`, yangisi `DESIRED 2 READY 0` (pod'lar `ImagePullBackOff`). 4 replika, default strategiya. Nega eski pod'lar yana kamaytirilmayapti?"
     options:
-      - "Deployment controller yangi ReplicaSet xatosini ko'rib, rollout'ni avtomatik qaytardi"
-      - "`maxSurge` 25% bo'lgani uchun eski pod'lar faqat 600 soniyadan keyin kamayadi"
-      - "Kamaytirish `maxScaledDown = allPods - minAvailable - yangiRSUnavailable = 5 - 3 - 2 = 0` bilan to'sib qo'yilgan: tayyor bo'lmagan yangi pod'lar ruxsatni yeb qo'ygan"
-      - "`ImagePullBackOff` pod'lari eski ReplicaSet'ning `terminationGracePeriodSeconds`ini bloklaydi"
+      - "Controller yangi ReplicaSet'dagi xatoni ko'rib, rollout'ni avtomatik ravishda qaytarib qo'ygan"
+      - "`maxSurge` 25% bo'lgani uchun eski pod'lar 600 soniyalik muddat o'tgandan keyingina kamayadi"
+      - "Tayyor bo'lmagan yangi pod'lar eski ReplicaSet'ni kamaytirish ruxsatini 0 ga tushirib qo'ygan"
+      - "`ImagePullBackOff` pod'lari eski pod'larning `terminationGracePeriodSeconds` vaqtini bloklab turibdi"
     answer: 2
     explain: "Eski ReplicaSet'ni kamaytirish formulasi yangi ReplicaSet'dagi unavailable pod'larni ham hisobga oladi. Yangi pod'lar Ready bo'lmagani uchun mavjudlikni kamaytirishga yo'l yo'q va uchta sog'lom pod xizmat qilaveradi. Deployment hech narsani o'zi qaytarmaydi, 600 soniya faqat belgi qo'yish chegarasi."
   - q: "`progressDeadlineSeconds` o'tib, `Progressing=False ProgressDeadlineExceeded` bo'ldi. Deployment nima qiladi?"
     options:
-      - "Eski revision'ga avtomatik qaytadi"
-      - "Hamma pod'larni o'chirib, rollout'ni noldan boshlaydi"
-      - "Yangi ReplicaSet'ni 0 ga tushiradi va to'xtaydi"
-      - "Condition qo'yadi va `rollout status` xato bilan chiqadi; rollout to'xtamaydi va hech narsa qaytarilmaydi"
+      - "Oldingi revision'ga avtomatik qaytib, rollout muvaffaqiyatsiz deb yoziladi"
+      - "Hamma pod'larni o'chirib, yangi template bilan rollout'ni noldan boshlaydi"
+      - "Yangi ReplicaSet'ni 0 ga tushirib, rollout'ni qo'lda tasdiqlashgacha to'xtatadi"
+      - "Condition qo'yadi xolos: rollout'ni o'zi to'xtatmaydi ham, oldingisiga qaytarmaydi ham"
     answer: 3
     explain: "Deadline faqat belgi: controller xatoni ko'rsatadi, qaror qabul qilmaydi. Yangi pod'lar tayyor bo'lsa, rollout oxirigacha davom etishi mumkin. Avtomatik rollback uchun progressive delivery asboblari yoki CI'dagi `rollout status` tekshiruvi kerak."
   - q: "Yangi versiya ishga tushadi, readiness probe'dan o'tadi va 5 soniyadan keyin xotira xatosi bilan yiqiladi. `minReadySeconds: 0`. Rollout'da nima ko'rinadi va nimani o'zgartirish kerak?"
     options:
-      - "Rollout oldinga yuradi, chunki pod bir lahza Available bo'ldi va eski pod'lar o'chiriladi. `minReadySeconds` ni (masalan, 10-30) qo'yish yangi pod'ni \"ishonchli\" deb hisoblashdan oldin kutdiradi"
-      - "Rollout darhol to'xtaydi, chunki `restartCount` 0 dan katta"
-      - "Hech narsa: readiness probe yiqilgan konteynerni baribir ushlaydi"
-      - "`maxUnavailable` ni 0 qilish bu muammoni to'liq hal qiladi"
+      - "Rollout oldinga yuraveradi; `minReadySeconds` qiymatini masalan 10-30 qilish kerak"
+      - "Rollout darhol to'xtaydi; `restartCount`ni nolga qaytarish kerak bo'ladi"
+      - "Readiness probe yiqilishni ushlaydi; hech narsani o'zgartirish shart emas"
+      - "Eski pod'lar o'chmay qoladi; `maxUnavailable`ni 0 qilish yetarli bo'ladi"
     answer: 0
     explain: "Rolling update available pod'lar bo'yicha ketadi va available Ready'dan keyin `minReadySeconds` o'tishini talab qiladi. 0 bo'lsa, bir lahza Ready bo'lish yetarli. `maxUnavailable: 0` mavjudlikni saqlaydi, lekin eski pod'larni o'chirish shartini o'zgartirmaydi: flapping pod Available deb sanalsa, eski pod'lar baribir kamayadi."
   - q: "Deployment'da image'lar ketma-ket: revision 1 (`v1`), 2 (`v2`), 3 (`v3`). `kubectl rollout undo --to-revision=1` dan keyin `kubectl rollout history` nimani ko'rsatadi?"
     options:
-      - "1, 2, 3: revision raqamlari o'zgarmaydi, faqat joriy belgi 1 ga o'tadi"
-      - "2, 3, 4: eski ReplicaSet qayta ishlatilib, unga yangi revision raqami (4) beriladi, 1 ro'yxatdan yo'qoladi"
-      - "1, 2, 3, 4: har undo yangi ReplicaSet yaratadi"
-      - "1 va 4: oraliq revision'lar o'chiriladi"
+      - "1, 2, 3: raqamlar o'zgarmaydi, joriy revision belgisi 1 ga o'tadi"
+      - "2, 3, 4: revision 1 ning eski ReplicaSet'i yangi 4 raqamini oladi"
+      - "1, 2, 3, 4: undo eski template'dan yangi ReplicaSet yaratib qo'shadi"
+      - "1 va 4: undo oraliqdagi 2 va 3 revision'larni tarixdan o'chiradi"
     answer: 1
     explain: "Template eski bilan bir xil bo'lgani uchun hash ham bir xil va eski ReplicaSet qayta ishlatiladi. Unga eng katta revision raqami beriladi va u ro'yxatda eski raqamini yo'qotadi (real klasterda `1, 2` dan `2, 3` bo'lgani kabi). Yangi ReplicaSet yaratilmaydi, oraliqdagilar o'chirilmaydi."
   - q: "Jamoa 3 replikali servisda `maxSurge: 0%` va `maxUnavailable: 25%` qo'ydi. Rollout'da nima bo'ladi?"
     options:
-      - "API manifestni rad etadi, chunki surge 0"
-      - "`maxUnavailable` `floor(0.75) = 0` bo'ladi va ikkalasi nolga tushgani uchun rollout abadiy to'xtaydi"
-      - "Kod ikkalasi nol bo'lganini ko'rib, `maxUnavailable` ni 1 ga ko'taradi: har qadamda bitta pod kam bo'lib rollout davom etadi"
-      - "Surge avtomatik 1 ga ko'tariladi"
+      - "API manifestni rad etadi, chunki `maxSurge` uchun 0 qiymat taqiqlangan"
+      - "`maxUnavailable` `floor(0.75) = 0` bo'lib, rollout abadiy to'xtab qoladi"
+      - "`maxUnavailable` 1 ga ko'tariladi va rollout bitta pod'dan davom etaveradi"
+      - "`maxSurge` avtomatik 1 ga ko'tarilib, rollout qo'shimcha pod bilan boradi"
     answer: 2
     explain: "Validatsiya faqat ikkalasi aniq 0 bo'lgan holni rad etadi. Foiz yaxlitlangach ikkalasi nol bo'lib qolsa, `ResolveFenceposts` `maxUnavailable` ni 1 ga ko'taradi (surge kvota tufayli ishlamasligi mumkin deb hisoblab). Rollout to'xtamaydi, lekin sig'im bitta pod'ga kamayadi."
 task:

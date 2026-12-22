@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Har handler ichida `reqwest::Client::new()` chaqirish nima uchun yomon, va to'g'ri usul qaysi?"
     options:
-      - "Hech qanday farq yo'q, `Client` yengil qiymat"
-      - "`Client` ichida connection pool bor: har so'rovda yangi Client TCP va TLS ulanishini qaytadan o'rnatadi. Bitta Client yaratib `AppState`da saqlang va `clone()` qiling (ichida `Arc`, nusxa arzon)"
-      - "`Client` faqat bir marta `send()` qila oladi"
-      - "`Client`ni `Mutex` ichiga solish kerak, aks holda ulanishlar buziladi"
+      - "Farqi yo'q: `Client` yengil qiymat, ulanishlar pool'i esa jarayon bo'yicha global saqlanadi"
+      - "Har safar yangi ulanish pool'i ochiladi; bitta `Client`ni `AppState`da saqlab `clone()` qilish kerak"
+      - "`Client` faqat bitta `send()` ga mo'ljallangan, shuning uchun uni `OnceCell` dan qayta yaratish kerak"
+      - "Har safar yaratish yaxshi emas, `Client`ni `Arc<Mutex<Client>>` qilib, navbat bilan ishlatish kerak"
     answer: 1
-    explain: "Hujjat: Client ichki connection pool'ni saqlaydi va uni qayta ishlatish tavsiya etiladi; `Rc` yoki `Arc` ga o'rash shart emas, chunki u o'zi ichida `Arc` ishlatadi. Shuning uchun `AppState` ichida oddiy maydon va `Clone` yetadi."
+    explain: "Hujjat: Client ichki connection pool'ni saqlaydi va uni qayta ishlatish tavsiya etiladi; har so'rovda yangi Client TCP va TLS ulanishini qaytadan o'rnatadi. `Rc` yoki `Arc` ga o'rash shart emas, chunki u o'zi ichida `Arc` ishlatadi. Shuning uchun `AppState` ichida oddiy maydon va `Clone` yetadi."
   - q: "`reqwest::Client::new()` bilan yaratilgan mijoz tashqi servis javob bermay qo'ygan paytda nima qiladi?"
     options:
-      - "30 soniyadan keyin avtomatik xato beradi"
-      - "5 soniyadan keyin xato beradi"
-      - "Darhol xato beradi"
-      - "Standart bo'yicha umumiy timeout yo'q: so'rov cheksiz kutishi mumkin. Shuning uchun `ClientBuilder::timeout(...)` (umumiy) va `connect_timeout(...)` ni o'zingiz qo'yishingiz kerak"
+      - "Standart 30 soniyalik umumiy timeout ishlab, so'rov `Err` bilan tugaydi"
+      - "`connect_timeout` standartda 5 soniya, shu muddat o'tgach server javobi ham boshqa kutilmaydi"
+      - "Ulanishda javob bo'lmasa, `send()` birinchi urinishdayoq darhol `Err` qaytaradi"
+      - "Umumiy timeout yo'q, so'rov cheksiz kutishi mumkin: uni o'zingiz qo'yishingiz kerak"
     answer: 3
-    explain: "reqwest hujjati: umumiy so'rov timeout'i va o'qish timeout'i uchun standart 'timeout yo'q'; `connect_timeout` ham standartda `None`. Sekin tashqi servis butun handler'ni, undan esa tokio task'larni va ulanishlarni band qilib qo'yadi."
+    explain: "reqwest hujjati: umumiy so'rov timeout'i va o'qish timeout'i uchun standart 'timeout yo'q'; `connect_timeout` ham standartda `None`. Shuning uchun `ClientBuilder::timeout(...)` va `connect_timeout(...)` ni o'zingiz qo'yishingiz kerak. Sekin tashqi servis butun handler'ni, undan esa tokio task'larni va ulanishlarni band qilib qo'yadi."
   - q: "`http.get(url).send().await?` muvaffaqiyatli tugadi, lekin server `503` qaytargan edi. Nima uchun xato chiqmadi va nima qilish kerak?"
     options:
-      - "`send()` faqat tarmoq xatolarida `Err` qaytaradi; HTTP status kodi xato emas, `Ok(Response)` ichida keladi. `error_for_status()` chaqirilsa, 4xx/5xx `Err`ga aylanadi"
-      - "`503` faqat HTTPS'da xato hisoblanadi"
-      - "`?` operatori status kodini tekshiradi, shuning uchun bu mumkin emas"
-      - "Server status'ni yolg'on yuborgan"
+      - "`send()` faqat tarmoq xatosida `Err`; status uchun `error_for_status()` kerak"
+      - "`503` `reqwest` da faqat HTTPS ulanishda xato sanaladi, HTTP'da esa oddiy javob"
+      - "`?` status kodini ham tekshiradi, demak server aslida `200` yuborgan"
+      - "`send()` 5xx da `Err` qaytaradi, faqat `.await` qilingan `bytes()` dan keyin ko'rinadi"
     answer: 0
     explain: "HTTP darajasidagi xato (4xx, 5xx) transport xatosi emas. Demoda `error_for_status()` dan keyin `503` `reqwest::Error` bo'ldi va `e.status()` orqali qayta urinish qarori qabul qilindi. Uni unutsangiz, xato javob tanasini JSON deb parse qilishga urinasiz va chalg'ituvchi xato olasiz."
   - q: "Kesh (Redis) vaqtincha ishlamay qoldi. Geokodlash handler'i qanday harakat qilishi kerak?"
     options:
-      - "`500` qaytarishi: kesh majburiy komponent"
-      - "Qayta-qayta Redis'ga ulanishga urinib, handler'ni to'xtatib turishi"
-      - "Keshni ixtiyoriy deb hisoblab, xatoni log qilishi va ma'lumotni asl manbadan (tashqi servis yoki baza) olib davom etishi: kesh tezlashtiradi, to'g'rilikka javobgar emas"
-      - "Xotirada global `HashMap`ga o'tib ketishi va uni abadiy saqlashi"
+      - "`500` qaytarishi: kesh ishlamasa, javobning to'g'riligiga ishonib bo'lmaydi"
+      - "Redis qayta ulanguncha so'rovni kutdirib, ulanishga urinaverishi"
+      - "Xatoni log qilib, ma'lumotni asl manbadan olib, ishlashda davom etishi"
+      - "Xotiradagi global `HashMap`ga o'tib, undagi qiymatlarni asosiy manba qilishi"
     answer: 2
     explain: "Cache-aside'da asl manba haqiqat. Demoda `REDIS_URL` noto'g'ri bo'lganda servis keshsiz ishga tushdi va so'rovlar to'g'ri javob berdi. Istisno: rate limit kabi xavfsizlik funksiyasi keshga tayansa, 'fail open' yoki 'fail closed' ni ongli tanlang."
   - q: "Rate limit uchun `INCR key` va keyin alohida `EXPIRE key 10` yuborildi. Muammo nima va yechim qaysi?"
     options:
-      - "Muammo yo'q: Redis buyruqlari har doim birga bajariladi"
-      - "`INCR` bir vaqtda ishlaganda noto'g'ri sanaydi"
-      - "`EXPIRE` faqat string'larda ishlaydi"
-      - "Ikki buyruq orasida jarayon yiqilsa, `INCR` bajarilib `EXPIRE` bajarilmaydi: kalit TTL'siz qoladi va mijoz abadiy bloklanadi. Ikkalasini bitta `MULTI/EXEC` (`pipe().atomic()`) ichida yuborib, `EXPIRE ... NX` ishlatish"
+      - "Muammo yo'q: bitta ulanishdan ketma-ket yuborilgan Redis buyruqlari atomik bajariladi"
+      - "`INCR` parallel chaqiruvlarda qiymat yo'qotadi, shuning uchun `GET` va `SET` ishlatish kerak"
+      - "`EXPIRE` har so'rovda oynani uzaytiradi, yechim: `INCR` dan oldin `PERSIST` ni yuborish"
+      - "Orada yiqilsa, kalit TTL'siz qoladi: `MULTI/EXEC` ichida `INCR` va `EXPIRE ... NX` kerak"
     answer: 3
-    explain: "Ikki alohida chaqiruv atomik emas. `redis::pipe().atomic()` ularni MULTI/EXEC ichiga oladi; `EXPIRE key 10 NX` TTL'ni faqat kalitda yo'q bo'lsa o'rnatadi (Redis 7.0 dan), shuning uchun oyna har so'rovda uzaymaydi. Lua skripti ham ishlaydi (bu darsda sinalmagan)."
+    explain: "Ikki alohida chaqiruv atomik emas: `INCR` bajarilib `EXPIRE` bajarilmasa, kalit TTL'siz qoladi va mijoz abadiy bloklanadi. `redis::pipe().atomic()` ularni MULTI/EXEC ichiga oladi; `EXPIRE key 10 NX` TTL'ni faqat kalitda yo'q bo'lsa o'rnatadi (Redis 7.0 dan), shuning uchun oyna har so'rovda uzaymaydi. Lua skripti ham ishlaydi (bu darsda sinalmagan)."
   - q: "`Config::from_lookup` birinchi xatoda to'xtamasdan hamma xatoni `Vec`ga yig'adi. Nima uchun, va `Secret` o'rami nima uchun?"
     options:
-      - "Kodni uzaytirish uchun, boshqa sabab yo'q"
-      - "Servisni deploy qilgan odam bir urinishda hamma noto'g'ri sozlamani ko'radi (ketma-ket 3 marta deploy qilib topish o'rniga); `Secret` esa `Debug`ni qayta yozib, parol `{:?}` bilan logga tushib qolishining oldini oladi"
-      - "`Vec` `Result`dan tezroq"
-      - "`Secret` qiymatni shifrlaydi"
+      - "Birinchi xatoda `?` qaytarib bo'lmagani uchun yig'iladi; `Secret` esa parolni xotirada tozalaydi"
+      - "Hamma xato bir urinishda ko'rinadi; `Secret` esa parolni `{:?}` logiga tushishdan yashiradi"
+      - "`Vec` ga yig'ish `Result` dan tez ishga tushadi; `Secret` esa env o'qishni keshlaydi"
+      - "Hamma xato bir urinishda ko'rinadi; `Secret` esa parolni xotirada shifrlab saqlab turadi"
     answer: 1
-    explain: "Konfiguratsiya xatosi ishga tushirishda chiqadi va ko'p sozlama noto'g'ri bo'lishi mumkin: hammasini bir martada ko'rsatish deploy tsiklini qisqartiradi. `Secret(***)` faqat chop etishni yashiradi, shifrlamaydi: qiymatga `expose()` orqali ongli ravishda murojaat qilinadi."
+    explain: "Konfiguratsiya xatosi ishga tushirishda chiqadi va ko'p sozlama noto'g'ri bo'lishi mumkin: hammasini bir martada ko'rsatish deploy tsiklini qisqartiradi (ketma-ket 3 marta deploy qilib topish o'rniga). `Secret` `Debug`ni qayta yozib `Secret(***)` chop etadi: bu faqat chop etishni yashiradi, shifrlamaydi; qiymatga `expose()` orqali ongli ravishda murojaat qilinadi."
 task:
   title: "Konfiguratsiyani ishga tushirishda tekshirish"
   prompt: |

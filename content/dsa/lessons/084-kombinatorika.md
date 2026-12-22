@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "n = 10^6 uchun bitta C(n, k) ni Pascal uchburchagi bilan hisoblash nega yaroqsiz?"
     options:
-      - "Pascal formulasi noto'g'ri natija beradi"
-      - "C(n, k) manfiy bo'lib qoladi"
-      - "Jadval uchun n^2 / 2 ~ 5 * 10^11 ta katak kerak: vaqt va xotira O(n^2)"
-      - "Pascal faqat juft n uchun ishlaydi"
+      - "Pascal formulasi katta n da taqribiy, noto'g'ri natija beradi"
+      - "Rekurrensiya katta n da C(n, k) ni manfiy qiymatga aylantiradi"
+      - "Jadvalda ~5 * 10^11 katak bor: vaqt ham, xotira ham O(n^2) bo'ladi"
+      - "Pascal uchburchagi simmetriya sababli faqat juft n lar uchun ishlaydi"
     answer: 2
     explain: "Pascal qatorlari C(i, j) = C(i - 1, j - 1) + C(i - 1, j) bilan ketma-ket quriladi: k-qatorgacha 1 + 2 + ... + n ~ n^2 / 2 katak. n = 10^6 da 5 * 10^11 amal va (butun jadvalni saqlasak) terabaytlab xotira. Formula to'g'ri va hamma n uchun ishlaydi, manfiy natija chiqmaydi. Faqat n <= bir necha ming bo'lganda Pascal qulay."
   - q: "nCr mod p ni faktorial massivlari bilan hisoblashda p tub bo'lishi va n < p bo'lishi nega muhim?"
     options:
-      - "n < p bo'lsa n! ning ko'paytuvchilari orasida p yo'q, shuning uchun k! va (n - k)! p ga bo'linmaydi va ularning teskarisi mavjud (p tub bo'lganda). n >= p bo'lsa n! = 0 (mod p) va 0 ning teskarisi yo'q"
-      - "Faqat tezlik uchun: p tub bo'lsa ko'paytirish tezroq"
-      - "p tub bo'lsa faktorial massivi kichik bo'ladi"
-      - "Hech qanday ahamiyati yo'q, har qanday modulda ishlaydi"
+      - "n < p da k! va (n - k)! p ga bo'linmaydi, tub p da teskarisi bor"
+      - "p tub bo'lsa modul bo'yicha ko'paytirish sezilarli tezroq ishlaydi"
+      - "p tub va n < p bo'lsa faktorial massivlari ancha qisqaroq bo'ladi"
+      - "Ahamiyati yo'q: Fermat teoremasi istalgan modulda teskarini beradi"
     answer: 0
     explain: "C(n, k) = n! * (k!)^(-1) * ((n - k)!)^(-1) (mod p). Teskari element faqat gcd(x, p) = 1 bo'lganda bor. p tub va x < p bo'lsa bu doim to'g'ri. n >= p da faktorialda p ko'paytuvchi paydo bo'ladi va (n - k)! yoki k! ham p ga bo'linishi mumkin: teskari yo'q. Bunday holda Lucas teoremasi ishlatiladi. Modul tub bo'lmaganda ham teskari yo'q bo'lishi mumkin. Tezlikka tegishli emas."
   - q: "invFact massivini qurishda faqat invFact[N] ni Fermat bilan (modPow) topib, keyin invFact[i - 1] = invFact[i] * i qilamiz. Nega bu to'g'ri va nima beradi?"
     options:
-      - "Bu faqat taxmin, natija ba'zan noto'g'ri"
-      - "Har bir invFact[i] ni alohida modPow bilan topish O(N log p) bo'lardi, bu esa kamroq xotira ishlatadi"
-      - "Chunki invFact[i] = fact[i], ya'ni teskari faktorial faktorialning o'ziga teng"
-      - "((i - 1)!)^(-1) = (i!)^(-1) * i, chunki i! = (i - 1)! * i. Shu sababli bitta modPow va N ta ko'paytirish: jami O(N + log p)"
+      - "Bu taqribiy formula: kichik N da to'g'ri, katta N da esa ba'zan xato natija beradi"
+      - "Har biriga modPow ham O(N) bo'lardi, bu usul esa faqat xotirani tejash uchun"
+      - "Chunki invFact[i] va fact[i] modul bo'yicha teng, shuning uchun qurish bir xil"
+      - "i! = (i-1)! * i bo'lgani uchun to'g'ri; bitta modPow bilan jami O(N + log p)"
     answer: 3
     explain: "i! = (i - 1)! * i tenglamani teskarilasak (i!)^(-1) * i = ((i - 1)!)^(-1). Shuning uchun massivni oxiridan boshlab bitta ko'paytirish bilan to'ldiramiz. Alohida modPow har bir i uchun O(log p) bo'lardi, jami O(N log p): yomonroq, kamroq xotira degani emas (xotira bir xil). invFact[i] = fact[i] noto'g'ri: masalan p = 13 da fact[3] = 6, invFact[3] = 11."
   - q: "Katak maydoni 3 qator va 4 ustun, yo'lchi yuqori chap burchakdan pastki o'ng burchakka faqat o'ngga yoki pastga yuradi. Yo'llar soni?"
@@ -46,10 +46,10 @@ quiz:
     explain: "Jami (3 - 1) + (4 - 1) = 5 qadam, shundan 2 tasi pastga (yoki 3 tasi o'ngga): C(5, 2) = 10. 12 = 3 * 4 katak soni, yo'llar soni emas. 7 qadam sonini xato sanash (3 + 4), C(7, 3) = 35 bo'lardi: qadamlar soni qatorlar va ustunlar sonidan bittadan kam. Umumiy formula: C(r + c - 2, r - 1)."
   - q: "mulMod(a, b) uchun b = high * 65536 + low (high < 2^14, low < 2^16), a < 2^30 deb, ((a * high) % p * 65536 + a * low) % p hisoblanadi. Nega oraliq qiymatlar 2^53 dan oshmaydi?"
     options:
-      - "Chunki a * high < 2^44, (a * high % p) * 65536 < 2^46, a * low < 2^46, yig'indi < 2^47: Number'da aniq"
-      - "Chunki % operatori sonni kichraytiradi"
-      - "Chunki JavaScript 64 bitli butun sonlarni qo'llaydi"
-      - "Aslida oshadi, lekin natija baribir to'g'ri chiqadi"
+      - "Chunki a * high < 2^44, keyingi hadlar va yig'indi < 2^47"
+      - "Chunki % operatori a * high ni yaxlitlanishidan oldin kichraytiradi"
+      - "Chunki JavaScript butun sonlarni avtomatik 64 bitli turda hisoblaydi"
+      - "Aslida 2^53 dan oshadi, lekin yaxlitlash qoldiqqa ta'sir qilmaydi"
     answer: 0
     explain: "Number 2^53 gacha butun sonlarni aniq saqlaydi. a < 2^30 va high < 2^14 bo'lgani uchun a * high < 2^44; qoldiqdan keyin < 2^30, 65536 ga ko'paytirsak < 2^46; a * low < 2^30 * 2^16 = 2^46; yig'indi < 2^47. JavaScript'da butun tip yo'q, hamma son double. Oshganda natija jimgina yaxlitlanadi va 'baribir to'g'ri' bo'lmaydi."
   - q: "5 ta bir xil konfet 3 bolaga tarqatiladi (bola 0 ta ham olishi mumkin). Usullar soni?"

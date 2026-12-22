@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Serverda max_connections = 300 va work_mem = 256MB. Odatdagi hisobot so'rovida to'rtta sort va hash operatsiyasi bor. Eng yomon holatda hamma ulanish shunday so'rov ishlatsa, work_mem bilan bog'liq umumiy xotira sarfi nechaga yaqinlashadi?"
     options:
-      - "256 MB: work_mem butun serverga bitta umumiy chegara"
-      - "300 x 256 MB = 75 GB: chegara har ulanishga berilgan, lekin so'rovdagi operatsiyalar soniga ko'paytirilmaydi"
-      - "300 x 4 x 256 MB gacha (300 GB atrofida): chegara har operatsiyaga va har backend'ga alohida, hash'lar uchun hash_mem_multiplier ham ko'paytiradi"
-      - "Faqat shared_buffers hajmigacha, chunki work_mem shared memory'dan olinadi"
+      - "256 MB atrofida: work_mem butun server uchun umumiy chegara, ulanishlar uni bo'lib oladi"
+      - "75 GB atrofida (300 x 256 MB): chegara har ulanishga berilgan, operatsiyalar soni ta'sir qilmaydi"
+      - "300 GB atrofida yoki ko'proq: chegara har operatsiya va har backend'ga alohida"
+      - "shared_buffers hajmidan oshmaydi: work_mem shared memory'dan bo'lib beriladigan xotira"
     answer: 2
-    explain: "work_mem sort yoki hash operatsiyasi uchun chegara; murakkab so'rovda bir nechta operatsiya bir vaqtda xotira oladi, har ulanish esa alohida jarayon. Hash operatsiyalarining chegarasi esa work_mem x hash_mem_multiplier (default 2.0). Shared memory'dan olinmaydi: work_mem backend'ning lokal xotirasi."
+    explain: "work_mem sort yoki hash operatsiyasi uchun chegara; murakkab so'rovda bir nechta operatsiya bir vaqtda xotira oladi, har ulanish esa alohida jarayon. Demak eng yomon holat kamida 300 x 4 x 256 MB, ya'ni 300 GB atrofida. Hash operatsiyalarining chegarasi esa work_mem x hash_mem_multiplier (default 2.0). Shared memory'dan olinmaydi: work_mem backend'ning lokal xotirasi."
   - q: "`explain analyze` rejasida `Sort Method: external merge  Disk: 3384kB` chiqdi, `work_mem` esa default (4MB). Nima bo'lgan va eng aniq yechim qaysi?"
     options:
-      - "Sort kerakli xotirani ololmadi va natijani vaqtinchalik fayllarga yozdi; bu so'rov uchun work_mem'ni oshirish (SET yoki SET LOCAL) yoki so'rovni kamaytirish (LIMIT, indeks) kerak"
-      - "Disk to'lib ketgan, shuning uchun shared_buffers'ni oshirish kerak"
-      - "Indeks yo'q, shuning uchun planner external merge tanladi: CREATE INDEX hamma narsani hal qiladi"
-      - "Sort muvaffaqiyatli bajarildi va bu yaxshi belgi: external merge quicksort'dan tezroq"
+      - "work_mem yetmay, sort vaqtinchalik faylga to'kilgan: so'rovga work_mem'ni oshirish kerak"
+      - "Disk to'lib ketgan va sort yakunlanmagan: shared_buffers'ni oshirib, serverni qayta yoqish"
+      - "Indeks yo'qligi uchun planner external merge tanlagan: istalgan CREATE INDEX buni hal qiladi"
+      - "Bu yaxshi belgi: external merge xotiradagi quicksort'dan tezroq, o'zgartirish kerak emas"
     answer: 0
-    explain: "external merge sort uchun ajratilgan work_mem yetmaganini va ma'lumot vaqtinchalik faylga to'kilganini bildiradi. Yechimlar: shu so'rov uchun work_mem'ni oshirish, yoki sort'ni umuman kerak qilmaslik (mos indeks, LIMIT bilan top-N heapsort). shared_buffers sort xotirasiga aloqasiz. Planner bu usulni tanlamaydi: u ijro vaqtida xotira yetmagani uchun yuzaga keladi."
+    explain: "external merge sort uchun ajratilgan work_mem yetmaganini va ma'lumot vaqtinchalik faylga to'kilganini bildiradi. Yechimlar: shu so'rov uchun work_mem'ni oshirish, yoki sort'ni umuman kerak qilmaslik yoxud yengillashtirish (mos indeks, LIMIT bilan top-N heapsort). shared_buffers sort xotirasiga aloqasiz. Planner bu usulni tanlamaydi: u ijro vaqtida xotira yetmagani uchun yuzaga keladi."
   - q: "Laboratoriyada `Buffer Blocks` ning size'i aynan `shared_buffers` ga teng, `shared_memory_size` esa undan katta (147MB, 128MB emas). Nega?"
     options:
-      - "shared_memory_size xato hisoblanadi va ishonib bo'lmaydi"
-      - "Qolgan qismni work_mem'lar egallaydi"
-      - "Asosiy shared memory'da bufer'lardan tashqari WAL buffer'lar, lock jadvallari va boshqa umumiy tuzilmalar ham bor"
-      - "Qolgan qism operatsion tizimning disk keshi uchun zaxira"
+      - "shared_memory_size taxminiy qiymat: u yaxlitlash sababli ataylab oshirib ko'rsatiladi"
+      - "Qolgan qismni backend'larning work_mem xotirasi egallaydi, u ham shared memory'da turadi"
+      - "Shared memory'da bufer'lardan tashqari WAL buffer, lock jadvali va boshqa tuzilmalar ham bor"
+      - "Qolgan qism operatsion tizimning disk keshi uchun PostgreSQL oldindan ajratgan zaxira"
     answer: 2
     explain: "Shared memory bitta katta maydon, uning eng katta qismi sahifalar keshi (Buffer Blocks), lekin XLOG Ctl (WAL buffer'lar), LOCK hash va PROCLOCK hash (lock jadvallari) va boshqa tuzilmalar ham uning ichida (pg_shmem_allocations ularni ro'yxatlaydi). work_mem lokal xotira va shared memory'ga kirmaydi; OS keshi PostgreSQL xotirasi emas."
   - q: "Mijoz ilovasi har ulanishda `SET maintenance_work_mem = '2GB'` bajaradi (CREATE INDEX tez bo'lsin deb), lekin shu ulanishlar odatiy so'rovlar ham ishlatadi. Bu qarorning asosiy xavfi nima?"
     options:
-      - "Hech qanday xavf yo'q: maintenance_work_mem faqat CREATE INDEX paytida ajratiladi va boshqa vaqt xotira olmaydi, shuning uchun u har ulanishga qo'yilsa ham xavfsiz"
-      - "maintenance_work_mem work_mem'ni almashtiradi va oddiy so'rovlar sekinlashadi"
-      - "SET faqat superuser uchun ishlaydi"
-      - "Qiymat chegara, zaxira emas, lekin ko'p ulanishda bir vaqtda katta VACUUM, CREATE INDEX yoki ADD FOREIGN KEY bajarilsa, har biri 2 GB gacha oladi; bundan tashqari autovacuum har worker uchun shuncha xotira ishlatishi mumkin (autovacuum_work_mem bilan cheklanadi)"
+      - "Xavf yo'q: bu xotira faqat CREATE INDEX paytida ajratiladi, demak har ulanishga qo'ysa bo'ladi"
+      - "maintenance_work_mem shu sessiyada work_mem o'rnini egallaydi va oddiy so'rovlar sekinlashadi"
+      - "SET maintenance_work_mem superuser huquqini talab qiladi, shuning uchun ilovada xato beradi"
+      - "Ko'p ulanishda parallel maintenance buyruqlari bo'lsa, har biri 2 GB gacha xotira olishi mumkin"
     answer: 3
-    explain: "maintenance_work_mem ning contexti user, uni sessiya o'zgartira oladi va sessiyada bir vaqtda bitta maintenance buyrug'i ishlaydi. Ammo bunday buyruqlar bir nechta sessiyada parallel bajarilsa yig'indi katta bo'ladi, autovacuum esa autovacuum_max_workers marta shuncha xotira olishi mumkin (agar autovacuum_work_mem o'rnatilmagan bo'lsa). Birinchi variant 'chegara' va 'ajratish' ni aralashtiradi."
+    explain: "maintenance_work_mem ning contexti user, uni sessiya o'zgartira oladi va sessiyada bir vaqtda bitta maintenance buyrug'i ishlaydi. Ammo bunday buyruqlar bir nechta sessiyada parallel bajarilsa yig'indi katta bo'ladi, autovacuum esa autovacuum_max_workers marta shuncha xotira olishi mumkin (agar autovacuum_work_mem o'rnatilmagan bo'lsa). 'Xavf yo'q' degan xulosa bitta sessiyani ko'radi va parallel sessiyalar yig'indisini unutadi."
   - q: "Hash aggregate rejasida `Batches: 5  Memory Usage: 125kB  Disk Usage: 1680kB` ko'rindi (work_mem = 64kB, hash_mem_multiplier = 2.0). `hash_mem_multiplier = 1.0` qilinsa nima o'zgardi (laboratoriyada)?"
     options:
-      - "Hech narsa: ko'paytiruvchi faqat sort'larga ta'sir qiladi"
-      - "Hash uchun ruxsat etilgan xotira kamaydi: Memory Usage 88kB bo'ldi, diskka to'kilgan hajm esa 1680kB dan 3536kB ga oshdi"
-      - "Batches 1 bo'ldi va hamma narsa xotirada hisoblandi"
-      - "Planner HashAggregate o'rniga GroupAggregate tanladi"
+      - "Hech narsa o'zgarmadi: bu ko'paytiruvchi sort operatsiyalariga ta'sir qiladi, hash'ga emas"
+      - "Hash xotirasi chegarasi kamaydi va diskka to'kilgan hajm sezilarli oshdi"
+      - "Batches 1 ga tushdi: hash jadvali to'liq xotiraga sig'di va diskdan foydalanilmadi"
+      - "Planner HashAggregate'dan voz kechib, o'rniga Sort va GroupAggregate rejasini tanladi"
     answer: 1
     explain: "Hash operatsiyasining chegarasi work_mem x hash_mem_multiplier. Ko'paytiruvchi kamaygach hash jadvaliga kamroq xotira berildi, shuning uchun ko'proq ma'lumot partiyalarga bo'linib diskka to'kildi. Ko'paytiruvchi hash operatsiyalariga ta'sir qiladi, sort'larga emas. Rejaning turi esa o'zgarmadi."
   - q: "Production serverda Linux OOM killer postgres jarayonlaridan birini o'ldirdi. restart_after_crash o'zgartirilmagan. Mijozlar nimani ko'radi va hujjat qanday choralarni tavsiya etadi?"
     options:
-      - "Faqat o'sha ulanish uziladi; choralar kerak emas"
-      - "Hamma ulanishlar uziladi va server o'zini qayta initsializatsiya qiladi (o'ldirilgan jarayon umumiy xotirani buzgan bo'lishi mumkin); chora: shared_buffers, work_mem, hash_mem_multiplier va max_connections'ni kamaytirish, kerak bo'lsa pooler qo'yish, vm.overcommit_memory=2"
-      - "Server doim butunlay to'xtaydi va faqat qo'lda ishga tushiriladi; chora: swap'ni o'chirish"
-      - "Postgres o'ldirilgan jarayonni qayta tug'diradi, mijoz hech narsa sezmaydi; chora: OOM killer'ni butunlay o'chirish"
+      - "O'sha ulanishning o'zi uziladi, qolganlari ishlayveradi: alohida chora ko'rish shart emas"
+      - "Hamma ulanish uzilib, server qayta initsializatsiya bo'ladi: xotira sozlamalarini kamaytirish"
+      - "Server butunlay to'xtab, qo'lda ishga tushirishni kutadi: chora sifatida swap'ni o'chirish"
+      - "Postgres o'ldirilgan backend'ni qayta tug'diradi va mijoz sezmaydi: OOM killer'ni o'chirish"
     answer: 1
     explain: "Hujjatga ko'ra bola jarayon o'ldirilsa, PostgreSQL odatda qolgan hamma ulanishni uzadi va (restart_after_crash yoqiq bo'lsa) o'zini tiklaydi. Xotirani kamaytirish uchun hujjat shared_buffers, work_mem, hash_mem_multiplier, max_connections va tashqi pooler'ni, kernel tomonidan vm.overcommit_memory=2 va postmaster uchun oom_score_adj = -1000 ni ko'rsatadi. Swap'ni ko'paytirish yordam beradi, o'chirish emas."
 task:

@@ -14,28 +14,28 @@ sources:
 quiz:
   - q: "Hamkasbingiz NVMe diskda `cat /sys/block/nvme0n1/queue/scheduler` natijasi `[none]` ekanini ko'rib: \"scheduler yo'q, demak navbat ham yo'q, so'rovlar to'g'ridan-to'g'ri qurilmaga ketadi\" dedi. Qaysi fikr to'g'ri?"
     options:
-      - "To'g'ri: `none` blk-mq'ni butunlay o'chiradi va qurilma so'rovlarni to'g'ridan-to'g'ri oladi"
-      - "To'g'ri, lekin faqat o'qishlar uchun; yozuvlar baribir software queue'dan o'tadi"
-      - "Noto'g'ri: `none` faqat qayta tartiblashni o'chiradi, software staging queue, tag va hardware queue joyida qoladi"
-      - "Noto'g'ri: `none` ham sektor tartibida saralaydi, farq faqat deadline yo'qligida"
+      - "To'g'ri: `none` blk-mq'ni o'chiradi va bio'lar drayverga navbatsiz uzatiladi"
+      - "O'qishlar uchun to'g'ri, yozuvlar esa baribir software queue'dan o'tadi"
+      - "Noto'g'ri: faqat reordering o'chadi, software va hardware queue joyida qoladi"
+      - "Noto'g'ri: `none` ham sektor bo'yicha saralaydi, faqat deadline'ni tekshirmaydi"
     answer: 2
-    explain: "blk-mq.rst: none eng sodda scheduler, so'rovni jarayon ishlayotgan CPU'ning software queue'siga qayta tartiblamasdan qo'yadi, keyin hardware queue ishga tushganda ular ketma-ket bo'shatiladi. Navbatlar, tag'lar va drayver bilan o'zaro ta'sir saqlanadi, o'chadigan faqat reordering. Birinchi variant arxitekturani, ikkinchisi esa mavjud bo'lmagan farqni o'ylab topgan, to'rtinchisi none'ning ma'nosiga zid."
+    explain: "blk-mq.rst: none eng sodda scheduler, so'rovni jarayon ishlayotgan CPU'ning software queue'siga qayta tartiblamasdan qo'yadi, keyin hardware queue ishga tushganda ular ketma-ket bo'shatiladi. Navbatlar, tag'lar va drayver bilan o'zaro ta'sir saqlanadi, o'chadigan faqat reordering. `none` blk-mq'ni o'chiradi degan fikr arxitekturani noto'g'ri tasvirlaydi, o'qish va yozuv uchun alohida yo'l yo'q, sektor bo'yicha saralash esa none'ning ma'nosiga zid."
   - q: "mq-deadline'da `writes_starved=2`. O'qishlar doim tayyor, bitta yozuv navbatda kutmoqda. Kernel hujjatiga ko'ra nima bo'ladi?"
     options:
-      - "O'qishga ikki marta ustunlik beriladi, shundan keyin navbatdagi dispatch yozuvdan olinadi"
-      - "Yozuv 2 soniya kutgach avtomatik dispatch qilinadi"
-      - "Har ikkinchi so'rov yozuv bo'lishi shart, o'qish bo'lmasa ham"
-      - "Yozuvlar umuman kutmaydi: 2 qiymati yozuvga mutlaq ustunlik beradi"
+      - "O'qish ikki marta ustun keladi, keyin yozuv dispatch qilinadi"
+      - "Yozuv ikki soniya kutadi, muddat o'tgach u darhol dispatch qilinadi"
+      - "O'qishlar tugamaguncha har ikkinchi dispatch qat'iy yozuvga beriladi"
+      - "Yozuv ikki marta ustun keladi, shundan keyingina o'qishga navbat beriladi"
     answer: 0
     explain: "deadline-iosched.rst: dispatch'da doim o'qishga ustunlik beriladi, lekin yozuv ochlikdan o'lmasligi uchun writes_starved shu ustunlik necha marta berilishini cheklaydi, undan keyin yozuvlar ham o'qishlar kabi tanlanadi. Modelda `RRW RRW` ketma-ketligi chiqdi. Vaqt (soniya) bilan o'lchanadigan qiymat `write_expire` (5000 ms), writes_starved esa sanagich."
   - q: "Modelda sektor tartibida xizmat qiluvchi, lekin deadline tekshirmaydigan scheduler'da ortda qolgan so'rov 40 qadam kutdi, mq-deadline'ga o'xshashida 8 qadam. Farq sababi?"
     options:
-      - "Deadline'li variant barcha so'rovlarni tezroq bajaradi, shuning uchun navbat tezroq tugaydi"
-      - "Deadline'siz variant FIFO tartibda ishlaydi, shuning uchun eng eski so'rov oxirida"
-      - "Ortda qolgan so'rov yozuv edi va o'qishlarga yo'l berdi"
-      - "Sektor tartibi bosh oldidagi yangi so'rovlarni doim afzal ko'radi; deadline'li variant esa so'rov yoshi muddatga yetganda (batch'lar orasida) FIFO boshidan xizmat boshlaydi"
+      - "Deadline'li variant har so'rovni tezroq bajaradi va navbat oldinroq tugaydi"
+      - "Deadline'siz variant FIFO tartibda ishlab, eng eski so'rovni oxiriga suradi"
+      - "Ortda qolgan so'rov yozuv edi va `writes_starved` uni o'qishlardan keyin qo'ydi"
+      - "Sektor tartibi yaqinini afzal ko'radi, deadline esa eskisini oldinga oladi"
     answer: 3
-    explain: "Elevator throughput uchun yaqin so'rovlarni tanlaydi, shuning uchun oqim davom etsa uzoqdagi so'rov ochlikda qoladi. Deadline FIFO'dagi eng eski so'rov yoshini batch'lar orasida tekshiradi va muddat (modelda 8) o'tgach shuni oldinga chiqaradi. Birinchi variantda throughput bir xil, ikkinchisi sorted tartibga zid, uchinchisi modelda yo'q (hamma so'rov o'qish)."
+    explain: "Elevator throughput uchun yaqin so'rovlarni tanlaydi, shuning uchun oqim davom etsa uzoqdagi so'rov ochlikda qoladi. Deadline FIFO'dagi eng eski so'rov yoshini batch'lar orasida tekshiradi va muddat (modelda 8) o'tgach shuni oldinga chiqaradi. Farq so'rovlarni tezroq bajarishda emas, throughput bir xil. Deadline'siz variant FIFO emas, sektor tartibida ishlaydi. Yozuvlar ham bu yerda aloqasiz: modelda hamma so'rov o'qish."
   - q: "`dd bs=4k` sovuq keshdagi 512 MB faylni o'qiganda `iostat -x` r/s 4101, rareq-sz 127.84 va rrqm/s 0 ko'rsatdi. To'g'ri xulosa?"
     options:
       - "Blok qatlami 131072 ta kichik so'rovni 4101 ta katta so'rovga birlashtirdi, shuning uchun rrqm/s noldan katta bo'lishi kerak edi"
@@ -43,29 +43,29 @@ quiz:
       - "Qurilma har 128 KB ni bitta sektor deb hisoblaydi, shuning uchun rareq-sz noto'g'ri"
       - "Kernel 4 KB read'larni e'tiborsiz qoldirib, faqat har 32-sinisini bajargan"
     answer: 1
-    explain: "read_ahead_kb=128 bo'lgani uchun fayl tizimi bio'larni 128 KB bo'laklab yuboradi: 512 MB / 4101 = 127.84 KB. rrqm/s esa faqat blok qatlamida qo'shni so'rovlar birlashtirilganda oshadi, bu yerda birlashadigan narsa qolmagan. Birinchi variant merge'ni blok qatlamiga bog'laydi, aslida birlashish oldinroq bo'lgan; uchinchi va to'rtinchi variantlar o'lchovga zid."
+    explain: "read_ahead_kb=128 bo'lgani uchun fayl tizimi bio'larni 128 KB bo'laklab yuboradi: 512 MB / 4101 = 127.84 KB. rrqm/s esa faqat blok qatlamida qo'shni so'rovlar birlashtirilganda oshadi, bu yerda birlashadigan narsa qolmagan. 4 KB so'rovlarni blok qatlami birlashtirgan degan xulosa noto'g'ri, aslida birlashish oldinroq bo'lgan. rareq-sz sektor hisobidagi xato ham emas, kernel read'larni tashlab yuborgani ham emas: ikkalasi o'lchovga zid."
   - q: "`lsblk -t` virtio disk uchun ROTA=1 ko'rsatdi, fio esa tasodifiy o'qishda 30829 IOPS, ketma-ketda 27014 IOPS berdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Disk haqiqatan aylanuvchi, shuning uchun mq-deadline tasodifiy yukni avtomatik tezlashtiradi"
-      - "Fio noto'g'ri sozlangan: aylanuvchi diskda tasodifiy o'qish albatta sekin bo'ladi"
-      - "ROTA qurilma yoki gipervizor bergan bayroq, o'lchov emas; tasodifiy o'qish sekin emas, ya'ni seek jazosi yo'q va sektor tartibiga solishdan katta yutuq kutilmaydi"
-      - "ROTA=1 bo'lsa kernel scheduler'ni avtomatik none qiladi"
+      - "Disk aylanuvchi: mq-deadline sektor tartibi bilan tasodifiy yukni tezlashtirgan"
+      - "fio natijasi xato: aylanuvchi diskda tasodifiy o'qish albatta ancha sekin bo'ladi"
+      - "ROTA e'lon qilingan bayroq, o'lchov emas: bu yerda seek jazosi ko'rinmaydi"
+      - "ROTA=1 bo'lgani uchun kernel `none` ni tanlab, sektor saralashni o'chirgan"
     answer: 2
     explain: "rotational fayli qurilma o'zini qanday e'lon qilganini ko'rsatadi (sysfs ABI: qurilma aylanuvchi yoki yo'qligini bildiruvchi bayroq). Virtual qurilmada u haqiqatga mos kelmasligi mumkin; o'lchov (psync, direct, chuqurlik 1) tasodifiy o'qish ketma-ketdan sekin emasligini ko'rsatdi. Shuning uchun scheduler tanlovi bayroqqa emas, o'lchovga asoslanishi kerak. Qolgan variantlar bayroqni haqiqat deb oladi yoki mavjud bo'lmagan avtomatik moslashuvni da'vo qiladi."
   - q: "bfq-iosched.rst bo'yicha mq-deadline'ning lock ostidagi so'rovga ishlov vaqti 0.7 us, BFQ'niki 1.9 us. Agar hamma CPU shu bitta lock'dan o'tsa, tavan qariyb qancha?"
     options:
-      - "mq-deadline uchun qariyb 1.43 million, BFQ uchun qariyb 526 ming so'rov soniyasiga, CPU sonidan qat'i nazar"
-      - "CPU soniga proporsional o'sadi: 4 CPU da 4 baravar ko'p"
-      - "Ikkala scheduler uchun ham aynan 1 million so'rov soniyasiga"
-      - "Tavan yo'q: lock faqat qurilma sekin bo'lganda sezilarli"
+      - "mq-deadline ~1.43 million, BFQ ~526 ming so'rov/s, CPU soni qancha bo'lishidan qat'i nazar"
+      - "Har CPU uchun ~1.43 million va ~526 ming: CPU qo'shilsa tavan proporsional o'sadi"
+      - "Ikkalasi ham aynan bir million so'rov/s: tavanni lock emas, qurilma belgilaydi"
+      - "mq-deadline ~700 ming, BFQ ~1.9 million so'rov/s: hold vaqtiga to'g'ri mutanosib"
     answer: 0
     explain: "Bitta lock so'rovlarni ketma-ket o'tkazadi: tezlik 1/hold. 1/0.7 us = 1428571, 1/1.9 us = 526316 (3-modelda aynan shunday chiqdi, 1 dan 64 CPU gacha o'zgarmay). Har hardware queue'ga o'z lock'i berilganda tavan queue soniga ko'payadi. Shu sababdan juda tez qurilmada ko'pincha none tanlanadi, lekin bu tavsiya o'lchov bilan tasdiqlanishi kerak."
   - q: "Ilova A, keyin B bloklarini yozdi. Qurilma ularni teskari tartibda tugatdi (B, keyin A). Tartib kerak bo'lsa nimaga tayanish kerak?"
     options:
-      - "mq-deadline'ga: u yozuvlarni kelish tartibida tugatishga majbur"
-      - "none scheduler'ga: u hech narsani qayta tartiblamaydi, demak tugash tartibi saqlanadi"
-      - "Qurilma doim FIFO tartibida tugatadi, shuning uchun muammo bo'lmaydi"
-      - "Yuqori qatlamga: fayl tizimi (journal, flush/ordering so'rovlari) va `fsync`, chunki blok qatlami ham, qurilma protokollari ham tugash tartibini kafolatlamaydi"
+      - "mq-deadline'ga: u yozuvlar kelgan tartibda tugashini o'zi ta'minlab beradi"
+      - "`none` ga: u qayta tartiblamaydi, demak tugash tartibi ham aynan saqlanadi"
+      - "Qurilmaga: virtio va NVMe so'rovlarni FIFO tartibida tugatishi kafolatlangan"
+      - "Yuqori qatlamga: fayl tizimi va `fsync`, blok qatlami tartibni va'da qilmaydi"
     answer: 3
     explain: "blk-mq.rst ogohlantiradi: na blok qatlami, na qurilma protokollari so'rovlar tugash tartibini kafolatlaydi, buni fayl tizimi kabi yuqori qatlamlar hal qilishi kerak. Scheduler tartibni emas, qaysi so'rov qachon yuborilishini belgilaydi. Tartib kerak bo'lsa 68-69 darslardagi journaling va `fsync` ishlatiladi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Sayohatchi sotuvchi masalasida dp[mask] (faqat ko'rilgan shaharlar to'plami) holat sifatida nega yetmaydi?"
     options:
-      - "Chunki mask faqat n gacha bo'lgan sonlarni saqlaydi"
-      - "Chunki mask'ni massiv indeksi sifatida ishlatib bo'lmaydi"
-      - "Chunki keyingi qadam narxi hozir qaysi shaharda turganimizga bog'liq, mask buni aytmaydi: bir xil to'plamda turli oxirgi shaharlar turli qiymat beradi"
-      - "Chunki dp[mask] faqat minimal emas, maksimal qiymatni saqlay oladi"
+      - "mask faqat n gacha bo'lgan sonlarni saqlay oladi, to'plamni emas"
+      - "mask butun son bo'lgani uchun uni massiv indeksi qilib bo'lmaydi"
+      - "Keyingi qadam narxi hozirgi shaharga bog'liq, mask buni aytmaydi"
+      - "dp[mask] minimal emas, maksimal qiymatnigina saqlay oladi"
     answer: 2
     explain: "To'plam bir xil bo'lsa ham, 'oxirgi shahar' boshqa bo'lsa, undan keyingi yoyning uzunligi boshqa. Holat kelajak uchun kerakli axborotni to'liq saqlashi kerak: (to'plam, oxirgi shahar). Mask n bit bilan istalgan indeks sifatida ishlatiladi; muammo faqat axborot yetishmasligida."
   - q: "Held-Karp n = 20 shahar uchun O(2^n * n^2) amal beradi. Amallar sonini (n-1)! bilan solishtiring."
     options:
-      - "O(2^n * n^2) bu 4 * 10^8 atrofida, (n-1)! esa 1.2 * 10^17: farq minglab marta emas, yuz millionlab marta"
-      - "Ikkalasi ham bir xil tartibda"
-      - "(n-1)! kichikroq, chunki u faqat bir marta hisoblanadi"
-      - "Held-Karp n = 20 uchun ham amaliy emas"
+      - "4 * 10^8 va 1.2 * 10^17: farq yuz millionlab marta"
+      - "Ikkalasi ham 10^17 atrofida: eksponenta va faktorial teng"
+      - "(n-1)! kichikroq: unda n^2 = 400 ko'paytuvchisi umuman yo'q"
+      - "Held-Karp ham amaliy emas: 2^20 * 20^2 taxminan 10^15"
     answer: 0
     explain: "2^20 = 1 048 576, n^2 = 400: 4.2 * 10^8 amal, bir necha soniyada bajariladi. 19! = 1.2 * 10^17: amalda tugamaydi. Farq 2.9 * 10^8 marta. Lekin xotira ham muhim: 2^20 * 20 qiymat Float64Array'da 160 MiB atrofida."
   - q: "Held-Karp'da masklarni 1 dan 2^n - 1 gacha o'sish tartibida to'ldirish nega to'g'ri?"
     options:
-      - "Chunki dp[mask | (1 << next)] ning mask'i mask dan kattaroq son: o'tish hamma vaqt kichik sondan katta songa yo'naladi, shuning uchun mask'ni ko'rganimizda unga kelgan hamma o'tishlar tugagan bo'ladi"
-      - "Chunki kichik masklarda hisob tezroq"
-      - "Chunki mask'lar tartiblangan massivda turadi"
-      - "Chunki Held-Karp har doim eng kichik maskdan boshlanadi"
+      - "Bit qo'shilsa mask kattalashadi: o'tish kichikdan kattaga"
+      - "Kichik masklarda bitlar kam, shuning uchun hisob tezroq"
+      - "mask'lar saralangan massivda turadi va shu tartibda o'qiladi"
+      - "Held-Karp eng kichik mask'dan boshlanishi ta'rifda yozilgan"
     answer: 0
     explain: "Bitni qo'shish sonni oshiradi: mask | bit > mask. Demak dp[mask] ga hamma kirishlar kichik masklardan keladi va ular oldin ishlanadi. Aniq o'sish tartibi qo'shimcha tartiblashsiz topologik tartib beradi. Subset DP'ning umumiy qoidasi shu."
   - q: "n = 31 uchun `for (let mask = 0; mask < (1 << n); mask++)` sikli JavaScript'da nima qiladi?"
     options:
-      - "2^31 marta ishlaydi"
-      - "Xotira yetmagani uchun xato beradi"
-      - "Ishlaydi, lekin 2^32 marta"
-      - "Umuman ishlamaydi: 1 << 31 manfiy son (-2147483648), shart darhol yolg'on"
+      - "2^31 marta ishlaydi va oxirigacha yetib boradi"
+      - "Xotira yetmagani sababli RangeError xatosini beradi"
+      - "1 << 31 ishorasiz bo'lib, sikl 2^32 marta ishlaydi"
+      - "Bajarilmaydi: 1 << 31 manfiy, shart darhol yolg'on"
     answer: 3
     explain: "Bit operatorlari 32-bitli ishorali butun son bilan ishlaydi (37-dars): 1 << 31 = -2147483648. Shart `0 < -2147483648` yolg'on, sikl bajarilmaydi. Bunday n bitmask DP uchun baribir katta (xotira), lekin 30 dan oshgan masklar uchun ayrim boshqa shartlar ham xato qilishi mumkin: n <= 30 qoidasi xavfsiz."
   - q: "Topshiriqlarni taqsimlash masalasida (i-xodim bitta topshiriq oladi) dp[mask] da xodim raqami nega alohida holat emas?"
     options:
-      - "Chunki xodimlar teng"
-      - "Chunki xodim raqami mask'dagi birlar soniga (popcount) teng: xodimlarni ketma-ket tayinlaymiz"
-      - "Chunki cost matritsasi simmetrik"
-      - "Chunki dp[mask] hamma xodimlar uchun bir xil narx saqlaydi"
+      - "Chunki barcha xodimlar bir xil: kimga qaysi topshiriq tushishi farqsiz"
+      - "Chunki xodim raqami mask'dagi birlar soniga (popcount) doim teng bo'ladi"
+      - "Chunki cost matritsasi simmetrik: xodim va topshiriq o'rni almashadi"
+      - "Chunki dp[mask] barcha xodimlar uchun bir xil narxni saqlab turadi"
     answer: 1
     explain: "Xodimlarni 0, 1, 2, ... tartibida tayinlasak, mask'da k ta topshiriq bor bo'lsa, k ta xodim allaqachon tayinlangan va navbat k-xodimda. Bu axborot mask'dan to'liq tiklanadi, shuning uchun uni alohida saqlash ortiqcha. Holatlar 2^n, ikki parametrli (xodim, mask) bo'lganda ham shuncha."
   - q: "Minimal reyslar soni masalasida dp[mask] = (reyslar soni, oxirgi reysdagi yuk) juftligi va uni leksikografik taqqoslaymiz (avval reyslar, keyin yuk kichik). Nega bu to'g'ri?"
     options:
-      - "Chunki yuk va reyslar soni mustaqil"
-      - "Chunki leksikografik tartib har doim tezroq"
-      - "Chunki yuk bo'yicha avval taqqoslash ham ishlaydi"
-      - "Chunki reyslari kam holatdan har doim yangi reys ochib davom ettirish mumkin, shuning uchun reyslari ko'p holat ustunlikka ega emas; reyslar teng bo'lsa, oxirgi reysda bo'sh joy ko'proq bo'lgani yaxshi"
+      - "Chunki yuk va reyslar soni mustaqil, ularni istalgan tartibda solishtirish to'g'ri"
+      - "Chunki leksikografik taqqoslash bitta sonni solishtirishdan har doim tezroq ishlaydi"
+      - "Chunki avval yukni, keyin reyslar sonini taqqoslash ham xuddi shu javobni beradi"
+      - "Chunki kam reysli holat yangi reys ochib davom eta oladi; tengda kam yuk yaxshi"
     answer: 3
     explain: "Reyslari kam holat bilan (t, L) davom etib, boshqa (t', L') ning har qanday davomini taqlid qilish mumkin, agar t < t': yangi reys ochamiz va t + 1 <= t'. Teng t da kichik L ko'proq joy qoldiradi. Shuning uchun juftlikni leksikografik minimallash optimal. Faqat reyslar sonini yoki faqat yukni saqlash esa to'g'ri javob bermaydi."
 task:

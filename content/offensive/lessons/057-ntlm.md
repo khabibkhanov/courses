@@ -20,42 +20,42 @@ sources:
 quiz:
   - q: "NTLM'da server parolni ko'rmaydi. Nega relay baribir mumkin?"
     options:
-      - "Server parolni ochiq matnda oladi"
-      - "NTLM javobi mijoz qaysi serverga gapirayotganini o'z-o'zidan isbotlamaydi: oraliqdagi kishi xabarlarni boshqa xizmatga uzatishi mumkin, agar u yerda imzo yoki channel binding talab qilinmasa"
-      - "Challenge doimiy bo'ladi"
-      - "Relay faqat parol zaif bo'lsa ishlaydi"
+      - "Server parolni ochiq matnda oladi va uni boshqa xizmatda qayta kiritib ishlatadi"
+      - "NTLM javobi qaysi serverga ekanini isbotlamaydi: imzo yoki binding bo'lmasa, uzatiladi"
+      - "Server challenge'i doimiy bo'ladi, shuning uchun eski javobni istalgan payt takrorlash mumkin"
+      - "Relay zaif parolga tayanadi: oraliqdagi kishi javobdan parolni topib, o'zi qayta autentifikatsiya qiladi"
     answer: 1
     explain: "Relay'da parol taxmin qilinmaydi va ochilmaydi: javob boshqa sessiyaga ko'chiriladi. Himoya sessiyani kanalga yoki sessiya kalitiga bog'lash: signing, channel binding, EPA. Challenge har safar yangi bo'ladi, shuning uchun bu takrorlash (replay) emas, uzatish."
   - q: "Skaner `fs01` uchun \"SMB signing majburiy emas\" dedi. Eng to'g'ri tavsiya?"
     options:
-      - "Serverni internetdan uzish kifoya, boshqa chora shart emas"
-      - "Parol uzunligini oshirish"
-      - "Kerberos'ni o'chirish"
-      - "`Microsoft network server: Digitally sign communications (always)` siyosatini yoqish, keyin mos kelmaydigan klientlarni sinab qayta o'lchash"
+      - "Serverni internetdan uzish kifoya: relay ichki tarmoqdan bajarilmaydi, boshqa chora kerak emas"
+      - "Domen parollari uzunligini oshirish: uzun parol uzatilgan sessiyani server rad etishiga olib keladi"
+      - "SMB'da NTLM qolsin, Kerberos'ni o'chirib qo'yish: shunda ticket'ni boshqa sessiyaga uzatib bo'lmaydi"
+      - "SMB signing'ni `(always)` siyosati bilan majburiy qilish, klientlarni sinash va qayta o'lchash"
     answer: 3
     explain: "Muammo autentifikatsiyani boshqa sessiyaga uzatish bo'lgani uchun, parol uzunligi yordam bermaydi. SMB signing majburiy bo'lsa uzatilgan sessiya imzolay olmaydi. Siyosatdan keyin eski qurilmalar tekshiriladi va natija qayta o'lchanadi."
   - q: "DC'da `4776` hodisasi nimani bildiradi?"
     options:
-      - "NTLM orqali credential tekshirildi; maydonlarda akkaunt va manba workstation nomi bor"
-      - "Kerberos TGT berildi"
-      - "Guruhga a'zo qo'shildi"
-      - "Obyekt o'chirildi"
+      - "NTLM bilan credential tekshirilgani va uning manbasi"
+      - "DC akkauntga Kerberos TGT bergani va so'ralgan shifr turi"
+      - "Xavfsizlik guruhiga yangi a'zo qo'shilgani va kim qo'shgani"
+      - "Katalogdagi obyekt o'chirilgani va amalni bajargan akkaunt"
     answer: 0
     explain: "4776 hisob ma'lumoti NTLM bilan tekshirilganda, muvaffaqiyatli va muvaffaqiyatsiz holatda ham, akkauntga ishonchli kompyuterda (domen akkaunti uchun DC) yoziladi. TGT 4768, guruh a'zoligi 4728/4732/4756."
   - q: "LDAP signing talab qilinmaydigan DC'da administrator avval nima qilishi kerak?"
     options:
-      - "Darhol barcha LDAP trafikini bloklash"
-      - "Faqat LDAPS portini yopish"
-      - "Imzosiz bind qilayotgan klientlarni 2889 (diagnostika darajasi oshirilgan) va 2887 hodisalari bilan topib, tuzatgach talabni yoqish"
-      - "Domenda lockout'ni o'chirish"
+      - "Talabni darhol yoqib, imzosiz ishlayotgan barcha LDAP trafikini bir yo'la to'sib qo'yish"
+      - "389-portni ochiq qoldirib, LDAPS portini yopish, chunki imzo muammosi TLS'da paydo bo'ladi"
+      - "Imzosiz bind qilayotganlarni 2887, 2889 bilan topib tuzatib, talabni yoqish"
+      - "Avval domenda account lockout'ni o'chirish, chunki imzo talabi akkauntlarni bloklab qo'yadi"
     answer: 2
     explain: "Talabni darhol yoqish imzosiz ishlayotgan dasturlarni sindiradi. 2887 24 soatlik yig'ma, 2889 klient manzili va identifikatorini beradi. Keyin siyosat `Require signing` qilinadi va rad etilganlar 2888 da ko'rinadi."
   - q: "Microsoft NTLM haqida 2024 yilda nima e'lon qilgan?"
     options:
-      - "NTLM'ning barcha versiyalari deprecated; NTLMv1 Windows 11 24H2 va Server 2025 da olib tashlangan"
-      - "NTLM butunlay o'chirilgan va ishlamaydi"
-      - "NTLMv2 yangi funksiyalar oladi"
-      - "Faqat LANMAN eskirgan"
+      - "Barcha NTLM versiyalari deprecated; NTLMv1 24H2 va Server 2025 da olib tashlangan"
+      - "NTLM barcha versiyalari bilan 24H2 va Server 2025 da butunlay o'chirilgan va ishlamaydi"
+      - "NTLMv1 olib tashlangan, NTLMv2 esa asosiy protokol sifatida yangi funksiyalar oladi"
+      - "LANMAN va NTLMv1 eskirgan deb topilgan, NTLMv2 esa faol rivojlantirishda qoladi"
     answer: 0
     explain: "Microsoft'ning deprecated features sahifasida 2024 iyunida barcha NTLM versiyalari faol rivojlantirilmasligi e'lon qilingan, NTLMv1 esa 24H2 va Server 2025 da olib tashlangan. NTLMv2 hali ishlaydi, shuning uchun uni yo'qotish rejalanadi."
 task:

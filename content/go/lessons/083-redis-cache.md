@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Cache-aside (lazy loading) naqshida o'qish qanday ishlaydi?"
     options:
-      - "Avval bazaga yoziladi, keyin kesh avtomatik yangilanadi"
-      - "Ilova keshdan o'qiydi; topilmasa (miss) bazadan yuklaydi va keshga yozadi; kesh o'zi bazaga bormaydi"
-      - "Kesh barcha so'rovlarni bazaga proksi qiladi"
-      - "Ilova faqat keshga yozadi, bazaga hech qachon bormaydi"
+      - "Ilova bazaga yozadi, kesh esa o'zgarishni bazadan o'zi o'qib oladi"
+      - "Keshdan o'qiydi; miss bo'lsa, ilova bazadan yuklab, keshga yozib qo'yadi"
+      - "Ilova keshga murojaat qiladi, miss bo'lsa kesh o'zi bazadan yuklaydi"
+      - "Ilova bazadan o'qiydi; baza javob bermasa, keshdan nusxa oladi"
     answer: 1
     explain: "Cache-aside'da kesh va baza orasidagi mantiq ilovada. Miss bo'lganda ilova o'zi yuklaydi va keshga qo'yadi. Lokal sinovlarda aynan shu oqim ishlatildi: get -> miss -> loader -> set."
   - q: "50 goroutine bir vaqtda bir xil kalitni so'radi, kesh bo'sh. Himoyasiz kesh `Get` da loader necha marta chaqiriladi (lokal sinov)?"
     options:
-      - "Bir marta, chunki Mutex hammasini ketma-ketlashtiradi"
-      - "Ikki marta"
-      - "Taxminan 10 marta"
-      - "50 marta: har goroutine miss ko'rdi va yuklashga o'zi ketdi (cache stampede)"
+      - "Bir marta: Mutex tekshirish va yuklashni to'liq ketma-ket qiladi"
+      - "Ikki marta: ikkinchi goroutine birinchisi bilan poygaga kirib ulguradi"
+      - "Taxminan 10 marta: bir vaqtda CPU yadrolari soniga teng goroutine ishlaydi"
+      - "50 marta: har goroutine miss ko'rib, yuklashga o'zi ketadi"
     answer: 3
     explain: "Mutex faqat map'ni himoya qiladi, yuklashni emas: tekshirish va yuklash orasida boshqalar ham miss ko'radi. Lokal sinovda 50 ta loader chaqiruvi bo'ldi; singleflight bilan esa 1 ta. 200 so'rovli versiyada ham 200 va 1."
   - q: "`singleflight.Group.Do(key, fn)` ni ishlatganda nimani unutmaslik kerak?"
     options:
-      - "Natija faqat birinchi chaqiruvchiga qaytadi, qolganlari xato oladi"
-      - "Kutayotgan chaqiruvchilar birinchisining natijasini (xatosini ham) oladi; birinchining context'i bekor bo'lsa hammasi xato oladi. Shuning uchun yuklashga umumiy, alohida muddatli context berish yoki DoChan bilan kutishni cheklash kerak"
-      - "Do keshga yozishni o'zi bajaradi"
-      - "Do kalit bo'yicha doimiy kesh yaratadi"
+      - "Natijani birinchi chaqiruvchi oladi, kutayotganlarga esa xato qaytadi"
+      - "Natija va xato umumiy: birinchi context bekor bo'lsa, hammasi xato oladi"
+      - "Do natijani keshga o'zi yozadi, eskirishini `Forget` bilan boshqarish kerak"
+      - "Do kalit bo'yicha doimiy kesh yaratadi, map cheksiz o'sib borishi mumkin"
     answer: 1
     explain: "singleflight faqat BIR VAQTDAGI chaqiruvlarni birlashtiradi, natijani saqlamaydi (keshga yozish sizning ishingiz) va xatoni ham ulashadi. Birinchi chaqiruvchining so'rov context'iga bog'liq yuklash hammaga ta'sir qiladi."
   - q: "Ko'p kalitlar bir vaqtda (masalan, ertalab ishga tushganda) 60 soniyalik TTL bilan yozildi. Bir daqiqa o'tgach nima xavf tug'iladi va jitter nima qiladi?"
     options:
-      - "Kalitlar bir vaqtda tugab, bazaga ommaviy miss to'lqini keladi (stampede); jitter TTL'ni tasodifiy tarqatib (masalan +-20%) tugash vaqtlarini yoyadi"
-      - "Kalitlar hech qachon tugamaydi; jitter ularni o'chiradi"
-      - "Redis xotirasi to'ladi; jitter xotirani kamaytiradi"
-      - "Hech qanday xavf yo'q"
+      - "Kalitlar birga tugab, bazaga miss to'lqini keladi; jitter TTL'ni tasodifiy yoyadi"
+      - "Redis birdan o'chira olmay, eski qiymat beradi; jitter navbat bilan o'chiradi"
+      - "Kalitlar birga tugab, Redis xotirasi parchalanib qoladi; jitter uni qayta zichlab beradi"
+      - "Yozishlar to'lqini qulf kutishiga olib keladi; jitter `SET` larni kechiktiradi"
     answer: 0
     explain: "Bir xil TTL bir xil tugashni beradi. Jitter TTL'ni base +-20% ga tarqatadi (lokal sinovda 60 soniya uchun 48s..72s oralig'i tasdiqlandi), shunda yangilashlar vaqt bo'yicha yoyiladi."
   - q: "go-redis da `val, err := rdb.Get(ctx, key).Result()` `redis.Nil` qaytardi. Bu nima va qanday ishlanadi?"
     options:
-      - "Redis ulanishi uzildi; qayta ulanish kerak"
-      - "Kalit mavjud emas (yoki muddati o'tgan): bu odatdagi miss, `errors.Is(err, redis.Nil)` bilan ajratib bazaga boriladi; boshqa xatolar infratuzilma muammosi"
-      - "Qiymat bo'sh satr"
-      - "Dastur panic qilishi kerak"
+      - "Redis bilan ulanish uzilgan: klientni qayta yaratib, so'rovni takrorlash kerak"
+      - "Kalit yo'q: bu oddiy miss, `errors.Is` bilan ajratib, bazaga boriladi"
+      - "Kalit bor, lekin qiymati bo'sh satr: uni haqiqiy natija sifatida qaytarish kerak"
+      - "Kalit turi mos emas: uni `DEL` bilan o'chirib, so'ng `GET` ni takrorlash kerak"
     answer: 1
     explain: "redis.Nil xato emas, 'kalit yo'q' signali. Lokal RESP mijozida ham GET mavjud bo'lmagan kalitga `$-1` (nil bulk string) qaytardi va bizning ErrNil'ga aylandi. Nil'ni boshqa xatolar bilan aralashtirish keshdagi nosozlikni 'topilmadi' deb yashiradi."
   - q: "`SET lock:vehicle:7 worker-1 NX PX 5000` qanday ishlaydi va nega bunday qulf kafolatsiz?"
     options:
-      - "NX: faqat kalit yo'q bo'lsa yozadi, PX: 5000 ms dan keyin o'chadi. Lekin ish 5 soniyadan uzoq cho'zilsa qulf o'zi tugab, ikkinchi ishchi ham oladi; shuning uchun yagona haqiqat manbai sifatida ishonib bo'lmaydi"
-      - "Qulf hech qachon tugamaydi"
-      - "Ikkinchi SET ham muvaffaqiyatli bo'ladi"
-      - "NX kalitni o'chiradi"
+      - "Kalit yo'q bo'lsa 5 s ga yozadi; ish cho'zilsa, qulfni boshqasi ham oladi"
+      - "Kalit bor bo'lsa 5 s ga yangilaydi; ikkinchi ishchi qulf muddatini cheksiz uzaytira oladi"
+      - "Kalit yo'q bo'lsa 5000 s ga yozadi; ishchi yiqilsa, qulf soatlab band bo'lib qoladi"
+      - "Kalitni har doim 5 s ga yozadi; ikkinchi `SET` birinchi ishchining qulfini bosib yozadi"
     answer: 0
     explain: "Lokal Redis 7.0.15 da birinchi SET NX 'OK', ikkinchisi nil oldi. TTL tufayli qulf ushlab turuvchi ishchi sekinlashsa muddati tugaydi. Ma'lumot yaxlitligi kerak bo'lsa DB darajasidagi cheklov yoki fencing token ishlating."
 task:

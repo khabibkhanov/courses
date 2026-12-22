@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`dpkg -S /usr/bin/awk` real mashinada `no path found matching pattern /usr/bin/awk` chiqardi, `dpkg -S /usr/bin/mawk` esa `mawk: /usr/bin/mawk`. Nega?"
     options:
-      - "`awk` o'rnatilmagan, shuning uchun buyruq ishlamaydi"
-      - "`/usr/bin/awk` hech bir paketning ro'yxatida yo'q: uni paket fayl sifatida emas, alternatives tizimi symlink sifatida yaratadi va u `mawk` ga ishora qiladi. `dpkg -S` faqat paket ro'yxatidagi yo'llarni topadi"
-      - "`dpkg -S` faqat `/usr/bin` dan boshqa katalogni qidiradi"
-      - "`awk` kernel ichida, fayl emas"
+      - "`awk` paketi o'rnatilmagan: `/usr/bin/awk` shell ichidagi builtin'ga ishora qiladi"
+      - "`/usr/bin/awk` alternatives yaratgan symlink, u hech bir paketning fayl ro'yxatida yo'q"
+      - "`dpkg -S` symlink'larni ko'rmaydi: `mawk` ro'yxatida `awk` bor, lekin yashiringan"
+      - "`/usr/bin/awk` ni bir necha paket da'vo qiladi, shunda `dpkg -S` natija bermaydi"
     answer: 1
     explain: "Paketlar o'z fayllarini `dpkg -L` ro'yxatida e'lon qiladi. `mawk` paketi `/usr/bin/mawk` ni e'lon qiladi va `Provides: awk` beradi, `/usr/bin/awk` esa postinst vaqtida alternatives yaratgan havola, shuning uchun egasi topilmadi."
   - q: "dpkg tartibida `1.0~rc1` va `1.0` qaysi biri katta?"
     options:
-      - "`1.0~rc1`, chunki u uzunroq"
-      - "Teng, tilda e'tiborsiz qoldiriladi"
-      - "`1.0~rc1`, chunki `r` harfi raqamdan katta"
-      - "`1.0`: tilda (`~`) hamma narsadan, hatto qator oxiridan ham kichik hisoblanadi, shuning uchun `1.0~rc1` `1.0` dan oldin keladi. Release candidate'lar shu uchun ishlatiladi"
+      - "`1.0~rc1`: satr uzunroq, umumiy qismdan keyingi belgilar versiyani oshiradi"
+      - "Teng: dpkg tildadan keyingi qismni izoh deb biladi va solishtirmaydi"
+      - "`1.0~rc1`: `~` va harflar ASCII jadvalida raqamlardan katta turadi"
+      - "`1.0`: tilda (`~`) hatto satr oxiridan ham kichik hisoblanadi"
     answer: 3
     explain: "Laboratoriyada `1.0~rc1 lt 1.0`, real `dpkg --compare-versions 1.0~rc1 lt 1.0` ham to'g'ri chiqdi. Satr oxiri 0 qiymatga ega, tilda esa -1."
   - q: "`apt-cache policy tmux` da `Installed: 3.4-1ubuntu0.2` va `Candidate: 3.4-1ubuntu0.3` ko'rsatildi. `apt install tmux` nima qiladi?"
     options:
-      - "Candidate'ni o'rnatadi: u eng yuqori priority (500, `noble-updates`) va bir xil priority'dagi versiyalar ichida eng yuqori versiya. O'rnatilgan versiyaning priority'si 100 (`/var/lib/dpkg/status`) bo'lgani uchun yangilanish taklif qilinadi"
-      - "Hech narsa: tmux allaqachon o'rnatilgan"
-      - "Eng eski versiyani (`3.4-1build1`) o'rnatadi"
-      - "Foydalanuvchidan versiyani so'raydi"
+      - "Candidate'ni o'rnatadi: uning priority'si yuqoriroq va versiyasi yangiroq"
+      - "Hech narsa qilmaydi: o'rnatilgan paketni faqat `apt upgrade` yangilaydi"
+      - "`3.4-1build1` ni o'rnatadi: asl `noble` reposi yangilanishlardan ustun"
+      - "Ro'yxat chiqarib, `0.2` yoki `0.3` versiyadan birini tanlashni so'raydi"
     answer: 0
     explain: "Real jadval: `3.4-1ubuntu0.3 500`, o'rnatilgan `*** 3.4-1ubuntu0.2 100`, `3.4-1build1 500`. Modelda ham candidate = eng yuqori priority, teng bo'lsa eng yuqori versiya."
   - q: "`ca-certificates` ning Depends'ida `debconf (>= 0.5) | debconf-2.0` yozilgan. Bu nimani anglatadi?"
     options:
-      - "Ikkala paket ham majburiy"
-      - "Ikkala paketdan birortasi ham kerak emas"
-      - "Muqobil (OR) guruh: `debconf` 0.5 yoki undan yangi versiyada yoki `debconf-2.0` ni ta'minlovchi (Provides) istalgan paket bo'lsa shart bajarilgan. `debconf-2.0` virtual paket"
-      - "`debconf` ni 0.5 dan eski versiyada o'rnatish kerak"
+      - "Ikkala paket ham majburiy: `debconf` va uning ustiga `debconf-2.0`"
+      - "Ikkalasi ham ixtiyoriy tavsiya: ularsiz ham paket to'liq o'rnatiladi"
+      - "`debconf` (>= 0.5) yoki `debconf-2.0` ni beruvchi paketdan biri yetarli"
+      - "`debconf-2.0` bo'lsa, `debconf` 0.5 dan eski versiyada bo'lishi shart"
     answer: 2
     explain: "Real chiqish: `ca-certificates: openssl (>= 1.1.1), debconf (>= 0.5) | debconf-2.0`. Vergul VA, vertikal chiziq YOKI degani. apt birinchi bajarilishi mumkin variantni tanlaydi."
   - q: "`Provides: awk` bo'lgan `mawk` paketi `awk (>= 1.0)` kabi versiyali dependency'ni qanoatlantiradimi?"
     options:
-      - "Ha, har qanday dependency'ni qanoatlantiradi"
-      - "Ha, agar `mawk` versiyasi 1.0 dan katta bo'lsa"
-      - "Faqat root o'rnatganda"
-      - "Yo'q: virtual paket faqat versiyasiz dependency'ni (`Depends: awk`) qanoatlantiradi, chunki `Provides` versiya bermaydi. Laboratoriya modelida ham shunday: `!a.op` sharti bilan tekshiriladi"
+      - "Ha: `Provides` paketni har qanday `awk` dependency'siga to'liq tenglashtiradi"
+      - "Ha, agar `mawk` paketining o'z versiyasi so'ralgan 1.0 dan katta bo'lsa"
+      - "Ha, lekin apt uni faqat `--fix-broken` bilan majburlanganda hisobga oladi"
+      - "Yo'q: versiyasiz `Provides` faqat versiyasiz dependency'ni qanoatlantiradi"
     answer: 3
     explain: "Debian siyosatiga ko'ra versiyasiz Provides faqat versiyasiz dependency'ni qanoatlantiradi. Model shu qoidani `provides` tekshiruvini faqat `op` yo'q bo'lganda bajarish bilan ifodalaydi."
   - q: "Eski kutubxona paketini o'chirishdan oldin undan kim foydalanayotganini bilmoqchisiz. Qaysi buyruq mos?"
     options:
-      - "`apt-cache rdepends --installed libutempter0`: o'rnatilgan paketlar ichida shu paketga bog'liqlarni ko'rsatadi (bu mashinada `tmux` va `xterm`)"
-      - "`dpkg -L libutempter0`: u shu paketga bog'liqlarni ko'rsatadi"
-      - "`apt-cache depends libutempter0`: bu kutubxonaga bog'liq paketlarni ko'rsatadi"
-      - "`dpkg -S libutempter0`: bu bog'liqlarni ko'rsatadi"
+      - "`apt-cache rdepends --installed libutempter0`"
+      - "`dpkg -L libutempter0 | grep depends`"
+      - "`apt-cache depends --installed libutempter0`"
+      - "`dpkg -S libutempter0 --search depends`"
     answer: 0
     explain: "`depends` paket nimaga muhtojligini, `rdepends` esa kimga kerakligini ko'rsatadi (teskari yo'nalish). `dpkg -L` fayllar ro'yxati, `dpkg -S` fayl egasi."
 task:

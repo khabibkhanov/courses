@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "DevOps jamoasi `example.com` ni CDN ga yo'naltirish uchun apex'ga `CNAME cdn.example.net.` yozmoqchi. Zonada allaqachon SOA, NS va MX yozuvlari bor. Nega bu ishlamaydi va nima qilish kerak?"
     options:
-      - "CNAME faqat `www` kabi subdomen uchun yoziladi, apex'da DNS protokoli uni umuman taqiqlaydi; yagona yo'l A yozuvini qo'lda yangilab turish"
-      - "Nomda CNAME bo'lsa boshqa ma'lumot bo'lmasligi kerak, apex'da esa SOA va NS majburiy turadi. Provayder apex uchun ALIAS/ANAME (zona ichida A/AAAA ga aylantiriladi) yoki HTTPS yozuvining AliasMode'ini taklif qilishi mumkin"
-      - "CNAME apex'da ishlaydi, faqat TTL 300 sekunddan kichik bo'lishi kerak"
-      - "Apex'ga CNAME faqat MX yozuvi bo'lmasa yoziladi; MX'ni o'chirsangiz, boshqa hech narsa to'sqinlik qilmaydi"
+      - "CNAME faqat `www` kabi subdomen uchun yoziladi, apex'da DNS protokoli uni taqiqlaydi"
+      - "Apex'da SOA va NS bor, CNAME sig'maydi; ALIAS/ANAME yoki HTTPS AliasMode kerak bo'ladi"
+      - "CNAME apex'da ishlaydi, faqat uning TTL qiymati 300 sekunddan kichik qilib qo'yilsin"
+      - "Apex'da CNAME'ga faqat MX xalaqit beradi: MX o'chirilsa, yozuvni qo'shsa bo'ladi"
     answer: 1
-    explain: "CNAME 'bu nom boshqa nomning alias'i' degan ma'noni beradi, shuning uchun o'sha nomda boshqa yozuv turlari bo'lmasligi kerak. Zona apex'ida esa SOA va NS yozuvlari doim bor, shuning uchun CNAME sig'maydi (MX olib tashlansa ham SOA va NS qoladi). Birinchi variant CNAME'ni subdomen bilan cheklaydi, aslida muammo apex'dagi boshqa yozuvlarda. Uchinchi variantda TTL hech qanday rol o'ynamaydi. Real yechimlar: provayder tomonidagi ALIAS/ANAME (bu protokol yozuvi emas) yoki RFC 9460 dagi HTTPS yozuvi AliasMode'i (priority 0), lekin u faqat HTTPS biladigan klientlar uchun ishlaydi, shuning uchun A/AAAA ham qolishi kerak."
+    explain: "CNAME 'bu nom boshqa nomning alias'i' degan ma'noni beradi, shuning uchun o'sha nomda boshqa yozuv turlari bo'lmasligi kerak. Zona apex'ida esa SOA va NS yozuvlari doim bor, shuning uchun CNAME sig'maydi (MX olib tashlansa ham SOA va NS qoladi). Muammo subdomen cheklovida emas, apex'dagi boshqa yozuvlarda; TTL ham bu yerda hech qanday rol o'ynamaydi. Real yechimlar: provayder tomonidagi ALIAS/ANAME (bu protokol yozuvi emas, zona ichida A/AAAA ga aylantiriladi) yoki RFC 9460 dagi HTTPS yozuvi AliasMode'i (priority 0), lekin u faqat HTTPS biladigan klientlar uchun ishlaydi, shuning uchun A/AAAA ham qolishi kerak."
   - q: "`_postgres._tcp.example.com` uchun SRV javobida `10 60 5432 db1`, `10 40 5432 db2`, `20 0 5432 db3` bor. Klient qaysi hostga ulanadi?"
     options:
-      - "Uchtasi orasidan tasodifiy: priority faqat ma'lumot uchun"
-      - "Eng katta weight'li db1 ga, u o'chsa db2 ga, keyin db3 ga: weight tartib belgilaydi"
-      - "Avval db3 ga, chunki weight 0 'zaxira emas, asosiy' degan ma'noni beradi"
-      - "Avval db1 va db2 orasidan 60:40 nisbatda tasodifiy tanlaydi; ikkalasi ham ishlamasa, db3 ga o'tadi"
+      - "Uchtasidan birini tasodifiy tanlaydi: priority va weight faqat ma'lumot uchun"
+      - "Weight tartib beradi: avval db1, u ishlamasa db2, keyin esa db3 ga ulanadi"
+      - "Avval db3 ga, chunki weight 0 bu host asosiy ekanini va birinchi turishini bildiradi"
+      - "db1 va db2 dan 60:40 nisbatda tanlaydi; ikkalasi ham ishlamasa, db3 ga o'tadi"
     answer: 3
     explain: "Priority eng kichik bo'lgan guruh birinchi sinab ko'riladi (10), guruh ichida esa weight tanlash ehtimolini belgilaydi (60:40). Priority 20 guruhi faqat birinchi guruhdagi hech bir host javob bermasa ishlatiladi. Weight tartib emas, ehtimol; priority esa tasodifiy emas, tartib. Weight 0 'tanlanmaydi' degani emas, lekin guruhda boshqa vaznli yozuvlar bo'lsa tanlanish ehtimoli juda kichik."
   - q: "`example.com` da `CAA 0 issue \"letsencrypt.org\"` bor. `api.example.com` da CAA yozuvi yo'q. Boshqa CA `api.example.com` uchun sertifikat berishi mumkinmi?"
     options:
-      - "Ha: CAA faqat u yozilgan aniq nomga tegishli, `api.example.com` da yozuv yo'q"
-      - "Yo'q: CA `api.example.com` da CAA topmasa, ota nomga (`example.com`) ko'tariladi va u yerdagi RRset'ni qo'llaydi, shuning uchun faqat letsencrypt.org berishi mumkin"
-      - "Ha, chunki CAA faqat wildcard sertifikatlarga tegishli"
-      - "Yo'q, chunki CAA yozuvi bo'lmagan nomga sertifikat umuman berilmaydi"
+      - "Ha: CAA faqat u yozilgan aniq nomga tegishli, `api.example.com` da esa yozuv yo'q"
+      - "Yo'q: CA ota nomdagi CAA'ni qo'llaydi, ya'ni faqat letsencrypt.org bera oladi"
+      - "Ha, chunki `issue` tegi faqat wildcard sertifikatlarni kimga berishni cheklaydi"
+      - "Yo'q, chunki CAA yozuvi bo'lmagan nomga hech qaysi CA sertifikat bera olmaydi"
     answer: 1
-    explain: "CA tekshirilayotgan nomdan boshlab yuqoriga qarab birinchi CAA RRset'ini qidiradi va uni qo'llaydi: subdomen o'z CAA yozuvini bermasa, ota zonadagi qoida meros bo'ladi. Birinchi variant shu ko'tarilishni inkor qiladi. Uchinchi va to'rtinchi variantlar noto'g'ri: CAA oddiy sertifikatlarga ham tegishli, hech qayerda CAA bo'lmasa esa cheklov yo'q."
+    explain: "CA tekshirilayotgan nomdan boshlab yuqoriga qarab birinchi CAA RRset'ini qidiradi va uni qo'llaydi: subdomen o'z CAA yozuvini bermasa, ota zonadagi qoida meros bo'ladi, shuning uchun CAA faqat aniq nomga tegishli degan fikr noto'g'ri. CAA oddiy sertifikatlarga ham tegishli (wildcard uchun alohida `issuewild` tegi bor), hech qayerda CAA bo'lmasa esa cheklov yo'q."
   - q: "Dars laboratoriyasida 300 belgili DKIM qiymati TXT yozuviga yozilganda rdata 320 bayt chiqdi (1 + 255 + 1 + 63). Bu nimani anglatadi?"
     options:
-      - "Yozuv buzilgan: TXT 255 baytdan uzun bo'lishi mumkin emas"
-      - "RDATA uzunligi maydoni 8 bit, shuning uchun qiymat 255 baytga qirqiladi"
-      - "TXT RDATA bir yoki bir nechta character-string'dan iborat, har biri uzunlik baytidan va 255 baytgacha ma'lumotdan; uzun qiymat bo'laklarga bo'linib bitta yozuvda yuboriladi, iste'molchi ularni birlashtiradi"
-      - "Qiymat ikkita alohida TXT yozuviga ajratildi, resolver ularni alohida keshlaydi"
+      - "Yozuv buzilgan: TXT qiymati 255 baytdan uzun bo'lishi protokolda umuman mumkin emas"
+      - "RDLENGTH maydoni 8 bit, shuning uchun qiymatning 255 baytdan keyingisi qirqiladi"
+      - "Uzun qiymat bitta RR ichida 255 baytgacha bo'lgan bir nechta string'ga bo'lingan"
+      - "Qiymat ikkita alohida TXT yozuviga ajratilgan, resolver ularni alohida keshlaydi"
     answer: 2
-    explain: "255 chegarasi bitta character-string uchun, butun yozuv uchun emas (RDLENGTH 16 bit). Uzun qiymat ketma-ket string'larga bo'linadi va bitta RR ichida turadi; DKIM, SPF kabi iste'molchilar ularni ajratgichsiz ulaydi. Uchinchi javobdan boshqalari noto'g'ri: yozuv buzilmagan, qirqilmagan va ikki RR emas, bitta RR ning ikkita string'i."
+    explain: "255 chegarasi bitta character-string uchun, butun yozuv uchun emas (RDLENGTH 16 bit). Har bir string uzunlik bayti va 255 baytgacha ma'lumotdan iborat; uzun qiymat ketma-ket string'larga bo'linadi va bitta RR ichida turadi. DKIM, SPF kabi iste'molchilar ularni ajratgichsiz ulaydi. Demak yozuv buzilmagan, qirqilmagan va ikki RR emas, bitta RR ning ikkita string'i."
   - q: "`example.com` uchun `HTTPS 1 . alpn=\"h3,h2\" ipv4hint=192.0.2.10` yozuvi bor. TargetName `.` nimani bildiradi va `alpn` brauzerga nima beradi?"
     options:
-      - "ServiceMode'da `.` yozuv egasining nomi (`example.com`) ishlatilishini bildiradi; `alpn` esa server h3 va h2 ni qo'llashini aytadi, shuning uchun brauzer birinchi urinishdayoq HTTP/3 (QUIC) ni sinay oladi"
-      - "Xizmat mavjud emas: `.` brauzerga bu domenga ulanmaslikni aytadi"
-      - "Brauzer boshqa nomga yo'naltiriladi, `alpn` esa faqat TLS sertifikat turini bildiradi"
-      - "`.` ildiz zonaga murojaat, `alpn` esa DNS server qaysi protokolda javob berishini ko'rsatadi"
+      - "`.` egasining nomi (`example.com`); `alpn` h3 va h2 borligini oldindan aytadi"
+      - "`.` xizmat yo'qligini bildiradi; `alpn` esa brauzerga ulanmaslik sababini aytadi"
+      - "`.` boshqa nomga yo'naltirishni bildiradi; `alpn` esa TLS sertifikat turini aytadi"
+      - "`.` ildiz zonaga murojaat; `alpn` esa DNS server qaysi protokolda javob berishini aytadi"
     answer: 0
     explain: "RFC 9460 da ServiceMode (priority 0 dan boshqa) yozuvida TargetName '.' bo'lsa, yozuv egasining nomi target hisoblanadi. alpn esa shu xizmat qaysi ilova protokollarini qo'llashini oldindan aytadi: klient avval HTTP/1.1 yoki HTTP/2 orqali ulanib, Alt-Svc header'ini kutishi shart bo'lmaydi (81-darsda batafsil). AliasMode'da (priority 0) '.' xizmat yo'qligini bildiradi, lekin bu yerda priority 1."
   - q: "Dastur `dns.lookup('mail.example.com')` chaqirganda zona serveri har safar ikkita so'rovni (A va AAAA) ko'rdi, bu so'rovlar qayta-qayta keldi. Mexanizm nega bunday?"
     options:
-      - "A va AAAA bitta yozuv turi, server bir so'rovni ikki marta hisoblagan"
-      - "Server mijozga javobda faqat bitta turni berishi mumkin, shuning uchun ikkinchisi qayta so'raladi"
-      - "Resolver ikkala manzil oilasini so'raydi, chunki nomning IPv4 va IPv6 manzillari alohida yozuv turlarida saqlanadi (A va AAAA)"
-      - "AAAA faqat A javobi kelmasa so'raladi"
+      - "A va AAAA bitta yozuv turi, server esa har bir so'rovni ikki martadan hisoblagan"
+      - "Server bitta javobda faqat bitta manzil bera oladi, shuning uchun ikkinchisi so'raladi"
+      - "IPv4 va IPv6 manzillari alohida yozuv turlarida (A va AAAA), ikkalasi ham so'raladi"
+      - "AAAA faqat A javobi kelmaganda zaxira sifatida so'raladi, ya'ni A javobi yo'qolyapti"
     answer: 2
     explain: "A faqat IPv4 manzil, AAAA faqat IPv6 manzil saqlaydi: ular alohida RRset'lar. getaddrinfo (dns.lookup uni ishlatadi) odatda ikkalasini so'raydi, shuning uchun serverda juft so'rov ko'rinadi (68-darsda bu keshsiz holat laboratoriyada ko'rsatiladi). AAAA javobda yozuv bo'lmasa ham so'rov jo'natilgan bo'ladi: NODATA javobi ham javob."
 task:

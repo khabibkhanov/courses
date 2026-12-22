@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Ilova `X-Forwarded-For` ning eng chap qiymatini klient IP deb oladi va rate limit shu IP bo'yicha ishlaydi. Hujumchi har so'rovda boshqa soxta IP bilan header yuboradi. Rate limit nega ishlamaydi va to'g'ri usul qaysi?"
     options:
-      - "Header'ni HTTPS shifrlaydi, shuning uchun uni o'zgartirib bo'lmaydi"
-      - "Proxy mavjud header'ning oxiriga ulanayotgan tomonning manzilini qo'shadi, eng chap qiymat esa klientning o'zi yozgani: ishonchli proxy'larni o'ngdan o'tkazib, birinchi ishonchsiz manzilni olish kerak"
-      - "Rate limit faqat TCP darajasida ishlaydi, header ahamiyatsiz"
-      - "Soxta IP bo'lsa proxy so'rovni rad etadi"
+      - "HTTPS header'larni shifrlaydi, shuning uchun sabab header emas, limiter'ning o'zida"
+      - "Eng chap qiymatni klient o'zi yozadi: o'ngdan boshlab birinchi ishonchsiz IP olinishi kerak"
+      - "Rate limit TCP darajasida ishlaydi: IP'ni header'dan emas, SYN paketidan olish kerak"
+      - "Proxy soxta IP'li so'rovni rad etishi kerak: `X-Forwarded-For` ni DNS bilan tekshirish"
     answer: 1
     explain: "Header'ni klientning o'zi ham yozishi mumkin; proxy uni o'chirmaydi, oxiriga qo'shadi. Faqat o'z proxy'ngiz qo'shgan o'ng qismga ishonish mumkin: ularni o'ngdan chapga o'tkazib, birinchi ishonchsiz manzilni oling. HTTPS shifrlashi header'ni o'zgarmas qilmaydi: klient yuborishdan oldin istagan qiymatini yozadi. Proxy qiymatning to'g'riligini tekshirmaydi va rate limit header qiymatiga bog'liq bo'lgani uchun ahamiyatsiz emas."
   - q: "`proxy_read_timeout 60s` bo'lgan proxy ortida ilova javobni har 50 soniyada bitta bayt qilib yuboryapti va 10 daqiqada tugatadi. Nima bo'ladi?"
     options:
-      - "Proxy javobni to'liq uzatadi: timeout butun javobga emas, ikki ketma-ket o'qish orasidagi sukutga qo'llanadi"
-      - "Proxy 60 soniyada ulanishni uzadi va `504` qaytaradi"
-      - "Proxy birinchi baytdan keyin timeout'ni o'chiradi"
-      - "Proxy javobni bufferga olib, 10 daqiqa kutadi va keyin yuboradi"
+      - "To'liq uzatadi: timeout o'qishlar orasidagi sukutga qo'llanadi"
+      - "Proxy 60 soniyada ulanishni uzadi va klientga `504` qaytaradi"
+      - "Proxy birinchi bayt kelgach, shu so'rov uchun timeout'ni o'chiradi"
+      - "Proxy javobni bufferda to'liq yig'ib, 60-soniyada qirqib yuboradi"
     answer: 0
     explain: "nginx hujjatiga ko'ra `proxy_read_timeout` ikki ketma-ket o'qish orasidagi vaqtga qo'llanadi, butun javobga emas. Har 50 soniyada bir bayt kelsa, taymer har safar qayta boshlanadi, shuning uchun proxy javobni 10 daqiqa davomida uzatadi. Sekin tomizadigan javob proxy'ni (va worker'ni) uzoq band qiladi: umumiy vaqt cheklovi alohida qo'yilishi kerak. Timeout 60 soniyada ishlamaydi (har o'qishdan keyin tiklanadi), birinchi baytdan keyin o'chirilmaydi va javob 10 daqiqa bufferda kutib turmaydi (hujjatda bunday xatti-harakat yo'q)."
   - q: "Proxy `POST /payments` ni upstream'ga yubordi, javob kelmasdan upstream ulanishi uzildi. Standart nginx sozlamasida (`proxy_next_upstream error timeout`) nima bo'ladi va nega?"
     options:
-      - "So'rov avtomatik qayta yuboriladi: bu `error` hodisasi"
-      - "So'rov faqat ikkinchi upstream tezroq bo'lsa qayta yuboriladi"
-      - "Proxy klientga `301` qaytaradi"
-      - "So'rov qayta yuborilmaydi: POST idempotent emas va u upstream'ga yuborib bo'lingan, ikkinchi nusxa to'lovni ikki marta bajarishi mumkin"
+      - "Avtomatik qayta yuboriladi: uzilish `error` hodisasiga kiradi"
+      - "Qayta yuboriladi, lekin faqat ikkinchi upstream bo'sh bo'lsa"
+      - "Proxy klientga `307` qaytarib, POST'ni takrorlashni so'raydi"
+      - "Qayta yuborilmaydi: POST idempotent emas va u yuborib bo'lingan"
     answer: 3
     explain: "nginx hujjatiga ko'ra idempotent bo'lmagan metodlar (POST, LOCK, PATCH) so'rov upstream'ga yuborilgandan keyin keyingi serverga o'tkazilmaydi, faqat `non_idempotent` bilan aniq ruxsat berilsa. Sabab: upstream so'rovni bajargan, faqat javobni yubora olmagan bo'lishi mumkin. Retry ikkinchi to'lov degani. Shuning uchun to'lovlar uchun idempotency key ishlatiladi. Ulanish ochilmagan (connect xatosi) holat esa xavfsiz: so'rov hali yuborilmagan."
   - q: "Uch proxy ketma-ket: klient -> edge proxy -> ingress -> servis proxy'si -> ilova. Har proxy muvaffaqiyatsizlikda 3 marta urinadi (asl so'rov va 2 retry). Ilova butunlay javob bermayapti. Ilovaga bitta foydalanuvchi so'rovi nechta urinish yuboradi?"
@@ -46,26 +46,26 @@ quiz:
     explain: "Urinishlar ko'paytiriladi, qo'shilmaydi: har proxy'ning har urinishi pastdagi proxy'ning to'liq 3 urinishini ishga tushiradi, ya'ni 3 x 3 x 3 = 27 (laboratoriya jadvalida 3 tier uchun 27 chiqdi). 9 faqat ikki proxy uchun to'g'ri, 81 to'rt proxy uchun, 12 esa qo'shish xatosi (3 + 3 + 3 + 3)."
   - q: "Klient `curl --max-time 30`, proxy esa `proxy_read_timeout 60s`. Ilova 45 soniyada javob beradi. Nima ko'rinadi?"
     options:
-      - "Klient 45 soniyada javob oladi: proxy kutadi"
-      - "Klient 30 soniyada uziladi, proxy esa ilovani kutishda davom etadi va bekor ishlaydi (yetim so'rov); tashqi timeout ichki'dan katta bo'lishi kerak"
-      - "Proxy klientning timeout'ini bilib, so'rovni darhol bekor qiladi"
-      - "Ilova 30 soniyada o'zi to'xtaydi"
+      - "Klient javobni 45-soniyada oladi: proxy'ning 60 soniyalik timeout'i ustun turadi"
+      - "Klient 30 soniyada uziladi, ilova esa so'rovni bajarishda davom etib, bekorga ishlayveradi"
+      - "Proxy klientning `--max-time` qiymatini bilib, ilovaga so'rovni umuman yubormaydi"
+      - "Ilova 30-soniyada o'zi to'xtaydi, chunki klient timeout'i unga header bilan yetadi"
     answer: 1
     explain: "Timeout'lar zanjir bo'ylab tashqaridan ichkariga kamayib borishi kerak: klient > proxy > ilova. Aks holda tashqi tomon allaqachon ketgan, ichki tomon esa hali ishlayapti va retry bilan yana yuk qo'shadi. Proxy klient ketganini ulanish uzilishidan sezishi mumkin, lekin upstream so'rovini avtomatik bekor qilish sozlama va implementatsiyaga bog'liq, shuning uchun uni kafolat deb bo'lmaydi. Klient 45 soniya kutmaydi: uning o'z timeout'i 30 soniya."
   - q: "TLS'ni tugatmaydigan L4 load balancer orqali `api.example.com:443` ga ulanishlar kelmoqda. Backend'ga klient IP'sini yetkazish kerak. Nega `X-Forwarded-For` bu yerda yordam bermaydi va nima yordam beradi?"
     options:
-      - "PROXY protocol: load balancer TCP ulanish boshida klient manzilini baytlar sifatida yozadi; HTTP header esa shifrlangan oqim ichida, load balancer uni o'qiy olmaydi va o'zgartira olmaydi"
-      - "`X-Forwarded-For` ishlaydi, load balancer shifrlangan oqimni ochib header qo'shadi"
-      - "Faqat backend IP'ni tarmoq interfeysidan o'qiydi, boshqa usul yo'q"
-      - "ICMP orqali klient IP'ni so'rash mumkin"
+      - "PROXY protocol: klient manzili TCP ulanish boshida alohida yoziladi"
+      - "`X-Forwarded-For` baribir ishlaydi: L4 balanslagich uni TLS oqimiga qo'shadi"
+      - "Hech narsa: backend TCP manba manzilida har doim klient IP'sini ko'radi"
+      - "ICMP: backend har ulanishda balanslagichdan klient IP'sini so'rab oladi"
     answer: 0
     explain: "L4 balancer TLS ichiga kira olmaydi, shuning uchun HTTP header qo'sha olmaydi. PROXY protocol esa ulanishning eng boshida, TLS handshake'dan oldin, klient IP va portini binary yoki matn sarlavhasi bilan beradi va faqat TCP darajasida ishlaydi. Narxi: backend sarlavhani kutishi shart. `X-Forwarded-For` load balancer TLS'ni tugatmasa ishlamaydi; backend tarmoq interfeysidan faqat load balancer manzilini ko'radi (NAT rejimida); ICMP bilan klient manzilini so'rab bo'lmaydi."
   - q: "PROXY protocol v2 sarlavhasining 15-16 baytlari (0-dan sanalganda 14-15) `00 23` ga teng. Sarlavhaning jami uzunligi necha bayt va keyingi bayt qayerdan boshlanadi?"
     options:
-      - "35 bayt, keyingi bayt 12-offsetdan"
-      - "16 bayt, keyingi bayt HTTP so'rovi"
-      - "51 bayt (16 baytlik qat'iy qism + 35), HTTP/TLS oqimi 51-baytdan boshlanadi"
-      - "23 bayt, chunki hex 23 o'nlikda ham 23"
+      - "35 bayt: keyingi oqim sarlavha boshidan 35-offsetdagi baytdan boshlanadi"
+      - "16 bayt: v2 sarlavhasi qat'iy o'lchamli, keyin darhol ilova oqimi keladi"
+      - "51 bayt (16 + 35): HTTP yoki TLS oqimi aynan 51-offsetdagi baytdan boshlanadi"
+      - "39 bayt (16 + 23): `00 23` dagi 23 o'nlik son sifatida o'qiladi"
     answer: 2
     explain: "Uzunlik maydoni qat'iy 16 baytdan keyingi baytlar sonini bildiradi (manzillar bloki va TLV'lar). `0x0023` o'nlik 35: jami 16 + 35 = 51. Qabul qiluvchi aynan 51 baytni sarlavha deb o'qib, qolganini ilova ma'lumoti deb beradi; chegarani adashtirsa HTTP parser `PROXY` baytlarini ko'radi va ulanish buziladi. 35 faqat qat'iy qismdan keyingisi, 23 esa hex o'nlik bilan chalkashtirilgan."
 task:

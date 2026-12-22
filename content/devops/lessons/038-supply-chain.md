@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Hamkasbingiz `uses: acme-org/changed-files@v45` ishlatadi. Tashqi repository egasi akkauntini egallagan hujumchi `v45` tag'ini zararli commit'ga ko'chirdi. Qaysi chora bunday hujumdan himoyalaydi?"
     options:
-      - "`@v45` ni `@v45.0.0` ga almashtirish"
-      - "Workflow'ga `timeout-minutes` qo'yish"
-      - "Action'ni to'liq 40 belgili commit SHA'ga pin qilish: tag ko'chsa ham SHA o'zgarmaydi va boshqa kodni ishga tushirmaydi"
-      - "Runner'ni qayta ishga tushirish"
+      - "`@v45` o'rniga aniqroq `@v45.0.0` tag'ini ko'rsatib qo'yish"
+      - "Job'ga qisqa `timeout-minutes` qo'yib, begona kod vaqtini cheklash"
+      - "Action'ni to'liq 40 belgili commit SHA'ga pin qilib qo'yish"
+      - "`@v45` o'rniga action'ning `@main` branch'ini kuzatib borish"
     answer: 2
     explain: "Tag ham (`v45.0.0` ham) ko'chirilishi yoki o'chirilib qayta yaratilishi mumkin: u o'zgaruvchan ko'rsatkich. SHA tarkib bilan bog'langan, shuning uchun ko'chirish ta'sir qilmaydi. Timeout zararli kodni to'xtatmaydi (u secret'larni soniyalarda chiqarib bo'ladi). Shuning uchun SHA pin Dependabot bilan birga ishlatiladi, aks holda eskirib qoladi."
   - q: "CI'da `npm ci` shunday xato berdi: `can only install packages when your package.json and package-lock.json are in sync`. Nima bo'ldi va nima qilish kerak?"
     options:
-      - "`package.json` o'zgargan, lock yangilanmagan: lokal `npm install` bajarib, yangilangan lock'ni commit qilish kerak; `npm ci` lock'ni hech qachon o'zgartirmaydi"
-      - "CI'da `npm ci` o'rniga `npm install` yozish"
-      - "`node_modules`ni cache'dan o'chirish"
-      - "Registry vaqtincha ishlamayapti"
+      - "Lock `package.json` dan orqada: `npm install` qilib, lock'ni commit qilish kerak"
+      - "CI'dagi `npm ci` o'rniga `npm install` yozish kerak, u lock muammosini hal qiladi"
+      - "Cache'dan tiklangan `node_modules` eskirgan, keshni tozalab qayta ishga tushirish kerak"
+      - "Registry lock'dagi versiyani vaqtincha bermayapti, biroz kutib run'ni qaytarish kerak"
     answer: 0
     explain: "`npm ci` aynan shu uchun yaratilgan: lock va manifest mos kelmasa, jim yangilamaydi, xato beradi. `npm install`ga o'tish xatoni yashiradi va build'ni qayta takrorlanmas qiladi. Cache ham, registry ham sababchi emas: xato install boshlanmasdan oldin, fayllarni solishtirishda chiqadi."
   - q: "Zararli versiya registry'ga qo'yildi va 2 kundan keyin olib tashlandi. Dependabot'da `cooldown: { default-days: 3 }`. Nega bu zararli versiya uchun PR ochilmaydi?"
     options:
-      - "Dependabot zararli kodni avtomatik taniydi"
-      - "Dependabot faqat major versiyalarni yangilaydi"
-      - "PR ochiladi, lekin CI uni rad etadi"
-      - "Versiya chiqqaniga 3 kun to'lmaguncha nomzod emas, 2-kuni esa registry'dan olib tashlangan: ko'rsatilgan davrda nomzod ro'yxatiga umuman tushmaydi"
+      - "Dependabot yangi versiya kodini skanerlab, zararli ekanini o'zi aniqlab o'tkazadi"
+      - "Cooldown faqat major versiyani taklif qiladi, zararli versiya esa odatda patch bo'ladi"
+      - "PR ochiladi, lekin 3 kun davomida CI uni avtomatik ravishda rad etib turadi"
+      - "3 kun to'lguncha u nomzod emas, 2-kuni esa u registry'dan allaqachon olib tashlangan"
     answer: 3
     explain: "Cooldown yangi versiyani ma'lum kunga kechiktiradi: jamiyat zararli versiyani aniqlab, yanking (olib tashlash) qilishga ulguradi. U zararli kodni taniydi degani emas va zararli versiya 3 kundan keyin ham qolsa, PR ochiladi. Hujjatga ko'ra cooldown version update'larga tegishli, security update'larga emas."
   - q: "Jamoa image'ga provenance qo'shdi, lekin uni imzolamaydi va tekshiruvchi tomon uni image bilan birga oddiy fayl sifatida oladi. SLSA Build level'lari bo'yicha bu qaysi daraja?"
     options:
-      - "L3: provenance bor"
-      - "L1: provenance mavjud, lekin soxtalashtirish oson; L2 uchun imzolangan provenance va hosted build platforma kerak"
-      - "L0: provenance qiymatga ega emas"
-      - "L2: provenance bo'lishi yetarli"
+      - "L3: provenance bor, demak build jarayoni to'liq isbotlangan sanaladi"
+      - "L1: provenance bor, lekin imzosiz va uni soxtalashtirish oson"
+      - "L0: imzolanmagan provenance SLSA'da umuman hisobga olinmaydi"
+      - "L2: provenance image bilan yetkazilsa, imzo talab qilinmaydi"
     answer: 1
     explain: "SLSA'da L1 'provenance mavjud' (xatolar va hujjatlashtirish uchun foydali, lekin soxtalashtirish oson). L2 imzolangan provenance va hosted platforma, L3 qattiqlashtirilgan, izolyatsiyalangan build'ni talab qiladi. Imzosiz fayl tekshiruvchiga build'ning haqiqiyligini isbotlamaydi."
   - q: "Laboratoriya modelidagi `verifyImages` qoidasi faqat registry va digest'ni tekshiradi. Image `ghcr.io/acme/ingest-api@sha256:...` ko'rinishida, ruxsat etilgan registry'da. Bu nimani kafolatlaydi?"
     options:
-      - "Image'ni sizning CI'ingiz yig'gan"
-      - "Image'da zaiflik yo'q"
-      - "Aynan shu baytlar ishga tushadi, lekin kim va qanday yig'gani haqida hech narsa demaydi: bunga imzo yoki provenance tekshiruvi kerak"
-      - "Image Sigstore bilan imzolangan"
+      - "Image'ni aynan sizning CI'ingiz yig'gani va yo'lda almashtirilmagani"
+      - "Image'dagi paketlarda ma'lum zaiflik yo'qligi va registry uni tekshirgani"
+      - "Aynan shu baytlar ishga tushadi, lekin kim yig'gani noma'lum"
+      - "Image Sigstore bilan imzolangan, chunki digest imzoning o'zi hisoblanadi"
     answer: 2
     explain: "Digest tarkib bilan bog'liq (o'zgarmaydi), shuning uchun tag almashtirish xavfi yo'qoladi. Lekin ruxsat etilgan registry'ga kim bo'lsa ham push qilishi mumkin, tarkibi zaif bo'lishi mumkin. Imzo (Sigstore, cosign) va provenance yig'uvchi kimligini bog'laydi. Modelda imzo tekshiruvi yo'q, bu ataylab ko'rsatilgan chegara."
   - q: "`npm ci` quyidagi xato bilan to'xtadi: `EINTEGRITY ... integrity checksum failed when using sha512`. Eng to'g'ri talqin?"
     options:
-      - "Yuklangan tarball lock'dagi hash'ga mos emas: registry yoki oradagi proxy kontenti o'zgargan yoki lock buzilgan; lock'dan `integrity` qatorlarini o'chirib xatoni yashirmang, sababini toping"
-      - "Node versiyasi eski"
-      - "Cache to'lgan"
-      - "package.json'da sintaksis xatosi bor"
+      - "Tarball lock'dagi hash'ga mos emas: kontent yoki lock o'zgargan, sababini topish kerak"
+      - "Lokal Node versiyasi eski bo'lib, `sha512` hash'ini hisoblay olmaydi, uni yangilash kerak"
+      - "npm keshi hajm limitiga yetib, yangi tarball'ni kesib yozgan, keshni kattalashtirish kerak"
+      - "`package.json` da sintaksis xatosi borligi sababli hash noto'g'ri hisoblangan, uni tuzatish kerak"
     answer: 0
     explain: "Lock har tarball uchun `integrity` hash'ini saqlaydi va `npm ci` yuklangandan keyin solishtiradi. Mos kelmaslik himoya ishlayotganini bildiradi. Hash'ni o'chirib yoki `npm install` bilan qayta yaratish tekshiruvni yo'q qiladi. Node versiyasi, cache hajmi yoki `package.json` sintaksisi bu xatoni bermaydi."
 task:

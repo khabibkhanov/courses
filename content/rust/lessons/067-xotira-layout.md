@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Quyidagi struct'lar uchun x86_64 Linux'da qaysi gap to'g'ri? `struct A { a: u8, b: u64, c: u8 }` (repr yo'q) va `#[repr(C)] struct B { a: u8, b: u64, c: u8 }`."
     options:
-      - "Ikkalasi ham 24 bayt: padding har doim maydonlar tartibida qo'shiladi"
-      - "A odatda 16, B esa aniq 24 bayt: repr(Rust) maydonlarni qayta tartiblashi mumkin, repr(C) deklaratsiya tartibini saqlaydi"
-      - "A 10 bayt, B 24 bayt: Rust padding qo'shmaydi"
-      - "Ikkalasi ham 16 bayt: compiler har doim maydonlarni saralaydi"
+      - "Ikkalasi ham 24 bayt: padding doim e'lon tartibida qo'shiladi"
+      - "A odatda 16, B esa 24 bayt: repr(Rust) maydonlarni tartiblaydi"
+      - "A 10 bayt, B 24 bayt: repr(Rust) umuman padding qo'shmaydi"
+      - "Ikkalasi ham 16 bayt: compiler ikkisida ham maydonni saralaydi"
     answer: 1
     explain: "repr(C) algoritmi: a ofset 0, b 8 ga tekislanadi (ofset 8), c ofset 16, oxirida struct hajmi alignment (8) ga karrali bo'ladi, ya'ni 24. Default repr(Rust) bo'yicha compiler maydonlarni tartiblashi mumkin (u64, u8, u8 + padding = 16), lekin buni Reference kafolatlamaydi, shuning uchun 16 'odatda' deb aytiladi. Padding Rust'da ham bor, 10 bayt bo'lishi mumkin emas, chunki b'ning ofseti 8 ga karrali bo'lishi shart."
   - q: "`Option<Box<Reading>>` nega `Box<Reading>` bilan bir xil hajmda?"
     options:
-      - "Option<T> har doim T bilan bir xil hajmda bo'ladi"
-      - "Box<T> ichida allaqachon Option uchun alohida tag bayti bor"
-      - "Compiler None'ni null pointer sifatida saqlaydi: Box hech qachon null bo'lmaydi, shuning uchun 0 qiymati tag vazifasini bajaradi (niche)"
-      - "Option<Box<T>> aslida heap'da saqlanadi, shuning uchun hajmi hisoblanmaydi"
+      - "`Option<T>` istalgan `T` uchun `T` bilan doim bir xil hajmda bo'ladi"
+      - "`Box<T>` ichida `Option` uchun oldindan ajratilgan alohida tag bayti bor"
+      - "Box null bo'lmaydi: compiler None'ni null pointer bilan ifodalaydi"
+      - "`Option<Box<T>>` tag'i heap'da saqlanadi va hajmga qo'shib hisoblanmaydi"
     answer: 2
     explain: "Niche - tipning hech qachon qabul qilmaydigan bit patternlari. Box<T> null emas, shuning uchun None uchun null patternidan foydalanish mumkin, alohida tag kerak emas. Bu std hujjatida Box<U> (U: Sized), &U, &mut U, fn, NonZero* va NonNull<U> uchun kafolatlangan. Option<u32> esa niche'ga ega emas va 8 bayt oladi."
   - q: "Quyidagi kod nima uchun kompilyatsiya bo'lmaydi?\n\n```rust\n#[repr(C, packed)]\nstruct Frame { kind: u8, value: u32 }\n\nfn main() {\n    let f = Frame { kind: 1, value: 42 };\n    let r = &f.value;\n    println!(\"{r}\");\n}\n```"
     options:
-      - "packed struct'larni umuman yaratib bo'lmaydi"
-      - "value maydoni private, shuning uchun reference olib bo'lmaydi"
-      - "println! packed tiplar bilan ishlamaydi"
-      - "u32 maydon packed struct'da 1 bayt aligned bo'lishi mumkin, misaligned reference yaratish UB, shuning uchun E0793 xatosi"
+      - "packed struct qiymatini safe kodda umuman yaratib bo'lmaydi"
+      - "`value` maydoni private, shuning uchun reference olib bo'lmaydi"
+      - "`println!` packed struct'dan olingan sonlarni formatlay olmaydi"
+      - "Maydonga reference misaligned bo'lishi mumkin (E0793)"
     answer: 3
     explain: "Reference doim alignment talabiga javob berishi shart. packed struct maydonining manzili 4 ga karrali bo'lmasligi mumkin, shuning uchun &f.value taqiqlanadi (E0793). Yechim: qiymatni local o'zgaruvchiga nusxalash (`let v = f.value;`) yoki `&raw const f.value` va `read_unaligned`. Maydon private emas (bir modulda), println! esa ishlaydi, lekin u ham reference oladi."
   - q: "`size_of::<Option<Option<bool>>>()` nima qaytaradi va nega?"
     options:
-      - "1: bool faqat 0 va 1 qiymatlarini ishlatadi, 2 va undan keyingi patternlar ikkala Option darajasi uchun ham tag vazifasini bajaradi"
-      - "2: har bir Option darajasi 1 bayt tag qo'shadi"
-      - "4: ichma-ich Option'lar hizalanadi"
-      - "0: bool nol o'lchamli tip"
+      - "1: bool'ning ortiqcha bit patternlari tag vazifasini o'taydi"
+      - "2: tashqi `Option` o'ziga alohida 1 baytlik tag qo'shadi"
+      - "4: ichma-ich joylashgan `Option`lar alignment sabab 4 baytga hizalanadi"
+      - "0: bool nol o'lchamli tip, `Option` tag'i ham joy olmaydi"
     answer: 0
     explain: "bool 256 ta bit patternining faqat ikkitasini (0, 1) ishlatadi, qolgan 254 tasi niche. Option<bool> uchun 2 ni None sifatida ishlatish mumkin, Option<Option<bool>> uchun 3 ni. Hammasi 1 baytga sig'adi. Aniq pattern tanlovi compiler ixtiyorida, lekin hajmning 1 bo'lishi amalda kuzatiladi."
   - q: "Telemetriya paketini TCP orqali yuborish uchun `#[repr(C)] struct Header` ni baytlarga to'g'ridan-to'g'ri nusxalash (memcpy) nima uchun yomon g'oya?"
     options:
-      - "Rust struct'ni baytga o'girishni umuman taqiqlaydi"
-      - "repr(C) struct'lar heap'da turadi, stack'dan nusxalab bo'lmaydi"
-      - "Padding baytlari initsializatsiya qilinmagan, endianness mashinaga bog'liq va boshqa platformada layout farq qilishi mumkin: wire format'ni maydonma-maydon to_le_bytes/from_le_bytes bilan aniq yozish kerak"
-      - "Faqat packed struct'larni yuborish mumkin"
+      - "Rust struct'ni baytlar slice'iga o'girishni umuman taqiqlab qo'yadi"
+      - "repr(C) struct doim heap'da turadi, undan memcpy qilib bo'lmaydi"
+      - "Padding, endianness va platforma farqlari formatni buzishi mumkin"
+      - "Tarmoqqa faqat packed struct yuborilishi mumkin, boshqasi rad etiladi"
     answer: 2
     explain: "Padding baytlarini baytlar sifatida o'qish initsializatsiya qilinmagan xotirani o'qish (UB), endianness va ba'zan alignment platformaga bog'liq. Wire format - alohida kelishuv: maydonlarni aniq tartibda va aniq endianness bilan yozing. repr(C) layout'ni barqaror qiladi, lekin tarmoq formatini emas."
   - q: "`size_of::<&[u8]>()` va `size_of::<&u8>()` x86_64 da mos ravishda nechaga teng va nima uchun?"
     options:
-      - "8 va 8: reference har doim bitta pointer"
-      - "16 va 16: reference'lar doim 2 so'z"
-      - "8 va 16: oddiy reference qo'shimcha metadata saqlaydi"
-      - "16 va 8: slice reference'i 'fat pointer' (ma'lumot manzili va uzunlik), oddiy reference esa 'thin' (faqat manzil)"
+      - "8 va 8: istalgan reference bitta pointer hajmida bo'ladi"
+      - "16 va 16: har qanday reference ikki so'zdan iborat"
+      - "8 va 16: oddiy reference qo'shimcha metadata oladi"
+      - "16 va 8: slice reference'i uzunlikni ham saqlaydi"
     answer: 3
-    explain: "Sized tipga ko'rsatuvchi pointer usize bilan bir xil o'lchamda. Unsized tipga (slice, str, dyn Trait) ko'rsatuvchi pointer qo'shimcha metadata ham saqlaydi: slice va str uchun uzunlik, dyn Trait uchun vtable manzili. Reference faqat hozirgi compiler'da ikki so'z, aniq 2x ekanligi kafolatlanmagan, lekin sized pointer'dan kichik emasligi kafolatlangan."
+    explain: "Sized tipga ko'rsatuvchi pointer usize bilan bir xil o'lchamda ('thin', faqat manzil). Unsized tipga (slice, str, dyn Trait) ko'rsatuvchi pointer 'fat pointer': qo'shimcha metadata ham saqlaydi, slice va str uchun uzunlik, dyn Trait uchun vtable manzili. Fat pointer aniq ikki so'z ekani faqat hozirgi compiler xatti-harakati, kafolatlanmagan; lekin u sized pointer'dan kichik emasligi kafolatlangan."
 task:
   title: "Sample struct'ini 32 baytdan 16 baytgacha qisqartiring"
   prompt: |

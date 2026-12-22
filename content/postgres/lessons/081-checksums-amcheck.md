@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Index'da collation qoidalari OS yangilanishidan keyin o'zgargan, endi ba'zi so'rovlar noto'g'ri natija beradi, lekin hech qanday checksum xatosi yo'q. Nima uchun va nima bilan topish mumkin?"
     options:
-      - "Checksum yoqilmagan bo'lishi kerak: yoqilgan bo'lsa bu xatoni ushlardi"
-      - "Checksum sahifa baytlarining butunligini tekshiradi, mantiqiy tartibni emas. Sahifalar ichki izchil, lekin index tartibi collation bilan mos emas: bt_index_check va bt_index_parent_check aynan shuni tekshiradi"
-      - "Faqat pg_checksums --check topadi"
-      - "Hech narsa topa olmaydi: REINDEX qilmaslik kerak"
+      - "Checksum yoqilmagan bo'lishi kerak: yoqilgan bo'lsa, buni keyingi o'qishdayoq ushlar edi"
+      - "Checksum baytlar butunligini tekshiradi, tartibni emas: `bt_index_check` topadi"
+      - "Checksum indekslarni qamramaydi: buni faqat `pg_checksums --check` topadi"
+      - "Ma'lumot buzilgan va buni hech bir vosita topa olmaydi, REINDEX ham yordamsiz"
     answer: 1
     explain: "Checksum fizik butunlikni (bitlar yozilgan va o'qilgan bir xilligini) ko'radi. O'zgargan collation yoki noto'g'ri operator class sahifalarni buzmaydi: ular to'g'ri yozilgan, faqat tartib qoidasi o'zgargan. amcheck hujjatida aynan shu holat sanalgan: bt_index_check indeksdagi tartib invariantlarini tekshiradi. Bunday muammo ko'pincha primary va standby'dagi OS farqi bilan paydo bo'ladi."
   - q: "Mavjud klasterda data checksums yoqilmagan. Uni qanday yoqish mumkin (bu darsdagi hujjatga ko'ra)?"
     options:
-      - "ALTER SYSTEM SET data_checksums = on, keyin reload"
-      - "Faqat yangi klaster yaratib, initdb --no-data-checksums bilan"
-      - "Server ishlayotganda SELECT pg_enable_checksums()"
-      - "Serverni toza to'xtatib, pg_checksums --enable bilan; u har blokni qayta yozadi. Replikatsiyali klasterda shu amal har tugunda bajariladi"
+      - "`ALTER SYSTEM SET data_checksums = on` qilib, konfiguratsiyani reload qilish"
+      - "Yangi klasterni `initdb --no-data-checksums` bilan yaratish"
+      - "Server ishlab turganda `SELECT pg_enable_checksums()` chaqirish"
+      - "Serverni toza to'xtatib, `pg_checksums --enable` ishga tushirish"
     answer: 3
     explain: "data_checksums faqat o'qiladigan parametr. Hujjat: checksum'larni keyinroq yoqish yoki o'chirish oflayn amal: pg_checksums --enable klasterni toza to'xtatish talab qiladi va har bloki o'zgargan relation faylini joyida qayta yozadi. Replikatsiyali klasterda amal server qayta ishga tushirilishidan oldin har tugunda bajariladi. --disable esa faqat pg_control'ni yangilaydi."
   - q: "Production'da bitta sahifada checksum xatosi paydo bo'ldi va hisobot so'rovi to'xtamoqda. Muhim bo'lgan boshqa qatorlarni o'qish uchun ignore_checksum_failure = on qo'yildi. Qaysi gap to'g'ri?"
     options:
-      - "Server xatoni ogohlantirishga aylantiradi va davom etadi: bu serverni qulatishi, korrupsiyani yoyishi yoki yashirishi mumkin, sahifa sarlavhasi buzilgan bo'lsa esa baribir xato bo'ladi. Faqat favqulodda ma'lumotni qutqarish uchun"
-      - "Xato qaytmaydi va ma'lumot to'liq tiklanadi"
-      - "Sahifa avtomatik tuzatiladi"
-      - "Faqat bu sessiya emas, butun server uchun doimiy ishlaydi"
+      - "Xato ogohlantirishga aylanadi, lekin qulash yoki korrupsiya yoyilishi xavfi bor"
+      - "Xato endi qaytmaydi, server esa buzilgan ma'lumotni checksum yordamida to'liq tiklaydi"
+      - "Server buzilgan sahifani o'qishda avtomatik tuzatib, diskka to'g'ri holda yozib qo'yadi"
+      - "Sozlama butun serverga doimiy ta'sir qiladi va uni faqat initdb bilan o'chirsa bo'ladi"
     answer: 0
     explain: "Hujjat: ignore_checksum_failure checksum xatosini ogohlantirishga aylantirib davom etadi va 'crashes, propagate or hide corruption' xavfini eslatadi. Sahifa sarlavhasi buzilgan bo'lsa xato baribir ko'tariladi. Bu sozlama sessiya darajasida o'zgaradi (superuser huquqi bilan) va default off. Maqsadi buzilmagan tuple'larni olib qolish, tuzatish emas: keyin backup'dan tiklash kerak."
   - q: "Katta production jadvalda index'ni ish vaqtida (yozuvlar to'xtatmasdan) tekshirmoqchisiz. Qaysi funksiya mos va nima uchun?"
     options:
-      - "bt_index_parent_check, chunki u eng chuqur tekshiradi"
-      - "verify_heapam, chunki u indekslarni tekshiradi"
-      - "bt_index_check: u faqat AccessShareLock oladi (oddiy SELECT kabi), parent_check esa ShareLock oladi va INSERT, UPDATE, DELETE, VACUUM'ni to'sadi, hot standby'da ishlamaydi"
-      - "gin_index_check B-tree indeksi uchun ham ishlaydi"
+      - "`bt_index_parent_check`: u chuqurroq tekshiradi va yozuvlarni ham to'smaydi"
+      - "`verify_heapam`: u jadvalning barcha indekslarini qulfsiz tekshiradi"
+      - "`bt_index_check`: u AccessShareLock oladi, ya'ni yozuvlarni to'smaydi"
+      - "`gin_index_check`: u B-tree indekslarni ham qulfsiz tekshira oladi"
     answer: 2
     explain: "Hujjat: bt_index_check indeks va heap'da AccessShareLock oladi (SELECT bilan bir xil), shuning uchun jonli production'da muntazam yengil tekshiruv uchun eng yaxshi muvozanat. bt_index_parent_check parent-child invariantlarni ham tekshiradi, lekin ShareLock oladi va hot standby'da ishlatib bo'lmaydi. verify_heapam jadvalni tekshiradi, indeksni emas."
   - q: "verify_heapam('orders') hech qanday qator qaytarmadi. Bundan nima kelib chiqadi?"
     options:
-      - "Jadvalda 100% korrupsiya yo'qligi isbotlandi"
-      - "Bu funksiya xato yuz bersa har doim istisno ko'taradi, shuning uchun bo'sh natija xato degani"
-      - "Jadval bo'sh"
-      - "Funksiya topgan korrupsiya yo'q: lekin amcheck faqat korrupsiya borligini isbotlay oladi, yo'qligini emas (masalan, bufer keshidagi nusxa tekshirilgan bo'lishi, TOAST tekshirilmagan bo'lishi mumkin)"
+      - "Jadvalda hech qanday korrupsiya yo'qligi isbotlandi"
+      - "Tekshiruv xato bilan tugagan: bo'sh natija shuni bildiradi"
+      - "Jadval bo'sh, chunki funksiya birorta ham qator qaytarmadi"
+      - "Korrupsiya topilmadi, lekin bu uning yo'qligini isbotlamaydi"
     answer: 3
     explain: "verify_heapam har topilgan korrupsiya uchun qator (blkno, offnum, attnum, msg) qaytaradi: bo'sh natija 'topilmadi' degani. Hujjat: amcheck faqat korrupsiya mavjudligini isbotlay oladi, yo'qligini emas. Shuningdek u sahifani shared buffer'dagi ko'rinishida tekshirishi mumkin va check_toast default o'chiq (u sekin). Jadval bo'sh ekanini bu natijadan bilib bo'lmaydi."
   - q: "bt_index_check indeksda xato topdi va siz REINDEX qilib qutuldingiz deb o'ylaysiz. Hujjat bunga nima deydi?"
     options:
-      - "REINDEX har doim korrupsiyani tuzatadi"
-      - "amcheck xatolari soxta bo'lishi mumkin, e'tibor bermang"
-      - "amcheck xato bergan bo'lsa, u hech qachon soxta (false positive) emas: umumiy tuzatish usuli yo'q, avval ildiz sababni toping, REINDEX korrupsiyani tuzatmasligi ham mumkin"
-      - "Korrupsiya faqat pg_checksums bilan tuzatiladi"
+      - "REINDEX korrupsiyani albatta tuzatadi, chunki indeks heap'dan qayta quriladi"
+      - "amcheck xatosi soxta bo'lishi mumkin, qayta tekshiruv o'tsa, e'tibor bermang"
+      - "amcheck xatosi soxta bo'lmaydi: avval sababni toping, REINDEX yetmasligi mumkin"
+      - "Korrupsiya `pg_checksums` bilan tuzatiladi, REINDEX esa unga ta'sir qilmaydi"
     answer: 2
     explain: "Hujjat: amcheck'ning korrupsiya xatosi hech qachon false positive bo'lmasligi kerak, chunki u hech qachon bo'lmasligi kerak bo'lgan holatlarda xato beradi. Umumiy tuzatish usuli yo'q, REINDEX korrupsiyani tuzatmasligi mumkin: sabab (disk, noto'g'ri IMMUTABLE funksiya, collation, bug) aniqlanmasa u qaytadi. pageinspect tashxis uchun foydali. Heap buzilgan bo'lsa backup'dan tiklash (79-dars)."
 task:

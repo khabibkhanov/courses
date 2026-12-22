@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`Pin<&mut T>` aslida nimani kafolatlaydi?"
     options:
-      - "T hech qachon heap'ga ko'chmaydi"
-      - "T o'zgartirib bo'lmaydigan (immutable) bo'ladi"
-      - "T bitta thread'dan boshqasiga o'tmaydi"
-      - "Agar T address-sensitive (!Unpin) bo'lsa, u o'z manzilida drop bo'lgunga qadar qoladi: uni ko'chirish yoki xotirasini bekor qilish mumkin emas"
+      - "`T` qiymati hech qachon stack'dan heap'ga yoki aksincha ko'chmaydi"
+      - "`T` to'liq immutable bo'ladi: maydonlarini o'zgartirib bo'lmaydi"
+      - "`T` yaratilgan thread'ida qoladi va boshqa thread'ga o'ta olmaydi"
+      - "`T: !Unpin` bo'lsa, u drop bo'lguncha o'z manzilida qoladi"
     answer: 3
     explain: "Pin mutability emas, joylashuv haqida: pin qilingan qiymat drop bo'lgunga qadar xotirada o'sha manzilda turadi, shuning uchun o'ziga ishora saqlashi xavfsiz. U o'zgartirishga to'sqinlik qilmaydi (Pin<&mut T> orqali maydonlarni o'zgartirish mumkin) va thread'larga aloqasi yo'q."
   - q: "Quyidagilardan qaysi biri Unpin EMAS?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Unpin auto-trait: ko'pchilik tiplar Unpin (ularni ko'chirish zararsiz). Async blok va async fn'dan chiqqan future'lar !Unpin, chunki ular ichida o'ziga ishora saqlashi mumkin. Box<T> va &mut T esa ko'rsatkichlar: ular ko'chirilganda pointee joyida qoladi, shuning uchun har doim Unpin."
   - q: "Nega async fn'dan hosil bo'lgan future o'ziga ishora saqlashi (self-referential) mumkin?"
     options:
-      - "Compiler hamma future'larni heap'da saqlaydi va ularga ishora qiladi"
-      - "Lokal o'zgaruvchi va unga olingan reference ikkalasi ham `.await` orqali yashasa, ikkalasi future'ning (state machine) maydoniga aylanadi: reference o'sha future ichidagi maydonga ishora qiladi"
-      - "Async fn static o'zgaruvchilar ishlatadi"
-      - "Future'lar doimo raw pointer ishlatadi"
+      - "Compiler har bir future'ni heap'ga joylab, unga o'zi ichida ishora qiladi"
+      - "`.await` dan o'tgan qiymat va unga reference future ichida saqlanadi"
+      - "Async fn lokal o'zgaruvchilarni static xotirada saqlab, ularga ishora qiladi"
+      - "Future'lar lokal qiymatlarga doim raw pointer orqali murojaat qiladi"
     answer: 1
     explain: "`let buf = [..]; let r = &buf; fut.await; r.len()` kodida buf ham, r ham await'dan o'tadi, shuning uchun state machine ikkalasini saqlaydi va r buf'ga ishora qiladi: future o'z ichiga ishora qiladi. Future ko'chirilsa, r eski joyga qarab qoladi. Shu sababli poll `Pin<&mut Self>` oladi."
   - q: "`let mut ish = async { ... }; select! { v = &mut ish => ..., _ = sleep(..) => ... }` E0277 (`cannot be unpinned`) beradi. Eng to'g'ri tuzatish?"
     options:
-      - "`let mut ish = Box::new(async {...})`"
-      - "`#[derive(Unpin)]` qo'shish"
-      - "`ish` ni `tokio::pin!(ish)` yoki `Box::pin(async {...})` bilan pin qilish"
-      - "`unsafe impl Unpin` yozish"
+      - "`let mut ish = Box::new(async {..})` qilib heap'ga olish"
+      - "future ustiga `#[derive(Unpin)]` atributini qo'shish"
+      - "`tokio::pin!` yoki `Box::pin` bilan pin qilish"
+      - "future tipi uchun `unsafe impl Unpin` yozib qo'yish"
     answer: 2
     explain: "`&mut F` future bo'lishi uchun `F: Unpin` kerak. pin!/Box::pin future'ni joyida qimirlamaydigan qiladi va `Pin<&mut F>`/`Pin<Box<F>>` ning o'zi Unpin va Future. `Box::new` faqat `Box<F>` beradi, u Future emas (Box<F>: Future uchun F: Future + Unpin kerak). Unpin'ni derive qilib yoki unsafe bilan majburlab bo'lmaydi: bu soundness'ni buzadi."
   - q: "`Pin<Box<T>>` ni funksiyaga qiymat bilan uzatish (ko'chirish) xavfsizmi, T !Unpin bo'lsa ham?"
     options:
-      - "Xavfsiz: Box faqat ko'rsatkichni ko'chiradi, T heap'da joyida qoladi"
-      - "Xavfli: T ham ko'chadi va ichki ishoralar buziladi"
-      - "Taqiqlangan: Pin<Box<T>> Copy emas"
-      - "Faqat T: Unpin bo'lganda ruxsat etiladi"
+      - "Xavfsiz: faqat ko'rsatkich ko'chadi, T joyida qoladi"
+      - "Xavfli: Box bilan birga T ham ko'chib, ichki ishoralar buziladi"
+      - "Taqiqlangan: `Pin<Box<T>>` Copy emas, uni ko'chirib bo'lmaydi"
+      - "Faqat `T: Unpin` bo'lganda compiler uzatishga ruxsat beradi"
     answer: 0
     explain: "Box ko'chirilganda faqat pointer (manzil) nusxalanadi, ichidagi T heap'dagi joyida turadi. Shuning uchun `Pin<Box<T>>` ni erkin uzatish mumkin: aynan shu sababdan Box::pin future'larni saqlash va uzatishning odatiy usuli. Ko'chirib bo'lmaydigan narsa T'ning o'zi (stack'da bo'lsa)."
   - q: "Nega `std::mem::swap(&mut *a, &mut *b)` `a: Pin<Box<T>>` (T !Unpin) uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "swap faqat Copy tiplar bilan ishlaydi"
-      - "Box<T> bitta thread'ga bog'langan"
-      - "`Pin<Box<T>>` T: !Unpin bo'lsa DerefMut implement qilmaydi, ya'ni `&mut T` olib bo'lmaydi: Pin aynan shu orqali ko'chirishni taqiqlaydi"
-      - "a va b turli xotira bloklarida"
+      - "`swap` faqat Copy tiplar uchun, `T` esa Copy bo'lishi mumkin emas"
+      - "`Box<T>` `!Unpin` bo'lsa Send emas, `swap` esa Send talab qiladi"
+      - "`Pin<Box<T>>` `&mut T` bermaydi: `T: !Unpin` uchun DerefMut yozilmagan"
+      - "`a` va `b` heap'da alohida joylashgani uchun almashtirib bo'lmaydi"
     answer: 2
     explain: "Ko'chirishning hamma safe usullari (swap, replace, take) `&mut T` talab qiladi. Pin<P> `&mut T`ga kirishni T: Unpin shartiga bog'laydi: !Unpin T uchun DerefMut yo'q, `Pin::get_mut` yo'q. Qolgan yo'l faqat `unsafe get_unchecked_mut`, uning shartini esa dasturchi o'z zimmasiga oladi (ko'chirmaslik)."
 task:

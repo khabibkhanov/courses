@@ -10,10 +10,10 @@
     {
       "q": "int x = INT_MAX; x = x + 1; qatori haqida qaysi gap to'g'ri?",
       "options": [
-        "C standarti bo'yicha natija doim INT_MIN",
-        "Kompilyator bu qatorni kompilyatsiya qilmaydi",
-        "Bu undefined behavior: odatda aylanadi, lekin to'xtash yoki kodning optimizatsiya bilan o'zgarishi ham mumkin",
-        "x avtomatik ravishda long ga kengayadi"
+        "C standarti bo'yicha x aylanib, natija aniq INT_MIN bo'lishi kafolatlangan",
+        "Kompilyator overflow ni ko'rib, bu qatorni kompilyatsiya qilishdan bosh tortadi",
+        "Bu undefined behavior: aylanishi, to'xtashi yoki boshqacha ishlashi mumkin",
+        "x avtomatik ravishda long tipiga kengayadi va INT_MAX + 1 qiymatini saqlaydi"
       ],
       "answer": 2,
       "why": "Signed overflow standartda undefined. Apparat odatda two's complement bo'yicha aylantiradi, lekin -ftrapv, UBSan yoki optimizatsiya boshqacha natija berishi mumkin."
@@ -21,10 +21,10 @@
     {
       "q": "int bigger(int x) { return x + 1 > x; } funksiyasi clang -O2 bilan kompilyatsiya qilinganda bigger(INT_MAX) nima qaytaradi va nega?",
       "options": [
-        "0, chunki INT_MAX + 1 manfiy",
-        "Dastur overflow xatosi bilan to'xtaydi",
-        "Har safar tasodifiy qiymat",
-        "1, chunki kompilyator signed overflow bo'lmaydi deb hisoblab ifodani doim rost deb almashtiradi"
+        "0, chunki INT_MAX + 1 aylanib manfiy bo'ladi va u x dan katta emas",
+        "Hech narsa: dastur ishga tushishda signed overflow xatosi bilan to'xtaydi",
+        "Tasodifiy qiymat, chunki UB natijasi har ishga tushishda o'zgarib turadi",
+        "1, chunki kompilyator signed overflow bo'lmaydi deb ifodani soddalashtiradi"
       ],
       "answer": 3,
       "why": "UB hech qachon sodir bo'lmaydi degan farazga tayanib, kompilyator x + 1 > x ni 1 ga soddalashtiradi. -O0 da esa qo'shish bajarilib 0 chiqadi."
@@ -38,10 +38,10 @@
     {
       "q": "Brauzerdagi muharrirda bitta dastur avval unsigned int ni UINT_MAX + 1 ga, keyin int ni INT_MAX + 1 ga oshiradi. Nima ko'rinadi?",
       "options": [
-        "Unsigned qism 0 ni chiqaradi, keyin dastur signed overflow da UNDEFINED BEHAVIOR xabari bilan to'xtaydi",
-        "Dastur unsigned overflow da darhol to'xtaydi",
-        "Ikkala qiymat ham aylanadi va dastur xabarsiz tugaydi",
-        "Kompilyatsiya xatosi"
+        "Unsigned 0 beradi, keyin signed overflow da UB xabari chiqadi",
+        "Unsigned overflow da UB xabari bilan darhol to'xtaydi, int ga yetmaydi",
+        "Ikkala qiymat ham aylanib chiqadi va dastur hech qanday xabarsiz tugaydi",
+        "Kompilyatsiya xatosi chiqadi, chunki ikkala overflow oldindan ma'lum"
       ],
       "answer": 0,
       "why": "Muharrir -fsanitize=undefined va -fno-sanitize-recover bilan kompilyatsiya qiladi. Unsigned aylanish UB emas va bu guruhga kirmaydi, signed overflow esa ushlanadi va dastur to'xtaydi."
@@ -55,21 +55,21 @@
     {
       "q": "Nega double da 0.1 + 0.2 == 0.3 yolg'on?",
       "options": [
-        "C kompilyatori kasr sonlarni noto'g'ri qo'shadi",
-        "0.1, 0.2 va 0.3 ikkilikda cheksiz kasr, har biri 53 bitda yaxlitlanadi va yig'indining yaxlitlangani 0.3 ning yaxlitlanganiga to'g'ri kelmaydi",
-        "double faqat 6 ta o'nlik raqamni saqlaydi",
-        "== operatori kasr sonlar uchun ishlamaydi"
+        "C kompilyatori kasr sonlarni qo'shishda xato algoritm ishlatadi",
+        "Sonlar ikkilikda aniq ifodalanmaydi va yaxlitlash xatosi qoladi",
+        "double atigi 6 ta o'nlik raqamni saqlaydi, qolgani tashlab yuboriladi",
+        "== operatori double uchun qiymatlarni emas, manzillarni solishtiradi"
       ],
       "answer": 1,
-      "why": "1/10 ning maxrajida 5 omili bor, shuning uchun ikkilikda u takrorlanuvchi kasr. Yaxlitlash xatolari tufayli yig'indi 0.3 ga eng yaqin double dan bir ulp farq qiladi."
+      "why": "0.1, 0.2 va 0.3 ikkilikda cheksiz kasr (1/10 ning maxrajida 5 omili bor), har biri 53 bitda yaxlitlanadi. Yaxlitlash xatolari tufayli yig'indi 0.3 ga eng yaqin double dan bir ulp farq qiladi."
     },
     {
       "q": "Kasr sonlarni nisbiy tolerance (k * DBL_EPSILON * max(|a|, |b|)) bilan solishtirish qachon ishlamaydi?",
       "options": [
-        "Sonlar juda katta bo'lsa, masalan 10¹⁵ atrofida",
-        "Sonlar manfiy bo'lsa",
-        "Sonlar float emas, double bo'lsa",
-        "Ikkala son ham nolga juda yaqin bo'lsa, chunki tolerance ham nolga intiladi"
+        "Ikkala son juda katta, masalan 10¹⁵ atrofida bo'lganda",
+        "Ikkala son manfiy bo'lib, max(|a|, |b|) olinganda",
+        "Sonlar float emas, double tipida saqlangan bo'lganda",
+        "Ikkala son nolga juda yaqin, tolerance ham nolga intilganda"
       ],
       "answer": 3,
       "why": "Nisbiy chegara sonlar kattaligiga proporsional. 1e-20 va 0.0 uchun u deyarli nol bo'ladi va bu juftlik teng emas deb topiladi, shuning uchun nol atrofida absolyut tolerance qo'shiladi."
@@ -77,10 +77,10 @@
     {
       "q": "Ariane 5 raketasining 1996 yildagi birinchi parvozidagi halokatga tergov komissiyasi qaysi texnik sababni ko'rsatgan?",
       "options": [
-        "64-bitli floating-point qiymatni 16-bitli signed butun songa himoyasiz o'tkazishda qiymat sig'magani va Operand Error",
-        "0.1 soniyani ikkilikda saqlashdagi yig'ilgan xato",
-        "Unsigned hisoblagichning nolga aylanishi",
-        "Nolga bo'lish"
+        "64-bitli float ni 16-bitli signed butun songa himoyasiz o'tkazish",
+        "0.1 soniyani ikkilikda saqlashdan vaqt bo'yicha yig'ilgan xato",
+        "32-bitli unsigned vaqt hisoblagichining to'lib, nolga aylanib qolishi",
+        "Navigatsiya kodida nolga bo'lish va undan keyingi to'xtash"
       ],
       "answer": 0,
       "why": "Lions komissiyasi hisobotiga ko'ra konversiya qilinayotgan qiymat 16-bitli signed son chegarasidan (32 767) katta bo'lgan va himoya qo'yilmagan edi. 0.1 soniyadagi yig'ilgan xato Patriot hodisasiga tegishli."

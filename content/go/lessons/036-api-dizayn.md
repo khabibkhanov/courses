@@ -20,34 +20,34 @@ sources:
 quiz:
   - q: "Kutubxona v1 da `type Point struct{ Lat, Lon float64 }` e'lon qildi. Mijoz kodi `lib.Point{55.75, 37.61}` yozgan. Kutubxona v1.1 da `Alt float64` maydonini qo'shsa nima bo'ladi?"
     options:
-      - "Hech narsa, maydon qo'shish doim mos"
-      - "Mijoz kodi kompilyatsiya bo'lmaydi: `too few values in struct literal`. `lib.Point{Lat: 1, Lon: 2}` esa kompilyatsiya bo'lishda davom etadi"
-      - "Mijoz kodi ishlaydi, Alt tasodifiy qiymat oladi"
-      - "Faqat go vet ogohlantiradi, kompilyator jim"
+      - "Hech narsa bo'lmaydi: struct'ga maydon qo'shish doim orqaga mos o'zgarish"
+      - "Kompilyatsiya to'xtaydi: unkeyed literal'da `too few values in struct literal`"
+      - "Mijoz kodi ishlayveradi, yozilmagan Alt maydoni esa tasodifiy qiymat oladi"
+      - "Kompilyator jim o'tkazadi, faqat go vet unkeyed literal haqida ogohlantirib qo'yadi"
     answer: 1
     explain: "go1compat: unkeyed literal'lar eksport struct'ga maydon qo'shilganda kompilyatsiyadan chiqadi, keyed literal'lar davom etadi. Darsdagi tajribada aynan shu xato chiqdi. Shuning uchun boshqa paket tiplarida keyed notatsiya tavsiya etiladi (go vet ham unkeyed uchun ogohlantiradi)."
   - q: "`func NewServer(addr string, opts ...Option)` ga yangi `WithMaxConns(n)` option qo'shildi. Eski chaqiruvlar `NewServer(\"a\", WithTimeout(d))` nima bo'ladi?"
     options:
-      - "Kompilyatsiya xatosi: imzo o'zgardi"
-      - "Runtime'da panic"
-      - "Ishlashda davom etadi: variadic parametr ro'yxati va qaytish turi o'zgarmadi, yangi option faqat yangi chaqiruvlarda ishlatiladi"
-      - "Ishlaydi, lekin yangi option har doim majburiy bo'ladi"
+      - "Kompilyatsiya xatosi beradi, chunki yangi option funksiya imzosini o'zgartirgan"
+      - "Kompilyatsiya bo'ladi, lekin berilmagan option sababli runtime'da panic chiqadi"
+      - "Hech o'zgarishsiz ishlayveradi: imzo o'sha, yangi option'ni berish esa ixtiyoriy"
+      - "Ishlaydi, lekin keyingi chaqiruvlarda yangi option'ni berish majburiy bo'ladi"
     answer: 2
     explain: "Functional options'ning asosiy foydasi: yangi sozlama qo'shish imzoni o'zgartirmaydi. Positional parametr qo'shish (masalan `NewServer(addr, timeout, retries, maxConns)`) esa barcha chaqiruvchilarni sindiradi."
   - q: "Paket `type Store interface { Get(id string) (Point, bool) }` ni eksport qilgan va mijozlar o'z tiplarini yozgan. Paketga `Delete(id string)` metodi qo'shilsa?"
     options:
-      - "Mijoz tiplari avtomatik Delete oladi"
-      - "Faqat yangi mijozlar ta'sirlanadi"
-      - "Hech qanday ta'sir yo'q, interfeys faqat tavsif"
-      - "Mijozning o'z tipi `Store` sifatida ishlatilgan har joyda kompilyatsiya xatosi: `missing method Delete`"
+      - "Mijoz tiplari Delete metodining bo'sh implementatsiyasini avtomatik oladi"
+      - "Eski mijoz tiplari ishlayveradi, talab faqat yangi yozilgan tiplarga tegadi"
+      - "Ta'sir bo'lmaydi: interfeys tavsif xolos, metod faqat chaqirilganda tekshiriladi"
+      - "Mijoz tipi `Store` sifatida ishlatilgan joyda `missing method Delete` xatosi"
     answer: 3
     explain: "Interfeysga metod qo'shish uni amalga oshiruvchi tashqi tiplarni sindiradi. Shuning uchun paket implementatsiya sifatida konkret tip qaytaradi (yangi metod qo'shish xavfsiz), interfeysni esa iste'molchi o'zi kerakli metodlar bilan e'lon qiladi (Code Review Comments: Interfaces)."
   - q: "`var c Collector; c.Inc(\"x\")` ishlashi uchun `Collector` ichidagi `map` qanday bo'lishi kerak (zero value foydali)?"
     options:
-      - "`Inc` ichida `if c.counts == nil { c.counts = make(...) }`, mutex bilan himoyalangan"
-      - "map e'lon qilinganda avtomatik yaratiladi"
-      - "Konstruktor `NewCollector` majburiy, aks holda panic bo'lishi normal"
-      - "map o'rniga global o'zgaruvchi ishlatish"
+      - "`Inc` ichida mutex ostida: `if c.counts == nil { c.counts = make(...) }`"
+      - "Hech narsa shart emas: map maydoni struct e'lon qilinganda avtomatik yaratiladi"
+      - "Map'ni `NewCollector` yaratsin: zero value'da panic bo'lishi bunda maqbul"
+      - "Struct maydoni o'rniga paket darajasidagi tayyor global map ishlatilsin"
     answer: 0
     explain: "nil map'ga yozish panic beradi (`assignment to entry in nil map`), o'qish esa ishlaydi. Zero value foydali bo'lishi uchun birinchi yozishda map ni lazy yaratamiz. `sync.Mutex` ham shu g'oya: zero value ochiq holatdagi mutex."
   - q: "Quyidagilardan qaysi biri eksport qilingan API'ni buzmaydi (v1 -> v1.1)?"
@@ -60,10 +60,10 @@ quiz:
     explain: "Yangi nom qo'shish mavjud kodni sindirmaydi (istisno: dot import va embedding bilan nom to'qnashuvi, go1compat bu holatlarga kafolat bermaydi). Mavjud nomning imzosi, nomi yoki xulqini o'zgartirish buzuvchi o'zgarish va v2 (38-dars) talab qiladi."
   - q: "`type Server struct { ctx context.Context; ... }` va `func (s *Server) Handle(req Request)` dizayni haqida Code Review Comments nima deydi?"
     options:
-      - "To'g'ri: ctx struct'da saqlansa qulay"
-      - "Context struct maydoni bo'lmasin; kerak bo'lgan har metod `ctx context.Context` ni birinchi parametr sifatida olsin (standart kutubxona interfeysiga mos kelishi shart bo'lgan metodlar bundan mustasno)"
-      - "Context faqat global o'zgaruvchida bo'lsin"
-      - "Context faqat goroutine'lar uchun kerak"
+      - "To'g'ri: ctx struct'da bir marta saqlansa, metod imzolari sodda bo'ladi"
+      - "Context'ni struct'da saqlamang, metodga birinchi parametr qilib bering"
+      - "Context paket darajasidagi global o'zgaruvchida saqlanib, ulashilishi kerak"
+      - "Context faqat goroutine ochadigan metodlarga, struct orqali berilishi kerak"
     answer: 1
     explain: "Code Review Comments (Contexts): struct tipiga Context a'zosi qo'shmang, har metodga ctx parametr qo'shing. Struct'dagi ctx so'rov umri bilan server umrini aralashtiradi (43-dars)."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Jamoa `RENAME COLUMN full_name TO name` migratsiyasini bajarib, keyin 4 pod'li Deployment'ni rolling update bilan yangi kodga o'tkazdi. Rollout davomida nima bo'ladi?"
     options:
-      - "Hech narsa: PostgreSQL eski ustun nomini avtomatik taniydi"
-      - "Faqat migratsiyaning o'zi vaqtida xato bo'ladi, keyin hammasi ishlaydi"
-      - "Hali almashmagan eski pod'lar `full_name` ni so'raydi va `column does not exist` xatosini oladi: migratsiyadan to'liq rollout tugaguncha so'rovlarning bir qismi muvaffaqiyatsiz"
-      - "Rolling update migratsiyani avtomatik orqaga qaytaradi"
+      - "Hech narsa: PostgreSQL rename'dan keyin eski nomni ham alias sifatida qabul qiladi"
+      - "Xato faqat migratsiya qulfi paytida bo'ladi, keyin eski pod'lar ham ishlayveradi"
+      - "Eski pod'lar `full_name` ni so'rab, rollout tugaguncha `column does not exist` oladi"
+      - "Readiness probe xatoni sezib, migratsiyani avtomatik ravishda orqaga qaytaradi"
     answer: 2
     explain: "Real PostgreSQL'da `SELECT full_name` rename'dan keyin `ERROR: column \"full_name\" does not exist` berdi. Rolling update davomida eski va yangi pod'lar birga ishlaydi, shuning uchun sxema ikkala kod bilan mos bo'lishi kerak. Modelda bu qadamlar bo'yicha xato jadvalida ko'rindi: 100 so'rov/s dan 50 gacha tushdi, keyin 0."
   - q: "Parallel change naqshida `expand` va `contract` bosqichlari nimani anglatadi?"
     options:
-      - "Expand: yangi tuzilmani eskisining yoniga qo'shish (eski kod ishlashda davom etadi); contract: eski tuzilmani faqat undan foydalanuvchi qolmagandan keyin olib tashlash"
-      - "Expand: bazani kattalashtirish; contract: bazani siqish"
-      - "Expand: kodni yozish; contract: kodni tarqatish"
-      - "Ikkalasi ham bir migratsiyada bajariladi, faqat nomi boshqa"
+      - "Expand: yangisini eskisi yoniga qo'shish; contract: eskisini keyin olib tashlash"
+      - "Expand: baza diskini va ustun hajmini kattalashtirish; contract: keyin ularni siqish"
+      - "Expand: yangi kodni barcha pod'larga tarqatish; contract: eski pod'larni to'xtatish"
+      - "Expand: eski ustunni yangi nomga rename qilish; contract: eski nom uchun view ochish"
     answer: 0
     explain: "Expand additive o'zgarish: yangi ustun, jadval yoki indeks, eski kod buzilmaydi. Contract esa buzuvchi qadam bo'lgani uchun faqat hamma iste'molchi (shu jumladan rollback nomzodi versiya) yangi tuzilmaga o'tgach bajariladi. Shu ajratish bir deploy'dagi buzuvchi o'zgarishni bir necha xavfsiz qadamga bo'ladi."
   - q: "Uzoq davom etayotgan tranzaksiya `users` jadvalini o'qiyapti. Siz `ALTER TABLE users ADD COLUMN ...` ishga tushirdingiz. Shu paytda oddiy `SELECT` so'rovlari nima bo'ladi?"
     options:
-      - "Oddiy SELECT'lar ta'sirlanmaydi, chunki ular faqat o'qiydi"
-      - "SELECT'lar xato bilan tugaydi"
-      - "ALTER darhol tranzaksiyani o'ldiradi"
-      - "ALTER eksklyuziv qulfni kutadi, undan keyin kelgan SELECT'lar ham ALTER ortida navbatda turadi: jadval ALTER tugaguncha amalda to'xtaydi"
+      - "O'qish davom etadi: `ADD COLUMN` yozishni to'sadi, SELECT'larga xalaqit bermaydi"
+      - "SELECT'lar darhol `could not obtain lock` xatosi bilan tugaydi, ALTER esa davom etadi"
+      - "ALTER eski tranzaksiyani bekor qiladi va SELECT'lar kutmasdan javob olaveradi"
+      - "ALTER qulf kutadi, keyingi SELECT'lar ham uning ortida navbatda turadi"
     answer: 3
     explain: "Real tajribada uzoq tranzaksiya ketayotganda oddiy SELECT 4,2 soniya kutdi, `lock_timeout = 1s` bilan esa ALTER 1,1 soniyada bekor bo'ldi va SELECT 0,1 soniyada javob berdi. Shuning uchun migratsiya qisqa `lock_timeout` bilan va qayta urinish bilan ishga tushiriladi."
   - q: "Ustunni to'ldirish (backfill) uchun nega bitta `UPDATE users SET name = full_name` o'rniga id oralig'i bo'yicha bo'laklab ishlatiladi?"
     options:
-      - "PostgreSQL bitta UPDATE'da bir martadan ko'p qator o'zgartirishga ruxsat bermaydi"
-      - "Katta bitta UPDATE uzoq tranzaksiya: ko'p qator qulfi, WAL hajmi va replika kechikishi; bo'laklar qisqa tranzaksiya, to'xtatib davom ettirish va tezlikni cheklash imkonini beradi"
-      - "Bo'laklab yozilsa ma'lumot ikki marta saqlanadi"
-      - "Faqat bitta UPDATE'ni trigger ushlaydi"
+      - "PostgreSQL bitta UPDATE'da o'zgaradigan qator soniga qat'iy limit qo'yadi"
+      - "Katta UPDATE uzoq tranzaksiya: ko'p qator qulfi, WAL va replika kechikishi"
+      - "Bo'laklab yozilganda o'lik qator umuman paydo bo'lmaydi va VACUUM kerakmas"
+      - "Bitta UPDATE'da dual-write trigger'i ishlamaydi, u bo'laklarda ishga tushadi"
     answer: 1
     explain: "Backfill sxema migratsiyasidan alohida ishlaydi va qayta ishga tushirilganda xavfsiz (idempotent) bo'lishi kerak: `WHERE name IS NULL AND id BETWEEN ...` shartlari buni ta'minlaydi. Real tajribada ikki bo'lakdan keyin `name IS NULL` qatorlari soni 50000 dan 0 ga tushdi."
   - q: "Contract bosqichi (`DROP COLUMN full_name`) qachon xavfsiz?"
     options:
-      - "V2 deploy'idan keyin darhol, chunki yangi kod ishlayapti"
-      - "Migratsiya job'i ishga tushgan zahoti"
-      - "Eski ustundan foydalanadigan hech bir ishlayotgan pod, job va rollback nomzodi versiya qolmagach; odatda alohida, keyingi release'da"
-      - "Hech qachon: ustunlar o'chirilmaydi"
+      - "V2 deploy boshlangan zahoti, chunki yangi kod eski ustunni o'qimaydi"
+      - "Backfill job'i tugagan zahoti, chunki ma'lumot yangi ustunga ko'chgan"
+      - "Eski ustunni ishlatadigan pod, job va rollback nomzodi qolmaganda"
+      - "Hech qachon: production'da ustun o'chirish o'rniga u abadiy saqlanadi"
     answer: 2
     explain: "Contract qaytarib bo'lmaydigan qadam: ma'lumot yo'qoladi va eski kod ishlamaydi. Shuning uchun u rollback oynasi o'tgandan keyin, oldin zaxira nusxa bilan (113-dars) bajariladi. Real tajribada contract'dan keyin `SELECT full_name` xato berdi va `SELECT name` ishladi."
   - q: "Expand bosqichida eski ustun saqlangan va v2 (ikkala ustunga yozadi) deploy qilindi, keyin v2 buzildi va v1'ga qaytdingiz. Bu qanday ishlaydi?"
     options:
-      - "Ishlamaydi: sxemani orqaga qaytarish kerak"
-      - "Faqat bazani zaxiradan tiklasangiz ishlaydi"
-      - "Faqat Recreate strategiyasida ishlaydi"
-      - "Ishlaydi: eski ustun hamon mavjud va v2 uni ham yozgani uchun ma'lumotlar to'liq, v1 o'z ustuni bilan ishlashda davom etadi"
+      - "Ishlamaydi: v1 ga qaytishdan oldin expand migratsiyasini bekor qilish shart"
+      - "Ishlaydi, lekin avval bazani zaxiradan tiklab, v2 yozuvlarini qayta kiritish kerak"
+      - "Recreate'da ishlaydi, rolling'da esa v1 yangi ustunli sxemada xato beradi"
+      - "Ishlaydi: eski ustun joyida va v2 uni ham yozgani uchun ma'lumot to'liq turadi"
     answer: 3
     explain: "Parallel change'ning asosiy foydasi: har bir qadam o'zidan oldingi kod versiyasi bilan mos. Dual-write (ilova yoki trigger bilan) ma'lumotni eski ustunda ham saqlaydi, shuning uchun rollback sxemani yoki ma'lumotni tiklashni talab qilmaydi. Real tajribada trigger v1 yozuviga `name` ni, v2 yozuviga `full_name` ni to'ldirdi."
 task:

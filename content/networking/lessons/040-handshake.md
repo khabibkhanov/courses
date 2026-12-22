@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Darsdagi ushlashda mijozning SYN'i `seq 3625256214`, serverning SYN-ACK'i `seq 1864938550`. SYN-ACK'dagi `ack` maydoni nimaga teng va nega?"
     options:
-      - "1864938551: server o'z ISN'iga 1 qo'shadi"
-      - "3625256214: server mijoz raqamini o'zgartirmay qaytaradi"
-      - "3625256215: SYN bitta sequence raqamini egallaydi, `ack` esa kutilayotgan keyingi raqam"
-      - "1: handshake'da raqamlar nisbiy bo'ladi"
+      - "1864938551: server o'z ISN'iga 1 qo'shadi, chunki SYN-ACK ham raqam sarflaydi"
+      - "3625256214: server mijozning raqamini o'zgartirmay qaytarib tasdiqlaydi"
+      - "3625256215: SYN bitta raqam egallaydi, `ack` esa keyingi kutilgan raqam"
+      - "1: handshake paytida paket ichiga nisbiy raqamlar yoziladi, ISN emas"
     answer: 2
-    explain: "SYN va FIN flag'lari ma'lumot bo'lmasa ham bittadan sequence raqami sarflaydi, shuning uchun server keyingi kutilayotgan bayt sifatida mijoz ISN + 1 ni tasdiqlaydi. Birinchi variant uchinchi ACK'dagi `ack` qiymati. `ack 1` tcpdump'ning nisbiy raqamlash ko'rinishi, paketning o'zida absolyut qiymat turadi."
+    explain: "SYN va FIN flag'lari ma'lumot bo'lmasa ham bittadan sequence raqami sarflaydi, shuning uchun server keyingi kutilayotgan bayt sifatida mijoz ISN + 1 ni tasdiqlaydi. 1864938551 esa uchinchi ACK'dagi `ack` qiymati, ya'ni server ISN + 1. `ack 1` tcpdump'ning nisbiy raqamlash ko'rinishi, paketning o'zida absolyut qiymat turadi."
   - q: "API'ga so'rovlarning ko'pi 3 ms da bajariladi, lekin ba'zilari aynan 1.0 s dan keyin tugaydi, boshqalari 3.0 s dan keyin. Server CPU'si bo'sh. Eng ehtimolli sabab?"
     options:
-      - "Yo'ldagi SYN yoki SYN-ACK yo'qolgan va TCP boshlang'ich RTO (1 s) dan keyin, keyin 2 s qo'shib qayta yuborgan"
-      - "Server ma'lumotlar bazasiga sekin ulanmoqda"
-      - "DNS keshi 1 soniyada tugaydi"
-      - "TCP har uchinchi ulanishda ataylab 1 soniya kutadi"
+      - "SYN yoki SYN-ACK yo'qolib, TCP uni RTO bilan qayta yuborgan"
+      - "Ma'lumotlar bazasiga ulanish pool'i sekin javob berayotgan"
+      - "DNS keshi har 1 soniyada eskirib, so'rov qayta yuborilayotgan"
+      - "TCP har nechanchidir ulanishni ataylab 1 soniya ushlab turadi"
     answer: 0
     explain: "Birinchi SYN yo'qolsa, mijoz 1 s kutadi, ikkinchisi ham yo'qolsa keyingi qayta yuborish 1+2 = 3 s da bo'ladi. Shu sabab kechikish gistogrammasida 1 s, 3 s, 7 s chuqurliklari ko'rinadi. Ma'lumotlar bazasi va DNS bu butun sonli soniyalarni bermaydi, TCP esa hech qachon ataylab kutmaydi."
   - q: "Nega ISN har ulanishda 0 dan boshlanmaydi?"
     options:
-      - "Sequence maydoni 0 qiymatni saqlay olmaydi"
-      - "0 dan boshlash tezroq bo'lardi, lekin standart buni taqiqlagan"
-      - "Router'lar 0 raqamli paketlarni tashlaydi"
-      - "Bir 4-tuple'ning oldingi ulanishidan qolgan kechikkan segmentlar yangisiga aralashmasligi va begona host raqamni topib, ulanishga paket qo'sha olmasligi uchun"
+      - "Sequence maydoni 0 qiymatini saqlay olmaydi, u bo'sh maydon deb hisoblanadi"
+      - "0 dan boshlash xavfsizroq bo'lardi, lekin eski router'lar uchun u taqiqlangan"
+      - "Router'lar 0 sequence raqamli segmentlarni buzuq deb hisoblab, tashlab yuboradi"
+      - "Eski segmentlar aralashmasligi va raqam taxmin qilinmasligi uchun"
     answer: 3
-    explain: "ISN soat va maxfiy kalitli hash'dan olinadi (RFC 9293 3.4.1, RFC 6528). Shunda eski ulanishning ushlanib qolgan segmenti yangi ulanish oynasiga tushmaydi, tashqaridan kuzatuvchi esa raqamni oldindan taxmin qila olmaydi (blind spoofing). 0 qiymati maydonda mumkin, 1-2 variantlari esa asossiz."
+    explain: "ISN soat va maxfiy kalitli hash'dan olinadi (RFC 9293 3.4.1, RFC 6528). Shunda eski ulanishning ushlanib qolgan segmenti yangi ulanish oynasiga tushmaydi, tashqaridan kuzatuvchi esa raqamni oldindan taxmin qila olmaydi (blind spoofing). 0 qiymati maydonda mumkin, router'lar esa TCP sequence raqamiga qarab paket tashlamaydi."
   - q: "Server `net.ipv4.tcp_syncookies=2` da. Mijoz timestamps o'chirilgan. Ushlashda SYN-ACK'da faqat `mss 1460` bor, `wscale` va `sackOK` yo'q. Bu ulanish uchun nima o'zgaradi?"
     options:
-      - "Hech narsa: options baribir kelishiladi"
-      - "Cookie ichiga faqat MSS sig'adi: window scaling yo'q, qabul oynasi 64 KB bilan cheklanadi, SACK ham o'chadi"
-      - "Ulanish rad etiladi"
-      - "Faqat handshake sekinlashadi, ma'lumot uzatish o'zgarmaydi"
+      - "Hech narsa: options cookie ichida saqlanib, baribir to'liq kelishiladi"
+      - "Cookie'ga faqat MSS sig'adi: window scaling va SACK ikkalasi ham o'chadi"
+      - "Ulanish rad etiladi: cookie rejimi timestamps'siz mijozni qabul qilmaydi"
+      - "Faqat handshake sekinlashadi, ma'lumot uzatish tezligi o'zgarmaydi"
     answer: 1
     explain: "Cookie rejimida server SYN options'ni saqlamaydi: faqat bir necha bitga MSS kodlanadi, timestamps bo'lsa qolgan options uning maydonida yashirinadi. Timestamps bo'lmasa wscale va sackOK yo'qoladi. Window scaling bo'lmasa oyna 65535 bayt bilan cheklanadi va yuqori RTT'da throughput keskin tushadi."
   - q: "Mijoz bir serverga ulanadi. Birinchi holatda `connect` 2 ms da `ECONNREFUSED` bilan, ikkinchi holatda 2 daqiqadan keyin `ETIMEDOUT` bilan tugadi. Ikkala holat haqida to'g'ri xulosa?"
     options:
-      - "Ikkalasi ham serverning o'chiq ekanini bildiradi"
-      - "Birinchisi tarmoq yo'qolishi, ikkinchisi server band ekanini bildiradi"
-      - "Birinchisida host yetib borildi va port'da tinglovchi yo'q (RST qaytdi); ikkinchisida SYN'ga hech narsa qaytmadi: firewall tashlayapti yoki yo'l yo'q"
-      - "Ikkalasi ham DNS xatosi"
+      - "Ikkalasi ham server o'chiqligini bildiradi, farq faqat timeout sozlamasida"
+      - "Birinchisi tarmoq yo'qolishi, ikkinchisi esa server juda bandligini bildiradi"
+      - "Birinchisida RST qaytgan, ikkinchisida SYN'ga hech narsa qaytmagan"
+      - "Ikkalasi ham DNS xatosi: nom noto'g'ri yoki eskirgan IP'ga o'girilgan"
     answer: 2
     explain: "Yopiq portga kelgan SYN'ga yadro RST yuboradi, mijoz darhol `ECONNREFUSED` oladi. Firewall `DROP` qilsa yoki yo'l uzilgan bo'lsa javob umuman kelmaydi va mijoz SYN'ni qayta yuborib, oxiri `ETIMEDOUT` oladi. Shuning uchun xato nomi qayerdan qidirishni ko'rsatadi."
   - q: "Mikroservis har chaqiruvda yangi TCP ulanish ochib, 1 ta kichik so'rov yuboradi va yopadi. Servislar orasida RTT 40 ms. Handshake'ning faqat o'zi har chaqiruvga qancha qo'shadi va nima qilish kerak?"
     options:
-      - "40 ms atrofida (1 RTT: SYN va SYN-ACK; uchinchi ACK bilan birga mijoz so'rovni yuboradi); ulanishlarni keep-alive bilan qayta ishlatish kerak"
-      - "20 ms: faqat bir tomonga yuriladi, chunki ulanishni server o'rnatadi"
-      - "120 ms: uchta paket uchta RTT oladi, ulanish pulini qo'yish yordam bermaydi"
-      - "0 ms: handshake lokal yadroda tugaydi"
+      - "Taxminan 40 ms (1 RTT); ulanishlarni keep-alive bilan qayta ishlatish kerak"
+      - "Taxminan 20 ms (yarim RTT); ulanishni server o'zi ochadigan qilish kerak"
+      - "Taxminan 120 ms (3 RTT); pool yordam bermaydi, RTT'ni kamaytirish kerak"
+      - "Deyarli 0 ms; handshake lokal yadroda tugaydi, hech narsa qilmasa bo'ladi"
     answer: 0
     explain: "Mijoz SYN yuboradi, SYN-ACK 1 RTT dan keyin keladi va mijoz ACK bilan birga ma'lumotni yuboradi, ya'ni ilova ma'lumot yuborishdan oldin 1 RTT kutadi (TLS bo'lsa yana ko'proq). Uchinchi paket kutish qo'shmaydi. Ulanishni qayta ishlatish bu xarajatni butunlay olib tashlaydi (60, 75-darslar)."
 task:

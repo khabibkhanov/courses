@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Martin `Map` misolida qanday muammoni ko'rsatadi?"
     options:
-      - "Map sekin ishlaydi"
-      - "Map'ni ishlatmaslik kerak"
-      - "Map'da generiklar yo'q"
-      - "Map'ni tizim bo'ylab erkin uzatish uning keng interfeysini (masalan, `clear()`) va implementatsiyasini hamma joyga ochadi; uni o'z klassingiz ichiga o'rasangiz, faqat kerakli operatsiyalar ochiladi va Map o'zgarsa bitta joy o'zgaradi"
+      - "`Map` katta hajmda sekin ishlaydi, shuning uchun uni oddiy obyektga almashtirish kerak"
+      - "`Map` chegara turi sifatida xavfli, shuning uchun uni loyihada umuman ishlatmaslik kerak"
+      - "`Map` generiklarni umuman qo'llab-quvvatlamaydi, shu sababli TypeScript'da undan voz kechiladi"
+      - "`Map`ni erkin uzatish keng interfeysni (`clear()`) hamma joyga ochadi: uni klassga o'rash kerak"
     answer: 3
     explain: "Martin `Sensors` klassi ichiga `Map`ni yashirish misolini beradi. Gap har bir `Map`ni o'rash emas, balki chegara interfeyslarini tizim bo'ylab uzatmaslik va ularni ishlatadigan klass ichida saqlash haqida."
   - q: "Learning test nima?"
     options:
-      - "Yangi dasturchilar uchun o'quv testi"
-      - "Production kodni test qilish"
-      - "Tashqi kutubxonani o'z kodingizda ishlatishdan oldin uning xatti-harakatini tushunish uchun yozilgan testlar; ular keyinchalik kutubxona yangilanganda xatti-harakat o'zgarganini aniqlaydi"
-      - "Faqat UI testlari"
+      - "Yangi dasturchilar kod bazasini o'rganishi uchun beriladigan mashq testlari"
+      - "Production'dagi haqiqiy so'rovlardan o'rganib, o'zi yaratiladigan regressiya testi"
+      - "Tashqi kutubxona xulqini ishlatishdan oldin o'rganish uchun yozilgan testlar"
+      - "Foydalanuvchi interfeysni qanday o'rganishini kuzatadigan UI qulaylik testlari"
     answer: 2
     explain: "Martin log4j misolida learning test'lar kutubxonani o'rganishning arzon usuli ekanini ko'rsatadi: baribir o'rganish kerak, testlar esa bu bilimni saqlaydi. Yangi versiya chiqqanda ular xatti-harakat o'zgargan-o'zgarmaganini avtomatik tekshiradi."
   - q: "Martinning transmitter misolida jamoa API hali tayyor bo'lmagan quyi tizim bilan qanday ishlagan?"
     options:
-      - "API tayyor bo'lguncha kutgan"
-      - "O'zlari xohlagan interfeysni aniqlab, uning ustida ishlashgan; API tayyor bo'lgach, ular orasiga adapter yozishgan"
-      - "API'ni o'zlari yozgan"
-      - "Kodni mock'larsiz yozgan"
+      - "Quyi tizim API'si tayyor bo'lguncha o'z qismidagi ishni to'xtatib kutgan"
+      - "O'ziga kerakli interfeysni belgilab ishlagan, keyin adapter bilan ulagan"
+      - "Boshqa jamoani kutmasdan quyi tizimning API'sini o'zlari yozib bergan"
+      - "API taxmin qilinib, kod unga bevosita va test double'siz yozib borilgan"
     answer: 1
     explain: "Jamoa o'z tomonidan qulay interfeysni (Transmitter) aniqlagan va unga qarab kod yozgan. Haqiqiy API paydo bo'lganda Adapter pattern bilan ulangan. Bu o'z interfeysi ustida test qilish imkonini ham bergan."
   - q: "Cockburn bo'yicha \"driven\" (secondary) adapterga misol qaysi?"
     options:
-      - "HTTP controller"
-      - "CLI buyrug'i"
-      - "Ilovani boshqaradigan test skripti"
-      - "Ilova chaqiradigan to'lov provayderi yoki DB adapteri"
+      - "Kiruvchi HTTP so'rovni qabul qilib, use case'ni chaqiradigan NestJS controller"
+      - "Foydalanuvchi terminaldan ishga tushirib, use case'ni chaqiradigan CLI"
+      - "Ilovani tashqaridan boshqarib, uning xatti-harakatini tekshiradigan test"
+      - "Ilova o'zi chaqiradigan to'lov provayderi yoki DB adapteri"
     answer: 3
     explain: "Primary (driving) aktorlar ilova bilan suhbatni boshlaydi: foydalanuvchi, test skripti, controller. Secondary (driven) aktorlarni esa ilovaning o'zi chaqiradi: DB, to'lov provayderi, SMS shlyuz."
   - q: "To'lov provayderi SDK'sini o'rashda port interfeysini kim belgilashi kerak?"
     options:
-      - "Ilova (domen) ehtiyoji: port ilova tilida gapiradi, adapter esa SDK tilini unga tarjima qiladi"
-      - "SDK: port SDK'ning barcha metodlarini takrorlashi kerak"
-      - "DB sxemasi"
-      - "Frontend jamoasi"
+      - "Ilova ehtiyoji: port domen tilida, adapter esa SDK'ga tarjima qiladi"
+      - "SDK: port uning barcha metodlari va tiplarini aynan takrorlashi kerak"
+      - "DB sxemasi: port jadval ustunlariga mos metod va tiplarni berishi kerak"
+      - "Frontend jamoasi: port UI ekranlari so'raydigan shaklni takrorlashi kerak"
     answer: 0
     explain: "Agar port SDK'ning nusxasi bo'lsa, o'rash hech narsa bermaydi: provayder almashganda port ham o'zgaradi. Port ilovaga kerak bo'lgan minimal, domen tilidagi operatsiyalarni beradi (Martinning transmitter misolidagi kabi)."
   - q: "Qaysi holatda tashqi kutubxonani o'rash ortiqcha bo'lishi mumkin?"
     options:
-      - "To'lov provayderi SDK'si uchun"
-      - "Til darajasidagi barqaror, kam o'zgaradigan va keng tarqalgan kutubxona (masalan, `date-fns` funksiyasi yoki zod) uchun yupqa o'tkazgich yozish"
-      - "SMS provayderi uchun"
-      - "Ko'p joyda ishlatiladigan GPS treker protokoli uchun"
+      - "To'lov provayderi SDK'sini o'rash: u tarmoqqa chiqadi va almashishi mumkin"
+      - "Barqaror, keng tarqalgan kutubxona (masalan, `date-fns`) uchun yupqa o'ram"
+      - "SMS provayderi SDK'sini o'rash: testda haqiqiy xabar yuborib bo'lmaydi"
+      - "Ko'p joyda ishlatiladigan GPS treker protokoli kutubxonasini o'rash"
     answer: 1
     explain: "Har bir import'ni o'rash sayoz modullar va ortiqcha qatlam beradi. O'rash eng ko'p foyda beradigan joy - tez o'zgaradigan, almashtirilishi mumkin bo'lgan, tarmoqqa chiqadigan yoki test qilish qiyin bo'lgan tashqi tizimlar."
 task:

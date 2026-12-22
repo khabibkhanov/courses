@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "EXPLAIN'da Nested Loop ostida ikkita child bor: tepadagisi Index Scan (3 qator), pastdagisi Bitmap Heap Scan (loops=3). Bu nimani bildiradi?"
     options:
-      - "Planner ikkala jadvalni parallel skan qiladi"
-      - "Ichki jadvalning skani 3 marta, tashqi jadvalning har qatori uchun bir marta bajarildi"
-      - "Tashqi skan 3 marta takrorlandi"
-      - "Hash jadval 3 batchga bo'lingan"
+      - "Planner ikkala jadvalni parallel skan qiladi, 3 ta worker ishlaydi"
+      - "Ichki skan tashqi jadvalning har qatori uchun, jami 3 marta bajarildi"
+      - "Tashqi skan ichki jadvalning har bir topilgan qatori uchun 3 marta yurdi"
+      - "Hash jadval 3 ta batch'ga bo'lingan va har biri alohida skan qilingan"
     answer: 1
     explain: "Nested Loop'da birinchi child tashqi (outer), ikkinchisi ichki (inner). Ichki skan tashqi jadvalning har qatori uchun bajariladi, EXPLAIN ANALYZE buni ichki tugundagi loops bilan ko'rsatadi. 3 qator tashqi tomondan chiqqani uchun ichki skan 3 marta ishlagan va har safar shu qator qiymati (c.id) bilan indeksga qaragan."
   - q: "Hash join'da Hash tuguni qaysi tomondan quriladi va nima uchun?"
     options:
-      - "Ichki (inner) tomondan: planner odatda kichikrog'ini hash jadvalga yig'adi, keyin katta tomonni skan qilib har qatorni jadvalga solishtiradi"
-      - "Har doim jadvalning birinchi tomonidan"
-      - "Hash tugunisiz ham ishlaydi"
-      - "Katta jadvaldan, chunki kichigi tez"
+      - "Ichki tomondan: planner odatda kichik kirishni hashga yig'adi"
+      - "FROM'da birinchi yozilgan jadvaldan: tartibni so'rov matni belgilaydi"
+      - "Ikkala tomondan: har biriga alohida hash jadval qurilib, solishtiriladi"
+      - "Katta jadvaldan: kichik jadval qatorlari unda tezroq qidirib topiladi"
     answer: 0
     explain: "Hash join avval inner tomon qatorlarini join kaliti bo'yicha xotiradagi hash jadvalga yozadi, keyin outer tomonni skan qilib har qator uchun jadvaldan mos qatorni qidiradi. Hash jadval xotirada joylashishi kerak, shuning uchun kichik tomon afzal. Laboratoriyada Hash tuguni 1000 qatorli customers ustida qurildi."
   - q: "work_mem 64kB qilinganda hash join Batches: 1 o'rniga Batches: 8 ko'rsatdi va Memory Usage 675kB dan 84kB ga tushdi. Bu nimani bildiradi?"
     options:
-      - "Hash join to'xtadi va merge join'ga o'tdi"
-      - "Statistika xato"
-      - "Hash jadval xotiraga sig'madi, shuning uchun ma'lumot bo'laklarga (batch) bo'lindi va vaqtinchalik fayllarga yozildi: natija to'g'ri, lekin sekinroq"
-      - "ANALYZE ishga tushdi"
+      - "Hash join xotira yetmagach to'xtatilib, merge join bilan almashtirilgan"
+      - "Statistika xato bo'lib, planner qatorlarni 8 marta kam baholaganini"
+      - "Hash jadval sig'madi: batch'larga bo'linib, vaqtinchalik faylga yozildi"
+      - "work_mem o'zgargach, ANALYZE ishga tushib, jadval 8 qismga bo'linganini"
     answer: 2
     explain: "Hash jadval work_mem * hash_mem_multiplier chegarasiga sig'masa, join qatorlarni kalit xeshi bo'yicha batch'larga bo'ladi va ularni diskdagi vaqtinchalik fayllarga yozadi, keyin birma-bir qayta ishlaydi. Natija o'zgarmaydi, lekin ko'proq I/O: laboratoriyada ham narx ham ijro vaqti oshdi."
   - q: "WHERE o.total < c.id (tengsizlik, tenglik yo'q) bilan join qilinganda qaysi algoritm ishlatilishi mumkin?"
     options:
-      - "Faqat hash join"
-      - "Faqat merge join"
-      - "Hash va merge ikkalasi"
-      - "Faqat nested loop: hash va merge join'ga tenglik (hashable yoki mergejoinable operator) sharti kerak"
+      - "Hash join: hash jadval kalitlar bo'yicha oraliqni ham qidira oladi"
+      - "Merge join: tartiblangan oqimlarda `<` sharti ham xuddi shunday ishlaydi"
+      - "Hash va merge ikkalasi: planner narxga qarab ulardan birini tanlaydi"
+      - "Nested loop: hash va merge join'ga tenglik sharti kerak bo'ladi"
     answer: 3
     explain: "Hash join kalit bo'yicha jadvalda qidiradi, merge join esa tartiblangan oqimlarni sinxron o'qiydi: ikkalasi ham tenglik shartini talab qiladi. Boshqa join shartlari uchun faqat nested loop ishlaydi. Shuning uchun tengsizlik bilan katta jadvallarni birlashtirish qimmat."
   - q: "customers (1000 qator) va orders (20000 qator, customer_id uchun indeks yo'q) join qilinadi, customers dan faqat id <= 3 olinadi. Indeks qo'shilgach reja Hash Join (448.09) dan Nested Loop (188.74) ga o'tdi. Nima uchun?"
     options:
-      - "Nested loop har doim hash join'dan arzon"
-      - "Tashqi tomon 3 qatorga qisqardi va ichki skan endi indeks orqali har qator uchun 20 ta qatorni oladi: 3 marta arzon qidiruv butun orders'ni skan qilishdan arzon"
-      - "Indeks hash jadvalni almashtiradi"
-      - "work_mem oshdi"
+      - "Nested loop istalgan hajmdagi jadvallarda hash join'dan arzon bo'ladi"
+      - "Tashqi tomon 3 qator: indeks bilan 3 ta qidiruv butun orders'dan arzon"
+      - "Yangi indeks hash jadval o'rnini bosib, hash join'ni keraksiz qiladi"
+      - "Indeks yaratilgach, work_mem'dan ko'proq qismi nested loop'ga ajratildi"
     answer: 1
     explain: "Nested loop narxi: tashqi skan + tashqi qatorlar soni * ichki skan narxi. Tashqi tomon 3 qator bo'lsa va ichkida indeks bo'lsa, bu 3 * ~60 ga yaqin. Hash join esa orders'ni to'liq skan qilishi (387) kerak. Indeks bo'lmaganda nested loop ichki Seq Scan'ni 3 marta bajarar edi."
   - q: "Merge join qachon ayniqsa foydali bo'ladi?"
     options:
-      - "Ikkala tomon allaqachon join kaliti bo'yicha tartiblangan bo'lsa (indeks orqali) yoki natija shu kalit bo'yicha ORDER BY bilan tartiblanishi kerak bo'lsa"
-      - "Har doim: u eng arzon algoritm"
-      - "Faqat kichik jadvallar uchun"
-      - "Faqat LEFT JOIN uchun"
+      - "Ikkala tomon join kaliti bo'yicha tartiblangan yoki natija shunday kerak"
+      - "Istalgan join'da: ikkala tomonni bir marta o'qigani uchun u eng arzon bo'ladi"
+      - "Ikkala jadval kichik bo'lib, hash jadval ham xotiraga bemalol sig'adigan bo'lsa"
+      - "LEFT JOIN yozilganda, chunki hash join tashqi join'larni bajara olmaydigan holda"
     answer: 0
     explain: "Merge join har ikki tomonni bir marta o'qiydi, lekin ikkalasi tartiblangan bo'lishi kerak. Tartiblangan oqimni indeks bersa qo'shimcha Sort kerak emas va natija ham join kaliti bo'yicha tartiblangan chiqadi. Aks holda Sort narxi qo'shiladi: laboratoriyada orders ustida Sort bilan merge join narxi 2158.54, hash join esa 468.22 edi."
   - q: "Reja Nested Loop tanladi, planner tashqi tomondan 10 qator kutdi, haqiqatda 100000 qator chiqdi va so'rov sekin. Birinchi gumon nima?"
     options:
-      - "work_mem juda kichik"
-      - "Hash join o'chirilgan"
-      - "Tashqi tomon qator soni bahosi xato (kam baholangan): nested loop kam qator uchun optimal edi, haqiqiy qator soni uchun esa ichki skan juda ko'p marta bajarildi"
-      - "Disk sekin"
+      - "work_mem juda kichik: nested loop ichki natijalarni diskka to'kmoqda"
+      - "enable_hashjoin o'chirilgan: planner'da boshqa yo'l qolmagan bo'lishi"
+      - "Tashqi tomon kam baholangan: ichki skan juda ko'p marta bajarilmoqda"
+      - "Disk sekin: reja to'g'ri, faqat I/O tezligi so'rovni ushlab turibdi"
     answer: 2
     explain: "Nested loop narxi tashqi qatorlar soniga proporsional, shuning uchun u kam baholangan tashqi tomon bilan xavfli. Haqiqiy qatorlar soni ko'p bo'lganda ichki skan yuz minglab marta bajariladi. Tuzatish: baho xatosini topish (51 va 54-darslar), statistikani yoki extended statistics'ni yangilash, enable_nestloop emas."
 task:

@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Policy: `script-src 'self' https://cdn.example.com 'unsafe-inline'`. Sahifada reflected XSS bor, hujumchi `<script>alert(1)</script>` kiritdi. Nima bo'ladi?"
     options:
-      - "CSP skriptni to'sadi, chunki u CDN'dan emas"
-      - "Brauzer ogohlantiradi, lekin bajaradi"
-      - "Faqat Report-Only rejimida ishlaydi"
-      - "Skript ishlaydi: 'unsafe-inline' inline skriptlarni ruxsat etadi"
+      - "CSP skriptni to'sadi, chunki inline kod ro'yxatdagi CDN manbasidan kelmagan"
+      - "Brauzer konsolda ogohlantirish beradi, lekin skriptni baribir ishga tushiradi"
+      - "`'self'` borligi uchun `'unsafe-inline'` e'tiborsiz qoladi va skript to'siladi"
+      - "Skript ishlaydi: `'unsafe-inline'` inline kodga ruxsat beradi"
     answer: 3
     explain: "'unsafe-inline' mavjud bo'lsa va nonce yoki hash yo'q bo'lsa, inline skriptlar ruxsat etiladi: bu XSS'ga qarshi CSP'ning asosiy qiymatini yo'qotadi. Nonce yoki hash bilan 'unsafe-inline' e'tiborsiz qoldiriladi (qo'llab-quvvatlovchi brauzerlarda)."
   - q: "Nonce asosidagi CSP'da nonce nega har so'rovda yangi bo'lishi shart?"
     options:
-      - "Keshlash tezroq ishlashi uchun"
-      - "Nonce taxmin qilinsa yoki qayta ishlatilsa, hujumchi uni o'z skript tegiga qo'yadi va CSP aylanib o'tiladi"
-      - "Brauzer bir nonce'ni ikki marta qabul qilmaydi"
-      - "Nonce shifrlash kaliti uchun kerak"
+      - "Takrorlangan nonce CDN keshini buzib, sahifa yuklanishini sezilarli sekinlashtiradi"
+      - "Nonce taxmin qilinsa, hujumchi uni o'z skript tegiga qo'yib, CSP'ni chetlab o'tadi"
+      - "Brauzer bir marta ko'rgan nonce'ni eslab qoladi va ikkinchi safar uni rad etadi"
+      - "Nonce skript matnini shifrlaydigan kalit bo'lib, u eskirsa, shifr buzib ochiladi"
     answer: 1
     explain: "Nonce sirli bir martalik qiymat: faqat server javobdagi ruxsat etilgan skriptlarga qo'yadi. Doimiy yoki oldindan ma'lum nonce bilan hujumchi kiritgan `<script nonce=...>` ham ishlaydi. Shuning uchun yetarli tasodifiylikdagi (CSPRNG, 49-dars) yangi qiymat har javobda."
   - q: "`'strict-dynamic'` nima qiladi?"
     options:
-      - "Host allowlist'ni kuchaytiradi"
-      - "Hamma inline skriptlarni ruxsat etadi"
-      - "Nonce yoki hash bilan ishonchli deb belgilangan skript yuklagan boshqa skriptlarga ishonadi, host/'self' ro'yxatlari esa e'tiborsiz qoladi"
-      - "Faqat eval'ni taqiqlaydi"
+      - "Host allowlist'ni qat'iylashtiradi: skript ham nonce, ham host'ga mos bo'lishi shart"
+      - "Hamma inline skriptlar va `onclick` kabi voqea atributlarini ruxsat etib yuboradi"
+      - "Ishonchli skript yuklaganlariga ham ishonadi, host ro'yxatini e'tiborsiz qoldiradi"
+      - "`eval` va `new Function` ni taqiqlaydi, skript manbalariga esa umuman ta'sir qilmaydi"
     answer: 2
-    explain: "'strict-dynamic' ishonchni nonce/hash orqali kelgan skriptdan u dinamik yuklaydigan skriptlarga o'tkazadi, shu sababli har bir CDN domenini ro'yxatlash kerak bo'lmaydi. Bu host-asosli ro'yxatlarni kerak qilmaydi va ularni e'tiborsiz qoldiradi."
+    explain: "'strict-dynamic' ishonchni nonce yoki hash bilan belgilangan skriptdan u dinamik yuklaydigan skriptlarga o'tkazadi, shu sababli har bir CDN domenini ro'yxatlash kerak bo'lmaydi. Host va 'self' kabi ro'yxatlar esa e'tiborsiz qoldiriladi."
   - q: "Nonce asosidagi CSP'ni Next.js'da yoqqach qaysi oqibat kutiladi?"
     options:
-      - "Sahifalar har so'rovda nonce bilan render qilinishi kerak: statik optimizatsiya va to'liq CDN keshlash cheklanadi"
-      - "Hech narsa o'zgarmaydi"
-      - "Sahifalar faqat klientda render qilinadi"
-      - "Next.js skriptlari ishlamay qoladi"
+      - "Sahifalar so'rovda render bo'ladi: statik optimizatsiya va kesh cheklanadi"
+      - "Hech narsa o'zgarmaydi: nonce statik HTML'ga build paytida bir marta qo'yiladi"
+      - "Sahifalar klientda render qilinadi, chunki server nonce'ni o'qiy olmaydi"
+      - "Next.js'ning o'z skriptlari nonce olmaydi va sahifa interaktiv bo'lmay qoladi"
     answer: 0
     explain: "Nonce har javobda yangi bo'lgani uchun HTML so'rovga bog'liq bo'ladi va oldindan render qilingan statik sahifa unga mos kelmaydi. Next.js qo'llanmasi dinamik render talabini eslatadi. Bu trade-off: nonce o'rniga hash/SRI kabi statikaga mos yondashuvlar bor, lekin ularning o'z cheklovlari bor."
   - q: "Jamoa CSP'ni birdaniga enforce qilmoqchi. Ko'proq xavf nima?"
     options:
-      - "Xavf yo'q"
-      - "Qonuniy skriptlar (analitika, chat vidjet, kutubxonalar) to'silib, funksiyalar buzilishi; avval Report-Only rejimida o'lchash kerak"
-      - "Brauzerlar CSP'ni e'tiborsiz qoldiradi"
-      - "Faqat reklamalar buziladi"
+      - "Xavf yo'q: brauzer qonuniy skriptlarni o'zi aniqlab, o'tkazib yuboradi"
+      - "Qonuniy skriptlar (analitika, vidjetlar) to'silib, funksiyalar buzilishi mumkin"
+      - "Brauzer birinchi haftada yangi policy'ni e'tiborsiz qoldirishi mumkin"
+      - "Faqat reklama skriptlari buziladi, o'z kodingiz esa ishlayveradi"
     answer: 1
-    explain: "Production'da bir sahifada ko'p qonuniy skript bor va ular ro'yxatda yo'q bo'lsa, ishlamay qoladi. Content-Security-Policy-Report-Only to'sib qo'ymasdan violation hisobotlarini beradi: policy'ni shu hisobotlar asosida tuzatib, keyin enforce qilinadi."
+    explain: "Production'da sahifada analitika, chat vidjet, kutubxonalar kabi ko'p qonuniy skript bor va ular ro'yxatda bo'lmasa, ishlamay qoladi. Content-Security-Policy-Report-Only to'sib qo'ymasdan violation hisobotlarini beradi: avval shu rejimda o'lchab, policy tuzatiladi, keyin enforce qilinadi."
   - q: "Hujumchi sahifaga HTML kiritdi: `<base href=\"https://evil.example/\">`, undan keyin sahifada `<script nonce=\"...\" src=\"/app.js\">` nisbiy manzil bor. Qaysi direktiva shu hujumni yopadi?"
     options:
       - "`object-src 'none'`"
       - "`frame-ancestors 'none'`"
-      - "`base-uri 'none'` (yoki 'self')"
-      - "`img-src 'self'`"
+      - "`base-uri 'none'` qoidasi"
+      - "`form-action 'self'`"
     answer: 2
-    explain: "<base> nisbiy URL'lar asosini o'zgartiradi, shu sababli nonce'li skript hujumchi serveridan yuklanishi mumkin. base-uri <base> tegi qaysi manzillarni ko'rsatishi mumkinligini cheklaydi. Boshqa direktivalar boshqa vektorlarni yopadi."
+    explain: "<base> nisbiy URL'lar asosini o'zgartiradi, shu sababli nonce'li skript hujumchi serveridan yuklanishi mumkin. base-uri <base> tegi qaysi manzillarni ko'rsatishi mumkinligini cheklaydi. Boshqa direktivalar boshqa vektorlarni yopadi. `base-uri 'self'` ham shu hujumni yopadi."
 task:
   title: "Nonce asosidagi CSP quruvchi va tekshiruvchi"
   prompt: |

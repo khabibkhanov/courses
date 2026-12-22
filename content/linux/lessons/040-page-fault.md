@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`ps -o min_flt,maj_flt` da yangi ishga tushgan jarayon uchun `min_flt` 4000, `maj_flt` 0. Nima bo'lgan?"
     options:
-      - "Dastur 4000 marta xato qilgan va sinib qolgan"
-      - "Jarayon ishga tushishda kod, kutubxona va stack sahifalariga birinchi marta tegdi; kernel ularni (cache'dan yoki yangi nollangan frame sifatida) xaritaladi, diskka murojaat kerak bo'lmadi"
-      - "Kernel 4000 sahifani swap'ga yozdi"
-      - "TLB 4000 marta to'ldi"
+      - "Dastur 4000 marta xotira xatosi qilgan, kernel ularni jimgina yutgan"
+      - "Birinchi tegishda fault bo'lgan, diskdan o'qish kerak bo'lmagan"
+      - "Kernel jarayonning 4000 sahifasini swap'ga yozgan, diskka tegmagan"
+      - "TLB miss 4000 marta bo'lgan va har biri `min_flt` ga qo'shib sanalgan"
     answer: 1
     explain: "Page fault odatiy hodisa: demand paging har birinchi tegishda fault beradi. Minor fault diskdan o'qishni talab qilmagan fault, major esa diskka murojaat qilgan. Swap'ga yozish fault emas (eviction), TLB miss esa fault emas (protsessor o'zi jadvalni yuradi)."
   - q: "Sovuq (cache'da yo'q) 64 MiB faylni `MADV_RANDOM` bilan tasodifiy o'qishda 1867 major fault, ~39 mikrosoniyadan chiqdi; xuddi shu sahifalarga qayta tegilganda 0 fault. Nega qayta fault yo'q?"
     options:
-      - "Kernel fault'larni hisoblashni to'xtatadi"
-      - "Fayl RAM'dan o'chirildi"
-      - "Birinchi fault sahifani page cache'ga o'qidi va page table yozuvini o'rnatdi; ikkinchi murojaatda tarjima muvaffaqiyatli, kernelga kirish kerak emas"
-      - "Dastur ikkinchi marta boshqa sahifalarni o'qidi"
+      - "Kernel bir jarayonda bir fayl uchun fault'ni faqat bir marta sanaydi"
+      - "`MADV_RANDOM` birinchi o'tishdan keyin faylni swap'ga ko'chirib qo'ygan"
+      - "Sahifa page cache'da va PTE o'rnatilgan, kernelga kirish kerak emas"
+      - "TLB 64 MiB tarjimaning hammasini saqlab qolgan, jadval bo'sh bo'lsa ham"
     answer: 2
     explain: "Fault'dan keyin PTE (present = 1) o'rnatiladi, keyingi murojaat protsessor tomonidan to'g'ridan-to'g'ri hal qilinadi. Sahifa bosim ostida chiqarib yuborilmaguncha qayta fault bo'lmaydi. Hisoblagich to'xtamagan, fayl o'chmagan, sahifalar bir xil."
   - q: "C dasturi `mmap` qilingan faylning oxirgi sahifasini o'qiyotganda `Bus error` (SIGBUS) oldi; fayl 8 KiB edi, boshqa jarayon uni 4 KiB gacha qisqartirdi. SIGSEGV emas, aynan SIGBUS nega?"
     options:
-      - "VMA mavjud va ruxsati to'g'ri, lekin fayl ostida bu sahifa endi yo'q: kernel sahifani hosil qila olmaydi va SIGBUS beradi"
-      - "Manzil hech qanday VMA'ga kirmaydi"
-      - "Dastur yozish ruxsati bo'lmagan hududga yozmoqchi bo'ldi"
-      - "Xotira (RAM) tugadi"
+      - "VMA bor, lekin faylda bu sahifa yo'q: kernel uni hosil qila olmaydi"
+      - "Truncate VMA'ni ham o'chiradi: manzil hech qanday hududga kirmaydi"
+      - "Truncate hududni read-only qiladi: ruxsatsiz murojaat `SIGBUS` beradi"
+      - "Faylni qisqartirish vaqtida RAM tugagan va kernel `SIGBUS` yuborgan"
     answer: 0
     explain: "SIGSEGV manzil VMA'da yo'q (SEGV_MAPERR) yoki ruxsat yetmaydi (SEGV_ACCERR) holatlarida. SIGBUS esa manzil to'g'ri VMA'da, lekin uni ta'minlovchi ob'ekt (fayl) sahifani bera olmaganida. mmap qilingan fayl bilan ishlaganda truncate shu xatoga olib keladi (LMDB kabi kutubxonalar buni hisobga oladi)."
   - q: "`ulimit -v 400000` bilan ishga tushirilgan jarayon 300 MiB `malloc` ni muvaffaqiyatli oldi, keyingi 300 MiB `mmap` esa `Cannot allocate memory` berdi. RAM bo'sh edi. Nega?"
     options:
-      - "RAM tugagan, OOM killer ishlamagan"
-      - "Demand paging 300 MiB dan keyin to'xtaydi"
-      - "malloc va mmap bir xil bloklarni qayta ishlatadi"
-      - "RLIMIT_AS jarayonning jami virtual hajmini cheklaydi; ikkinchi hudud qo'shilganda VmSize limitdan oshadi, mmap darhol ENOMEM qaytaradi (hali hech qaysi sahifaga tegilmagan)"
+      - "RAM aslida tugagan, lekin OOM killer o'chirilgani uchun xato qaytgan"
+      - "Demand paging bitta jarayonga 300 MiB dan ortiq sahifa bera olmaydi"
+      - "`malloc` olgan sahifalar band, `mmap` ularni qayta ishlata olmaydi"
+      - "RLIMIT_AS jami virtual hajmni cheklaydi, `mmap` darhol ENOMEM qaytaradi"
     answer: 3
     explain: "RLIMIT_AS (`ulimit -v`) VMA yig'indisini (VmSize) cheklaydi va tekshiruv mmap vaqtida, ya'ni tegishdan oldin bo'ladi. Bu RSS yoki cgroup xotira limitidan farq qiladi. Node.js kabi runtime'lar katta virtual hajmni oldindan zahiralaydi, shuning uchun `ulimit -v` ko'pincha ularni ishga tushirmaydi."
   - q: "`dmesg` da `segfault at 0 ip ... error 6` chiqdi. Xato kodi 6 (ikkilik 110). Bu nimani bildiradi?"
     options:
-      - "Kernel rejimda xato, sahifa xaritalangan, o'qish"
-      - "User rejim, o'qish, ruxsat buzilishi"
-      - "User rejim (bit 2), yozish (bit 1), sahifa mavjud emas (bit 0 = 0): nol manzilga yozish urinishi"
-      - "Instruction fetch (bit 4) xatosi"
+      - "Kernel rejimida, xaritalangan sahifani o'qish"
+      - "User rejimida, o'qishdagi ruxsat buzilishi"
+      - "User rejimida, yo'q sahifaga yozish"
+      - "User rejimida, instruction fetch xatosi"
     answer: 2
     explain: "x86 page fault xato kodining bitlari: bit 0 - 1 bo'lsa ruxsat buzilishi, 0 bo'lsa sahifa mavjud emas; bit 1 - yozish; bit 2 - user rejim; bit 4 - instruction fetch. 6 = 0b110: user, yozish, mavjud emas. `at 0` null pointer'ga yozishni ko'rsatadi."
   - q: "Anonymous 64 MiB hudud faqat o'qildi (`s += b[i]`), yozilmadi. 16394 ta minor fault bo'ldi, lekin `RssAnon` o'smadi. Nega?"
     options:
-      - "O'qish fault bermaydi, bu hisoblagich xato"
-      - "Kernel birinchi o'qishda har sahifani bitta umumiy nollangan 'zero page' ga xaritalaydi: frame ajratilmaydi; haqiqiy frame faqat yozishda (copy-on-write) beriladi"
-      - "O'qilgan sahifalar darhol swap'ga ketadi"
-      - "RSS hisobi o'qishni sanamaydi"
+      - "O'qish fault bermaydi: 16394 soni hisoblagichning xatosi"
+      - "O'qishda hamma sahifa bitta umumiy zero page'ga ulab qo'yiladi"
+      - "O'qilgan sahifalar o'zgarmagani uchun darhol swap'ga ketadi"
+      - "Sahifalarga frame berilgan, lekin RSS o'qishni hisoblamaydi"
     answer: 1
     explain: "Anonymous hudud nol bilan boshlanadi, shuning uchun o'qishga umumiy zero page yetarli. Fault bo'ldi (PTE o'rnatildi), lekin yangi frame ajratilmadi. Yozish urinishida ikkinchi fault bo'ladi va kernel haqiqiy nollangan frame beradi."
 task:

@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Proxy jurnalida ws-101 bitta noma'lum domenga har 60 soniyada bir xil hajmli so'rov yuboryapti. Eng to'g'ri xulosa qaysi?"
     options:
-      - "Bu aniq C2, hostni darhol formatlash kerak"
-      - "Davriylik o'zi zararsiz dasturlarda ham bor: bu tekshirish uchun gipoteza, keyingi qadam so'rovni yuborgan jarayon, domen egasi va boshqa hostlarda uchrashini aniqlash"
-      - "HTTPS ishlatilgani uchun trafik xavfsiz"
-      - "Davriy trafik har doim monitoring agenti, e'tibor bermasa bo'ladi"
+      - "Bu aniq C2 kanali: bir xil davr va hajm yetarli dalil, hostni darhol formatlash kerak"
+      - "Bu tekshirish uchun gipoteza: endi jarayonni, domen egasini va boshqa hostlarni aniqlash kerak"
+      - "Trafik xavfsiz: so'rovlar HTTPS orqali ketgani uchun zararli kanal bo'lishi mumkin emas"
+      - "Bu monitoring agenti: davriy trafik har doim qonuniy bo'ladi, shuning uchun tekshirish shart emas"
     answer: 1
     explain: "Yangilanish tekshiruvi, monitoring va sinxronizatsiya ham aniq davr bilan ishlaydi. Davriylik noyob manzil va jarayon konteksti bilan birga signal bo'ladi. Darhol formatlash dalilni yo'qotadi, ko'r-ko'rona e'tiborsizlik esa haqiqiy kanalni o'tkazib yuboradi."
   - q: "SIEM'ga faqat firewall jurnali keladi. Ichki host korporativ DNS resolver orqali g'ayrioddiy ko'p so'rov yuboryapti. Nima ko'rinadi?"
     options:
-      - "Har so'rovning to'liq nomi (`qname`)"
-      - "Hech narsa, DNS firewall'dan o'tmaydi"
-      - "Resolver'ning tashqariga chiqishi va ichki oqimlar (agar ular firewall'dan o'tsa), lekin so'ralgan nomlar emas: ular uchun resolver yoki endpoint DNS jurnali kerak"
-      - "So'rov yuborgan jarayonning nomi"
+      - "Har bir DNS so'rovidagi to'liq nom (`qname`) va turi, chunki paketlar firewall'dan o'tadi"
+      - "Hech narsa: DNS trafigi 53-portdan yurgani uchun firewall jurnaliga umuman yozilmaydi"
+      - "Tarmoq oqimlari (manzil, port, hajm), lekin so'ralgan nomlar ko'rinmaydi"
+      - "So'rov yuborgan jarayon nomi va uning buyruq qatori, chunki firewall host manzilini biladi"
     answer: 2
     explain: "Firewall manzil, port va hajmni ko'radi. Nom va so'rov turi DNS qatlamida, jarayon esa endpoint telemetriyasida (masalan Sysmon DNS so'rovi hodisasi) ko'rinadi."
   - q: "DoH haqida qaysi gap himoyachi uchun to'g'ri?"
     options:
-      - "DoH DNS so'rovini HTTPS ichiga joylaydi: tashqi DoH resolver ishlatilsa, korporativ resolver jurnalida so'rov ko'rinmaydi, shuning uchun ruxsat etilgan resolver siyosati va egress nazorati kerak"
-      - "DoH faqat ichki tarmoqda ishlaydi"
-      - "DoH DNS'ni shifrlamaydi"
-      - "DoH 53-portdan foydalanadi"
+      - "Tashqi DoH resolver ishlatilsa, korporativ resolver jurnalida so'rov ko'rinmaydi"
+      - "DoH ichki tarmoqda ishlaydi, shuning uchun tashqi resolverga so'rov yubora olmaydi"
+      - "DoH so'rovni shifrlamaydi, shuning uchun firewall domen nomlarini bemalol o'qiyveradi"
+      - "DoH 53-portdan foydalanadi, shuning uchun uni oddiy DNS qoidalari bilan to'liq ushlash mumkin"
     answer: 0
     explain: "RFC 8484 DNS so'rov va javobini HTTP almashinuviga moslaydi va 443-portdagi boshqa HTTPS trafik bilan aralashishi mumkin. Himoya: korporativ resolver majburiy, ruxsatsiz DoH manzillari egress'da nazorat qilinadi."
   - q: "Purple team natijasida T1071.004 bandi `missed`, izoh: manba yig'ilmaydi: dns. Birinchi ish qaysi?"
     options:
-      - "Qoidani yanada qat'iy yozish"
-      - "Bandni hisobotdan olib tashlash"
-      - "Alert darajasini critical qilish"
-      - "DNS jurnalini yig'ishni yoqish: yig'ilmagan hodisaga hech qanday qoida ishlamaydi"
+      - "Mavjud DNS qoidasini yanada qat'iy qilib qayta yozish va chegaralarini pasaytirish"
+      - "Yig'ilmagan bandni hisobotdan olib tashlab, qamrov foizini qayta hisoblash"
+      - "Shu texnikaga tegishli alert darajasini critical qilib, SOC navbatiga chiqarish"
+      - "DNS jurnalini yig'ishni yoqish: yig'ilmagan hodisada hech bir qoida ishlamaydi"
     answer: 3
     explain: "Ketma-ketlik doim shunday: avval hodisa yozilishi va yetib kelishi, keyin qoida, keyin qoidani sinash. Qoida va daraja ma'lumot bo'lmasa hech narsani o'zgartirmaydi."
   - q: "Yangi DNS qoidasi mijozning CDN'iga tegishli uzun nomlarda ham alert berdi. Eng yaxshi tuzatish qaysi?"
     options:
-      - "Qoidani butunlay o'chirish"
-      - "Barcha `.test` domenlarini istisno qilish"
-      - "Ma'lum, egasi tasdiqlangan domen suffiksini hujjatlangan istisnoga kiritish, sababi va qayta ko'rish sanasi bilan"
-      - "Alertlarni hech kim ko'rmaydigan kanalga yo'naltirish"
+      - "Yolg'on alertlar takrorlanmasligi uchun qoidani butunlay o'chirib qo'yish"
+      - "Sinov va ishlab chiqarishdagi barcha `.test` domenlarini istisno qilish"
+      - "Tasdiqlangan domen suffiksini sababi va ko'rish sanasi bilan istisnoga kiritish"
+      - "Shu qoida alertlarini hech kim kuzatmaydigan alohida kanalga yo'naltirish"
     answer: 2
     explain: "Tor va hujjatlangan istisno signalni saqlaydi. Keng istisno kanalning o'zini ochib qo'yadi, qoidani o'chirish esa qamrovni yo'q qiladi."
 task:

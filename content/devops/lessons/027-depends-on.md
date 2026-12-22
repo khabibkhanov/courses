@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "`ingest-api` servisida `depends_on: [db]` bor. `docker compose up -d` dan keyin `db` konteyneri `Started`, lekin `ingest-api` `Exited (1)` va logida `ECONNREFUSED 172.19.0.2:5432`. Nega?"
     options:
-      - "Compose `depends_on` ni e'tiborsiz qoldirdi, chunki servislar bir xil tarmoqda"
-      - "Qisqa shakldagi `depends_on` faqat `db` konteyneri ishga tushganini kutadi; PostgreSQL ichkarida hali ulanishni qabul qilmayapti (initdb ketmoqda)"
-      - "`db` servisida `ports` yo'q, shuning uchun unga ulanib bo'lmaydi"
-      - "`ingest-api` boshqa project'da, shuning uchun `db` nomi topilmaydi"
+      - "Compose `depends_on` ni e'tiborsiz qoldirdi, chunki ikkala servis bir tarmoqda"
+      - "`depends_on` faqat konteyner startini kutadi, PostgreSQL esa hali tayyor emas"
+      - "`db` servisida `ports` yozilmagan, shuning uchun unga boshqa konteyner ulana olmaydi"
+      - "`ingest-api` boshqa project tarmog'ida, shuning uchun `db` nomi noto'g'ri IP berdi"
     answer: 1
     explain: "Qisqa `depends_on` shartsiz `service_started` ga teng: konteyner jarayoni boshlandi, tamom. Bo'sh volume'da PostgreSQL avval ma'lumot katalogini tayyorlaydi va faqat undan keyin 5432 portda tinglaydi. Nom topilgan (xato matnida IP bor) va tarmoq ham bir xil, muammo tayyorlikda. Ichki aloqa uchun `ports` shart emas (26-dars)."
   - q: "`db` healthcheck'ida faqat `test: pg_isready -U postgres` yozilgan, `interval` yo'q. PostgreSQL 2 soniyada tayyor, lekin `docker compose up --wait` 30 soniyadan keyin qaytdi. Sababi?"
     options:
-      - "`pg_isready` ni sekin bajaradi"
-      - "Compose healthcheck natijasini keshlaydi"
-      - "`up --wait` har doim 30 soniya kutadi"
-      - "`interval` default qiymati 30 soniya va `start_period` yo'q: birinchi tekshiruv ham interval o'tgandan keyin bo'ladi"
+      - "`pg_isready` birinchi ulanishda 30 soniyalik timeout'ni to'liq kutib qoladi"
+      - "Compose avvalgi healthcheck natijasini keshlab, 30 soniyadan keyin yangilaydi"
+      - "`up --wait` servislar holatidan qat'i nazar kamida 30 soniya kutib turadi"
+      - "`interval` default 30s va `start_period` yo'q: birinchi tekshiruv 30s dan keyin bo'ladi"
     answer: 3
     explain: "Defaultlar: `interval` 30s, `timeout` 30s, `retries` 3, `start_period` 0s, `start_interval` 5s. `start_period` nolga teng bo'lsa `start_interval` ishlatilmaydi va birinchi tekshiruv ham 30 soniyadan keyin bo'ladi. Yechim: qisqa `interval` yoki `start_period` bilan birga kichik `start_interval` (laboratoriyada 2 soniya natija berdi)."
   - q: "`docker compose up -d` oxirida `dependency failed to start: container l27-db-1 is unhealthy` chiqardi, chiqish kodi 1. `docker compose ps -a` da `db` `Up (unhealthy)`, `ingest-api` esa `Created`. Bu nimani anglatadi?"
     options:
-      - "`db` healthcheck'i ketma-ket `retries` marta muvaffaqiyatsiz bo'ldi; Compose `ingest-api` ni ishga tushirmadi, chunki `service_healthy` sharti bajarilmadi"
-      - "`ingest-api` o'zi yiqildi va Compose uni qayta yaratdi"
-      - "`db` konteyneri o'chdi, `restart` policy uni qayta ishga tushirmadi"
-      - "Compose `db` ni healthy deb hisoblagan, lekin tarmoq xatosi bo'lgan"
+      - "`db` tekshiruvi `retries` marta yiqildi va `ingest-api` start qilinmadi"
+      - "`ingest-api` start paytida yiqildi va Compose uni yangi konteyner sifatida qayta yaratdi"
+      - "`db` jarayoni to'xtab qoldi, `restart` policy esa uni qayta ishga tushirishga ulgurmadi"
+      - "Compose `db` ni healthy deb topdi, lekin tarmoq xatosi `ingest-api` startini to'xtatdi"
     answer: 0
     explain: "`Created` holati: konteyner yaratilgan, lekin hech qachon start qilinmagan. `db` esa ishlab turibdi (`Up`), faqat healthcheck uni `unhealthy` deb belgilagan (retries marta ketma-ket xato). Shartni bajarolmagan Compose bog'liq servisni ishga tushirmaydi va xato bilan chiqadi."
   - q: "`migrate` servisi bilan `ingest-api` orasida `condition: service_completed_successfully` bor. Migratsiya skripti 3 chiqish kodi bilan tugadi. Natija qanday?"
     options:
-      - "`ingest-api` baribir ishga tushadi, chunki `migrate` tugagan"
-      - "Compose `migrate` ni qayta ishga tushiradi, ishlamaguncha kutadi"
-      - "`ingest-api` ishga tushmaydi, `up` `service \"migrate\" didn't complete successfully: exit 3` xatosi bilan 1 kod qaytaradi"
-      - "Compose `ingest-api` ni ishga tushiradi, lekin `unhealthy` deb belgilaydi"
+      - "`ingest-api` baribir ishga tushadi, chunki shart `migrate` tugashini kutadi xolos"
+      - "Compose `migrate` ni kod 0 qaytarguncha qayta ishga tushiradi va shu vaqtda kutadi"
+      - "`ingest-api` ishga tushmaydi, `up` esa xato bilan 1 kod qaytaradi"
+      - "Compose `ingest-api` ni ishga tushiradi, lekin uni `unhealthy` holatida belgilaydi"
     answer: 2
     explain: "`service_completed_successfully` faqat 0 chiqish kodini qabul qiladi. Boshqa kod xato hisoblanadi: bog'liq servis start qilinmaydi va `up` nolga teng bo'lmagan kod bilan tugaydi. Compose bu yerda qayta urinmaydi: uni `restart` policy yoki qayta `up` boshqaradi."
   - q: "Healthcheck'ga `start_period: 20s`, `start_interval: 1s` berildi. Konteyner ishga tushgach 1 soniyadan 19 soniyagacha tekshiruv muvaffaqiyatsiz (baza hali tayyor emas), 20 soniyada tayyor. Compose uni qachon `unhealthy` deb belgilaydi (`retries: 3`)?"
     options:
-      - "3 soniyada: uchta muvaffaqiyatsiz tekshiruvdan keyin"
-      - "Hech qachon: start_period davomida muvaffaqiyatsiz tekshiruvlar hisoblanmaydi, 20 soniyada muvaffaqiyatli tekshiruv healthy beradi"
-      - "20 soniyada, start_period tugashi bilan"
-      - "Birinchi tekshiruv muvaffaqiyatsiz bo'lishi bilan"
+      - "3 soniyada: ketma-ket uchta muvaffaqiyatsiz tekshiruv `retries` ni tugatadi"
+      - "Hech qachon: start_period'dagi xatolar sanalmaydi, keyin esa `healthy` bo'ladi"
+      - "20 soniyada: start_period tugashi bilan yig'ilgan xatolar birdaniga hisoblanadi"
+      - "1 soniyada: birinchi muvaffaqiyatsiz tekshiruvdayoq holat `unhealthy` bo'ladi"
     answer: 1
     explain: "Docker manba kodida (daemon/health.go): konteyner hali `starting` holatida va start_period ichida bo'lsa, muvaffaqiyatsiz tekshiruv `FailingStreak` ni oshirmaydi. Muvaffaqiyatli tekshiruv esa start_period tugashini kutmasdan darhol `healthy` beradi. Shuning uchun `start_period` sekin ishga tushadigan servislar uchun himoya."
   - q: "`ingest-api` `db` ga `condition: service_healthy` bilan bog'langan. Deploy'dan 3 kun o'tib `db` konteyneri OOM bilan qayta ishga tushdi. `ingest-api` esa ulanishni uzdi va javob bermayapti. Nega `depends_on` bu yerda yordam bermadi?"
     options:
-      - "`depends_on` faqat `docker compose down` uchun ishlaydi"
-      - "Compose healthcheck natijasini faqat birinchi marta o'qiydi, `unhealthy` bo'lsa ham"
-      - "`restart: true` default qiymati `false` bo'lgani uchun `ingest-api` qayta ishga tushmadi, har doim shunday"
-      - "`depends_on` faqat `up` paytida start tartibini boshqaradi; ishlab turgan stekda baza qayta ishga tushsa, ilovaning o'zi qayta ulanishi kerak"
+      - "`depends_on` shartlari faqat `docker compose down` dagi to'xtatish tartibiga ta'sir qiladi"
+      - "Compose healthcheck'ni faqat startda bajaradi, keyin `db` holati umuman tekshirilmaydi"
+      - "`restart: true` default `false`, uni yozsangiz OOM restart'da ham API qayta ishga tushardi"
+      - "`depends_on` faqat `up` dagi start tartibi, ish paytida qayta ulanish esa ilovaning ishi"
     answer: 3
     explain: "`depends_on` start (va stop) tartibi mexanizmi, doimiy nazorat emas. Ish paytida tiklanish ilova darajasida: pool'da reconnect, retry bilan backoff. `restart: true` faqat Compose'ning o'zi bajargan qayta ishga tushirishda (masalan `docker compose restart db`) bog'liq servisni ham qayta ishga tushiradi, konteyner runtime'ining avtomatik restart'ida emas."
 task:

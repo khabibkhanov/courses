@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "O'z struct'ingiz uchun Iterator'ni amalga oshirishda nimani yozish majburiy?"
     options:
-      - "type Item, next, size_hint va map"
-      - "faqat iter() metodi"
-      - "type Item va next(&mut self) -> Option<Self::Item>; map, filter, sum va boshqalar bepul"
-      - "Barcha adapter metodlarini qo'lda"
+      - "`type Item`, `next`, `size_hint` va `map`, chunki adapterlar ularsiz ishlamaydi"
+      - "`iter(&self)` metodi: u iterator qaytaradi, qolgan metodlar shundan kelib chiqadi"
+      - "`type Item` va `next` metodi: qolgan metodlarning hammasi default"
+      - "`type Item`, `next` va `into_iter`: `for` sikli ishlashi uchun uchalasi ham qo'lda"
     answer: 2
     explain: "Iterator'da faqat Item va next majburiy, qolgan yuzdan ortiq metod default. size_hint ixtiyoriy optimizatsiya: aniq berilsa collect oldindan to'g'ri joy ajratadi."
   - q: "`fn evens(v: &[u32], only_big: bool) -> impl Iterator<Item = u32> { if only_big { v.iter().copied().filter(|x| *x > 100) } else { v.iter().copied() } }` nega E0308 beradi?"
     options:
-      - "impl Trait bitta aniq tip degani: if va else turli tip (Filter<..> va Copied<..>) beradi, ikkalasi bitta tip bo'lishi shart"
-      - "impl Iterator faqat struct qaytarishi mumkin"
-      - "copied() faqat Vec'da ishlaydi"
-      - "filter closure'i 'static bo'lishi kerak"
+      - "`impl Trait` bitta aniq tip degani: bu ikki shox esa ikki xil tip beradi"
+      - "`impl Iterator` faqat o'zingiz e'lon qilgan struct'larni qaytarishga ruxsat beradi"
+      - "`copied()` faqat `Vec`da bor, `&[u32]` slice iterator'ida esa u ishlamaydi"
+      - "`filter` closure'i `'static` bo'lishi kerak, `|x| *x > 100` esa `v`ga bog'langan"
     answer: 0
     explain: "Return-position impl Trait funksiya tanasidagi bitta aniq (yashirin) tipni yashiradi. Ikki shoxdan ikki xil tip chiqsa, bu qoidani buzadi. Yechim: ikkala shoxni bitta tipga keltirish yoki Box<dyn Iterator<Item = u32> + '_> qaytarish (dynamic dispatch evaziga)."
   - q: "Yuqoridagi funksiyani Box<dyn Iterator<Item = u32>> ga o'zgartirdingiz, lekin v: &[u32] qarz olingan. Compiler 'returning this value requires that `'1` must outlive `'static`' deydi. Tuzatish?"
     options:
-      - "v: &'static [u32] qilish shart"
-      - "Box::leak ishlatish"
-      - "Hech narsa, bu xato compiler bug'i"
-      - "Qaytarish tipiga lifetime bound qo'shish: Box<dyn Iterator<Item = u32> + '_>, chunki trait object default 'static deb olinadi"
+      - "`v: &'static [u32]` deb o'zgartirish: boshqa yo'l yo'q"
+      - "`Box::leak` bilan `v`ni `'static` qilib yuborish"
+      - "`Box`ni `Rc` bilan almashtirish: `Rc` `'static` so'ramaydi"
+      - "`Box<dyn Iterator<Item = u32> + '_>` deb yozish"
     answer: 3
     explain: "Box<dyn Trait> qaytarish pozitsiyasida default 'static bound oladi. Iterator esa v dan qarz oladi, shuning uchun '_ (yoki nomlangan 'a) bound kerak: ... + '_. Bu trait object'ning ichida reference borligini ochiq aytadi."
   - q: "`fn xs(&self) -> impl Iterator<Item = f64> { self.points.iter().map(|p| p.x) }` Rust 2021 da E0700 beradi, 2024 da esa kompilyatsiya bo'ladi. Nega?"
     options:
-      - "2024 da impl Trait taqiqlangan"
-      - "2024 edition'da return-position impl Trait kontekstdagi barcha lifetime parametrlarini (masalan &self) avtomatik ushlaydi; 2021 da `+ '_` yozish kerak edi"
-      - "2024 da iterator'lar lazy emas"
-      - "2024 da &self yo'q"
+      - "2024 da `impl Trait` closure'li adapterlarni nusxalab, `&self` borrow'ini tugatadi"
+      - "2024 da return'dagi `impl Trait` scope'dagi lifetime'larni o'zi ushlaydi"
+      - "2024 da `map` lazy emas: u `points`ni darhol yig'ib, borrow'ni qaytarib beradi"
+      - "2024 da `&self` metodlarida qaytgan qiymat default ravishda `'static` deb olinadi"
     answer: 1
     explain: "Edition 2024 (RFC 3498): use<..> bound bo'lmasa, RPIT scope'dagi barcha generic parametrlarni, shu jumladan lifetime'larni, implitsit ushlaydi. Oldingi edition'larda lifetime faqat bound'da ko'rsatilganda ushlanardi, shuning uchun `+ '_` yozish odat edi."
   - q: "`impl IntoIterator for &'a Track` nima beradi?"
     options:
-      - "Track'ni iste'mol qiluvchi `for p in track`"
-      - "Track uchun Clone"
-      - "`for p in &track` yozuvini: Item = &'a Point, track qarz olinadi va keyin ham ishlaydi"
-      - "Track'ni Iterator'ga aylantiradi"
+      - "`for p in track` yozuvini: sikl `Track`ni iste'mol qilib, `Point` beradi"
+      - "`Track` uchun `Clone`ni: sikl har safar uning nusxasi ustida yuradi"
+      - "`for p in &track` yozuvini: `track` qarzga olinadi va keyin ham ishlaydi"
+      - "`Track`ning o'zini iterator qiladi: endi `track.next()` to'g'ridan chaqiriladi"
     answer: 2
     explain: "for x in expr IntoIterator::into_iter(expr) ni chaqiradi. Track o'zi iterator emas (holati yo'q), lekin &Track uchun IntoIterator berilsa, `&track` iteratsiya qilinadi. Iste'mol qiluvchi variant uchun alohida `impl IntoIterator for Track` kerak."
   - q: "`impl ExactSizeIterator for Ticks {}` ni size_hint'ni aniq bermasdan yozsangiz nima bo'ladi?"
     options:
-      - "Compiler xato beradi"
-      - "Kompilyatsiya bo'ladi, lekin size_hint aniq bo'lmasa len() panic qiladi yoki noto'g'ri qiymat qaytaradi: ExactSizeIterator size_hint aniqligiga tayanadi"
-      - "Hech narsa o'zgarmaydi"
-      - "ExactSizeIterator avtomatik hisoblab beradi"
+      - "Compile xatosi: `ExactSizeIterator` `size_hint`ni qayta yozishni talab qiladi"
+      - "Kompilyatsiya bo'ladi, lekin `len()` panic yoki noto'g'ri qiymat beradi"
+      - "Muammo yo'q: default `len()` iterator nusxasini oxirigacha sanab, aniq son beradi"
+      - "Trait `unsafe` bo'lgani uchun noto'g'ri `len()` xotira buzilishiga (UB) olib keladi"
     answer: 1
     explain: "len() default'i size_hint() ni oladi va upper == Some(lower) ekanini assert_eq! bilan tekshiradi: default size_hint (0, None) bilan len() panic qiladi. size_hint aniq-u noto'g'ri bo'lsa len() ham noto'g'ri qiymat beradi. Trait safe (unsafe emas), shuning uchun bu mantiqiy xato, xotira xavfsizligi buzilishi emas."
 task:

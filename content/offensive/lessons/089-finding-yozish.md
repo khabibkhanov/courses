@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Qaysi sarlavha eng yaxshi?"
     options:
-      - "IDOR"
-      - "Kritik xavfsizlik muammosi!!!"
-      - "api.avtopark.test: istalgan mijoz hisob-faktura id'si orqali boshqa mijoz fakturasini o'qiydi"
-      - "GET so'rovi 200 qaytardi"
+      - "IDOR zaifligi: hisob-faktura API'sida avtorizatsiya buzilishi (OWASP toifasi)"
+      - "Kritik xavfsizlik muammosi: zudlik bilan tuzatilishi shart bo'lgan katta xato!!!"
+      - "api.avtopark.test: mijoz faktura id'si orqali boshqa mijoz fakturasini o'qiydi"
+      - "api.avtopark.test hisob-faktura uchun yuborilgan GET so'roviga 200 qaytardi"
     answer: 2
     explain: "Yaxshi sarlavha aktiv, kim nima qila olishi va obyektni aytadi. \"IDOR\" faqat toifa, baqiriq so'zlar ma'lumot bermaydi, \"200 qaytardi\" esa kuzatuv, ta'sir emas."
   - q: "Muhandis \"takrorlay olmadim\" deb topilmani qaytardi. Qoralamada nima yetishmagan bo'lishi eng ehtimoliy?"
     options:
-      - "Dastlabki shart: qaysi rol va tenant akkaunti, qaysi obyekt kimniki va kutilgan to'g'ri javob qanday"
-      - "CVSS vektorining har harfi izohi"
-      - "Pentesterning sertifikatlari"
-      - "ATT&CK texnikasi nomi"
+      - "Dastlabki shart: akkaunt roli va tenanti, obyekt egaligi va kutilgan javob"
+      - "CVSS vektorining har bir harfi nimani anglatishi haqidagi batafsil izoh"
+      - "Pentesterning malakasini tasdiqlaydigan sertifikatlar va ish tajribasi"
+      - "Topilmaga mos keladigan ATT&CK texnikasining nomi va identifikatori"
     answer: 0
     explain: "Qayta ishlab chiqarish uchun boshlang'ich holat (ikkita sinov akkaunti, obyekt egaligi), qadamlar, kuzatilgan va kutilgan natija kerak. Qolganlari foydali bo'lishi mumkin, lekin takrorlashga yordam bermaydi."
   - q: "Dalilda boshqa mijozning haqiqiy hisob-fakturasi to'liq JSON ko'rinishida turibdi. Nima qilinadi?"
     options:
-      - "Qoldiriladi: isbot qancha to'liq bo'lsa shuncha yaxshi"
-      - "Dalil olib tashlanadi va topilma dalilsiz yoziladi"
-      - "Rasmga aylantirib qoldiriladi"
-      - "Qiymatlar olinadi, faqat so'rov shakli, javob kodi, egasi boshqa tenant ekani va maydon nomlari qoldiriladi"
+      - "Dalil to'liq qoldiriladi: isbot qancha batafsil bo'lsa, mijoz shuncha tez ishonadi"
+      - "Dalil butunlay olib tashlanadi va topilma hech qanday isbotsiz matn bilan yoziladi"
+      - "JSON rasmga aylantirib qo'yiladi, chunki rasmdagi qiymatni nusxalab bo'lmaydi"
+      - "Qiymatlar olinadi, so'rov shakli, javob kodi va maydon nomlari qoldiriladi"
     answer: 3
     explain: "WSTG sezgir ma'lumotni niqoblashni talab qiladi. Zaiflik isboti egalik va javob faktida, qiymatlarda emas. Rasmga aylantirish ma'lumotni yashirmaydi."
   - q: "`Foydalanuvchi kiritishini tekshiring` tavsiyasi nega yomon (topilma: tenant egaligi tekshirilmaydi)?"
     options:
-      - "Chunki input validation hech qachon kerak emas"
-      - "Chunki u muammoga mos emas va o'lchanmaydi: kerakli tuzatish har obyekt so'rovida server tomonda egalik tekshiruvi"
-      - "Chunki tavsiya inglizcha yozilishi kerak"
-      - "Chunki tavsiyani faqat mijoz yozadi"
+      - "Chunki input validation veb ilovada hech qanday zaiflikni yopmaydigan eskirgan choradir"
+      - "Chunki muammo kirish formatida emas: server har so'rovda obyekt egaligini tekshirishi kerak"
+      - "Chunki tavsiya xalqaro standart bo'yicha ingliz tilidagi atamalar bilan yozilishi kerak"
+      - "Chunki tuzatish tavsiyasini pentester emas, mijozning o'z dasturchilari yozishi kerak"
     answer: 1
     explain: "IDOR kirish formatida emas, ruxsat tekshiruvida. To'g'ri id ham begonaniki bo'lishi mumkin. Tavsiya aniq nazoratni va uni qanday tekshirishni aytishi kerak."
   - q: "CWE va CVE farqi topilma yozishda qanday ishlatiladi?"
     options:
-      - "Ikkalasi bir xil narsa, birini yozish yetadi"
-      - "CWE zaiflik turini (ildiz sabab toifasini), CVE esa aniq mahsulotdagi aniq zaiflikni bildiradi; o'z kodingizdagi IDOR uchun CVE yo'q, CWE bor"
-      - "CWE faqat apparat uchun"
-      - "CVE har qanday pentest topilmasiga beriladi"
+      - "Ikkalasi bitta ro'yxatning ikki nomi, topilmada ulardan istalganini yozish yetarli"
+      - "CWE zaiflik turi, CVE esa aniq mahsulotdagi zaiflik; o'z kodingizdagi IDOR'ga CWE beriladi"
+      - "CWE apparat zaifliklari uchun, CVE esa dasturiy ta'minot va veb ilovalar uchun"
+      - "CVE har qanday pentest topilmasiga beriladi, CWE esa uning og'irlik ballini bildiradi"
     answer: 1
     explain: "CWE - weakness turlari ro'yxati. CVE ma'lum mahsulot zaifligiga beriladi. Mijozning o'z ilovasidagi mantiqiy xato odatda CVE olmaydi, lekin CWE-639 kabi turga bog'lanadi."
   - q: "Vaqtinchalik chora (compensating control) qachon alohida yoziladi?"
     options:
-      - "Hech qachon: faqat to'liq tuzatish yoziladi"
-      - "Faqat topilma past darajada bo'lsa"
-      - "Asosiy tuzatish vaqt talab qilganda, riskni hozir kamaytiradigan qadam sifatida va uning chegarasi bilan"
-      - "Asosiy tuzatish o'rniga, chunki u arzonroq"
+      - "Alohida yozilmaydi: hisobotda faqat to'liq va yakuniy tuzatish tavsiya qilinadi"
+      - "Topilma past darajada bo'lsa, chunki yuqori darajada faqat to'liq tuzatish o'rinli"
+      - "Tuzatish vaqt olsa: riskni hozir kamaytiradi, chegarasi aytiladi"
+      - "Asosiy tuzatish qimmat bo'lsa, uning o'rniga arzon va doimiy yechim sifatida beriladi"
     answer: 2
     explain: "PTES remediation yonida qo'shimcha yumshatish va compensating control takliflarini ko'radi. U asosiy tuzatish o'rnini bosmaydi va nimani yopmasligi aytilishi kerak."
 task:

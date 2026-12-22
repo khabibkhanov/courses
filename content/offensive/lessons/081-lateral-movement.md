@@ -28,42 +28,42 @@ quiz:
     explain: "Microsoft hujjati bo'yicha hodisa kirilgan kompyuterda, sessiya yaratilgan joyda hosil bo'ladi. Shuning uchun siljishni ko'rish uchun DC logi yetmaydi: serverlar va ish stansiyalaridan ham yig'ish kerak."
   - q: "`4624` da `LogonType` 10 nimani bildiradi?"
     options:
-      - "Tarmoq orqali fayl ulanishi"
-      - "Remote Desktop yoki Terminal Services orqali masofaviy interaktiv kirish"
-      - "Servis ishga tushishi"
-      - "Ekran qulfini ochish"
+      - "Tarmoq orqali umumiy papka (SMB share) resursiga ulanish"
+      - "RDP yoki Terminal Services orqali interaktiv kirish"
+      - "Service Control Manager servisni ishga tushirgani"
+      - "Foydalanuvchi qulflangan ekranni parol bilan ochgani"
     answer: 1
     explain: "Type 10 RemoteInteractive. Type 3 tarmoq logon'i, type 5 servis, type 7 unlock. Har turning odatdagi manbasi boshqacha, shu sababli qoida turni ham hisobga oladi."
   - q: "SOC `4624` type 3 ni `b.aliyev` uchun `ws-102` dan `fs01` ga ko'rdi. Bu hujummi?"
     options:
-      - "Ha, type 3 har doim lateral movement"
-      - "Yo'q, muvaffaqiyatli logon hech qachon muammo emas"
-      - "Faqat parol noto'g'ri bo'lsa hujum"
-      - "O'zi yetmaydi: bu juftlik odatdagimi, vaqt va akkaunt roli nima ekanini bazaga solishtirish kerak"
+      - "Ha: type 3 tarmoq logon'i har doim lateral movement belgisi hisoblanadi"
+      - "Yo'q: muvaffaqiyatli logon to'g'ri parolni bildiradi, demak muammo yo'q"
+      - "Yo'q: hujum bo'lganida `4624` o'rniga xato parol haqidagi hodisa yozilar edi"
+      - "O'zi yetmaydi: bu juftlik, vaqt va akkaunt rolini odatdagi holat bilan solishtirish kerak"
     answer: 3
     explain: "Lateral movement ko'pincha haqiqiy akkaunt va oddiy protokol bilan bajariladi. Farq kontekstda: yangi manba, yangi nishon, g'ayrioddiy vaqt yoki yuqori huquqli akkaunt."
   - q: "`4648` hodisasi qachon foydali va nimaga ehtiyot bo'lish kerak?"
     options:
-      - "Jarayon boshqa hisob ma'lumotini aniq ko'rsatib kirishga urinsa; u `runas` va rejalashtirilgan vazifalarda ham odatiy"
-      - "U faqat hujumda chiqadi"
-      - "U parol o'zgartirilganda chiqadi"
-      - "U faqat Linux'da chiqadi"
+      - "Aniq credential bilan kirishda; `runas` va vazifalarda ham odatiy"
+      - "Hujumchi o'g'irlangan hash ishlatganda chiqadi, oddiy ishda uchramaydi"
+      - "Akkaunt paroli o'zgartirilganda chiqadi, ko'p parol tiklashdan ehtiyot bo'lish kerak"
+      - "Linux host domenga SSH bilan ulanganda chiqadi, Windows manbalarida esa yozilmaydi"
     answer: 0
     explain: "Microsoft bu hodisani oddiy ishda ham muntazam uchraydigan deb aytadi. Yakka alert shovqin beradi, boshqa hodisalar bilan bog'lanadi."
   - q: "Siljish doirasini eng ko'p qisqartiradigan chora qaysi?"
     options:
-      - "Log saqlash muddatini oshirish"
-      - "Tarmoq segmentatsiyasi va administrator kirishlarini tier bo'yicha ajratish"
-      - "Antivirus bazasini ko'proq yangilash"
-      - "Parolni har hafta almashtirish"
+      - "Barcha hostlardagi loglarni markazlashtirib, saqlash muddatini uzaytirish"
+      - "Tarmoq segmentatsiyasini joriy qilish va admin kirishlarini tier bo'yicha qat'iy ajratish"
+      - "Barcha ish stansiyalarida antivirus bazasini tez-tez va avtomatik yangilash"
+      - "Barcha foydalanuvchilarga parolni har hafta majburiy almashtirishni joriy qilish"
     answer: 1
     explain: "Segmentatsiya qaysi host qaysiga ulana olishini, tiering esa qaysi huquqli akkaunt qayerda paydo bo'lishini cheklaydi. Log siljishni ko'rsatadi, lekin to'xtatmaydi."
   - q: "Pentest'da test akkaunti bilan ikkinchi serverga SSH kirish kerak. RoE faqat birinchi serverni nomlaydi. Nima qilinadi?"
     options:
-      - "Ikkinchi server yozma ravishda scope'ga qo'shilgunicha kirilmaydi; mumkin bo'lgan yo'l konfiguratsiya dalili bilan yoziladi"
-      - "Kiriladi, chunki akkaunt ruxsatli"
-      - "Faqat tunda kiriladi"
-      - "Kirib, keyin logni o'chiriladi"
+      - "Yozma scope'ga qo'shilguncha kirmaysiz, yo'lni konfiguratsiya dalili bilan yozasiz"
+      - "Kirasiz, chunki berilgan test akkaunti shu serverga ham ruxsatga ega"
+      - "Kirishni ish vaqtidan tashqariga qoldirib, tunda ehtiyotkorlik bilan bajarasiz"
+      - "Kirib tekshirasiz, keyin ikkinchi serverdagi SSH loglarini o'chirasiz"
     answer: 0
     explain: "Akkaunt ruxsati nishon ruxsati emas. Log o'chirish taqiqlangan va mumkin bo'lgan yo'lni konfiguratsiyadan ko'rsatish yetarli dalil bo'ladi."
 task:

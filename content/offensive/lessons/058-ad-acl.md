@@ -18,42 +18,42 @@ sources:
 quiz:
   - q: "DACL'da oddiy (explicit) allow ACE va meros (inherited) deny ACE bir foydalanuvchiga bir xil huquq uchun yozilgan. Kanonik tartibda natija nima?"
     options:
-      - "Explicit allow yutadi, chunki explicit ACE'lar merosdan oldin turadi"
-      - "Deny har doim yutadi"
-      - "Ikkalasi bekor bo'ladi va ruxsat yo'q"
-      - "Natija tasodifiy"
+      - "Explicit allow yutadi: u merosdan oldin turadi"
+      - "Deny yutadi: deny ACE allow'dan ustun"
+      - "Ikkalasi bekor bo'ladi va ruxsat berilmaydi"
+      - "ACE yozilgan sana yangirog'i ustun keladi"
     answer: 0
     explain: "Kanonik tartib: avval explicit ACE'lar (ular ichida deny, keyin allow), keyin meros ACE'lar. Shuning uchun \"deny har doim ustun\" degan qoida noto'g'ri: meros deny explicit allow'dan keyin tekshiriladi."
   - q: "`IT Helpdesk` guruhida `Server Admins` ustidan `GenericAll` bor. Bu nega jiddiy?"
     options:
-      - "Helpdesk guruh nomini o'zgartira oladi, xolos"
-      - "Faqat parollarni ko'ra oladi"
-      - "Ular o'zlarini guruhga qo'shib, guruhning barcha huquqlarini (masalan serverlarda administrator) olishlari mumkin"
-      - "Bu meros huquq, ahamiyatsiz"
+      - "Helpdesk guruh nomi va tavsifini o'zgartira oladi, huquqlarga ta'siri yo'q"
+      - "Helpdesk guruh a'zolarining parol hash'larini o'qiy oladi, a'zolikni esa emas"
+      - "Ular o'zini guruhga qo'shib, uning barcha huquqlarini olishi mumkin"
+      - "Bu meros huquq bo'lsa ahamiyatsiz: `GenericAll` to'g'ridan yozilganda xavfli"
     answer: 2
     explain: "`GenericAll` obyekt ustidan to'liq nazorat, jumladan `member` atributini yozish. Guruhga a'zo bo'lish guruhning huquqlarini beradi. Meros yoki explicit bo'lishi xavfni kamaytirmaydi."
   - q: "Domen obyektida `DS-Replication-Get-Changes-All` huquqi `svc_sql` da. Auditor nima qiladi?"
     options:
-      - "E'tibor bermaydi, chunki bu o'qish huquqi"
-      - "Akkauntni darhol o'chiradi"
-      - "Faqat parol uzunligini tekshiradi"
-      - "Kritik topilma sifatida yozadi: replikatsiya huquqi akkaunt sirlarini so'rash imkoniyatini beradi va DC bo'lmagan akkauntda bo'lmasligi kerak"
+      - "E'tibor bermaydi: bu o'qish huquqi, `svc_sql` katalogda hech narsa o'zgartira olmaydi"
+      - "`svc_sql` akkauntini darhol o'zi o'chiradi va domen bo'yicha replikatsiyani to'xtatadi"
+      - "Akkaunt parolining uzunligini tekshiradi: parol kuchli bo'lsa, topilma yozilmaydi"
+      - "Kritik topilma: bu huquq akkaunt sirlarini so'rashga imkon beradi (DCSync)"
     answer: 3
     explain: "Bu extended right katalogning maxfiy ma'lumotlarini replikatsiya orqali olishga ruxsat beradi (DCSync). Tuzatish: ACE'ni olib tashlash va nega berilganini aniqlash. Auditor o'zi o'chirmaydi: o'zgarish egasi bilan rejalashtiriladi."
   - q: "Administrator `Domain Admins` a'zosiga OU darajasida berilgan delegatsiya qo'llanmayotganini aytyapti. Eng ehtimolli sabab?"
     options:
-      - "GPO buzilgan"
-      - "Himoyalangan akkauntlarda inheritance o'chirilgan va SDProp har 60 daqiqada ruxsatlarni AdminSDHolder'dagi andozaga qaytaradi"
-      - "Kerberos ishlamayapti"
-      - "OU'ga ACE yozib bo'lmaydi"
+      - "GPO buzilgan: delegatsiya ruxsatlari GPO orqali tarqaladi va OU'ga yetib bormaydi"
+      - "Himoyalangan akkauntda inheritance o'chiq, SDProp ruxsatlarni AdminSDHolder'dan qaytaradi"
+      - "Kerberos ticket eskirgan: delegatsiya huquqi foydalanuvchi qayta logon qilguncha ko'rinmaydi"
+      - "OU darajasidagi ACE foydalanuvchi obyektlariga meros bo'lmaydi, u har biriga yoziladi"
     answer: 1
     explain: "Himoyalangan guruh a'zolari AdminSDHolder andozasini oladi va meros ulanmaydi. Qo'lda qilingan o'zgarish ham SDProp tomonidan qaytariladi. Shuning uchun AdminSDHolder'ning o'zidagi ortiqcha ACE barcha himoyalangan obyektlarga tarqaladi."
   - q: "`member` atributiga yozish hodisasini ko'rish uchun nima kerak?"
     options:
-      - "Hech narsa, har doim yoziladi"
-      - "Faqat 4624 kuzatuvi"
-      - "Faqat firewall logi"
-      - "Directory Service Changes audit'i va obyektda yozishni kuzatadigan SACL; natija 5136 da"
+      - "Hech narsa: atributga har qanday yozish DC'da sukut bo'yicha qayd etiladi"
+      - "`4624` kuzatuvi: a'zolik o'zgarishi logon hodisasining maydonlarida ko'rinadi"
+      - "DC oldidagi firewall logi: unda LDAP modify so'rovining atributi ko'rinadi"
+      - "Directory Service Changes audit'i va mos SACL; natija `5136` da ko'rinadi"
     answer: 3
     explain: "5136 faqat obyektda mos SACL bo'lsa va subkategoriya yoqilgan bo'lsa yoziladi. Imtiyozli guruhlarga a'zo qo'shish alohida 4728/4732/4756 bilan ham ko'rinadi."
 task:

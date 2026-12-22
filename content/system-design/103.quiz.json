@@ -10,27 +10,32 @@
     {
       "q": "Nega mijoz o'z tahririni serverni kutmasdan darhol lokal qo'llaydi?",
       "options": [
-        "Server kamroq yuklanishi uchun",
-        "Har tugma uchun tarmoq kechikishi foydalanish tajribasini buzadi; bu optimistik nusxa va keyinchalik yaqinlashtirishni talab qiladi",
-        "Xavfsizlik uchun",
-        "CRDT shuni talab qiladi"
+        "Server yuklamasini kamaytirish uchun: lokal qo'llangan tahrir keyin yuborilmaydi",
+        "Har tugmada tarmoqni kutish tajribani buzadi; nusxalar keyinroq yaqinlashtiriladi",
+        "Xavfsizlik uchun: matn server tekshirguncha faqat muallif qurilmasida qolishi kerak",
+        "CRDT shuni talab qiladi: markaziy serverli algoritmlarda lokal qo'llab bo'lmaydi"
       ],
       "answer": 1,
       "why": "NFR-1 (darhol ko'rinish) butun arxitekturani belgilaydi: mijozlar vaqtincha farqlanadi va algoritm ularni yaqinlashtiradi."
     },
     {
       "q": "Google Docs protokolida mijozda bir vaqtda nechta tasdiqlanmagan (yuborilgan, ACK siz) o'zgarish bo'lishi mumkin?",
-      "options": ["Cheksiz", "Faqat bitta; qolganlari ACK kelguncha kutilayotgan ro'yxatda", "Ikkita", "Har foydalanuvchi uchun 10 ta"],
+      "options": [
+        "Cheksiz: mijoz har bosilgan tugmani ACK kutmasdan yuboraveradi",
+        "Faqat bitta; qolganlari ACK kelguncha navbatda kutib turadi",
+        "Ikkita: biri transform qilinayotgan, ikkinchisi tarmoqda ketayotgan",
+        "Har foydalanuvchiga 10 tagacha, ortig'ini server rad etib qaytaradi"
+      ],
       "answer": 1,
       "why": "Bu qoida transform holatlarini soddalashtiradi va server har mijoz holatini kuzatmasligiga imkon beradi."
     },
     {
       "q": "CRDT matn tiplarida transform nima uchun kerak emas?",
       "options": [
-        "Chunki faqat bitta foydalanuvchi yozadi",
-        "Har belgi o'zgarmas global ID ga ega va kiritish pozitsiya emas, 'ID X dan keyin' sifatida ifodalanadi",
-        "Chunki server hamma narsani tartiblaydi",
-        "Chunki o'chirish taqiqlangan"
+        "Bir paytda bitta foydalanuvchi yozadi: lock parallel tahrirni to'sadi",
+        "Har belgida o'zgarmas global ID bor, kiritish \"ID X dan keyin\" deb beriladi",
+        "Markaziy server operatsiyalarni tartiblab, pozitsiyalarni o'zi to'g'rilaydi",
+        "CRDT da o'chirish taqiqlangan, shu sababli pozitsiyalar siljimaydi"
       ],
       "answer": 1,
       "why": "ID pozitsiya o'zgarsa ham o'zgarmaydi, operatsiyalar kommutativ bo'ladi."
@@ -38,10 +43,10 @@
     {
       "q": "CRDT ning OT ga nisbatan asosiy narxi qaysi?",
       "options": [
-        "Konvergensiya kafolati yo'q",
-        "Har belgi uchun ID va tombstone tufayli katta metadata va xotira",
-        "Oflayn ishlay olmaydi",
-        "Markaziy server majburiy"
+        "Konvergensiya kafolati yo'q: nusxalar farqlanib qolishi mumkin",
+        "Har bir belgi uchun ID va tombstone: katta metadata va xotira",
+        "Oflayn tahrir yo'q: har operatsiya server tasdig'ini kutadi",
+        "Markaziy transform serveri majburiy va u yagona bottleneck bo'ladi"
       ],
       "answer": 1,
       "why": "CRDT oflayn va P2P da kuchli, lekin metadata va tombstone tozalash narxi bor."
@@ -49,10 +54,10 @@
     {
       "q": "Figma bir xil obyektning bir xil xususiyatini ikki foydalanuvchi parallel o'zgartirsa nima qiladi?",
       "options": [
-        "Qiymatlarni o'rtacha qiladi",
-        "Serverga oxirgi kelgan qiymat yutadi (xususiyat bo'yicha LWW)",
-        "Foydalanuvchidan so'raydi",
-        "OT bilan transform qiladi"
+        "Ikki qiymatning o'rtachasini obyektga qo'yadi",
+        "Serverga oxirgi kelgan qiymat yutadi (xususiyat LWW)",
+        "Ikkalasini konflikt qilib saqlab, foydalanuvchidan so'raydi",
+        "Google Docs kabi ikkalasini OT bilan transform qiladi"
       ],
       "answer": 1,
       "why": "Figma server-authoritative va xususiyat darajasida last-writer-wins ishlatadi."
@@ -60,10 +65,10 @@
     {
       "q": "Ikki session server bir hujjatni o'zini egasi deb hisoblamoqda. Hujjat buzilishidan nima himoya qiladi?",
       "options": [
-        "WebSocket ping",
-        "Lease + epoch fencing va (doc_id, revision) noyob kaliti bilan shartli log yozish",
-        "Mijoz tomonidagi undo",
-        "CDN"
+        "WebSocket ping: javob bermagan server egalikdan darhol chiqadi",
+        "Lease, epoch fencing va (doc_id, revision) bilan shartli log yozish",
+        "Mijozdagi undo: buzilgan tahrirlarni foydalanuvchining o'zi bekor qiladi",
+        "CDN: hujjat nusxasi keshda turgani uchun ikki yozuv ta'sir qilmaydi"
       ],
       "answer": 1,
       "why": "Ikkinchi egasi bir xil revision ni yoza olmaydi va eski epoch yozuvlari rad etiladi."
@@ -71,10 +76,10 @@
     {
       "q": "Server operatsiyani boshqa mijozlarga tarqatib, keyin logga yozishdan oldin o'ldi. Qanday muammo bo'ladi?",
       "options": [
-        "Hech qanday",
-        "Boshqa mijozlar logda yo'q revision ni ko'rgan bo'ladi va tiklangan server bilan farqlanadi",
-        "Faqat presence yo'qoladi",
-        "Snapshot buziladi"
+        "Hech qanday: mijoz nusxasi yetarli, server uni qayta so'rab oladi",
+        "Mijozlar logda yo'q revision ni ko'rgan bo'lib, serverdan farqlanadi",
+        "Faqat presence va kursor yo'qoladi, matn esa mijozda saqlanadi",
+        "Oxirgi snapshot buzilib, hujjatni logdan qayta tiklab bo'lmay qoladi"
       ],
       "answer": 1,
       "why": "Xavfsiz tartib: avval logga durable yozish, keyin ACK va tarqatish."
@@ -88,10 +93,10 @@
     {
       "q": "Transform funksiyasidagi nozik bug nusxalarni jim farqlantirishi mumkin. Qaysi mexanizm buni aniqlaydi?",
       "options": [
-        "Mijoz va server hujjat holati hash ini davriy solishtirib, farq bo'lsa serverdan qayta yuklash",
-        "Presence xabarlari",
-        "Rate limiting",
-        "Snapshot larni o'chirish"
+        "Mijoz va server hujjat holati hash'ini davriy solishtirib turish",
+        "Presence xabarlari: kursorlar ko'rinishi matn bir xilligini isbotlaydi",
+        "Rate limiting: operatsiya sekin kelsa, transform nusxani buzolmaydi",
+        "Snapshot'ni o'chirib, hujjatni mijozning lokal nusxasidan tiklash"
       ],
       "answer": 0,
       "why": "Hash solishtirish farqlanishni aniqlaydi va o'z-o'zini tuzatishga imkon beradi."

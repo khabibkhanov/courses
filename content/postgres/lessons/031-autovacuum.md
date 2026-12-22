@@ -19,45 +19,45 @@ quiz:
       - "20% ga teng 200 000, lekin threshold 50 ham shartga kiradi, shuning uchun 200 050 dan oshganda"
       - "Jadvalning 20% i emas, faqat 100 000 000 dan ortiq o'zgarishda"
     answer: 2
-    explain: "Formula: threshold + scale_factor * reltuples = 50 + 0.2 * 1 000 000 = 200 050. Natija autovacuum_vacuum_max_threshold (100 000 000) dan kichik, shuning uchun cheklov qo'llanmaydi. To'rtinchi variant max threshold'ni chegara emas, shart deb noto'g'ri tushunadi."
+    explain: "Formula: threshold + scale_factor * reltuples = 50 + 0.2 * 1 000 000 = 200 050. Natija autovacuum_vacuum_max_threshold (100 000 000) dan kichik, shuning uchun cheklov qo'llanmaydi. 100 000 000 dan ortiq o'zgarish kerak degan javob max threshold'ni yuqori chegara emas, shart deb noto'g'ri tushunadi."
   - q: "1 milliard qatorli jadvalda default'lar bilan autovacuum qachon ishga tushadi? (PostgreSQL 19)"
     options:
-      - "200 000 050 o'zgarishdan keyin: faqat scale factor hisoblanadi"
-      - "100 000 000 o'zgarishdan keyin: autovacuum_vacuum_max_threshold formula natijasini cheklaydi"
-      - "Hech qachon: katta jadvallar autovacuum'dan chiqarib tashlangan"
-      - "50 o'zgarishdan keyin"
+      - "200 000 050 o'zgarishdan keyin: faqat threshold va scale factor hisoblanadi"
+      - "100 000 000 o'zgarishdan keyin: max threshold formula natijasini cheklab qo'yadi"
+      - "Ishga tushmaydi: juda katta jadvallar default bo'yicha autovacuum'dan chiqarilgan"
+      - "50 o'zgarishdan keyin: base threshold oshishi bilanoq vacuum boshlanib ketadi"
     answer: 1
     explain: "Formula min(max_threshold, 50 + 0.2 * 1e9) = min(100 000 000, 200 000 050) = 100 000 000. 19 hujjatida bu chegara default 100 000 000 deb berilgan va -1 bilan o'chiriladi. Cheklov bo'lmasa katta jadval 200 million dead tuple to'plagandan keyingina tozalanardi."
   - q: "Faqat INSERT qilinadigan log jadvali bor (UPDATE va DELETE yo'q). Bir marta VACUUM FREEZE bajarilgandan keyin autovacuum bu jadvalni insert threshold bo'yicha ancha kamroq ishga tushiradi. Sababi nima?"
     options:
-      - "Insert threshold formulasida jadval o'lchami unfrozen sahifalar ulushi bilan ko'paytiriladi; hamma sahifa frozen bo'lsa, scale factor qismi nolga tushadi va faqat base threshold qoladi"
-      - "FREEZE jadvalni autovacuum ro'yxatidan o'chiradi"
-      - "FREEZE autovacuum_vacuum_insert_threshold ni -1 qiladi"
-      - "Frozen jadvalda INSERT yangi tuple yaratmaydi"
+      - "Insert threshold'ning scale factor qismi unfrozen sahifalar ulushiga ko'paytiriladi"
+      - "FREEZE jadvalni butunlay frozen deb belgilab, autovacuum ro'yxatidan chiqarib tashlaydi"
+      - "FREEZE shu jadval uchun `autovacuum_vacuum_insert_threshold` qiymatini -1 qilib qo'yadi"
+      - "Frozen jadvalga INSERT bo'sh joyni qayta ishlatadi va insert hisoblagichi oshmaydi"
     answer: 0
-    explain: "Insert threshold = base + scale_factor * reltuples * (unfrozen ulush), ulush 1 - relallfrozen / relpages. Hammasi frozen bo'lsa ulush 0 va chegara faqat base (default 1000). Yangi INSERT'lar unfrozen sahifalarni yaratadi va ulush o'sadi. Boshqa variantlar bunday mexanizm yo'qligini ko'rsatmaydi."
+    explain: "Insert threshold = base + scale_factor * reltuples * (unfrozen ulush), ulush 1 - relallfrozen / relpages. Hammasi frozen bo'lsa ulush 0 va chegara faqat base (default 1000). Yangi INSERT'lar unfrozen sahifalarni yaratadi va ulush o'sadi."
   - q: "postgresql.conf'da autovacuum = off. Jadvaldagi xid yoshi autovacuum_freeze_max_age ga yetdi. Nima bo'ladi?"
     options:
-      - "Hech narsa: autovacuum o'chirilgan"
-      - "Server ogohlantirish beradi, lekin VACUUM'ni DBA o'zi ishga tushirishi kerak"
-      - "Autovacuum baribir ishga tushadi: wraparound'dan himoya uchun majburiy vacuum autovacuum o'chirilganda ham ishlaydi"
-      - "Server to'xtaydi"
+      - "Hech narsa: `autovacuum = off` majburiy wraparound vacuum'ni ham o'chirib qo'yadi"
+      - "Server ogohlantirish yozadi, VACUUM'ni esa DBA qo'lda ishga tushirishi shart bo'ladi"
+      - "Autovacuum wraparound'dan himoya uchun baribir majburiy vacuum boshlaydi"
+      - "Server o'zini to'xtatadi va single-user rejimida VACUUM qilinishini kutadi"
     answer: 2
     explain: "Hujjat: autovacuum o'chirilgan bo'lsa ham, tizim transaction ID wraparound'ni oldini olish uchun autovacuum jarayonlarini ishga tushiradi. Bu vacuum qulf to'qnashuvida avtomatik bekor qilinmaydi (32-dars). Jadval darajasidagi autovacuum_enabled = false ham xuddi shunday istisno qiladi."
   - q: "Katta partitioned jadval yangi to'ldirildi, lekin so'rovlar yomon reja tanlaydi. Partitions doim autovacuum/autoanalyze bilan tozalanmoqda. Nega parent jadval statistikasi eskirgan?"
     options:
-      - "Autovacuum partitions'larni emas, faqat parent'ni tozalaydi"
-      - "autovacuum_naptime partitioned jadvallar uchun 24 soat"
-      - "Parent statistikasi har soat avtomatik yangilanadi, muammo boshqada"
-      - "Partitioned jadval o'zi tuple saqlamaydi, shuning uchun autovacuum parent'ni umuman qayta ishlamaydi va ANALYZE ham ishga tushirmaydi; parent'ga qo'lda ANALYZE kerak"
+      - "Autovacuum partition'larga tegmay, faqat parent'ni tozalaydi, shuning uchun reja buziladi"
+      - "autovacuum_naptime partitioned jadvallar uchun 24 soat, statistika hali yetib kelmagan"
+      - "Parent statistikasi partition'lardan har soatda yig'iladi, muammo statistikada emas"
+      - "Parent tuple saqlamaydi, autovacuum uni ANALYZE qilmaydi: buni qo'lda bajarish kerak"
     answer: 3
     explain: "Hujjat: autovacuum partitions'larni oddiy jadval kabi qayta ishlaydi, lekin partitioned parent'ning statistikasini yangilamaydi. Parent'ga ANALYZE'ni ilk to'ldirishdan keyin va ma'lumot taqsimoti sezilarli o'zgarganda qo'lda chaqirish kerak (88-dars)."
   - q: "PostgreSQL 19 autovacuum jadvallarni scoring bilan tartiblaydi. Eski (19 gacha) tartibga qaytish uchun nima qilish kerak?"
     options:
-      - "autovacuum_naptime ni 0 qilish"
-      - "Hamma autovacuum_*_score_weight parametrlarini 0.0 qilish: tartib pg_class'dagi ro'yxat tartibiga qaytadi"
-      - "autovacuum_max_workers ni 1 qilish"
-      - "pg_stat_autovacuum_scores view'ni o'chirish"
+      - "`autovacuum_naptime`'ni 0 qilib, scoring hisoblanishiga vaqt qoldirmaslik"
+      - "Hamma `autovacuum_*_score_weight` parametrlarini 0.0 qilib qo'yish"
+      - "`autovacuum_max_workers`'ni 1 qilib, jadvallarni bittalab ishlash"
+      - "`pg_stat_autovacuum_scores` view'ini o'chirib, scoring'ni to'xtatish"
     answer: 1
     explain: "Hujjat: oldingi strategiyaga (jadvallar pg_class'da ro'yxatlangan tartibda) qaytish uchun barcha weight parametrlari 0.0 qilinadi; aks holda ular tegishli komponent ballariga ko'paytiriladi. View faqat ma'lumot ko'rsatadi va tartibga ta'sir qilmaydi."
 task:

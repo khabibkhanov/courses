@@ -4,10 +4,10 @@
     {
       "q": "Nega tugun `typedef struct node { int number; struct node *next; } node;` deb yoziladi, `typedef struct { int number; node *next; } node;` emas?",
       "options": [
-        "Ikkinchi variant ham ishlaydi, faqat uslubga zid",
-        "next maydoni e'lon qilinayotganda `node` typedef nomi hali mavjud emas, `struct node` teg nomi esa birinchi qatordan ma'lum",
-        "Teg nomi bo'lmasa, struct heap'da saqlanmaydi",
-        "Teg nomi sizeof(node) ni kichraytiradi"
+        "Ikkinchi yozuv ham kompilyatsiya bo'ladi, faqat qabul qilingan uslubga zid",
+        "next e'lon qilinayotganda `node` nomi hali yo'q, `struct node` tegi esa ma'lum",
+        "Teg nomi bo'lmasa, bunday struct uchun heap'da malloc bilan joy olib bo'lmaydi",
+        "Teg nomi kompilyatorga sizeof(node) ni kichikroq qilib joylashga imkon beradi"
       ],
       "answer": 1,
       "why": "typedef nomi yopuvchi } dan keyin paydo bo'ladi. Struct o'z tipiga ko'rsatkichni faqat teg nomi orqali e'lon qila oladi."
@@ -15,10 +15,10 @@
     {
       "q": "Brauzer muhitida (wasm32) `struct node { int number; struct node *next; }` 8 bayt. x86-64 da sizeof(node) qancha va nega?",
       "options": [
-        "12: 4 + 8",
-        "8: o'lcham platformaga bog'liq emas",
-        "16: 4 bayt int, 4 bayt padding, 8 bayt ko'rsatkich (8 ga karrali manzilda)",
-        "24: malloc xizmat ma'lumoti sizeof ga kiradi"
+        "12: 4 bayt int va 8 bayt ko'rsatkich padding'siz ketma-ket joylashadi",
+        "8: struct o'lchami platformaga bog'liq emas, wasm32 dagi bilan bir xil",
+        "16: int (4), padding (4) va 8 baytga tekislangan ko'rsatkich (8)",
+        "24: 16 bayt maydonlarga malloc'ning 8 bayt xizmat ma'lumoti qo'shiladi"
       ],
       "answer": 2,
       "why": "x86-64 da ko'rsatkich 8 bayt va 8 ga tekislanadi, shuning uchun int dan keyin 4 bayt padding. malloc xizmat ma'lumoti sizeof ga kirmaydi."
@@ -26,10 +26,10 @@
     {
       "q": "Boshiga qo'shishda quyidagi tartib yozildi: `list = n; n->next = list;`. Natija nima?",
       "options": [
-        "Yangi tugun o'ziga ko'rsatadi va eski ro'yxatning manzili yo'qoladi (leak, sikl)",
-        "To'g'ri ishlaydi, tartib muhim emas",
-        "Kompilyatsiya xatosi",
-        "Yangi tugun ro'yxat oxiriga tushadi"
+        "Yangi tugun o'ziga ko'rsatib qoladi va eski ro'yxat manzili yo'qoladi",
+        "To'g'ri ishlaydi: ikkala o'zlashtirishning tartibi ahamiyatga ega emas",
+        "Kompilyatsiya xatosi: list ga n->next dan oldin yozib bo'lmaydi",
+        "Yangi tugun boshiga emas, eski ro'yxatning oxiriga ulanib qoladi"
       ],
       "answer": 0,
       "why": "list = n dan keyin list ham n ga ko'rsatadi, shuning uchun n->next = list tugunni o'ziga ulaydi. Eski boshning manzili hech qayerda qolmaydi."
@@ -37,10 +37,10 @@
     {
       "q": "Quyidagi sikl nima uchun xato? `for (node *p = list; p != NULL; p = p->next) free(p);`",
       "options": [
-        "free(NULL) chaqiriladi va dastur to'xtaydi",
-        "Sikl oxirgi tugunni bo'shatmaydi",
-        "Xato yo'q, bu ro'yxatni bo'shatishning standart usuli",
-        "p = p->next free(p) dan keyin bajariladi: bo'shatilgan tugundan o'qish (use-after-free)"
+        "Oxirgi qadamda free(NULL) chaqiriladi va dastur shu yerda to'xtaydi",
+        "p != NULL sharti sabab oxirgi tugun bo'shatilmay qoladi",
+        "Xato yo'q: bu bir bog'lamli ro'yxatni bo'shatishning standart usuli",
+        "p = p->next free(p) dan keyin ishlaydi: bu use-after-free xatosi"
       ],
       "answer": 3,
       "why": "for ning uchinchi qismi tanadan keyin ishlaydi. next free dan oldin tmp ga olinishi kerak."
@@ -48,10 +48,10 @@
     {
       "q": "3 tugunli ro'yxatda (wasm32, tugun 8 bayt) faqat `free(list);` chaqirildi. Brauzer muhitining leak hisoboti nima deydi?",
       "options": [
-        "Leak yo'q: free butun ro'yxatni bo'shatadi",
-        "16 bayt bo'shatilmagan, 2 ta blokda (3 ta malloc, 1 ta free)",
-        "24 bayt bo'shatilmagan, 3 ta blokda",
-        "8 bayt bo'shatilmagan, 1 ta blokda"
+        "Leak yo'q: birinchi tugun free qilinsa, butun ro'yxat bo'shaydi",
+        "16 bayt 2 ta blokda bo'shatilmagan",
+        "24 bayt 3 ta blokda bo'shatilmagan",
+        "8 bayt 1 ta blokda bo'shatilmagan"
       ],
       "answer": 1,
       "why": "free blok ichidagi ko'rsatkichlar haqida bilmaydi va faqat bitta tugunni bo'shatadi. Qolgan 2 x 8 = 16 bayt yo'qoladi."
@@ -65,21 +65,21 @@
     {
       "q": "Pointer-to-pointer usulida o'chirish (`node **link`) prev/cur usulidan nimasi bilan qulay?",
       "options": [
-        "Bosh tugunni o'chirish uchun alohida if kerak bo'lmaydi: link list o'zgaruvchisining ham, biror next maydonining ham manzili bo'la oladi",
-        "Qidirish O(log n) ga tushadi",
-        "free chaqirish shart bo'lmaydi",
-        "Ro'yxat avtomatik ravishda saralanadi"
+        "Bosh tugunni o'chirishga alohida if kerak bo'lmaydi",
+        "Kerakli tugunni qidirish O(n) dan O(log n) ga tushadi",
+        "O'chirilgan tugun uchun free chaqirish shart bo'lmay qoladi",
+        "O'chirishdan keyin ro'yxat tartibi o'zi saralanib boradi"
       ],
       "answer": 0,
-      "why": "O'chirish har doim qandaydir ko'rsatkichni o'zgartirish. link shu ko'rsatkichning manzilini saqlaydi, shuning uchun *link = victim->next bosh, o'rta va oxir uchun bir xil."
+      "why": "O'chirish har doim qandaydir ko'rsatkichni o'zgartirish. link shu ko'rsatkichning manzilini saqlaydi: u list o'zgaruvchisining ham, biror next maydonining ham manzili bo'la oladi. Shuning uchun *link = victim->next bosh, o'rta va oxir uchun bir xil."
     },
     {
       "q": "Saralangan linked list'da qidirishni binary search bilan tezlashtirish mumkinmi?",
       "options": [
-        "Ha, O(log n) bo'ladi, xuddi massivdagidek",
-        "Ha, lekin faqat doubly linked list'da",
-        "Yo'q: o'rtadagi tugunga sakrab bo'lmaydi, unga yetishning o'zi O(n) qadam",
-        "Yo'q, chunki saralangan ro'yxatda qidirish O(1)"
+        "Ha, saralangan bo'lsa O(log n) bo'ladi, xuddi saralangan massivdagidek",
+        "Ha, lekin doubly linked list'da, chunki ikkala tomonga yurish mumkin",
+        "Yo'q: o'rtadagi tugunga sakrab bo'lmaydi, unga yetish O(n)",
+        "Yo'q, chunki saralangan ro'yxatda qidirish shundoq ham O(1) vaqt oladi"
       ],
       "answer": 2,
       "why": "Binary search random access'ga tayanadi. Ro'yxatda i-tugunga faqat boshdan i qadam bilan yetiladi, doubly linked list ham buni o'zgartirmaydi."
@@ -87,10 +87,10 @@
     {
       "q": "Massiv va linked list bo'ylab yurish ikkalasi ham O(n). Nega amalda massiv ko'pincha bir necha marta tezroq?",
       "options": [
-        "Kompilyator linked list sikllarini optimizatsiya qila olmaydi",
-        "Massiv elementlari yonma-yon: protsessor xotirani bloklar (cache line) bilan o'qiydi va qo'shni elementlar cache'da bo'ladi, tugunlar esa heap bo'ylab sochilgan",
-        "Linked list'da har qadamda malloc chaqiriladi",
-        "Massiv elementlari kichikroq tipda saqlanadi"
+        "Kompilyator linked list sikllarini ko'rsatkichlar sababli umuman optimizatsiya qila olmaydi",
+        "Massiv elementlari yonma-yon va cache line bilan o'qiladi, tugunlar esa heap'da sochilgan",
+        "Linked list bo'ylab yurishda har qadamda yashirin malloc va free chaqiruvi bajariladi",
+        "Massiv elementlari kichikroq tipda saqlanadi, shuning uchun har biri tezroq qo'shiladi"
       ],
       "answer": 1,
       "why": "Bu cache locality. Big O konstantalarni yashiradi, xotiraga murojaat narxi esa aynan shu konstantada."
@@ -98,10 +98,10 @@
     {
       "q": "Doubly linked list bir yo'nalishli ro'yxatga nisbatan qaysi amalni yaxshilaydi?",
       "options": [
-        "i-elementga murojaatni O(1) qiladi",
-        "Tugunlar xotirasini kamaytiradi",
-        "Ro'yxatni free qilishni keraksiz qiladi",
-        "Ko'rsatkichi ma'lum tugunni oldingisini qidirmasdan O(1) da o'chirish va ikki yo'nalishda yurish"
+        "Boshdan yurmasdan i-elementga to'g'ridan-to'g'ri O(1) da murojaat qilish",
+        "Har tugun xotirasini kamaytirib, cache'ga ko'proq tugun sig'dirish",
+        "Ro'yxatni free qilishni keraksiz qilish: tugunlar bir-birini ushlaydi",
+        "Ko'rsatkichi ma'lum tugunni O(1) da o'chirish va ikkala tomonga yurish"
       ],
       "answer": 3,
       "why": "prev ko'rsatkichi oldingi tugunni beradi. Evaziga har tugun bitta ko'rsatkichga kattalashadi va har o'zgarishda ikki baravar ko'p ko'rsatkich yangilanadi."

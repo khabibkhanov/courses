@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "To'rt turdagi qulfdan qaysi birida deadlock aniqlash va tranzaksiya oxirida avtomatik bo'shash bor, shuning uchun foydalanuvchi so'rovlariga tegishli hamma narsa shu orqali o'tadi?"
     options:
-      - "Spinlock: u eng tez, shuning uchun hamma joyda ishlatiladi"
-      - "LWLock: u shared va eksklyuziv rejimlarga ega va deadlock'ni aniqlaydi"
-      - "SIReadLock: u serializable tranzaksiyalar uchun, shuning uchun hamma narsani qamrab oladi"
-      - "Regular (heavyweight) lock: jadval, qator uchun tranzaksiya ID'si va boshqa obyektlarga, deadlock detector bilan va tranzaksiya oxirida o'zi bo'shaydi"
+      - "Spinlock: u eng tez va eng past darajadagi qulf, shuning uchun hamma joyda ishlatiladi"
+      - "LWLock: unda shared va exclusive rejim bor, deadlock ham aniqlanadi"
+      - "SIReadLock: serializable predicate qulfi, shuning uchun hammasini qamraydi"
+      - "Regular (heavyweight) lock: deadlock detector bor, tranzaksiya oxirida bo'shaydi"
     answer: 3
     explain: "README: regular qulflar foydalanuvchi so'rovlari uchun mo'ljallangan, jadval bilan boshqariladigan rejimlarga, to'liq deadlock aniqlashga va tranzaksiya oxirida avtomatik bo'shashga ega. Spinlock va LWLock'da deadlock aniqlash yo'q (LWLock xatoda avtomatik bo'shaydi, tranzaksiya oxirida emas). SIReadLock serializable izolyatsiyaning predicate qulfi (24-dars)."
   - q: "`pg_stat_activity` ni sanab chiqdingiz: 40 ta faol sessiya `wait_event_type = LWLock`, `wait_event = LockManager` da turibdi, CPU esa band. Eng ehtimoliy sabab?"
     options:
-      - "Ko'p qisqa so'rov ko'p relation (masalan, ko'p bo'limli jadvalning har bo'limi va indeksi) qulflaydi: fast-path slotlari yetmaydi va qulflar lock table partition'lari LWLock'lari uchun talashadi"
-      - "Ko'p sessiya bir qatorni yangilayapti: bu qator qulfining oddiy kutishi"
-      - "Disk sekin: ma'lumot fayllari o'qilishi kutilyapti"
-      - "Mijoz ilovalari so'rov yubormayapti: sessiyalar bo'sh"
+      - "Ko'p relation qulflanib fast-path yetmayapti, lock table LWLock'lari talashilyapti"
+      - "Ko'p sessiya bitta qatorni yangilayapti va qator qulfi navbatida turibdi"
+      - "Disk sekin: backend'lar ma'lumot fayllaridan sahifa o'qilishini kutyapti"
+      - "Mijoz ilovalari keyingi so'rovni kech yuboryapti, backend'lar bo'sh turibdi"
     answer: 0
     explain: "`LockManager` regular lock table partition'lari LWLock'larini bildiradi (16 ta partition). Ularga talash fast path'ga sig'magan qulflar ko'p bo'lganda kuchayadi (65-dars). Qator qulfini kutish `Lock: transactionid` ko'rinishida bo'lardi, disk kutishi `IO: DataFileRead` ko'rinishida, bo'sh mijoz esa `Client: ClientRead`."
   - q: "Sessiya `state = idle`, `wait_event_type = Client`, `wait_event = ClientRead`. Bu nimani anglatadi?"
     options:
-      - "Baza sekin: backend ma'lumot o'qishni kutyapti"
-      - "Backend boshqa tranzaksiyaning qulfini kutyapti"
-      - "Backend mijozdan keyingi buyruq kelishini kutyapti: bu normal holat va bazaning muammosi emas (agar `idle in transaction` bo'lmasa)"
-      - "Backend deadlock aniqlash tekshiruvini bajaryapti"
+      - "Baza sekin: backend mijozga kerakli ma'lumotni diskdan o'qishni kutyapti"
+      - "Backend boshqa tranzaksiya ushlab turgan qulfning bo'shashini kutyapti"
+      - "Backend mijozdan keyingi buyruqni kutyapti: bu odatiy bo'sh turish holati"
+      - "Backend `deadlock_timeout` o'tgach, deadlock tekshiruvini bajaryapti"
     answer: 2
     explain: "Client turi: server mijoz tomonidagi faollikni kutyapti. `idle` holatda `ClientRead` oddiy: so'rov yo'q. `idle in transaction` bilan birga bo'lsa, mijoz tranzaksiyani ochiq qoldirgan va qulflarini ushlab turgan bo'ladi (28-dars). Qulf kutishi `Lock` turida, disk esa `IO` turida ko'rinadi."
   - q: "Nega bitta marta `SELECT wait_event FROM pg_stat_activity` ning natijasiga qarab xulosa chiqarish yetarli emas?"
     options:
-      - "Chunki `wait_event` ustuni faqat superuser uchun to'ldiriladi"
-      - "Chunki wait event joriy lahzadagi holat: u millisekundlarda o'zgaradi. Doimiy muammo faqat ko'p marta olingan namunalarda (masalan, sekundiga bir marta) tez-tez uchragan kutish sifatida ko'rinadi"
-      - "Chunki `wait_event` faqat server qayta ishga tushirilgandan keyin yig'iladi"
-      - "Chunki bitta so'rovda hamma wait event'lar yig'indisi `NULL` bo'ladi"
+      - "Chunki `wait_event` ustuni oddiy foydalanuvchiga hech qachon ko'rsatilmaydi, superuser kerak"
+      - "Chunki u lahzalik holat: doimiy muammo ko'p namunada takrorlangan kutish bo'lib ko'rinadi"
+      - "Chunki `wait_event` server ishga tushganidan beri yig'iladi va eski kutishlarni aralashtiradi"
+      - "Chunki u backend'ning oxirgi tugagan so'rovidagi eng uzun kutishni ko'rsatadi, hozirgisini emas"
     answer: 1
     explain: "pg_stat_activity kumulyativ emas: u har backend'ning hozirgi kutishini ko'rsatadi (`NULL` bo'lsa, u CPU'da ishlayapti). Shuning uchun sistematik diagnostika uchun namunalarni tez-tez yig'ib, wait event bo'yicha sanash kerak: ko'p uchragan kutish vaqtning katta qismi shunda o'tayotganini bildiradi. Bu darsdagi mashq aynan shu hisob."
   - q: "`Lock: transactionid` va `Lock: relation` kutishlarini farqlang."
     options:
-      - "Ikkalasi bir xil: ikkalasi ham jadval qulfini bildiradi"
-      - "`transactionid`: LWLock turidagi kutish; `relation`: IO turidagi"
-      - "`transactionid`: boshqa tranzaksiyaning tugashini kutish (odatda qator qulfi yoki unique kalit); `relation`: jadval yoki indeksga heavyweight qulf kutish (masalan, navbatdagi ALTER TABLE)"
-      - "`transactionid`: faqat deadlock'da paydo bo'ladi; `relation`: hamma `SELECT` larda"
+      - "Farqi yo'q: ikkalasi ham jadval qulfini kutish, ularni faqat `pg_locks` dagi yozuvi ajratadi"
+      - "`transactionid`: LWLock turidagi ichki kutish; `relation`: jadval faylini o'qishdagi IO kutishi"
+      - "`transactionid`: boshqa tranzaksiya tugashini kutish; `relation`: jadval qulfini kutish"
+      - "`transactionid`: faqat deadlock paytida chiqadi; `relation`: har bir oddiy `SELECT` da chiqadi"
     answer: 2
     explain: "Lock turidagi wait event nomlari `pg_locks.locktype` bilan bir xil (laboratoriyada 12 tasi mos tushadi). `relation` jadval/indeks qulfi, `transactionid` esa boshqa tranzaksiya tugashini kutish: qator qulflari shu orqali kutiladi (66-dars). Ikkalasi ham Lock turida, LWLock yoki IO emas."
   - q: "Spinlock va LWLock kutishi o'rtasidagi muhim farq nima?"
     options:
-      - "Spinlock'da kutuvchi uxlaydi, LWLock'da CPU'da aylanadi"
-      - "Spinlock'da kutuvchi CPU'da band aylanadi (busy-loop) va juda uzoq kutsa xato beradi; LWLock'da kutuvchi semaphore'da uxlaydi va CPU sarflamaydi"
-      - "Ikkalasida ham kutuvchi uxlaydi, farq faqat rejimlar sonida"
-      - "Spinlock foydalanuvchi so'rovlari uchun, LWLock ichki ma'lumot tuzilmalari uchun"
+      - "Spinlock'da kutuvchi semaphore'da uxlaydi, LWLock'da esa CPU'da band aylanib turadi"
+      - "Spinlock kutuvchisi CPU'da aylanadi, LWLock kutuvchisi esa semaphore'da uxlaydi"
+      - "Ikkalasida kutuvchi uxlaydi, farq faqat rejimlar sonida va deadlock aniqlashda"
+      - "Spinlock foydalanuvchi so'rovlariga, LWLock esa ichki tuzilmalarga xizmat qiladi"
     answer: 1
-    explain: "README: spinlock bo'yicha kutuvchilar qulf olinguncha aylanadi va u bir daqiqa atrofida olinmasa xato beriladi (u uchun deadlock aniqlash yo'q). LWLock kutuvchisi semaphore'da bloklanadi va CPU sarflamaydi, kutish tartibi kelish tartibi bo'yicha. Foydalanuvchi so'rovlari uchun regular lock ishlatiladi, oxirgi variant teskari."
+    explain: "README: spinlock bo'yicha kutuvchilar qulf olinguncha aylanadi (busy-loop) va u bir daqiqa atrofida olinmasa xato beriladi (u uchun deadlock aniqlash yo'q). LWLock kutuvchisi semaphore'da bloklanadi va CPU sarflamaydi, kutish tartibi kelish tartibi bo'yicha. Foydalanuvchi so'rovlari uchun spinlock emas, regular lock ishlatiladi."
   - q: "`pg_stat_activity` da `wait_event_type` va `wait_event` ikkalasi ham `NULL`, `state = active`. Bu nimani bildiradi?"
     options:
-      - "Backend hozir hech narsani kutmayapti: u CPU'da ishlayapti (yoki kutish shu lahzada qayd etilmagan)"
-      - "Backend osilib qolgan va uni tugatish kerak"
-      - "Statistika yig'ish o'chirilgan"
-      - "Backend deadlock'ga tushgan"
+      - "Backend hech narsani kutmayapti: u CPU'da ishlayapti"
+      - "Backend osilib qolgan, uni majburan tugatish kerak"
+      - "Statistika yig'ish o'chirilgani uchun kutish yozilmayapti"
+      - "Backend deadlock'ga tushgan va tekshiruvni kutyapti"
     answer: 0
     explain: "NULL wait event faol backend hozir hech narsani kutmayotganini ko'rsatadi, ya'ni hisob-kitob qilyapti. Tez-tez shunday namunalar so'rov CPU bilan bog'liqligini bildiradi. Deadlock'ga tushgan backend `Lock` turidagi kutishda bo'lardi, statistika sozlamasi esa wait event'ga bog'liq emas."
 task:

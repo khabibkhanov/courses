@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Darsdagi ushlashda server avval FIN yubordi, mijoz esa uni ACK qildi, lekin o'z FIN'ini 0.3 s keyin yubordi. Shu oraliqda mijoz qaysi holatda va uzoq cho'zilsa nimani bildiradi?"
     options:
-      - "FIN_WAIT_2: mijoz serverning FIN'ini kutmoqda"
-      - "CLOSE_WAIT: FIN keldi, ilova hali socket'ni yopmagan; ko'p va uzoq turgan CLOSE_WAIT odatda ilovadagi yopilmagan socket (sizish) belgisi"
-      - "TIME_WAIT: mijoz faol yopuvchi"
-      - "LAST_ACK: mijoz oxirgi ACK'ni kutmoqda"
+      - "FIN_WAIT_2: mijoz serverning FIN'ini hali kutyapti; uzayishi server ilovasi qotganini bildiradi"
+      - "CLOSE_WAIT: ilova socket'ni hali yopmagan; uzoq turishi odatda socket sizishi belgisi"
+      - "TIME_WAIT: mijoz faol yopuvchi bo'lib 2*MSL kutyapti; uzayishi port'lar tugashini bildiradi"
+      - "LAST_ACK: mijoz oxirgi ACK'ni kutyapti; uzayishi yo'lda paketlar yo'qolayotganini bildiradi"
     answer: 1
     explain: "FIN'ni qabul qilib ACK yuborgan tomon ilova `close()` chaqirguncha CLOSE_WAIT'da turadi: yadro o'zi yopmaydi. FIN_WAIT_2 va TIME_WAIT faol yopuvchining holatlari, LAST_ACK esa CLOSE_WAIT'dan keyin FIN yuborilgach boshlanadi."
   - q: "API gateway'da `ss -tan` 25 000 ta TIME_WAIT ko'rsatdi, orqadagi servislarga ulanishlar uchun. Gateway har so'rovdan keyin ulanishni o'zi yopadi. Nima to'g'ri?"
     options:
-      - "TIME_WAIT'ni `tcp_max_tw_buckets` ni kamaytirib yo'qotish kerak"
-      - "Bu servislarning xatosi: ular ulanishni kech yopmoqda"
-      - "TIME_WAIT faqat server tomonida bo'ladi, shuning uchun bu hisobot xato"
-      - "TIME_WAIT'ni faol yopuvchi ushlab turadi, ya'ni gateway; yechim ulanishlarni qayta ishlatish (keep-alive pool), chunki har yopish yangi TIME_WAIT beradi"
+      - "`tcp_max_tw_buckets` ni kamaytirib, TIME_WAIT yozuvlarini yo'qotish kerak"
+      - "Bu servislarning xatosi: ular ulanishni kech yopib, gateway'da TIME_WAIT yig'yapti"
+      - "TIME_WAIT faqat server tomonida bo'ladi, demak `ss` hisoboti xato o'qilgan"
+      - "Faol yopuvchi gateway'ning o'zi; u keep-alive pool ishlatishi kerak"
     answer: 3
     explain: "2*MSL kutish faol yopuvchida bo'ladi va 4-tuple'ni band qiladi. Kamaytirish hujjatda ham tavsiya etilmaydi (yozuv darhol o'chiriladi, himoya yo'qoladi). Ulanishni qayta ishlatish yangi ulanish va TIME_WAIT sonini kamaytiradi."
   - q: "Node.js klient keep-alive ulanishda ba'zan `ECONNRESET` / `socket hang up` oladi. Ushlashda: server FIN yuborgan (idle timeout), klient 0.3 s keyin so'rov yuborgan, server RST bilan javob bergan. Sabab nima?"
     options:
-      - "Klient yopilgan ulanishga yozdi: server FIN yuborib socket'ni yopgan, FIN klientga yetmasdan (yoki ilova ko'rmasdan) so'rov ketdi va yopilgan socket RST qaytardi"
-      - "Server TCP buferi to'lib ketdi"
-      - "RST har doim firewall'dan keladi"
-      - "TIME_WAIT tugamagan edi"
+      - "Klient server FIN yuborib yopib bo'lgan ulanishga so'rov yozdi"
+      - "Server TCP buferi to'lib ketdi va ulanishni RST bilan uzdi"
+      - "Yo'ldagi firewall idle ulanishni o'zi RST bilan kesib tashladi"
+      - "Eski TIME_WAIT tugamagani uchun server yangi so'rovni rad etdi"
     answer: 0
     explain: "Server idle ulanishni yopganda klient FIN'ni olguncha yangi so'rov yuborishi mumkin: bu poyga. Yopilgan socket'ga kelgan ma'lumotga yadro RST yuboradi; ushlashda klientning keyingi yozishi `EPIPE` bilan tugadi, javob kutayotgan o'qish esa `ECONNRESET` bilan tugashi mumkin (Node.js'da `socket hang up`). Yechim: klient keep-alive timeout'ini serverdan qisqa qiling va idempotent so'rovni yangi ulanishda takrorlang (60-dars)."
   - q: "Mijoz `shutdown(SHUT_WR)` qildi va javobni kutmoqda; server FIN'dan keyin 12 bayt javob yubordi va yopdi. Mijoz javobni oldimi?"
     options:
-      - "Yo'q: FIN yuborilgach ulanish ikki tomonga ham yopiladi"
-      - "Yo'q: server FIN'ni olgan zahoti RST yuboradi"
-      - "Faqat server TIME_WAIT'da bo'lsa"
-      - "Ha: bu half-close, mijoz FIN_WAIT_2 da turib ma'lumotni qabul qilishda davom etadi"
+      - "Yo'q: FIN yuborilgach, ulanish ikkala yo'nalishda ham yopilib bo'ladi"
+      - "Yo'q: server FIN'ni olgan zahoti RST yuborib, ulanishni uzib tashlaydi"
+      - "Faqat server TIME_WAIT'da bo'lsa: yopilgan socket'dan javob shunda keladi"
+      - "Ha: bu half-close, mijoz FIN_WAIT_2 da qabul qilishda davom etadi"
     answer: 3
     explain: "FIN faqat o'sha yo'nalishni yopadi (RFC 9293 3.6.1). Ushlashda server FIN'dan keyin `length 12` ma'lumot yubordi va faqat keyin o'z FIN'ini. Ilova tomonida buning uchun yozish tomonini yopib o'qishni davom ettiradigan API kerak (`shutdown(SHUT_WR)`, Node.js'da `allowHalfOpen`)."
   - q: "Bitta klient mashinadan bitta server `ip:port` ga ephemeral port oralig'i 32768-60999 va TIME_WAIT 60 s bo'lganda, faol yopuvchi klient uzoq vaqt davomida sekundiga eng ko'pi bilan nechta yangi ulanish ocha oladi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "TIME_WAIT 4-tuple'ni 60 s band qiladi; mijoz IP, server IP va port bir xil bo'lsa faqat mijoz porti o'zgaradi. 28232 / 60 = 470.5 ulanish/s. Shundan oshsa `connect` `EADDRNOTAVAIL` bilan yiqiladi (62-dars). Oralig'ni kengaytirish, bir nechta manba IP yoki ulanishlarni qayta ishlatish bu chegarani olib tashlaydi."
   - q: "`l_onoff=1, l_linger=0` bilan socket yopildi. Ushlashda FIN o'rniga RST ketdi. Bu qachon oqilona, qachon xavfli?"
     options:
-      - "Qachon: ulanish allaqachon buzilgan yoki javob kerak emas (abort). Xavfli: yuborilmagan ma'lumot yo'qoladi va peer `ECONNRESET` oladi"
-      - "Har doim oqilona: TIME_WAIT hosil bo'lmaydi va ma'lumot yo'qolmaydi"
-      - "Faqat UDP'da ishlaydi"
-      - "Server ulanishni qabul qilmaydi"
+      - "Buzilgan ulanishni abort qilishda oqilona; yuborilmagan ma'lumot yo'qolishi xavfli"
+      - "Har doim oqilona: TIME_WAIT hosil bo'lmaydi va yuborilmagan ma'lumot ham yo'qolmaydi"
+      - "UDP'da oqilona, chunki unda FIN yo'q; TCP'da esa xavfli, kernel RST'ni rad qiladi"
+      - "Serverda har doim xavfli: RST'dan keyin u yangi ulanishlarni qabul qilmay qo'yadi"
     answer: 0
     explain: "RST yuborilmagan va tasdiqlanmagan ma'lumotni tashlab yuboradi, peer esa yopilish sababini normal EOF sifatida emas, xato sifatida ko'radi. TIME_WAIT dan qutulish uchun uni ishlatish xato yo'l: odatda yo'qolgan javoblar va `ECONNRESET`'lar hosil bo'ladi (61-dars)."
 task:

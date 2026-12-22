@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega bir ochiq tranzaksiya butun serverda VACUUM'ning dead tuple'larni olib tashlashiga to'sqinlik qila oladi?"
     options:
-      - "Chunki u jadvalga ACCESS EXCLUSIVE qulf qo'yadi va VACUUM kira olmaydi"
-      - "Chunki VACUUM faqat hamma tranzaksiya ko'rmaydigan tuple'larni olib tashlay oladi: ochiq tranzaksiyaning snapshot'i (xmin ufqi) eski versiyalarni hali ko'rishi mumkin, shuning uchun ufqdan yangi o'lik versiyalar 'dead but not yet removable' bo'lib qoladi"
-      - "Chunki VACUUM har tranzaksiya tugashini kutishi shart"
-      - "Chunki uzoq tranzaksiya WAL yozishni to'xtatadi"
+      - "U jadvallarga ACCESS EXCLUSIVE qulf qo'yib, VACUUM'ni kiritmaydi va tozalash kechikadi"
+      - "Uning xmin ufqi eski versiyalarni hali ko'rishi mumkin, shuning uchun ular o'chirilmaydi"
+      - "VACUUM ishga tushishi uchun serverdagi har bir ochiq tranzaksiya tugashini kutishi shart"
+      - "Ochiq tranzaksiya WAL recycling'ni to'xtatadi, VACUUM esa WAL'siz tuple o'chira olmaydi"
     answer: 1
     explain: "VACUUM tuple'ni faqat undan eski snapshot qolmaganda olib tashlaydi. Eng eski xmin (pg_stat_activity.backend_xmin, prepared tranzaksiya, slot xmin) ufqni belgilaydi. VACUUM VERBOSE'dagi 'removable cutoff' va 'dead but not yet removable' shuni ko'rsatadi. Jadval qulfi esa asosiy sabab emas."
   - q: "Qaysi holat eng xavfli deb hisoblanadi va nega?"
     options:
-      - "active: so'rov ishlayapti, shuning uchun u hamma narsani ushlab turadi"
-      - "idle: ulanish ochiq, tranzaksiya yo'q, shuning uchun u qulf va xmin ushlaydi"
-      - "fastpath function call: u uzoq davom etadi"
-      - "idle in transaction: tranzaksiya ochiq (qulflar, xid va, RR/Serializable'da, snapshot ushlab turiladi), lekin klient hech narsa qilmayapti, ya'ni resurslar behuda band"
+      - "active: so'rov ishlayapti, shuning uchun u eng ko'p resursni behuda ushlab turadi"
+      - "idle: ulanish ochiq, tranzaksiya yo'q, lekin u qulflar va xmin ufqini ushlab turadi"
+      - "fastpath function call: u uzoq davom etib, qulflarni kuzatuvsiz ushlab turadi"
+      - "idle in transaction: qulflar va xid ushlab turilibdi, klient esa jim"
     answer: 3
     explain: "idle in transaction'da ilova BEGIN qilgan va javob kutmayapti (tashqi API, foydalanuvchi kiritishi, unutilgan commit). Server hech qanday ish qilmaydi, lekin qulflar, xid va snapshot ufqi ushlanadi. Oddiy idle (tranzaksiyasiz) holat bunday zarar keltirmaydi."
   - q: "Qaysi sozlama tranzaksiya ichida klient so'rov yubormay turgan sessiyani avtomatik uzadi?"
     options:
-      - "idle_in_transaction_session_timeout"
-      - "statement_timeout"
-      - "lock_timeout"
-      - "idle_session_timeout"
+      - "`idle_in_transaction_session_timeout`"
+      - "`statement_timeout` (sessiyada)"
+      - "`lock_timeout` (server sozlamasi)"
+      - "`idle_session_timeout` (sessiyada)"
     answer: 0
     explain: "idle_in_transaction_session_timeout ochiq tranzaksiyada kutayotgan sessiyani uzadi. idle_session_timeout tranzaksiyasiz idle ulanish uchun, statement_timeout bitta buyruq uchun, lock_timeout qulf kutish uchun. Barchasining default'i 0 (o'chiq)."
   - q: "Hamma uzoq tranzaksiyalarni tugatdingiz, lekin vacuum eski tuple'larni baribir olib tashlay olmayapti. Yana qayerda xmin ufqi ushlanib qolgan bo'lishi mumkin?"
     options:
-      - "Faqat pg_stat_activity'da; boshqa joy yo'q"
-      - "pg_class.relpages ustunida"
-      - "Tayyorlangan (prepared) tranzaksiyada (pg_prepared_xacts), replication slot'da (xmin, catalog_xmin) yoki hot_standby_feedback yoqilgan standby'da (pg_stat_replication.backend_xmin)"
-      - "Faqat WAL archive'da"
+      - "Boshqa joy yo'q: ufqni faqat `pg_stat_activity`'dagi sessiyalar ushlab turadi"
+      - "`pg_class.relpages`'da: eskirgan sahifa soni VACUUM ufqini orqada ushlab turadi"
+      - "Prepared tranzaksiyada, replication slot'da yoki `hot_standby_feedback` orqali"
+      - "WAL archive'da: arxivlanmagan segmentlar xmin ufqini oldinga siljishga qo'ymaydi"
     answer: 2
     explain: "Hujjat tiklash qadamlarida aynan shu uchtasini sanaydi: prepared tranzaksiyalar (age(transactionid)), ochiq sessiyalar (age(backend_xid), age(backend_xmin)) va eski slot'lar (age(xmin), age(catalog_xmin)). Standby'ning xmin'i hot_standby_feedback orqali primary'ga yetadi."
   - q: "Ikki sessiya idle in transaction: biri READ COMMITTED'da faqat SELECT qilgan, ikkinchisi REPEATABLE READ'da faqat SELECT qilgan. Qaysi biri xmin ufqini kuchliroq ushlab turadi?"
     options:
-      - "Ikkalasi bir xil"
-      - "REPEATABLE READ: snapshot butun tranzaksiya davomida saqlanadi. READ COMMITTED'da snapshot har buyruqdan keyin bo'shatiladi va xid ajratilmagan bo'lsa, backend_xmin bo'sh bo'ladi"
-      - "READ COMMITTED, chunki u qayta-qayta snapshot oladi"
-      - "Hech biri: o'qiydigan tranzaksiya ufqqa ta'sir qilmaydi"
+      - "Ikkalasi bir xil: har ikki snapshot tranzaksiya oxirigacha saqlanadi"
+      - "REPEATABLE READ: uning snapshot'i butun tranzaksiya davomida saqlanadi"
+      - "READ COMMITTED: u har buyruqda snapshot olib, ularni to'plab boradi"
+      - "Hech biri: xid olmagan tranzaksiya ufqqa umuman ta'sir qila olmaydi"
     answer: 1
     explain: "snapmgr.c: ro'yxatdan o'tgan snapshot qolmasa, PGPROC xmin'i bekor qilinadi. RC'da snapshot buyruq oxirida qo'yib yuboriladi, RR/Serializable'da tranzaksiya oxirigacha ushlanadi. Lekin RC'da ham yozuv qilgan (xid olgan) idle in transaction sessiya backend_xid bilan ufqni ushlab turadi, shuning uchun uni ham qisqartirish kerak."
   - q: "transaction_timeout = 1min va statement_timeout = 2min qilib qo'yildi. Sessiya 90 soniya davom etadigan bitta buyruq berdi. Nima bo'ladi?"
     options:
-      - "Buyruq 2 daqiqagacha ishlaydi"
-      - "Sessiya darhol uziladi"
-      - "Buyruq 60 soniyada bekor qilinadi, chunki ikkala timeout bir vaqtda ishlaydi va qisqasi g'olib: bu yerda statement_timeout bilan farq yo'q"
-      - "transaction_timeout 1 daqiqada tranzaksiyani uzadi; statement_timeout e'tiborsiz qoladi, chunki hujjatga ko'ra transaction_timeout kichik yoki teng bo'lsa, uzunroq timeout e'tiborga olinmaydi"
+      - "Buyruq 2 daqiqagacha ishlaydi: statement_timeout aniqroq bo'lgani uchun ustun turadi"
+      - "Buyruq 90 soniyada tugaydi: transaction_timeout faqat buyruqlar orasida tekshiriladi"
+      - "Buyruq 60 soniyada bekor qilinadi, lekin tranzaksiya va sessiya ochiq qolaveradi"
+      - "1 daqiqada transaction_timeout uzadi, uzunroq statement_timeout e'tiborsiz qoladi"
     answer: 3
     explain: "config.sgml: transaction_timeout idle_in_transaction_session_timeout yoki statement_timeout dan qisqa yoki teng bo'lsa, uzunroq timeout e'tiborga olinmaydi. Natijada tranzaksiya 1 daqiqada tugatiladi. Prepared tranzaksiyalar bu timeout'ga bo'ysunmaydi."
 task:

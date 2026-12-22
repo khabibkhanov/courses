@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nima uchun `Rc<T>` `thread::spawn` ichiga o'tkazib bo'lmaydi?"
     options:
-      - "Rc heap'da saqlanadi, thread'lar heap'ni ko'ra olmaydi"
-      - "Rc'ning reference sanagichi sinxronlashtirilmagan; ikki thread uni bir vaqtda o'zgartirsa data race bo'ladi, shuning uchun Rc Send emas"
-      - "Rc faqat String bilan ishlaydi"
-      - "Rc Copy emas"
+      - "Rc heap'da saqlanadi, spawn qilingan thread esa boshqa thread heap'ini ko'rmaydi"
+      - "Rc sanagichi sinxronlashtirilmagan: data race xavfi bor, shuning uchun Send emas"
+      - "Rc faqat bitta thread'ning stack'idagi qiymatlarga reference saqlay oladi"
+      - "Rc Copy emas, thread'ga esa faqat Copy tiplarni ko'chirib o'tkazish mumkin"
     answer: 1
     explain: "Rc clone va drop paytida sanagichni oddiy (atomic bo'lmagan) amal bilan o'zgartiradi. Ikki thread'dagi clone'lar sanagichni buzishi mumkin, shuning uchun Rc: !Send. Heap thread'lar uchun umumiy, Copy esa Send bilan bog'liq emas."
   - q: "`T: Sync` ning aniq ma'nosi qaysi?"
     options:
-      - "T'ni boshqa thread'ga ko'chirish mumkin"
-      - "T ichida Mutex bor"
-      - "T faqat bitta thread'da yaratilishi mumkin"
-      - "&T ni boshqa thread'ga yuborish xavfsiz (T: Sync faqat va faqat &T: Send bo'lganda)"
+      - "T ni egaligi bilan boshqa thread'ga ko'chirish xavfsiz"
+      - "T ichida Mutex yoki boshqa lock bor va kirish sinxronlangan"
+      - "T faqat bitta thread'da yaratiladi va o'sha yerda drop bo'ladi"
+      - "&T ni boshqa thread'ga yuborish xavfsiz (ya'ni &T: Send)"
     answer: 3
-    explain: "Nomicon ta'rifi: T Sync, agar &T Send bo'lsa. Ya'ni bir nechta thread bir vaqtda T'ga shared reference ushlab tursa xavfsiz. Birinchi variant Send'ning ta'rifi, qolganlari bu trait'larga aloqasiz."
+    explain: "Nomicon ta'rifi: T Sync, agar &T Send bo'lsa. Ya'ni bir nechta thread bir vaqtda T'ga shared reference ushlab tursa xavfsiz. T'ni egaligi bilan boshqa thread'ga ko'chirish mumkinligi Send'ning ta'rifi; Mutex borligi yoki qaysi thread'da yaratilishi Sync ta'rifiga kirmaydi."
   - q: "`Cell<i32>` uchun qaysi gap to'g'ri?"
     options:
-      - "Send va Sync ikkalasi ham bor"
-      - "Send bor, Sync yo'q: uni boshqa thread'ga ko'chirish mumkin, lekin &Cell'ni bir nechta thread'ga berib bo'lmaydi"
-      - "Sync bor, Send yo'q"
-      - "Ikkalasi ham yo'q"
+      - "Send ham, Sync ham bor, chunki ichidagi i32 ikkalasiga ham ega"
+      - "Send bor, Sync yo'q: ko'chadi, lekin &Cell ulashilmaydi"
+      - "Sync bor, Send yo'q: &Cell ulashiladi, o'zi esa ko'chmaydi"
+      - "Ikkalasi ham yo'q, chunki Cell interior mutability beradi"
     answer: 1
     explain: "Cell ichidagi UnsafeCell Sync emas, shuning uchun Cell: !Sync. Lekin Cell butunlay bitta thread'ga ko'chirilsa, uni faqat o'sha thread ishlatadi, shuning uchun Send. Compiler tekshiruvi: Cell<i32>: Send ok, Cell<i32>: Sync xato."
   - q: "`Arc<RefCell<Vec<String>>>` ni `thread::spawn(move || ...)` ga berdingiz. Compiler nima deydi?"
     options:
-      - "Kod kompilyatsiya bo'ladi, chunki Arc thread-safe"
-      - "Rc cannot be sent between threads"
-      - "RefCell<Vec<String>> cannot be shared between threads safely: Arc<T> faqat T: Send + Sync bo'lsa Send, RefCell esa Sync emas"
-      - "Arc ichiga RefCell qo'yib bo'lmaydi"
+      - "Kompilyatsiya bo'ladi, chunki Arc ichidagi har qanday tipni thread-safe qiladi"
+      - "`Rc<Vec<String>>` cannot be sent between threads safely: Arc ichida Rc bor"
+      - "`RefCell<Vec<String>>` cannot be shared between threads safely"
+      - "Arc<RefCell<..>> tipini yaratib bo'lmaydi: Arc ichiga RefCell qo'yish taqiqlangan"
     answer: 2
     explain: "Arc<T>: Send faqat T: Send + Sync bo'lganda. RefCell Sync emas (borrow bayrog'i sinxronlashtirilmagan), shuning uchun butun Arc ham Send emas. Arc o'zi thread-safe sanagichga ega, lekin ichidagini thread-safe qilmaydi. Yechim: Arc<Mutex<...>>."
   - q: "`unsafe impl Send for Handle {}` yozishdan oldin nimani isbotlashingiz kerak?"
     options:
-      - "Handle ichida Mutex borligini"
-      - "Handle'ni boshqa thread'ga ko'chirish va u yerda ishlatish ma'lumot poyga (data race) yoki boshqa UB keltirib chiqarmasligini"
-      - "Handle Copy ekanini"
-      - "Handle'da hech qanday maydon yo'qligini"
+      - "Handle ichida barcha maydonlarni himoya qiladigan Mutex borligini"
+      - "Uni boshqa thread'da ishlatish data race yoki UB keltirmasligini"
+      - "Handle Copy ekanini, ya'ni har bir thread o'z nusxasini olishini"
+      - "Handle'da xom pointer yoki boshqa hech qanday maydon yo'qligini"
     answer: 1
     explain: "Send unsafe trait: uni qo'lda implement qilish compiler'ga 'bu xavfsiz, ishon' deyishdir va noto'g'ri bo'lsa UB. Mutex, Copy va maydonsizlik talab emas. Misol: yagona egalikdagi xom pointer odatda Send bo'la oladi."
   - q: "Quyidagi kod thread::scope ichida ikki thread'dan bitta `Cell<i32>`ga yozmoqchi. Qaysi xato chiqadi va nega?"
     options:
-      - "E0373: closure 'static emas"
-      - "E0499: ikki marta &mut olinyapti"
-      - "E0382: qiymat ko'chirilgan"
-      - "E0277: `Cell<i32>` cannot be shared between threads safely, chunki &Cell<i32> Send bo'lishi uchun Cell Sync bo'lishi kerak"
+      - "E0373: closure 'static emas, chunki `Cell` stack'da yashayapti"
+      - "E0499: `Cell` dan ikki thread uchun ikki marta &mut olinyapti"
+      - "E0382: `Cell` birinchi closure'ga ko'chib, ikkinchisiga qolmagan"
+      - "E0277: `Cell<i32>` Sync emas, uni thread'lar ulasha olmaydi"
     answer: 3
     explain: "Cell::set &self oladi, shuning uchun &mut talab qilinmaydi (E0499 emas) va scope 'static talab qilmaydi (E0373 emas). Closure &Cell ushlaydi, spawn esa closure Send bo'lishini talab qiladi, &Cell: Send uchun Cell: Sync kerak, u yo'q."
 task:

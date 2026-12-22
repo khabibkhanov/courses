@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Mijoz `report.png` nomi va `Content-Type: image/png` bilan fayl yukladi. Server faqat shu ikkitasini tekshirib, faylni qabul qildi. Nega bu yetarli emas?"
     options:
-      - "Ikkala qiymatni ham hujumchi o'zi yozadi, shuning uchun ular faylning haqiqiy turi haqida dalil emas"
-      - "Chunki PNG xavfli format"
-      - "Chunki Content-Type faqat GET so'rovlarida ishlaydi"
-      - "Chunki kengaytmalarni tekshirish taqiqlangan"
+      - "Ikkala qiymatni hujumchi o'zi yozadi: ular fayl turiga dalil emas"
+      - "PNG formati o'zi xavfli, shuning uchun uni tekshiruvdan keyin ham qabul qilib bo'lmaydi"
+      - "`Content-Type` header'i fayl yuklashda emas, faqat javobda ma'noga ega bo'ladi"
+      - "Kengaytmani tekshirish taqiqlangan: faqat `Content-Type`ning o'ziga tayanish kerak"
     answer: 0
     explain: "Cheat sheet Content-Type header'iga ishonmaslikni aytadi, chunki uni soxtalashtirish mumkin. Nom va header mijoz kiritgan ma'lumot; fayl turini tarkibdan (signature) va ilova yaratgan kengaytmadan aniqlash kerak."
   - q: "`photo.png.html` nomli fayl `filename.includes('.png')` tekshiruvidan o'tdi va `/uploads/` ostida shu nom bilan saqlandi. Bu holat qaysi xavfga olib keladi?"
     options:
-      - "Faqat disk to'lib ketishiga"
-      - "Fayl brauzerda HTML sifatida ochilib, shu domen kontekstida skript ishga tushishi (stored XSS) mumkin"
-      - "Hech qanday xavf yo'q, chunki '.png' bor"
-      - "SQL injection"
+      - "Server diskining to'lib ketishi: qo'sh kengaytmali fayllar hajm limitidan o'tadi"
+      - "Brauzer faylni HTML deb ochib, domenda skript ishlashi (stored XSS)"
+      - "Xavf yo'q: nomda `.png` bor, brauzer faylni har doim rasm sifatida ko'rsatadi"
+      - "SQL injection: qo'sh nuqtali fayl nomi bazaga yozilganda so'rovni buzadi"
     answer: 1
     explain: "Qo'sh kengaytma tekshiruvni aldaydi, server (bu misolda) oxirgi kengaytma (.html) bo'yicha Content-Type beradi. Cheat sheet qo'sh kengaytma va registr manipulyatsiyasini ma'lum bypass sifatida sanaydi. Himoya: nomni ilova o'zi yaratadi."
   - q: "Fayl PNG signature (89 50 4E 47 ...) bilan boshlanadi va ichida HTML bor (polyglot). Magic byte tekshiruvidan o'tdi. Qaysi qo'shimcha nazorat ishlaydigan himoya beradi?"
     options:
-      - "Yana bir bor kengaytmani tekshirish"
-      - "Faylni `Content-Type: text/html` bilan berish"
-      - "Faylni ilova domenidan yoki boshqa originda, `Content-Type` ni o'zimiz belgilab, `nosniff` va `Content-Disposition: attachment` bilan berish, mumkin bo'lsa rasmni qayta kodlash"
-      - "Faylni nomi bo'yicha ko'rsatish"
+      - "Fayl kengaytmasini saqlashdan oldin va berishdan oldin yana bir bor tekshirish"
+      - "Faylni `Content-Type: text/html` bilan berish, shunda brauzer HTML'ni ko'rsatib ogohlantiradi"
+      - "Boshqa originda `nosniff` va `attachment` bilan berish, mumkin bo'lsa rasmni qayta kodlash"
+      - "Magic byte o'rniga faylning dastlabki 1 KB qismida `<script` satrini qidirish"
     answer: 2
     explain: "Magic byte tarkibning boshini tekshiradi, qolgan qismini emas. Polyglot'ga qarshi javob xavfsiz berilishi (aniq turdagi Content-Type, nosniff, attachment) va tarkibni qayta kodlash (CDR kabi) kerak. Cheat sheet defense in depth ni talab qiladi."
   - q: "Yuklangan fayl nomi `../../app/config.js`. Server fayl yo'lini `uploads/${name}` deb yig'adi. Nima bo'ladi va to'g'ri tuzatish qaysi?"
     options:
-      - "Hech narsa: `..` faqat brauzerda ishlaydi"
-      - "Fayl `uploads/` ichida qoladi"
-      - "Yo'l `uploads` dan chiqib ketadi (path traversal), fayl ustiga yozilishi mumkin; tuzatish: nomni umuman ishlatmaslik, saqlash nomini ilova yaratadi"
-      - "Faqat `..` belgisini o'chirish yetarli"
+      - "Hech narsa: `..` faqat URL'da brauzer talqin qiladi, fayl tizimida oddiy papka nomi"
+      - "Fayl `uploads/` ichida qoladi: Node yo'ldagi `..` qismlarini o'zi olib tashlaydi"
+      - "Path traversal: fayl `uploads`dan chiqadi; saqlash nomini ilova o'zi yaratishi kerak"
+      - "Path traversal: nomdan `../` satrini bir marta o'chirib tashlash to'liq yetarli"
     answer: 2
     explain: "Cheat sheet fayl nomini ilova yaratadigan nomga almashtirishni va mavjud faylni ustiga yozish tahdidini ko'rsatadi. `..` ni o'chirish ham kodlash variantlari (`....//`) tufayli ishonchsiz; nomni umuman yo'ldan chiqarib tashlash eng ishonchli."
   - q: "Quyidagilardan qaysi biri yuklash endpoint'ining resurs xavfini (mavjudlik) kamaytiradi?"
     options:
-      - "Magic byte tekshiruvi"
-      - "Fayl nomini kichik harfga o'tkazish"
-      - "Faqat HTTPS"
-      - "Hajm limiti, kiruvchi oqimni o'qishni to'xtatish va arxivlar uchun ochilgandan keyingi hajm chegarasi"
+      - "Faylning magic byte qiymatini e'lon qilingan kengaytma bilan solishtirish"
+      - "Fayl nomini saqlashdan oldin kichik harfga o'tkazib, bo'shliqlarni olib tashlash"
+      - "Yuklashni faqat HTTPS orqali qabul qilib, faylni shifrlangan holda saqlash"
+      - "Hajm limiti, oqimni o'qishni to'xtatish va arxivning ochilgan hajmini cheklash"
     answer: 3
     explain: "Cheat sheet ZIP bomba, XML bomba va juda katta fayllarni saqlash va mavjudlik xavfi sifatida sanaydi va hajm limitini, arxivlar uchun ochilgandan keyingi hajmni hisobga olishni aytadi. Magic byte tur haqida, hajm haqida emas. Limit tarkibni to'liq xotiraga o'qishdan oldin qo'llanishi kerak."
   - q: "Jamoa `.exe`, `.php`, `.js` kengaytmalarini bloklaydigan blocklist yozdi. Cheat sheet bu yondashuvga nisbatan nima deydi?"
     options:
-      - "Blocklist eng ishonchli usul"
-      - "Faqat ruxsat etilgan kengaytmalar ro'yxati (allowlist) asosiy usul bo'lishi kerak, blocklist esa qo'shimcha; yangi xavfli kengaytmalar va bypass'lar blocklist'dan o'tib ketadi"
-      - "Kengaytmani tekshirish kerak emas"
-      - "Faqat Windows serverlarda muhim"
+      - "Blocklist eng ishonchli usul, chunki xavfli kengaytmalar soni cheklangan"
+      - "Allowlist asosiy usul bo'lishi kerak: blocklist'dan yangi variant o'tadi"
+      - "Kengaytmani tekshirish keraksiz: `Content-Type`ni tekshirish uning o'rnini bosadi"
+      - "Blocklist faqat Windows serverlarda kerak, Linux kengaytmani bajarmaydi"
     answer: 1
     explain: "Cheat sheet birinchi tamoyil sifatida ruxsat etilgan kengaytmalar ro'yxatini ko'rsatadi: biznes uchun kerakli xavfsiz kengaytmalargina. Blocklist hamma xavfli variantni bilishni talab qiladi, bu esa ishonchsiz."
 task:

@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "Konteynerdan chiqib ketish (container escape) uchun hujumchiga odatda nima yetadi va microVM bu holatni qanday o'zgartiradi?"
     options:
-      - "Konteyner jarayonlari host'ning boshqa jarayonlarini ko'ra olmaydi, shuning uchun escape mumkin emas"
-      - "Hech narsa o'zgarmaydi: microVM ham xuddi shu yadroni ishlatadi"
-      - "Konteyner umumiy host yadrosining syscall interfeysiga ega, shuning uchun yadrodagi bitta zaiflik yetadi; microVM'da ilova o'z guest yadrosida ishlaydi va host'ga faqat KVM va VMM qurilma modeli orqali yetiladi"
-      - "microVM faqat tezroq ishga tushadi, xavfsizlikda farq yo'q"
+      - "Alohida zaiflik yetmaydi: namespace'lar syscall'larni to'sadi, microVM esa shunchaki tezroq"
+      - "Docker daemon'ni buzish kerak; microVM daemon'siz ishlaydi, lekin yadro umumiy qoladi"
+      - "Umumiy yadrodagi bitta zaiflik yetadi; microVM'da esa ilova o'zining guest yadrosida ishlaydi"
+      - "Umumiy yadrodagi bitta zaiflik; microVM'da ham shu yadro, faqat syscall filtri qattiqroq"
     answer: 2
     explain: "Konteyner umumiy yadroda ishlaydi (gVisor README: 'container escape is possible with a single vulnerability'). microVM'da ilova alohida guest yadro ichida, hujum yuzasi esa KVM va VMM'ning qurilma emulyatsiyasiga qisqaradi (Firecracker minimal qurilma modeli shu uchun)."
   - q: "Bu mashinada `ls /dev/kvm` xato beradi, `/proc/cpuinfo` da `hypervisor` bayrog'i bor, `vmx` yo'q. Bundan nima kelib chiqadi?"
     options:
-      - "Bu jismoniy server, lekin KVM moduli yuklanmagan"
-      - "Biz o'zimiz virtual mashina ichidamiz va tashqi hypervisor bizga VMX'ni (nested virtualization) bermagan: shu sababli bu yerda KVM bilan yangi VM yaratib bo'lmaydi"
-      - "KVM faqat Docker bilan ishlaydi"
-      - "`hypervisor` bayrog'i KVM mavjudligini bildiradi"
+      - "Bu jismoniy server, `vmx` yo'qligi KVM modulini hali hech kim yuklamaganini bildiradi"
+      - "Biz o'zimiz VM ichidamiz va tashqi hypervisor bizga nested VMX imkoniyatini umuman bermagan"
+      - "`hypervisor` bayrog'i KVM borligini bildiradi, `/dev/kvm` ni `modprobe` yaratib beradi"
+      - "Biz konteyner ichidamiz: `hypervisor` bayrog'i ham, `vmx` yo'qligi ham shundan"
     answer: 1
     explain: "`hypervisor` bayrog'i CPU'ni virtual mashina sifatida ko'rayotganimizni bildiradi, KVM mavjudligini emas. Kernel hujjati: VMX'da guest'lar VMX buyruqlarini ishlata olmaydi; nested VMX alohida xususiyat va tashqi hypervisor uni yoqishi kerak. `vmx` bayrog'i yo'q, shuning uchun `/dev/kvm` ham yo'q."
   - q: "KVM'da vCPU yaratish va ishga tushirishning to'g'ri ketma-ketligi qaysi?"
     options:
-      - "`open(\"/dev/kvm\")`, `KVM_CREATE_VM` (system fd'da), `KVM_CREATE_VCPU` (VM fd'da), so'ng `KVM_RUN` (vcpu fd'da) tsiklda"
-      - "`KVM_RUN` ni /dev/kvm fd'ida chaqirish, vCPU o'zi yaratiladi"
-      - "`KVM_CREATE_VCPU` ni to'g'ridan-to'g'ri /dev/kvm fd'ida chaqirish"
-      - "Avval `KVM_RUN`, keyin `KVM_CREATE_VM`"
+      - "`KVM_CREATE_VM`, so'ng VM fd'da `KVM_CREATE_VCPU`, keyin esa vcpu fd'da `KVM_RUN`"
+      - "`/dev/kvm` ochiladi va shu fd'da `KVM_RUN` chaqiriladi, vCPU o'zi yaratiladi"
+      - "`KVM_CREATE_VCPU` `/dev/kvm` fd'ida, so'ng vcpu fd'da `KVM_CREATE_VM` va `KVM_RUN`"
+      - "Avval `/dev/kvm` da `KVM_RUN`, so'ng `KVM_CREATE_VM` va `KVM_CREATE_VCPU` chaqiriladi"
     answer: 0
     explain: "KVM API uch qavatli fd'larga tayanadi: /dev/kvm (system ioctl'lar, VM yaratadi), VM fd (xotira tartibi, vCPU yaratadi), vcpu fd (KVM_RUN). KVM_RUN guest'ni ishga tushiradi va VMM ishlay olmaydigan hodisada (masalan KVM_EXIT_IO, KVM_EXIT_MMIO) foydalanuvchi maydoniga qaytadi."
   - q: "`KVM_RUN` `KVM_EXIT_IO` sababi bilan qaytdi. Bu nimani bildiradi va VMM nima qilishi kerak?"
     options:
-      - "Guest to'xtadi; VMM VM'ni o'chirishi kerak"
-      - "Guest xotirasi tugadi; VMM sahifa qo'shishi kerak"
-      - "Guest port I/O buyrug'ini bajardi va KVM uni o'zi bajara olmadi; VMM qurilma modelini (masalan serial port) emulyatsiya qilib, keyin `KVM_RUN` ni qayta chaqiradi"
-      - "Guest'ga signal keldi; hech narsa qilish shart emas"
+      - "Guest o'chishni so'radi: VMM vCPU thread'ini to'xtatib, VM'ni yopishi kerak"
+      - "Guest xotirasi yetmadi: VMM yangi sahifa ajratib, `KVM_RUN` ni qaytarishi kerak"
+      - "Guest port I/O qildi: VMM qurilmani emulyatsiya qilib, `KVM_RUN` ni qayta chaqiradi"
+      - "Host signali keldi: VMM shunchaki `KVM_RUN` ni hech narsasiz qayta chaqiradi"
     answer: 2
     explain: "kvm_run da exit_reason va io (yo'nalish, port, o'lcham, data_offset) maydonlari beriladi. VMM (masalan Firecracker'ning vCPU thread'i) shu qurilmani emulyatsiya qiladi va KVM_RUN bilan guest'ni davom ettiradi. Shu tsiklda har exit 'qimmat': bu darsdagi o'lchovda cpuid exit'i oddiy syscall'dan o'nlab marta sekin."
   - q: "4 darajali guest sahifa jadvali va 4 darajali host EPT bilan TLB miss'dagi eng yomon holatda necha xotira o'qishi kerak (virtualizatsiyasiz 4)?"
@@ -56,18 +56,18 @@ quiz:
     explain: "Guest'ning har darajasi uchun avval sahifa jadvali sahifasining GPA'sini host'da tarjima qilish (4 o'qish) va PTE o'qish (1) kerak: 4 * 5 = 20, so'ng yakuniy GPA uchun yana 4: jami 24, ya'ni (4+1)(4+1)-1. Katta (2 MiB) sahifalar daraja sonini kamaytirib shu qiymatni tushiradi (darsdagi jadvalda 15 gacha)."
   - q: "`runsc` (gVisor) ni o'zi virtual mashina ichida (nested virtualization yo'q) ishlatmoqchisiz. gVisor hujjatiga ko'ra qaysi platforma mos?"
     options:
-      - "KVM platformasi: u eng tez"
-      - "Faqat ptrace, systrap eskirgan"
-      - "`systrap` (yoki `ptrace`): nested virtualization'siz ishlaydi; KVM platformasi odatda bare-metal'da yaxshi"
-      - "Platforma tanlab bo'lmaydi"
+      - "KVM platformasi: VM ichida ham doim eng tezi, chunki apparat yordamidan foydalanadi"
+      - "Faqat `ptrace`: `systrap` eskirgan va nested virtualization'siz muhitda ishlamaydi"
+      - "`systrap` (yoki `ptrace`): ular nested virtualization'siz ham ishlaydi"
+      - "Platforma tanlanmaydi: `runsc` VM ichida ekanini aniqlab, KVM'ni o'zi emulyatsiya qiladi"
     answer: 2
     explain: "gVisor hujjati: bare-metal'da KVM platformasi eng yaxshi, VM ichida yoki virtualizatsiya yo'q mashinada `systrap` yaxshiroq; nested VM'da KVM platformasi ishlashi mumkin, lekin systrap ko'pincha tezroq. `systrap` 2023 o'rtasida `ptrace` o'rnini default sifatida egalladi."
   - q: "Firecracker'ni `jailer` bilan ishga tushirish nimaga xizmat qiladi?"
     options:
-      - "Firecracker jarayonini cgroup va chroot bilan cheklaydi, imtiyozlarni tashlaydi va keyin Firecracker'ni imtiyozsiz jarayon sifatida `exec` qiladi: VMM'dagi xato host'ga yetmasligi uchun ikkinchi himoya qatlami"
-      - "Guest'ga qo'shimcha CPU beradi"
-      - "Guest'ning disk tasvirini shifrlaydi"
-      - "Faqat tarmoq trafikini filtrlaydi"
+      - "VMM'ni cgroup va chroot bilan o'rab, imtiyozlarni tashlaydi: ikkinchi himoya qatlami"
+      - "Guest'ga host CPU'laridan qo'shimcha yadrolar ajratib, ishga tushishni tezlatadi"
+      - "Guest'ning disk tasvirini shifrlab, host'dan o'qib bo'lmaydigan qiladi"
+      - "Guest'ning tarmoq trafigini filtrlaydi, VMM jarayonining o'ziga tegmaydi"
     answer: 0
     explain: "Firecracker hujjati: jailer cgroup va chroot kabi imtiyoz talab qiladigan resurslarni sozlaydi, imtiyozlarni tashlaydi va Firecracker'ga exec qiladi; qo'shimcha seccomp filtrlari Firecracker o'zi o'rnatadi. Bu 92-97 darslardagi namespace, cgroup va chroot/pivot_root'ning aynan o'zi, lekin endi VMM jarayonini o'rab turibdi."
 task:

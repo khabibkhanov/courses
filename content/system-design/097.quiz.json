@@ -4,10 +4,10 @@
     {
       "q": "50 daqiqalik interview da 28-daqiqada siz hali arxitektura diagrammasini chizyapsiz. Eng to'g'ri harakat qaysi?",
       "options": [
-        "Diagrammani to'liq va chiroyli tugatish, chunki u asosiy natija",
-        "Diagrammani yetarli darajada yopib, 2-3 eng xavfli qism bo'yicha chuqur tahlilga o'tish",
-        "Talablarga qaytib, yangi savollar berish",
-        "Nosozliklar bo'limini o'tkazib yuborib, evolyutsiyaga o'tish"
+        "Diagrammani to'liq va chiroyli tugatish, chunki u asosiy natija hisoblanadi",
+        "Diagrammani yetarli darajada yopib, 2-3 xavfli qismni chuqur tahlil qilish",
+        "Talablarga qaytib, yangi savollar berish va diagrammani qaytadan chizish",
+        "Chuqur tahlilni tashlab, darhol evolyutsiya bosqichiga o'tish"
       ],
       "answer": 1,
       "why": "Kuchli va o'rta nomzod asosan chuqur tahlilda ajraladi, shuning uchun unga 12-15 daqiqa qolishi kerak."
@@ -15,10 +15,10 @@
     {
       "q": "Qaysi talablar savoli dizaynga eng katta ta'sir qiladi?",
       "options": [
-        "Backend qaysi dasturlash tilida yoziladi?",
-        "Kubernetes ishlatsak bo'ladimi?",
-        "Qabul qilingan ma'lumot yo'qolishi qanchalik qimmat va qancha eskirgan ma'lumot qabul qilinadi?",
-        "Logotip qaysi rangda bo'ladi?"
+        "Backend qaysi dasturlash tili va framework'da yoziladi?",
+        "Servislarni Kubernetes'da ishga tushirish kerakmi?",
+        "Ma'lumot yo'qolishi va eskirishi qanchalik qimmat?",
+        "Interfeysda qaysi brend rangi va logotip ishlatiladi?"
       ],
       "answer": 2,
       "why": "Durability va freshness talablari replication rejimi, acks, cache va consistency modelini to'g'ridan-to'g'ri belgilaydi."
@@ -32,10 +32,10 @@
     {
       "q": "Kuniga 50 million yozuv, har biri 1 KB, 5 yil saqlanadi, 3 replica. Hisob-kitobdan qanday xulosa chiqadi?",
       "options": [
-        "Yozish QPS juda katta, darhol sharding kerak",
-        "Yozish taxminan 580/s - kichik, lekin jami taxminan 270 TB - asosiy muammo saqlash va retention",
-        "Hammasi bitta 1 TB diskli serverga sig'adi",
-        "Ma'lumot xotiraga to'liq sig'adi"
+        "Yozish QPS juda katta: bitta baza ko'tarmaydi, darhol sharding kerak",
+        "Yozish kichik (~580/s), lekin ~270 TB saqlash asosiy muammo",
+        "Yozish ham, hajm ham kichik: hammasi bitta 1 TB diskli serverga sig'adi",
+        "Kunlik 50 GB xotiraga sig'adi, demak 5 yillik ma'lumot RAM da turadi"
       ],
       "answer": 1,
       "why": "50 GB/kun x 1825 kun ≈ 91 TB, x3 ≈ 274 TB. Yozish yuklamasi kichik, hajm esa bitta mashinaga sig'maydi."
@@ -49,10 +49,10 @@
     {
       "q": "ADR ning Status maydoni nima uchun kerak?",
       "options": [
-        "Qaror qaysi sprintda qilinganini ko'rsatish uchun",
-        "Qaror taklif qilingan, qabul qilingan yoki boshqa ADR bilan almashtirilganini (superseded) kuzatish uchun",
-        "Qaror muallifining lavozimini yozish uchun",
-        "Qarorning narxini yozish uchun"
+        "Qaror qaysi sprintda kodga kirgani va qaysi release da chiqqanini bilish",
+        "Qaror qabul qilingan yoki almashtirilgan (superseded) ekanini kuzatish",
+        "Qaror muallifining lavozimi va uni kim tasdiqlaganini yozib qo'yish",
+        "Qaror bo'yicha qolgan ishning muddati va narxini hisoblab borish"
       ],
       "answer": 1,
       "why": "Qarorlar eskiradi; Status va superseded havolasi qaror tarixini saqlaydi."
@@ -60,10 +60,10 @@
     {
       "q": "Reviewer: 'Redis o'chsa nima bo'ladi?' Eng yaxshi javob tuzilmasi qaysi?",
       "options": [
-        "Redis juda ishonchli, o'chmaydi",
-        "Bu savol hozir muhim emas",
-        "Muammoni tasdiqlash, ta'sirini baholash (nima yo'qoladi, nima saqlanadi), yechim va uning narxini aytish",
-        "Darhol Redis o'rniga boshqa texnologiyani taklif qilish"
+        "Redis klaster rejimida o'chmaydi, shuning uchun bu holatni ko'rmasa bo'ladi",
+        "Bu savol hozir muhim emas, avval diagrammani tugatib, keyin qaytish kerak",
+        "Muammoni tasdiqlab, ta'sirini baholash, yechim va uning narxini aytish",
+        "Darhol Redis o'rniga boshqa texnologiya taklif qilib, dizaynni qayta chizish"
       ],
       "answer": 2,
       "why": "Bu shablon reviewer ga fikrlash zanjirini ko'rsatadi va trade-off ni ochiq qiladi."
@@ -71,10 +71,10 @@
     {
       "q": "Nosozliklar bosqichida ko'pincha eng ko'p e'tibordan chetda qoladigan va eng xavfli holat qaysi?",
       "options": [
-        "Serverning to'liq o'chishi",
-        "Komponentning sekinlashishi - so'rovlar kutib, resurslar tugashi va kaskad",
-        "Diskning to'lishi haqida ogohlantirish",
-        "Yangi versiya chiqishi"
+        "Serverning to'liq o'chishi: uni health check ham, monitoring ham sezmaydi",
+        "Komponent sekinlashishi: so'rovlar kutib, resurs tugab, kaskad boshlanadi",
+        "Disk to'layotgani haqida ogohlantirish: u tizimni darhol to'xtatadi",
+        "Yangi versiya chiqishi: uni rollback ham, bosqichma-bosqich ham qilib bo'lmaydi"
       ],
       "answer": 1,
       "why": "To'liq o'chish tez aniqlanadi; sekinlashish esa timeout, thread pool va navbatlarni to'ldirib cascading failure ga olib keladi."
@@ -93,10 +93,10 @@
     {
       "q": "Hisob-kitob bosqichini qachon qisqartirish mumkin?",
       "options": [
-        "Hech qachon, har doim batafsil bo'lishi kerak",
-        "Natija hech qanday arxitektura qaroriga ta'sir qilmasa",
-        "Interviewer raqam so'ramasa",
-        "Faqat yozish og'ir tizimlarda"
+        "Hech qachon, chunki har dizaynda barcha raqam batafsil hisoblanadi",
+        "Raqam hech bir arxitektura qaroriga ta'sir qilmaydigan bo'lsa",
+        "Interviewer so'ramasa, chunki hisob faqat unga ko'rsatish uchun",
+        "O'qish og'ir tizimda, chunki cache bor va o'qish QPS ahamiyatsiz"
       ],
       "answer": 1,
       "why": "Hisob-kitobning maqsadi qarorni o'zgartirish; qarorga ta'sir qilmaydigan raqam vaqtni sarflaydi."

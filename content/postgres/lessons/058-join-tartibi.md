@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Planner 5 ta jadvalli inner join uchun hamma 5! = 120 ta tartibni alohida baholamaydi. Dynamic programming buni qanday qisqartiradi?"
     options:
-      - "Faqat so'rovda yozilgan tartibni baholaydi, boshqa tartiblarga qaramaydi"
-      - "Har jadvallar to'plami uchun bitta joinrel yuritadi: to'plamni hosil qilishning turli yo'llari shu joinrel ichida raqobatlashadi va keyingi daraja faqat eng arzon yo'llardan foydalanadi"
-      - "Tartiblarni tasodifiy tanlaydi va eng yaxshisini saqlaydi"
-      - "Avval eng katta jadvalni oladi, qolganlarini hajmi bo'yicha ketma-ket qo'shadi"
+      - "So'rovda yozilgan tartibni baholaydi va boshqa tartiblarni ko'rib chiqmaydi"
+      - "Har jadvallar to'plami uchun eng arzon yo'llarni saqlab, ustiga quradi"
+      - "Tartiblarning bir qismini tasodifiy tanlab, ular ichidan eng yaxshisini oladi"
+      - "Eng katta jadvaldan boshlab, qolganlarini hajmi bo'yicha ketma-ket qo'shadi"
     answer: 1
     explain: "README bo'yicha avval ikki elementli to'plamlar, keyin uch, to'rt elementlilari quriladi. {A B C} ni olishda {A B} qanday hosil bo'lgani muhim emas, faqat uning eng arzon yo'li. Yozilgan tartibni baholash join_collapse_limit = 1 holatiga xos, tasodifiy tanlash GEQO'ga, hajm bo'yicha ketma-ket qo'shish esa PostgreSQL'da yo'q."
   - q: "Sessiyada join_collapse_limit = 1 qo'yildi. So'rov FROM a JOIN b ON ... JOIN c ON ... JOIN d ON ... shaklida yozilgan. Planner nima qiladi?"
     options:
-      - "Join'larni yozilgan tartibda, ya'ni ((a b) c) d daraxti bo'yicha bajaradi, faqat har juftlik uchun usul va scan turini tanlaydi"
-      - "Hamma join'larni baribir qayta tartiblaydi, parametr faqat FULL JOIN'ga ta'sir qiladi"
-      - "So'rovni rad etadi, chunki 1 ta jadvaldan ko'pini birlashtirib bo'lmaydi"
-      - "GEQO'ga o'tadi"
+      - "Yozilgan ((a b) c) d tartibini saqlab, usul va scan turini tanlaydi"
+      - "Join'larni baribir qayta tartiblaydi: parametr FULL JOIN'ga ta'sir qiladi"
+      - "So'rovni rad etadi, chunki bittadan ortiq jadvalni birlashtirib bo'lmaydi"
+      - "Darhol GEQO'ga o'tib, join tartibini genetik qidiruv yordamida tanlaydi"
     answer: 0
     explain: "1 qiymati explicit JOIN'larni FROM ro'yxatiga yassilashni o'chiradi, shuning uchun yozilgan tartib qotadi. Usul (hash, nested loop, merge) va scan turi esa baribir narx bo'yicha tanlanadi. Parametr FULL JOIN'ga emas, aynan yassilashga ta'sir qiladi, GEQO esa geqo_threshold bilan boshqariladi."
   - q: "13 ta jadvalli so'rov (hammasi inner join) bir deploydan keyin boshqa reja berdi, jadvallar o'zgarmagan, statistika yangilangan. Eng ehtimolli sabab nima?"
     options:
-      - "Planner har deploydan keyin planni tasodifiy qayta tuzadi"
-      - "PostgreSQL 12 tadan ko'p jadvalni birlashtira olmaydi va ortiqchasini tashlab yuboradi"
-      - "work_mem yetmagani uchun planner join tartibini o'zgartirdi"
-      - "13 element geqo_threshold (12) dan ko'p, shuning uchun reja genetik qidiruv bilan topiladi: u hamma tartibni ko'rmaydi va so'rov yoki statistika ozgina o'zgarsa boshqa yo'l tanlashi mumkin"
+      - "Planner har deploydan keyin rejani tasodifiy urug' bilan qayta tuzadi"
+      - "PostgreSQL 12 dan ortiq jadvalni birlashtirmay, ortig'ini tashlab ketadi"
+      - "work_mem yetmagani uchun planner 13 jadvalning tartibini o'zgartirgan"
+      - "13 element > geqo_threshold (12): GEQO hamma tartibni ko'rmaydi"
     answer: 3
     explain: "geqo_threshold = 12: FROM elementlari soni shu songa yetsa GEQO ishlaydi. U heuristik qidiruv, shuning uchun topilgan reja DP'dagi eng yaxshisidan yomonroq bo'lishi va kirish o'zgarganda sakrashi mumkin. Jadval soniga qattiq chegara yo'q, work_mem join tartibiga emas bajarilishga ta'sir qiladi."
   - q: "a LEFT JOIN (b JOIN c ON b.ref = c.id) ON a.id = b.id so'rovida planner nega b va c ni a bilan istalgan tartibda birlashtira olmaydi?"
     options:
-      - "LEFT JOIN planner uchun hamma tartibni taqiqlaydi"
-      - "b va c orasida indeks bo'lmagani uchun"
-      - "a ning har bir qatori natijada bo'lishi kerak, shuning uchun avval b va c birlashtirilib, keyin a shu natijaga LEFT JOIN qilinishi shart; tartib semantikani o'zgartirmasligi uchun cheklanadi"
-      - "join_collapse_limit LEFT JOIN uchun doim 1 bo'ladi"
+      - "LEFT JOIN bor so'rovda planner istalgan tartib almashtirishni taqiqlaydi"
+      - "b va c orasida indeks yo'qligi sababli ular oldindan birlashtirilmaydi"
+      - "b va c avval birlashmasa, LEFT JOIN natijasi boshqacha chiqishi mumkin"
+      - "join_collapse_limit LEFT JOIN uchun doim 1 bo'lib, tartibni qotirib qo'yadi"
     answer: 2
     explain: "Outer join semantikasi tartibni cheklaydi: ichki join natijasi shakllanmasa, a ning mos kelmagan qatorlari to'g'ri to'ldirilmaydi. Boshqa holatlarda (masalan a LEFT JOIN b LEFT JOIN c) tartib almashinishi mumkin. Faqat FULL JOIN tartibni butunlay qotiradi."
   - q: "Laboratoriyada geqo_pool_size = 2 va geqo_generations = 1 qo'yilganda GEQO DP'dan qimmatroq reja topdi, default populyatsiyada esa DP bilan bir xil narx chiqdi. Bu nimani ko'rsatadi?"
     options:
-      - "GEQO doim DP'dan yomon reja topadi"
-      - "GEQO'ning sifati qidiruv resursiga (populyatsiya va avlodlar soni) bog'liq: kichik resurs tasodifiy yo'llardan birini beradi, default'da esa bu so'rovda DP natijasi topildi, lekin kafolat yo'q"
-      - "geqo_seed faqat hisobot uchun, qidiruvga ta'sir qilmaydi"
-      - "DP va GEQO bir xil algoritm, parametrlar faqat vaqtni o'zgartiradi"
+      - "GEQO so'rov va sozlamalardan qat'i nazar DP'dan yomon reja topadi"
+      - "GEQO sifati qidiruv resursiga bog'liq, DP natijasi kafolatlanmaydi"
+      - "geqo_seed hisobot uchun yoziladi va qidiruv yo'liga ta'sir qilmaydi"
+      - "DP va GEQO bitta algoritm, parametrlar rejalash vaqtini o'zgartiradi"
     answer: 1
     explain: "GEQO tasodifli, heuristik qidiruv: populyatsiya va avlodlar soni qancha kam bo'lsa, topilgan yo'l shuncha ko'proq tasodifga bog'liq (geqo_seed boshqa yo'llarni ochadi). Default'da DP narxi chiqqani kafolat emas, faqat shu so'rovning natijasi."
   - q: "Production'da 11 jadvalli hisobot so'rovi har safar bir xil, lekin ba'zan sekin reja tanlanadi. Qaysi xulosa to'g'ri?"
     options:
-      - "Statistika yangilanishi ham, join_collapse_limit ham so'rov rejasini o'zgartira olmaydi"
-      - "Rejani faqat indekslar belgilaydi, join tartibi hech qachon o'zgarmaydi"
+      - "Statistika yoki join_collapse_limit bu rejaga ta'sir qila olmaydi"
+      - "Rejani indekslar belgilaydi, join tartibi esa o'zgarmay qolaveradi"
       - "Darhol geqo = off qilib, hamma so'rovlarni DP bilan rejalash kerak"
-      - "Avval EXPLAIN'da baholangan va haqiqiy qatorlar soni farqini ko'rish kerak: tartib noto'g'ri baholangan oraliq natijadan kelib chiqadi. join_collapse_limit = 1 va qo'lda tartib faqat shu sabab aniqlangandan keyin, SET LOCAL bilan"
+      - "Avval EXPLAIN'da baholangan va haqiqiy sonni solishtirish kerak"
     answer: 3
     explain: "Tartib xatosi odatda noto'g'ri baholangan oraliq natija hajmidan keladi (54-darsda batafsil). Tartibni qo'lda qotirish kuchli, lekin keyin statistika o'zgarsa ham eski tartib qoladi, shuning uchun tor doirada (SET LOCAL) qo'llanadi. geqo = off ko'p jadvalli so'rovlarda rejalashni uzoq cho'zishi mumkin, hamma so'rovga bunday o'zgartirish tavsiya etilmaydi."
 task:

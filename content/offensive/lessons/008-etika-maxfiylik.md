@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Zaiflikni tasdiqlash paytida ekranga haydovchilar ro'yxati (ism, telefon, guvohnoma raqami) chiqdi. Eng to'g'ri harakat qaysi?"
     options:
-      - "Butun ro'yxatni saqlash: dalil qancha ko'p bo'lsa shuncha yaxshi"
-      - "Qiymatlarni ko'chirmasdan yozuvlar soni, maydon nomlari va so'rov vaqtini qayd etish, to'xtash va mijozning aloqa odamiga xabar berish"
-      - "Ro'yxatni o'zingizga pochta qilib, keyin redaksiya qilish"
-      - "Hech narsa yozmaslik, topilmani hisobotdan chiqarish"
+      - "Butun ro'yxatni saqlash: dalil qancha to'liq bo'lsa, topilma shuncha ishonchli"
+      - "Qiymatlarni ko'chirmay, son va maydonlarni qayd etib, to'xtab xabar berish"
+      - "Ro'yxatni o'z pochtangizga yuborib, keyin hisobot uchun redaksiya qilish"
+      - "Shaxsiy ma'lumot bo'lgani uchun hech narsa yozmay, topilmani chiqarib tashlash"
     answer: 1
     explain: "Topilmani isbotlash uchun ma'lumot borligini ko'rsatish kifoya. Ko'chirish mijoz ma'lumotining yangi nusxasini yaratadi va O'RQ-547 talablari hamda 278-2-modda bo'yicha muammo bo'lishi mumkin. Topilmani yashirish esa mijozni riskda qoldiradi."
   - q: "Hisobotni avtomatik redaksiyadan o'tkazdingiz va vosita xato bermadi. Keyingi qadam?"
     options:
-      - "Darhol yuborish"
-      - "Faqat fayl nomini o'zgartirish"
-      - "Qo'lda ko'rib chiqish: ism va guvohnoma raqami kabi shakl bo'yicha tanib bo'lmaydigan qiymatlar qolgan bo'lishi mumkin"
-      - "Redaksiyani ikkinchi marta o'sha vosita bilan ishlatish"
+      - "Darhol yuborish: vosita xato bermagani hammasi yashirilganini bildiradi"
+      - "Fayl nomidan mijoz nomini olib tashlab, hisobotni o'zini shundayligicha yuborish"
+      - "Qo'lda ko'rib chiqish: shablonga tushmagan qiymatlar qolgan bo'lishi mumkin"
+      - "O'sha vositani o'sha shablonlar bilan ikkinchi marta ishlatib, keyin yuborish"
     answer: 2
     explain: "Shablonga asoslangan redaksiya pochta, telefon va kalit kabi shakllarni tutadi. Erkin matndagi ism yoki mahalliy hujjat raqami qolishi mumkin. Asosiy himoya ma'lumotni hisobotga umuman kiritmaslik."
   - q: "Sinov paytida serverda pentestdan oldin yaratilgan noma'lum admin akkaunti va g'alati jadval vazifasi topildi. Nima qilasiz?"
     options:
-      - "Akkauntni o'chirib tashlayman, xavfli narsa turmasin"
-      - "Akkaunt bilan kirib, hujumchi nima qilganini o'zim tekshiraman"
-      - "Faqat yakuniy hisobotga yozaman"
-      - "Shu tizimda ishni to'xtataman, hech narsani o'zgartirmayman va favqulodda aloqa orqali darhol mijozga xabar beraman"
+      - "Akkaunt va vazifani darhol o'chiraman, chunki xavfli narsa mijoz serverida turmasligi kerak"
+      - "Akkaunt bilan kirib, hujumchi nima qilganini o'zim tekshiraman va keyin mijozga xulosa beraman"
+      - "Testni davom ettiraman va topilgan akkaunt bilan vazifani faqat yakuniy hisobotga yozaman"
+      - "Ishni to'xtatib, hech narsani o'zgartirmay, darhol mijozga xabar beraman"
     answer: 3
     explain: "Bu real buzilish izi bo'lishi mumkin. O'chirish dalilni yo'qotadi, tekshirib yurish scope va vakolatdan chiqadi, hisobotni kutish esa hujumchiga vaqt beradi. Hodisaga javob mijozning ishi."
   - q: "Zaiflik tuzatildi, siz uni konferensiyada anonim tarzda aytib bermoqchisiz, mijoz roziligi yo'q. Qaysi fikr to'g'ri?"
     options:
-      - "Anonim bo'lsa doim mumkin"
-      - "Shartnomadagi maxfiylik va O'RQ-764 24-moddasi bo'yicha oshkor qilish uchun himoya choralari va subyektning ruxsati kerak"
-      - "Tuzatilgan zaiflik maxfiy emas"
-      - "Faqat CVE bo'lmasa mumkin"
+      - "Anonim bo'lsa mumkin, chunki mijoz nomi aytilmasa maxfiylik buzilmagan bo'ladi"
+      - "Himoya choralari ko'rilishidan tashqari subyektning ruxsati ham kerak"
+      - "Zaiflik tuzatilgani uchun u endi maxfiy emas va erkin aytilsa bo'ladi"
+      - "CVE berilmagan bo'lsa, uni ruxsatsiz ham konferensiyada aytsa bo'ladi"
     answer: 1
     explain: "24-modda zaiflik haqidagi axborotni himoya choralari ko'rilgandan keyin va subyektning ruxsati bilan oshkor qilishga ruxsat beradi. Anonimlik ruxsat o'rnini bosmaydi, mayda tafsilotlar mijozni tanitib qo'yishi mumkin."
   - q: "Do'stingiz ishlaydigan kompaniyada xavfsizlik zaif, u \"tez bir qarab ber\" deydi. Kanonlar va qonun nuqtai nazaridan javob?"
     options:
-      - "Do'st xodim bo'lsa, ruxsat bor"
-      - "Faqat passiv bo'lsa ham, hech qanday shart yo'q"
-      - "Ruxsatni tizim egasi vakolatli shaxsi yozma beradi; usiz tekshirmayman va rasmiy so'rov yo'lini taklif qilaman"
-      - "Natijani faqat do'stimga aytsam, muammo yo'q"
+      - "Do'st shu kompaniya xodimi bo'lgani uchun uning so'rovi ruxsat o'rnini bosadi"
+      - "Passiv tekshiruv bilan cheklansam, hech qanday ruxsat va shart talab qilinmaydi"
+      - "Egasining yozma ruxsatisiz tekshirmayman, rasmiy yo'lni taklif qilaman"
+      - "Natijani faqat do'stimga aytib, boshqa hech kimga bermasam, tekshirishda muammo yo'q"
     answer: 2
     explain: "Xodim tizim egasi emas va ruxsat bera olmaydi. Kanonlar qonuniy va halol harakatni hamda asosiy mijozga (principal) vijdonan xizmatni talab qiladi; norasmiy tekshiruv ikkalasiga ham zid kelishi mumkin."
   - q: "Engagement yopildi. Ombordagi dalillar bilan nima qilinadi?"
     options:
-      - "Shartnomadagi muddat va usul bo'yicha yo'q qilinadi yoki qaytariladi, bu qayd etiladi va tasdiqlanadi"
-      - "Kelajakdagi ishlar uchun cheksiz saqlanadi"
-      - "Faqat laptop'dagi nusxa o'chiriladi, zaxira nusxalar qoladi"
-      - "Ommaviy namunaga aylantiriladi"
+      - "Shartnomadagi tartibda yo'q qilinadi yoki qaytariladi va qayd etiladi"
+      - "Retest va kelajakdagi ishlar uchun muddat cheklanmasdan omborda saqlanadi"
+      - "Faqat laptopdagi nusxa o'chiriladi, zaxira nusxalar ehtiyot uchun qoladi"
+      - "Nomlar olib tashlanib, o'quv va portfolio uchun ommaviy namunaga aylantiriladi"
     answer: 0
     explain: "Saqlanmagan ma'lumot sizmaydi. Zaxira nusxa, kesh va chatdagi ilovalar ham nusxa: ular yodda tutilmasa, yo'q qilish to'liq emas."
 task:

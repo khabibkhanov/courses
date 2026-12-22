@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Tuple'ning xmin'i commit bo'lgan va snapshot'dan oldin tugagan. xmax'i esa commit bo'lgan, lekin snapshot olinganda shu xid hali ishlayotgan edi (xip'da). Tuple shu snapshot uchun ko'rinadimi?"
     options:
-      - "Bu holat tuple'dagi hint bit'larga bog'liq, snapshot e'tiborga olinmaydi"
-      - "Yo'q: xmax commit bo'lgan, demak tuple o'chirilgan"
-      - "Ha: xmax tranzaksiyasi snapshot uchun hali tugamagan, ya'ni o'chirish hisobga olinmaydi"
-      - "Yo'q: xmax bo'sh bo'lmasa tuple har doim ko'rinmaydi"
+      - "Javob tuple'dagi hint bit'larga bog'liq: hint qo'yilgan bo'lsa, snapshot qaralmaydi"
+      - "Yo'q: xmax commit bo'lgan, demak tuple istalgan snapshot uchun o'chirilgan"
+      - "Ha: xmax snapshot uchun tugamagan, o'chirish sanalmaydi"
+      - "Yo'q: xmax nol bo'lmagan tuple snapshot'ga qaramasdan ko'rinmaydi"
     answer: 2
     explain: "HeapTupleSatisfiesMVCC xmax tomonida ham avval XidInMVCCSnapshot'ni tekshiradi: xmax snapshot uchun tugamagan bo'lsa tuple 'hali o'chirilmagan' hisoblanadi va ko'rinadi. pg_xact'dagi haqiqiy natija (committed) bu yerda hal qiluvchi emas. Hatto HEAP_XMAX_COMMITTED hint qo'yilgan bo'lsa ham, kod xmax snapshot'da ekanini alohida tekshiradi."
   - q: "Bir tranzaksiyada kursor ochildi (DECLARE c CURSOR), keyin shu jadvaldagi qator UPDATE qilindi. FETCH kursordan qaysi versiyani qaytaradi va bu qaysi mexanizm bilan hal bo'ladi?"
     options:
-      - "Eski versiyani: kursor snapshot'ining command id'si (curcid) o'zgarishdan oldingi, tuple'ning cmin/cmax'i esa undan katta yoki teng"
-      - "Yangi versiyani: o'z tranzaksiyasining o'zgarishi har doim ko'rinadi"
-      - "Ikkala versiyani: ikkalasi ham shu tranzaksiyaniki"
-      - "Xato: kursor ochiq paytda UPDATE ruxsat etilmaydi"
+      - "Eski versiyani: command id kursor snapshot'idan keyingi o'zgarishni yashiradi"
+      - "Yangi versiyani: o'z tranzaksiyasining o'zgarishi kursorga darhol ko'rinadi"
+      - "Ikkala versiyani: eskisi ham, yangisi ham shu bitta tranzaksiya xid'iga tegishli"
+      - "Xato qaytaradi: kursor ochiq turgan jadval qatorini UPDATE qilish ruxsat etilmaydi"
     answer: 0
     explain: "O'z tranzaksiyasi tuple'lari uchun xid bo'yicha snapshot yetmaydi (hammasi bir xid), shuning uchun HeapTupleSatisfiesMVCC cmin va cmax'ni snapshot->curcid bilan solishtiradi. Yangi versiyaning cmin'i kursor curcid'idan katta yoki teng, ya'ni 'scan boshlangandan keyin yaratilgan' va ko'rinmaydi. Eskisining cmax'i ham katta yoki teng, ya'ni 'o'chirish scan'dan keyin' va eski versiya ko'rinadi."
   - q: "Tranzaksiya qatorni DELETE qilib ROLLBACK qildi. Tuple'ning xmax'i diskda o'sha xid bo'lib qoladi. Boshqa sessiya nega baribir qatorni ko'radi va xmax bilan nima bo'ladi?"
     options:
-      - "ROLLBACK xmax'ni 0 ga qaytaradi, shuning uchun qator oddiy"
-      - "Qator keyingi VACUUM gacha ko'rinmaydi"
-      - "xmax'ni PostgreSQL ROLLBACK paytida sahifaga yozib chiqadi"
-      - "O'quvchi xmax xid'ini pg_xact'da tekshiradi: commit bo'lmagan, demak o'chirish bo'lmagan. Natija HEAP_XMAX_INVALID hint sifatida tuple'ga yoziladi va keyingi o'quvchilar pg_xact'ga murojaat qilmaydi"
+      - "ROLLBACK tuple'ga qaytib borib xmax'ni 0 qiladi, shuning uchun qator oddiy ko'rinadi"
+      - "Qator keyingi VACUUM xmax'ni tozalamaguncha boshqa sessiyalarga ko'rinmay turadi"
+      - "ROLLBACK paytida server o'zgargan sahifalarni WAL'dan eski holatiga qaytarib yozadi"
+      - "O'quvchi pg_xact'da xid commit bo'lmaganini ko'rib, HEAP_XMAX_INVALID hint'ini qo'yadi"
     answer: 3
     explain: "Rollback tuple'larga tegmaydi (aks holda uzoq tranzaksiya rollback'i qimmat bo'lar edi): faqat pg_xact'da aborted belgilanadi. Ko'rinish tekshiruvi xmax'ni baholaydi: current emas, snapshot'da emas, TransactionIdDidCommit false, shunda SetHintBits bilan HEAP_XMAX_INVALID qo'yiladi. Laboratoriyada bu aynan ko'rsatilgan: xmax raqami qoldi, bayroq o'zgardi."
   - q: "Bir tranzaksiya ichida qator avval INSERT, keyin DELETE qilindi (xmin = xmax = shu xid). cmin va cmax ikkalasi ham kerak. Tuple sarlavhasida ular qanday saqlanadi?"
     options:
-      - "Sarlavhada cmin va cmax uchun ikki alohida maydon bor"
-      - "Bitta t_cid maydonida combo command id turadi, HEAP_COMBOCID bayrog'i qo'yiladi va backend ichidagi xaritadan (cmin, cmax) juftligi tiklanadi"
-      - "Ikkalasi WAL'da saqlanadi, sarlavhada emas"
-      - "Faqat cmin saqlanadi, cmax esa hisoblanadi"
+      - "Sarlavhada cmin va cmax uchun ikkita alohida maydon bor, har biri o'z qiymatini saqlaydi"
+      - "`t_cid` maydoniga combo CID yoziladi, juftlik esa backend'ning lokal xotirasidan tiklanadi"
+      - "Ikkalasi ham WAL yozuvlarida saqlanadi, chunki ular crash recovery paytida tuple'dan o'qiladi"
+      - "Sarlavhada faqat cmin saqlanadi, cmax esa tuple'ning xmax qiymatidan hisoblab topiladi"
     answer: 1
     explain: "cmin va cmax bitta t_cid maydonini bo'lishadi, chunki ko'p tuple'lar uchun faqat bittasi kerak (INSERT'da cmin, o'chirishda cmax). Ikkalasi bir tranzaksiyada kerak bo'lsa combo CID yaratiladi va backend'ning lokal massivida (cmin, cmax) juftligiga ishora qiladi. Laboratoriyada HEAP_COMBOCID aynan ikki marta UPDATE qilingan tuple'da ko'rinadi."
   - q: "SELECT ... FOR UPDATE tuple'ga xmax = joriy xid yozadi. Boshqa sessiyalar uchun bu tuple 'o'chirilgan' ko'rinadimi?"
     options:
-      - "Faqat lock olgan tranzaksiya commit bo'lgandan keyin ko'rinadi"
-      - "Ha: xmax bo'sh bo'lmagan har tuple o'chirilgan"
-      - "Faqat Read Committed'da ko'rinadi"
-      - "Yo'q: xmax'da HEAP_XMAX_LOCK_ONLY bayrog'i bor va ko'rinish kodi bunday xmax'ni o'chiruvchi deb hisoblamaydi; tuple ko'rinishda qoladi, lekin UPDATE/DELETE bu xmax'ni kutadi"
+      - "Faqat lock olgan tranzaksiya commit bo'lgandan keyin ko'rinadi, ungacha yashirin turadi"
+      - "Ha: xmax'ida tugamagan yoki commit bo'lgan xid turgan har qanday tuple o'chirilgan hisoblanadi"
+      - "Faqat Read Committed'da ko'rinadi, chunki u xmax'ni har buyruqda qaytadan baholaydi"
+      - "Yo'q: xmax `HEAP_XMAX_LOCK_ONLY` bilan belgilangan, u o'chiruvchi hisoblanmaydi"
     answer: 3
     explain: "Ko'rinish kodi xmax'ni baholashdan avval HEAP_XMAX_IS_LOCKED_ONLY'ni tekshiradi va true qaytaradi: lock o'chirish emas. Lekin HeapTupleSatisfiesUpdate (UPDATE/DELETE/lock olish) xmax'dagi tranzaksiya hali ishlayotganini ko'rib TM_BeingModified qaytaradi va chaqiruvchi kutadi. O'qish va yozish shu bilan farqlanadi."
   - q: "Nega indeks yozuvi (B-tree'dagi kalit va TID) o'zi tuple ko'rinadimi degan savolga javob bera olmaydi?"
     options:
-      - "Indeks faqat 8 baytli kalitlarni saqlaydi"
-      - "Indeks yozuvlari ko'rinish uchun avtomatik yangilanadi, lekin faqat commit'da"
-      - "Indeks yozuvida xmin/xmax yo'q; ko'rinish holati faqat heap tuple'ning sarlavhasida va snapshot'da, shuning uchun indeks orqali topilgan TID baribir heap'da tekshiriladi"
-      - "Indeks ko'rinishni pg_xact orqali tekshiradi"
+      - "Indeks faqat kalit qiymatini saqlaydi, shuning uchun qatorning qaysi versiyasi ekanini bilmaydi"
+      - "Indeks yozuvlaridagi ko'rinish belgisi faqat commit paytida yangilanadi, shuning uchun kechikadi"
+      - "Indeks yozuvida xmin/xmax yo'q: ko'rinishni heap tuple sarlavhasi va snapshot hal qiladi"
+      - "Indeks ko'rinishni `pg_xact` orqali o'zi tekshiradi, lekin natijani snapshot bilan solishtirmaydi"
     answer: 2
     explain: "Indeks yozuvi kalit va TID dan iborat. Bir kalitga bir necha tuple versiyasi mos kelishi mumkin va ularning ko'rinishi har snapshot uchun boshqacha, shuning uchun hal qilish uchun heap sahifasidagi xmin/xmax kerak. Index-only scan faqat visibility map aytgan 'sahifadagi hamma tuple hamma uchun ko'rinadi' holatida heap'ga bormaydi."
   - q: "VACUUM tuple'ni o'chirish mumkinmi degan savolga ko'rinish funksiyasi HeapTupleSatisfiesMVCC emas, HeapTupleSatisfiesVacuum bilan javob beradi. Asosiy farq nima?"
     options:
-      - "MVCC bitta snapshot uchun javob beradi, Vacuum esa 'tuple hech bir ishlayotgan tranzaksiya uchun ko'rinmaydimi' degan savolga OldestXmin (gorizont) bo'yicha javob beradi: o'chirilgan va xmax gorizontdan oldin tugagan bo'lsa tuple dead"
-      - "VACUUM bitta snapshot'dan foydalanadi, MVCC'da esa snapshot yo'q"
-      - "VACUUM faqat xmin'ga qaraydi, xmax'ga emas"
-      - "Farq yo'q, ikkalasi bir xil qoida"
+      - "MVCC bitta snapshot uchun, Vacuum esa OldestXmin gorizonti bo'yicha hamma uchun javob beradi"
+      - "Vacuum o'zi olgan bitta snapshot bo'yicha javob beradi, MVCC esa snapshot'siz `pg_xact`'ga qaraydi"
+      - "Vacuum faqat xmin'ga qaraydi: eski xmin'li tuple'ni xmax holatidan qat'i nazar o'chiradi"
+      - "Farq yo'q: ikkalasi bir xil qoida, faqat Vacuum uni sahifadagi hamma tuple'ga qo'llaydi"
     answer: 0
     explain: "HeapTupleSatisfiesVacuum natijasi HEAPTUPLE_DEAD, RECENTLY_DEAD, LIVE, INSERT_IN_PROGRESS yoki DELETE_IN_PROGRESS. Tuple faqat xmax commit bo'lgan va u OldestXmin'dan oldin bo'lsagina dead. Aks holda biror eski snapshot uni hali ko'rishi mumkin (RECENTLY_DEAD) va VACUUM uni qoldiradi. Shuning uchun uzoq ochiq tranzaksiya bloat yaratadi."
 task:

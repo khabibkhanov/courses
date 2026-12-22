@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Ilova to'lov yozuvlarini bir qatorli INSERT'lar bilan kiritadi va har COMMIT disk flush'ini kutadi. Jarayonda synchronous_commit = off qo'yildi. Server OS crash bo'ldi. Nima kutiladi?"
     options:
-      - "Klaster buzilgan holatda qoladi va pg_resetwal kerak bo'ladi"
-      - "Hech narsa yo'qolmaydi, chunki WAL baribir yoziladi"
-      - "Commit qilingan hamma tranzaksiya yo'qoladi, chunki WAL'ga yozilmagan"
-      - "Klaster izchil holatda ishga tushadi, lekin oxirgi bir necha commit qilingan tranzaksiya yo'qolgan bo'lishi mumkin"
+      - "Klaster buzilgan holatda qoladi va uni ko'tarish uchun pg_resetwal kerak bo'ladi"
+      - "Hech narsa yo'qolmaydi, chunki WAL yozuvlari commit paytida baribir yoziladi"
+      - "Commit qilingan hamma tranzaksiyalar yo'qoladi: ular WAL'ga yozilmagan"
+      - "Klaster izchil qoladi, ammo eng oxirgi bir necha commit yo'qolishi mumkin"
     answer: 3
     explain: "Async commit faqat commit'ning flush'ini kutishni olib tashlaydi, WAL yozuvlari baribir yoziladi va WAL writer ularni tez orada flush qiladi. Crash'da recovery oxirgi flush qilingan yozuvgacha tiklaydi: holat izchil, lekin eng oxirgi tranzaksiyalar (xavf oynasi wal_writer_delay'ning 3 baravarigacha) yo'qolishi mumkin. Buzilish xavfi fsync = off bilan bog'liq, bu rejim bilan emas."
   - q: "Quyidagilardan qaysi biri fsync = off bilan synchronous_commit = off orasidagi asosiy farqni to'g'ri aytadi?"
     options:
-      - "Ikkalasi ham bir xil: tranzaksiyalar yo'qolishi mumkin, xolos"
-      - "synchronous_commit = off faqat oxirgi commit'larni yo'qotishi mumkin, fsync = off esa OS crash'idan keyin klasterni buzishi mumkin"
-      - "fsync = off tranzaksiya darajasida o'rnatiladi, synchronous_commit = off faqat postgresql.conf'da"
-      - "synchronous_commit = off server crash'ida klasterni buzishi mumkin, fsync = off esa faqat yo'qotishni keltiradi"
+      - "Farqi yo'q: ikkalasi ham oxirgi tranzaksiyalarni yo'qotadi, boshqa xavf yo'q"
+      - "Birinchisi klasterni buzishi mumkin, ikkinchisi oxirgi commit'larni yo'qotadi"
+      - "fsync = off tranzaksiya darajasida, synchronous_commit = off esa serverga qo'yiladi"
+      - "synchronous_commit = off klasterni buzishi mumkin, fsync = off commit'ni yo'qotadi"
     answer: 1
     explain: "fsync = off butun serverda sinxronlash mantig'ini o'chiradi: WAL qoidasi ham, checkpoint tartibi ham kafolatsiz, shuning uchun OS yoki quvvat crash'i ma'lumotni buzishi mumkin. synchronous_commit = off WAL tartibini saqlaydi va faqat commit javobini flush'dan oldin qaytaradi. Birinchisini faqat postgresql.conf'da o'zgartirasiz, ikkinchisini tranzaksiya bo'yicha ham."
   - q: "Bitta sessiyada async commit yoqilgan va WAL hali flush qilinmagan. Keyin shu sessiyada DROP TABLE bajariladi. Flush qilinmagan WAL bilan nima bo'ladi?"
     options:
-      - "DROP TABLE commit'i majburan sinxron bo'ladi va undan oldingi yozuvlar ham flush qilinadi"
-      - "DROP TABLE ham async commit bo'ladi, flush kutilmaydi"
-      - "DROP TABLE xato beradi: async commit paytida DDL taqiqlangan"
-      - "Faqat DROP TABLE yozuvi flush qilinadi, oldingilari WAL writer'ga qoladi"
+      - "DROP TABLE commit'i sinxron bo'ladi va undan oldingi WAL ham flush qilinadi"
+      - "DROP TABLE ham async commit bo'ladi: sessiya sozlamasi DDL'ga ham amal qiladi"
+      - "DROP TABLE xato beradi: flush qilinmagan WAL bor paytda DDL taqiqlanadi"
+      - "DROP TABLE yozuvi alohida flush bo'ladi, oldingilari WAL writer'ga qoladi"
     answer: 0
     explain: "Hujjatga ko'ra DROP TABLE kabi buyruqlar synchronous_commit'dan qat'i nazar sinxron commit qilinadi (xact.c'da fayllarni o'chiradigan commit majburan sinxron bo'ladi). Flush WAL'ni ketma-ket tushiradi: bu commit yozuvigacha hamma oldingi yozuvlar, shu jumladan avvalgi async commit'lar ham, diskka tushadi. Laboratoriyada shuni ko'rdik."
   - q: "commit_delay = 10000 (10 ms) qo'yildi, lekin server o'zi bo'sh va bir vaqtda bitta tranzaksiya ishlaydi. Qanday natija kutiladi?"
     options:
-      - "Har commit 10 ms sekinlashadi"
-      - "Server ishga tushmaydi, chunki commit_delay 1000 dan oshmasligi kerak"
-      - "Kechikish bo'lmaydi: commit_siblings (default 5) dan kam faol tranzaksiya bo'lsa, commit_delay kutilmaydi"
-      - "Commit'lar asinxron bo'lib qoladi"
+      - "Har bir commit 10 ms sekinlashadi, sheriksiz ham kutiladi"
+      - "Server ishga tushmaydi, chunki commit_delay qiymati 1000 dan osha olmaydi"
+      - "Kechikish bo'lmaydi: faol tranzaksiyalar commit_siblings dan kam"
+      - "Commit'lar asinxron bo'lib qoladi va 10 ms ichida fonda flush qilinadi"
     answer: 2
     explain: "Server commit_delay kutishini faqat hozir kamida commit_siblings boshqa faol tranzaksiya bo'lsa bajaradi, aks holda kutish behuda ketardi. Shuningdek fsync o'chiq bo'lsa ham, async commit paytida ham kutilmaydi. Bo'sh serverda commit_delay ta'sirsiz. Haddan katta qiymat esa band serverda latency'ni oshiradi."
   - q: "Production'da flush vaqti o'rtacha 2000 mikrosekund (pg_test_fsync, bitta 8kB yozuvdan keyin). commit_delay uchun hujjat tavsiya qiladigan boshlang'ich nuqta qaysi?"
     options:
-      - "0, chunki group commit baribir ishlaydi"
-      - "2000 va uni 5 baravar oshirish"
-      - "Hech qachon 100 dan oshmasligi kerak"
-      - "Flush vaqtining yarmi (1000 mikrosekund) va uni yuklama ostida o'lchash"
+      - "0 qoldirish: group commit baribir ishlaydi, o'lchashning hojati yo'q"
+      - "2000 mikrosekund: to'liq flush vaqti, keyin uni 5 baravargacha oshirish"
+      - "100 mikrosekund: flush vaqtidan qat'i nazar bundan oshirmaslik kerak"
+      - "1000 mikrosekund (flush'ning yarmi), keyin yuklamada o'lchash"
     answer: 3
     explain: "wal.sgml'ga ko'ra pg_test_fsync bergan bitta 8kB yozuvdan keyingi flush o'rtacha vaqtining yarmi ko'pincha eng samarali commit_delay, lekin bu faqat boshlang'ich nuqta: uni vakillik qiluvchi yuklamada sinash kerak, chunki juda katta qiymat latency'ni oshirib, umumiy throughput'ni ham pasaytirishi mumkin. Nol bo'lganda ham group commit bir darajada bo'ladi."
   - q: "Mijoz 'DB tez ishlasin, fsync = off qo'yaylik, chunki SSD'ning o'zi ham tez' deydi. Eng to'g'ri javob qaysi?"
     options:
-      - "Qo'ying: SSD'lar flush qilmasa ham yo'qotmaydi"
-      - "Qo'ymang: fsync = off faqat ma'lumotni qayta yaratish oson bo'lgan holatlarda (boshlang'ich yuklash, tashlab yuboriladigan klaster) tavsiya etiladi; tezlik kerak bo'lsa, ahamiyatsiz tranzaksiyalar uchun synchronous_commit = off ishlating"
-      - "Qo'ying, lekin full_page_writes ni yoqilgan holda qoldiring: shu kifoya"
-      - "Qo'ying, lekin wal_sync_method = open_sync qiling"
+      - "Qo'ying: SSD juda tez bo'lgani uchun flush'siz ham hech narsa yo'qolmaydi"
+      - "Qo'ymang: tezlik kerak bo'lsa, synchronous_commit = off ni ko'ring"
+      - "Qo'ying, lekin full_page_writes yoqiq qolsin: buzilishdan shu himoya qiladi"
+      - "Qo'ying, lekin wal_sync_method = open_sync qilib, flush'ni OS'ga topshiring"
     answer: 1
-    explain: "Hujjat: yuqori sifatli apparat o'zi fsync'ni o'chirishga yetarli asos emas. Asosiy xavfsiz holatlar: yangi klasterni zaxiradan yuklash, keyin tashlab yuboriladigan klaster, tez-tez qayta yaratiladigan faqat o'qiladigan klon. Ko'p holatda async commit fsync = off'ning ko'p foydasini buzilish xavfisiz beradi."
+    explain: "Hujjat: yuqori sifatli apparat o'zi fsync'ni o'chirishga yetarli asos emas. fsync = off faqat ma'lumotni qayta yaratish oson bo'lgan holatlarga mos: yangi klasterni zaxiradan yuklash, keyin tashlab yuboriladigan klaster, tez-tez qayta yaratiladigan faqat o'qiladigan klon. Ko'p holatda ahamiyatsiz tranzaksiyalar uchun async commit (synchronous_commit = off) fsync = off'ning ko'p foydasini buzilish xavfisiz beradi."
 task:
   title: "To'lov sinxron, log async"
   prompt: |

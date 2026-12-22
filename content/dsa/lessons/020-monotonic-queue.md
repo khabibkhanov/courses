@@ -14,20 +14,20 @@ sources:
 quiz:
   - q: "Yangi x elementi deque'ga qo'shilishidan oldin oxiridagi (qiymati x dan kichik yoki teng) elementlar nega o'chirilishi mumkin?"
     options:
-      - "Ular xotirani band qiladi"
-      - "Ular x dan eski va x dan katta emas: x ham har bir kelgusi oynada ularni almashtira oladi, chunki ular oynadan x dan oldin chiqadi. Demak ular hech qachon maksimum bo'la olmaydi"
-      - "Ular saralanmagan"
-      - "Aslida o'chirish shart emas, faqat tezlashtiradi"
+      - "Ular deque'da joy egallaydi, k esa deque sig'imini qat'iy cheklab qo'yadi"
+      - "Ular x dan eski va katta emas: hech bir oynada maksimum bo'lmaydi"
+      - "Ular x bilan birga saralanmagan, deque esa binary search talab qiladi"
+      - "O'chirish shart emas: bu faqat xotirani tejaydi, front esa o'zgarmaydi"
     answer: 1
-    explain: "Eskiroq element oynadan oldinroq chiqadi. Agar u x dan oshmasa, u mavjud bo'lgan har bir oynada x ham mavjud va x kamida shunchalik katta. Shuning uchun u maksimum bo'lolmaydi va uni saqlashdan foyda yo'q. O'chirmasak deque kamayuvchi tartibda bo'lmaydi va front maksimum emas, to'g'rilik buziladi."
+    explain: "Eskiroq element oynadan oldinroq chiqadi. Agar u x dan oshmasa, u mavjud bo'lgan har bir keyingi oynada x ham mavjud va x kamida shunchalik katta. Shuning uchun u maksimum bo'lolmaydi va uni saqlashdan foyda yo'q. O'chirmasak deque kamayuvchi tartibda bo'lmaydi va front maksimum emas, to'g'rilik buziladi."
   - q: "Deque'da nega qiymatlarni emas, indekslarni saqlaymiz?"
     options:
-      - "Indekslar kamroq xotira oladi, boshqa farq yo'q"
-      - "Takrorlanuvchi qiymatlarni farqlash uchun"
-      - "JavaScript massivlarida qiymat saqlab bo'lmaydi"
-      - "Front oynadan chiqib ketganini bilish uchun joylashuv (indeks) kerak; qiymat esa nums[indeks] orqali olinadi"
+      - "Indeks son bo'lgani uchun kamroq xotira oladi, boshqa farqi yo'q"
+      - "Takror qiymatlar deque'ga ikki marta tushib qolmasligi uchun"
+      - "Deque faqat butun sonlarni saqlaydi, qiymatlar esa har xil bo'ladi"
+      - "Front oynadan chiqqanini bilish uchun uning o'rni kerak bo'ladi"
     answer: 3
-    explain: "Oyna [i - k + 1, i] ko'rinishida indekslar bilan beriladi. Front'ning indeksi i - k + 1 dan kichik bo'lsa, u oynadan chiqqan. Faqat qiymat saqlasak, uning massivdagi o'rnini bilmaymiz. Indeksdan qiymatni nums[idx] bilan tiklaymiz."
+    explain: "Oyna [i - k + 1, i] ko'rinishida indekslar bilan beriladi. Front'ning indeksi i - k + 1 dan kichik bo'lsa, u oynadan chiqqan. Faqat qiymat saqlasak, uning massivdagi o'rnini bilmaymiz. Qiymatning o'zi esa nums[idx] bilan olinadi."
   - q: "Qaysi kirishda deque bir vaqtda eng ko'p (k ta) element saqlaydi?"
     options:
       - "Qat'iy kamayuvchi massivda: hech bir element boshqasini siqib chiqarmaydi"
@@ -38,28 +38,28 @@ quiz:
     explain: "Kamayuvchi massivda yangi element oxirgidan kichik, shuning uchun hech narsa o'chirilmaydi va deque oyna bilan birga k ta element saqlaydi (front faqat oynadan chiqib ketganda olinadi). O'suvchi massivda har bir yangi element oldingisini siqib chiqaradi va deque bitta element saqlaydi. Eng yomon holatda ham umumiy ish O(n)."
   - q: "Oyna [i - k + 1, i] bo'lsa, front indeksi idx qachon oynadan chiqib ketgan hisoblanadi?"
     options:
-      - "idx > i - k"
-      - "idx === i"
-      - "idx <= i - k, ya'ni idx < i - k + 1"
-      - "idx < i - k"
+      - "idx > i - k bo'lganda, ya'ni chap chegaradan o'ngda"
+      - "idx === i bo'lganda, ya'ni front joriy elementda"
+      - "idx <= i - k bo'lganda, ya'ni idx < i - k + 1"
+      - "idx < i - k bo'lganda, ya'ni idx <= i - k - 1"
     answer: 2
     explain: "Oynaning chap chegarasi i - k + 1. Undan kichik indekslar tashqarida: idx <= i - k. 'idx < i - k' bir birlikka noto'g'ri (off-by-one): idx = i - k oynaga kirmaydi, lekin deque'da qolib ketadi va eski maksimum qaytariladi."
   - q: "Sliding window maximum uchun heap (priority queue) va 'lazy deletion' ishlatilsa, umumiy murakkablik qanday va deque bilan solishtirganda?"
     options:
-      - "O(n), deque bilan bir xil"
-      - "O(n log n): har bir element heap'ga kiradi va heap amallari log n; deque esa O(n)"
-      - "O(n * k): heap har safar qayta quriladi"
-      - "O(log n): heap bitta amalda javob beradi"
+      - "O(n): lazy deletion tufayli heap amallari amortizatsiyada O(1)"
+      - "O(n log n): heap amallari log n, deque esa jami O(n) da bajaradi"
+      - "O(n * k): har oyna siljiganda heap k ta elementdan qayta quriladi"
+      - "O(n log n): deque ham xuddi shunday, chunki u ichida heap tutadi"
     answer: 1
     explain: "Heap'ga n ta element kiritiladi, har bir kiritish va olish O(log n), eskirgan (oynadan chiqqan) tepani kerak bo'lganda tashlab yuboramiz. Jami O(n log n). Deque monoton tuzilmaga tayanadi va har bir indeksni bir marta kiritib bir marta chiqaradi: O(n) (47-dars)."
   - q: "Deque'dan oxirgi elementlarni o'chirishda shart nums[back] < x o'rniga nums[back] <= x yozilsa (yoki teskarisi), natijaga ta'sir qiladimi?"
     options:
-      - "Ha: noto'g'ri maksimum qaytadi"
-      - "Ha: dastur cheksiz siklga tushadi"
-      - "Ha: oyna chegarasi buziladi"
-      - "Yo'q: maksimumlar bir xil chiqadi; faqat < bilan teng qiymatlar deque'da qoladi (ular kamaymaydigan tartibda), <= bilan deque qisqaroq bo'ladi"
+      - "Ha: < bilan teng qiymatlar qolib, noto'g'ri maksimum qaytadi"
+      - "Ha: <= bilan bitta element qayta-qayta o'chirilib, sikl qotadi"
+      - "Ha: <= bilan kerakli indeks yo'qolib, oyna chegarasi surilib ketadi"
+      - "Yo'q: maksimumlar bir xil, <= bilan esa deque qisqaroq bo'ladi"
     answer: 3
-    explain: "Teng qiymatli ikki element uchun maksimum qiymati bir xil. <= bilan eskisi o'chiriladi (yangisi keyinroq chiqadi, shuning uchun u foydaliroq), < bilan ikkalasi qoladi. Ikkala holatda ham front maksimum qiymatga ega. <= deque'ni qisqaroq qiladi, shuning uchun odatda afzal."
+    explain: "Teng qiymatli ikki element uchun maksimum qiymati bir xil. <= bilan eskisi o'chiriladi (yangisi keyinroq chiqadi, shuning uchun u foydaliroq), < bilan ikkalasi qoladi (deque kamaymaydigan emas, o'smaydigan tartibda). Ikkala holatda ham front maksimum qiymatga ega. <= deque'ni qisqaroq qiladi, shuning uchun odatda afzal."
 task:
   title: "max - min <= limit shartli eng uzun qism massiv"
   prompt: |

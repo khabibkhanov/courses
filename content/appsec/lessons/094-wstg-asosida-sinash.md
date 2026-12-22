@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Jamoa yiliga bir marta tashqi pentest buyurtma qiladi va qolgan vaqt hech narsa sinamaydi. Ilova har hafta o'zgaradi. Bu yondashuvning asosiy kamchiligi nima?"
     options:
-      - "Pentest umuman foydasiz"
-      - "Pentest faqat kod ko'rishni o'z ichiga oladi"
-      - "Tashqi pentester doim ichki jamoadan yomonroq ishlaydi"
-      - "Pentest tugaganidan keyingi o'zgarishlar sinalmay qoladi; sinov yangi kod bilan birga takrorlanishi kerak"
+      - "Pentest foydasiz: u haqiqiy hujumchi topadigan nuqsonlarni deyarli ko'rsatmaydi"
+      - "Pentest faqat kodni o'qiydi, ishlayotgan ilovaga so'rov yubormaydi"
+      - "Tashqi pentester ichki jamoadan doim sust, chunki ilovani bilmaydi"
+      - "Keyingi o'zgarishlar navbatdagi pentestgacha umuman sinalmay qoladi"
     answer: 3
-    explain: "Pentest ma'lum paytdagi holatni ko'rsatadi. WSTG sinovni CI/CD'ga qo'shishni tavsiya qiladi: build'da SAST/SCA/secret scanning, staging'da DAST. Pentest foydali, lekin yagona nazorat sifatida yetarli emas; WSTG uni aniq bir davriy faoliyat sifatida ham sanaydi."
+    explain: "Pentest ma'lum paytdagi holatni ko'rsatadi, ilova esa har hafta o'zgaradi. WSTG sinovni CI/CD'ga qo'shishni tavsiya qiladi: build'da SAST/SCA/secret scanning, staging'da DAST. Pentest foydali, lekin yagona nazorat sifatida yetarli emas; WSTG uni aniq bir davriy faoliyat sifatida ham sanaydi."
   - q: "Authorization matritsa testida 'alfa' foydalanuvchisi `GET /vehicles/v2` (v2 'beta'ga tegishli) so'raydi. Qaysi natija test o'tdi degani?"
     options:
-      - "200 va mashina ma'lumoti"
-      - "200 va bo'sh obyekt"
-      - "404 (yoki 403) va javob tanasida mashina ma'lumoti yo'q"
-      - "500 va xato matni"
+      - "200 status va mashinaning barcha ma'lumoti to'liq qaytsa"
+      - "200 status va bo'sh `{}` obyekt qaytsa"
+      - "404 yoki 403 va javobda mashina ma'lumoti yo'q"
+      - "500 status va ichki xato matni hamda stack trace qaytsa"
     answer: 2
     explain: "Begona obyektga kirish rad etilishi kerak va javob obyekt mavjudligini ham oshkor qilmasligi kerak. 200 (bo'sh obyekt ham) mavjudlik signali yoki sizish bo'lishi mumkin, 500 esa boshqa nuqson (xato boshqaruvi) belgisi."
   - q: "Reviewer API'da `X-Powered-By: Express 4.x` va to'liq stack trace qaytayotganini ko'rdi. Bu WSTG toifalaridan qaysilariga tegishli?"
     options:
-      - "Information Gathering (texnologiyani aniqlash) hamda Error Handling"
-      - "Faqat Business Logic"
-      - "Faqat Weak Cryptography"
-      - "Hech qaysisi: bu zaiflik emas"
+      - "Information Gathering hamda Error Handling toifalari"
+      - "Business Logic toifasi: ikkalasi ham biznes oqimidagi nuqson"
+      - "Weak Cryptography: ikkalasi ham shifrlash nuqsoni"
+      - "Hech qaysisiga: bu ma'lumot zaiflik hisoblanmaydi"
     answer: 0
     explain: "WSTG framework'ni aniqlash testida (WSTG-INFO-08) X-Powered-By ni eng oddiy aniqlash usuli sifatida ko'rsatadi; stack trace esa Improper Error Handling (WSTG-ERRH-01) toifasiga kiradi, u ichki yo'llar, xost nomlari va ulanish satrlari oshkor bo'lishini ham sanaydi. Business Logic va Weak Cryptography bu holatga tegishli emas."
   - q: "Topilma tuzatildi. Qaysi qadam eng ko'p qiymat beradi?"
     options:
-      - "Topilmani 'yopildi' deb belgilab, hisobotni arxivlash"
-      - "Hujum so'rovini avtomatik testga aylantirish, shunda keyingi o'zgarishda regressiya darhol ko'rinadi"
-      - "Faqat kodni qayta formatlash"
-      - "Shu endpoint'ni o'chirish"
+      - "Topilmani 'yopildi' deb belgilab, hisobotni arxivga o'tkazish"
+      - "Hujum so'rovini avtomatik regressiya testiga aylantirish"
+      - "Tuzatilgan modulni darhol qayta formatlab, kodni tozalab chiqish"
+      - "Zaiflik qaytmasligi uchun shu endpoint'ni ilovadan butunlay o'chirish"
     answer: 1
     explain: "Qo'lda topilgan har nuqson test sifatida saqlanmasa, keyingi refaktoringda qaytib keladi. Test hujum kirishini qayta ishlatadi va tuzatish ishlashda qolishini kafolatlaydi. Endpoint'ni o'chirish har doim mumkin emas."
   - q: "Siz Juice Shop'ni lokal ishga tushirib, skaner va qo'lda sinov mashq qilmoqchisiz. Nima to'g'ri?"
     options:
-      - "Juice Shop'ni internetga ochiq serverga qo'yib, hamma tekshirsin"
-      - "Juice Shop'ni production'ning yoniga qo'yish"
-      - "Real mijoz ma'lumotini Juice Shop'ga yuklab, sinash"
-      - "Faqat o'zingiz boshqaradigan izolyatsiyalangan muhitda ishga tushirish: u ataylab zaif ilova"
+      - "Juice Shop'ni internetga ochiq serverga qo'yib, jamoaning hammasiga foydalanishga berish"
+      - "Sinov real chiqishi uchun uni production serveringiz yoniga joylashtirish"
+      - "Sinov real chiqishi uchun unga haqiqiy mijoz ma'lumotlarini yuklash"
+      - "Izolyatsiyalangan va butunlay o'zingiz boshqaradigan muhitda ishga tushirish"
     answer: 3
-    explain: "Juice Shop ataylab zaif, shuning uchun uni ochiq tarmoqqa yoki production yoniga qo'ymang. Real ma'lumot ham kerak emas. Mashq muhiti izolyatsiyalangan va butunlay sizniki bo'lishi shart."
+    explain: "Juice Shop ataylab zaif ilova, shuning uchun uni ochiq tarmoqqa yoki production yoniga qo'ymang. Real ma'lumot ham kerak emas. Mashq muhiti izolyatsiyalangan va butunlay sizniki bo'lishi shart."
   - q: "Probe kodida `expect(res.status === 404 || res.status === 403)` o'rniga `expect(res.status !== 200)` yozildi. Bu nima uchun xavfli?"
     options:
-      - "Xavfsiz: farq yo'q"
-      - "500 yoki 401 kabi noto'g'ri kodlar ham 'o'tdi' hisoblanadi va haqiqiy nuqson yashirinadi"
-      - "Test hech qachon o'tmaydi"
-      - "Faqat HTTP/2'da ishlamaydi"
+      - "Xavfli emas: ikkala ifoda ham aynan bir xil holatlarda rost bo'ladi"
+      - "500 yoki 401 kabi kodlar ham 'o'tdi' sanalib, haqiqiy nuqson yashirinishi mumkin"
+      - "Test endi hech qachon o'tmaydi, chunki `!==` status kodni solishtirmaydi"
+      - "Faqat HTTP/2'da xavfli: u yerda status kod boshqacha formatda keladi"
     answer: 1
     explain: "Aniq kutilgan natijani tekshirmaydigan probe ilova crash bo'lganda ham yashil bo'ladi. Xavfsizlik testi 'nima bo'lmasligi kerak' va 'nima bo'lishi kerak' ikkalasini ham aniq yozadi."
 task:

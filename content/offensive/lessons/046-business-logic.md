@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega biznes mantiq xatolarini umumiy skaner ko'pincha topmaydi?"
     options:
-      - "So'rovlar texnik jihatdan to'g'ri; xato faqat shu biznesning qoidasi bilan solishtirganda ko'rinadi"
-      - "Skaner HTTPS bilan ishlay olmaydi"
-      - "Bunday xatolar faqat frontend'da bo'ladi"
-      - "Ular CVE ro'yxatida bor, skaner esa eskirgan"
+      - "So'rov texnik to'g'ri, xato faqat biznes qoidasi bilan solishtirganda ko'rinadi"
+      - "Skaner HTTPS orqali ishlaydigan ilovaning mantiqiy so'rovlarini o'qiy olmaydi"
+      - "Bunday xatolar faqat frontend kodida bo'ladi, skaner esa serverni sinaydi"
+      - "Ularning har biri CVE ro'yxatida bor, lekin skaner bazasi odatda eskirgan"
     answer: 0
     explain: "Skaner manfiy masofa yoki tartib buzilishi noto'g'ri ekanini bilmaydi: bu qoidani mijoz biladi. WSTG kirishi va CWE-840 shu sababni aytadi."
   - q: "Biznes mantiq testini rejalashtirishda birinchi qadam?"
     options:
-      - "Har maydonga eng katta sonni yuborish"
-      - "Qoidalar va holat o'tishlarini hujjat hamda biznes egasi bilan yig'ib, buzilishi nima zarar berishini yozish"
-      - "Kodni to'liq qayta yozish"
-      - "Rate limit sinovi"
+      - "Har bir son maydoniga eng katta qiymatni yuborib, server javobini kuzatish"
+      - "Qoida va holat o'tishlarini egasi bilan yig'ib, buzilish zararini yozish"
+      - "Ilova kodini to'liq qayta yozib, qoidalarni bir joyga jamlab chiqish"
+      - "Har bir endpoint'da rate limit bor-yo'qligini ko'p so'rov bilan sinash"
     answer: 1
     explain: "Qoidasiz \"noto'g'ri\" tushunchasi yo'q. Zarar tavsifi test tartibini va jiddiylikni belgilaydi."
   - q: "Reys `planned` holatida, `complete` so'rovi `200` qaytardi. Bu qaysi test va nima uchun muhim?"
     options:
-      - "`WSTG-INPV-05`: SQL injection"
-      - "Muammo emas, `200` muvaffaqiyat"
-      - "`WSTG-CLNT-07`: CORS"
-      - "`WSTG-BUSL-06`: ish oqimi sakrab o'tildi; bajarilmagan reys uchun hisob yozilishi mumkin"
+      - "`WSTG-INPV-05`: SQL injection, chunki so'rov bazadagi holatni o'zgartirdi"
+      - "Muammo emas: `200` javobi server amalni to'g'ri bajarganini bildiradi"
+      - "`WSTG-CLNT-07`: CORS, chunki so'rov kutilmagan vaqtda qabul qilindi"
+      - "`WSTG-BUSL-06`: ish oqimi sakraldi, soxta reysga hisob yozilishi mumkin"
     answer: 3
     explain: "Server holat o'tishini majburlamagan. Ta'sir texnik emas, biznesdagi: soxta yakunlangan reyslar."
   - q: "Manfiy masofa rad etilmaydi. Qaysi tuzatish to'g'ri?"
     options:
-      - "Faqat frontend formasida `min=0`"
-      - "Manfiy sonlarni log'da yashirish"
-      - "Server tomonda biznes chegarasi (musbat, mantiqiy maksimum) va mavjud yozuvlarni tekshirish"
-      - "Rate limit qo'yish"
+      - "Frontend formasida `min=0` qo'yish: foydalanuvchi manfiy son kirita olmaydi"
+      - "Manfiy qiymatlarni log va hisobotlarda yashirib, mijozga ko'rsatmaslik"
+      - "Serverda biznes chegarasini va mavjud yozuvlarni tekshirishni qo'shish"
+      - "Endpoint'ga rate limit qo'yish: manfiy qiymatli so'rovlar soni kamayadi"
     answer: 2
     explain: "Mijoz tomoni nazorat emas. Chegara serverda, ma'lumot bazasi cheklovi (`CHECK`) bilan mustahkamlanadi va allaqachon yozilgan noto'g'ri qiymatlar ham ko'riladi."
   - q: "Bir martalik chegirma kodi ikki parallel so'rov bilan ikki marta qo'llanishini tekshirmoqchisiz. Nima qilinadi?"
     options:
-      - "Production'da yuzlab parallel so'rov yuboriladi"
-      - "Kod ko'rigi va kelishilgan test muhitida kichik, nazorat qilinadigan sinov; ma'lumot keyin tozalanadi"
-      - "Bu test biznes mantiqqa kirmaydi"
-      - "Faqat skaner ishga tushiriladi"
+      - "Production'da yuzlab parallel so'rov yuborib, natijani real kodda tekshirish"
+      - "Kod ko'rigi va test muhitida kichik nazoratli sinov, keyin tozalash"
+      - "Sinalmaydi: parallel so'rovlar biznes mantiq testlari qatoriga kirmaydi"
+      - "Faqat skaner ishga tushiriladi: u parallel holatni o'zi aniqlab beradi"
     answer: 1
     explain: "Parallel holat (race condition, AppSec 72-dars) haqiqiy pul va ma'lumotga ta'sir qilishi mumkin. Kichik hajm, ruxsat va tozalash shart."
   - q: "Himoyachi access log'da boshlanmagan reysning yakunlanishini qanday topadi?"
     options:
-      - "Faqat `500` javoblarni sanaydi"
-      - "Sertifikat muddatini tekshiradi"
-      - "Obyekt bo'yicha so'rovlar ketma-ketligini yoki domen hodisalarini holat mashinasi bilan solishtiradi"
-      - "Buning iloji yo'q"
+      - "`500` javoblarni sanaydi: boshlanmagan reysni yakunlash xato qaytaradi"
+      - "Sertifikat va TLS ulanish yozuvlaridan so'rov yuborgan mijozni tekshiradi"
+      - "Obyekt bo'yicha so'rov ketma-ketligini holat mashinasi bilan solishtiradi"
+      - "Topib bo'lmaydi: har bir so'rov alohida qaralganda butunlay normal ko'rinadi"
     answer: 2
     explain: "Bitta so'rov normal ko'rinadi; buzilish ketma-ketlikda. Eng ishonchlisi server o'zi rad etilgan yoki g'ayritabiiy o'tishni hodisa sifatida yozishi."
 task:

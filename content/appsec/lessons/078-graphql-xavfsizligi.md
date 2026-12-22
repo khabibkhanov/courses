@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "Bitta HTTP so'rovda 100 ta alias bilan `vehicle(id: ...)` maydoni so'raldi. Rate limiter faqat HTTP so'rovlar sonini hisoblaydi. Nima bo'ladi?"
     options:
-      - "Limiter 100 ta so'rov deb hisoblaydi"
-      - "Limiter 1 ta so'rov deb hisoblaydi, hujumchi esa 100 ta obyektni bir martada tekshiradi; limit GraphQL darajasida (operatsiya, alias, narx) bo'lishi kerak"
-      - "Server aliaslarni rad etadi, chunki ularga ruxsat yo'q"
-      - "Alias faqat javob formatiga ta'sir qiladi, resolver bir marta ishlaydi"
+      - "Limiter 100 ta so'rov deb hisoblaydi: har alias alohida HTTP so'rovga aylanadi"
+      - "Limiter buni 1 ta so'rov deb sanaydi, 100 ta obyekt esa bir martada tekshiriladi"
+      - "Server so'rovni rad etadi: GraphQL bir maydonni ikki marta so'rashga yo'l qo'ymaydi"
+      - "Xavf yo'q: alias faqat javob kalitini o'zgartiradi, resolver bir marta ishlaydi"
     answer: 1
     explain: "Alias bir xil maydonni turli nom bilan bir necha marta so'rash imkonini beradi va har biri uchun resolver ishlaydi. GraphQL Cheat Sheet HTTP so'rovlar soni qimmat so'rovlarni va bitta so'rovdagi ko'p operatsiyani hisobga olmasligini yozadi."
   - q: "Cheat sheet 'enforce authorization checks on both edges and nodes' deganda nima nazarda tutilgan?"
     options:
-      - "Faqat Query ildizida (root) tekshirish yetarli, ichki maydonlar ota obyektdan ruxsat oladi"
-      - "Faqat mutation'larda tekshirish kerak"
-      - "Obyektga boshqa yo'l (bog'langan maydon yoki node(id) orqali) bilan ham kirish mumkin, shuning uchun har maydon va obyektda alohida tekshirish bo'lishi kerak"
-      - "Edges tekshiruvi nodes tekshiruvini almashtiradi"
+      - "Faqat Query ildizida tekshirish yetarli, ichki maydonlar ruxsatni ota obyektdan oladi"
+      - "Faqat mutation'larda tekshirish kerak: edge va node o'qishlari ma'lumotni o'zgartirmaydi"
+      - "Obyektga ko'p yo'l bilan kirish mumkin, shuning uchun har maydon va obyekt tekshiriladi"
+      - "Bog'lanish (edge) tekshirilsa, u olib boradigan node'ni alohida tekshirish shart emas"
     answer: 2
     explain: "GraphQL'da bitta obyektga ko'p yo'l bilan (ildiz maydoni, bog'langan maydon, node) kirish mumkin. Faqat bitta kirish nuqtasida tekshirish boshqa yo'llarni ochiq qoldiradi. Tekshiruv obyektni olayotgan joyda (resolver) bo'lishi kerak."
   - q: "Quyidagi qaysi tadbir GraphQL'da chuqur ichma-ich (vehicle -> driver -> vehicles -> driver -> ...) so'rovlarga qarshi to'g'ridan-to'g'ri mos?"
     options:
-      - "Chuqurlik limiti va (ro'yxat maydonlari uchun) narx yoki miqdor limiti, pagination, timeout"
-      - "Introspection'ni yoqish"
-      - "Barcha maydonlarni String turiga o'zgartirish"
-      - "JSON javobni siqish"
+      - "Chuqurlik va narx limiti, pagination hamda timeout"
+      - "Introspection'ni yoqib, klientga sxemadagi sikllarni ko'rsatish"
+      - "Barcha bog'langan maydonlarning turini `String`ga o'zgartirish"
+      - "Katta JSON javoblarni mijozga yuborishdan oldin siqib berish"
     answer: 0
     explain: "Cheat sheet chuqurlik va miqdor limiti, pagination, timeout va query cost analysis'ni tavsiya qiladi. Chuqurlik va miqdor GraphQL'da standart holda cheklanmagan bo'lishi mumkin va odatda kichik moslashtirilgan kod talab qiladi."
   - q: "Introspection production'da yoqilgan. Bu o'zi alohida zaiflikmi va nega o'chirish tavsiya qilinadi?"
     options:
-      - "Ha, u masofadan kod bajarishga olib keladi"
-      - "Yo'q, u butunlay zararsiz va doim yoqilishi kerak"
-      - "Faqat mutation'larga ta'sir qiladi"
-      - "Alohida zaiflik emas, lekin hujumchiga sxemani (turlar, maydonlar, argumentlar) to'liq ochib beradi va hujum sirtini o'rganishni osonlashtiradi; cheat sheet uni production'da o'chirishni aytadi. Sxema sir emas: himoya avtorizatsiyada"
+      - "Ha, alohida zaiflik: u orqali serverda masofadan turib kod bajarish mumkin"
+      - "Yo'q, butunlay zararsiz: sxema ochiq hujjat, hujumchiga foydasi yo'q"
+      - "Ha, alohida zaiflik: u mutation'larni avtorizatsiyasiz chaqirishga imkon beradi"
+      - "Alohida zaiflik emas, lekin sxemani ochib, hujumni ancha osonlashtiradi"
     answer: 3
-    explain: "Introspection sxemani so'rov orqali ochadi. O'chirish bilimni qiyinlashtiradi, lekin yashirin maydon xavfsiz degani emas: har maydon avtorizatsiyasi o'z o'rnida bo'lishi shart."
+    explain: "Introspection sxemani (turlar, maydonlar, argumentlar) so'rov orqali ochadi va hujum sirtini o'rganishni osonlashtiradi; cheat sheet uni production'da o'chirishni aytadi. O'chirish bilimni qiyinlashtiradi, lekin sxema sir emas va yashirin maydon xavfsiz degani emas: har maydon avtorizatsiyasi o'z o'rnida bo'lishi shart."
   - q: "`node(id: ...)` maydoni sxemada bor va u har turdagi obyektni ID bo'yicha qaytaradi. Qaysi xavf bor?"
     options:
-      - "ID bo'yicha to'g'ridan-to'g'ri kirish mo'ljallanmagan obyektlarga ham ochiq yo'l paydo bo'ladi; agar bu maydon avtorizatsiyani chetlab o'tsa, BOLA yuzaga keladi. Kerak bo'lmasa olib tashlang, doim avtorizatsiya qo'shing"
-      - "Xavf yo'q, chunki ID tasodifiy"
-      - "Faqat sekinlashadi"
-      - "Faqat introspection yoqilgan bo'lsa xavfli"
+      - "Avtorizatsiyasiz bo'lsa, ID orqali begona obyektlar ham ochiladi (BOLA)"
+      - "Xavf yo'q, chunki ID tasodifiy bo'lsa, begona obyektni hech kim topa olmaydi"
+      - "Faqat unumdorlik xavfi: universal maydon so'rovlarni sekinlashtiradi"
+      - "Faqat introspection yoqilgan bo'lsa xavfli: aks holda maydonni topib bo'lmaydi"
     answer: 0
     explain: "Cheat sheet node/nodes maydonlari ID bo'yicha to'g'ridan-to'g'ri kirishga imkon berishi va ularni olib tashlash bu imkoniyatni o'chirishi mumkinligini aytadi, ammo baribir har holda avtorizatsiya tekshiruvi kerak. Tasodifiy ID egalik tekshiruvini almashtirmaydi."
   - q: "Jamoa `depth <= 10` limit qo'ydi. Hujumchi chuqurligi 3, lekin har darajada `first: 10000` bo'lgan so'rov yubordi. Limit nima uchun yetmaydi?"
     options:
-      - "Depth limiti faqat mutation'larga qo'llanadi"
-      - "Chuqurlik so'rovning 'kengligini' emas, faqat ichma-ichligini cheklaydi; miqdor va narx limiti (pagination bilan) ham kerak"
-      - "Depth limiti `first` argumentini o'zgartiradi"
-      - "Yetadi: chuqurlik hamma narsani belgilaydi"
+      - "Depth limiti faqat mutation'larga qo'llanadi, query'lar esa cheklanmaydi"
+      - "Depth faqat ichma-ichlikni cheklaydi, qaytariladigan miqdorni emas"
+      - "Depth limiti `first` qiymatini 10 ga tushiradi, hujumchi uni chetlab o'tadi"
+      - "Yetadi: server yukini faqat chuqurlik belgilaydi, `first` unga ta'sir qilmaydi"
     answer: 1
     explain: "Cheat sheet chuqurlik (depth) va miqdor (amount) ni alohida ko'rsatadi: ikkalasi ham standart cheklanmagan bo'lishi mumkin. Katta `first` bilan sayoz so'rov ham katta resurs sarflaydi. Pagination yuqori chegarasi va narx tahlili bu bo'shliqni yopadi."
 task:

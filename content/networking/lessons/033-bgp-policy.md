@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Router bir prefiks uchun ikki yo'l oldi. Birinchisi: LOCAL_PREF 100, AS_PATH uzunligi 2. Ikkinchisi: LOCAL_PREF 200, AS_PATH uzunligi 5. Qaysi biri tanlanadi va nega?"
     options:
-      - "Birinchisi: AS_PATH qisqa, BGP har doim eng qisqa yo'lni tanlaydi"
-      - "Ikkinchisi: LOCAL_PREF (degree of preference) AS_PATH uzunligidan oldin tekshiriladi, shuning uchun yuqori LOCAL_PREF yutadi"
-      - "Ikkalasi ham tanlanadi va trafik teng bo'linadi"
-      - "Birinchisi: LOCAL_PREF faqat iBGP ichida solishtiriladi"
+      - "Birinchisi: AS_PATH qisqa va u LOCAL_PREF'dan oldin solishtiriladi"
+      - "Ikkinchisi: LOCAL_PREF AS_PATH uzunligidan oldin tekshiriladi"
+      - "Ikkalasi ham: BGP trafikni ikki yo'l orasida teng bo'lib yuboradi"
+      - "Birinchisi: eBGP yo'llarida LOCAL_PREF umuman solishtirilmaydi"
     answer: 1
     explain: "Qaror jarayonining 1-fazasi LOCAL_PREF bo'yicha afzallikni hisoblaydi va faqat teng afzallikdagi yo'llar 2-fazada AS_PATH uzunligi va boshqa qadamlar bilan solishtiriladi. Aynan shuning uchun LOCAL_PREF chiquvchi trafikni boshqarishning asosiy vositasi: u AS_PATH'dan kuchli."
   - q: "Bir xil LOCAL_PREF, AS_PATH uzunligi va ORIGIN. A: qo'shni AS 64501, MED 50, IGP narxi 10. B: qo'shni AS 64501, MED 10, IGP narxi 30. C: qo'shni AS 64502, MED yo'q, IGP narxi 20. Qaysi yo'l tanlanadi?"
     options:
-      - "A: IGP narxi eng kichik"
-      - "B: MED eng kichik"
-      - "Yo'llarni qaysi tartibda qabul qilganingizga bog'liq"
-      - "C: MED faqat A va B orasida solishtiriladi (A chiqib ketadi), keyin B va C IGP narxi bo'yicha, C kichikroq"
+      - "A: IGP narxi eng kichik (10), MED esa turli qo'shnilar borligida o'chadi"
+      - "B: MED qiymati eng kichik (10) va u IGP narxidan oldin tekshiriladi"
+      - "Qaysi biri avval qabul qilingan bo'lsa o'sha, chunki MED tartibga bog'liq"
+      - "C: MED faqat A va B orasida ishlaydi, so'ng IGP narxi bo'yicha C yutadi"
     answer: 3
     explain: "MED faqat bir xil qo'shni AS'dan kelgan yo'llar orasida solishtiriladi: B bilan A solishtirilib A chiqariladi. B va C boshqa AS'dan, MED o'rtasida solishtirilmaydi, ular IGP narxi bo'yicha: 20 < 30, C yutadi. 'Juft-juft' solishtirish (A bilan B, g'olib bilan C) esa qabul tartibiga qarab turli natija beradi, shuning uchun RFC bosqichma-bosqich elimination tasvirlaydi."
   - q: "203.0.113.0/24 egasi o'z prefiksini e'lon qiladi, AS_PATH uzunligi 2. Boshqa AS bir xil prefiksning ikki yarmini (/25) e'lon qildi, AS_PATH uzunligi 6, LOCAL_PREF'lari teng. 203.0.113.10 ga paketlar qayerga ketadi?"
     options:
-      - "Hijacker'ga: forwarding'da longest prefix match ishlaydi, /25 /24 dan aniqroq, AS_PATH uzunligi bu yerda solishtirilmaydi"
-      - "Egasiga: AS_PATH qisqa"
-      - "Teng bo'linadi (ECMP)"
-      - "Qaysi e'lon avval kelganiga bog'liq"
+      - "`/25` e'lon qilgan AS'ga: longest prefix match AS_PATH'ga qaramaydi"
+      - "Egasiga: uning AS_PATH'i qisqa va BGP ikki yo'ldan qisqasini tanlaydi"
+      - "Ikkalasiga teng: LOCAL_PREF'lar bir xil bo'lgani uchun ECMP ishga tushadi"
+      - "Qaysi e'lon avval kelgan bo'lsa o'shanga: eski yo'l barqaror deb saqlanadi"
     answer: 0
     explain: "BGP best path tanlash faqat bir xil prefiks uchun ishlaydi. /24 va /25 turli prefikslar, ular routing table'da alohida yozuv. Paketni jo'natishda longest prefix match (19-dars) eng uzun prefiksni tanlaydi, shuning uchun more-specific e'lon AS_PATH uzunligidan qat'i nazar yutadi. Himoya: o'z prefiksingizni kerakli uzunlikda e'lon qilish va ROV."
   - q: "ROA: prefiks 203.0.113.0/24, maksimal uzunlik 24, AS 64500. Router AS 64500 dan 203.0.113.0/25 e'lonini oldi. ROV natijasi qanday?"
     options:
-      - "Valid: origin AS to'g'ri"
-      - "NotFound: /25 uchun ROA yo'q"
-      - "Invalid: ROA prefiksni qoplaydi, lekin e'lon uzunligi maksimal uzunlikdan katta, shuning uchun hech bir ROA mos kelmaydi"
-      - "Valid: maksimal uzunlik faqat ma'lumot uchun"
+      - "Valid: origin AS ROA'dagi bilan bir xil, prefiks esa `/24` ichida"
+      - "NotFound: aynan `/25` prefiksi uchun alohida ROA yozuvi yaratilmagan"
+      - "Invalid: ROA qoplaydi, lekin e'lon uzunligi maksimal uzunlikdan katta"
+      - "Valid: maksimal uzunlik ma'lumot uchun, ROV uni solishtirmaydi"
     answer: 2
     explain: "VRP e'lonni 'qoplaydi' (/25 ning ustidan /24), lekin mos kelishi uchun e'lon uzunligi maksimal uzunlikdan oshmasligi va origin AS teng bo'lishi shart. /25 > 24, shuning uchun hech bir VRP mos kelmaydi va natija Invalid. Aynan maksimal uzunlik more-specific hijack'ni to'sadi. Natija NotFound bo'lishi uchun hech bir VRP prefiksni qoplamasligi kerak."
   - q: "Sizning tranzit provayderlaringizdan biri ROV bilan Invalid yo'llarni tashlaydi, ikkinchisi ROV qilmaydi. Hijacker boshqa tarmoqdan sizning /24 ni e'lon qildi (Invalid). Nima bo'ladi?"
     options:
-      - "Hijack butunlay to'xtaydi: bitta ROV hamma uchun yetarli"
-      - "ROV qilmaydigan provayder va uning orqasidagi tarmoqlar hijack yo'lini olishda davom etadi; ROV qiladigan AS Invalid yo'lni tashlaydi. Himoya ROV qilayotgan AS'lar qamroviga bog'liq"
-      - "ROV qiladigan provayder o'z mijozlariga ham hijack yo'lini beradi"
-      - "ROA yaratgan bo'lsangiz, hamma router avtomatik rad etadi"
+      - "Hijack to'liq to'xtaydi: bitta provayderdagi ROV yo'lni hamma uchun bekor qiladi"
+      - "ROV qilmaydigan provayder orqali hijack tarqalaveradi, ROV qiladigani esa uni tashlaydi"
+      - "ROV qiladigan provayder Invalid yo'lni o'zi ishlatmaydi, lekin mijozlariga beradi"
+      - "ROA borligi uchun barcha router'lar, ROV sozlanmaganlari ham, yo'lni rad etadi"
     answer: 1
     explain: "ROV har bir AS'ning mahalliy qarori: u faqat shu AS'ning qaror jarayonini o'zgartiradi. Hijack yo'li ROV qilmaydigan AS'lar orqali tarqalishda davom etadi. Modelimizda hijacker'ning to'g'ridan-to'g'ri upstream'lari ROV qilsa, hijack o'sha yerda to'xtaydi, boshqa joylarda ROV deyarli yordam bermaydi. ROA o'zi hech narsani bloklamaydi: u faqat ROV qiladiganlar uchun ma'lumot."
   - q: "Hijacker 203.0.113.0/24 ni AS_PATH `64510 64500` bilan e'lon qildi (yo'l oxirida egasining AS raqami). ROA: 203.0.113.0/24, maksimal uzunlik 24, AS 64500. ROV natijasi?"
     options:
-      - "Invalid: yo'lda 64510 bor"
-      - "Invalid: AS_PATH soxta"
-      - "NotFound: AS_PATH bir nechta AS'dan iborat"
-      - "Valid: ROV faqat origin AS'ni (yo'lning oxirgi raqamini) tekshiradi, yo'lning qolgan qismini emas"
+      - "Invalid: yo'lda ROA'da ko'rsatilmagan 64510 raqami bor"
+      - "Invalid: ROV AS_PATH soxtaligini imzo orqali aniqlaydi"
+      - "NotFound: ROA bir nechta AS'li yo'lni qoplay olmaydi"
+      - "Valid: ROV faqat yo'l oxiridagi origin AS'ni tekshiradi"
     answer: 3
     explain: "RFC 6811 bo'yicha origin AS - AS_PATH'ning oxirgi raqami. Soxta yo'l oxiriga egasining AS raqamini qo'ygan hijacker ROV'dan o'tadi. ROV faqat 'kim origin bo'lishi mumkin' degan savolga javob beradi, yo'lni tekshirmaydi. Shuning uchun ROV hijack'ning ko'p qismini to'sadi, lekin hammasini emas."
 task:

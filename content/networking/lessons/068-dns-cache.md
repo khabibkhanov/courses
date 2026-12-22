@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`api.example.com` ning A yozuvi TTL 3600 bilan 10:00 da yangi IP'ga o'zgartirildi. Eski IP'ni oxirgi marta resolver'lar qachongacha qaytarishi mumkin va bunday migratsiyani qanday rejalash kerak?"
     options:
-      - "10:00 dan boshlab yangi IP, chunki resolver har so'rovda autoritativ serverdan so'raydi"
-      - "10:05 gacha: TTL faqat oxirgi 5 daqiqaga ta'sir qiladi"
-      - "11:00 gacha: o'zgartirishdan oldin keshlangan yozuv TTL tugaguncha saqlanadi. Shuning uchun o'zgartirishdan kamida eski TTL qadar oldin TTL'ni (masalan 300) pasaytirish, so'ng IP'ni almashtirish kerak"
-      - "TTL ahamiyatsiz: A yozuvini o'zgartirgach serverlar o'zaro xabar berib keshni tozalaydi"
+      - "10:00 dan yangi IP: resolver har so'rovda autoritativ serverdan qayta tekshiradi"
+      - "10:05 gacha: TTL faqat oxirgi 5 daqiqaga ta'sir qiladi, oldindan reja shart emas"
+      - "11:00 gacha; oldindan TTL'ni pasaytirib, eski TTL o'tgach IP almashtiriladi"
+      - "Darhol yangilanadi: A yozuvi o'zgargach, server resolver'larga keshni tozalatadi"
     answer: 2
     explain: "TTL yozuvni keshlash muddati: resolver yozuvni 10:00 dan sal oldin olgan bo'lsa, u 11:00 atrofigacha eskisini beradi. Autoritativ server keshlarni tozalash uchun xabar yubormaydi. To'g'ri tartib: eski TTL qadar oldin yangi (kichik) TTL'ni joriy qiling, shu vaqt o'tgach IP'ni almashtiring, barqarorlashgach TTL'ni qaytaring. Darsdagi modelda TTL 3600 da 15 daqiqada 22%, TTL 300 da 5 daqiqada hamma resolver yangilangan."
   - q: "Zona SOA: TTL 3600, minimum 300. Deploy qiluvchi `yangi.example.com` nomini zonaga kiritishdan 2 daqiqa oldin `yangi.example.com` A so'rovi NXDOMAIN qaytargan edi. Resolver'dagi bu javob qachongacha yaroqli?"
     options:
-      - "Birinchi so'rovdan 300 soniya: negative TTL = min(SOA TTL, minimum) = 300, shuning uchun yangi yozuv eng ko'pi bilan 3 daqiqadan keyin ko'rinadi"
-      - "Birinchi so'rovdan 3600 soniya, chunki SOA yozuvining TTL'i ishlatiladi"
-      - "NXDOMAIN umuman keshlanmaydi, shuning uchun yozuv darhol ko'rinadi"
-      - "Zonada yangi yozuv paydo bo'lishi bilan resolver keshni o'zi o'chiradi"
+      - "Birinchi so'rovdan 300 soniya: negative TTL = min(SOA TTL, minimum)"
+      - "Birinchi so'rovdan 3600 soniya, chunki SOA yozuvining o'z TTL'i ishlatiladi"
+      - "NXDOMAIN umuman keshlanmaydi, shuning uchun yangi yozuv darhol ko'rina boshlaydi"
+      - "Zonada yangi yozuv paydo bo'lishi bilan resolver eski javobni o'zi o'chiradi"
     answer: 0
-    explain: "RFC 2308: negative javob SOA yozuvining TTL'i va minimum maydonining kichigi bilan keshlanadi (bu yerda 300). Birinchi so'rovdan 2 daqiqa o'tgan, demak yozuv yana 3 daqiqa ko'rinmasligi mumkin. Ikkinchi variant minimum'ni unutadi, uchinchi va to'rtinchi variantlar negative caching mavjudligini va keshni resolver'dan tozalash imkoni yo'qligini inkor qiladi."
+    explain: "RFC 2308: negative javob SOA yozuvining TTL'i va minimum maydonining kichigi bilan keshlanadi (bu yerda 300). Birinchi so'rovdan 2 daqiqa o'tgan, demak yangi yozuv yana 3 daqiqa ko'rinmasligi mumkin. 3600 soniya deyish minimum maydonini unutadi. NXDOMAIN keshlanmaydi yoki resolver keshni o'zi o'chiradi degan fikrlar ham xato: negative caching mavjud va zona egasi resolver keshini tozalay olmaydi."
   - q: "Node.js dasturi bir xil nom uchun `dns.lookup` ni 3 marta chaqirganda, zona serveri 6 so'rov (3 A va 3 AAAA) ko'rdi. Bundan qanday xulosa chiqadi?"
     options:
-      - "Server javobning TTL'ini noto'g'ri bergan"
-      - "Dastur darajasida DNS keshi yo'q: har chaqiruv resolver'ga boradi (resolver keshlayotgan bo'lsa ham). Takroriy so'rovlar kechikishi uchun ulanishlarni qayta ishlatish (keep-alive) yoki ilovada TTL'ga mos kesh kerak"
-      - "Node.js A javobini keshlaydi, lekin AAAA'ni keshlamaydi"
-      - "TTL 60 bo'lgani uchun Node.js har 10 soniyada yangilab turadi"
+      - "Server javobga TTL'ni noto'g'ri, ya'ni nol qilib bergan, shuning uchun saqlanmaydi"
+      - "Ilova ichida DNS keshi yo'q: har bir chaqiruv resolver'ga boradi, u keshlasa ham shunday"
+      - "Node.js A javobini keshlaydi, AAAA javobini esa keshlamay har safar qayta so'raydi"
+      - "TTL 60 bo'lsa ham Node.js keshdagi yozuvni har 10 soniyada o'zi yangilab turadi"
     answer: 1
     explain: "Laboratoriyada serverga bevosita keladigan so'rovlar ko'rsatilgan: dns.lookup tizim resolver'iga (getaddrinfo) murojaat qiladi va bu muhitda har chaqiruvda yangi A va AAAA so'rovlari ketdi. Real production'da tizim resolver'i yoki klaster DNS'i keshlashi mumkin, lekin ilova ichida kesh yo'q. Server TTL'ni to'g'ri bergan (resolve4 TTL 60 qaytardi), A va AAAA ikkalasi ham keshlanmadi va 10 soniyalik yangilash hech qayerda yo'q."
   - q: "Rekursiv resolver `example.com` ning A yozuvini TTL 300 bilan olgan va keshlagan. 100 soniyadan keyin stub shu resolver'dan so'radi. Javobdagi TTL nima va nega?"
     options:
-      - "300: resolver asl qiymatni beradi, chunki TTL autoritativ serverga tegishli"
-      - "100: resolver so'ralgan vaqtni yozadi"
-      - "0: kesh orqali berilgan javobda TTL doim 0"
-      - "200: resolver TTL'ni keshda o'tgan vaqtga kamaytirib beradi, shunda quyi keshlar (stub, ilova) yozuvni autoritativ TTL'dan uzoqroq saqlab qo'ymaydi"
+      - "300: resolver asl qiymatni beradi, chunki TTL'ni faqat autoritativ server belgilaydi"
+      - "100: resolver yozuv keshda necha soniya turganini TTL maydoniga yozib beradi"
+      - "0: keshdan berilgan javobni quyi keshlar qayta saqlamasligi uchun TTL nollanadi"
+      - "200: keshda o'tgan 100 soniya ayiriladi, shunda quyi keshlar yozuvni asl muddatdan uzoq saqlamaydi"
     answer: 3
     explain: "Kesh har javobda qolgan TTL'ni beradi. Agar resolver 300 ni qaytarib bersa, stub yana 300 soniya saqlardi va umumiy muddat 400 soniyaga cho'zilardi: har kesh qatlami bilan eskirish kengayib borardi. Qolgan TTL zanjir bo'ylab umumiy muddatni asl TTL'ga bog'laydi."
   - q: "Autoritativ serverlar ishlamayapti. Resolver'da `shop.example.com` A yozuvi 20 daqiqa oldin muddati o'tgan. Serve-stale (RFC 8767) yoqilgan. Resolver nima qiladi?"
     options:
-      - "Darhol eski yozuvni beradi, autoritativ serverga umuman bormaydi"
-      - "SERVFAIL beradi, chunki muddati o'tgan yozuvni ishlatish taqiqlangan"
-      - "Avval yangilashga urinadi; muvaffaqiyatsiz bo'lsa, muddati o'tgan yozuvni qisqa TTL (tavsiya 30 soniya) bilan beradi va autoritativ serverni qayta tekshirishni keyinga qoldiradi"
-      - "Faqat NXDOMAIN keshini beradi"
+      - "Autoritativ serverga urinmay, muddati o'tgan yozuvni asl TTL'i bilan darhol beradi"
+      - "SERVFAIL beradi, chunki muddati o'tgan yozuvni mijozga berish RFC bo'yicha taqiqlangan"
+      - "Avval yangilashga urinadi; bo'lmasa, muddati o'tgan yozuvni qisqa TTL bilan qaytaradi"
+      - "Yozuvni o'chirib, NXDOMAIN qaytaradi va buni negative TTL muddatiga keshlab qo'yadi"
     answer: 2
-    explain: "RFC 8767 stale ma'lumotni faqat yangilash urinishi muvaffaqiyatsiz bo'lgandan keyin ishlatishni belgilaydi. Stale javobda TTL 0 dan katta bo'lishi shart (tavsiya 30 soniya), shunda klientlar uni uzoq saqlamaydi. Birinchi variant yangilashni o'tkazib yuboradi, ikkinchisi serve-stale'ning mohiyatini inkor qiladi, to'rtinchisi esa mavzuga aloqasiz."
+    explain: "RFC 8767 stale ma'lumotni faqat yangilash urinishi muvaffaqiyatsiz bo'lgandan keyin ishlatishni belgilaydi. Stale javobda TTL 0 dan katta bo'lishi shart (tavsiya 30 soniya), shunda klientlar uni uzoq saqlamaydi. Urinmasdan eski yozuvni berish yangilashni o'tkazib yuboradi, SERVFAIL berish serve-stale'ning mohiyatini inkor qiladi, NXDOMAIN esa nom yo'q degan noto'g'ri javob bo'lardi."
   - q: "`mail1.example.com` uchun AAAA so'rovi NOERROR va javob bo'limida yozuvsiz, authority bo'limida SOA bilan keldi. Resolver nimani keshlaydi va nima oqibati bor?"
     options:
-      - "Nomning o'zi mavjud emasligini: shu nomga A so'rovi ham endi javobsiz qoladi"
-      - "Faqat shu nom va AAAA turi uchun 'yo'q' degan javobni (NODATA); A so'rovi alohida keshlanadi va mavjud A yozuvini topadi"
-      - "Hech narsa: NOERROR javobi keshlanmaydi"
-      - "SOA yozuvini keshlaydi va butun zonani yo'q deb hisoblaydi"
+      - "Nomning o'zi yo'qligini: shu nom uchun A so'rovi ham endi keshdan rad etiladi"
+      - "Faqat shu nom va AAAA turi uchun NODATA; A so'rovi alohida hal qilinadi"
+      - "Hech narsani keshlamaydi: NOERROR negative javob emas, har safar qayta so'raladi"
+      - "SOA'ni keshlab, shu zonadagi hamma nomlar uchun AAAA yo'q deb hisoblay boshlaydi"
     answer: 1
     explain: "NODATA (NOERROR, javob yo'q) nom bor, lekin so'ralgan turda yozuv yo'q degani va u <nom, tur, class> bo'yicha keshlanadi. Shuning uchun A alohida so'raladi va ishlaydi. NXDOMAIN esa butun nomning yo'qligi (nom ostidagi barcha turlar uchun). SOA javobda negative TTL'ni hisoblash uchun keladi, zonani o'chirmaydi."
 task:

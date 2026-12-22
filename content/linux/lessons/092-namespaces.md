@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "`strace` chiqishida `unshare(CLONE_NEWUTS|CLONE_NEWPID) = 0` qatori bor, keyin `clone(...) = 25849`. `unshare` chaqirgan jarayonning o'zi qaysi namespace'larga o'tdi?"
     options:
-      - "Ikkalasiga ham: UTS va PID"
-      - "Faqat PID'ga: UTS hostname'ga tegmaydi"
-      - "Faqat UTS'ga; PID namespace'ga o'tish uchun `setns` kerak"
-      - "UTS'ga o'tdi, PID namespace esa faqat keyin yaratiladigan bolalar uchun o'zgardi"
+      - "Ikkalasiga ham: jarayon UTS va PID namespace'ga darhol ko'chib o'tdi"
+      - "Faqat PID'ga o'tdi: UTS o'zgarishi birinchi bola yaratilganda kuchga kiradi"
+      - "Faqat UTS'ga: PID namespace'ga kirish uchun jarayon `setns` chaqirishi kerak"
+      - "UTS'ga o'tdi, PID namespace esa faqat keyingi bolalar uchun o'zgardi"
     answer: 3
     explain: "Jarayonning PID namespace'i butun umri davomida o'zgarmaydi: PID uning kernel obyektlarida allaqachon yozilgan. `CLONE_NEWPID` faqat `pid_for_children` ni almashtiradi, shuning uchun birinchi bola yangi namespace'da PID 1 bo'ladi. Shu sabab `unshare --pid` doim `--fork` bilan ishlatiladi. UTS esa jarayonning o'ziga darhol qo'llanadi."
   - q: "Serverda `lsns -t uts` ikkita qator ko'rsatdi: birinchisida NPROCS 120, ikkinchisida NPROCS 0 va PID bo'sh. Ikkinchi qator nimani bildiradi?"
     options:
-      - "Zombie jarayonlar to'plangan namespace; ularni `wait` bilan yig'ish kerak"
-      - "Xato: namespace jarayonsiz yashay olmaydi, `lsns` eski keshni ko'rsatmoqda"
-      - "Namespace hali tirik, uni biror joyda bind mount yoki ochiq fd ushlab turibdi"
-      - "Namespace allaqachon o'chirilgan va yaqinda tozalanadi"
+      - "Unda zombie jarayonlar to'plangan, ularni `wait` bilan yig'ish kerak"
+      - "Bu `lsns` xatosi: jarayonsiz namespace yashay olmaydi, eski kesh ko'rinmoqda"
+      - "Namespace hali tirik: uni bind mount yoki ochiq fd hanuz ushlab turibdi"
+      - "Namespace o'chirilgan, kernel uni keyingi tozalashda yo'qotadi"
     answer: 2
     explain: "Namespace kernel'da reference count bilan yashaydi. Jarayonlar uni ushlab turishi shart emas: `/proc/<pid>/ns/uts` ga bind mount qilingan fayl yoki ochiq file descriptor ham shunday havola. Konteyner runtime'lari network namespace'ni aynan shunday saqlaydi (`ip netns add`)."
   - q: "Konteynerdagi Node.js servisi `ps` da PID 3 ko'rinadi, hostda esa 48211. Bu qaysi mexanizmning natijasi va `kill 3` hostda nima qiladi?"
     options:
-      - "PID namespace: bitta jarayonning ikki PID'i bor; `kill 3` faqat konteyner ichida ishlaydi, hostda shu raqam boshqa jarayonga tegishli"
-      - "Docker PID'larni qayta raqamlab, jadval nusxasini saqlaydi; `kill 3` hostda ham ishlaydi"
-      - "User namespace: PID ham UID kabi map qilinadi"
-      - "cgroup namespace: PID'lar cgroup ichida raqamlanadi"
+      - "PID namespace: unda ikkita PID bor, hostdagi `kill 3` esa boshqa jarayonga tegadi"
+      - "Docker PID jadvalini qayta raqamlaydi, hostdagi `kill 3` ham shu Node'ga yetadi"
+      - "User namespace: PID ham UID kabi map qilinadi, `kill 3` xaritadan o'tib yetadi"
+      - "cgroup namespace: PID'lar cgroup ichida raqamlanadi, `kill 3` hostda rad qilib qo'yiladi"
     answer: 0
     explain: "Har bir PID namespace o'z raqamlar fazosiga ega; jarayon ichki va tashqi namespace'larning har birida alohida PID oladi. Konteyner ichidagi `kill 3` shu namespace'dagi 3-jarayonga yo'naladi va tashqi namespace'dagi 3-raqamli jarayonga tegmaydi. User namespace UID/GID'ni map qiladi, cgroup namespace faqat cgroup yo'lining ko'rinishini."
   - q: "Rootless foydalanuvchi `unshare --net --map-root-user` ishlata oldi, lekin `unshare --uts` (user namespace'siz) `Operation not permitted` berdi. Nega?"
     options:
-      - "`--net` kamroq xavfli, shuning uchun ruxsat so'ralmaydi"
-      - "`--map-root-user` oldin yangi user namespace yaratadi; unda jarayon CAP_SYS_ADMIN oladi va boshqa namespace'larni yarata oladi"
-      - "UTS namespace faqat Docker orqali yaratiladi"
-      - "`--map-root-user` jarayonni haqiqiy root qiladi"
+      - "`--net` xavfsizroq namespace, shuning uchun kernel undan imtiyoz so'ramaydi"
+      - "`--map-root-user` user namespace ochadi, unda CAP_SYS_ADMIN beriladi"
+      - "UTS namespace'ni kernel faqat konteyner runtime'i so'raganda yaratib beradi"
+      - "`--map-root-user` jarayonni hostda ham haqiqiy root qiladi, `--net` uchun shu yetadi"
     answer: 1
-    explain: "User namespace'ni yaratish uchun imtiyoz kerak emas (Linux 3.8 dan). Yangi user namespace ichida jarayon o'sha namespace'ga tegishli capability'larga ega bo'ladi va shu orqali unga tegishli namespace'larni yaratadi. Haqiqiy root bo'lmaydi: capability faqat shu namespace'ga tegishli resurslar uchun amal qiladi (94-darsda batafsil)."
+    explain: "User namespace yaratish uchun imtiyoz kerak emas (Linux 3.8 dan). `--map-root-user` yangi user namespace ochadi, uning ichida jarayon CAP_SYS_ADMIN kabi capability'larga ega bo'ladi va shu orqali unga tegishli network namespace'ni yarata oladi. Haqiqiy root bo'lmaydi: capability faqat shu namespace'ga tegishli resurslar uchun amal qiladi (94-darsda batafsil)."
   - q: "Node.js servisi konteynerda `os.hostname()` ni o'zgartirdi (`hostname api-1`). Host va qo'shni konteynerlarda hostname o'zgaradimi?"
     options:
-      - "Hostda o'zgaradi, qo'shni konteynerlarda yo'q"
-      - "Hamma joyda o'zgaradi, hostname global"
-      - "Faqat shu konteyner uchun, agar u o'z UTS namespace'ida bo'lsa; UTS namespace bo'lmasa host va hamma ulashgan jarayonlar o'zgarishni ko'radi"
-      - "O'zgarmaydi: `sethostname` konteynerlarda doim rad etiladi"
+      - "Hostda o'zgaradi, chunki u yerda yoziladi, qo'shni konteynerlarda esa yo'q"
+      - "Hamma joyda o'zgaradi: hostname yadroda bitta global o'zgaruvchi sifatida turadi"
+      - "O'z UTS namespace'ida bo'lsa, faqat shu konteynerda o'zgaradi, hostda yo'q"
+      - "Hech qayerda o'zgarmaydi: `sethostname` konteyner ichidan doim rad etiladi"
     answer: 2
-    explain: "`sethostname` UTS namespace obyektiga yozadi. Docker default'da har konteynerga o'z UTS namespace'ini beradi. `docker run --uts=host` bilan host namespace'iga ulansangiz, o'zgarish hostda ko'rinadi. Shuning uchun namespace'ni ulashish ham izolyatsiya qarori."
+    explain: "`sethostname` UTS namespace obyektiga yozadi. Docker default'da har konteynerga o'z UTS namespace'ini beradi, shuning uchun o'zgarish faqat o'sha konteynerda ko'rinadi. `docker run --uts=host` bilan host namespace'iga ulansangiz, o'zgarish hostda va uni ulashgan hamma jarayonlarda ko'rinadi. Shuning uchun namespace'ni ulashish ham izolyatsiya qarori."
   - q: "Ikkita jarayonning `readlink /proc/<pid>/ns/net` natijasi bir xil: `net:[4026532314]`, lekin `.../ns/mnt` farq qiladi. Bu nimani bildiradi?"
     options:
-      - "Ular bir xil network stack (interfeys, route, port)ni ko'radi, lekin turli mount ko'rinishiga ega"
-      - "Ular bir xil konteynerning ikki jarayoni"
-      - "Ular bir xil fayllarni ko'radi, lekin turli tarmoqda"
-      - "Bu holat mumkin emas: namespace'lar faqat to'plam bo'lib yaratiladi"
+      - "Network stack umumiy (interfeys, route, port), mount ko'rinishi esa har xil"
+      - "Ular bitta konteynerning ikki jarayoni, `mnt` farqi tasodifiy raqam xolos"
+      - "Fayl tizimi ko'rinishi umumiy, lekin har biri alohida tarmoq stack'ida ishlaydi"
+      - "Bunday holat bo'lmaydi: namespace'lar doim to'liq to'plam bo'lib yaratiladi"
     answer: 0
     explain: "Har namespace turi mustaqil: bir xil inode raqami bir xil namespace degani. Kubernetes pod'ida konteynerlar shu sabab bitta network namespace'ni ulashadi (`localhost` orqali gaplashadi), lekin mount namespace'lari boshqa-boshqa (har birining o'z image fayl tizimi bor)."
   - q: "Time namespace'ni `unshare --time --boottime 100000` bilan yaratdingiz. Ichkarida `/proc/uptime` 102187 s ko'rsatdi, hostda 2187 s. Keyin ichkarida `date` ni qaytarib bo'ladimi?"
     options:
-      - "Ha, time namespace `CLOCK_REALTIME` ni ham izolyatsiya qiladi"
-      - "Yo'q: namespace faqat `CLOCK_MONOTONIC` va `CLOCK_BOOTTIME` ofsetini beradi; wall clock (`CLOCK_REALTIME`) umumiy qoladi"
-      - "Yo'q, chunki `date` root huquqini talab qiladi"
-      - "Ha, lekin faqat `--fork` bilan"
+      - "Ha: time namespace `CLOCK_REALTIME` ni ham alohida ofset bilan beradi"
+      - "Yo'q: ofset faqat monotonic va boottime'ga, wall clock umumiy"
+      - "Ha, ichki root `date -s` bilan faqat shu namespace vaqtini o'zgartira oladi"
+      - "Ha, lekin `unshare` `--fork` bilan chaqirilgan bo'lsa, ofset `date` ga ham o'tadi"
     answer: 1
     explain: "Time namespace faqat monotonic va boottime soatlariga ofset qo'shadi (konteynerni boshqa mashinaga ko'chirganda uptime uzilib qolmasligi uchun). Real vaqt soati (`CLOCK_REALTIME`) bitta va uni o'zgartirish `CAP_SYS_TIME` talab qiladi. 105-darsda soatlar farqi batafsil."
 task:

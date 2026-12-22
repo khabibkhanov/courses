@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Root sifatida ishlayotgan veb-server buzildi, hujumchi `/home/ali/notes.txt` faylini o'qimoqchi. Fayl rejimi 644. SELinux enforcing va `httpd_t` ga `user_home_t:file read` ruxsati berilmagan. Natija?"
     options:
-      - "O'qiydi: rejim 644, DAC ruxsat beradi, MAC faqat log yozadi"
-      - "O'qiydi: root uchun SELinux tekshiruvi o'tkazib yuboriladi"
-      - "O'qiy olmaydi, faqat fayl rejimi 600 bo'lsa"
-      - "O'qiy olmaydi: DAC ruxsat bergan bo'lsa ham MAC ham ruxsat berishi kerak; type enforcement qoidasi yo'q bo'lgani uchun default deny"
+      - "O'qiydi: 644 ruxsat bergani uchun MAC faqat log yozib, to'smaydi"
+      - "O'qiydi: root jarayon uchun SELinux tekshiruvi o'tkazib yuboriladi"
+      - "O'qiydi: `allow` qoidasi yo'q bo'lsa, SELinux DAC qaroriga qoldiradi"
+      - "O'qiy olmaydi: MAC ham ruxsat berishi kerak, qoida yo'qda default deny"
     answer: 3
     explain: "Kernel avval DAC'ni, so'ng LSM hook'lari orqali MAC'ni tekshiradi, va ikkalasi ham ruxsat berishi shart. SELinux'da ruxsat faqat aniq `allow` qoidasi bilan beriladi, qolgani rad etiladi, root bundan mustasno emas. Laboratoriyadagi jadvalda `httpd_t` ning `user_home_t` ni o'qishi DAC `ok`, MAC `rad` bilan RAD bo'ldi."
   - q: "SELinux va AppArmor'ning asosiy farqi qaysi?"
     options:
-      - "SELinux obyektga (fayl, port, jarayon) biriktirilgan label'ga, AppArmor esa fayl yo'liga asoslanadi"
-      - "SELinux faqat tarmoq, AppArmor faqat fayl uchun"
-      - "AppArmor kernelga kirmaydi, SELinux kirgan"
-      - "Farqi yo'q, faqat nomi boshqa"
+      - "SELinux obyekt label'iga, AppArmor esa fayl yo'liga asoslanadi"
+      - "SELinux tarmoqni, AppArmor esa faqat fayllarni nazorat qiladi"
+      - "SELinux kernel ichida, AppArmor esa user space daemon'ida ishlaydi"
+      - "SELinux fayl yo'liga, AppArmor esa inode label'iga asoslanadi"
     answer: 0
     explain: "SELinux label'lari inode'ning extended attribute'ida (`security.selinux`) saqlanadi: fayl qayerga ko'chirilsa ham label ergashadi. AppArmor profile'lari esa yo'l naqshlari (`/etc/passwd r,`) bilan yoziladi. Ikkalasi ham LSM, ikkalasi ham kernelga kiradi, lekin odatda bittasi 'major' modul sifatida faol bo'ladi (RHEL/Fedora'da SELinux, Ubuntu'da AppArmor)."
   - q: "Bu darsdagi real mashinada `cat /sys/kernel/security/lsm` `lockdown,capability,landlock,bpf` chiqardi, kernel konfiguratsiyasida esa `CONFIG_SECURITY_SELINUX=y`. Bu nimani bildiradi?"
     options:
-      - "SELinux enforcing rejimda ishlayapti, ro'yxat faqat to'liq emas"
-      - "SELinux kernelga kompilyatsiya qilingan, lekin faol modullar ro'yxatida yo'q: yoqilmagan, `ls -Z` `?` ko'rsatadi, `id -Z` xato beradi"
-      - "AppArmor SELinux o'rniga ishlayapti"
-      - "Kernel MAC'ni umuman qo'llab-quvvatlamaydi"
+      - "SELinux enforcing ishlayapti, `lsm` ro'yxati esa faqat minor modullarni ko'rsatadi"
+      - "SELinux kompilyatsiya qilingan, lekin faol modullar qatorida yo'q, demak yoqilmagan"
+      - "SELinux permissive holatda: u ro'yxatga faqat enforcing bo'lganda qo'shiladi"
+      - "Kernel MAC'ni qo'llamaydi: ro'yxatdagi modullar faqat audit log yuritadi, xolos"
     answer: 1
     explain: "Modul kompilyatsiya qilingan bo'lishi uning faol ekanini bildirmaydi: faol ro'yxatni CONFIG_LSM va `lsm=` / `security=` kernel parametrlari belgilaydi. Bu mashinada CONFIG_LSM ro'yxatida selinux yo'q, `ls -dZ /etc` `?` ko'rsatdi, `id -Z` esa `works only on an SELinux-enabled kernel` deb rad etdi. Faqat Landlock, lockdown, bpf va capability faol."
   - q: "Oddiy (non-root) jarayon Landlock bilan o'zini cheklamoqchi, lekin `landlock_restrict_self` `EPERM` qaytaryapti. Eng ehtimolli sabab?"
     options:
-      - "Landlock faqat root uchun ishlaydi"
-      - "Ruleset bo'sh bo'lgani uchun"
-      - "`PR_SET_NO_NEW_PRIVS` o'rnatilmagan: oddiy jarayon uchun Landlock buni talab qiladi"
-      - "Kernelda SELinux yoqilgan bo'lishi kerak"
+      - "Landlock faqat root uchun: oddiy jarayonda `CAP_SYS_ADMIN` bo'lishi shart"
+      - "Ruleset'ga qoida qo'shilmagan: bo'sh ruleset bilan cheklash `EPERM` beradi"
+      - "`PR_SET_NO_NEW_PRIVS` o'rnatilmagan: oddiy jarayonga bu shart"
+      - "Kernelda SELinux yoqilmagan: Landlock uning siyosati ustida ishlaydi"
     answer: 2
     explain: "Landlock hujjatiga ko'ra, unprivileged jarayon uchun no_new_privs o'rnatilishi shart (aks holda setuid dastur orqali cheklovni aylanib o'tish mumkin bo'lardi). Real tekshiruvda non-root jarayon `prctl(PR_SET_NO_NEW_PRIVS)` siz `EPERM` oldi, u bilan esa muvaffaqiyatli cheklandi."
   - q: "SELinux `permissive` rejimida nima bo'ladi?"
     options:
-      - "Siyosat buzilishlari log'ga yoziladi, lekin rad etilmaydi: siyosatni sozlash va nosozliklarni topish uchun"
-      - "Hamma jarayon unconfined bo'ladi va log yozilmaydi"
-      - "Faqat root uchun rad etiladi"
-      - "SELinux butunlay o'chadi, label'lar o'chiriladi"
+      - "Buzilishlar log'ga yoziladi, lekin amal rad etilmaydi"
+      - "Barcha jarayonlar unconfined bo'ladi va log yozilmaydi"
+      - "Faqat root jarayonlarining buzilishlari rad etiladi"
+      - "SELinux o'chadi va fayllardagi label'lar olib tashlanadi"
     answer: 0
     explain: "Permissive rejim qoidalar buzilishini (AVC `denied` yozuvlarini) qayd etadi, ammo amalni to'xtatmaydi; enforcing rejimda esa rad etiladi. AppArmor'da o'xshash rejim complain: bu mashinadagi haqiqiy profile (`libreoffice-oosplash`) ham `flags=(complain)` bilan yozilgan."
   - q: "Landlock'da bir jarayon ikki marta cheklandi: birinchi ruleset `/tmp/a` ni yozishga, ikkinchisi `/tmp/b` ni yozishga ruxsat beradi. `/tmp/a/x` ga yozish natijasi?"
     options:
-      - "Ruxsat: birinchi ruleset ruxsat bergan"
-      - "Rad: kirish faqat barcha qatlamlar ruxsat bersagina beriladi, ikkinchi qatlam `/tmp/a` ni yozishga ruxsat bermaydi"
-      - "Ruxsat: oxirgi qo'shilgan ruleset birinchisini bekor qiladi, shuning uchun ikkalasi qo'shiladi"
-      - "Xato: ikkinchi cheklovni qo'yib bo'lmaydi"
+      - "Ruxsat: birinchi ruleset bergan huquq keyingi qatlamda ham saqlanib qoladi"
+      - "Rad: har bir qatlam ruxsat berishi kerak, ikkinchisi esa `/tmp/a` ni bermaydi"
+      - "Ruxsat: ikki ruleset birlashib (union), ikkala katalogga ham yozish ochiladi"
+      - "Xato: jarayonga ikkinchi ruleset qo'yib bo'lmaydi, `EPERM` qaytib keladi"
     answer: 1
     explain: "Landlock qatlamlari to'planadi va faqat torayadi: yangi ruleset mavjudlarini kengaytira olmaydi. Hujjat qoidasi: bir qatlam kirishni o'z qoidalaridan kamida bittasi mos kelsa beradi, jarayon esa barcha qatlamlar bergan taqdirdagina kira oladi."
 task:

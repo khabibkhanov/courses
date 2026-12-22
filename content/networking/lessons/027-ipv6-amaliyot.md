@@ -16,60 +16,60 @@ sources:
 quiz:
   - q: "Host B ning link-local manzili `fe80::ff:fe00:2702`. Host A uning MAC manzilini bilish uchun Neighbor Solicitation yuboradi. Paket qaysi manzillarga ketadi?"
     options:
-      - "IP manzil `ff02::1` (barcha host'lar), Ethernet `ff:ff:ff:ff:ff:ff`: IPv4'dagi ARP kabi broadcast"
-      - "IP manzil `fe80::ff:fe00:2702` unicast, Ethernet manzili noma'lum bo'lgani uchun broadcast"
-      - "IP manzil `ff02::1:ff00:2702` (solicited-node multicast), Ethernet `33:33:ff:00:27:02`: faqat quyi 24 biti mos host'lar qabul qiladi"
-      - "IP manzil `ff02::2` (barcha router'lar), chunki MAC'ni router biladi"
+      - "`ff02::1` (barcha host'lar), Ethernet `ff:ff:ff:ff:ff:ff`: IPv4'dagi ARP kabi broadcast"
+      - "`fe80::ff:fe00:2702` ga unicast, Ethernet esa broadcast, chunki MAC hali noma'lum"
+      - "`ff02::1:ff00:2702` (solicited-node multicast), Ethernet `33:33:ff:00:27:02`"
+      - "`ff02::2` (barcha router'lar), Ethernet `33:33:00:00:00:02`: MAC'ni router aytadi"
     answer: 2
     explain: "NS target manzilning quyi 24 biti bilan hosil qilingan solicited-node multicast manziliga yuboriladi; Ethernet manzili `33:33` va IP manzilning oxirgi 4 bayti. Shu sababli ko'p host NS'ni umuman ko'rmaydi: ARP broadcast'i esa link'dagi har host'ni uyg'otadi. IPv6'da broadcast yo'q, `ff02::2` router'lar uchun."
   - q: "Linux host RA'dan `2001:db8:27::/64` prefiksini oldi (`A=1`, `L=1`) va `ip addr` da yangi manzilni `tentative` holatda ko'rdi. Bu manzil nega hali ishlatilmayapti?"
     options:
-      - "RA'ning Router Lifetime'i hali tugamagan"
-      - "DHCPv6 serveridan tasdiq kutilmoqda, chunki RA faqat tavsiya beradi"
-      - "Hop Limit 255 emas, shuning uchun host RA'ni qabul qilmadi"
-      - "Duplicate Address Detection ketmoqda: host manzilni ishlatishdan oldin NS yuborib, boshqa host'da shu manzil yo'qligini tekshiradi; javob kelmasa manzil preferred bo'ladi"
+      - "RA'dagi Router Lifetime hali tugamagan, host uning oxirini kutib turibdi"
+      - "DHCPv6 serveridan tasdiq kutilmoqda, chunki RA'dagi prefiks faqat tavsiya"
+      - "RA'ning Hop Limit qiymati 255 emas, shuning uchun host prefiksni tasdiqlamadi"
+      - "DAD ketmoqda: host NS yuborib, shu manzil band emasligini tekshiryapti"
     answer: 3
     explain: "SLAAC'da manzil avval tentative (RFC 4862): DAD paytida u faqat NS/NA uchun ishlatiladi. DAD NS'ning manbasi `::`, manzili esa tekshirilayotgan manzilning solicited-node multicast'i. `DupAddrDetectTransmits` default 1, ya'ni bitta NS va RetransTimer (1 soniya) kutish. A bayrog'i 1 bo'lgani uchun DHCPv6 shart emas."
   - q: "Ilova `example.com` ga ulanyapti. AAAA yozuvi bor, lekin IPv6 yo'li SYN'larni jimgina tashlaydi (firewall). Node.js 22 da `net.connect` odatda necha millisekundda ulanadi va nega?"
     options:
-      - "250 ms dan sezilarli tezroq emas: `autoSelectFamily` (default true) birinchi urinish tugamasdan, 250 ms keyin keyingi manzilga parallel urinadi va birinchi muvaffaqiyatli ulanish yutadi"
-      - "131 soniya atrofida: SYN qayta yuborishlar tugamaguncha keyingi manzilga o'tilmaydi"
-      - "Hech qachon ulanmaydi: Node.js faqat birinchi manzilni sinaydi"
-      - "Darhol: DNS faqat A yozuvi qaytaradi"
+      - "Taxminan 250 ms dan keyin: `autoSelectFamily` javobsiz IPv6'ni kutmay, keyingi manzilni sinaydi"
+      - "Taxminan 131 soniyada: SYN qayta yuborishlar tugamaguncha keyingi manzilga o'tilmaydi"
+      - "Hech qachon ulanmaydi: Node.js DNS qaytargan birinchi manzilni sinab, shunda to'xtaydi"
+      - "Darhol: Node.js default holatda faqat A yozuvini so'raydi, IPv6 yo'li umuman sinalmaydi"
     answer: 0
     explain: "Node 20 dan `autoSelectFamily` default true, `autoSelectFamilyAttemptTimeout` default 250 ms (RFC 8305 Connection Attempt Delay tavsiyasi bilan mos). Laboratoriyada shu muhitda: javobsiz manzil va ishlaydigan manzil bilan ulanish 260 ms atrofida bo'ldi; opsiya o'chirilsa 3 soniyadan keyin ham ulanmadi. 131 soniya Linux'ning SYN timeout'i va faqat bitta manzilga urinish bo'lganda ko'rinadi."
   - q: "Mijozlar IPv6'ga o'tgach, ba'zi HTTPS so'rovlar katta javobda qotib qolmoqda, kichiklari ishlaydi. Firewall ICMPv6'ni butunlay tashlaydi. Nega aynan shu belgi?"
     options:
-      - "ICMPv6 faqat ping uchun kerak, qotishning IPv6 bilan aloqasi yo'q"
-      - "Katta paket yo'ldagi link MTU'dan oshganda router uni tashlab Packet Too Big yuboradi; firewall uni o'tkazmasa yuboruvchi MTU'ni bilmaydi va qayta yuboraveradi (PMTUD black hole)"
-      - "IPv6'da MTU yo'q, qotishning sababi TCP'da"
-      - "Router katta paketni fragmentlaydi, firewall esa fragmentlarni tashlaydi"
+      - "ICMPv6 faqat ping uchun kerak; katta javobdagi qotish IPv6 emas, server buferi muammosi"
+      - "Packet Too Big xabari to'silgan: yuboruvchi kichik MTU'ni bilmay qoladi (PMTUD black hole)"
+      - "IPv6'da link MTU tushunchasi yo'q; qotishga TCP window juda kichikligi sabab bo'ladi"
+      - "Router katta paketni fragmentlaydi, firewall esa keyingi fragmentlarni tashlab yuboradi"
     answer: 1
     explain: "IPv6 router'lari fragmentlamaydi (26-dars): yagona signal Packet Too Big (ICMPv6 tur 2). NDP ham ICMPv6 ustida, shuning uchun ICMPv6'ni to'liq to'sish nafaqat PMTUD, balki manzil aniqlashni ham buzadi. Kichik javoblar MTU'ga sig'adi va ishlaydi, shuning uchun belgi 'faqat katta javob'."
   - q: "RA'da `M=0`, `O=1`, prefiks `A=1`. Host manzilni qanday oladi va DNS server qayerdan?"
     options:
-      - "Manzil DHCPv6'dan, DNS ham DHCPv6'dan"
-      - "Manzil SLAAC bilan prefix va o'z IID'sidan hosil qilinadi, DNS kabi boshqa sozlamalar uchun stateless DHCPv6'ga murojaat qilinadi"
-      - "Manzil va DNS ham RA'dan: DHCP kerak emas"
-      - "Manzil statik, M va O faqat router uchun"
+      - "Manzil ham, DNS ham stateful DHCPv6'dan olinadi"
+      - "Manzil SLAAC bilan, DNS stateless DHCPv6'dan"
+      - "Manzil ham, DNS ham RA'dan: DHCPv6 kerak emas"
+      - "Manzil qo'lda statik, DNS esa RA'ning o'zidan"
     answer: 1
     explain: "A=1: prefiks SLAAC uchun, manzilni host o'zi tuzadi. M=0: manzil DHCPv6'dan emas. O=1: boshqa sozlamalar (DNS) DHCPv6 (Information-request) orqali. RA'ga DNS ni kiritish ham mumkin (alohida option), lekin bu RA'dagi M va O ma'nosini o'zgartirmaydi."
   - q: "Quyidagilardan qaysi biri Happy Eyeballs (RFC 8305) uchun to'g'ri?"
     options:
-      - "IPv6 ishlamasa ilova 2 daqiqa kutib IPv4'ga o'tadi, bu normal"
-      - "Mijoz AAAA javobi A dan keyin 50 ms ichida kelsa IPv6 bilan boshlaydi, aks holda kutmasdan IPv4 bilan; ulanish urinishlari orasidagi 250 ms'lik kechikish bilan parallel boshlanadi va birinchi yutgan ulanish qoladi"
-      - "IPv6 yutadi, chunki u har doim tezroq"
-      - "Mijoz ikkala protokolda ham bir vaqtda ulanadi va ikkalasini ham ochiq qoldiradi"
+      - "IPv6 ishlamasa ilova SYN timeout tugaguncha kutib, keyin IPv4'ga o'tishi me'yor deb belgilanadi"
+      - "IPv6 bilan boshlab, 250 ms'dan keyin keyingisi ham sinaladi; birinchi ulangani qoladi"
+      - "IPv6 har doim tezroq deb olinadi: AAAA javobi bo'lsa, IPv4 manzillar umuman sinalmaydi"
+      - "Mijoz ikkala protokolda bir vaqtda ulanadi va zaxira uchun ikkalasini ham ochiq qoldiradi"
     answer: 1
     explain: "Resolution Delay 50 ms va Connection Attempt Delay 250 ms tavsiya qilinadi (RFC 8305 4 va 5-bo'limlar). Yutmagan urinishlar yopiladi. Ketma-ket yondashuvda esa blackhole'li IPv6 SYN timeout'i (Linux'da hujjatga ko'ra 131 soniya) davomida foydalanuvchi kutadi: laboratoriya modelida 302 ms ga qarshi 131 052 ms."
   - q: "Host RA olgach manzilni qanday hosil qiladi va MAC o'zgarsa nima bo'ladi (EUI-64 bilan)?"
     options:
-      - "Manzil DHCPv6 serveri bergan ro'yxatdan olinadi, MAC o'zgarsa ham o'zgarmaydi"
-      - "Prefiks va tasodifiy 64 bit; MAC hech qachon ishlatilmaydi"
-      - "Faqat prefiks, IID har doim `::1`"
-      - "Prefiks va MAC'dan hosil qilingan 64 bitli IID (ff:fe qo'shiladi, u/l bit teskarilanadi); MAC o'zgarsa manzil ham o'zgaradi va u bir qurilmani turli tarmoqlarda kuzatishga imkon beradi, shuning uchun hozir odatda opaque yoki vaqtinchalik IID ishlatiladi"
+      - "DHCPv6 server ro'yxatidan olinadi, shuning uchun MAC o'zgarsa ham manzil o'zgarmaydi"
+      - "Prefiks va tasodifiy 64 bit qo'shiladi: EUI-64 MAC'ni ishlatmaydi, shuning uchun manzil o'zgarmaydi"
+      - "Prefiksga `::1` qo'shiladi va DAD to'qnashsa raqam oshiriladi; MAC ta'sir qilmaydi"
+      - "Prefiksga MAC'dan yasalgan 64 bitli IID qo'shiladi, demak MAC o'zgarsa manzil ham o'zgaradi"
     answer: 3
-    explain: "Modified EUI-64 (RFC 4291) manzilni MAC'dan chiqaradi. Bu qurilmani tarmoqlar orasida kuzatishga imkon bergani uchun zamonaviy tizimlar stable opaque IID (RFC 7217) va vaqtinchalik manzillar (RFC 8981: valid 2 kun, preferred 1 kun default) ishlatadi. Tasodifiy IID'ning o'zi xos variant, lekin birinchi variant DHCPv6 haqida, uchinchisi esa SLAAC'ga zid."
+    explain: "Modified EUI-64 (RFC 4291) manzilni MAC'dan chiqaradi: ff:fe qo'shiladi va u/l bit teskarilanadi. Bu qurilmani tarmoqlar orasida kuzatishga imkon bergani uchun zamonaviy tizimlar stable opaque IID (RFC 7217) va vaqtinchalik manzillar (RFC 8981: valid 2 kun, preferred 1 kun default) ishlatadi. DHCPv6 ro'yxatidan olish SLAAC emas, tasodifiy IID va `::1` esa EUI-64 usuliga kirmaydi."
 task:
   title: "SLAAC manzili va solicited-node multicast"
   prompt: |

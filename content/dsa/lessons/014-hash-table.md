@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Chaining'li hash table'da m ta katak va n ta kalit bor; yuk koeffitsienti (load factor) alpha = n / m. Kalitlar bir tekis taqsimlansa, muvaffaqiyatsiz qidiruv kutilgan narxi qanday va nega resize qilinadi?"
     options:
-      - "O(1) har doim, alpha ahamiyatsiz, resize faqat xotira uchun"
-      - "O(n), chunki hamma kalit bitta ro'yxatda"
-      - "O(1 + alpha): kutilgan ro'yxat uzunligi alpha, shuning uchun alpha o'sib ketmasligi uchun resize qilib m ni oshiramiz"
-      - "O(log n): har katakda daraxt bor"
+      - "O(1) va alpha ahamiyatsiz: resize faqat xotirani tejash uchun"
+      - "O(n): kalitlar bitta ro'yxatga tushadi, resize uni qisqartiradi"
+      - "O(1 + alpha): alpha o'sib ketmasligi uchun m oshiriladi"
+      - "O(log n): har katakda daraxt, resize uni muvozanatlab turadi"
     answer: 2
     explain: "Bir tekis taqsimlanganda har ro'yxatning kutilgan uzunligi n / m = alpha. Qidiruv hash hisoblash (1) va ro'yxatni ko'rish (alpha). n o'sib m o'zgarmasa alpha o'sadi, shuning uchun alpha ma'lum chegaradan oshganda m ni ikki baravar oshirib hamma kalitni qayta joylashtiramiz."
   - q: "Hash table kattalashtirilganda (m dan 2m ga) kalitlarni nega qayta hash qilib joylashtirish (rehash) kerak, ularni eski indekslarida qoldirib bo'lmaydimi?"
     options:
-      - "Yo'q: indeks hash(key) % m formulasi bilan topiladi va m o'zgardi, eski indeksdagi kalitni yangi formula boshqa joydan qidiradi"
-      - "Bo'ladi, faqat yangi kataklar bo'sh qoladi"
-      - "Rehash faqat xotirani tozalash uchun"
-      - "Chunki hash funksiya m ga bog'liq emas, lekin kalitlar o'zgaradi"
+      - "Yo'q: indeks hash(key) % m, m o'zgarsa kalit boshqa joydan qidiriladi"
+      - "Bo'ladi: eski kalitlar joyida topiladi, yangi kataklar bo'sh turadi"
+      - "Bo'ladi: rehash faqat ro'yxatlarni qisqartirib, qidiruvni tezlatadi"
+      - "Yo'q: m o'zgarganda hash(key) funksiyasining o'zi boshqa son qaytaradi"
     answer: 0
     explain: "Indeks = hash(key) % m. m o'zgarsa, ko'p kalit uchun yangi indeks boshqacha bo'ladi va get uni eski joyda topa olmaydi (qidirish yangi formula bilan boshlanadi). Hamma kalit bir marta qayta joylashtiriladi: O(n), lekin kengayishlar kam (har safar ikki baravar), shuning uchun amortizatsiyalangan O(1) (9-darsdagi dinamik massiv bilan bir xil argument)."
   - q: "Linear probing jadvalida 10, 24, 17 kalitlari h = key % 7 bilan joylashgan (hammasi 3-katakka tushadi: 3, 4, 5 kataklarda turadi). 24 ni o'chirib 4-katakni bo'sh qilib qo'ysak, 17 ni qidirganda nima bo'ladi?"
     options:
-      - "17 topiladi: hash 3 va 3-katakda emasligini ko'rib jadvalni oxirigacha yuradi"
-      - "Xato tashlanadi"
-      - "17 o'zi 4-katakka ko'chadi"
-      - "17 topilmaydi: qidiruv 3-katakdan boshlab bo'sh 4-katakka duch kelib to'xtaydi, shuning uchun o'chirilgan o'rinda tombstone qoldirish yoki klasterni qayta joylashtirish kerak"
+      - "17 topiladi: qidiruv bo'sh katakni o'tkazib yuborib, davom etadi"
+      - "Xato tashlanadi, chunki klaster o'rtasida bo'sh katak bo'lishi mumkin emas"
+      - "17 topiladi: o'chirish paytida u o'zi avtomatik 4-katakka ko'chadi"
+      - "17 topilmaydi: qidiruv bo'sh 4-katakka yetganda to'xtaydi"
     answer: 3
     explain: "Linear probing'da qidiruv kalitni topguncha yoki bo'sh katakka duch kelguncha yuradi: bo'sh katak 'bunday kalit yo'q' degan signal. O'chirilgan katak bo'sh bo'lsa, undan keyingi kalitlar uchun zanjir uziladi. Yechim: tombstone (o'chirilgan belgisi, qidiruv davom etadi) yoki Sedgewick'cha klasterdagi keyingi kalitlarni qayta kiritish."
   - q: "Hamma kalitlar bitta katakka tushadigan yomon hash funksiya ('return 0') bilan chaining jadvalida n ta kalit qo'shilsa, jami narx qancha?"
     options:
-      - "O(n): har qo'shish O(1)"
-      - "O(n^2): bitta ro'yxat uzunligi n gacha o'sadi va har qo'shish (agar mavjudligini tekshirsa) butun ro'yxatni yuradi"
-      - "O(n log n)"
-      - "O(1): hash table doim tez"
+      - "O(n): har qo'shish ro'yxat boshiga yozadi va O(1) bo'lib qoladi"
+      - "O(n^2): har qo'shish o'sayotgan bitta ro'yxatni yuradi"
+      - "O(n log n): uzun ro'yxat avtomatik daraxtga aylantiriladi"
+      - "O(n): resize kalitlarni yangi kataklarga bir tekis tarqatadi"
     answer: 1
-    explain: "Hamma kalit bitta ro'yxatda: k-kalitni qo'shishda mavjudligini tekshirish uchun k - 1 ta kalitni solishtiramiz, jami n(n - 1)/2. 'O(1)' o'rtacha ta'rifi hash funksiya yaxshi taqsimlashiga tayanadi. Tajovuzkor ataylab to'qnashadigan kalitlar yuborsa (hash flooding), shu holat yuz beradi; himoya: tasodifiy tuz (seed) bilan hash."
+    explain: "Hamma kalit bitta ro'yxatda: k-kalitni qo'shishda mavjudligini tekshirish uchun k - 1 ta kalitni solishtiramiz, jami n(n - 1)/2. 'return 0' bilan resize ham yordam bermaydi. 'O(1)' o'rtacha ta'rifi hash funksiya yaxshi taqsimlashiga tayanadi. Tajovuzkor ataylab to'qnashadigan kalitlar yuborsa (hash flooding), shu holat yuz beradi; himoya: tasodifiy tuz (seed) bilan hash."
   - q: "Open addressing jadvalida o'chirilgan joylar tombstone bilan belgilanadi. Nega resize qarori used + tombstone (bandlar + tombstone'lar) bo'yicha qabul qilinadi, faqat used bo'yicha emas?"
     options:
-      - "Chunki tombstone qiymat saqlaydi"
-      - "Chunki tombstone yangi kalit uchun hech qachon ishlatilmaydi"
-      - "Tombstone qidiruvni to'xtatmaydi, shuning uchun ular ham klaster uzunligini oshiradi; ular to'planib bo'sh katak qolmasa, muvaffaqiyatsiz qidiruv cheksiz yoki juda uzun yuradi. Qayta qurish (rebuild) tombstone'larni yo'qotadi"
-      - "Faqat used bo'yicha qabul qilish ham xuddi shunday ishlaydi"
+      - "Chunki tombstone eski qiymatni saqlab, used bilan teng xotira egallaydi"
+      - "Chunki tombstone o'rniga yangi kalit yozilmaydi, u abadiy band qoladi"
+      - "Tombstone qidiruvni to'xtatmaydi: ular ko'paysa, qidiruv juda uzayadi"
+      - "Farqi yo'q: faqat used bo'yicha qaror qilinsa ham qidiruv bir xil ishlaydi"
     answer: 2
-    explain: "Muvaffaqiyatsiz qidiruv haqiqiy bo'sh (hech qachon band bo'lmagan) katakkacha yuradi. Ko'p qo'shish-o'chirish ketma-ketligida tombstone'lar bo'sh kataklarni almashtiradi, used kichik bo'lsa ham bo'sh katak qolmay, qidiruv butun jadvalni yuradi. Shuning uchun used + tombstone chegaradan oshganda jadval qayta quriladi."
+    explain: "Muvaffaqiyatsiz qidiruv haqiqiy bo'sh (hech qachon band bo'lmagan) katakkacha yuradi, tombstone'lar esa uni to'xtatmaydi. Ko'p qo'shish-o'chirish ketma-ketligida tombstone'lar bo'sh kataklarni egallaydi, used kichik bo'lsa ham bo'sh katak qolmay, qidiruv butun jadvalni yuradi. Shuning uchun used + tombstone chegaradan oshganda jadval qayta quriladi va tombstone'lar yo'qoladi."
   - q: "const m = new Map(); m.set(NaN, 1); m.set({ id: 1 }, 2); Natija: m.get(NaN) va m.get({ id: 1 })?"
     options:
-      - "1 va undefined: kalit tengligi SameValueZero (NaN o'ziga teng), obyektlar esa havola bo'yicha solishtiriladi"
+      - "1 va undefined: NaN topiladi, obyekt esa havola bo'yicha"
       - "undefined va 2: NaN !== NaN, obyektlar tarkibi bo'yicha teng"
-      - "1 va 2"
-      - "undefined va undefined"
+      - "1 va 2: Map NaN ni ham, obyektni ham qiymatidan topadi"
+      - "undefined va undefined: ikkalasi ham === bilan teng emas"
     answer: 0
     explain: "MDN: Map kalitlari SameValueZero bilan solishtiriladi: NaN NaN ga teng, obyektlar esa havola (identity) bilan. m.get({ id: 1 }) yangi obyektni sinaydi, u saqlangan obyekt emas, shuning uchun undefined. Obyekt kalitlar uchun V8 hash kodni obyektning o'zida saqlaydi (tasodifiy son)."
 task:

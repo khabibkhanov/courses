@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Chart'da `values.yaml`da `replicaCount: 2` yozilgan. Production'da `helm upgrade web ./ingest-api --set image.tag=1.5.0` ishlatildi, avval esa `--set replicaCount=6` bilan o'rnatilgan edi. Upgrade'dan keyin nechta replika bo'ladi?"
     options:
-      - "6, Helm oldingi release qiymatlarini eslab qoladi"
-      - "2: `--reuse-values` berilmasa, upgrade chart'ning default qiymatlari va hozir berilgan `--set` lar bilan hisoblanadi"
-      - "Xato: `replicaCount` qayta berilmagani uchun upgrade rad etiladi"
-      - "4, eski va yangi qiymatlar o'rtachasi"
+      - "6: Helm oldingi release'da `--set` bilan berilgan qiymatlarni eslab qoladi"
+      - "2: `--reuse-values`siz upgrade default'lar va joriy `--set`dan hisoblanadi"
+      - "Xato: oldin berilgan `replicaCount` qaytarilmagani uchun upgrade rad etiladi"
+      - "4: Helm eski release qiymati bilan chart default'ining o'rtachasini oladi"
     answer: 1
     explain: "Upgrade qiymatlarni noldan hisoblaydi: chart default'lari, `-f` fayllar, `--set`. Oldingi release'ning user-supplied qiymatlari faqat `--reuse-values` yoki `--reset-then-reuse-values` bilan qaytariladi. Bu darsda real klasterda shu sabab image va replika soni default'ga qaytdi. Upgrade rad etilmaydi va o'rtacha olinmaydi."
   - q: "`values.yaml`da `tag: 1.20` yozilgan va shablonda `image: app:{{ .Values.tag }}`. Real `helm template` natijasi qanday?"
     options:
-      - "`app:1.20`"
-      - "Xato: tag satr bo'lishi shart"
-      - "`app:1.20.0`"
-      - "`app:1.2`: YAML `1.20` ni son deb o'qiydi, son qaytadan chop etilganda oxirgi nol yo'qoladi"
+      - "`app:1.20`, chunki shablon matnni aynan yozilganidek ko'chiradi"
+      - "Xato chiqadi: image tag qiymati satr turida bo'lishi shart"
+      - "`app:1.20.0`, chunki Helm versiyani semver shakliga keltiradi"
+      - "`app:1.2`: YAML `1.20` ni son deb o'qiydi va nol yo'qoladi"
     answer: 3
     explain: "Tirnoqsiz `1.20` YAML'da float. Go uni `1.2` deb chop etadi. Shu sabab image tag'lar va versiya raqamlari `values.yaml`da qo'shtirnoq bilan (`\"1.20\"`) yoziladi. `--set tag=1.20` esa satr sifatida qoladi. Xato chiqmaydi, jimgina boshqa tag olinadi, xavfi shunda."
   - q: "Shablonda `{{ with .Values.db }}host: {{ .host }}, app: {{ .Values.name }}{{ end }}` yozilgan. `helm template` nima qiladi?"
     options:
-      - "`.Values.name` ni to'g'ri qiymat bilan to'ldiradi"
-      - "Bo'sh satr qo'yadi"
-      - "`nil pointer evaluating interface {}.name` xatosi: `with` ichida `.` endi `.Values.db`, shuning uchun ildizga `$` orqali murojaat qilinadi"
-      - "Faqat ogohlantirish chiqaradi va davom etadi"
+      - "`.Values.name` to'g'ri to'ladi: `with` ichida ham ildiz kontekst ko'rinib turadi"
+      - "`app:` dan keyin bo'sh satr qo'yiladi, chunki topilmagan yo'l jimgina o'tkaziladi"
+      - "`nil pointer` xatosi chiqadi: `with` ichida `.` endi `.Values.db`ni bildiradi"
+      - "Ogohlantirish chiqaradi va `.name` ni `db` ichidan qidirib, render'ni davom ettiradi"
     answer: 2
     explain: "`with` va `range` `.` ni o'zgartiradi. Ichkarida `.Values` mavjud emas (`db` obyekti ichida `Values` kaliti yo'q). Ildiz kontekstga `$` bilan chiqiladi: `{{ $.Values.name }}`. Laboratoriyada va real `helm template`da xuddi shu xato olindi."
   - q: "`helm upgrade` muvaffaqiyatli tugadi (`STATUS: deployed`), lekin yangi pod'lar `ErrImagePull` holatida. Nega Helm xato bermadi va nimani o'zgartirish kerak?"
     options:
-      - "Helm 4'da `--wait` default'i `hookOnly`: manifestlar qabul qilinganini kutadi, pod'lar tayyor bo'lishini emas; tayyorlikni kutish va xatoda qaytarish uchun `--wait --rollback-on-failure`"
-      - "Helm xatoni ko'rmaydi, chunki u cluster bilan umuman bog'lanmaydi"
-      - "Bu Kubernetes xatosi, Helm'ga aloqasi yo'q va hech narsa qilib bo'lmaydi"
-      - "`helm history` xato holatini yashiradi, `helm status` ishlatish kerak"
+      - "Default `--wait` pod'lar tayyorligini kutmaydi; `--wait --rollback-on-failure` kerak"
+      - "Helm klaster bilan bog'lanmaydi; avval `helm template` natijasini tekshirish kerak"
+      - "Bu Kubernetes xatosi, Helm pod holatini kuta olmaydi; hammasini qo'lda qaytarish kerak"
+      - "`helm history` xatoni yashiradi; `helm status` bilan revision'ni tekshirish kerak"
     answer: 0
     explain: "Helm obyektlarni API'ga yuboradi va default'da faqat hook'larni kutadi. Pod'lar tayyor bo'lishini kutish `--wait` bilan, xatoda avtomatik qaytarish `--rollback-on-failure` bilan (Helm 3'da `--atomic`). Real klasterda 25 soniyalik timeout'dan keyin revision 4 `failed`, revision 5 `Rollback to 3` bo'ldi."
   - q: "Jamoa ConfigMap o'zgarganda Deployment qayta ishga tushishini xohlaydi. Helm chart'ida buning keng tarqalgan usuli qaysi?"
     options:
-      - "ConfigMap nomini har install'da tasodifiy qilish"
-      - "`helm upgrade --force` har safar ishlatish"
-      - "Deployment shabloniga ConfigMap shablonining hash'ini annotation sifatida qo'yish: `checksum/config: {{ include ... | sha256sum }}`"
-      - "ConfigMap'ni `values.yaml`dan olib tashlash"
+      - "ConfigMap nomiga har upgrade'da `randAlphaNum` bilan tasodifiy qo'shimcha berib borish"
+      - "Har safar `helm upgrade --force` ishlatib, Deployment'ni ConfigMap bilan birga yangilash"
+      - "Pod shabloni annotation'iga ConfigMap shablonining `sha256sum` hash'ini qo'yib borish"
+      - "ConfigMap qiymatlarini `values.yaml`dan olib tashlash: shunda Helm rollout qiladi"
     answer: 2
     explain: "Config o'zgarsa hash o'zgaradi, pod template annotation'i o'zgaradi va rolling update boshlanadi. Bu Kustomize'ning hash suffix'iga o'xshash g'oya, lekin ConfigMap nomi o'zgarmaydi. Tasodifiy nom har upgrade'da rollout qiladi (keraksiz), `--force` obyektni qayta yaratishi mumkin va tavsiya etilmaydi, values'dan olib tashlash muammoni hal qilmaydi."
   - q: "`values.yaml`: `db: {host: pg, port: 5432, user: app}`, `ports: [80, 443]`. Qo'shimcha fayl: `db: {user: null, port: 6000}`, `ports: [9000]`. Birlashgan natija qaysi?"
@@ -64,10 +64,10 @@ quiz:
     explain: "Helm values'ni chuqur birlashtiradi: obyektlar kalit bo'yicha, massivlar esa butunlay almashadi. `null` kalitni o'chiradi (default'ni bekor qilish usuli). Laboratoriyada va real `helm template -f` bilan shunday chiqdi."
   - q: "Nega `helm template` yoki `helm lint` o'tgani chart ishlashiga kafolat bermaydi?"
     options:
-      - "Ular faqat chart'ni arxivlaydi"
-      - "Ular faqat Chart.yaml'ni tekshiradi"
-      - "Chart'ni faqat cluster'da `helm install` bilan tekshirish mumkin, boshqa usul yo'q"
-      - "Ular shablonni render qilib YAML sintaksisini tekshiradi, lekin Kubernetes API sxemasi, admission qoidalari yoki mavjud obyektlar bilan to'qnashuvni bilmaydi; `--dry-run=server` buni qisman qamraydi"
+      - "Ular chart'ni arxivlaydi, shablonlar ichini esa install paytigacha o'qimaydi"
+      - "Ular Chart.yaml metama'lumotini tekshiradi, shablonlarni esa render qilmaydi"
+      - "Chart faqat haqiqiy `helm install` bilan tekshiriladi, server tomonda boshqa yo'l yo'q"
+      - "Ular API sxemasi, admission qoidalari va klasterdagi holatni bilmaydi"
     answer: 3
     explain: "Render va lint klaster bilan bog'lanmaydi: maydon nomidagi imlo xato, selector o'zgarmasligi, ResourceQuota yoki admission webhook rad etishi faqat server bilan ko'rinadi. `helm install --dry-run=server` serverga yuborib tekshiradi. Chart'ni faqat install bilan tekshirish shart emas, shuning uchun 'boshqa usul yo'q' noto'g'ri."
 task:

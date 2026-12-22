@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Benchmark natijasi 90%. O'tmagan bitta band: oddiy foydalanuvchi yuqori huquqli vazifa skriptini o'zgartira oladi. Hisobotda nima yoziladi?"
     options:
-      - "Host yaxshi holatda, 90% yuqori natija"
-      - "Ball bilan birga kritik topilma alohida ko'rsatiladi: bitta band hostni to'liq xavf ostida qoldirishi mumkin"
-      - "Ball 100% bo'lmaguncha hisobot berilmaydi"
-      - "Band ball ichida hisobga olingani uchun alohida yozilmaydi"
+      - "Host yaxshi holatda: 90% yuqori natija, bitta band umumiy bahoni o'zgartirmaydi"
+      - "Ball bilan birga shu band ta'siri va darajasi ko'rsatilgan kritik topilma qilib beriladi"
+      - "Ball 100% ga yetmaguncha hisobot berilmaydi, avval barcha bandlar tuzatiladi"
+      - "Band ball hisobiga kirgani uchun uni alohida topilma qilib yozish shart emas"
     answer: 1
     explain: "Ball bandlarni teng sanaydi, xavf esa teng emas. Daraja va ta'sir alohida beriladi."
   - q: "CIS Benchmark Level 2 profili haqida nima to'g'ri?"
     options:
-      - "Chuqur himoya profili, xavfsizlik ustuvor muhitlarga mo'ljallangan va sinovsiz qo'llansa ishlashga salbiy ta'sir qilishi mumkin"
-      - "Hamma hostlarga majburiy asosiy daraja"
-      - "Level 1 o'rnini bosadigan va undan yumshoqroq profil"
-      - "Faqat Linux uchun"
+      - "Xavfsizlik ustuvor muhitlar uchun: sinovsiz qo'llansa ishga ta'sir qilishi mumkin"
+      - "Barcha hostlar uchun majburiy boshlang'ich daraja: avval u, keyin Level 1 qo'llanadi"
+      - "Level 1 o'rnini bosadigan yumshoqroq profil: eski ilovalari bor muhitlarga mo'ljallangan"
+      - "Linux serverlari uchun profil: Windows hostlarida faqat Level 1 bandlari mavjud"
     answer: 0
     explain: "CIS FAQ'ga ko'ra Level 1 tez joriy etiladigan asosiy tavsiya, Level 2 esa defense in depth va nojo'ya ta'sirga ega bo'lishi mumkin."
   - q: "Bir band ilovani buzadi. To'g'ri yondashuv qaysi?"
     options:
-      - "Bandni tekshiruv ro'yxatidan jimgina o'chirish"
-      - "Ilovani o'chirish"
-      - "Istisnoni sabab, egasi, kompensatsion nazorat va qayta ko'rib chiqish sanasi bilan yozish"
-      - "Natijani qo'lda pass qilib belgilash"
+      - "Bandni tekshiruv ro'yxatidan jimgina olib tashlab, ball toza chiqishini ta'minlash"
+      - "Bandni majburan qo'llab, ilovani mos kelmaydigan dastur sifatida serverdan o'chirish"
+      - "Istisnoni sababi, egasi, kompensatsiya va ko'rib chiqish sanasi bilan yozish"
+      - "Natijani qo'lda pass deb belgilab, izohni administratorning shaxsiy qaydida qoldirish"
     answer: 2
     explain: "Istisno qaror: kim qabul qildi, qoldiq xavf nima, qachon qayta ko'riladi. Jimgina o'chirish auditni yolg'onga aylantiradi."
   - q: "Hostlar bir oy oldin to'liq mos edi, bugun uchtasida UAC so'rovi o'chiq. Bu nima va nima qilinadi?"
     options:
-      - "Benchmark xatosi"
-      - "Yangi zaiflik (CVE)"
-      - "Normal holat, hech narsa qilinmaydi"
-      - "Konfiguratsiya drifti: sababini (GPO, skript, qo'lda o'zgarish) topish, manbani tuzatish va davriy tekshiruv qo'yish"
+      - "Benchmark vositasining xatosi: qayta ishga tushirib, natija o'zgarishini kutish kerak"
+      - "Yangi zaiflik (CVE): vendor yamog'i chiqquncha uch hostni tarmoqdan uzib qo'yiladi"
+      - "Oy davomidagi normal o'zgarish: keyingi yillik auditda hisobga olinsa yetarli"
+      - "Konfiguratsiya drifti: o'zgarish manbasini topib tuzatish va davriy tekshiruv qo'yish"
     answer: 3
     explain: "Bazaviy holatdan og'ish drift. Faqat registry'ni qaytarish yetmaydi, o'zgarish manbasi tuzatiladi."
   - q: "Avtomatik tekshiruv vositasi production serverda ishlatiladi. Oldindan nima kelishiladi?"
     options:
-      - "Hech narsa: u faqat o'qiydi"
-      - "Ruxsat, scope, audit akkaunti va uning huquqi, vaqt oynasi, natija fayllarining saqlanishi"
-      - "Faqat vosita versiyasi"
-      - "Faqat hisobot formati"
+      - "Alohida kelishuv shart emas: vosita sozlamalarni o'qiydi va hech narsani o'zgartirmaydi"
+      - "Ruxsat, scope, audit akkaunti huquqi, vaqt oynasi va natijalar saqlanishi"
+      - "Vosita versiyasi va benchmark profili kelishilsa, qolgani administratorning ishi"
+      - "Hisobot formati va topshirish sanasi, chunki tekshiruvning o'zi serverga ta'sir qilmaydi"
     answer: 1
     explain: "Tekshiruv ko'pincha yuqori huquq bilan ishlaydi va natijasi hostning zaif joylari xaritasi. Bu ma'lumot va akkaunt himoyalanishi kerak."
   - q: "Retest'da topilma yo'qoldi. Uni yopishdan oldin yana nima kerak?"
     options:
-      - "Xizmat ishlayotganini va tuzatish doimiy manbaga (GPO, shablon, kod) kiritilganini tekshirish"
-      - "Faqat tizim administratorining og'zaki tasdig'i"
-      - "Hostni qayta o'rnatish"
-      - "Hech narsa"
+      - "Xizmat ishlashini va tuzatish doimiy manbaga kiritilganini tekshirish"
+      - "Tizim administratorining tuzatish bajarilgani haqidagi og'zaki tasdig'ini olish"
+      - "Hostni noldan qayta o'rnatib, topilma yana paydo bo'lishini bir oy davomida kutish"
+      - "Boshqa hech narsa: topilma chiqmagani uni darhol yopish uchun yetarli dalildir"
     answer: 0
     explain: "Bir hostda qo'lda qilingan tuzatish keyingi o'rnatishda yo'qoladi; buzilgan xizmat esa tuzatishni orqaga qaytarishga majbur qiladi."
 task:

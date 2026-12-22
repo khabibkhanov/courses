@@ -36,10 +36,10 @@ quiz:
     explain: "Floating-point sonni integerga aylantirganda kasr qismi tashlanadi, ya'ni nol tomonga qirqish bo'ladi: -3.99 -> -3. Yaxlitlash kerak bo'lsa, math.Round ishlatiladi. Panic yo'q."
   - q: "n := 65 (int) uchun string(n) nima beradi va go vet nima deydi?"
     options:
-      - "\"65\"; vet jim"
-      - "Kompilyatsiya xatosi"
-      - "\"\" (bo'sh string), chunki 65 rune emas"
-      - "\"A\"; vet 'string of one rune, not a string of digits' deb ogohlantiradi"
+      - "\"65\"; vet jim, chunki bu oddiy, xavfsiz konversiya"
+      - "Kompilyatsiya xatosi: int'ni string'ga o'tkazib bo'lmaydi"
+      - "\"\" (bo'sh string); vet: 65 yaroqli rune emas"
+      - "\"A\"; vet: 'string of one rune, not a string of digits'"
     answer: 3
     explain: "Integerdan string ga konversiya qiymatni Unicode code point deb oladi, 65 -> \"A\". Raqamlar matni kerak bo'lsa strconv.Itoa yoki fmt.Sprint. go vet bu xavfli konversiyani ogohlantirish bilan belgilaydi."
   - q: "type Reading struct{ Sensor string `json:\"sensor\"` } va type Wire struct{ Sensor string `db:\"sensor_id\"` }. r - Reading. Qaysi gap to'g'ri?"

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Production serverda `free -m` bo'sh xotirani 300 MB, `buff/cache` ni 12 GB ko'rsatadi, `available` esa 12.5 GB. API normal ishlayapti. To'g'ri xulosa?"
     options:
-      - "Xotira tugayapti: `echo 3 > /proc/sys/vm/drop_caches` bilan bo'shatish kerak"
-      - "Muammo yo'q: toza page cache kerak bo'lsa darhol qaytariladi, `available` haqiqiy zaxirani ko'rsatadi"
+      - "Xotira tugayapti: `drop_caches` bilan keshni tezda bo'shatish kerak"
+      - "Muammo yo'q: toza page cache kerak bo'lsa, kernel uni darhol qaytaradi"
       - "Xotira oqishi bor: jarayonlardan biri keshni qaytarmayapti"
-      - "Swap yoqish kerak, aks holda kesh yo'qoladi"
+      - "Swap yoqish kerak, aks holda kesh o'sib API'ni siqib chiqaradi"
     answer: 1
     explain: "Kernel bo'sh xotirani bo'sh qoldirmaydi: fayllarni keshlaydi va xotira kerak bo'lganda toza sahifalarni zumda qaytaradi. `MemAvailable` shuni hisobga oladi. Kesh jarayonga tegishli emas, shuning uchun oqish emas. Swap keshni saqlash uchun kerak emas (kesh swap'ga yozilmaydi, fayl uning o'zi). `drop_caches` keshni bekorga tashlab disk yukini oshiradi."
   - q: "Servis `write(fd, buf, n)` dan muvaffaqiyatli qaytdi va foydalanuvchiga 'saqlandi' dedi. 2 soniyadan keyin server quvvati uzildi. Fayl diskda bo'lmasligi mumkinmi?"
     options:
-      - "Yo'q: `write` muvaffaqiyatli qaytsa ma'lumot diskda"
-      - "Yo'q: kernel har `write` da journal'ni yozadi"
-      - "Faqat fayl tizimi `ext4` bo'lmasa"
-      - "Ha: ma'lumot page cache'da dirty holatda edi, `fsync` chaqirilmagan bo'lsa diskka yetmagan bo'lishi mumkin"
+      - "Yo'q: `write` muvaffaqiyatli qaytdi, demak baytlar allaqachon diskda"
+      - "Yo'q: kernel har bir `write` da journal'ga ham darhol yozib qo'yadi"
+      - "Faqat `ext4` bo'lmasa: `ext4` qaytishdan oldin sync qiladi"
+      - "Ha: `fsync` siz ma'lumot page cache'da dirty qolgan bo'lishi mumkin"
     answer: 3
     explain: "`write` ma'lumotni page cache'ga nusxalab dirty deb belgilaydi va qaytadi. Diskka yozishni flusher thread keyinroq qiladi (`dirty_expire_centisecs` default 3000, ya'ni 30 soniya). Kritik ma'lumot uchun `fsync` yoki `fdatasync` yoki `O_SYNC` kerak. Journal ham `fsync` yoki commit intervalidan keyin diskda bo'ladi, har `write` da emas."
   - q: "`vm.dirty_background_ratio=10`, `vm.dirty_ratio=20`. Dirty sahifalar mavjud xotiraning 12% ga yetdi. Nima bo'ladi?"
     options:
-      - "Flusher thread'lar fonda diskka yoza boshlaydi, `write()` chaqiruvlar hali bloklanmaydi"
-      - "Hamma `write()` chaqiruvlar darhol bloklanadi"
-      - "Kernel OOM killer'ni ishga tushiradi"
-      - "Hech narsa bo'lmaydi: faqat 20% da yoziladi"
+      - "Flusher thread'lar fonda yozadi, `write()` hali bloklanmaydi"
+      - "Hamma `write()` chaqiruvlari writeback tugaguncha bloklanadi"
+      - "Kernel eng ko'p dirty sahifali jarayonga OOM killer yuboradi"
+      - "Hech narsa: diskka yozish faqat 20% chegaradan keyin boshlanadi"
     answer: 0
     explain: "10% - fon yozuvining boshlanish chegarasi: flusher thread'lar dirty sahifalarni yozadi, yozuvchi jarayon esa to'xtamaydi. Faqat 20% (`dirty_ratio`) ga yetganda yozuvchi jarayonning o'zi writeback bilan band bo'ladi va `write()` sekinlashadi. OOM dirty sahifa chegarasi bilan bog'liq emas."
   - q: "Laboratoriyada 100 sahifalik kesh va 150 sahifali faylni ketma-ket 3 marta o'qiganimizda har o'tishda 150 ta o'qish diskdan bo'ldi (keshdan 0). Faylning 80 sahifasini o'qiganimizda esa 2- va 3-o'tish butunlay keshdan o'tdi. Sabab?"
     options:
-      - "Kesh faqat birinchi o'qishni saqlaydi"
-      - "Fayl o'lchami sahifa soniga bo'linmaydi"
-      - "Ish to'plami keshdan katta bo'lganda LRU ketma-ket o'qishda har sahifani kerak bo'lishidan oldin chiqarib yuboradi, 80 sahifa esa keshga sig'adi"
-      - "Disk tezligi RAM tezligidan katta bo'lgani uchun"
+      - "LRU faqat birinchi o'qishni saqlaydi, 80 sahifa o'sha paytda sig'gan"
+      - "150 sahifali fayl keshga bo'linmaydi, 80 sahifali fayl esa karrali"
+      - "Fayl keshdan katta: LRU sahifani kerak bo'lishidan oldin chiqaradi"
+      - "150 sahifada disk readahead keshni o'chiradi, 80 sahifada yoqmaydi"
     answer: 2
     explain: "Ketma-ket siklik o'qishda eng uzoq vaqt ishlatilmagan sahifa aynan keyingi o'tishda kerak bo'ladigan sahifa: LRU eng yomon holatga tushadi (hit rate 0). Ish to'plami keshga sig'sa, hamma narsa keshda qoladi. Bu real serverda katta fayllarni skan qiluvchi `cp` yoki zaxira jarayonlarining muammosi: ular foydali keshni siqib chiqaradi."
   - q: "Serverda `Dirty: 2 GB`. Muhandis `echo 3 > /proc/sys/vm/drop_caches` ni ishga tushirdi. Hujjatga ko'ra nima bo'ladi?"
     options:
-      - "Dirty sahifalar ham yo'qoladi va xotira bo'shaydi"
-      - "Toza sahifalar va qaytariladigan slab tashlanadi, dirty sahifalar qoladi (avval `sync` kerak)"
-      - "Dirty sahifalar zudlik bilan diskka yoziladi va keyin tashlanadi"
-      - "Kernel xato qaytaradi, chunki dirty sahifalar bor"
+      - "Dirty sahifalar ham yo'qoladi, chunki bu fayl butun page cache'ni tozalaydi"
+      - "Toza sahifalar va qaytariladigan slab tashlanadi, dirty sahifalar qoladi"
+      - "Dirty sahifalar shu zahoti diskka yozilib, keyin toza kesh bilan birga tashlanadi"
+      - "Kernel xato qaytaradi: dirty sahifa borida amal rad etiladi"
     answer: 1
     explain: "`drop_caches` toza keshni va reclaimable slab'ni (dentry, inode) tashlaydi, dirty obyektlarga tegmaydi. Ko'proq tashlash uchun avval `sync` ishga tushiriladi. Dirty sahifalarni tashlash ma'lumot yo'qotish bo'lardi, kernel buni qilmaydi. Bundan tashqari bu fayl keshning o'sishini boshqarish vositasi emas va hujjat ishlab chiqarishda ishlatishni tavsiya qilmaydi."
   - q: "`free` da `buff/cache` 6.2 GB, `/proc/meminfo` da esa `Buffers` + `Cached` yig'indisi 5.0 GB. Farq qayerdan?"
     options:
-      - "`free` swap keshini ham qo'shadi"
-      - "`free` shared memory'ni ikki marta sanaydi"
-      - "meminfo yig'indisi eskirgan, har soniyada yangilanmaydi"
-      - "`free` ning `cache` ustuni `Cached` ga qaytariladigan slab (`SReclaimable`) ni ham qo'shadi"
+      - "`free` swap'dan qaytib kelgan sahifalar keshini (`SwapCached`) ham qo'shib ko'rsatadi"
+      - "`free` shared memory'ni ikki marta sanaydi: `Cached` ichida va alohida yana bir marta"
+      - "meminfo yig'indisi eskirgan: kernel bu maydonlarni `free` kabi tez-tez yangilamaydi"
+      - "`free` ning `cache` iga qaytariladigan slab (`SReclaimable`) ham qo'shib hisoblanadi"
     answer: 3
     explain: "man sahifaga ko'ra `free` da `cache` = `Cached` + `SReclaimable`, `buff/cache` esa unga `Buffers` qo'shilgan. Farq dentry va inode cache hajmi. `SwapCached` alohida maydon, shared memory (`Shmem`) esa `Cached` ning ichida bo'lib, qo'shimcha sanalmaydi. meminfo har o'qishda yangi qiymat beradi."
 task:

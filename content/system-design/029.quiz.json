@@ -15,10 +15,10 @@
     {
       "q": "n = 3, w = 1, r = 1 konfiguratsiyasining asosiy xavfi?",
       "options": [
-        "Yozish mavjudligi past",
-        "Read repair ishlamaydi",
-        "w + r = 2, n dan kichik, shuning uchun o'qish yangi yozuvni ko'rmagan replikadan eski qiymat olishi mumkin",
-        "Hinted handoff o'chadi"
+        "Yozish mavjudligi past: yozuv uchun uchala replika ham javob berishi kerak",
+        "w = 1 bo'lgani uchun yozuv faqat bitta replikaga yuboriladi, qolganlari olmaydi",
+        "w + r = 2 < n: o'qish yangi yozuvni olmagan replikadan eski qiymat olishi mumkin",
+        "r = 1 bo'lgani uchun o'qish leader'ga bog'lanib qoladi, u o'lsa o'qish to'xtaydi"
       ],
       "answer": 2,
       "why": "Yozish va o'qish to'plamlari kesishmasligi mumkin. Mavjudlik maksimal, lekin eskirgan o'qish ehtimoli yuqori."
@@ -26,10 +26,10 @@
     {
       "q": "Cassandra da QUORUM yozish va QUORUM o'qish ishlatilmoqda. Qaysi holatda ham eskirgan qiymat qaytishi mumkin?",
       "options": [
-        "Hech qachon, bu linearizable",
-        "Yozuv faqat 1 replikada muvaffaqiyatli bo'lib, mijozga xato qaytgan, lekin u replikada qolgan va keyingi o'qishlar uni goh ko'radi, goh ko'rmaydi",
-        "Faqat barcha tugunlar o'lganda",
-        "Faqat ONE ishlatilganda"
+        "Hech qachon: QUORUM yozish va o'qish kesishadi, demak linearizability to'liq ta'minlanadi",
+        "Yozuv 1 replikada qolib xato qaytgan bo'lsa: keyingi o'qishlar uni goh ko'radi, goh yo'q",
+        "Faqat klasterdagi barcha tugunlar bir vaqtda o'chib, diskdan qayta tiklangandan keyin",
+        "Faqat o'qish yoki yozishdan biri ONE darajasiga tushirilganda, boshqa hollarda bo'lmaydi"
       ],
       "answer": 1,
       "why": "Muvaffaqiyatsiz yozuv orqaga qaytarilmaydi. Quorum kesishishni ta'minlaydi, lekin linearizability ni emas."
@@ -37,10 +37,10 @@
     {
       "q": "Multi-leader ko'p regionli tizimda ikki dispetcher bir vaqtda bitta mashina nomini o'zgartirdi, LWW ishlatiladi. Natija?",
       "options": [
-        "Vaqt belgisi kattaroq bo'lgan o'zgarish qoladi, ikkinchisi jimgina yo'qoladi, ikkala dispetcher ham OK olgan",
-        "Ikkala o'zgarish birlashtiriladi",
-        "Ikkinchi yozuv rad etiladi",
-        "Baza xato beradi va replikatsiya to'xtaydi"
+        "Vaqt belgisi kattaroq o'zgarish qoladi, ikkinchisi jimgina yo'qoladi, garchi ikkalasi OK olgan",
+        "Baza ikkala o'zgarishni maydon darajasida birlashtirib, ikkala qiymatni ham saqlab qoladi",
+        "Ikkinchi yetib kelgan yozuv rad etiladi va o'sha dispetcher darhol konflikt xatosini oladi",
+        "Baza konfliktni aniqlab, operator qo'lda hal qilguncha regionlar orasidagi replikatsiyani to'xtatadi"
       ],
       "answer": 0,
       "why": "LWW parallel yozuvlardan birini ogohlantirishsiz tashlaydi. Soat noto'g'ri bo'lsa, haqiqatda keyinroq bo'lgan yozuv ham yo'qolishi mumkin."
@@ -48,10 +48,10 @@
     {
       "q": "Version vector lar: A = [R1:3, R2:1], B = [R1:2, R2:2]. Ular orasidagi munosabat?",
       "options": [
-        "A B dan oldin",
-        "B A dan oldin",
-        "Ular bir xil",
-        "Parallel (concurrent), konflikt"
+        "A voqealari B dan oldin sodir bo'lgan",
+        "B voqealari A dan oldin sodir bo'lgan",
+        "Ular teng: hisoblagich yig'indisi 4",
+        "Parallel (concurrent): konflikt"
       ],
       "answer": 3,
       "why": "R1 bo'yicha A katta, R2 bo'yicha B katta. Hech biri ikkinchisini to'liq qamramaydi, demak parallel."
@@ -59,10 +59,10 @@
     {
       "q": "Cassandra replikasi 5 soat o'lik bo'ldi va qaytdi, max_hint_window standart. Nima bo'ladi?",
       "options": [
-        "Barcha o'tkazib yuborilgan yozuvlar hint lardan avtomatik keladi",
-        "Replika klasterdan chiqariladi",
-        "Faqat birinchi 3 soatlik hint lar saqlangan, qolgan farq read repair yoki anti-entropy repair gacha qoladi",
-        "Replika o'zi boshqa replikalardan to'liq nusxa oladi"
+        "O'tkazib yuborilgan barcha yozuvlar hint'lardan avtomatik keladi",
+        "Replika klasterdan chiqarilib, noldan yangi tugun sifatida qo'shiladi",
+        "Faqat 3 soatlik hint'lar saqlangan: qolgan farq repair'gacha saqlanib qoladi",
+        "Replika ishga tushishda boshqa replikalardan to'liq nusxa ko'chiradi"
       ],
       "answer": 2,
       "why": "Hint lar best effort va standart holatda 3 soatlik nosozlik uchun to'planadi. Kafolatli tiklanish - repair."
@@ -70,10 +70,10 @@
     {
       "q": "Sloppy quorum yozish mavjudligini oshiradi. Evaziga nimani yo'qotadi?",
       "options": [
-        "Durability ni butunlay",
-        "w + r > n bo'lsa ham o'qish yangi qiymatni ko'rish kafolatini, chunki w tasdiq uy replikalaridan bo'lmasligi mumkin",
-        "Read repair imkoniyatini",
-        "Merkle tree ni"
+        "Durability'ni butunlay: hint'lar diskka yozilmay, faqat koordinator xotirasida qoladi",
+        "w + r > n bo'lsa ham o'qish yangi qiymatni ko'rish kafolatini: tasdiq begona tugunlardan",
+        "Read repair imkoniyatini: vaqtinchalik tugunlardagi nusxalar uy replikalariga qaytmaydi",
+        "Yozish latency'sini: koordinator barcha uy replikalari tiklanguncha tasdiqni ushlab turadi"
       ],
       "answer": 1,
       "why": "Yozuv vaqtincha boshqa tugunlarda saqlanadi. Uy replikalaridan r ta o'qish ular bilan kesishmasligi mumkin."
@@ -81,10 +81,10 @@
     {
       "q": "SaaS ikki regionda ishlaydi va yozish latency si past bo'lishi kerak. Konfliktlarni deyarli yo'q qiladigan eng sodda yondashuv?",
       "options": [
-        "Har bir tenant ga uy region berish va uning barcha yozuvlarini shu region leader iga yo'naltirish",
-        "Barcha jadvallar uchun LWW",
-        "Regionlararo sinxron replication",
-        "Leaderless quorum ONE bilan"
+        "Har tenant'ga uy region berib, uning yozuvlarini shu leader'ga yo'naltirish",
+        "Barcha jadvallarda LWW ishlatib, soatlarni NTP bilan aniq sinxron ushlab turish",
+        "Ikki region orasida sinxron replikatsiya qilib, har yozuvda ikkalasini kutish",
+        "Leaderless rejimga o'tib, har regionda ONE darajasida yozish va o'qish qo'llash"
       ],
       "answer": 0,
       "why": "Bitta yozuv doim bitta leader orqali o'tadi, shuning uchun parallel konflikt bo'lmaydi. Murakkablik faqat uy region o'zgarganda."
@@ -92,10 +92,10 @@
     {
       "q": "Dynamo xarid savatida konfliktli versiyalar union bilan birlashtiriladi. Qanday nojo'ya ta'sir bo'lishi mumkin?",
       "options": [
-        "Savatga qo'shilgan mahsulot yo'qoladi",
-        "Savat ikki baravar ko'payadi",
-        "Hech qanday",
-        "O'chirilgan mahsulot qayta paydo bo'lishi mumkin"
+        "Parallel qo'shilgan ikki mahsulotdan biri jimgina yo'qoladi",
+        "Bir xil mahsulot takrorlanib, savat ikki baravar kattalashadi",
+        "Hech qanday: union o'chirishlarni ham to'g'ri qo'llab boradi",
+        "O'chirilgan mahsulot savatda qayta paydo bo'lishi mumkin"
       ],
       "answer": 3,
       "why": "Union qo'shishlarni saqlaydi, lekin bir versiyada o'chirilgan element boshqa versiyada bo'lsa qaytadi. Tombstone bilan yumshatiladi."
@@ -103,10 +103,10 @@
     {
       "q": "Anti-entropy da Merkle tree nima uchun ishlatiladi?",
       "options": [
-        "Yozuvlarni shifrlash uchun",
-        "Leader tanlash uchun",
-        "Replikalar butun ma'lumotni uzatmasdan, hash larni solishtirib faqat farq qilgan diapazonlarni topishi uchun",
-        "Kalitlarni partition larga taqsimlash uchun"
+        "Replikalar orasida uzatiladigan yozuvlarni shifrlash va imzolash uchun",
+        "Hash mos kelmaganda yangi leader'ni saylash uchun replikalarni solishtirish",
+        "Hash'larni solishtirib, butun ma'lumotni uzatmay farqli diapazonlarni topish",
+        "Kalitlarni tugunlar orasida partition'larga tekis taqsimlab joylash uchun"
       ],
       "answer": 2,
       "why": "Ildiz hash teng bo'lsa diapazon bir xil. Farq bo'lsa, faqat farq qilgan shoxlarga tushiladi, bu tarmoq trafigini keskin kamaytiradi."

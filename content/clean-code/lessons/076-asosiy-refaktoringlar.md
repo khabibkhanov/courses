@@ -12,52 +12,52 @@ sources:
 quiz:
   - q: "Modul darajasidagi `let currentTariff` ko'p joyda to'g'ridan-to'g'ri o'zgartiriladi. Encapsulate Variable qilib, `getTariff()` getter obyektni o'zini qaytaradigan qilindi. Nima hali himoyalanmagan?"
     options:
-      - "Hech narsa: getter barcha kirishlarni to'liq himoya qiladi"
-      - "Faqat o'zgaruvchi nomi"
-      - "Obyektning ichki tarkibi: chaqiruvchi `getTariff().rate = 0` deb uni baribir o'zgartira oladi. To'liq himoya uchun nusxa qaytarish yoki obyektni o'zgarmas qilish kerak"
-      - "Modulning import yo'llari"
+      - "Hech narsa: getter barcha o'qish va yozishlarni to'liq nazorat qiladi"
+      - "O'zgaruvchi nomi: chaqiruvchilar uni hali ham import qilib, qayta yoza oladi"
+      - "Obyektning ichki tarkibi: `getTariff().rate = 0` hali ham uni o'zgartira oladi"
+      - "Modul yo'li: chaqiruvchilar faylni ko'chirishga hali ham bog'liq qoladi"
     answer: 2
     explain: "Fowler eslatadi: getter faqat murojaatning o'zini himoya qiladi. O'zgaruvchi obyektga ishora qilsa, obyekt ichidagi maydonlar hali ham ochiq. Nusxa qaytarish yoki obyektni o'zgarmas (`Object.freeze`, readonly tiplar) qilish kerak."
   - q: "Change Function Declaration'ning \"migration mechanics\" usuli qachon kerak?"
     options:
-      - "Funksiya juda ko'p joydan chaqirilsa yoki published API bo'lsa: yangi funksiya yaratib, eskisini unga delegatsiya qilasiz va chaqiruvchilarni bosqichma-bosqich o'tkazasiz"
-      - "Funksiya faqat bitta joydan chaqirilsa"
-      - "Funksiyada parametr bo'lmasa"
-      - "IDE rename funksiyasi bo'lmasa"
+      - "Chaqiruvchilar ko'p yoki API published bo'lib, bosqichma-bosqich o'tish kerak bo'lsa"
+      - "Funksiya bitta joydan chaqirilib, chaqiruvchi ham shu faylda tursa"
+      - "Funksiyada parametr bo'lmasa va faqat uning nomini o'zgartirish kerak bo'lsa"
+      - "IDE'da rename buyrug'i bo'lmasa, hatto chaqiruvchilar ikki-uchta bo'lsa ham"
     answer: 0
     explain: "Oddiy mexanika (bitta qadamda o'zgartirish) chaqiruvchilar kam va hammasi qo'lingizda bo'lganda ishlaydi. Aks holda yangi deklaratsiya yaratiladi, eski funksiya unga delegatsiya qiladi va chaqiruvchilar bosqichma-bosqich ko'chiriladi. Bu parallel change'ning funksiya darajasidagi ko'rinishi."
   - q: "Combine Functions into Transform va Combine Functions into Class o'rtasidagi muhim farq nima?"
     options:
-      - "Transform faqat React'da ishlaydi"
-      - "Transform hosila qiymatlarni yangi yozuvga yozadi; agar asl ma'lumot kodda o'zgartirilsa, hosila qiymatlar eskirib qoladi, shuning uchun bu holatda Class afzal"
-      - "Class har doim tezroq"
-      - "Ular orasida farq yo'q"
+      - "Transform React'dagi hosila state uchun, Class esa serverdagi model uchun"
+      - "Transform'dagi hosila qiymatlar manba o'zgarsa eskiradi, Class'da yo'q"
+      - "Class hosilani bir marta saqlaydi, Transform esa har murojaatda hisoblaydi"
+      - "Natijada farq yo'q: ikkalasi ham hosilani doim joriy manbadan hisoblaydi"
     answer: 1
     explain: "Fowler aynan shu farqni ta'kidlaydi: transform nusxa yaratadi va hosila qiymatlarni hisoblab qo'yadi. Agar manba ma'lumot keyin o'zgarsa, nomuvofiqlik paydo bo'ladi. Klass esa hisobni har safar joriy holatdan qiladi."
   - q: "Quyidagi kodga qaysi refaktoring eng mos? `if (order.quantity * order.itemPrice - Math.max(0, order.quantity - 500) * order.itemPrice * 0.05 > 1_000_000) {...}`"
     options:
-      - "Inline Variable"
-      - "Split Phase"
-      - "Encapsulate Variable"
-      - "Extract Variable: `basePrice`, `quantityDiscount` kabi nomlangan qismlarga bo'lish"
+      - "Inline Variable: oraliq nomlarni ifodaga qaytarib singdirish"
+      - "Split Phase: hisobni ketma-ket ikki bosqichli modulga ajratish"
+      - "Encapsulate Variable: `order`ga getter va setter orqali kirish"
+      - "Extract Variable: qismlarga `basePrice` kabi nom berish"
     answer: 3
     explain: "Murakkab ifoda tushunarsiz bo'lsa, Extract Variable uning qismlariga nom beradi. Agar bu nomlar funksiyadan tashqarida ham ma'noli bo'lsa, keyingi qadam Extract Function yoki Replace Temp with Query bo'lishi mumkin."
   - q: "Nega Fowler Extract Function'dan keyin ham ko'pincha Inline Function'ni ishlatishini aytadi?"
     options:
-      - "Chunki Extract Function xato"
-      - "Chunki inline qilish performance'ni oshiradi"
-      - "Chunki refaktoring o'zgarish haqida: noto'g'ri bo'lingan kodni avval birlashtirib, keyin to'g'ri chegaralar bo'yicha qayta bo'lish kerak bo'ladi"
-      - "Chunki TypeScript kichik funksiyalarni yoqtirmaydi"
+      - "Chunki Extract Function natijasi odatda xato, Inline esa uni tuzatadi"
+      - "Chunki funksiya chaqiruvlarini inline qilish performance'ni ancha oshiradi"
+      - "Chunki noto'g'ri bo'lingan kodni avval birlashtirib, keyin to'g'ri chegarada bo'lish kerak"
+      - "Chunki TypeScript kompilyatori kichik funksiyalarni yomon optimallashtiradi"
     answer: 2
     explain: "6-bobning kirishida Fowler eng ko'p ishlatadigan refaktoringlari Extract Function va Extract Variable ekanini, ularning teskarilari (Inline) ham tez-tez kerak bo'lishini aytadi. Nomlar va chegaralar tushuncha o'sishi bilan o'zgaradi."
   - q: "Split Phase qaysi holatga eng mos?"
     options:
-      - "CSV import: satrlarni o'qish va validatsiya qilish bir xil siklda biznes qoidalari bilan aralashgan"
-      - "Funksiya ikkita parametr oladi"
-      - "Klassda getter yo'q"
-      - "O'zgaruvchi ikki marta qayta yoziladi"
+      - "CSV import: satrlarni o'qish biznes qoidalari bilan bitta siklda aralashgan"
+      - "Funksiya ikkita parametr oladi va ularning tartibini adashtirish oson"
+      - "Klassda getter yo'q va maydonlar tashqaridan to'g'ridan-to'g'ri o'qiladi"
+      - "O'zgaruvchi ikki marta qayta yoziladi va har safar boshqa ma'no oladi"
     answer: 0
-    explain: "Split Phase kod ikki xil ishni ketma-ket qilganda qo'llanadi: avval kirishni parse qilish, keyin uni qayta ishlash. Ular orasida aniq oraliq ma'lumot strukturasi paydo bo'ladi. Oxirgi variant Split Variable uchun."
+    explain: "Split Phase kod ikki xil ishni ketma-ket qilganda qo'llanadi: avval kirishni parse qilish, keyin uni qayta ishlash. Ular orasida aniq oraliq ma'lumot strukturasi paydo bo'ladi. Qayta-qayta yoziladigan o'zgaruvchi holati esa Split Variable uchun."
 task:
   title: "Split Phase va Combine Functions into Class"
   prompt: |

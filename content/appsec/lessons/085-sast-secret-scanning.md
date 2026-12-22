@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Dasturchi SMS kalitini commit qildi, keyingi commit'da uni kodda `process.env` ga almashtirdi. Joriy holatda (HEAD) kalit yo'q. Kalit xavfsizmi?"
     options:
-      - "Ha, chunki HEAD'da yo'q"
-      - "Ha, agar repozitoriy private bo'lsa"
-      - "Yo'q: kalit git tarixida qoldi, uni ko'rishi mumkin bo'lgan har kim ishlata oladi; kalitni almashtirish (rotatsiya) kerak"
-      - "Faqat kalit qimmat bo'lsa"
+      - "Ha: HEAD'da kalit yo'q, eski commit'lar ishga tushmaydi"
+      - "Ha: private repo tarixidagi kalitni hech kim ko'ra olmaydi"
+      - "Yo'q: kalit git tarixida qolgan, uni rotatsiya qilish zarur"
+      - "Ha, agar ustidan yangi commit'lar ko'p yig'ilgan bo'lsa"
     answer: 2
     explain: "Git tarixi o'zgarmas yozuv; klon qilgan, fork qilgan yoki eski backup'ni olgan kishi eski commit'ni ochadi. Private repozitoriy ham kirish huquqi bor hamma uchun ochiq, shuning uchun kalit o'zgartirilmaguncha xavf qoladi."
   - q: "Secret scanner `fleet_sk_live_` prefiksini tekshiradi va EXAMPLE so'zi bor qiymatlarni o'tkazib yuboradi. Qaysi sirni u o'tkazib yuboradi?"
     options:
-      - "Prefiksi bor haqiqiy kalitni"
-      - "Commit tarixidagi kalitni"
-      - "Hech qaysini"
-      - "Prefiksi yo'q, boshqa servisning tasodifiy tokenini"
+      - "`fleet_sk_live_` prefiksli, ishlab turgan haqiqiy kalitni"
+      - "EXAMPLE so'zisiz yozilgan `fleet_sk_live_` test kalitini"
+      - "Hech qaysini: qolgan barcha sirlarni ham ushlay oladi"
+      - "Prefiksi umuman yo'q, boshqa bir servisning tasodifiy tokenini"
     answer: 3
     explain: "Prefiksga asoslangan qoida faqat ma'lum shaklni ushlaydi. Boshqa formatdagi token uchun entropiya kabi umumiy qoida kerak, u ko'proq false positive beradi. Tarix skanerlash esa alohida masala."
   - q: "SAST qoidasi `.query(` ichida shablon literal `${...}` qidiradi. Quyidagilardan qaysi biri zaif (foydalanuvchi kiritmasi `col` ga tushadi), lekin qoidadan o'tib ketadi?"
     options:
       - "db.query(`... WHERE id = ${id}`)"
       - "db.query(\"... WHERE id = $1\", [id])"
-      - "Uchalasi ham ushlanadi"
-      - "const q = \"SELECT \" + col + \" FROM t\"; db.query(q)"
+      - "Hech biri: uchala shakl ham ushlanadi"
+      - "const q = \"SELECT \" + col; db.query(q)"
     answer: 3
     explain: "Oddiy naqsh qidirish ma'lumot oqimini kuzatmaydi: so'rov avval o'zgaruvchiga yig'ilsa, qoida uni ko'rmaydi. Bu SAST'ning false negative chegarasi. Shablonli variant qoidaga tushadi, parametrlangan so'rov esa to'g'ri kod."
   - q: "SAST ko'p false positive beradi va jamoa natijalarni e'tiborsiz qoldira boshladi. Eng to'g'ri chora qaysi?"
     options:
-      - "Faqat yuqori ishonchli qoidalarni PR'ni bloklaydigan qilish, qolganini ma'lumot sifatida ko'rsatish va qoidalarni kuzatuv natijasiga qarab sozlash"
-      - "Skanerni o'chirish"
-      - "Barcha topilmalarni avtomatik yopish"
-      - "Skanerni faqat chorak oxirida ishga tushirish"
+      - "Aniq qoidalarnigina bloklovchi qilib, qolganini sozlab borish"
+      - "Skanerni o'chirib, o'rniga faqat qo'lda code review qilish"
+      - "Barcha topilmalarni avtomatik yopib, PR'larni o'tkazish"
+      - "Skanerni PR'dan olib, faqat chorak oxirida ishga tushirish"
     answer: 0
-    explain: "Shovqin ishonchni yo'q qiladi. Bloklaydigan tekshiruv ishonchli bo'lishi kerak; past ishonchli topilmalar ma'lumot sifatida qolsa, ular ham foydalidir, lekin jarayonni to'xtatmaydi."
+    explain: "Shovqin ishonchni yo'q qiladi. Faqat yuqori ishonchli qoidalar PR'ni bloklasin; past ishonchli topilmalar ma'lumot sifatida ko'rsatilsa, ular ham foydalidir, lekin jarayonni to'xtatmaydi. Qoidalar kuzatuv natijasiga qarab sozlanadi."
   - q: "Scanner `// scan:allow` izohi bor qatorlarni o'tkazib yuboradi. Bu mexanizmning asosiy xavfi qaysi?"
     options:
-      - "Izoh kodni sekinlashtiradi"
-      - "Hech qanday xavf yo'q"
-      - "Har qanday dasturchi haqiqiy sirni shu izoh bilan yashirib, review'siz o'tkaza oladi"
-      - "Izoh git tarixini buzadi"
+      - "Izohli qatorlar tahlili skanerni va butun CI jarayonini ancha sekinlashtirib yuboradi"
+      - "Xavf yo'q: bunday izoh faqat false positive bergan qatorlargagina qo'yilishi mumkin"
+      - "Istalgan dasturchi haqiqiy sirni shu izoh bilan review'siz yashiradi"
+      - "Izoh git tarixini o'zgartirib, eski commit'larni skanerdan yashiradi"
     answer: 2
     explain: "Istisno mexanizmi ham hujum sirti: izoh PR'da ko'rinishi va sababi so'ralishi kerak (masalan, test-vektor yoki ro'yxatdagi istisno). Aks holda u qoidani chetlab o'tish yo'liga aylanadi."
   - q: "Secret scanning va SAST o'rtasidagi asosiy farq qaysi?"
     options:
-      - "Ikkalasi bir xil"
-      - "Secret scanning kod ichidagi sirlarni (kalit, token) qidiradi, SAST esa kod strukturasi va ma'lumot oqimidagi xavfli naqshlarni (masalan, injection) qidiradi; ikkalasi ham ishga tushirilmagan kodni tekshiradi"
-      - "SAST ishga tushirilgan ilovani tekshiradi, secret scanning esa faqat kodni"
-      - "SAST faqat Java uchun"
+      - "Farqi yo'q: ikkalasi bitta tahlilning ikki xil nomi, natijalari ham aynan bir xil bo'ladi"
+      - "Secret scanning sirlarni, SAST esa kod va ma'lumot oqimidagi xavfni qidiradi"
+      - "SAST ishlayotgan ilovani, secret scanning esa faqat manba kodni tekshiradi"
+      - "Secret scanning injection'ni, SAST esa kalit va token'larni qidiradi"
     answer: 1
-    explain: "Ikkalasi statik: kodni ishga tushirmay o'qiydi. Ishga tushirilgan ilovani tekshirish DAST'ga (86-dars) tegishli."
+    explain: "Ikkalasi statik: kodni ishga tushirmay o'qiydi. Secret scanning kalit va token kabi sirlarni, SAST esa xavfli naqshlar va ma'lumot oqimini (masalan, injection) qidiradi. Ishga tushirilgan ilovani tekshirish DAST'ga (86-dars) tegishli."
 task:
   title: "Secret scanner: prefiks, entropiya va istisno"
   prompt: |

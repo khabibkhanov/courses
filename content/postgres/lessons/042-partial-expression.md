@@ -14,60 +14,60 @@ sources:
 quiz:
   - q: "Partial indeks WHERE status = 'pending' predikati bilan yaratilgan. Planner uni qachon ishlatishi mumkin?"
     options:
-      - "Har doim, agar so'rov status ustunini ishlatsa"
-      - "Faqat so'rovda ORDER BY status bo'lsa"
-      - "Faqat so'rov sharti planning vaqtida predikatni mantiqan taqozo qilsagina, masalan WHERE status = 'pending' AND ..."
-      - "Run vaqtida qiymat mos kelsa, parametrli so'rovda ham"
+      - "So'rovning WHERE sharti status ustunini istalgan qiymat bilan ishlatgan holda"
+      - "So'rovda ORDER BY status bo'lib, natija shu ustun bo'yicha tartiblanishi kerak holda"
+      - "So'rov sharti predikatni planning vaqtida mantiqan taqozo qilsa, ya'ni isbotlasa"
+      - "Run vaqtida parametr qiymati 'pending' chiqsa, generic rejada ham ishlataveradi"
     answer: 2
     explain: "Hujjat: partial indeks faqat tizim so'rovning WHERE sharti indeks predikatini mantiqan taqozo qilishini taniy olsagina ishlatiladi. Mos kelish planning vaqtida, run vaqtida emas. Murakkab teoremalar isbotlanmaydi, faqat sodda holatlar (x < 1 dan x < 2) va aynan mos kelgan shartlar tanilishi mumkin."
   - q: "prepared statement select * from orders where status = $1 force_generic_plan bilan Seq Scan qildi, custom plan esa partial indeksni ishlatdi. Sabab?"
     options:
-      - "Generic plan parametr qiymatini bilmaydi: status = $1 sharti status = 'pending' predikatini isbotlamaydi, shuning uchun partial indeks nomzod emas"
-      - "Generic plan hech qachon indeks ishlatmaydi"
-      - "Partial indeks faqat custom planlar uchun yaratiladi"
-      - "force_generic_plan indekslarni o'chiradi"
+      - "Generic plan parametr qiymatini bilmaydi, predikat isbotlanmaydi va indeks tushib qoladi"
+      - "Generic plan umuman indeks ishlatmaydi, parametrli so'rovlarni Seq Scan bilan bajaradi"
+      - "Partial indekslar custom planlar uchun mo'ljallangan alohida indeks turi hisoblanadi"
+      - "force_generic_plan sozlamasi enable_indexscan'ni o'chirib, indekslarni yopib qo'yadi"
     answer: 0
     explain: "Laboratoriyada generic plan Seq Scan (Filter: status = $1), custom plan esa orders_status_part_idx bilan Index Scan chiqdi. Hujjat: mos kelish planning vaqtida bo'ladi, shuning uchun x < ? sharti hech qachon x < 2 ni taqozo qilmaydi. ORM va driver parametrli so'rovlar yuborsa, plan_cache_mode va predikat bilan ehtiyot bo'ling."
   - q: "CREATE INDEX ON events ((created_at::date)) (created_at timestamptz) xato berdi: functions in index expression must be marked IMMUTABLE. Nega va nima qilish kerak?"
     options:
-      - "Indeks ifodasi faqat int turida bo'ladi"
-      - "timestamptz::date sessiyaning TimeZone sozlamasiga bog'liq, shuning uchun immutable emas; vaqt zonasini ifodaga qo'shing: ((created_at at time zone 'UTC')::date)"
-      - "PostgreSQL ifodali indekslarni qo'llab-quvvatlamaydi"
-      - "created_at ustuni avval text'ga aylantirilishi kerak"
+      - "Indeks ifodasi int turini qaytarishi shart: ((extract(epoch from created_at))::int)"
+      - "timestamptz::date TimeZone ga bog'liq: zonani bering, ((created_at at time zone 'UTC')::date)"
+      - "Ifodali indeks sana uchun yo'q: alohida date ustunini trigger bilan to'ldirish kerak"
+      - "Cast immutable bo'lishi uchun avval text'ga o'tkazing: ((created_at::text)::date)"
     answer: 1
     explain: "Indeks ifodasidagi hamma funksiya va operator immutable bo'lishi shart: natija faqat argumentlarga bog'liq bo'lib, tashqi omillarga (sessiya zonasi, joriy vaqt) bog'liq bo'lmasin. timestamptz'ni date'ga aylantirish TimeZone ga bog'liq. at time zone 'UTC' bilan zona aniq berilgach, ifoda immutable bo'ladi va indeks yaratiladi (laboratoriyada ok)."
   - q: "50000 qatorli jadvalda lower(email) = 'x' so'rovi indekssiz plan_rows = 100 ko'rsatdi, expression indeks va ANALYZE dan keyin plan_rows = 1. Nima o'zgardi?"
     options:
-      - "Planner so'rovni qayta yozdi"
-      - "ANALYZE jadvalni tartiblab qo'ydi"
-      - "Indeks qatorlarni keshladi"
-      - "ANALYZE ifoda lower(email) uchun statistika yig'di: indeks ifodasining qiymatlari pg_statistic ga yoziladi, shuning uchun selektivlik baholanadi (aks holda funksiya uchun standart taxmin ishlatilgan)"
+      - "Indeks yaratilgach planner so'rovni qayta yozib, shartni tezroq shaklga keltirdi"
+      - "ANALYZE jadval qatorlarini email bo'yicha tartiblab, bahoni aniqroq qildi"
+      - "Indeks yaratilishi qatorlarni keshga olib, planner aniq sonni xotiradan ko'rdi"
+      - "ANALYZE lower(email) ifodasi uchun statistika yig'di va selektivlik baholandi"
     answer: 3
     explain: "Hujjat: ifodali indeks yaratilsa, funksiya haqida foydali statistika yig'iladi va bu rejalarni sezilarli yaxshilaydi. Statistika yozuvi indeks relation'iga (starelid) tegishli; pg_stats da tablename sifatida indeks nomi ko'rinadi. Indeks bo'lmaganda planner funksiyaning selektivligini bilmay standart baholaydi."
   - q: "soft delete jadvalida unique indeks (email) WHERE deleted_at IS NULL bor. INSERT ... ON CONFLICT (email) DO NOTHING 'there is no unique or exclusion constraint matching the ON CONFLICT specification' xatosini berdi. Yechim?"
     options:
-      - "ON CONFLICT ni olib tashlash"
-      - "Unique indeksni oddiy qilish"
-      - "DO NOTHING o'rniga DO UPDATE"
-      - "Predikatni ham ko'rsatish: ON CONFLICT (email) WHERE deleted_at IS NULL DO NOTHING; inference indeks predikatini ham moslashtiradi"
+      - "ON CONFLICT ni olib tashlash: unique indeks takrorni jimgina o'tkazib yuboradi"
+      - "Indeksni predikatsiz qilish shart: ON CONFLICT partial indeks bilan ishlay olmaydi"
+      - "DO NOTHING o'rniga DO UPDATE yozish: u partial indeksni target'siz ham topadi"
+      - "Predikatni ham yozish: ON CONFLICT (email) WHERE deleted_at IS NULL DO NOTHING"
     answer: 3
-    explain: "Unique index inference ustun ro'yxatiga tengdan tashqari predikatga ham qaraydi. Predikatsiz yozilgan ON CONFLICT (email) predikatli indeksni topmaydi (hujjat faqat predikatsiz unique indeksni bu holda tanlashini aytadi). Laboratoriyada ikkinchi variant ok, birinchisi xato."
+    explain: "Unique index inference ustun ro'yxatidan tashqari predikatga ham qaraydi. Predikatsiz yozilgan ON CONFLICT (email) predikatli indeksni topmaydi (hujjat faqat predikatsiz unique indeksni bu holda tanlashini aytadi). Laboratoriyada predikat ko'rsatilgan so'rov o'tdi, predikatsizi xato berdi."
   - q: "category 1 dan N gacha har qiymat uchun alohida partial indeks yaratish (WHERE category = 1, = 2, ...) haqida hujjat nima deydi?"
     options:
-      - "Yomon fikr: bitta (category, data) indeksi deyarli har doim yaxshiroq, chunki planner partial indekslarning orasidagi bog'lanishni bilmaydi va har birini sinab ko'radi"
-      - "Eng yaxshi usul: har indeks kichik va tez"
-      - "Bu partitioning'ning to'liq o'rnini bosadi"
-      - "Faqat N 10 dan kam bo'lganda ishlaydi"
+      - "Yomon fikr: bitta (category, data) indeksi deyarli har doim yaxshiroq bo'ladi"
+      - "Tavsiya etiladigan usul: har indeks kichik, planner kerakligini darhol tanlaydi"
+      - "Bu partitioning'ning to'liq o'rnini bosadi va uni sozlashdan ancha soddaroqdir"
+      - "Bu N 10 dan kichik bo'lganda ishlaydi, kattaroq N da PostgreSQL xato beradi"
     answer: 0
     explain: "Hujjat aniq: 'Do Not Use Partial Indexes as a Substitute for Partitioning'. Planner bog'liqlikni tushunmaydi va har indeksni so'rovga mosligi uchun sinaydi, bu rejalashtirish vaqtini oshiradi. Bitta (category, data) indeksi ikki-uch daraja chuqurroq bo'lsa ham, arzonroq. Haqiqiy bo'linish uchun partitioning kerak."
   - q: "bio ustuni 3856 baytlik matn: CREATE INDEX ON people (bio) xato berdi (index row size exceeds maximum 2704), CREATE INDEX ON people (md5(bio)) esa o'tdi. So'rov qanday yozilishi kerak?"
     options:
-      - "WHERE bio = 'matn': planner md5 indeksini o'zi topadi"
-      - "WHERE md5(bio) = md5('matn') AND bio = 'matn': indeks ifodasi aynan ishlatiladi, bio = ... esa md5 to'qnashuvi ehtimolini yo'q qiladi"
-      - "WHERE bio LIKE 'matn%'"
-      - "Faqat WHERE md5(bio) = 'abc...' yetarli, to'qnashuv mumkin emas"
+      - "WHERE bio = 'matn': planner md5(bio) indeksini bu shartga o'zi moslab oladi"
+      - "WHERE md5(bio) = md5('matn') AND bio = 'matn': indeks, so'ng aniq tekshiruv"
+      - "WHERE bio LIKE 'matn%': md5 indeksi matn boshlanishi bo'yicha ham qidira oladi"
+      - "WHERE md5(bio) = md5('matn') yetarli: md5 to'qnashuvi nazariy jihatdan mumkin emas"
     answer: 1
-    explain: "Expression indeks faqat so'rovda aynan shu ifoda bo'lganda ishlatiladi. md5 32 belgilik qisqa kalit beradi va 1/3 sahifa chegarasiga tushmaydi (37-dars). Hash qiymatlari nazariy jihatdan to'qnashishi mumkin, shuning uchun asl ustun bo'yicha tenglikni ham qo'shish to'g'ri. To'rtinchi variant yagona tenglik bilan qoladi va to'qnashuvda xato qator qaytarishi mumkin."
+    explain: "Expression indeks so'rovda aynan shu ifoda bo'lganda ishlatiladi. md5 32 belgilik qisqa kalit beradi va 1/3 sahifa chegarasiga tushmaydi (37-dars). Hash qiymatlari nazariy jihatdan to'qnashishi mumkin, shuning uchun asl ustun bo'yicha tenglikni ham qo'shish to'g'ri. Faqat md5 tengligi bilan qolgan so'rov to'qnashuvda xato qator qaytarishi mumkin."
 task:
   title: "Soft delete uchun partial va expression unique indeks"
   prompt: |

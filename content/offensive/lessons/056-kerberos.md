@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "TGS-REP ichidagi service ticket qaysi kalit bilan shifrlanadi va bu nimani anglatadi?"
     options:
-      - "Mijoz paroli bilan, shuning uchun mijoz ticket'ni o'qiydi"
-      - "krbtgt kaliti bilan, shuning uchun xizmat uni ocha olmaydi"
-      - "Xizmat akkaunti kaliti bilan, shuning uchun zaif parolli xizmat akkaunti oflayn taxmin xavfi ostida"
-      - "DC'ning TLS sertifikati bilan"
+      - "Mijoz paroli kaliti bilan, shuning uchun mijoz ticket'ni ochib, mazmunini o'qiydi"
+      - "krbtgt kaliti bilan, shuning uchun xizmat uni ocha olmaydi va DC'dan tekshirtiradi"
+      - "Xizmat akkaunti kaliti bilan, shuning uchun zaif parol oflayn taxmin xavfini beradi"
+      - "DC'ning TLS sertifikati bilan, shuning uchun sertifikatsiz oflayn taxmin mumkin emas"
     answer: 2
     explain: "Service ticket xizmat o'zi ochishi kerak, shuning uchun u xizmat akkaunti kaliti bilan shifrlanadi. krbtgt kaliti TGT uchun ishlatiladi. Kalit paroldan olingani uchun kuchsiz parol xavfi aynan shu yerda (60-dars)."
   - q: "4768 hodisasida `PreAuthType` 0. Eng to'g'ri talqin qaysi?"
     options:
-      - "Hujum aniq isbotlandi, akkaunt darhol o'chiriladi"
-      - "Akkaunt pre-authentication'siz TGT so'ragan: avval akkauntdagi DONT_REQ_PREAUTH sozlamasi, keyin manba va vaqt tekshiriladi"
-      - "Foydalanuvchi parolni noto'g'ri kiritgan"
-      - "Smart card ishlatilgan"
+      - "Hujum aniq isbotlandi: bu qiymat ticket o'g'irlanganini ko'rsatadi, akkaunt o'chiriladi"
+      - "Pre-authentication'siz TGT so'ralgan: DONT_REQ_PREAUTH va manba tekshiriladi"
+      - "Foydalanuvchi parolni noto'g'ri kiritgan: akkauntdagi ketma-ket xato urinishlar sanaladi"
+      - "Logon smart card bilan bajarilgan: sertifikat ishlatilganda parolga oid pre-authentication yo'q"
     answer: 1
     explain: "PreAuthType 0 pre-authentication'siz logon degani. Bayroq yoqilgan eski akkauntning oddiy logon'i ham shunday ko'rinadi, ya'ni alert belgi, isbot emas. Noto'g'ri parol 4771 da (0x18), smart card esa 15-17 turlarida ko'rinadi."
   - q: "Kerberos hodisalarida vaqt farqi va ticket muddati bo'yicha qaysi standart qiymatlar to'g'ri (Default Domain Policy)?"
     options:
-      - "Clock skew 5 daqiqa, user ticket maksimal muddati 10 soat"
+      - "Clock skew 5 daqiqa, user ticket muddati 10 soat"
       - "Clock skew 1 soat, user ticket muddati 24 soat"
       - "Clock skew 30 soniya, user ticket muddati 7 kun"
-      - "Clock skew cheklanmagan"
+      - "Clock skew cheklanmagan, user ticket muddati 10 soat"
     answer: 0
     explain: "Microsoft Learn bo'yicha standart clock skew chegarasi 5 daqiqa, user ticket uchun 10 soat. Vaqt farqi katta bo'lsa autentifikatsiya rad etiladi, shuning uchun NTP ham xavfsizlikka aloqador."
   - q: "4769 da `TicketEncryptionType` `0x17`, `ServiceName` esa `FS01$`. Bu xavf darajasi haqida nima deyiladi?"
     options:
-      - "Kritik: kompyuter akkaunti paroli albatta zaif"
-      - "Bu xato kod, hodisa bekor"
-      - "Bu AES256, hammasi joyida"
-      - "RC4 ishlatilgani tekshiriladi (nega AES emas), lekin kompyuter akkauntining tasodifiy uzun paroli oflayn taxmin xavfini kichik qiladi"
+      - "Kritik: RC4 bo'lgani uchun kompyuter akkaunti paroli oflayn taxminda albatta tez topiladi"
+      - "Signal emas: `$` bilan tugaydigan xizmatlar uchun shifr turining umuman ahamiyati yo'q"
+      - "Hammasi joyida: `0x17` bu AES256 belgisi, kompyuter akkauntida aynan shunday bo'lishi kerak"
+      - "RC4 sababi tekshiriladi, lekin uzun tasodifiy parol tufayli oflayn taxmin xavfi kichik"
     answer: 3
     explain: "0x17 RC4-HMAC, AES256 esa 0x12. `$` bilan tugaydigan akkauntlarning paroli tizim tomonidan uzun va tasodifiy yaratiladi, shuning uchun xavf foydalanuvchi turidagi xizmat akkauntinikidan past. Baribir RC4 sababini topib o'chirish kerak."
   - q: "2026 yil aprel yangilanishlaridan keyin `msDS-SupportedEncryptionTypes` sozlanmagan akkaunt uchun KDC standarti qanday?"
     options:
-      - "Faqat DES"
-      - "Faqat AES-SHA1 (0x18); RC4 kerak bo'lsa aniq sozlash bilan beriladi"
-      - "RC4 va DES"
-      - "Standart o'zgarmagan"
+      - "DES (0x3) qoladi: AES va RC4 ni administrator har akkauntda o'zi yoqishi kerak"
+      - "Standart AES-SHA1 (0x18) bo'ldi; RC4 kerak bo'lsa, u akkauntda aniq sozlanadi"
+      - "RC4 va AES birga (0x1c): eski klientlar uchun RC4 standartda ochiq qoladi"
+      - "Standart o'zgarmagan: sozlanmagan akkauntga KDC hamon RC4 ticket beradi"
     answer: 1
     explain: "Microsoft'ning CVE-2026-20833 bo'yicha qo'llanmasiga ko'ra standart `DefaultDomainSupportedEncTypes` AES-SHA1 ga o'tdi; administrator aniq qo'ygan sozlama saqlanadi va ogohlantirish hodisalari yoziladi. Shu sabab audit akkauntdagi aniq RC4 ruxsatini izlaydi."
   - q: "Nega mijoz xizmatga ulanganda parolni qayta yubormaydi?"
     options:
-      - "Parol ticket ichiga ochiq yoziladi"
-      - "DC xizmatga parolni yuboradi"
-      - "Kerberos parolsiz ishlaydi va hech qachon ishlatilmaydi"
-      - "TGT va session key yetarli: keyingi so'rovlar ticket va authenticator bilan isbotlanadi"
+      - "Parol ticket ichiga yozilgan bo'ladi va xizmat uni o'zi o'qib tekshiradi"
+      - "DC foydalanuvchi parolini xizmatga shifrlangan kanal orqali o'zi yuboradi"
+      - "Xizmat birinchi ulanishda parolni keshlab, keyingi safar o'shani solishtiradi"
+      - "Ticket va session key yetarli: keyingi so'rovlar shular bilan isbotlanadi"
     answer: 3
     explain: "Parol (undan olingan kalit) faqat AS almashinuvida ishlatiladi. Keyin TGT va TGT session key, so'ng service ticket va service session key qo'llanadi. Parol ticket ichiga yozilmaydi."
 task:

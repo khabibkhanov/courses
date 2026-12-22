@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "0/1 knapsack'ni bitta dp[w] massivida yechayotganda ichki sikl w bo'yicha o'sish tartibida (weights[i] dan cap gacha) yursak nima bo'ladi?"
     options:
-      - "Hamma narsa to'g'ri ishlaydi, faqat sekinroq"
-      - "dp[w] noldan qolib ketadi"
-      - "Joriy buyum bir necha marta ishlatilishi mumkin (dp[w - weights[i]] allaqachon shu buyum bilan yangilangan), ya'ni unbounded knapsack javobi chiqadi"
-      - "Massiv chegarasidan chiqib ketadi"
+      - "Hamma narsa to'g'ri ishlaydi, faqat keraksiz tekshiruvlar sabab sekinroq"
+      - "dp[w] noldan qolib ketadi, chunki kichik w lar hali hisoblanmagan bo'ladi"
+      - "Joriy buyum bir necha marta ishlatilishi mumkin: unbounded javobi chiqadi"
+      - "Massiv chegarasidan chiqiladi, chunki w - weights[i] manfiy bo'lib qoladi"
     answer: 2
     explain: "0/1 da dp[w - weights[i]] oldingi qatorning qiymati bo'lishi kerak. O'sish tartibida u joriy qatorda yangilangan bo'ladi va buyum ikkinchi marta ishlatiladi: darsdagi misolda sig'im 10 da to'g'ri javob 15, o'sish tartibida 16 chiqdi. Kamayish tartibida dp[w - weights[i]] hali yangilanmagan. Bu usul unbounded knapsack uchun (70-dars) to'g'ri."
   - q: "Knapsack jadvali dp[i][w] to'liq saqlangan. Backtracking'da dp[i][w] !== dp[i-1][w] bo'lsa nima xulosa qilamiz?"
     options:
-      - "i-buyum tanlangan: usiz qiymat kichikroq bo'lardi, shuning uchun w ni weights[i-1] ga kamaytirib i - 1 qatorga o'tamiz"
-      - "i-buyum tanlanmagan"
-      - "Jadval xato"
-      - "Hamma keyingi buyumlar tanlangan"
+      - "i-buyum tanlangan: w ni weights[i-1] ga kamaytirib, yuqoriga o'tamiz"
+      - "i-buyum tanlanmagan: w ni o'zgartirmasdan, i - 1 qatorga o'tib ketamiz"
+      - "Jadval xato to'ldirilgan: to'g'ri jadvalda qo'shni qatorlar teng bo'ladi"
+      - "i-buyum va undan keyingi hamma buyumlar tanlangan: ularni javobga yozamiz"
     answer: 0
     explain: "dp[i][w] = max(dp[i-1][w], dp[i-1][w - wi] + vi). Agar qiymat dp[i-1][w] dan farq qilsa, maksimum ikkinchi tarmoqdan kelgan, ya'ni buyum tanlangan. Teng bo'lsa, buyumsiz variant ham optimal: tanlamaymiz va w o'zgarmaydi. Teng holatda ikkala tanlov to'g'ri va bir nechta optimal javob bo'lishi mumkin."
   - q: "LCS uzunligini ikki qatorda hisoblash vaqt va xotirada nima beradi, va uzunlikdan keyin umumiy subsequence'ning o'zini qanday olamiz?"
     options:
-      - "Vaqt O(n + m), xotira O(1); ketma-ketlik tayyor"
-      - "Vaqt O(n * m) o'zgarmaydi; xotira O(n * m) dan O(min(n, m)) ga tushadi, lekin ikki qatorda yo'lni tiklab bo'lmaydi: qarorlar, to'liq jadval yoki Hirschberg kerak"
-      - "Vaqt kamayadi, xotira o'zgarmaydi"
-      - "Ikki qator yetarli va tiklash ham mumkin"
+      - "Vaqt O(n + m), xotira O(1) bo'ladi; subsequence yurish davomida tayyor chiqadi"
+      - "Vaqt O(n * m), xotira O(min(n, m)); tiklashga to'liq jadval yoki Hirschberg kerak"
+      - "Vaqt O(min(n, m)) ga tushadi, xotira O(n * m) qoladi; yo'l jadvaldan tiklanadi"
+      - "Vaqt O(n * m), xotira O(min(n, m)); subsequence shu ikki qatorning o'zidan tiklanadi"
     answer: 1
     explain: "Har bir katak baribir hisoblanadi: vaqt O(n * m). Faqat oxirgi qator saqlansa, oldingi qatorlardagi qaror izlari yo'qoladi, shuning uchun ketma-ketlikni tiklab bo'lmaydi. Variantlar: to'liq jadval (O(n * m) xotira), qarorlar massivi (bayt yoki bit) yoki Hirschberg (O(min(n, m)) xotira, vaqt ikki baravar)."
   - q: "Hirschberg usulida a ni o'rtasidan ikkiga bo'lib, nima uchun b ni kesadigan k ni left[k] + right[m - k] ning maksimumi sifatida tanlaymiz?"
     options:
-      - "Chunki optimal umumiy subsequence a ning chap yarmi bilan b ning ma'lum prefiksi, o'ng yarmi bilan qolgan suffiksini juftlaydi; yig'indi maksimal bo'lgan k shu bo'linishni topadi"
-      - "Chunki k doim m/2 ga teng"
-      - "Chunki left va right har doim teng"
-      - "Chunki k tasodifiy tanlanadi va maksimum o'rtacha ishlaydi"
+      - "Chunki optimal LCS a ning chap yarmini b prefiksiga, o'ngini suffiksiga juftlaydi"
+      - "Chunki optimal yechimda b ham doim o'rtasidan, ya'ni k = m/2 da bo'linadi"
+      - "Chunki to'g'ri k da left[k] va right[m - k] qiymatlari doim teng bo'ladi"
+      - "Chunki k tasodifiy tanlansa ham maksimum o'rtacha hisobda to'g'ri chiqadi"
     answer: 0
     explain: "Har qanday umumiy subsequence'ni a ning chap yarmiga mos qismi (b ning prefiksida) va o'ng yarmiga mos qismi (b ning suffiksida) ga ajratish mumkin. left[k] - chap yarmi va b[0..k) ning LCS'i, right[m - k] - o'ng yarmi va b[k..m) ning LCS'i. Ularning yig'indisi k bo'linishida erishiladigan eng yaxshi uzunlik, maksimum esa optimalni beradi. Rekursiyaning umumiy ishi nm + nm/2 + ... < 2nm."
   - q: "Bitta massivda LCS (dp[j] qiymatlari faqat bitta qatorni saqlaydi) hisoblayotganda `diag` o'zgaruvchisi nima uchun kerak?"
     options:
-      - "Tezlashtirish uchun"
-      - "Chunki massiv indeksi 0 dan boshlanadi"
-      - "Chunki dp[i-1][j-1] qiymati dp[j-1] ni yangilashda ustiga yozilgan bo'ladi: uni yozishdan oldin saqlab qo'yish kerak"
-      - "Chunki LCS faqat diagonal bo'yicha ishlaydi"
+      - "Jadvalni diagonal bo'yicha to'ldirib, ichki siklni tezlashtirish uchun kerak"
+      - "Massiv indeksi 0 dan boshlangani uchun satr indeksini bittaga surib turadi"
+      - "dp[i-1][j-1] dp[j-1] yangilanganda yo'qoladi, uni oldindan saqlab qo'yish kerak"
+      - "LCS o'tishi faqat diagonal katakka tayangani uchun butun qatorni almashtiradi"
     answer: 2
     explain: "LCS o'tishi uchta katakka tayanadi: yuqori (dp[i-1][j]), chap (dp[i][j-1]) va diagonal (dp[i-1][j-1]). Bitta massivda dp[j] hozircha yuqori, dp[j-1] esa chap qiymatni saqlaydi. Diagonal esa dp[j-1] ni yangilash vaqtida yo'qoladi, shuning uchun uni `saved` o'zgaruvchisida oldindan ushlab turamiz."
   - q: "dp[i] = cost[i] + min(dp[j]) (j = i - k ... i - 1) o'tishini deque bilan O(n) ga tushirish qanday ishlaydi?"
     options:
-      - "Deque hamma dp qiymatlarini tartiblab saqlaydi"
-      - "Deque faqat oxirgi k ta qiymatni saqlaydi va har safar hammasini ko'rib chiqadi"
-      - "Har bir i uchun binary search qilinadi"
-      - "Deque oynadagi indekslarni dp qiymati o'sish tartibida saqlaydi: boshi - oyna minimumi, oxiridan katta qiymatlar tashlanadi, har indeks bir marta kiradi va chiqadi"
+      - "Deque barcha dp qiymatlarini tartiblab saqlaydi va eng kichigini boshidan beradi"
+      - "Deque oxirgi k ta qiymatni saqlaydi va har qadamda hammasini ko'rib min oladi"
+      - "Deque o'suvchi tartibda turadi va har i uchun undan binary search bilan min topiladi"
+      - "Deque oyna indekslarini dp o'sish tartibida saqlaydi: boshida doim minimum turadi"
     answer: 3
     explain: "Monotonic queue (20-dars): oynadan chiqqan indekslar boshdan, yangi dp[i] dan katta yoki teng qiymatlilar oxirdan olib tashlanadi. Minimum doim boshda. Har indeks navbatga bir marta kirib bir marta chiqadi: jami amortizatsiyalangan O(n). Naiv usul O(n * k)."
 task:

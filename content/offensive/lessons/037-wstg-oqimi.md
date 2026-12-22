@@ -24,34 +24,34 @@ quiz:
     explain: "Topilma yo'qligi faqat test bajarilgan va dalili saqlangan bo'lsa ma'noli. Aks holda mijoz tekshirilmagan joyni xavfsiz deb o'ylaydi. \"Qamrovda emas\" boshqa narsa: u oldindan kelishilgan chiqarib tashlash."
   - q: "WSTG v4.2 da web sinov ikki bosqichga bo'linadi. Passiv bosqichning maqsadi nima?"
     options:
-      - "Ilova mantig'ini tushunish: foydalanuvchi kabi yurib, kirish nuqtalari va funksiyalarni aniqlash"
-      - "Nishonga umuman so'rov yubormaslik, faqat qidiruv tizimlarini o'qish"
-      - "Barcha parametrlarga fuzzer yuborish, lekin tezlikni past tutish"
-      - "Faqat manba kodni o'qish"
+      - "Foydalanuvchi kabi yurib, ilova mantig'i va kirish nuqtalarini o'rganish"
+      - "Nishonga umuman so'rov yubormasdan, faqat qidiruv tizimlaridagi ma'lumotni o'qish"
+      - "Barcha parametrlarga past tezlikda fuzzer yuborib, xato beradigan joylarni topish"
+      - "Faqat manba kodni o'qib, ishlayotgan ilovaga umuman murojaat qilmaslik"
     answer: 0
     explain: "WSTG'ning passiv bosqichi OSINT dagi passiv razvedka bilan bir xil emas: tester ilovaga oddiy foydalanuvchi kabi so'rov yuboradi (masalan HTTP proxy orqali) va tuzilmani o'rganadi. Faol bosqichda toifa testlari bajariladi."
   - q: "Mijoz faqat `www` va `api` host'larini scope'ga kiritgan. Sayt futerida `status.avtopark.test` havolasi bor (uchinchi tomon SaaS). Sinov rejasida nima qilasiz?"
     options:
-      - "Havola bor ekan, uni ham WSTG-INFO bosqichida tekshirasiz"
-      - "Uni rejaga kiritmaysiz va hisobotda qamrovdan tashqari deb yozasiz"
-      - "Faqat HEAD so'rovi yuborasiz, chunki u xavfsiz metod"
-      - "Mijozdan so'ramasdan bir marta ochib ko'rasiz"
+      - "Havola ko'rinib turgani uchun uni ham WSTG-INFO bosqichida tekshiraman"
+      - "Uni rejaga kiritmayman va hisobotda qamrovdan tashqarida deb yozib qo'yaman"
+      - "Unga faqat HEAD so'rovi yuboraman: xavfsiz metod uchun ruxsat kerak emas"
+      - "Mijozdan so'ramasdan, brauzerda bir marta ochib ko'rib, keyin qaror qilaman"
     answer: 1
     explain: "Scope havolaga emas, eganing ruxsatiga bog'liq. HEAD ham so'rov va u uchinchi tomon serveriga boradi. Chiqarib tashlash hisobotning scope va limitations qismida ko'rinishi kerak."
   - q: "Nega bitta testni hisobotda WSTG ID'si bilan belgilash foydali?"
     options:
-      - "ID topilmaning CVSS bahosini avtomatik beradi"
-      - "ID bo'lsa retest kerak bo'lmaydi"
-      - "ID mijozning ASVS darajasini isbotlaydi"
-      - "Boshqa tester va retest aynan qaysi tekshiruv bajarilganini bir xil tushunadi"
+      - "ID topilmaning CVSS bahosini va ta'mirlash muddatini avtomatik belgilab beradi"
+      - "ID qo'yilgan tekshiruv to'liq sanaladi va keyin retest talab qilinmaydi"
+      - "ID mijoz ilovasining qaysi ASVS darajasiga mos kelishini isbotlab beradi"
+      - "Boshqa tester va retest qaysi tekshiruv bajarilganini bir xil tushunadi"
     answer: 3
     explain: "ID tekshiruvning umumiy nomi: qamrovni solishtirish va retest uchun kerak. U jiddiylikni bermaydi va ASVS talablarining o'rnini bosmaydi."
   - q: "Gray-box web sinovi uchun mijozdan akkaunt so'raysiz. Qaysi to'plam avtorizatsiyani sinash uchun yetarli?"
     options:
-      - "Bitta platforma administratori akkaunti"
-      - "Har rol uchun kamida bittadan va kamida ikki alohida tenant'dan akkaunt"
-      - "Bir tenant'dagi ikkita dispetcher"
-      - "Real mijoz xodimining akkaunti, chunki unda real ma'lumot bor"
+      - "Bitta platforma administratori akkaunti: u barcha tenant va funksiyalarni ko'radi"
+      - "Har bir rol uchun akkaunt, bunda kamida ikkita alohida tenant'dan akkauntlar"
+      - "Bitta tenant'dagi ikkita dispetcher: ular bir-birining obyektini so'rab ko'radi"
+      - "Real mijoz xodimining akkaunti: unda haqiqiy ma'lumot bor, natija aniqroq"
     answer: 1
     explain: "Gorizontal tekshiruv uchun ikki tenant, vertikal uchun turli rollar kerak. Real mijoz akkauntini ishlatish uning ma'lumotiga tegish demak: test akkaunt va test ma'lumoti so'raladi."
 task:

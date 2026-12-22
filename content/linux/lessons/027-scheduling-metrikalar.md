@@ -17,45 +17,45 @@ quiz:
       - "103.3 dan 53.3 ga tushadi, va eng uzun job ham 120 dan 100 ga tezlashadi"
       - "103.3 dan 80 ga tushadi, chunki SJF har job'ni teng bo'ladi"
     answer: 1
-    explain: "Tugash vaqti 120 ms bo'lgan eng uzun job uchun turnaround ikkala tartibda ham 120 (hammasi t=0 da keldi). O'rtacha esa qisqa job'lar oldin tugagani uchun kamayadi: FIFO'da tugash vaqtlari 90, 100, 120, SJF'da 10, 30, 120. Jami ish bir xil, lekin o'rtacha tugash vaqti tartibga bog'liq. Uchinchi variant noto'g'ri: uzun job'ning turnaround'i kamaymaydi. To'rtinchi variant SJF'ni 'adolatli' deb tasvirlaydi, aslida u adolatni emas, o'rtacha turnaround'ni optimallashtiradi."
+    explain: "Tugash vaqti 120 ms bo'lgan eng uzun job uchun turnaround ikkala tartibda ham 120 (hammasi t=0 da keldi). O'rtacha esa qisqa job'lar oldin tugagani uchun kamayadi: FIFO'da tugash vaqtlari 90, 100, 120, SJF'da 10, 30, 120. Jami ish bir xil, lekin o'rtacha tugash vaqti tartibga bog'liq. Eng uzun job 120 dan 100 ga tezlashadi degan da'vo noto'g'ri: uzun job'ning turnaround'i kamaymaydi. Har job teng bo'ladi degan variant SJF'ni 'adolatli' deb tasvirlaydi, aslida u adolatni emas, o'rtacha turnaround'ni optimallashtiradi."
   - q: "Nega SJF (non-preemptive) job'lar turli vaqtda kelganda optimal bo'lmay qolishi mumkin?"
     options:
-      - "SJF faqat bitta yadroda ishlaydi"
-      - "SJF burst uzunligini noto'g'ri hisoblaydi"
-      - "Uzun job birinchi kelib CPU'ni olgan bo'lsa, undan keyin kelgan qisqa job'lar uni kutishga majbur: SJF faqat navbatdagi tayyor job'lar orasidan tanlaydi, ishlayotganni to'xtatmaydi"
-      - "SJF har doim eng uzun job'ni birinchi tanlaydi"
+      - "SJF bitta yadro uchun yozilgan, turli vaqtdagi kelishni hisobga olmaydi"
+      - "SJF turli vaqtda kelgan job'larning burst uzunligini qo'shib hisoblaydi"
+      - "Ishlayotgan uzun job to'xtatilmaydi, keyin kelgan qisqa job'lar kutib qoladi"
+      - "SJF kech kelgan job'lar orasidan eng uzunini birinchi bo'lib tanlaydi"
     answer: 2
     explain: "t=0 da 100 ms'lik job keldi va CPU'ni oldi, t=10 da 10 ms'lik ikkita job keldi. Non-preemptive SJF'da ularni 100 ms kutishdan hech narsa qutqarmaydi (laboratoriyada 103.3 ms o'rtacha turnaround). STCF (preemptive SJF) esa yangi kelgan qisqa job'ni darhol ishga tushiradi. Bu siyosatning xatosi emas, preemption yo'qligining natijasi."
   - q: "`/proc/<pid>/schedstat` da `4200000000 1800000000 950` ko'rindi. Bu jarayon haqida nima deyish to'g'ri?"
     options:
-      - "4.2 s CPU'da ishlagan, 1.8 s runqueue'da (tayyor, lekin CPU berilmagan) kutgan, 950 marta CPU'ga qo'yilgan"
-      - "4.2 s CPU'da ishlagan, 1.8 s diskdan javob kutgan, 950 ta page fault bo'lgan"
-      - "4.2 s real vaqt o'tgan, 1.8 s uxlagan, 950 ta system call qilgan"
-      - "1.8 s kernel mode'da, 4.2 s user mode'da, 950 ta signal olgan"
+      - "4.2 s CPU'da, 1.8 s runqueue'da kutgan, 950 marta CPU olgan"
+      - "4.2 s CPU'da, 1.8 s disk kutgan, 950 ta page fault bo'lgan"
+      - "4.2 s real vaqt, 1.8 s uyqu, 950 ta system call bo'lgan"
+      - "4.2 s user, 1.8 s kernel mode'da, 950 ta signal olgan"
     answer: 0
     explain: "sched-stats hujjatiga ko'ra uch maydon: CPU'da o'tgan vaqt (ns), runqueue'da kutgan vaqt (ns) va CPU'da ishlagan 'timeslice'lar soni. Ikkinchi maydon aynan scheduling kechikishi: I/O yoki uyqu u yerga kirmaydi. Shu sabab u 'CPU yetishmayapti' degan savolga to'g'ridan-to'g'ri javob beradi."
   - q: "SCHED_FIFO'da uchta job bir xil priority va bir yadroda: A (600 ms CPU), keyin B va C (100 ms). A boshlanib ketgan. B va C qachon ishga tushadi?"
     options:
-      - "Har 100 ms da navbat bilan, chunki Linux hamma narsani time slice qiladi"
-      - "B darhol, chunki u qisqaroq"
-      - "A bloklanguncha, tugaguncha yoki sched_yield() chaqirguncha kutadi; bir xil priority'li FIFO job'ni hech kim siqib chiqarmaydi"
-      - "A 100 ms ishlagach CFS uni almashtiradi"
+      - "Har 100 ms da navbat bilan, chunki Linux hamma job'ni time slice qiladi"
+      - "B darhol kiradi, chunki qisqaroq job bir xil priority'da oldinga o'tadi"
+      - "A bloklanguncha, tugaguncha yoki `sched_yield()` qilguncha kutadi"
+      - "A 100 ms ishlagach, CFS uni chetga surib, B ga CPU beradi va navbat tuzadi"
     answer: 2
     explain: "sched(7): SCHED_FIFO time slicing'siz; job faqat bloklanganda, yuqoriroq priority'li job tomonidan siqib chiqarilganda yoki sched_yield() da CPU'ni beradi. Shu sabab darsdagi real o'lchovda B va C, A tugamaguncha (t=613 ms gacha) ishga tusha olmadi. CFS/EEVDF faqat SCHED_OTHER uchun, real-time siyosatlar ulardan oldin turadi."
   - q: "O'rtacha response time'ni kamaytirish uchun scheduler nima qilishi kerak va bu nimaga olib kelishi mumkin?"
     options:
-      - "Job'larni tez-tez almashtirishi kerak: har job tezroq birinchi marta CPU oladi, lekin uzun job'lar uchun turnaround va context switch narxi o'sadi"
-      - "Job'larni bitta-bitta tugatishi kerak: bu turnaround'ni ham kamaytiradi"
-      - "Faqat priority'ni oshirishi kerak, boshqa narsa o'zgarmaydi"
-      - "CPU chastotasini oshirishi kerak: scheduler algoritmi ta'sir qilmaydi"
+      - "Job'larni tez-tez almashtirishi kerak: turnaround va switch narxi o'sadi"
+      - "Job'larni bittadan oxirigacha yuritishi kerak: turnaround ham birga kamayadi"
+      - "Uzun job'larning priority'sini oshirishi kerak: boshqa metrikalar o'zgarmaydi"
+      - "CPU chastotasini oshirishi kerak: scheduler algoritmi bunga deyarli ta'sir qilmaydi"
     answer: 0
-    explain: "Response time birinchi marta ishga tushishgacha vaqt. Uni kamaytirish uchun hamma job tezda navbat olishi kerak, ya'ni time slice'lar qisqa bo'ladi (28-darsdagi Round Robin). Natijada job'lar bir-birining tugashini kechiktiradi: turnaround o'sadi. Bu ikki metrika o'rtasidagi klassik almashinuv. Birinchi variant response'ni aksincha yomonlashtiradi."
+    explain: "Response time birinchi marta ishga tushishgacha vaqt. Uni kamaytirish uchun hamma job tezda navbat olishi kerak, ya'ni time slice'lar qisqa bo'ladi (28-darsdagi Round Robin). Natijada job'lar bir-birining tugashini kechiktiradi: turnaround o'sadi. Bu ikki metrika o'rtasidagi klassik almashinuv. Job'larni bitta-bitta tugatish esa response'ni aksincha yomonlashtiradi."
   - q: "Production'da CPU 100% emas (60%), lekin API p99 latency yuqori va `/proc/<pid>/schedstat` ning ikkinchi maydoni tez o'smoqda. Eng ehtimolli sabab?"
     options:
-      - "Disk sekin"
-      - "Xotira yetishmaydi"
-      - "Tarmoq paketlari yo'qolmoqda"
-      - "Ba'zi yadrolar to'la band, boshqalari bo'sh yoki burst'lar vaqt bo'yicha to'planmoqda: jarayon tayyor, lekin navbatda kutadi (runqueue latency)"
+      - "Disk sekin: D holatdagi kutish `schedstat` ning ikkinchi maydoniga yoziladi"
+      - "Xotira yetishmaydi: page fault kutishi shu ikkinchi maydonda to'planadi"
+      - "Tarmoq paketlari yo'qolmoqda: retransmit kutishi shu maydonni oshiradi"
+      - "Burst'larda yadrolar band bo'ladi: jarayon tayyor, lekin navbatda kutadi"
     answer: 3
     explain: "O'rtacha foydalanish ('60%') navbatdagi kutishni yashiradi: bir daqiqada 4 yadro 100% band bo'lib, keyingi daqiqada bo'sh turishi mumkin, yoki job'lar bitta yadroga yig'ilgan bo'lishi mumkin (32-dars). schedstat'ning ikkinchi maydoni aynan 'tayyor, lekin CPU yo'q' vaqtni o'lchaydi. Disk va xotira muammosi bo'lsa, vaqt boshqa maydonlarda (D holat, page fault) ko'rinardi."
 task:

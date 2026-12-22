@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`type Liters float64`. `interface{ int | float64 }` va `interface{ ~int | ~float64 }` constraint'larining qaysi birini `Liters` qanoatlantiradi?"
     options:
-      - "Ikkalasini ham, chunki asosiy tipi `float64`"
-      - "Faqat ikkinchisini: `~float64` asosiy tipi `float64` bo'lgan barcha tiplarni qamraydi"
-      - "Faqat birinchisini"
-      - "Hech birini: `Liters` yangi tip"
+      - "Ikkalasini ham: `Liters` ning asosiy tipi `float64`, u ikkala union'da ham bor"
+      - "Faqat ikkinchisini: `~float64` shu asosiy tipli barcha tiplarni qamraydi"
+      - "Faqat birinchisini: `float64` nomli tiplarni ham qamraydi"
+      - "Hech birini: `Liters` yangi tip, ro'yxatlarda yo'q"
     answer: 1
     explain: "`float64` termi faqat aynan `float64` tipini bildiradi, `~float64` esa asosiy tipi `float64` bo'lgan tiplar to'plamini. `Liters` birinchi constraint'ning type set'ida yo'q."
   - q: "`type A interface{ ~int }; type B interface{ ~string }; type AB interface{ A; B }` va `func F[T AB](x T)`. `F` ni qanday tip bilan instantiate qilish mumkin?"
     options:
-      - "`int` bilan ham, `string` bilan ham"
-      - "Faqat `int` bilan"
-      - "Faqat `string` bilan"
-      - "Hech qanday tip bilan: embed qilingan interface'larning type set'lari kesishadi, kesishma bo'sh"
+      - "`int` bilan ham, `string` bilan ham: `AB` ularni birlashtiradi"
+      - "Faqat `int` bilan: birinchi embed ustun"
+      - "Faqat `string` bilan: oxirgi embed ustun"
+      - "Hech qanday tip bilan: type set'lar kesishmasi bo'sh"
     answer: 3
     explain: "Bo'sh bo'lmagan interface'ning type set'i uning elementlari type set'larining kesishmasi. `~int` va `~string` kesishmasi bo'sh, shuning uchun instantiation'da `cannot satisfy AB (empty type set)`. Union uchun `|` ishlatiladi."
   - q: "`type MyInt int` va `type Bad interface{ ~int | MyInt }`. Nima bo'ladi?"
     options:
-      - "Kompilyatsiya xatosi: union'dagi non-interface term'larning type set'lari juft-juft kesishmasligi (disjoint) shart, `MyInt` esa `~int` ichida"
-      - "Ishlaydi, `MyInt` ortiqcha, e'tiborsiz qoldiriladi"
-      - "Ishlaydi, lekin `go vet` ogohlantiradi"
-      - "Run-time'da instantiation paytida panic"
+      - "Kompilyatsiya xatosi: union term'lari kesishmasligi shart, `MyInt` `~int` ichida"
+      - "Ishlaydi: `MyInt` `~int` ichida bo'lgani uchun ortiqcha term sifatida tashlab yuboriladi"
+      - "Kompilyatsiya bo'ladi, ammo `go vet` takroriy term borligi haqida ogohlantirish beradi"
+      - "Kompilyatsiya o'tadi, instantiation paytida run-time panic bo'ladi"
     answer: 0
     explain: "Spetsifikatsiya: union'dagi non-interface term'larning type set'lari disjoint bo'lishi kerak. Kompilyator xabari: `overlapping terms main.MyInt and ~int`. Takroriy term yozish ruxsat etilmaydi."
   - q: "Go 1.25 release notes core type haqida nima deydi?"
     options:
-      - "Core type tushunchasi tilga qo'shildi va `range` endi faqat core type bilan ishlaydi"
-      - "Core type o'rniga type parameter'lar uchun reflection ishlatiladi"
-      - "Spetsifikatsiyadan core type tushunchasi olib tashlandi va maxsus bayonlar bilan almashtirildi; dasturlarga ta'sir qiluvchi til o'zgarishi yo'q"
-      - "Core type bilan bog'liq cheklovlar olib tashlandi: endi har qanday union ustida `range` ishlaydi"
+      - "Core type tilga yangi tushuncha sifatida qo'shildi va `range` endi unga tayanadi, xolos"
+      - "Core type o'rniga type parameter'lar bilan ishlashda reflection ishlatiladi"
+      - "Spetsifikatsiyadan core type olib tashlandi, tilning xatti-harakati o'zgarmadi"
+      - "Core type cheklovi ketdi: endi istalgan union ustida `range` ishlaydi"
     answer: 2
     explain: "Release notes: Go 1.25 da dasturlarga ta'sir qiladigan til o'zgarishlari yo'q, lekin spetsifikatsiyada core type tushunchasi alohida bayonlar foydasiga olib tashlangan. Ya'ni bu hujjat o'zgarishi, xatti-harakat o'zgarishi emas; shuning uchun `~[]int | ~[]string` ustidan `range` hamon mumkin emas."
   - q: "`type Adder[A Adder[A]] interface{ Add(A) A }` qaysi versiyadan kompilyatsiya bo'ladi va Go 1.24 da nima beradi?"
     options:
-      - "Go 1.18 dan; Go 1.24 da ham kompilyatsiya bo'ladi"
-      - "Go 1.26 dan; Go 1.24 da `invalid recursive type: Adder refers to itself` xatosi"
-      - "Go 1.27 dan; Go 1.24 da faqat ogohlantirish"
-      - "Hech qachon: bunday e'lon taqiqlangan"
+      - "Go 1.18 dan; 1.24 da ham kompilyatsiya bo'ladi"
+      - "Go 1.26 dan; 1.24 da `invalid recursive type` xatosi"
+      - "Go 1.27 dan; 1.24 da faqat ogohlantirish chiqadi"
+      - "Hech qaysi versiyada: bunday e'lon taqiqlangan"
     answer: 1
     explain: "Go 1.26 release notes: generic tip o'zining type parameter ro'yxatida o'ziga murojaat qila olmasligi cheklovi olib tashlangan. Go 1.24.7 da e'lon `invalid recursive type: Adder refers to itself` xatosi bilan rad etiladi. Shu darsning Go 1.18 dan ishlaydigan muqobili: `Lesser[T any]` interface'i va `Min[T Lesser[T]]` funksiyasi."
   - q: "`func Eq[T comparable](a, b T) bool` va `Eq[any]([]int{1}, []int{1})`. Natija?"
     options:
-      - "Kompilyatsiya xatosi: `any` comparable emas"
-      - "`true`"
-      - "`false`"
-      - "Kompilyatsiya bo'ladi (Go 1.20 dan interface'lar `comparable`ni qanoatlantiradi), lekin run-time panic: `comparing uncomparable type []int`"
+      - "Kompilyatsiya xatosi: `any` `comparable` constraint'ini qanoatlantirmaydi"
+      - "`true`: ikkala slice'ning elementlari bir xil qiymatda"
+      - "`false`: ikki slice alohida massivlarga ishora qiladi"
+      - "Kompilyatsiya bo'ladi, lekin `[]int` taqqoslanganda run-time panic"
     answer: 3
     explain: "Go 1.20 dan taqqoslanadigan interface tiplari (masalan, `any`) `comparable` constraint'ini qanoatlantiradi, garchi uni implement qilmasa ham (strictly comparable emas). Shu sababli dynamic tip taqqoslanmaydigan bo'lsa, `==` run-time'da panic beradi."
 task:

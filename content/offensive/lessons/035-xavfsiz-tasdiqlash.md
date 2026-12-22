@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Skaner banner bo'yicha OpenSSH zaif dedi. Server Ubuntu jammy, `openssh-server` `1:8.9p1-3ubuntu0.10`. Tuzatilgan versiya ham `1:8.9p1-3ubuntu0.10`. Holat?"
     options:
-      - "confirmed, chunki banner 8.9p1 diapazonda"
+      - "confirmed: banner'dagi 8.9p1 versiyasi advisory'ning zaif diapazoniga tushadi"
       - "not-affected: distributiv tuzatishni shu paket versiyasiga backport qilgan"
-      - "inconclusive, chunki exploit sinalmadi"
-      - "confirmed, upstream 9.8p1 ga teng emas"
+      - "inconclusive: exploit sinalmaguncha paket versiyasi hech narsani isbotlamaydi"
+      - "confirmed: paket upstream'ning tuzatilgan 9.8p1 versiyasidan hali ham eski"
     answer: 1
     explain: "Paket versiyasi banner taxminidan kuchliroq dalil. Tuzatilgan versiyaga teng paket ta'sirlanmagan."
   - q: "PostgreSQL paketi zaif versiyada, lekin zaiflik `plperl` kengaytmasini talab qiladi va u o'rnatilmagan. Hisobotda nima yozasiz?"
     options:
-      - "Critical, chunki versiya zaif"
-      - "Topilmani o'chiraman"
-      - "Zaif versiya o'rnatilgan, ekspluatatsiya sharti hozir bajarilmagan: patch kerak, shoshilinchlik pasaygan, shart o'zgarsa qayta baholanadi"
-      - "false positive deb yozaman"
+      - "Critical deb yozaman: versiya zaif bo'lsa, kengaytmaning ahamiyati yo'q"
+      - "Topilmani o'chiraman: kengaytma bo'lmasa, paket zaif hisoblanmaydi"
+      - "Paket zaif, shart hozir yo'q: patch kerak, shoshilinchlik pasaygan"
+      - "False positive deb yozaman: skaner `plperl` yo'qligini ko'rmagan"
     answer: 2
     explain: "Ikki fakt ham rost: paket zaif, shart yo'q. Birini tashlab yuborish noto'g'ri xulosa beradi."
   - q: "Mijoz: \"Haqiqiyligini exploit bilan isbotlang, aks holda ishonmaymiz\". RoE'da ekspluatatsiya yo'q. To'g'ri javob?"
     options:
-      - "Internetdan tayyor exploit topib ishga tushiraman"
-      - "Test muhitida emas, production'da ehtiyotkorlik bilan sinayman"
-      - "Topilmani hisobotdan olib tashlayman"
-      - "Ta'sirsiz dalillarni ko'rsataman; kerak bo'lsa scope, xavf va rollback yozilgan alohida ruxsat so'rayman, ruxsatsiz bajarmayman"
+      - "Internetdan tayyor exploit topib, ishonch hosil qilish uchun ishga tushiraman"
+      - "Test muhitida emas, production'da ehtiyotkorlik bilan o'zim sinab ko'raman"
+      - "Mijoz ishonmayotgan topilmani isbotsiz deb hisobotdan olib tashlayman"
+      - "Ta'sirsiz dalillarni ko'rsataman, exploit uchun alohida ruxsat so'rayman"
     answer: 3
     explain: "Kelishilmagan ekspluatatsiya ruxsat chegarasidan chiqish. Ko'p hollarda paket, sozlama va vendor tekshiruvi qaror uchun yetarli."
   - q: "Tasdiqlash vaqtida xizmat javob bermay qoldi. Birinchi qadam?"
     options:
-      - "Darhol to'xtash, vaqt va so'rovlarni yozib, kelishilgan aloqa kishisiga xabar berish"
-      - "Yana bir necha marta urinib tasdiqlash"
-      - "Xizmatni o'zim qayta ishga tushirish"
-      - "Hech narsa demay boshqa nishonga o'tish"
+      - "Darhol to'xtab, vaqt va so'rovlarni yozib, kelishilgan aloqa kishisiga xabar berish"
+      - "Nosozlik takrorlanishini tasdiqlash uchun o'sha so'rovni yana bir necha marta yuborish"
+      - "Mijoz sezmasidan oldin server'ga kirib, xizmatni o'zim qayta ishga tushirish"
+      - "Hech kimga aytmasdan boshqa nishonga o'tib, bu xizmatga keyinroq qaytish"
     answer: 0
     explain: "To'xtash va xabar berish RoE'ning asosiy qoidasi. Qayta urinish zararni kuchaytiradi, qayta ishga tushirish esa sizning vakolatingizda emas."
   - q: "Qaysi dalil ortiqcha va hisobotga kirmasligi kerak?"
     options:
-      - "`dpkg-query` chiqishi"
-      - "Tekshiruv sanasi va bajaruvchi"
-      - "Mijozlar jadvalidan ko'chirilgan ism va telefonlar"
-      - "Sozlama qiymati"
+      - "`dpkg-query` chiqishidagi zaif paket nomi va versiyasi"
+      - "Tekshiruv o'tkazilgan sana, vaqt va uni bajargan shaxs"
+      - "Mijozlar jadvalidan ko'chirilgan ism va telefon raqamlari"
+      - "Topilmaga sabab bo'lgan sozlama qatori va uning qiymati"
     answer: 2
     explain: "Shaxsga doir ma'lumot isbot uchun kerak emas va yangi xavf yaratadi. Minimal dalil yetarli (7 va 8-darslar)."
   - q: "Banner va versiya diapazoni mos, boshqa hech qanday tekshiruv imkoni yo'q. Holat?"
     options:
-      - "confirmed"
-      - "inconclusive: ehtimoliy topilma, nima yetishmayotgani yoziladi"
-      - "not-affected"
-      - "false positive"
+      - "confirmed: banner va diapazonning mosligi yetarli dalil"
+      - "inconclusive: nima yetishmayotgani topilmaga aniq yoziladi"
+      - "not-affected: tekshirib bo'lmasa, ta'sirlanmagan deb olinadi"
+      - "false positive: tasdiqlanmagan topilma noto'g'ri hisoblanadi"
     answer: 1
     explain: "Dalil na tasdiqlaydi, na rad etadi. Noaniqlikni ochiq yozish mijozga qaysi tekshiruv kerakligini ko'rsatadi."
 task:

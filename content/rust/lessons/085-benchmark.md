@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Dasturchi `cargo run` bilan (debug build) ikkita parse variantini o'lchadi va variant B tezroq chiqdi. Nima uchun bu natijaga ishonib bo'lmaydi?"
     options:
-      - "Debug build'da vaqtni o'lchab bo'lmaydi, Instant faqat release'da ishlaydi"
-      - "Debug build'da optimizatsiyalar o'chiq: iterator zanjirlari, inline va bounds-check'lar release'dagidan butunlay boshqacha bajariladi, shuning uchun nisbat ham o'zgarishi mumkin"
-      - "Debug build har doim sekinroq, lekin ikki variant orasidagi nisbat o'zgarmaydi"
-      - "Debug build'da black_box ishlamaydi, boshqa farq yo'q"
+      - "`Instant` debug build'da aniq emas, u to'g'ri qiymatni faqat release'da beradi"
+      - "Optimizatsiyalar o'chiq: variantlar orasidagi nisbat release'da boshqacha bo'lishi mumkin"
+      - "Debug sekinroq, lekin ikkala variant ham bir xil marta sekinlashadi, shu sababli nisbat saqlanadi"
+      - "Debug build'da `black_box` ishlamaydi, shuning uchun ikkala variant ham o'chib ketadi"
     answer: 1
     explain: "perf-book release build debug'dan 10-100 marta tezroq bo'lishi mumkinligini aytadi, lekin asosiysi nisbatning o'zgarishi: optimizatsiya variantlarga turlicha ta'sir qiladi (masalan, ko'p abstraksiyali variant debug'da ancha sekin). Instant debug'da ham ishlaydi; nisbat doimiy bo'ladi degan taxmin noto'g'ri."
   - q: "`b.iter(|| { checksum(&data); })` 355 ps (pikosekund) ko'rsatdi, `b.iter(|| checksum(black_box(&data)))` esa 4.08 µs. Nega?"
     options:
-      - "Birinchi variant keshdan o'qiydi, ikkinchisi xotiradan"
-      - "criterion pikosekundlarni noto'g'ri hisoblaydi"
-      - "black_box funksiyani sekinlashtiradi, shuning uchun u haqiqiy vaqtdan uzoq"
-      - "Natija ishlatilmagani uchun optimizer hisobni butunlay olib tashlagan; 355 ps funksiyani emas, bo'sh siklni o'lchaydi"
+      - "Birinchi variant natijani CPU keshidan oladi, ikkinchisi har safar asosiy xotiradan o'qiydi"
+      - "criterion juda qisqa funksiyalar vaqtini noto'g'ri masshtablab, pikosekundlarda ko'rsatadi"
+      - "`black_box` funksiyaga katta qo'shimcha yuk qo'shadi, shuning uchun haqiqiy vaqt 355 ps"
+      - "Natija ishlatilmagani uchun optimizer hisobni butunlay olib tashlagan: bo'sh sikl o'lchangan"
     answer: 3
     explain: "`checksum` toza funksiya va natijasi tashlab yuborilgan, shuning uchun LLVM chaqiruvni o'chirishi mumkin. 355 ps bir sikl atrofidagi vaqt, 4096 bayt uchun imkonsiz. black_box kirishni 'noma'lum' qiladi va natijani 'ishlatilgan' deb ko'rsatadi, shunda haqiqiy ish o'lchanadi."
   - q: "10 ta sample: to'qqiztasi 100 ns atrofida, bittasi 5000 ns (OS boshqa jarayonga o'tgan). Qaysi statistika vaziyatni to'g'ri aks ettiradi?"
     options:
-      - "O'rtacha (mean), chunki hamma sample'ni hisobga oladi"
-      - "Median: bitta chetga chiqqan qiymat uni deyarli o'zgartirmaydi"
-      - "Maksimum, chunki eng yomon holat muhim"
-      - "Minimum bilan maksimumning o'rtachasi"
+      - "O'rtacha (mean): u hamma sample'ni hisobga oladi, shuning uchun eng to'liq"
+      - "Median: bitta juda katta chetga chiqqan qiymat uni deyarli o'zgartirmaydi"
+      - "Maksimum: eng yomon holat funksiyaning haqiqiy tezligini ko'rsatadi"
+      - "Minimum bilan maksimumning o'rtachasi: u ikkala chekkani muvozanatlaydi"
     answer: 1
     explain: "O'rtacha bitta outlier tufayli taxminan 590 ns ga ko'tariladi, median esa 100 ns da qoladi. Criterion ham shu sababli outlier'larni alohida hisoblaydi va ularni xabar qiladi. Maksimum jitter'ni o'lchaydi, funksiya tezligini emas."
   - q: "Criterion chiqishi: `change: [-5.2961% -1.2810% +2.8062%] (p = 0.56 > 0.05)`. Bu nimani anglatadi?"
     options:
-      - "Kod 1.28% tezlashgan va bu ishonchli"
-      - "Kod 5.3% gacha tezlashgan, chunki birinchi son eng ishonchli"
-      - "Ishonch oralig'i nolni ichiga oladi va p qiymat 0.05 dan katta: farqni shovqindan ajratib bo'lmaydi"
-      - "Benchmark ishlamagan, chunki p 0.05 dan katta"
+      - "Kod 1.28% tezlashgan va bu ishonchli, chunki markaziy baho manfiy"
+      - "Kod 5.3% gacha tezlashgan, chunki oraliqning birinchi chegarasi eng aniq"
+      - "Farqni shovqindan ajratib bo'lmaydi: oraliq nolni kesadi va p > 0.05"
+      - "O'lchov buzilgan: p 0.05 dan katta bo'lsa, benchmark natijasi yaroqsiz"
     answer: 2
     explain: "Oraliq [-5.3%, +2.8%] nolni kesib o'tadi va p = 0.56 > significance level (0.05): o'zgarish statistik jihatdan isbotlanmagan. Markaziy -1.28% shovqin darajasida. Faqat oraliq to'liq noldan bir tomonda bo'lib, p < 0.05 bo'lsa, 'improved' yoki 'regressed' deyiladi."
   - q: "Benchmark har iteratsiyada `Vec<String>` ni saralaydi (sort_unstable) va uni oldin clone qilish kerak. clone vaqti o'lchovga kirmasligi uchun nima ishlatiladi?"
@@ -54,12 +54,12 @@ quiz:
     explain: "iter_batched setup qismini (clone) vaqtga qo'shmaydi va har batch uchun yangi kirish beradi. Qo'lda ayirish noaniq (clone vaqti ham tebranadi). Bitta Vec'ni qayta saralash esa allaqachon saralangan ma'lumotni o'lchaydi, bu butunlay boshqa ish."
   - q: "Variant A: [204.70 ns, 213.61 ns, 222.51 ns]. Variant B: [113.64 ns, 118.28 ns, 123.76 ns] (ikkalasi ishonch oralig'i, bitta mashinada, bitta ishga tushirishda). Qaysi xulosa to'g'ri?"
     options:
-      - "Oraliqlar kesishmaydi: B ning tezroq ekani ishonchli, lekin 'ikki barobar' degan xulosani faqat shu sharoit uchun aytish mumkin"
-      - "Bitta ishga tushirish yetarli emas, shuning uchun hech narsa deb bo'lmaydi"
-      - "A va B teng, chunki oraliqlar keng"
-      - "B tezroq, va shu nisbat har qanday mashinada va real servisda ham saqlanadi"
+      - "B tezroq ekani ishonchli, lekin 'ikki barobar' faqat shu sharoit uchun"
+      - "Bitta ishga tushirishdagi oraliqlardan qaysi biri tezroqligini umuman bilib bo'lmaydi"
+      - "A va B amalda teng, chunki ikkala oraliq ham kengligi 10 ns dan katta"
+      - "B tezroq va shu nisbat har qanday mashinada hamda real servisda ham saqlanadi"
     answer: 0
-    explain: "Oraliqlar uzoq, demak farq shovqin emas. Lekin natija bitta mashina, bitta workload (bitta qator) uchun; real servisda (keshlar, allocator holati, boshqa ish) nisbat boshqacha bo'lishi mumkin, shuning uchun mikro-benchmark'dan keyin real workload (aggregate) bilan tekshirish kerak. Oxirgi variant xuddi shu xatoga tushadi."
+    explain: "Oraliqlar uzoq, demak farq shovqin emas. Lekin natija bitta mashina, bitta workload (bitta qator) uchun; real servisda (keshlar, allocator holati, boshqa ish) nisbat boshqacha bo'lishi mumkin, shuning uchun mikro-benchmark'dan keyin real workload (aggregate) bilan tekshirish kerak. Nisbatni har qanday mashina va real servisga ko'chirish xuddi shu xatoga tushadi."
 task:
   title: "Benchmark yordamchisini tuzating: median, black_box va shovqin chegarasi"
   prompt: |

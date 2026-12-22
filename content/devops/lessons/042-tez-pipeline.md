@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`api.yml` workflow'i `on.pull_request.paths: [apps/api/**]` bilan sozlangan va uning `test` job'i branch protection'da required check. Faqat `docs/guide.md` o'zgargan PR ochildi. Nima bo'ladi?"
     options:
-      - "Check muvaffaqiyatli deb hisoblanadi (`skipped`), PR merge qilinadi"
-      - "Workflow ishga tushmaydi, check `Pending` qoladi va required check bo'lgani uchun PR merge bo'lmaydi"
-      - "Workflow baribir ishga tushadi, chunki PR'da path filter qo'llanmaydi"
-      - "GitHub path filter'ni avtomatik o'chirib qo'yadi"
+      - "Check `skipped` bo'lib muvaffaqiyatli sanaladi va PR'ni merge qilsa bo'ladi"
+      - "Workflow ishga tushmaydi, required check `Pending` holatida qolib, merge to'siladi"
+      - "Workflow baribir ishga tushadi: required check uchun path filtri qo'llanmaydi"
+      - "GitHub required check'ni bu PR uchun olib tashlab, merge'ga ruxsat beradi"
     answer: 1
     explain: "GitHub hujjatiga ko'ra path, branch yoki commit message filtri sabab o'tkazib yuborilgan workflow'ning check'lari 'Pending' holatida qoladi va merge'ni bloklaydi; tavsiya: o'tkazib yuborilishi mumkin workflow'larni required qilmaslik. Odatiy yechim: har doim ishlaydigan bitta 'gate' job (`if: always()`) required bo'ladi va o'zgarish tahlili job ichida bajariladi."
   - q: "Feature branch `main` dan ajralgandan keyin `main`ga boshqa kishi `apps/api` ni o'zgartirdi. Siz faqat `docs/guide.md` ni o'zgartirdingiz. `paths: [apps/api/**]` bilan PR workflow'i ishga tushadimi?"
     options:
-      - "Ha: PR'ning o'zgargan fayllari ikki nuqtali diff bilan hisoblanadi va `apps/api` ham chiqadi"
-      - "Ha: hamma PR'larda workflow ishga tushadi"
-      - "Yo'q: `main`dagi o'zgarishlar hisobga olinmaydi, lekin `docs/guide.md` baribir `apps/api/**` ga mos keladi"
-      - "Yo'q: PR uchun three-dot diff ishlatiladi, ya'ni faqat topic branch'ning o'z o'zgarishlari (`docs/guide.md`) olinadi va `apps/api/**` ga mos kelmaydi"
+      - "Ha: PR fayllari ikki nuqtali diff bilan olinadi va `apps/api` ham ro'yxatga kiradi"
+      - "Ha: branch `main` dan orqada bo'lsa, path filtri e'tiborsiz qolib workflow ishlaydi"
+      - "Ha: `main` dagi o'zgarish olinmasa ham, `docs/guide.md` `apps/api/**` ga mos keladi"
+      - "Yo'q: three-dot diff faqat branch'ning o'z o'zgarishini, ya'ni docs faylini hisoblaydi"
     answer: 3
     explain: "Hujjatga ko'ra pull request'da three-dot diff: topic branch'ning oxirgi holati bilan base bilan oxirgi sinxronlangan commit orasidagi farq. Real tajribada `git diff --name-only main...feature` faqat `docs/guide.md` ni berdi, ikki nuqtali `main..feature` esa `apps/api/a.ts` ni ham ko'rsatdi."
   - q: "Turborepo monorepo'da `docs/README.md` (workspace paketi emas) o'zgardi, keyin ildizdagi `package-lock.json` o'zgardi. Cache'ga ta'siri qanday?"
     options:
-      - "Docs o'zgarishi hech bir task hash'ini o'zgartirmaydi (hammasi cache hit); lockfile o'zgarishi esa global hash'ga kiradi va u ta'sir qilgan hamma task miss bo'ladi"
-      - "Ikkalasi ham hamma task'ni miss qiladi"
-      - "Ikkalasi ham hech narsani o'zgartirmaydi, Turborepo faqat kod fayllarini hash qiladi"
-      - "Docs o'zgarishi hamma task'ni miss qiladi, lockfile esa hech narsaga ta'sir qilmaydi"
+      - "Docs o'zgarishi hash'ga tegmaydi, lockfile esa global hash orqali miss beradi"
+      - "Ikkalasi ham miss beradi: repo'dagi istalgan fayl har bir task hash'iga kiradi"
+      - "Ikkalasi ham hit beradi: Turborepo faqat paketlar ichidagi `src` kodini hash qiladi"
+      - "Docs ildizda bo'lgani uchun miss beradi, lockfile esa hash'ga kirmagani uchun hit"
     answer: 0
     explain: "Real tajribada `docs/README.md` o'zgarganda uchala paket hit bo'ldi. Hujjatga ko'ra global hash'ga ildiz lockfile, `globalDependencies` fayllari, `globalEnv` qiymatlari va task konfiguratsiyasi kiradi: ular o'zgarsa hamma task miss. Paket hash'iga paketning o'z fayllari va bog'liqliklari kiradi."
   - q: "Remote cache'ga yozish tokenini fork'dan kelgan PR job'lariga ham berish nega xavfli?"
     options:
-      - "Cache hajmi tez to'lib ketadi, boshqa xavf yo'q"
-      - "Token ishlatilishi uchun pul to'lanadi"
-      - "Ishonchsiz kod keshga noto'g'ri artifact yozishi mumkin, keyin ishonchli build (masalan `main`) shu hash bo'yicha uni yuklab oladi: kesh zaharlanadi. Yozishni ishonchli tarmoqlarga cheklash va artifact imzosi (HMAC) shuning uchun kerak"
-      - "Fork PR hech qachon remote cache'ga ulana olmaydi"
+      - "Fork job'lari kesh'ni mayda artifact'lar bilan to'ldirib, limitni tez tugatadi"
+      - "Har yozish pullik bo'lgani uchun begona odam hisobingizga katta xarajat ochadi"
+      - "Ishonchsiz kod keshni zaharlashi mumkin: ishonchli build o'sha artifact'ni oladi"
+      - "Fork job'i yozgan artifact faqat fork PR'larga tiklanadi, lekin token log'da qoladi"
     answer: 2
     explain: "Kesh tarkibi hash bo'yicha ishoniladi: hash mos kelsa artifact qayta bajarilmasdan qo'yiladi. Fork'dan kelgan kod yozuvchi bo'lsa, boshqa job'lar uning artifact'ini olishi mumkin. Turborepo artifact'larni HMAC-SHA256 bilan imzolashni qo'llab-quvvatlaydi; imzoni bilmaydigan yozuvchining artifact'i miss deb hisoblanadi. Token ham, imzo kaliti ham fork PR'larga berilmaydi (37-dars)."
   - q: "Ochiq (public) repository uchun o'zingizning serveringizdagi doimiy self-hosted runner'ni ulashni rejalashtiryapsiz. GitHub xavfsizlik hujjati bo'yicha bu qanday baholanadi?"
     options:
-      - "Xavfsiz, chunki runner sizning serveringizda"
-      - "Deyarli hech qachon qilinmasligi kerak: har kim PR ochib runner muhitini buzishi mumkin va runner doimiy bo'lsa buzilish saqlanib qoladi"
-      - "Faqat Windows runner'lar xavfli"
-      - "Xavfsiz, agar runner'ga `GITHUB_TOKEN` berilmasa"
+      - "Xavfsiz: server o'zingizniki, job'lar izolyatsiyasini esa GitHub ta'minlaydi"
+      - "Deyarli hech qachon qilmaslik kerak: PR kodi runner'ni buzishi mumkin"
+      - "Xavfi asosan Windows runner'da, Linux runner'da job'lar konteynerda ajratiladi"
+      - "Xavfsiz, agar job'larga `GITHUB_TOKEN` va boshqa secret'lar umuman berilmasa"
     answer: 1
     explain: "Hujjatga ko'ra self-hosted runner'lar toza vaqtinchalik VM kafolatiga ega emas va ishonchsiz kod tomonidan doimiy buzilishi mumkin, shuning uchun ularni public repository'larda deyarli hech qachon ishlatmaslik kerak. Private repo'da ham fork va PR ochuvchi odam runner muhitiga, secret'lar va `GITHUB_TOKEN` ga yetishi mumkin. Ephemeral va JIT runner'lar xavfni kamaytiradi, lekin yo'q qilmaydi."
   - q: "4 shard'li test matrix'i, har shard 4 daqiqa. GitHub-hosted runner sig'imi 2 ga cheklangan. Sig'im 4 ga oshirilsa nima o'zgaradi?"
     options:
-      - "Billable daqiqalar ikki barobar oshadi"
-      - "Hech narsa o'zgarmaydi: parallellik runner soniga bog'liq emas"
-      - "Billable daqiqalar yarmiga tushadi"
-      - "Umumiy davomiylik yarmiga tushadi (navbat yo'qoladi), job'larning o'z davomiyligi va billable daqiqalar yig'indisi o'zgarmaydi"
+      - "Umumiy vaqt yarmiga tushadi, billable daqiqalar esa ikki baravar oshadi"
+      - "Hech narsa o'zgarmaydi: matrix shard'lari bitta runner'da navbat bilan ishlaydi"
+      - "Har shard 2 daqiqaga tushadi, billable daqiqalar ham yarmigacha kamayadi"
+      - "Umumiy vaqt yarmiga tushadi, billable daqiqalar yig'indisi esa o'zgarmaydi"
     answer: 3
     explain: "Modelda sig'im 2 bo'lganda run 484 soniya (ikkinchi juftlik birinchi tugashini kutdi), sig'im 4 da 242 soniya; billable 20 daqiqada o'zgarmadi, chunki to'lov har job'ning ishlagan vaqtidan, navbatda kutish uchun emas. Tezlik parallellik va navbatga, narx esa job'lar yig'indisiga bog'liq."
 task:

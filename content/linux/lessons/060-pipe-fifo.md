@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "CI skriptida `set -eo pipefail` yoqilgan va `./generate-report | head -1` buyrug'i ba'zan butun skriptni 141 kodi bilan to'xtatadi. Nima bo'lyapti?"
     options:
-      - "`head` xato qaytaryapti, chunki u bitta qatorni o'qiy olmaydi"
-      - "`generate-report` xotira yetishmasligidan o'lmoqda"
-      - "`head` birinchi qatorni o'qib chiqib ketadi, `generate-report` esa o'quvchisi yo'q pipe'ga yozib SIGPIPE oladi: 128 + 13 = 141, `pipefail` buni xato deb hisoblaydi"
-      - "141 - `head` ning standart xato kodi"
+      - "`head` bitta qatorni o'qib bo'lgach xato beradi, `pipefail` esa shu xatoni ko'rsatadi"
+      - "`generate-report` xotira yetmay o'ldirilgan: 141 kodi OOM killer signal'iga to'g'ri keladi"
+      - "`head` chiqib ketgach yozuvchi SIGPIPE oladi: 128 + 13 = 141, `pipefail` buni ushlaydi"
+      - "141 `head` ning standart kodi: u kirishda ortiqcha qator qolganini shunday bildiradi"
     answer: 2
     explain: "Pipeline o'quvchisi tugasa, yozuvchi keyingi `write` da SIGPIPE oladi va default harakat bilan o'ladi. `pipefail` pipeline'ning har qismining kodini hisobga oladi. Yechim: 141 ni kutilgan holat deb qabul qilish (masalan, yozuvchi jarayonning kodini alohida tekshirish) yoki `head` o'rniga butun chiqishni o'qib, keyin kesadigan usul."
   - q: "Ota jarayon pipe yaratdi, `fork()` qildi. Bola yozadi va chiqadi, ota esa `read()` siklida EOF kutadi, lekin abadiy bloklanib qoladi. Nima unutilgan?"
     options:
-      - "Bola `fsync()` chaqirmagan"
-      - "Ota o'zidagi yozuv uchini (write end) yopmagan: yozuvchilar soni nolga tushmaydi, shuning uchun EOF kelmaydi"
-      - "Pipe'ning sig'imi oshirilmagan"
-      - "Ota `SIGPIPE`ni ignore qilmagan"
+      - "Bola yozib bo'lgach `fsync()` chaqirmagan, ma'lumot pipe buferida tiqilib qolgan"
+      - "Ota o'zidagi yozuv uchini yopmagan: yozuvchilar soni nolga tushmaydi, EOF kelmaydi"
+      - "Pipe sig'imi `F_SETPIPE_SZ` bilan oshirilmagan, shuning uchun EOF belgisi sig'may qolgan"
+      - "Ota `SIGPIPE` ni ignore qilmagan, shuning uchun bola chiqqach `read()` uyg'onmaydi"
     answer: 1
     explain: "EOF faqat pipe'ning HAMMA yozuv uchlari yopilgandagina keladi. `fork()` fd'larni nusxalaydi, ota o'zida ham yozuv uchini ushlab turibdi, demak yozuvchilar soni 1 qoladi. Laboratoriyada ham `read` bloklanib qoldi. Qoida: har jarayon o'ziga keraksiz uchini yopadi."
   - q: "Node.js skripti `node gen.js | head -1` bilan ishga tushirildi va `Error: write EPIPE` bilan ishdan chiqdi, SIGPIPE'dan jim o'lgan C dasturidan farqli. Nega?"
     options:
-      - "Node.js SIGPIPE'ni ishga tushishda ignore qiladi, shuning uchun `write` signal o'rniga EPIPE xatosi qaytaradi va stdout stream'i 'error' event'ini chiqaradi"
-      - "Node.js pipe o'rniga fayl ishlatadi"
-      - "`head` Node.js'ga SIGTERM yuboradi"
-      - "Node.js SIGPIPE'ni ushlab, uni EPIPE ga o'zgartiradi, jarayon esa baribir 141 bilan chiqadi"
+      - "Node.js SIGPIPE'ni ignore qiladi: `write` EPIPE qaytaradi va 'error' event chiqadi"
+      - "Node.js pipe o'rniga vaqtinchalik fayl ishlatadi va fayl yopilsa EPIPE chiqadi"
+      - "`head` chiqishda Node.js'ga SIGTERM yuboradi, Node uni EPIPE xatosi deb ko'rsatadi"
+      - "Node.js SIGPIPE'ni EPIPE'ga aylantirib ko'rsatadi, jarayon esa baribir 141 bilan chiqadi"
     answer: 0
     explain: "Real Node.js jarayonida `SigIgn` maskasida SIGPIPE biti yoqilgan (58-dars). `write(2)` SIGPIPE ignore bo'lsa EPIPE qaytaradi, Node bu xatoni stream 'error' event'iga aylantiradi, handler yo'q bo'lsa jarayon 1 kod bilan tugaydi. Yechim: `process.stdout.on('error', ...)` da `EPIPE` ni jimgina qabul qilish."
   - q: "Ikkita jarayon bitta pipe'ga ketma-ket log qatorlari yozmoqda. Qatorlar 200 bayt. Yozuvchilar soni oshirilganda ba'zan qatorlar aralashib ketdi. Qaysi shartda bu bo'lishi MUMKIN emas?"
     options:
-      - "Qator 200 bayt, har qator bitta `write()` bilan yozilsa (n <= PIPE_BUF = 4096): bunday yozuv atomar, aralashmaydi"
-      - "Qator 200 bayt, lekin `printf` ning stdio buferi orqali ko'p `write` ga bo'linib chiqsa"
-      - "Qator 200 KB bo'lsa"
-      - "Pipe sig'imi 64 KB dan kichik bo'lsa"
+      - "Har qator bitta `write()` bilan yozilsa: n <= PIPE_BUF (4096) yozuv atomar"
+      - "Har qator `printf` stdio buferi orqali bir necha `write` ga bo'linib chiqsa"
+      - "Har bir qator 200 KB bo'lib, baribir bitta `write()` chaqiruvi bilan yozilsa"
+      - "Pipe sig'imi 64 KB dan kichik qilinib, qatorlar bir necha bo'lakda yozilsa"
     answer: 0
     explain: "POSIX va Linux: PIPE_BUF (4096) baytgacha bo'lgan yozuv atomar. Agar qator bir necha `write` ga bo'linsa (stdio bufer tugab, yarim qator yozilsa), yarmi boshqa jarayon yozuvi bilan aralashishi mumkin. Real o'lchovda 60000 baytlik yozuvlar uch yozuvchida yuzlab marta aralashdi, 100 va 4096 baytlilar bir marta ham."
   - q: "`ls -l` chiqishida `prw-r--r-- 1 root root 0 ... /var/run/app.fifo`. Fayl hajmi 0. Dastur unga yozayotgan paytda hech kim o'qimasa nima bo'ladi?"
     options:
-      - "Ma'lumot diskka yoziladi, keyin o'quvchi uni o'qiydi"
-      - "Yozuvchi `open()` da bloklanadi (o'quvchi paydo bo'lguncha), O_NONBLOCK bilan ochilsa `ENXIO` oladi, ochilgan FIFO'ga o'quvchisiz yozilsa SIGPIPE"
-      - "Ma'lumot yo'qoladi, lekin dastur davom etadi"
-      - "Kernel FIFO'ni avtomatik oddiy faylga aylantiradi"
+      - "Ma'lumot diskdagi faylga yoziladi va o'quvchi uni keyin o'qiydi"
+      - "`open()` o'quvchini kutib bloklanadi (O_NONBLOCK: `ENXIO`)"
+      - "Kernel ma'lumotni tashlaydi va yozuvchi xatosiz davom etaveradi"
+      - "Kernel FIFO'ni oddiy faylga aylantirib, baytlarni unda saqlaydi"
     answer: 1
     explain: "FIFO fayl tizimida faqat nom; ma'lumot kernel bufer'ida, diskka tushmaydi (hajm 0). Ochilishda ikkala uch kerak: blokirovkali `open` sherikni kutadi (real tajribada wchan `wait_for_partner`). O_NONBLOCK bilan faqat o'qish uchun ochish darhol o'tadi, faqat yozish uchun ochish (o'quvchi yo'q bo'lsa) `ENXIO` beradi."
   - q: "Node.js `child_process.spawn` bilan ishga tushirilgan bola 200 KB stdout yozadi, ota jarayon `stdout` ga 'data' listener qo'shmagan. Bola nima qiladi?"
     options:
-      - "Bola chiqishni tashlab yuboradi va davom etadi"
-      - "Node.js avtomatik cheksiz bufer ajratadi"
-      - "Bola darhol SIGPIPE oladi"
-      - "Bola bufer to'lganda `write` da bloklanib qoladi, ota o'qishni boshlagach davom etadi: stdio kanali cheklangan va o'qilmasa orqaga bosim beradi"
+      - "Bola bufer to'lgach ortiqcha chiqishni tashlab yuboradi va ishini davom ettiradi"
+      - "Node.js ota tomonda cheksiz bufer ajratadi, shuning uchun bola to'xtamasdan tugaydi"
+      - "Bola darhol SIGPIPE oladi, chunki ota 'data' listener qo'shmagani uchun o'qish uchi yopiq"
+      - "Bola bufer to'lganda `write` da bloklanadi va ota o'qishni boshlagach davom etadi"
     answer: 3
     explain: "Real tajribada bola `sock_alloc_send_pskb` da qotib qoldi (libuv stdio uchun pipe emas, socketpair ishlatadi) va ota o'qishni boshlagach 200000 baytni to'liq berdi. Xulosa: bola jarayonning stdout va stderr'ini har doim o'qing yoki `stdio: 'ignore'`/`'inherit'` qiling."
   - q: "Nega pipe kapasitetiga tayanib dastur yozish tavsiya etilmaydi (masalan, 'bir marta 64 KB yozsam bloklanmayman')?"
     options:
-      - "Chunki pipe sig'imi 4096 bayt va hech qachon o'zgarmaydi"
-      - "Chunki yozish har doim bloklanmaydi"
-      - "Sig'im amalga oshirishga bog'liq: Linux'da 16 sahifa, lekin F_SETPIPE_SZ, pipe-max-size, foydalanuvchi limitlari va O_DIRECT rejimi uni o'zgartiradi (packet rejimida 16 ta yozuv)"
-      - "Chunki kapasitet faqat root uchun o'qiladi"
+      - "Pipe sig'imi hamma tizimda 4096 bayt, kattaroq yozuv esa doim bloklanib qoladi"
+      - "Pipe'ga yozish hech qachon bloklanmaydi, ortiqcha baytlar jimgina tashlab yuboriladi"
+      - "Sig'im amalga oshirishga bog'liq va sozlama, limit yoki rejim bilan o'zgaradi"
+      - "Sig'imni faqat root o'qiy oladi, oddiy dastur uni oldindan bila olmaydi"
     answer: 2
     explain: "man sahifa aniq aytadi: ilova sig'imga tayanmasligi, o'quvchi ma'lumotni imkon qadar tez iste'mol qilishi kerak. Real o'lchovda default 65536, `F_SETPIPE_SZ(100000)` 131072 ga yaxlitlandi, packet rejimida bir baytlik yozuvlar bilan faqat 16 ta joy bor. Boshqa tizimlarda (macOS, BSD) sig'im boshqacha."
 task:

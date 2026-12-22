@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Publisher'dagi jadvalda primary key yo'q, replica identity default. Jadval publication'ga kiritilgan (publish = insert, update, delete). Nima sodir bo'ladi?"
     options:
-      - "INSERT va UPDATE ishlaydi, faqat DELETE xato beradi"
-      - "Hamma o'zgarishlar subscriber'ga to'liq qator bilan yuboriladi"
-      - "INSERT ishlaydi, lekin UPDATE va DELETE publisher'da xato bilan to'xtaydi, replica identity o'rnatilmaguncha"
-      - "Subscriber qatorni o'zi topadi, hech narsa kerak emas"
+      - "INSERT va UPDATE o'tadi, DELETE esa publisher'da xato beradi"
+      - "Hamma o'zgarishlar subscriber'ga to'liq qator bilan avtomatik yuboriladi"
+      - "INSERT ishlaydi, UPDATE va DELETE esa publisher'da xato beradi"
+      - "Subscriber qatorni o'zi topadi, replica identity shart emas"
     answer: 2
     explain: "Yangilanadigan qatorni subscriber'da topish uchun kalit kerak. PK ham, REPLICA IDENTITY ham yo'q bo'lsa publisher UPDATE va DELETE'ni rad etadi. Yechim: PK qo'shish, REPLICA IDENTITY USING INDEX yoki oxirgi chora sifatida REPLICA IDENTITY FULL (butun qator kalit bo'ladi, subscriber'da sekin)."
   - q: "Logical replication orqali nima avtomatik ko'chadi?"
     options:
-      - "Jadvallardagi INSERT, UPDATE, DELETE (va TRUNCATE); DDL ko'chmaydi"
-      - "Hamma narsa: jadval, indeks, rol va DDL"
-      - "Faqat INSERT'lar"
-      - "Fizik bloklar: subscriber primary'ning aniq nusxasi bo'ladi"
+      - "INSERT, UPDATE, DELETE va TRUNCATE; DDL ko'chmaydi"
+      - "Hammasi: jadval va indeks ta'riflari, rollar hamda DDL"
+      - "INSERT'lar; UPDATE va DELETE subscriber'ga yetib bormaydi"
+      - "Fizik bloklar: subscriber publisher'ning aniq nusxasi bo'ladi"
     answer: 0
     explain: "Logical replication qator o'zgarishlarini yuboradi. DDL (CREATE/ALTER TABLE) ko'chmaydi: sxemani subscriber'da qo'lda yaratish va bir xil saqlash kerak. Large object'lar ham ko'chmaydi; sequence'lar PostgreSQL 19'dan alohida ko'chiriladi. Fizik bloklar nusxasi - bu streaming replikatsiya (82-dars)."
   - q: "Subscriber'dagi apply worker insert_exists konflikti bilan to'xtadi. Hujjat bo'yicha to'g'ri harakat qaysi?"
     options:
-      - "Subscription'ni o'chirib qayta yaratish, albatta"
-      - "Subscriber'dagi to'qnashayotgan qatorni tuzatish, yoki log'dagi finish LSN bilan ALTER SUBSCRIPTION ... SKIP; SKIP butun tranzaksiyani o'tkazib yuboradi"
-      - "Publisher'da wal_level'ni o'zgartirish"
-      - "Hech narsa: PostgreSQL konfliktni avtomatik hal qiladi"
+      - "Subscription'ni albatta o'chirib, initial sync bilan qayta yaratish"
+      - "Qatorni tuzatish yoki finish LSN bilan tranzaksiyani SKIP qilish"
+      - "Publisher'da `wal_level`'ni o'zgartirib, serverni restart qilish"
+      - "Kutib turish: PostgreSQL konfliktni o'zi avtomatik hal qiladi"
     answer: 1
     explain: "Xato bilan tugagan konflikt replikatsiyani to'xtatadi va qo'lda hal qilinadi: subscriber'da ma'lumot yoki ruxsatni o'zgartirish yoki tranzaksiyani SKIP qilish. SKIP butun tranzaksiyani o'tkazadi, jumladan konfliktga aloqasiz o'zgarishlarni ham, shuning uchun subscriber nomuvofiq bo'lib qolishi mumkin."
   - q: "Nima uchun logical replication katta versiya yangilash va migratsiya uchun mos, fizik streaming esa emas?"
     options:
-      - "Logical replication tezroq ishlaydi"
-      - "Logical replication WAL'ni saqlamaydi"
-      - "Logical replication faqat o'qish uchun standby beradi"
-      - "Subscriber alohida, yozuvga ochiq server: boshqa major versiya, boshqa indekslar, hatto boshqa sxema bo'lishi mumkin"
+      - "Logical replication tezroq, chunki u qatorlar o'rniga tayyor sahifalarni yuboradi"
+      - "Logical replication WAL'siz ishlaydi, shuning uchun versiya farqi sezilmaydi"
+      - "Logical subscriber faqat o'qiydi, shuning uchun uni yangilash ancha xavfsizroq"
+      - "Subscriber alohida, yozuvga ochiq server: versiyasi boshqa bo'la oladi"
     answer: 3
     explain: "Fizik replikatsiya baytma-bayt nusxa: bir xil major versiya va arxitektura kerak, standby faqat o'qiydi. Logical subscriber mustaqil yozuvga ochiq server, shuning uchun versiyalar o'rtasida migratsiya, tanlab ko'chirish va qo'shimcha indekslar mumkin. Narxi: DDL, sequence'lar va konfliktlarni qo'lda boshqarish."
   - q: "Publication'da jadval uchun `WHERE (status = 'paid')` row filter va (id, customer, amount) column list berilgan. pg_publication_tables nima ko'rsatadi?"
     options:
-      - "Faqat jadval nomi; filter va ustunlar subscription'da saqlanadi"
-      - "tablename, attnames (ko'chiriladigan ustunlar) va rowfilter ustunlari"
-      - "Filter faqat DELETE'ga qo'llanadi"
-      - "Publication row filter'ni qo'llab-quvvatlamaydi"
+      - "Faqat jadval nomi: filter va ustunlar ro'yxati subscription'da saqlanadi"
+      - "tablename, ko'chadigan ustunlar (attnames) va rowfilter ifodasi"
+      - "rowfilter faqat DELETE uchun, attnames esa bo'sh bo'ladi"
+      - "Xato: publication row filter va column list'ni qabul qilmaydi"
     answer: 1
     explain: "pg_publication_tables'da attnames ko'chadigan ustunlarni va rowfilter filter ifodasini ko'rsatadi. Filter publisher tomonida baholanadi. UPDATE/DELETE filter'ida faqat replica identity ustunlari ishlatilishi mumkin, chunki eski qiymatni topish kerak."
   - q: "Partitioned jadval publication'ga kiritilgan, publish_via_partition_root o'chiq. Subscriber'ga o'zgarishlar qaysi jadval nomi bilan boradi?"
     options:
-      - "Har bir o'zgarish leaf partition (masalan, orders_2026_01) nomi bilan boradi"
-      - "Har doim parent jadval nomi bilan"
-      - "Partitioned jadvallar replikatsiya qilinmaydi"
-      - "Faqat default partition nomi bilan"
+      - "Har bir o'zgarish o'z leaf partition'i nomi bilan boradi"
+      - "Har bir o'zgarish ildiz (parent) jadval nomi bilan yuboriladi"
+      - "Yuborilmaydi: partitioned jadvallar logical replikatsiya qilinmaydi"
+      - "Barcha o'zgarishlar default partition nomi bilan yuboriladi"
     answer: 0
     explain: "Default holatda o'zgarish leaf partition nomi bilan yuboriladi, subscriber'da bir xil partition tuzilmasi bo'lishi kerak. publish_via_partition_root = true bo'lsa o'zgarishlar ildiz (parent) jadval nomi bilan yuboriladi va subscriber'da partition tuzilmasi boshqacha bo'lishi mumkin (88-dars)."
 task:

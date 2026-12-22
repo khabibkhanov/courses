@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Targets sahifasida ingest-api DOWN, xato: context deadline exceeded. Scrape_interval 15s, scrape_timeout default. Nima bo'lgan?"
     options:
-      - "Prometheus target'ga ulana olmayapti, chunki firewall yopiq; bu xato faqat shuni anglatadi"
-      - "Metrikalar formati noto'g'ri, parse xatosi chiqqan"
-      - "Prometheus xotirasi to'lgan"
-      - "Scrape so'rovi scrape_timeout ichida tugamadi (target sekin javob beryapti yoki endpoint juda katta); timeout interval'dan oshmasligi kerak, shuning uchun uni ko'tarish o'rniga endpoint'ni tezlashtirish yoki qatorlarni kamaytirish kerak"
+      - "Firewall target'ni yopgan: bu xato ulanish rad etilganida chiqadigan xabar"
+      - "`/metrics` formati buzilgan: Prometheus javobni parse qilishga ulgurmaydi"
+      - "Prometheus xotirasi to'lgan va yangi namunalarni yozishga joy qolmagan"
+      - "Target `scrape_timeout` ichida javobni to'liq qaytarishga ulgurmayapti"
     answer: 3
     explain: "Context deadline exceeded - HTTP so'rov belgilangan muddatda javob olmagan. Ulanish rad etilsa xato 'connection refused' bo'ladi, parse xatosida esa format haqidagi xabar. Timeout interval'dan katta bo'la olmaydi (konfiguratsiya xatosi), shuning uchun asosiy chora endpoint'ni yengillashtirish."
   - q: "Scrape interval 60s. Dashboard'dagi rate(ingest_points_total[1m]) bo'sh qaytadi, [2m] esa ishlaydi. Nega?"
     options:
-      - "Oyna ichida kamida ikki namuna bo'lishi kerak; 60s interval'da 1 daqiqalik chap-ochiq oyna (t-60s, t] odatda bitta namuna oladi. Oyna kamida interval'dan 2 baravar, tavsiya: 4 baravar katta bo'lsin"
-      - "[1m] sintaksisi noto'g'ri, daqiqa 'min' deb yoziladi"
-      - "rate() faqat 2 daqiqa va undan katta oynalarni qabul qiladi"
-      - "Prometheus 1m oynada ma'lumotlarni saqlamaydi"
+      - "1 daqiqalik oynaga odatda bitta namuna tushadi, `rate` uchun ikkita kerak"
+      - "`[1m]` sintaksisi noto'g'ri: PromQL'da daqiqa `[1min]` ko'rinishida yoziladi"
+      - "`rate()` funksiyasi 2 daqiqa va undan katta oynalarnigina qabul qiladi"
+      - "Prometheus 2 daqiqadan qisqa oralig'dagi namunalarni diskda saqlamaydi"
     answer: 0
     explain: "rate hisoblash uchun oyna ichida kamida ikki namuna kerak. 60s interval'da (t-60s, t] oyna odatda faqat bitta namunani oladi, shuning uchun natija bo'sh. Sintaksis to'g'ri (1m), cheklov 2 daqiqadan emas, namunalar sonidan. Prometheus oynadan qisqa muddatni ham saqlaydi."
   - q: "Kubernetes'da ingest-api pod'lari har deploy'da yangi IP oladi. Static_configs'dagi IP ro'yxatini kim yangilaydi?"
     options:
-      - "Har deploy'dan keyin prometheus.yml'ni qo'lda o'zgartirib reload qilish"
-      - "Pod'larga doimiy IP berish"
-      - "kubernetes_sd_configs: Prometheus Kubernetes API'dan pod'larni topadi, relabel_configs esa qaysilarini scrape qilishni va qanday label berishni belgilaydi"
-      - "Pushgateway'ga o'tish: pod'lar o'zi yuboradi"
+      - "Har deploy'dan keyin `prometheus.yml`ni qo'lda tahrirlab, reload qilib turish"
+      - "Har pod'ga doimiy IP berib, `static_configs` ro'yxatini o'zgartirmaslik"
+      - "`kubernetes_sd_configs`: pod'lar Kubernetes API orqali avtomatik tarzda topiladi"
+      - "Pushgateway'ga o'tish: uzoq ishlaydigan pod'lar metrikani o'zlari yuboradi"
     answer: 2
     explain: "Service discovery target ro'yxatini avtomatik yangilaydi: o'zgarishlar API'dan olinadi. Qo'lda yangilash ishonchsiz va sekin. Pod IP'sini qotirib bo'lmaydi (pod abstraksiyasi). Pushgateway uzoq ishlaydigan servislar uchun mo'ljallanmagan: up va staleness'ni yo'qotadi."
   - q: "Kechasi ishlaydigan va 20 soniyada tugaydigan cron vazifasi (scrape interval 1m) o'z metrikasini ko'rsatmoqchi. Pull modelida muammo nima va rasmiy chora qaysi?"
     options:
-      - "Muammo yo'q: Prometheus jarayon tugagandan keyin ham scrape qiladi"
-      - "Jarayon scrape'dan oldin tugab qolishi mumkin; tugashdan oldin natijani Pushgateway'ga yuborish (push) va Prometheus uni scrape qiladi. Pushgateway serverdan kelgan qatorlarni o'zi o'chirmaydi, shuning uchun ishlatilmagan guruhlar tozalanishi kerak"
-      - "scrape_interval'ni 1 soniyaga tushirish"
-      - "Cron vazifalarni metrika bilan o'lchab bo'lmaydi"
+      - "Muammo yo'q: Prometheus tugagan jarayonning oxirgi qiymatini keyin ham scrape qiladi"
+      - "Job scrape'dan oldin tugashi mumkin: natijani Pushgateway'ga yuborib, undan scrape qilish"
+      - "Job interval'dan qisqa: global `scrape_interval`ni 1 soniyaga tushirish rasmiy chora"
+      - "Qisqa cron vazifani o'lchab bo'lmaydi: pull modeli doimiy servislar uchun xolos"
     answer: 1
     explain: "Qisqa jarayon scrape'ga ulgurmaydi. Pushgateway aynan service-level batch job'lar uchun: job natijasini yuboradi, Prometheus Pushgateway'dan scrape qiladi. Uning nozik joyi: qiymat o'chirilmaguncha qoladi, shuning uchun eski guruhlarni tozalash va timestamp metrikasini (oxirgi muvaffaqiyat vaqti) yuborish kerak. 1s interval hamma target'ni og'irlashtiradi va baribir kafolat bermaydi."
   - q: "ingest-api pod'i to'xtatildi. 13 soniyadan keyin (scrape_interval 5s) up{job=\"ingest-api\"} 0, http_requests_total esa instant so'rovda bo'sh. last_over_time(http_requests_total[5m]) esa eski qiymatni qaytaradi. Nega?"
     options:
-      - "Prometheus 5 daqiqa kutib, keyin qatorlarni o'chiradi"
-      - "Ma'lumot disk'dan o'chib ketgan, last_over_time esa keshdan o'qiydi"
-      - "Muvaffaqiyatsiz scrape'da Prometheus shu target'ning oldingi qatorlariga staleness marker yozadi: instant so'rovda ular darhol ko'rinmay qoladi (5 daqiqalik lookback kutilmaydi), lekin namunalar TSDB'da turibdi va range funksiyalar ularni ko'radi"
-      - "Bu xato (bug): up=0 bo'lsa hamma narsa o'chishi kerak"
+      - "Prometheus target o'lganidan 5 daqiqa o'tgach qatorlarni o'chiradi, xolos"
+      - "Namunalar diskdan o'chib ketgan, `last_over_time` esa ularni keshdan o'qiydi"
+      - "Staleness marker qatorni instant so'rovdan yashiradi, namunalar qoladi"
+      - "Bu bug: `up` 0 bo'lsa, range funksiyalar ham eski namunalarni ko'rmasligi kerak"
     answer: 2
     explain: "Staleness marker maxsus qiymat: shu qator shu vaqtdan boshlab yo'q deb belgilaydi. Instant selector oxirgi namunani lookback ichida qidiradi, lekin marker topilsa qator chiqarib tashlanadi. Eski namunalar saqlanadi, last_over_time ularni oynada topadi (96-dars)."
   - q: "30 pod, har birida 150 qator, scrape_interval 15s, retention 15d. Hujjatdagi formula (1-2 bayt/namuna) bo'yicha disk hajmi nechaga yaqin?"
     options:
-      - "80 MB atrofida"
-      - "0.4-0.8 GB (4500 qator / 15 s = 300 namuna/s; 15 kun x 86400 x 300 = 389 mln namuna; x 1-2 bayt)"
-      - "8 GB atrofida"
-      - "80 GB atrofida"
+      - "80-160 MB"
+      - "0.4-0.8 GB"
+      - "4-8 GB"
+      - "40-80 GB"
     answer: 1
     explain: "Hujjat formulasi: retention_soniya x namuna/soniya x bayt/namuna. 4500/15 = 300 namuna/s; 15 x 86400 x 300 = 388.8 mln namuna; 1-2 baytda 0.39-0.78 GB. Ushbu darsda shovqinli sintetik ma'lumotda 2.3 bayt/namuna o'lchandi (indeks bilan), ya'ni 0.9 GB. Boshqa variantlar 10 yoki 100 baravar xato."
 task:

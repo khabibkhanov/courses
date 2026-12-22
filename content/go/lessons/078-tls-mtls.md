@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "mTLS server uchun qaysi `ClientAuth` qiymati klient sertifikatini talab qiladi VA uni `ClientCAs` bo'yicha tekshiradi?"
     options:
-      - "tls.RequestClientCert"
-      - "tls.RequireAnyClientCert"
-      - "tls.VerifyClientCertIfGiven"
-      - "tls.RequireAndVerifyClientCert"
+      - "tls.RequestClientCert + ClientCAs, RootCAs"
+      - "tls.RequireAnyClientCert + ClientCAs, RootCAs"
+      - "tls.VerifyClientCertIfGiven + ClientCAs, RootCAs"
+      - "tls.RequireAndVerifyClientCert + ClientCAs"
     answer: 3
     explain: "RequestClientCert sertifikat so'raydi, lekin berilmasa ham, noto'g'ri bo'lsa ham o'tkazadi. RequireAnyClientCert talab qiladi, lekin zanjirni tekshirmaydi. VerifyClientCertIfGiven sertifikat berilmasa o'tkazadi. Faqat RequireAndVerifyClientCert ham talab qiladi, ham ClientCAs bo'yicha tekshiradi."
   - q: "Lokal sinovda klient serverga ishonmaydigan boshqa CA imzolagan sertifikatni bergan holda ulandi. Xato `remote error: tls: certificate required` chiqdi (`bad certificate` emas). Nega?"
     options:
-      - "Klient o'z sertifikatini umuman yubormadi: server so'ragan CA ro'yxatiga mos sertifikat topilmagani uchun Go client ro'yxatsiz sertifikat taklif qilmaydi, server esa sertifikat talab qilgan edi"
-      - "Server sertifikatni o'qidi va muddatini tekshirdi"
-      - "Klient TLS 1.0 ishlatdi"
-      - "Server CA'sini bilmagani uchun 'certificate required' xabarini yubordi"
+      - "Go client server so'ragan CA ro'yxatiga mos sertifikat topmadi va hech narsa yubormadi"
+      - "Server sertifikatni o'qib, muddati o'tganini aniqladi va shu alert'ni yubordi"
+      - "Klient TLS 1.0 ishlatgani uchun sertifikat xabari serverga yetib bormadi"
+      - "Server o'z CA'sini yuklay olmagani uchun har qanday sertifikatga shunday javob berdi"
     answer: 0
     explain: "TLS 1.3 da server CertificateRequest ichida qabul qiladigan CA'lar ro'yxatini yuboradi. Go client faqat shu ro'yxatga mos sertifikatni tanlaydi; topilmasa, sertifikatsiz davom etadi. RequireAndVerifyClientCert bo'lgani uchun server 'certificate required' alert bilan uzadi."
   - q: "Klient sertifikati ishonchli CA tomonidan imzolangan, lekin amal qilish muddati o'tgan. mTLS server (RequireAndVerifyClientCert) bilan lokal sinovda qanday xato chiqdi?"
@@ -40,34 +40,34 @@ quiz:
     explain: "Server klient sertifikatini ClientCAs bo'yicha tekshiradi, muddat ham shu tekshiruvning bir qismi. Xato alert sifatida klientga 'expired certificate' ko'rinishida qaytdi. Zanjir to'g'ri bo'lgani uchun 'unknown authority' emas."
   - q: "Jamoa 'sertifikat xatosi chiqayapti' deb klient konfiguratsiyasiga `InsecureSkipVerify: true` qo'ydi. Bu nimaga olib keladi?"
     options:
-      - "Faqat hostname tekshiruvi o'chadi, zanjir tekshiruvi qoladi"
-      - "Server sertifikati zanjiri va host nomi tekshirilmaydi: shifrlash bor, lekin kim bilan gaplashayotganingiz noma'lum, man-in-the-middle xavfi paydo bo'ladi. To'g'ri yo'l: RootCAs va ServerName"
-      - "Faqat TLS 1.0 yoqiladi"
-      - "Hech narsa o'zgarmaydi, bu faqat log darajasini pasaytiradi"
+      - "Faqat host nomi tekshiruvi o'chadi, sertifikat zanjiri esa avvalgidek tekshiriladi"
+      - "Zanjir ham, host nomi ham tekshirilmaydi: man-in-the-middle xavfi paydo bo'ladi"
+      - "Shifrlash butunlay o'chadi va ma'lumot tarmoq bo'ylab ochiq matnda yuboriladi"
+      - "Ulanish xavfsizligi o'zgarmaydi, faqat sertifikat xatolari log'ga yozilmay qoladi"
     answer: 1
     explain: "InsecureSkipVerify sertifikat zanjiri va host nomi tekshiruvini o'chiradi. Topshiriqdagi sinov ham shuni ko'rsatdi: starter versiya nomi mos kelmaydigan va ishonchsiz serverga ham ulandi. Ishonchli CA'ni RootCAs ga qo'shing, ServerName ni to'g'ri qo'ying."
   - q: "Servis Go 1.23 dan 1.24 ga yangilangandan keyin eski korporativ firewall ortidagi bitta serverga TLS handshake timeout bera boshladi. Kod o'zgarmagan, `CurvePreferences` nil. Eng ehtimolli sabab va yechim?"
     options:
-      - "TLS 1.3 ishlatilmagani uchun: MinVersion ni TLS 1.0 ga tushirish"
-      - "Go 1.24 da sertifikat zanjirlari qat'iylashgan: InsecureSkipVerify yoqish"
-      - "Go 1.24 default'da gibrid post-quantum X25519MLKEM768 ni yoqdi: ClientHello kattalashdi va katta yozuvni noto'g'ri qayta ishlaydigan serverlar timeout beradi. `GODEBUG=tlsmlkem=0` yoki CurvePreferences ni aniq berish, ammo avvalo serverni tuzatish"
-      - "Go 1.24 HTTP/2 ni majburan yoqdi"
+      - "Go 1.24 TLS 1.3 ni majburiy qildi, shuning uchun `MinVersion` ni TLS 1.0 ga tushirish kerak"
+      - "Go 1.24 zanjir tekshiruvini qat'iylashtirdi, `InsecureSkipVerify` ni yoqish kerak"
+      - "X25519MLKEM768 default yoqilib, ClientHello kattalashdi: `GODEBUG=tlsmlkem=0` qo'ying"
+      - "Go 1.24 TLS ulanishlarda HTTP/2 ni majburan yoqdi: `GODEBUG=http2client=0` qo'yish kerak"
     answer: 2
     explain: "Go 1.24 release notes: X25519MLKEM768 CurvePreferences nil bo'lganda default yoqildi va tlsmlkem=0 uni qaytaradi; notes xuddi shu timeout holatini tilga oladi. Go 1.26 yana SecP256r1MLKEM768 va SecP384r1MLKEM1024 ni default qildi (tlssecpmlkem=0). Bu vaqtinchalik chora, asosiy yechim muammoli serverni yangilash."
   - q: "mTLS server session ticket'larni yoqilgan holda ishlaydi. Qurilma sertifikati bekor qilindi (revoke), lekin qurilma qayta ulanganda server uni qabul qildi. Mumkin bo'lgan sabab?"
     options:
-      - "Go server har handshake'da OCSP so'rovi yuboradi, lekin OCSP javobi kechikdi"
-      - "Qayta ulanish session resumption orqali bo'ldi: Go 1.21 dan server tiklangan ulanishlarda klient sertifikatini qayta tekshirmaydi (faqat muddatini ko'radi), shuning uchun revoke tekshiruvi ham ishga tushmadi"
-      - "Server bekor qilingan sertifikatlarni 24 soat keshlaydi"
-      - "Go sertifikatlarni faqat TLS 1.3 da tekshiradi, TLS 1.2 da tekshirmaydi"
+      - "Go server har handshake'da OCSP so'rovi yuboradi, lekin bu safar javob kechikib qoldi"
+      - "Sessiya tiklangan: Go 1.21 dan server bunday ulanishda klient sertifikatini qayta tekshirmaydi"
+      - "Go server bekor qilingan sertifikatlar ro'yxatini 24 soat davomida keshda saqlaydi"
+      - "Go sertifikatni faqat TLS 1.3 da tekshiradi, bu ulanish esa TLS 1.2 orqali tiklangan"
     answer: 1
     explain: "Release notes (Go 1.21): serverlar tiklangan ulanishlar uchun klient sertifikatini tekshirmaydi, VerifyPeerCertificate ham chaqirilmaydi, faqat muddat ko'riladi. Bekor qilishni tezroq kuchga kiritish uchun qisqa muddatli sertifikatlar, qisqa ticket muddati yoki VerifyConnection'da qo'shimcha tekshiruv ishlatiladi. Go o'zi CRL yoki OCSP tekshiruvini bajarmaydi, shuning uchun OCSP variantlari ham noto'g'ri."
   - q: "mTLS muvaffaqiyatli o'rnatildi. Handler `r.TLS.PeerCertificates[0].Subject.CommonName` ni 'tracker-0042' deb o'qidi va shu bo'yicha ruxsat berdi. Nima yetishmaydi?"
     options:
-      - "Hech narsa: autentifikatsiya va avtorizatsiya bir xil narsa"
-      - "Avtorizatsiya: sertifikat shu qurilma haqiqiy ekanini isbotlaydi, lekin u qaysi resurslarga ruxsatli ekanini ma'lumotlar bazasi yoki siyosat bilan tekshirish kerak; shuningdek identifikator uchun CN o'rniga SAN ishlatish tavsiya etiladi"
-      - "Sertifikat TLS 1.2 da bo'lishi kerak edi"
-      - "r.TLS faqat HTTP/1.0 da to'ldiriladi"
+      - "Hech narsa: tekshirilgan sertifikatning o'zi qurilmaga barcha kerakli ruxsatlarni beradi"
+      - "Avtorizatsiya: qurilma nimalarga ruxsatli ekanini baza yoki siyosatdan ham tekshirish kerak"
+      - "TLS versiyasini tekshirish: `CommonName` faqat TLS 1.2 ulanishida ishonchli bo'ladi"
+      - "Sertifikat zanjirini handler ichida qo'lda qayta tekshirish, chunki server uni ko'rmaydi"
     answer: 1
     explain: "mTLS faqat 'kim' savoliga javob beradi (autentifikatsiya). Qurilma qaysi buyruqni bajarishi mumkinligi alohida avtorizatsiya qarori. Identifikator sifatida zamonaviy amaliyot SAN (DNS/URI) ishlatadi, CN esa eskirgan."
 task:

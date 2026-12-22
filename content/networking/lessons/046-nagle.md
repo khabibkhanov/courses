@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Ikki tomonda tcpdump qilindi: mijoz 20 baytlik header yubordi, 40 ms hech narsa bo'lmadi, keyin server bo'sh ACK yubordi va shu zahoti mijoz 100 baytlik body'ni yubordi. Bu 40 ms nimadan?"
     options:
-      - "Server ilovasi header'ni 40 ms qayta ishladi"
-      - "Mijozdagi Nagle body'ni ushlab turdi (header tasdiqlanmagan), serverdagi delayed ACK esa tasdiqni kechiktirdi"
-      - "Router paketni 40 ms navbatda ushladi"
-      - "Mijoz RTO taymeri tugashini kutdi va header'ni qayta yubordi"
+      - "Server ilovasi header'ni 40 ms qayta ishladi va ACK'ni shundan keyin yubordi"
+      - "Mijozda Nagle body'ni ushlab turdi, serverda delayed ACK tasdiqni kechiktirdi"
+      - "Router header paketini navbatda 40 ms ushlab turib, keyin serverga o'tkazdi"
+      - "Mijoz RTO tugashini kutdi va yo'qolgan header'ni 40 ms dan keyin qayta yubordi"
     answer: 1
     explain: "Body kichik segment, header esa hali tasdiqlanmagan, shuning uchun Nagle uni yubormaydi. Server esa bitta kichik segment uchun ACK'ni kechiktiradi va ACK taymer tugagach ketadi. Ikki mexanizm bir-birini kutadi. Ilova qayta ishlashi ACK'ga ta'sir qilmaydi (ACK kernel'da), router bo'lsa body hali yuborilmagan edi, qayta yuborish esa segment yo'qolganda bo'ladi, bu yerda yo'qolish yo'q."
   - q: "Kod `socket.write(header); socket.write(body);` ko'rinishida va har so'rovda 40 ms yo'qotilmoqda. Nagle yoqilgan holda ham muammoni yo'qotadigan eng ishonchli o'zgartirish qaysi?"
     options:
-      - "Serverda TCP_NODELAY o'rnatish, chunki ACK'ni server yuboradi"
-      - "Mijozda `setKeepAlive(true)` chaqirish"
-      - "Header'dan keyin body'ni 1 ms kechiktirib yozish"
-      - "Header va body'ni tarmoqqa chiqishidan oldin bitta buferga birlashtirib, bitta write bilan yuborish"
+      - "Serverda TCP_NODELAY o'rnatish, chunki kechikayotgan ACK'ni aynan server yuboradi"
+      - "Mijozda `setKeepAlive(true)` chaqirib, ushlanib qolgan bo'lakni turtib yuborish"
+      - "Body'ni header'dan 1 ms keyin yozib, ikkalasini alohida segmentlarga ajratish"
+      - "Header va body'ni bitta buferga birlashtirib, bitta write qilish"
     answer: 3
     explain: "Bitta write bitta (yoki to'liq) segment bo'lib chiqadi: Nagle ushlab turadigan kichik ikkinchi bo'lak umuman bo'lmaydi. Server tomondagi TCP_NODELAY mijozning Nagle qoidasiga ta'sir qilmaydi, keepalive esa boshqa mexanizm. Kechiktirish muammoni yo'qotmaydi, faqat vaqtni almashtiradi."
   - q: "Simulyatorda treker 2 ms oralig'ida 50 ta 40 baytlik nuqta yozdi: Nagle bilan 3 segment va oxirgi bayt 214 ms da, TCP_NODELAY bilan 50 segment va 158 ms da yetdi. Bu natijadan qaysi xulosa to'g'ri?"
     options:
-      - "Nagle yo'lga kam segment chiqaradi, lekin nuqtalar tasdiqni kutgani uchun oxirgi bayt kechroq yetadi: bu throughput va latency almashinuvi"
-      - "Nagle har doim ham tezroq, chunki segmentlar kam"
-      - "TCP_NODELAY ma'lumotni siqadi, shuning uchun tezroq"
-      - "Farq faqat modelda bor, real Linux'da Nagle hech narsani o'zgartirmaydi"
+      - "Nagle kam segment yuboradi, lekin latency oshadi: throughput va latency almashinuvi"
+      - "Nagle har doim tezroq, chunki kam segment header xarajatini va kechikishni kamaytiradi"
+      - "TCP_NODELAY ma'lumotni siqib yuboradi, shuning uchun oxirgi bayt tezroq yetib boradi"
+      - "Bu farq faqat modelda bor: real Linux'da Nagle mayda yozuvlarni umuman to'plamaydi"
     answer: 0
     explain: "Nagle mayda yozuvlarni bitta segmentga yig'adi (paket va header xarajati kam), lekin har yig'ilgan bo'lak oldingi ACK'ni kutadi, shuning uchun latency oshadi. Siqish yo'q. Real Linux'da ham kichik write'lar tasdiqlanmagan ma'lumot bor paytda to'planadi (darsdagi real ushlash buni 40 ms bilan ko'rsatdi)."
   - q: "Real ushlashda ulanishning birinchi so'rovi 0.5 ms da, ikkinchi va uchinchisi 40 ms atrofida tugadi, kod esa har safar bir xil. Eng yaxshi izoh qaysi?"
     options:
-      - "Birinchi so'rovda DNS keshlangan edi"
-      - "Ikkinchidan boshlab router navbati to'lgan"
-      - "Ulanish boshida kernel ACK'larni kechiktirmaydi (quickack rejimi), keyin oddiy delayed ACK ishga tushadi va Nagle ushlab turgan bo'lak 40 ms kutadi"
-      - "Nagle faqat ulanishning ikkinchi so'rovidan boshlab yoqiladi"
+      - "Birinchi so'rovda DNS javobi keshda edi, keyingilarida esa qayta so'raldi"
+      - "Ikkinchi so'rovdan boshlab router navbati to'lib, paketlar kutib qoldi"
+      - "Boshida kernel ACK'ni darhol yuborgan, keyin kechiktira boshlagan"
+      - "Nagle algoritmi ulanishda faqat ikkinchi so'rovdan boshlab yoqiladi, xolos"
     answer: 2
     explain: "tcp.7 TCP_QUICKACK tavsifida kernel ichki holatga qarab quickack rejimiga kirib-chiqishi aytilgan; ushlashda ham ulanish boshidagi ACK'lar darhol ketgan. Bu hodisa so'rovlar soni kam testlarda muammoni yashirib qo'yadi: faqat uzoq yashovchi ulanishda ko'rinadi. DNS bu yerda umuman ishtirok etmaydi, loopback-darajadagi veth'da navbat bo'sh, Nagle esa har segment uchun tekshiriladi."
   - q: "Jamoadagi bir dasturchi 'TCP_NODELAY delayed ACK'ni ham o'chiradi' deb yozdi. Bu fikrga javob qaysi?"
     options:
-      - "To'g'ri: ikkalasi ham bitta sozlama"
-      - "Noto'g'ri: TCP_NODELAY faqat yuboruvchining Nagle qoidasini o'chiradi, delayed ACK qabul qiluvchida qoladi (uni TCP_QUICKACK bilan vaqtincha bosish mumkin)"
-      - "To'g'ri, lekin faqat Linux'da"
-      - "Noto'g'ri: delayed ACK'ni faqat router o'chira oladi"
+      - "To'g'ri: ikkalasi bitta sozlama, biri o'chsa ikkinchisi ham avtomatik o'chadi"
+      - "Noto'g'ri: TCP_NODELAY faqat yuboruvchidagi Nagle'ni o'chiradi, delayed ACK qoladi"
+      - "To'g'ri, lekin faqat Linux'da: kernel bu bayroq bilan ACK'ni ham darhol yuboradi"
+      - "Noto'g'ri: delayed ACK'ni ilova emas, faqat yo'ldagi router o'chirishi mumkin"
     answer: 1
     explain: "Ikki qoida turli tomonda: Nagle yuboruvchida (RFC 896, RFC 1122 4.2.3.4), delayed ACK qabul qiluvchida (RFC 1122 4.2.3.2). Ular birga 'o'lik vaqt' hosil qiladi, lekin sozlamalari alohida. TCP_QUICKACK doimiy emas: tcp.7 ga ko'ra kernel keyinchalik rejimni o'zi o'zgartiradi."
   - q: "Mijoz va server orasida bir tomonga 10 ms (RTT 20 ms). Mijoz Nagle yoqilgan holda header yozdi, 1 ms keyin body yozdi, server ikkalasi kelgach javob beradi. Serverda delayed ACK 40 ms. Mijozning javobni olish vaqti (header yozilgandan boshlab) qancha?"
@@ -62,10 +62,10 @@ quiz:
     explain: "Header 10 ms da yetadi, server ACK'ni 40 ms kechiktiradi va ACK mijozga yana 10 ms da keladi: 60 ms da body chiqadi. Body 10 ms da yetadi, javob yana 10 ms: jami 80 ms. Formula: max(gap, RTT + delayedAck) + RTT = max(1, 20 + 40) + 20. Nagle o'chirilgan bo'lsa 1 + 20 = 21 ms bo'lardi."
   - q: "Treker xizmati sekundiga minglab 30 baytlik yozuvni alohida write bilan yuboradi va TCP_NODELAY yoqilgan. Tarmoq provayderi paket soni (pps) bo'yicha cheklayapti. Muammo qayerda va nima qilish kerak?"
     options:
-      - "TCP_NODELAY paket sonini oshirmaydi, muammo boshqa joyda"
-      - "Nagle'ni qaytarish va delayed ACK'ni o'chirish"
-      - "Har write alohida paket bo'lib ketmoqda, har birida 40-50 baytlik header xarajati bor: yozuvlarni ilovada bitta write'ga yig'ish (batch) kerak"
-      - "Window scaling'ni yoqish kerak"
+      - "TCP_NODELAY paket sonini oshirmaydi: provayder limitini boshqa joydan izlash kerak"
+      - "Delayed ACK paketlarni ko'paytiryapti: Nagle'ni qaytarib, ACK'ni o'chirish kerak"
+      - "Har write alohida paket bo'lyapti: yozuvlarni ilovada batch qilish kerak"
+      - "Window kichik bo'lgani uchun yozuvlar maydalanyapti: window scaling'ni yoqish kerak"
     answer: 2
     explain: "TCP_NODELAY segmentni darhol yuboradi, ya'ni har mayda write alohida paket. Header (TCP/IP uchun odatda 40-52 bayt) foydali yukdan katta bo'ladi. To'g'ri yechim ilovada batch qilish yoki qisqa vaqt oynasida yig'ib yuborish. Nagle'ni qaytarish va ACK'ni o'chirish latency muammosini qayta yaratadi, window scaling esa bu masalaga aloqasiz."
 task:

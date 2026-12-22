@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`kubectl apply -f deploy.yaml` bajarildi, `kubectl get pods` da pod'lar yo'q, lekin Deployment bor va `READY 0/3`. ReplicaSet ham yo'q. Qaysi komponent ishlamayotgan bo'lishi mumkin?"
     options:
-      - "kube-scheduler: u pod yaratadi"
-      - "kubelet: u ReplicaSet'ni yaratadi"
-      - "kube-proxy: u Deployment'ni ReplicaSet'ga aylantiradi"
-      - "kube-controller-manager: Deployment controller ReplicaSet yaratadi, shuning uchun u ishlamasa Deployment obyekti bor, lekin undan keyingi obyektlar paydo bo'lmaydi"
+      - "kube-scheduler: u ReplicaSet va pod obyektlarini yaratib, node'ga biriktiradi"
+      - "kubelet: u Deployment'ni kuzatib, o'z node'ida ReplicaSet va pod yaratadi"
+      - "kube-proxy: u Deployment'ni ReplicaSet va Service qoidalariga aylantiradi"
+      - "kube-controller-manager: ReplicaSet'ni undagi Deployment controller yaratadi"
     answer: 3
     explain: "Obyektlar zanjiri: Deployment -> ReplicaSet -> Pod. Birinchi ikki bo'g'inni controller-manager ichidagi controller'lar yaratadi. Scheduler pod'ga node tanlaydi (pod bo'lgandan keyin), kubelet pod'ni node'da ishga tushiradi, kube-proxy esa faqat Service tarmoq qoidalari bilan band."
   - q: "Pod `Pending`, `kubectl describe pod` da `Events` bo'sh, `NODE` ustuni `<none>`. Birinchi navbatda qaysi komponentni tekshirasiz?"
     options:
-      - "kube-scheduler: pod'ga hali node biriktirilmagan (`spec.nodeName` bo'sh), uni scheduler biriktiradi"
-      - "container runtime: u image'ni tortishi kerak"
-      - "etcd: pod ma'lumoti yozilmagan"
-      - "kube-proxy: u pod'ga IP beradi"
+      - "kube-scheduler: node hali biriktirilmagan"
+      - "Container runtime: u image'ni torta olmagani uchun"
+      - "etcd: pod obyekti unga hali yozilib ulgurmagan"
+      - "kube-proxy: u pod'ga IP va tarmoq bera olmayapti"
     answer: 0
     explain: "Pod obyekti API'da bor (etcd ishlayapti), lekin node tanlanmagan. Image tortish va konteyner yaratish node tanlangandan keyin kubelet/runtime ishi, shuning uchun u holatda NODE to'ldirilgan bo'lardi. Pod IP'ni CNI beradi, kube-proxy emas."
   - q: "Control plane node'lari butunlay o'chdi. Boshqa worker node'lardagi ishlayotgan pod'larga nima bo'ladi?"
     options:
-      - "Hammasi darhol to'xtaydi, chunki kubelet API server'siz ishlay olmaydi"
-      - "Mavjud konteynerlar ishlashda davom etadi (kubelet o'z node'idagi pod'larni boshqaradi), lekin yangi pod'lar yaratilmaydi, qulaganlari tiklanmaydi va o'zgarishlarni qo'llab bo'lmaydi"
-      - "Hammasi boshqa node'ga ko'chadi"
-      - "Hech narsa o'zgarmaydi, hammasi odatdagidek ishlaydi, shu jumladan scale va deploy"
+      - "Bir necha soniyada to'xtaydi: kubelet API server'siz konteynerlarni o'chiradi"
+      - "Konteynerlar ishlayveradi, lekin scheduling, tiklash va o'zgartirish to'xtaydi"
+      - "Pod'lar sog'lom worker'larga ko'chadi: kubelet'lar buni o'zaro kelishib bajaradi"
+      - "Hech narsa o'zgarmaydi: scale va deploy'ni ham kubelet'lar o'zlari davom ettiradi"
     answer: 1
     explain: "Data plane control plane'dan mustaqil davom etadi: konteynerlar runtime ichida ishlaydi va kubelet ularni saqlaydi. Lekin loop'larni boshqaruvchi komponentlar yo'q: scheduler, controller'lar va API ishlamaydi. Ko'chish yoki scale ham controller'larsiz bo'lmaydi."
   - q: "k3s klasterida `ps` da `kube-apiserver`, `kube-scheduler` va `etcd` jarayonlari ko'rinmayapti. Bu nimani anglatadi?"
     options:
-      - "Klaster ishlamayapti, chunki bu komponentlar alohida jarayon bo'lishi shart"
-      - "Control plane k3s'da umuman yo'q, node'lar o'zlari boshqaradi"
-      - "k3s bu komponentlarni bitta `k3s server` jarayoniga qo'shgan va default'da etcd o'rniga SQLite (kine orqali) ishlatadi; funksional rollar saqlanadi, faqat jarayon chegarasi yo'q"
-      - "Bu komponentlar konteynerlarda ishlayapti, `docker ps` da ko'rinadi"
+      - "Klaster buzilgan: bu uchtasi har qanday distributivda alohida jarayon bo'lishi shart"
+      - "k3s'da control plane yo'q: har node o'z pod'larini mustaqil rejalashtirib boshqaradi"
+      - "Ular bitta `k3s server` jarayoniga jamlangan, etcd o'rnida default holda SQLite"
+      - "Ular static pod sifatida konteynerda ishlaydi, `ps` esa konteyner ichini ko'rsatmaydi"
     answer: 2
     explain: "k3s distributivi bitta binary'da hamma narsani birlashtiradi: rollar bir xil (API, scheduler, controller-manager, kubelet, kube-proxy), lekin ular bitta jarayon ichidagi goroutine'lar. kubeadm klasterida ular static pod sifatida alohida jarayonlar. k3s'da control plane bor va u shu jarayonda."
   - q: "Nega `kubectl get events` da `Scheduled` hodisasining manbasi `default-scheduler`, `Started` hodisasiniki `kubelet`, `SuccessfulCreate` niki `replicaset-controller` bo'ladi?"
     options:
-      - "Hodisa nomi manbani belgilaydi, bu tasodif"
-      - "Hodisalarni faqat kubelet yozadi, qolganlari uning tarjimasi"
-      - "Hamma hodisalarni API server yozadi va faqat nom qo'yadi"
-      - "Har komponent o'z qarori haqida alohida Event yozadi: pod'ni yaratgan controller, node tanlagan scheduler va konteynerni ishga tushirgan kubelet. Bu har bosqichda kim javobdorligini ko'rsatadi"
+      - "Event manbasi hodisa `reason` nomidan API server tomonidan avtomatik tanlanadi"
+      - "Hamma Event'ni kubelet yozadi, manba maydonida u bosqich nomini ko'rsatadi"
+      - "Event'larni API server o'zi yaratadi va obyekt turiga qarab manba yorlig'ini qo'yadi"
+      - "Har komponent o'zi bajargan qadam haqida alohida Event yozadi"
     answer: 3
     explain: "Komponentlar mustaqil va faqat API orqali gaplashadi, shuning uchun har biri o'z ishini obyektga yoki Event'ga yozadi. Event'ning manbasi (`reportingComponent`) debug'da zanjirning qaysi bo'g'ini ishlamaganini topishga yordam beradi. API server hodisalarni yozmaydi, saqlaydi."
   - q: "Nega scheduler va controller-manager to'g'ridan-to'g'ri etcd'ga yozmaydi, API server'dan foydalanadi?"
     options:
-      - "etcd faqat bitta ulanishni qo'llaydi"
-      - "Faqat tezlik uchun, texnik farq yo'q"
-      - "API server yagona darvoza: autentifikatsiya, avtorizatsiya (RBAC), admission, validatsiya va `resourceVersion` bilan konfliktni boshqarish shu yerda. Boshqa komponentlar mijoz sifatida o'qiydi va yozadi"
-      - "Chunki controller'lar boshqa tilda yozilgan"
+      - "etcd bir vaqtda bitta mijoz ulanishini qabul qiladi, uni API server egallagan"
+      - "etcd'ga to'g'ridan-to'g'ri yozish sekinroq, API server esa faqat kesh vazifasini bajaradi"
+      - "Auth, RBAC, admission, validatsiya va konflikt nazorati API server'da"
+      - "Controller'lar etcd'ning gRPC protokolida gaplasha olmaydi, API esa uni HTTP'ga o'giradi"
     answer: 2
     explain: "Bitta darvoza qoidalarni (validatsiya, huquqlar, audit) hamma uchun bir xil qiladi, shuningdek watch orqali o'zgarishlarni hammaga tarqatadi. etcd bir nechta ulanishni qo'llaydi, til yoki tezlik bu yerda hal qiluvchi emas (47-darsda etcd va resourceVersion)."
 task:

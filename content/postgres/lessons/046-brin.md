@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "100 000 qatorli jadval 8,9 MB, created_at bo'yicha B-tree 2,3 MB, BRIN esa 24 KB. BRIN nega bunchalik kichik?"
     options:
-      - "BRIN har qiymatni siqib saqlaydi"
-      - "BRIN har range'ning eng kichik va eng katta qiymatini saqlaydi: indeks yozuvi soni sahifalar sonini pages_per_range ga bo'lgandek, qatorlar soniga emas bog'liq"
-      - "BRIN faqat oxirgi 128 sahifani indekslaydi"
-      - "BRIN faqat NULL bo'lmagan qiymatlarni saqlaydi"
+      - "BRIN har qatorning qiymatini kuchli siqib, B-tree'dan ancha zich saqlaydi"
+      - "BRIN har blok oralig'i uchun min va max saqlaydi, har qator uchun emas"
+      - "BRIN jadvalning oxirgi 128 sahifasini indekslab, eski qismini tashlab ketadi"
+      - "BRIN har sahifadagi birinchi qator qiymatini saqlaydi, qolganlarini emas"
     answer: 1
     explain: "BRIN indeks tuple'i bitta block range uchun umumlashtirilgan ma'lumot (minmax opclass'da min va max). Yozuvlar soni = jadval sahifalari / pages_per_range. Bu holda 1088 / 128 = 9 yozuv. Siqish yo'q, hamma sahifa qoplanadi va NULL ham alohida belgilanadi."
   - q: "Jadvalga tasodifiy tartibda yozilgan created_at ustida BRIN indeks bor, pg_stats.correlation = -0.001. So'rov 600 qatorni qidiradi. Nima kuzatiladi?"
     options:
-      - "BRIN xato qaytaradi"
-      - "Planner indeksni avtomatik B-tree'ga almashtiradi"
-      - "Planner Seq Scan tanlaydi; BRIN'ni majburlasak ham hamma range mos keladi va butun jadval (576 sahifa) lossy o'qiladi"
-      - "BRIN baribir tez ishlaydi, chunki vaqt monoton"
+      - "BRIN xato qaytaradi: correlation nolga yaqin ustunda indeks yaroqsiz bo'ladi"
+      - "Planner BRIN o'rniga o'zi vaqtinchalik B-tree quradi va undan foydalanadi"
+      - "Seq Scan tanlanadi: deyarli hamma range mos keladi, BRIN foyda bermaydi"
+      - "BRIN baribir tez ishlaydi, chunki created_at vaqt bo'lgani uchun monotondir"
     answer: 2
-    explain: "BRIN faqat ustun qiymati jadvaldagi joylashuv bilan bog'liq bo'lganda ishlaydi. Tasodifiy tartibda har range ning min va max'i deyarli butun diapazonni qamraydi, shuning uchun har range so'rovga mos nomzod bo'ladi. Laboratoriyada enable_seqscan = off bilan ham 576 ta lossy sahifa o'qildi. "BRIN baribir tez ishlaydi" tasavvuri noto'g'ri: monotonlik jadvaldagi joylashuvga tegishli, SQL qiymatiga emas."
+    explain: "BRIN faqat ustun qiymati jadvaldagi joylashuv bilan bog'liq bo'lganda ishlaydi. Tasodifiy tartibda har range ning min va max'i deyarli butun diapazonni qamraydi, shuning uchun har range so'rovga mos nomzod bo'ladi. Laboratoriyada enable_seqscan = off bilan ham 576 ta lossy sahifa o'qildi. 'BRIN baribir tez ishlaydi' tasavvuri noto'g'ri: monotonlik jadvaldagi joylashuvga tegishli, SQL qiymatiga emas."
   - q: "pages_per_range ni 128 dan 16 ga tushirdik: indeks 3 sahifa bo'lib qoldi (avval ham shu), 10 daqiqalik oraliq so'rovi esa 128 emas, 16 ta heap sahifasini o'qidi. Bu nimani bildiradi?"
     options:
-      - "Kichik pages_per_range har doim tezroq va arzonroq"
-      - "pages_per_range natijani o'zgartirmaydi, faqat tezlikni"
-      - "Kichik pages_per_range indeksni kattalashtiradi, lekin summary aniqroq: ko'proq sahifalarni o'tkazib yuborish mumkin"
-      - "pages_per_range faqat INSERT'ga ta'sir qiladi"
+      - "Kichik pages_per_range istalgan jadvalda tezroq va arzonroq natija beradi"
+      - "pages_per_range natija qatorlarini o'zgartiradi: aniqroq summary kam qator beradi"
+      - "Kichikroq range aniqroq summary beradi, evaziga indeks kattalashishi mumkin"
+      - "pages_per_range INSERT tezligiga ta'sir qiladi, o'qishdagi farq tasodifiydir"
     answer: 2
     explain: "Hujjat: son qancha kichik bo'lsa, indeks tuple'lari ko'p (indeks kattaroq), lekin summary aniqroq va ko'proq blok o'tkazib yuboriladi. Laboratoriyada indeks hali 3 sahifada qolgani uchun narx sezilmadi, o'qish esa 8 baravar kamaydi. Lekin har doim 'kichikroq yaxshi' emas: juda kichik qiymat indeksni kattalashtiradi va BRIN'ning afzalligini yo'qotadi."
   - q: "Katta INSERT'dan keyin so'rov BRIN bilan kutilganidan ko'p sahifa o'qidi (lossy=191, keyin brin_summarize_new_values dan so'ng 128). Sabab nima?"
     options:
-      - "Indeks buzilgan"
-      - "pages_per_range avtomatik oshgan"
-      - "Planner statistikani yangilamagan"
-      - "Yangi sahifalar unsummarized range'ga tushgan: summary yo'q, shuning uchun bitmap'ga har doim kiradi, summarizatsiyadan keyin esa aniq filtrlanadi"
+      - "BRIN indeksi katta INSERT paytida buzilgan va summarizatsiya uni tuzatgan"
+      - "pages_per_range katta INSERT'dan keyin avtomatik oshib, range'lar yiriklashgan"
+      - "Planner statistikani yangilamagan, funksiya esa ANALYZE'ni ham bajarib bergan"
+      - "Yangi sahifalar summarizatsiya qilinmagan range'da edi va doim nomzod bo'lgan"
     answer: 3
     explain: "Yangi sahifa oxirgi summarizatsiya qilingan range'dan tashqarida ochilsa, uning range'i summary tuple olmaydi va BRIN uni har doim nomzod deb qaytaradi. VACUUM, autosummarize yoki brin_summarize_new_values range'ni summarizatsiya qiladi. Laboratoriyada 63 ta qo'shimcha sahifa shundan edi: 128 + 63 = 191."
   - q: "BRIN indeksli so'rov rejasida nega doim Bitmap Index Scan va Bitmap Heap Scan ko'rinadi, oddiy Index Scan emas?"
     options:
-      - "Planner BRIN'ni yoqtirmaydi"
-      - "BRIN'da amgettuple yo'q, faqat amgetbitmap va indeks lossy: u range'dagi barcha qatorlarni nomzod qiladi, executor esa shartni qayta tekshirib ortiqchasini tashlaydi (Rows Removed by Index Recheck)"
-      - "BRIN faqat bitmap scan'ni qo'llaydi, chunki unique emas"
-      - "Index Scan faqat B-tree uchun nomlanadi"
+      - "Planner BRIN'ni Index Scan uchun qimmat deb baholab, bitmap yo'lini tanlaydi"
+      - "BRIN aniq TID emas, blok oraliqlarini biladi: faqat bitmap beradi"
+      - "BRIN unique indeks emas, unique bo'lmagan indekslarda Index Scan ishlamaydi"
+      - "Rejadagi Index Scan nomi B-tree uchun, boshqa turlar Bitmap deb chiqariladi"
     answer: 1
     explain: "BRIN individual TID'larni emas, block range'ni biladi, shuning uchun natija aniq qatorlar ro'yxati emas, sahifalar bitmap'i. Heap'da shartni qayta tekshirish (Recheck Cond) shart: Rows Removed by Index Recheck ortiqcha qatorlar sonini ko'rsatadi. Laboratoriyada 600 ta kerakli qator uchun 11816 ta ortiqcha qator o'qildi."
   - q: "Quyidagi jadvallardan qaysi birida BRIN indeks eng ko'p foyda beradi?"
     options:
-      - "telemetry: faqat qo'shiladigan jadval, recorded_at bo'yicha oraliq so'rovlar, 10 milliard qator"
-      - "payments: har kuni status maydoni tasodifiy yangilanadi, status bo'yicha qidiruvlar"
-      - "orders: email bo'yicha UNIQUE cheklov kerak"
-      - "users: id = uuid_generate_v4() bo'yicha nuqtaviy qidiruvlar"
+      - "telemetry: faqat qo'shiladigan jadval, recorded_at oralig'i bo'yicha, 10 milliard qator"
+      - "payments: status har kuni tasodifiy yangilanadi, qidiruv status bo'yicha bo'ladi"
+      - "orders: email bo'yicha UNIQUE cheklov va nuqtaviy qidiruv kerak bo'lgan jadval"
+      - "users: id = uuid_generate_v4() bo'yicha nuqtaviy qidiruvlar ko'p bo'ladigan jadval"
     answer: 0
     explain: "BRIN uchun ideal: faqat qo'shiladigan (append-only) jadval, vaqt kabi monoton ustun (yuqori korrelyatsiya), oraliq so'rovlar va juda katta hajm. Tasodifiy UUID va tasodifiy yangilanadigan status korrelyatsiyasi yo'q, UNIQUE esa BRIN bilan mumkin emas."
   - q: "BRIN indeksi bor ustundagi qiymat UPDATE qilinganda HOT update ishlashi mumkinmi?"
     options:
-      - "Yo'q: har qanday indekslangan ustun yangilanishi HOT'ni bloklaydi"
-      - "Ha, faqat jadvalda indeks bo'lmasa"
-      - "Faqat fillfactor = 100 bo'lsa"
-      - "Ha, agar sahifada joy bo'lsa: BRIN summarizing indeks (amsummarizing), u alohida tuple'larga emas block range'ga ko'rsatadi, shuning uchun HOT'ni bloklamaydi"
+      - "Yo'q: istalgan indekslangan ustun, BRIN bo'lsa ham, yangilansa HOT bloklanadi"
+      - "Ha, lekin jadvalda primary key ham, boshqa indeks ham bo'lmagan taqdirda"
+      - "Ha, fillfactor = 100 bo'lsa: shunda BRIN summary o'zgarmasdan qolaveradi"
+      - "Ha, sahifada joy bo'lsa: BRIN summarizing indeks, HOT'ni bloklamaydi"
     answer: 3
     explain: "Hujjatga ko'ra HOT uchun yangilanish indekslangan ustunlarga tegmasligi kerak, summarizing indekslar bundan mustasno; core'dagi yagona summarizing metod BRIN. Yangi tuple versiyasi shu sahifada qolsa BRIN summary o'zgarmaydi yoki kengayadi. HOT uchun sahifada bo'sh joy baribir kerak (13-darsda, 48-darsda)."
 task:

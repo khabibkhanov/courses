@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "n = 10^12 tub emas bo'lsa ham uni tekshirish uchun d ni faqat d * d <= n gacha sinab ko'rish yetarli. Nega?"
     options:
-      - "Chunki n = a * b (a <= b) bo'lsa, a <= sqrt(n): kamida bitta bo'luvchi sqrt(n) dan oshmaydi"
-      - "Chunki sqrt(n) dan katta sonlar n ning bo'luvchisi bo'la olmaydi"
-      - "Chunki tub sonlar orasidagi masofa sqrt(n) dan oshmaydi"
-      - "Chunki Number sqrt(n) dan katta sonlarni aniq saqlay olmaydi"
+      - "Chunki n = a * b (a <= b) bo'lsa, kichik ko'paytuvchi a <= sqrt(n) bo'ladi"
+      - "Chunki sqrt(n) dan katta hech bir son n ning bo'luvchisi bo'la olmaydi"
+      - "Chunki ketma-ket tub sonlar orasidagi masofa sqrt(n) dan oshmaydi"
+      - "Chunki Number turi sqrt(n) dan katta bo'luvchilarni aniq saqlamaydi"
     answer: 0
     explain: "Agar n = a * b va a <= b bo'lsa, a * a <= a * b = n, ya'ni a <= sqrt(n). Demak murakkab sonning eng kichik bo'luvchisi (1 dan keyingisi) sqrt(n) dan oshmaydi. sqrt(n) dan katta bo'luvchilar mavjud (n / a), faqat ular sinashni kerak qilmaydi: ularga mos kichik bo'luvchi allaqachon topilgan bo'lardi. Number hajmi sababi emas: 10^12 < 2^53."
   - q: "Eratosfen elagida n = 100 uchun p = 7 bo'lsa, ichki sikl (belgilash) nechadan boshlanadi va nega?"
     options:
-      - "14 dan: 7 ning birinchi karrasi 2 * 7"
-      - "7 dan: p ning o'zi ham belgilanadi"
-      - "49 dan: 14, 21, 28, 35, 42 ni kichik tub ko'paytuvchilar (2, 3, 5) allaqachon belgilagan"
-      - "100 dan: oxirgi sondan boshlab teskari tartibda"
+      - "14 dan: 7 ning birinchi yangi karrasi 2 * 7 bo'ladi"
+      - "7 dan: p ning o'zi ham karra sifatida belgilanishi kerak"
+      - "49 dan: kichik karralarni 2, 3, 5 allaqachon belgilagan"
+      - "100 dan: karralar oxirgi sondan teskari tartibda belgilanadi"
     answer: 2
     explain: "7 ning k * 7 karralari, k < 7, tarkibida 2, 3 yoki 5 bor (k ning kichik tub ko'paytuvchisi), shuning uchun ular p = 2, 3, 5 da belgilangan. Yangi son 7 * 7 = 49. 7 ning o'zini belgilash tub sonni o'chirib yuboradi. p * p dan boshlash murakkablikni o'zgartirmaydi, lekin amallar sonini sezilarli kamaytiradi, tashqi sikl esa p * p <= n gacha."
   - q: "Eratosfen elagi nega O(n log n) emas, O(n log log n)?"
     options:
-      - "Chunki ichki sikl p * p dan boshlanadi"
-      - "Chunki bitta massiv ishlatiladi"
-      - "Chunki tashqi sikl sqrt(n) gacha ishlaydi, ichki sikl esa O(1)"
-      - "Chunki belgilash faqat tub p lar uchun bajariladi: n / 2 + n / 3 + n / 5 + ... yig'indisi tub sonlar bo'yicha olinadi va n * ln ln n ga yaqin, hamma p bo'yicha emas (u garmonik qator, n ln n)"
+      - "Chunki ichki sikl p * p dan boshlanadi va aynan shu n ln n ni n ln ln n ga tushiradi"
+      - "Chunki bitta boolean massiv ishlatiladi va har son ko'pi bilan bir marta belgilanadi"
+      - "Chunki tashqi sikl sqrt(n) gacha yuradi, har bir p uchun ichki sikl esa O(1) oladi"
+      - "Chunki faqat tub p lar uchun belgilanadi: n/p yig'indisi tublar bo'yicha olinadi"
     answer: 3
     explain: "Agar elak har p = 2, 3, 4, ... uchun n / p ta belgilash qilsa, garmonik qator n ln n bo'lardi. Bizda faqat tub p lar uchun belgilanadi (p tub emas bo'lsa tashlab ketiladi). Tub sonlar bo'yicha 1/p yig'indisi ln ln n kabi o'sadi, shuning uchun jami n ln ln n. p * p dan boshlash konstantani kamaytiradi xolos. Ichki sikl O(1) emas: u n / p marta ishlaydi."
   - q: "spf (smallest prime factor) massivi bor. x = 360 ni tub ko'paytuvchilarga ajratishda x = x / spf[x] necha marta bajariladi?"
     options:
-      - "3 marta (2, 3, 5 tub ko'paytuvchilar)"
-      - "6 marta: 360 = 2 * 2 * 2 * 3 * 3 * 5, takrorlanishlari bilan"
-      - "360 marta"
-      - "12 marta"
+      - "3 marta: faqat 2, 3 va 5 tub ko'paytuvchilar bo'yicha"
+      - "6 marta: tub ko'paytuvchilar takrorlari bilan sanaladi"
+      - "360 marta: x bittadan kamayib, 1 ga yetguncha bo'linadi"
+      - "12 marta: uch xil tub ko'paytuvchining har biriga 4 tadan"
     answer: 1
     explain: "Har qadamda x ni eng kichik tub ko'paytuvchisiga bo'lamiz: 360 -> 180 -> 90 -> 45 -> 15 -> 5 -> 1. 6 ta bo'lish, 6 = 3 + 2 + 1 (2^3, 3^2, 5^1 darajalari yig'indisi). Qadamlar soni sonning tub ko'paytuvchilari soni (takrorlari bilan) ga teng, bu log2(x) dan oshmaydi, shuning uchun O(log x)."
   - q: "Faktorizatsiya sikli `for (let d = 2; d * d <= n; d++) while (n % d === 0) { push(d); n /= d; }` bilan yozilgan, oxirida hech narsa tekshirilmaydi. n = 1994 = 2 * 997 uchun natija?"
     options:
-      - "[2, 997]"
-      - "[2]: qoldiq 997 > 1 tub ko'paytuvchi sifatida qo'shilmadi"
-      - "[997]"
-      - "[2, 2, 997]"
+      - "[2, 997]: sikl oxirida 997 ham qo'shiladi"
+      - "[2]: qolgan 997 ro'yxatga qo'shilmadi"
+      - "[997]: 2 sikl boshida o'tib ketiladi"
+      - "[2, 2, 997]: 2 ikki marta qo'shiladi"
     answer: 1
     explain: "d = 2 da n = 997 bo'ladi, keyin d = 3, 4, ... da d * d <= 997 shart d = 31 gacha bajariladi, 997 tub bo'lgani uchun hech bir d bo'lmaydi va sikl tugaydi. n = 997 > 1 qoldi: u tub, lekin kod uni qaytarmaydi. To'g'ri kod sikldan keyin `if (n > 1) push(n)` qo'shadi. Katta tub ko'paytuvchi har doim ko'pi bilan bitta (sqrt(n) dan katta), shuning uchun shu qoldiq tub bo'ladi."
   - q: "Elak massivini yaratishda isPrime[0] va isPrime[1] ni false qilmasak nima bo'ladi?"
     options:
-      - "Tub sonlar soni 2 ga ortiq chiqadi: 0 va 1 tub sifatida sanaladi"
-      - "Hech narsa: elak ularni o'zi belgilaydi"
-      - "Dastur xato beradi: indeks chegaradan chiqadi"
-      - "Faqat 2 tub emas deb belgilanadi"
+      - "Tub sonlar soni 2 taga ortiq chiqadi: 0 va 1 ham sanaladi"
+      - "Hech narsa o'zgarmaydi: elak 0 va 1 ni o'zi false qiladi"
+      - "Dastur xato beradi: 0 va 1 indekslari chegaradan chiqadi"
+      - "Elak 2 dan boshlab barcha sonlarni tub emas deb belgilaydi"
     answer: 0
     explain: "Boshlang'ich massiv hammasi true, elak faqat p * p dan boshlab belgilaydi, 0 va 1 ni tegmaydi. Ularni qo'lda false qilmasak, sanash 2 ta ortiqcha beradi. 0 va 1 tub emas (tub son - aniq ikkita musbat bo'luvchisi bor, 1 va o'zi). Indeks xatosi chiqmaydi: massiv n + 1 uzunlikda."
 task:

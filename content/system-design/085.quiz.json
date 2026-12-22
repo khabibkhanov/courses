@@ -4,10 +4,10 @@
     {
       "q": "Hujumchi SQL injection orqali ishlab turgan PostgreSQL dan haydovchilar jadvalini o'qidi. Disk shifrlash (encryption at rest) yoqilgan edi. Natija?",
       "options": [
-        "Ma'lumot shifrlangan holda chiqadi, xavf yo'q",
-        "PostgreSQL so'rovni rad etadi",
-        "Ma'lumot ochiq chiqadi - disk shifrlash faqat fizik disk o'g'irligidan himoya qiladi",
-        "Faqat indekslar ochiq chiqadi"
+        "Ma'lumot shifrlangan holda chiqadi, chunki disk kaliti hujumchida yo'q",
+        "PostgreSQL shifrlangan diskdan bunday so'rovga javob berishni rad etadi",
+        "Ma'lumot ochiq chiqadi: u faqat disk o'g'irligidan himoyalaydi",
+        "Faqat indekslar ochiq chiqadi, jadval qatorlari shifrlanganicha qoladi"
       ],
       "answer": 2,
       "why": "Ishlab turgan baza o'z klientlariga ma'lumotni ochib beradi. Bunday tahdidga qarshi ilova yoki ustun darajasidagi shifrlash va to'g'ri avtorizatsiya kerak."
@@ -15,10 +15,10 @@
     {
       "q": "Envelope encryption da 2 GB video faylni shifrlash uchun KMS ga nima yuboriladi?",
       "options": [
-        "Faqat DEK yaratish yoki ochish so'rovi - fayl lokal ravishda DEK bilan shifrlanadi",
-        "Faylning SHA-256 xeshi",
-        "Butun 2 GB fayl",
-        "Hech narsa, KMS ishlatilmaydi"
+        "DEK yaratish yoki ochish so'rovi, fayl lokal shifrlanadi",
+        "Faylning SHA-256 xeshi, KMS shu xeshni shifrlab qaytaradi",
+        "Butun 2 GB fayl, KMS uni KEK bilan shifrlab qaytarib beradi",
+        "Hech narsa, envelope encryption da KMS umuman ishlatilmaydi"
       ],
       "answer": 0,
       "why": "Hajm KMS ga bormaydi. KMS faqat kichik DEK ni yaratadi yoki KEK bilan o'raydi/ochadi."
@@ -26,10 +26,10 @@
     {
       "q": "KEK almashtirildi. Envelope encryption da 50 TB ma'lumot uchun nima qilish kerak?",
       "options": [
-        "50 TB ni to'liq qayta shifrlash",
-        "Barcha backuplarni o'chirish",
-        "Hech narsa, eski DEK lar o'z-o'zidan yangilanadi",
-        "Faqat shifrlangan DEK larni yangi KEK bilan qayta o'rash (re-wrap)"
+        "50 TB ni ochib, yangi KEK bilan to'liq qayta shifrlash",
+        "Eski KEK davridagi barcha backup va arxivlarni o'chirish",
+        "Hech narsa, eski DEK lar yangi KEK ga o'zi moslashadi",
+        "DEK larni yangi KEK bilan qayta o'rash (re-wrap)"
       ],
       "answer": 3,
       "why": "Ma'lumot DEK bilan shifrlangan, KEK faqat DEK larni himoyalaydi. Shuning uchun rotation arzon."
@@ -48,10 +48,10 @@
     {
       "q": "Telemetriya servisi har bir GPS nuqtasini alohida KMS Decrypt bilan ochishni rejalashtirmoqda. Hisobot 1 million nuqtani o'qiydi, KMS kvotasi 10 000 so'rov/s. Asosiy muammo?",
       "options": [
-        "Hech qanday muammo yo'q",
-        "Bitta hisobot uchun kamida 100 soniya faqat KMS kvotasiga sarflanadi - DEK granulyarligi juda mayda",
-        "KMS nuqtalarni saqlay olmaydi",
-        "AES-GCM bunday kichik ma'lumotni shifrlay olmaydi"
+        "Muammo yo'q, chunki KMS Decrypt so'rovlari kvotaga kirmaydi",
+        "Kamida 100 soniya KMS kvotasiga ketadi: DEK juda mayda",
+        "KMS 1 million nuqtaning hammasini o'zida saqlab tura olmaydi",
+        "AES-GCM GPS nuqtasi kabi juda kichik ma'lumotni shifrlay olmaydi"
       ],
       "answer": 1,
       "why": "1 000 000 / 10 000 = 100 s. DEK obyekt yoki partition darajasida yaratiladi va ochilgan DEK qisqa muddat cache qilinadi."
@@ -59,10 +59,10 @@
     {
       "q": "Kubernetes Secret obyektlari haqida qaysi gap to'g'ri (encryption at rest sozlanmagan klaster)?",
       "options": [
-        "Ular etcd da AES bilan shifrlangan",
-        "Ular base64 da, ya'ni shifrlangan",
-        "Ularni faqat cluster-admin o'qiy oladi",
-        "Ular etcd da shifrlanmagan; namespace da Pod yarata oladigan har kim ularni o'qiy oladi"
+        "Ular etcd da standart holatda AES kaliti bilan shifrlangan bo'ladi",
+        "Ular base64 da saqlanadi, bu esa shifrlash vazifasini bajaradi",
+        "Ularni RBAC dan qat'i nazar faqat cluster-admin o'qiy oladi",
+        "Shifrlanmagan; namespace da Pod yarata oladigan kishi o'qiy oladi"
       ],
       "answer": 3,
       "why": "Kubernetes hujjati buni ochiq ogohlantiradi. base64 - kodlash, shifrlash emas."
@@ -70,10 +70,10 @@
     {
       "q": "Oddiy TLS va mTLS ning asosiy farqi nima?",
       "options": [
-        "mTLS da klient ham sertifikat taqdim etadi va server klient identitetini kriptografik tekshiradi",
-        "mTLS tezroq",
-        "mTLS shifrlamaydi, faqat autentifikatsiya qiladi",
-        "mTLS faqat UDP da ishlaydi"
+        "mTLS da klient ham sertifikat bilan o'zini isbotlaydi",
+        "mTLS sertifikatsiz ishlagani uchun oddiy TLS dan ancha tez",
+        "mTLS trafikni shifrlamaydi, faqat autentifikatsiya qiladi",
+        "mTLS faqat UDP ustida, oddiy TLS esa TCP ustida ishlaydi"
       ],
       "answer": 0,
       "why": "Oddiy TLS faqat serverni autentifikatsiya qiladi. mTLS ikki tomonni ham, va identitet IP ga emas, sertifikatga bog'lanadi."
@@ -81,10 +81,10 @@
     {
       "q": "Istio da mTLS ni mavjud klasterga joriy qilish. Qaysi ketma-ketlik eng xavfsiz?",
       "options": [
-        "Darhol STRICT - ochiq trafik yuboradigan servislar uziladi, lekin bu tez",
-        "DISABLE da qoldirish",
-        "PERMISSIVE bilan boshlash, barcha workloadlar sidecar va mTLS bilan ishlayotganini tasdiqlash, keyin STRICT",
-        "Faqat tashqi ingress da TLS"
+        "Darhol STRICT yoqib, uzilgan servislarni birin-ketin tuzatib chiqish",
+        "DISABLE da qoldirib, shifrlashni har bir ilova kodiga qo'shib chiqish",
+        "PERMISSIVE, barcha workload mTLS da ekanini tekshirib, keyin STRICT",
+        "Faqat tashqi ingress da TLS yoqib, ichki trafikni ochiq qoldirish"
       ],
       "answer": 2,
       "why": "Istio hujjati DISABLE va STRICT orasida oraliq PERMISSIVE bosqichini tavsiya qiladi: u ham mTLS, ham ochiq trafikni qabul qiladi."
@@ -92,10 +92,10 @@
     {
       "q": "Workload sertifikatlari 24 soat yashaydi va avtomatik yangilanadi. Bu nima uchun revocation (CRL/OCSP) ehtiyojini keskin kamaytiradi?",
       "options": [
-        "Qisqa sertifikatlarni buzib bo'lmaydi",
-        "24 soatlik sertifikatlar imzosiz bo'ladi",
-        "CRL faqat uzun sertifikatlar uchun ishlaydi",
-        "Buzilgan kalitli sertifikat tez orada o'z-o'zidan yaroqsiz bo'ladi, oyna kichik"
+        "Qisqa muddatli sertifikatlarning private key ini buzib bo'lmaydi",
+        "24 soatlik sertifikatlarga CA imzosi umuman kerak bo'lmay qoladi",
+        "CRL va OCSP mexanizmlari faqat uzoq muddatli sertifikatlar uchun ishlaydi",
+        "Buzilgan sertifikat tez orada o'zi yaroqsiz bo'ladi, oyna kichik"
       ],
       "answer": 3,
       "why": "Bu qisqa umrli access token mantiqi bilan bir xil: revocation kechikishi umr bilan chegaralanadi."
@@ -103,10 +103,10 @@
     {
       "q": "SMS provayder API kaliti ommaviy Git repozitoriyga tushib qoldi. Birinchi navbatda nima qilish kerak?",
       "options": [
-        "Kalitni bekor qilish va yangisiga almashtirish, keyin ishlatilganini loglardan tekshirish",
-        "Git tarixini tozalash (force push)",
-        "Repozitoriyni private qilish",
-        "Kalitni environment variable ga ko'chirish"
+        "Kalitni bekor qilib almashtirish, keyin loglarni tekshirish",
+        "Git tarixini tozalab, force push bilan kalitni olib tashlash",
+        "Repozitoriyni private qilib, kalitni hammadan yashirib qo'yish",
+        "Kalitni koddan environment variable ga ko'chirib, commit qilish"
       ],
       "answer": 0,
       "why": "Ommaviy repodagi secret allaqachon klonlangan yoki skanerlangan deb hisoblanadi. Tarixni tozalash ikkinchi darajali."

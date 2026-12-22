@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "EEVDF'da task'ning lag'i musbat (lag >= 0) bo'lsa nima deyiladi va nima ma'noni anglatadi?"
     options:
-      - "Task priority'si yuqori: u har doim birinchi tanlanadi"
-      - "Task o'z ulushidan ortiq CPU olgan va hozir kutishi kerak"
-      - "Task eligible: u adolatli ulushidan kam olgan (yoki aniq olgan), shuning uchun tanlanishi mumkin"
-      - "Task uxlayapti va uning vruntime'i o'smaydi"
+      - "Priority'si ko'tarilgan: u navbatdagi har qanday task'dan oldin tanlanadi"
+      - "Ulushidan ortiq CPU olgan: boshqalar quvib yetguncha kutadi"
+      - "Eligible: u adolatli ulushidan ko'p olmagan, tanlanishi mumkin"
+      - "Uxlayapti: lag musbat ekan, vruntime'i o'smay turadi"
     answer: 2
     explain: "lag = ideal ulush minus haqiqiy olgan CPU, ya'ni w * (V - vruntime). V - barcha tayyor task'lar vruntime'ining og'irlikli o'rtachasi. lag >= 0 bo'lsa vruntime <= V, task eligible. Musbat lag 'sizga CPU qarz' degani, priority emas: tanlashda baribir eligible task'lar ichidan eng erta deadline'lisi yutadi. Manfiy lag (vruntime > V) ulushdan ortiq olganlikni bildiradi."
   - q: "EEVDF tanlash qoidasi qaysi?"
@@ -32,42 +32,42 @@ quiz:
     explain: "k-eevdf: 'lag >= 0 bo'lgan task'lar tanlanadi, har biri uchun virtual deadline hisoblanadi va eng erta deadline'li ishga tushadi'. Eng kichik vruntime CFS qoidasi edi (30-dars). Kutish vaqti yoki burst uzunligi to'g'ridan-to'g'ri ishlatilmaydi: scheduler burst'ni bilmaydi."
   - q: "Ikki task'ning vruntime'i teng. A: nice 0 (weight 1024), B: nice 5 (weight 335), ikkalasi 3 ms slice so'ragan. Virtual deadline = vruntime + slice * 1024 / weight. Qaysi biri qachon tanlanadi?"
     options:
-      - "Deadline'lari teng, shuning uchun navbat bilan teng CPU oladi"
-      - "B: og'irligi kichik, shuning uchun tezroq tanlanadi"
-      - "Hech biri: lag nolga teng task tanlanmaydi"
-      - "A: deadline'i 3, B niki 3 * 1024 / 335 = 9.2, A birinchi; B keyin ham har safar to'liq 3 ms ishlaydi, lekin kamroq tez-tez"
+      - "Deadline'lari teng, chunki slice bir xil: CPU navbat bilan teng bo'linadi"
+      - "B avval: og'irligi kichik task'ning deadline'i yaqinroq hisoblanib chiqadi"
+      - "Hech biri: vruntime teng bo'lsa lag nol, nol lag'li task tanlanmaydi"
+      - "A avval (deadline 3, B da 9.2); B kamroq, lekin to'liq 3 ms ishlaydi"
     answer: 3
     explain: "Og'irlik slice'ni emas, virtual deadline'ning uzoqligini o'zgartiradi: kichik og'irlik slice'ni virtual vaqtda cho'zadi, B ning deadline'i uzoqroq, shuning uchun u kamroq tanlanadi. Laboratoriyada nice 5 task har ~12 ms da 3 ms ishladi va 1000 ms da 247 ms oldi (kutilgan 247)."
   - q: "Real Linux 6.18 da dars skripti sched_setattr bilan sched_runtime = 50000 (50 mikrosekund) berdi. /proc/self/sched da se.slice nima ko'rsatdi?"
     options:
-      - "50000"
-      - "100000: kernel slice'ni 0.1 ms dan past qilmaydi"
-      - "2100000: so'rov rad etildi"
-      - "0: slice o'chirildi"
+      - "50000: so'ralgan qiymat o'zgarishsiz yoziladi"
+      - "100000: kernel slice'ni 0.1 ms dan pasaytirmaydi"
+      - "2100000: so'rov rad etilib, standart qiymat qoladi"
+      - "0: juda kichik qiymat slice'ni butunlay o'chiradi"
     answer: 1
     explain: "fair.c da __setparam_fair slice'ni clamp(sched_runtime, 0.1 ms, 100 ms) bilan cheklaydi. O'lchovda 50000 -> 100000, 200000000 -> 100000000, 0 esa standart 2100000 ga qaytardi. so'rov rad etilmaydi (xato qaytmadi), shunchaki chegaraga keltiriladi."
   - q: "Ikki hog bir CPU'da, ikkalasi ham slice = 0.1 ms so'ragan. Darsdagi o'lchovda 2 soniyada nr_switches nechta bo'ldi?"
     options:
-      - "20000 atrofida: har 0.1 ms da almashadi"
-      - "Hech narsa o'zgarmadi: 0 ta almashish"
-      - "250 atrofida, standart slice bilan deyarli bir xil: slice tugashi tick (HZ=250, 4 ms) da aniqlanadi"
-      - "Aynan 2 ta"
+      - "20000 atrofida, har 0.1 ms da almashadi"
+      - "0 ta, juda qisqa slice e'tiborga olinmaydi"
+      - "250 atrofida, slice tick'da tekshiriladi"
+      - "2 ta, har bir hog CPU'ga bir martadan qo'yiladi"
     answer: 2
     explain: "Standart slice (2.1 ms) bilan 250 va 251, slice 0.1 ms bilan 254 va 252 ta almashish: har jarayonda sekundiga 125 ta, ikkalasida birgalikda sekundiga 250, ya'ni har ~4 ms da. Kernel hujjati ham base_slice tick'dan kichik bo'lsa ta'siri kam deb yozadi. Qisqa slice asosan uyg'onishdagi preemption qarorlariga ta'sir qiladi, ishlayotgan task'ni tick'dan tez almashtirmaydi."
   - q: "RUN_TO_PARITY nima uchun kerak?"
     options:
-      - "Ishlayotgan task 0-lag nuqtasiga yetguncha yoki slice'ini tugatguncha uyg'ongan task uni siqib chiqarmasin: ortiqcha context switch kamayadi"
-      - "Hamma task'larning vruntime'ini bir xil qiladi"
-      - "Real-time task'larga SCHED_OTHER'dan oldin ishlash huquqini beradi"
-      - "Task'ni boshqa CPU'ga ko'chiradi"
+      - "Joriy task 0-lag yoki slice oxirigacha uyg'ongan task'ga o'rin bermasin"
+      - "Runqueue'dagi hamma task'larning vruntime'i bitta qiymatga tenglansin"
+      - "Real-time task'lar SCHED_OTHER task'larini darhol siqib chiqara olsin"
+      - "Band CPU'dagi task slice'i tugamasdan bo'sh CPU'ga ko'chirib o'tkazilsin"
     answer: 0
     explain: "features.h izohi: wakeup preemption 'joriy task 0-lag nuqtasiga yetguncha yoki slice'ini tugatguncha' to'xtatiladi; PREEMPT_SHORT esa shu to'siqni qisqaroq slice'li uyg'ongan task uchun bekor qiladi. Laboratoriyada to'siqni o'chirishning o'zi web'ga yordam bermadi (baseSlice=3 da o'rtacha kutish 1.95 va 1.96 ms), almashishlar esa ko'paydi (764 dan 816 ga): web'ning slice'i hog'larniki bilan bir xil, shuning uchun uyg'onganda uning deadline'i erta bo'lmaydi."
   - q: "Laboratoriyada baseSlice 3 dan 0.3 ms ga tushirilganda (runToParity=true) web'ning o'rtacha kutishi 1.95 dan 0.29 ms ga tushdi, lekin almashishlar 764 dan 8078 ga o'sdi va hog1 tugashi 2459 dan 2825 ms ga cho'zildi (har almashish 0.05 ms). Xulosa?"
     options:
-      - "Qisqa slice har doim yaxshi: faqat foyda"
-      - "Qisqa slice latency'ni kamaytiradi, lekin almashish narxi hisobiga jami throughput tushadi; shuning uchun slice'ni hamma uchun emas, faqat latency-sezgir task uchun qisqartirish kerak"
-      - "Slice latency'ga ta'sir qilmaydi"
-      - "Slice faqat priority bilan birga ishlaydi"
+      - "Qisqa slice sof foyda: latency ham, throughput ham birga yaxshilanadi"
+      - "Latency kamayadi, throughput tushadi: faqat sezgir task'ga qisqartiring"
+      - "Slice latency'ga ta'sir qilmaydi: kutish kamayishi o'lchov tasodifi"
+      - "Slice faqat priority bilan ishlaydi: hog'larning nice'ini oshirish kerak"
     answer: 1
     explain: "Bu EEVDF'ning asosiy savdosi: latency va overhead. Hamma uchun global kichik slice 'adolatli' ko'rinadi, lekin 8078 almashish hog1 ning tugash vaqtini 15% cho'zdi (2459 dan 2825 gacha). sched_setattr slice'ni task bo'yicha belgilash imkonini beradi: faqat web/audio kabi task qisqa slice so'raydi, hog'lar standartda qoladi."
 task:

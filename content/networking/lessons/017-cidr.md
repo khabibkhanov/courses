@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Mashina `10.0.0.77/24` bilan sozlangan, gateway `10.0.0.1`. U `10.0.1.5` ga paket yubormoqchi. Nima bo'ladi?"
     options:
-      - "Mashina 10.0.1.5 uchun ARP so'raydi, chunki ikkala manzil 10.0 bilan boshlanadi"
-      - "Mask bo'yicha 10.0.1.5 o'z subnet'i (10.0.0.0/24) tashqarisida, shuning uchun paket gateway 10.0.0.1 ga yuboriladi"
-      - "Paket tashlanadi, chunki mashinada 10.0.1.0/24 uchun marshrut yo'q"
-      - "Paket broadcast qilinadi"
+      - "10.0.1.5 uchun ARP so'raydi: ikkala manzil 10.0 bilan boshlangani uchun ular bir tarmoqda"
+      - "10.0.1.5 o'z subnet'idan tashqarida, shuning uchun paket gateway 10.0.0.1 ga yuboriladi"
+      - "Paketni tashlaydi: mashinada 10.0.1.0/24 uchun alohida marshrut yozuvi mavjud emas"
+      - "Paketni broadcast qiladi: /24 dan tashqaridagi manzil shu yo'l bilan qidiriladi"
     answer: 1
     explain: "Host hamma qarorni mask bilan qiladi: manzil va mask AND qilinib, `10.0.0.0/24` chiqadi; 10.0.1.5 unga kirmaydi, demak default gateway orqali ketadi (laboratoriyadagi `ip route get` chiqishi shuni ko'rsatdi). Birinchi ikki oktet bir xil bo'lishi hech narsani anglatmaydi, marshrut default route orqali topiladi. Broadcast ishlatilmaydi."
   - q: "Xuddi shu mashinada mask xato qilib `/23` qo'yildi (`10.0.0.77/23`). `10.0.1.5` hozir boshqa tarmoqda (router orqasida) turibdi. Nima kuzatiladi?"
     options:
-      - "Hech narsa o'zgarmaydi, paket gateway orqali ketadi"
-      - "Mashina avtomatik /24 ga qaytadi"
-      - "Mashina 10.0.1.5 ni o'z subnet'ida deb hisoblaydi, ARP bilan to'g'ridan so'raydi va javob olmaydi: ulanish ishlamaydi"
-      - "Router mask'ni to'g'rilab beradi"
+      - "Hech narsa o'zgarmaydi: /23 da ham 10.0.1.5 tashqarida va paket gateway orqali ketadi"
+      - "Mashina kamida bitta javobsiz ARP'dan so'ng mask'ni avtomatik /24 ga qaytaradi"
+      - "U 10.0.1.5 ni o'z subnet'ida deb biladi, ARP so'raydi va javob olmaydi"
+      - "Router mask xatosini sezib, proxy sozlamasisiz ham paketni o'zi yetkazib beradi"
     answer: 2
     explain: "/23 manzillarni 10.0.0.0 - 10.0.1.255 ni qoplaydi, shuning uchun host 10.0.1.5 ni on-link deb biladi va gateway'ga bermaydi. Boshqa segmentdagi mashina ARP so'roviga javob bermaydi (ARP broadcast router'dan o'tmaydi, 10-dars). Bu mask nomuvofiqligining klassik belgisi: bir tomonga ishlaydi, ikkinchi tomonga ishlamaydi."
   - q: "`172.16.37.200/21` manzili qaysi subnet'ga tegishli?"
@@ -56,10 +56,10 @@ quiz:
     explain: "Birlashtirish uchun bloklar qo'shni bo'lib, katta blokning chegarasiga tekislangan bo'lishi kerak. 0-3 to'rtta /24 aynan 10.20.0.0/22 ni to'ldiradi. 1 va 2 qo'shni, lekin ikki xil /23 ga tegishli. 1-4 to'rtta /24 ni qamrab oluvchi eng kichik umumiy prefix /21 (sakkizta /24) bo'lardi: u begona manzillarni ham qoplaydi. 0 va 2 orasida 10.20.1.0/24 yetishmaydi."
   - q: "Kubernetes klasteri `--pod-network-cidr=10.0.0.0/16` bilan yaratildi, ofis tarmog'i `10.0.8.0/22` VPN orqali ulangan. Bu qanday muammo beradi?"
     options:
-      - "Muammo yo'q: prefix'lar har xil uzunlikda"
-      - "Prefix'lar kesishadi: 10.0.8.0/22 butunlay 10.0.0.0/16 ichida, shuning uchun ofis manzillari pod manzillari bilan to'qnashadi va ofisga marshrutni noaniq qiladi"
-      - "Faqat broadcast ishlamaydi"
-      - "VPN avtomatik NAT qiladi, shuning uchun muammo yo'q"
+      - "Muammo yo'q: /22 va /16 uzunligi har xil bo'lgani uchun ular alohida tarmoq hisoblanadi"
+      - "Prefix'lar kesishadi: ofisning 10.0.8.0/22 tarmog'i pod CIDR'i ichida qoladi"
+      - "Faqat broadcast ishlamay qoladi, unicast trafik esa ikkala tomonga odatdagidek boradi"
+      - "VPN kesishgan manzillarni avtomatik NAT qiladi, shuning uchun to'qnashuv yuz bermaydi"
     answer: 1
     explain: "10.0.8.0/22 = 10.0.8.0 - 10.0.11.255, bu 10.0.0.0/16 ichida. Kesishgan prefix'lar bir manzilni ikki joyga tegishli qiladi: kimdir 10.0.9.4 ga yuborganda paket pod'ga yoki ofisga ketishi marshrutlash tartibiga bog'liq bo'ladi (19-dars). Yechim: klaster yaratilishidan oldin barcha ulanadigan tarmoqlar kesishmasligini tekshirish, chunki pod CIDR'ni keyin o'zgartirish qimmat."
 task:

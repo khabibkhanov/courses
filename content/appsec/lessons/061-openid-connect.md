@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "SPA backend'i foydalanuvchini 'tizimga kirgan' deb hisoblash uchun provayderdan olingan access token'ni tekshirdi: imzo to'g'ri, muddati o'tmagan. Nima yetishmayapti?"
     options:
-      - "Hech narsa: access token ham identifikatsiya qiladi"
-      - "Access token'ni ID token bilan almashtirish"
-      - "Faqat HTTPS"
-      - "Access token API uchun mo'ljallangan va kim kirganini klientga isbotlamaydi; autentifikatsiya uchun ID token (aud=klient, nonce) tekshirilishi kerak"
+      - "Hech narsa: imzosi to'g'ri access token foydalanuvchining kim ekanini ham isbotlaydi"
+      - "Access token'ni refresh token bilan almashtirish: u uzoq yashagani uchun shaxsni isbotlaydi"
+      - "Faqat HTTPS tekshiruvi: token shifrlangan kanaldan kelgan bo'lsa, shu klientga atalgan"
+      - "Access token kim kirganini isbotlamaydi; ID token (`aud`, nonce) tekshirilishi kerak"
     answer: 3
     explain: "OAuth access token resurs serveriga murojaat huquqini beradi va uning formati klient uchun shaffof bo'lmasligi mumkin. OIDC ID token esa aynan klient uchun chiqarilgan autentifikatsiya natijasi: aud, nonce va iss orqali tekshiriladi. ASVS V10: OAuth o'zi foydalanuvchi autentifikatsiyasi uchun mo'ljallanmagan, OIDC unga identifikatsiya qatlamini qo'shadi."
   - q: "RP ID token'ning `aud` claim'ini tekshirmaydi. Hujumchi o'z ilovasida foydalanuvchini OIDC bilan kiritib, olingan ID token'ni sizning ilovangizga yuboradi. Nima bo'ladi?"
     options:
-      - "Token boshqa ilova uchun chiqarilgan bo'lsa ham qabul qilinadi; foydalanuvchi sifatida kirib olinadi (token substitution)"
-      - "Imzo tekshiruvi buni to'xtatadi"
-      - "Brauzer rad etadi"
-      - "Hech narsa: ID token faqat bir marta ishlaydi"
+      - "Boshqa ilovaga berilgan token ham qabul qilinadi (token substitution)"
+      - "Imzo tekshiruvi rad etadi: har bir klient uchun provayder alohida kalit ishlatadi"
+      - "Brauzer rad etadi: ID token begona origin'ga yuborilmaydi"
+      - "Hech narsa: ID token bir martalik, ikkinchi ishlatish rad etiladi"
     answer: 0
     explain: "Imzo to'g'ri, chunki token haqiqiy provayderdan. Aynan aud tekshiruvi tokenning shu klient uchun ekanini aniqlaydi. OIDC Core aud'da klientning client_id'si bo'lmasa tokenni rad etishni talab qiladi (MUST)."
   - q: "Foydalanuvchini bazada qaysi kalit bilan topish to'g'ri?"
     options:
-      - "Faqat email, chunki u foydalanuvchiga tanish"
-      - "Faqat ism"
-      - "`(iss, sub)` juftligi: sub emitent ichida noyob va qayta berilmaydi"
-      - "Faqat `sub`, emitentni hisobga olmasdan"
+      - "Faqat `email`: u barcha provayderlarda noyob va foydalanuvchida o'zgarmaydi"
+      - "Faqat `name` claim'i: provayder uni har bir foydalanuvchiga noyob qilib beradi"
+      - "`(iss, sub)` juftligi: `sub` faqat emitent ichida noyob va qayta berilmaydi"
+      - "Faqat `sub`, emitentsiz: u barcha provayderlar bo'ylab global noyob identifikator"
     answer: 2
     explain: "sub faqat o'z emitenti ichida noyob; turli provayderlarda bir xil sub bo'lishi mumkin, shuning uchun juftlik kerak. Email o'zgarishi, qayta berilishi yoki tasdiqlanmagan bo'lishi mumkin, uni asosiy kalit qilish akkaunt egallashga olib keladi."
   - q: "Provayder `email: dispatcher@alfa.example`, `email_verified: false` bilan token berdi. Tizimda shu email'li mahalliy akkaunt bor. Eng xavfsiz xatti-harakat?"
     options:
-      - "Avtomatik shu akkauntga kirgizish"
-      - "Mavjud akkauntga avtomatik bog'lamaslik; bog'lash uchun foydalanuvchi avval mahalliy akkaunt bilan (parol/passkey) kirib, keyin provayderni qo'shsin"
-      - "Akkauntni o'chirish"
-      - "Tokenni jim e'tiborsiz qoldirish"
+      - "Email mos kelgani uchun foydalanuvchini avtomatik ravishda shu mahalliy akkauntga kirgizish"
+      - "Avtomatik bog'lamaslik: foydalanuvchi avval mahalliy akkauntga kirib, keyin provayderni qo'shsin"
+      - "Mahalliy akkauntni o'chirib, shu email bilan provayder orqali yangisini yaratish"
+      - "Token'dagi email'ni e'tiborsiz qoldirib, `name` claim'i mos kelgan akkauntga kirgizish"
     answer: 1
     explain: "Tasdiqlanmagan email boshqa odamniki bo'lishi mumkin, hujumchi provayderda shu email bilan ro'yxatdan o'tgan bo'lishi mumkin. Hatto email_verified true bo'lsa ham avtomatik bog'lash provayderga to'liq ishonishni bildiradi. NIST 800-63C-4: bog'lash amallari uchun akkauntning autentifikatsiyalangan sessiyasi talab qilinadi (SHALL). Bog'lashni mahalliy akkauntga kirgan foydalanuvchi tasdiqlashi shu talabga mos."
   - q: "`nonce` nima uchun kerak?"
     options:
-      - "Tokenni shifrlash uchun"
-      - "Foydalanuvchi ismini yashirish uchun"
-      - "Tokenning muddatini belgilash uchun"
-      - "Klient sessiyasini ID token bilan bog'laydi: RP har so'rovda tasodifiy nonce yaratib, tokendagi qiymat bilan solishtiradi; boshqa sessiya uchun chiqarilgan yoki ushlangan token qabul qilinmaydi"
+      - "ID token'ni shifrlash: provayder `nonce` qiymatidan foydalanib payload'ni yashiradi"
+      - "Redirect URI'ni tekshirish: provayder `nonce` orqali manzil ro'yxatdaligini biladi"
+      - "Tokenning muddatini belgilash: `nonce` qancha katta bo'lsa, token shuncha uzoq yashaydi"
+      - "ID token'ni klient sessiyasiga bog'lab, replay va token almashtirishni to'sish"
     answer: 3
     explain: "OIDC Core nonce'ni klient sessiyasini ID token bilan bog'lash va replay'ni kamaytirish uchun belgilaydi. Qiymat autentifikatsiya so'rovidan tokenga o'zgarishsiz o'tadi va klient uni sessiyada saqlangan bilan solishtirishi shart."
   - q: "Platforma bir nechta mijoz kompaniyaning korporativ provayderini (SSO) qo'llab-quvvatlaydi. `alfa` tenant'ining administratori o'z provayderida `admin@beta.example` email'li foydalanuvchi yaratib, shu orqali kiradi. Qanday himoya?"
     options:
-      - "Provayderning har bir tenant'ga bog'lanishini va kirgan identifikator faqat shu tenant'ga tegishli ekanini majburlash; email domenini tenant'ga ro'yxatdan o'tgan domen bilan cheklash va (iss, sub) ni tenant ichida saqlash"
-      - "Hamma provayderga to'liq ishonish"
-      - "Email bo'yicha global akkaunt qidirish"
-      - "Faqat HTTPS"
+      - "Provayderni tenant'ga bog'lash va email domenini tenant doirasida cheklash"
+      - "Ro'yxatdan o'tgan har bir korporativ provayderning `email_verified: true` claim'iga to'liq ishonish"
+      - "Kirgan foydalanuvchini email bo'yicha barcha tenant'lardagi global akkauntlardan topish"
+      - "Hamma provayder bilan almashinuvni HTTPS va imzolangan token orqali o'tkazishni talab qilish"
     answer: 0
     explain: "Har tenant o'z provayderini boshqaradi, demak u istalgan email'ni da'vo qila oladi. Tenant izolyatsiyasi buzilmasligi uchun identifikatsiya tenant doirasida bo'lishi va email domeni tekshirilishi kerak (67-dars)."
 task:

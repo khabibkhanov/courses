@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Cunningham'ning 1992 yildagi asl metaforasida \"qarzni qaytarish\" nimani anglatadi?"
     options:
-      - "Kodni tushunganimizdan keyin uni qayta yozish (refaktoring) orqali dizaynni yangi tushunchaga moslashtirish"
-      - "Xatolarni tuzatish uchun qo'shimcha dasturchi yollash"
-      - "Mijozga muddat kechikkani uchun kompensatsiya to'lash"
-      - "Barcha kodni boshqa tilga ko'chirish"
+      - "Tushuncha yetilgach, kodni qayta yozib (refaktoring) dizaynni yangi bilimga moslashtirish"
+      - "Yig'ilib qolgan xatolarni tuzatish uchun jamoaga vaqtincha qo'shimcha dasturchi yollash"
+      - "Muddat kechikkani uchun mijozga shartnomada ko'rsatilgan kompensatsiyani to'lash"
+      - "Eskirgan kod bazasini zamonaviyroq til yoki framework'ga to'liq ko'chirib o'tkazish"
     answer: 0
     explain: "Cunningham uchun qarz - hali to'liq tushunilmagan yechimni yetkazish, qaytarish esa uni tezda qayta yozish. Xavf - qarzni qaytarmaslik: to'g'ri bo'lmagan kodga sarflangan har bir daqiqa foizga aylanadi."
   - q: "Jamoa layering, modullar nima ekanini bilmaydi va kodni bitta katta faylda yozmoqda. Fowler kvadrantida bu qaysi tur?"
@@ -27,37 +27,37 @@ quiz:
       - "Reckless va inadvertent"
       - "Bu qarz emas, chunki ongli qaror qabul qilinmagan"
     answer: 2
-    explain: "Jamoa yaxshi dizaynni bilmaydi (inadvertent) va natija beparvo (reckless). Fowler buni ham qarz deb hisoblaydi. Oxirgi variant Martin'ning pozitsiyasiga yaqin, lekin Fowler unga qo'shilmaydi: uning uchun metafora tartibsizlik haqida gaplashishga ham yordam beradi."
+    explain: "Jamoa yaxshi dizaynni bilmaydi (inadvertent) va natija beparvo (reckless). Fowler buni ham qarz deb hisoblaydi. \"Bu qarz emas, chunki ongli qaror qabul qilinmagan\" degan fikr Martin'ning pozitsiyasiga yaqin, lekin Fowler unga qo'shilmaydi: uning uchun metafora tartibsizlik haqida gaplashishga ham yordam beradi."
   - q: "Fowler bo'yicha nega ichki sifat (internal quality) uchun tashqi sifatdagi kabi oddiy \"sifat yoki narx\" savdosi ishlamaydi?"
     options:
-      - "Chunki foydalanuvchilar ichki sifatni ko'radi va u uchun pul to'laydi"
-      - "Chunki ichki sifat faqat katta kompaniyalar uchun muhim"
-      - "Chunki ichki sifatga sarflash hech qachon kechikishga olib kelmaydi"
-      - "Chunki past ichki sifat bir necha hafta ichida yangi funksiyalarni sekinlashtiradi, shuning uchun yuqori sifat umumiy xarajatni kamaytiradi"
+      - "Chunki foydalanuvchilar ichki sifatni bevosita ko'radi va sifatli arxitektura uchun ko'proq pul to'lashga rozi bo'ladi"
+      - "Chunki ichki sifat faqat katta jamoalarda seziladi, kichik loyihada esa u narxga ham, tezlikka ham ta'sir qilmaydi"
+      - "Chunki ichki sifatga sarflangan vaqt jadvalni hatto qisqa muddatda ham kechiktirmaydi, demak savdo qiladigan narsa yo'q"
+      - "Chunki past ichki sifat bir necha haftada yangi funksiyalarni sekinlashtiradi, ya'ni yuqori sifat umumiy xarajatni kamaytiradi"
     answer: 3
     explain: "Fowler'ning asosiy argumenti: ichki sifat kelajakdagi o'zgarishlar narxini kamaytiradi. Tajribali dasturchilar fikricha, past sifat juda tez, bir necha hafta ichida sekinlashtiradi. Demak sifat va tezlik o'rtasidagi tanlov ko'pincha soxta."
   - q: "Mahsulot menejeri \"bu sprintda sifatga vaqt yo'q, keyin tuzatamiz\" deydi. Fowler'ning kvadrantiga ko'ra bu qaror qachon oqilona (prudent) bo'lishi mumkin?"
     options:
-      - "Hech qachon, har qanday qarz yomon"
-      - "Agar jamoa qarz nima ekanini va uni qaytarish narxini aniq tushunsa, muddat haqiqatan muhim bo'lsa (masalan, bozorga chiqish sanasi) va qaytarish rejasi bo'lsa"
-      - "Har doim, chunki biznes muhimroq"
-      - "Faqat kod frontend'da bo'lsa"
+      - "Hech qachon, chunki ongli ravishda olingan qarz ham xuddi beparvo qarz kabi oqlanmaydi"
+      - "Jamoa qarz narxini tushunsa, muddat haqiqatan muhim bo'lsa va qaytarish rejasi bo'lsa"
+      - "Har doim, chunki biznes muddatlari kod sifatidan muhimroq va qarzni istalgan payt qaytarsa bo'ladi"
+      - "Faqat qarz frontend kodida bo'lsa, chunki interfeys baribir tez-tez qayta yozib turiladi"
     answer: 1
     explain: "Prudent deliberate qarz - ongli savdo: hozirgi foyda qarz foizidan katta va qaytarish rejasi bor. Muammo shundaki, Fowler ta'kidlaganidek, odamlar dizayn foydasi qancha tez qaytishini past baholaydi va ko'p \"ongli qarzlar\" aslida reckless."
   - q: "Nima uchun \"texnik qarz\" ni aniq raqam bilan (masalan, \"bizda 340 soatlik qarz bor\") o'lchashga urinish ko'pincha chalg'ituvchi?"
     options:
-      - "Chunki qarz har doim nolga teng"
-      - "Chunki statik tahlil vositalari qarzni o'lchay olmaydi"
-      - "Chunki cruft'ning narxi (foiz) qaysi kodga qanchalik tez-tez tegilishiga bog'liq, va kamdan-kam tegiladigan koddagi qarz amalda deyarli foizsiz"
-      - "Chunki menejerlar raqamlarni yoqtirmaydi"
+      - "Chunki har bir yangi release'dan keyin eski qarz o'z-o'zidan yopiladi va yig'indi amalda nolga teng bo'lib qoladi"
+      - "Chunki statik tahlil vositalari cruft belgilarini umuman aniqlay olmaydi, shuning uchun har qanday raqam o'ylab topilgan"
+      - "Chunki cruft narxi (foiz) o'sha kodga qanchalik tez-tez tegilishiga bog'liq: tegilmaydigani deyarli foizsiz"
+      - "Chunki menejerlar soatlarda berilgan bahoga ishonmaydi va uni pul birligiga aylantirmaguncha qaror qabul qilmaydi"
     answer: 2
     explain: "Fowler ta'kidlaydiki, metafora cruft'ni o'lchanadigan narsa kabi ko'rsatadi, lekin aslida uni o'lchash qiyin. Foiz faqat kod bilan ishlaganda to'lanadi, shuning uchun bir xil hajmdagi qarz turli joylarda juda turli narxga ega."
   - q: "Fowler 2024 yilda maqolaga qo'shgan Tornhill va Borg tadqiqotining asosiy natijasi qaysi?"
     options:
-      - "Past sifatli kodda vazifalarni hal qilish ikki baravardan ko'p vaqt oladi va defekt zichligi ancha yuqori"
-      - "Kod sifati va tezlik o'rtasida bog'liqlik topilmadi"
-      - "Sifatli kod 10 baravar ko'p qator talab qiladi"
-      - "Faqat test coverage defektlarga ta'sir qiladi"
+      - "Past sifatli kodda vazifa ikki baravardan uzoq hal qilinadi, defektlar ham ancha ko'p"
+      - "Kod sifati bilan ishlab chiqish tezligi o'rtasida sezilarli statistik bog'liqlik topilmadi"
+      - "Sifatli kod bir xil vazifa uchun past sifatlisiga qaraganda 10 baravar ko'p qator talab qiladi"
+      - "Defektlar soniga kod sifati emas, asosan test coverage foizi ta'sir qilishi aniqlandi"
     answer: 0
     explain: "Fowler keltirgan CodeScene tadqiqotida (39 ta yopiq kod bazasi) past sifatli kodda vazifalarni hal qilish ikki baravardan ko'p vaqt olgan va defektlar zichligi taxminan 15 baravar yuqori bo'lgan. Bu sifat va tezlik bir-biriga zid emasligi haqidagi argumentni qo'llaydi."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Klient `GET /a` ni yangi ulanishda yubordi, javobdan keyin ulanishni yopdi, keyin `GET /b` ni yana yangi ulanishda yubordi. RTT 50 ms, TLS yo'q. Ulanishni qayta ishlatmaslik har so'rovga qancha qo'shadi va nega?"
     options:
-      - "Hech narsa: TCP handshake parallel bajariladi"
-      - "1 soniya: har yangi ulanish default timeout'ni kutadi"
-      - "Faqat server tarafida CPU vaqti, tarmoq kechikishi o'zgarmaydi"
-      - "50 ms atrofida: 3-way handshake'da yana bir to'liq RTT ketadi, so'rov esa handshake tugagach yuboriladi"
+      - "Hech narsa: TCP handshake so'rov bilan parallel bajariladi va kutish qo'shmaydi"
+      - "Taxminan 1 soniya: har yangi ulanish SYN qayta yuborish taymerini kutib o'tadi"
+      - "Faqat serverda CPU vaqti: tarmoq kechikishi yangi ulanishda o'zgarmay qoladi"
+      - "Taxminan 50 ms: so'rov yuborishdan oldin handshake'ga yana bir to'liq RTT ketadi"
     answer: 3
     explain: "Handshake mijoz uchun 1 RTT: SYN ketadi, SYN-ACK qaytadi, shundan keyin so'rovni yuborish mumkin. Reuse qilinsa so'rov darhol ketadi. Darsdagi simulyatorda har so'rov 100.5 ms, bitta ulanishda 50.5 ms oldi. TLS bo'lsa har yangi ulanishga yana kamida bir RTT qo'shiladi."
   - q: "Server `Keep-Alive: timeout=5` yuboradi, lekin klientning birinchi so'rovi 5 soniyadan keyin 'ECONNRESET' bilan tugaydi, qayta urinishda esa ishlaydi. Nima bo'ldi?"
     options:
-      - "Klient yuborgan so'rov noto'g'ri formatda edi"
-      - "Server DNS'ni qayta tekshirdi"
-      - "Idle ulanish serverda yopilayotgan paytda klient shu ulanishga so'rov yubordi: server FIN yuborgan, klient so'rovi yetgach RST qaytdi (reuse poygasi)"
-      - "Server 5 soniyadan keyin barcha so'rovlarni rad etadi"
+      - "Klientning birinchi so'rovi noto'g'ri formatda edi, server uni RST bilan rad etdi"
+      - "Server 5 soniyadan keyin DNS'ni qayta tekshirib, eski manzildagi ulanishni uzdi"
+      - "Server idle ulanishni yopayotgan paytda klient unga so'rov yuborgan: reuse poygasi"
+      - "`timeout=5` dan keyin server klientning barcha yangi so'rovlarini vaqtincha rad etadi"
     answer: 2
     explain: "Klient ulanishni idle deb hisoblab qayta ishlatdi, server esa shu paytda uni yopmoqda edi. Server tarafida yopilgan ulanishga kelgan ma'lumotga TCP RST javob qaytaradi. Darsdagi tcpdump'da aynan shu tartib: FIN, so'rov, RST. Davo: klient idle timeout'ini server'nikidan qisqa qilish va idempotent so'rovni qayta yuborish."
   - q: "Server pipelining qo'llaydi. Klient bitta ulanishda `/slow` (300 ms) va `/fast` (1 ms) ni ketma-ket, javob kutmasdan yubordi. `/fast` javobi qachon keladi?"
     options:
-      - "1 ms dan keyin, chunki u tez"
-      - "Hech qachon: server ikkinchi so'rovni tashlab yuboradi"
-      - "`/slow` javobidan keyin: HTTP/1.1 da javoblar so'rovlar tartibida qaytishi shart, tezkor javob kutadi"
-      - "Ikkala javob aralash keladi va klient ajratadi"
+      - "Taxminan 1 ms da: server `/fast` ni tezroq tugatib, javobini darhol yuboradi"
+      - "Kelmaydi: server javob berilmagan ulanishdagi ikkinchi so'rovni tashlab yuboradi"
+      - "`/slow` javobidan keyin: HTTP/1.1 javoblari so'rov tartibida qaytishi shart"
+      - "Darhol, `/slow` baytlari orasida aralashib keladi va klient ularni o'zi ajratadi"
     answer: 2
     explain: "RFC 9112 9.3.2: server pipelined so'rovlarni parallel qayta ishlashi mumkin, lekin javoblarni so'rovlar tartibida yuborishi shart. Darsdagi o'lchovda ikkala javob ham 305 ms da keldi. Bu head-of-line blocking va pipelining ishlamay qolishining sabablaridan biri."
   - q: "Servis 400 RPS qabul qiladi, har so'rov o'rtacha 80 ms davom etadi. Backend'ga HTTP/1.1 ulanish pool'ining kamida qancha ulanishi bir vaqtda band bo'ladi?"
     options:
-      - "400 * 0.08 = 32 ta: bir vaqtdagi so'rovlar soni = tezlik * davomiylik (Little qonuni)"
-      - "400 ta: har so'rovga alohida ulanish"
-      - "80 ta: millisekundlar soniga teng"
-      - "1 ta: keep-alive bitta ulanish yetarli"
+      - "400 * 0.08 = 32 ta: so'rov tezligi va davomiyligi ko'paytmasi"
+      - "400 ta: har soniyadagi so'rovga bittadan ulanish"
+      - "80 ta: so'rovning millisekunddagi davomiyligiga teng"
+      - "1 ta: keep-alive bilan bitta ulanish hammasiga yetadi"
     answer: 0
     explain: "Little qonuni: L = lambda * W. Har HTTP/1.1 ulanishda bir vaqtda faqat bitta so'rov bajariladi (pipelining amalda yo'q), shuning uchun parallel so'rovlar soni = band ulanishlar soni. 32 - o'rtacha, tebranishlar va sekin so'rovlar uchun zaxira kerak, lekin 1 ta ulanish 12.5 RPS dan oshmaydi."
   - q: "Klient `Connection: close` yubordi va javob keldi. RFC 9112 bo'yicha bundan keyin nima qilinadi?"
     options:
-      - "Klient shu ulanishda keyingi so'rovni yuborishi mumkin"
-      - "Server javobdan keyin ulanishni yopishni boshlaydi; klient bu ulanishda boshqa so'rov yubormaydi va javobni o'qib bo'lgach yopadi"
-      - "Ulanish idle timeout'gacha ochiq qoladi"
-      - "Faqat server yopadi, klient ulanishga tegmaydi"
+      - "Klient javobni o'qigach, shu ulanishda keyingi so'rovni bemalol yuborishi mumkin"
+      - "Server javobdan keyin yopadi; klient bu ulanishda boshqa so'rov yubora olmaydi"
+      - "Ulanish server idle timeout'i tugaguncha ochiq qoladi va qayta ishlatiladi"
+      - "Yopishni faqat server bajaradi, klient ulanishni hech qachon yopmasligi shart"
     answer: 1
     explain: "close opsiyasi 'bu oxirgi so'rov' degani: klient undan keyin so'rov yubormaydi, server javobni yuborib yopishni boshlaydi. Server odatda avval yozishni yopadi (half-close) va klient yopishini kutadi, aks holda RST oxirgi javobni yo'qotishi mumkin. Darsdagi curl chiqishida javobda ham Connection: close ko'rinadi."
   - q: "Node.js klienti `http.Agent({ keepAlive: true })` bilan ishlaydi, server esa `Keep-Alive: timeout=1` yuboradi. 200 ketma-ket so'rovdan keyin serverda qancha TCP ulanish ochilgani kuzatildi: 200. Nega?"
     options:
-      - "Server har javobdan keyin ulanishni yopadi"
-      - "Klient serverning timeout ishorasidan xavfsizlik buferini (1000 ms) ayiradi: 1 s - 1 s = 0, shuning uchun ulanish reuse qilinmaydi; timeout=5 da reuse ishladi"
-      - "keepAlive: true faqat HTTPS'da ishlaydi"
-      - "maxSockets cheksiz bo'lgani uchun har so'rovga alohida ulanish ochiladi"
+      - "Server `timeout=1` yuborib, har javobdan keyin ulanishni darhol yopadi"
+      - "Agent timeout'dan 1000 ms bufer ayiradi: qiymat 0, demak reuse bo'lmaydi"
+      - "`keepAlive: true` faqat HTTPS'da ishlaydi, HTTP'da har so'rov yangi ulanish"
+      - "`maxSockets` cheksiz bo'lgani uchun har so'rovga alohida ulanish ochiladi"
     answer: 1
     explain: "Node.js agent serverning Keep-Alive timeout ishorasidan buferni (agentKeepAliveTimeoutBuffer, default 1000 ms) ayirib, ulanishni shu muddatgacha saqlaydi. timeout=1 da qiymat nolga tushadi. Darsdagi tajribada timeout=5 bo'lganda 200 so'rov bitta ulanishda o'tdi. Boshqa variantlar kuzatuvga mos kelmaydi: ketma-ket so'rovlarda maxSockets rol o'ynamaydi."
   - q: "Backend bir host'ga 500 ta parallel ulanish ochmoqchi, chunki 'ko'proq ulanish tezroq'. RFC 9112 va amaliyot nima deydi?"
     options:
-      - "Standart 6 ta ulanish bilan cheklaydi"
-      - "Ko'proq ulanish har doim tezroq, cheklov kerak emas"
-      - "Cheklov yo'q, shuning uchun istalgancha ochish mumkin va server hech narsa qilmaydi"
-      - "Maksimum son belgilanmagan, lekin klient konservativ bo'lishi tavsiya etiladi: har ulanish server resurslarini yeydi, ko'p ulanish tarmoqda tirbandlik tug'dirishi va server tomonidan abuse deb rad etilishi mumkin"
+      - "Standart bir host'ga 6 ta ulanishni majburiy chegara qiladi, ortig'i protokol xatosi"
+      - "Ko'proq ulanish har doim tezroq ishlaydi, shuning uchun cheklash tavsiya etilmaydi"
+      - "Chegara yo'q va narxi ham yo'q: bo'sh ulanishlar server resursini deyarli sarflamaydi"
+      - "Aniq son berilmagan, lekin klient konservativ bo'lgani ma'qul: server abuse deb rad etishi mumkin"
     answer: 3
     explain: "RFC 9112 9.4 aniq raqam bermaydi: eski ikki-ulanish chegarasi amalda yaroqsiz bo'lgan. Ko'p ulanish head-of-line blocking'ni kamaytiradi, lekin handshake'lar, server xotirasi, TIME_WAIT va congestion narxi bor. Pool hajmini o'lchov va Little qonuni bilan tanlang."
 task:

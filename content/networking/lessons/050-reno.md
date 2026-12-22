@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Yangi ulanishda cwnd 10 segment (14600 bayt), RTT 80 ms, 300 KB javob yuboriladi, yo'qotish yo'q, link tez. Slow start har RTT da cwnd'ni ikki baravar oshirsa, javob nechta RTT'da yuboriladi (handshake'siz)?"
     options:
-      - "1 RTT: link tez, hammasi bir oynada ketadi"
-      - "4 RTT: 14.6, 29.2, 58.4, 116.8 KB"
-      - "5 RTT: oynalar 10, 20, 40, 80, 160 segment, kumulyativ 453 KB gacha"
-      - "21 RTT: cwnd har RTT da faqat 1 segment oshadi"
+      - "1 RTT: link tez bo'lgani uchun hamma ma'lumot bir oynada ketadi"
+      - "4 RTT: oynalar 14.6, 29.2, 58.4 va 116.8 KB, shu yetadi"
+      - "5 RTT: 10, 20, 40, 80, 160 segmentlik oynalar kerak bo'ladi"
+      - "21 RTT: cwnd har RTT'da faqat 1 segmentdan oshib boradi"
     answer: 2
-    explain: "Slow start'da yuborilgan oynalar 10, 20, 40, 80, 160 segment, kumulyativ 14.6, 43.8, 102.2, 219 va 453 KB. 300 KB to'rtinchi RTT oxirida hali yetmagan (219 KB), beshinchisida tugaydi. Ya'ni 80 ms RTT'da 400 ms, link 100 Mbit/s bo'lsa ham (uzatish 25 ms atrofida). Birinchi variant cwnd'ni hisobga olmaydi, to'rtinchisi congestion avoidance'ni slow start bilan adashtiradi, ikkinchisida esa yig'indi emas, bitta oyna ko'rsatilgan."
+    explain: "Slow start'da yuborilgan oynalar 10, 20, 40, 80, 160 segment, kumulyativ 14.6, 43.8, 102.2, 219 va 453 KB. 300 KB to'rtinchi RTT oxirida hali yetmagan (219 KB), beshinchisida tugaydi. Ya'ni 80 ms RTT'da 400 ms, link 100 Mbit/s bo'lsa ham (uzatish 25 ms atrofida). 1 RTT javobi cwnd'ni hisobga olmaydi, 21 RTT javobi congestion avoidance'ni slow start bilan adashtiradi, 4 RTT javobidagi to'rtta oyna yig'indisi esa atigi 219 KB, 300 KB ga yetmaydi."
   - q: "Reno yuboruvchisi 3 ta duplicate ACK oldi. FlightSize 40 segment edi. ssthresh va cwnd (fast retransmit bosqichida, SMSS birliklarida) nimaga teng bo'ladi?"
     options:
-      - "ssthresh = 20, cwnd = 23 (ssthresh + 3)"
-      - "ssthresh = 40, cwnd = 1"
-      - "ssthresh = 20, cwnd = 1"
-      - "ssthresh = 10, cwnd = 13"
+      - "ssthresh = 20, cwnd = 23 (ya'ni ssthresh + 3)"
+      - "ssthresh = 40, cwnd = 1 (RTO'dagi kabi)"
+      - "ssthresh = 20, cwnd = 1 (slow start'dan)"
+      - "ssthresh = 10, cwnd = 13 (chorak va + 3)"
     answer: 0
     explain: "RFC 5681 (4) tenglamasi: ssthresh = max(FlightSize/2, 2*SMSS) = 20. Fast retransmit'da cwnd = ssthresh + 3*SMSS = 23: uch duplicate ACK uch segment tarmoqdan chiqqanini bildiradi. cwnd = 1 faqat RTO'da bo'ladi. 40 va 10 qiymatlari formulaga mos emas."
   - q: "Laboratoriyada bitta oynadagi uch yo'qotishda Reno (SACK'siz) RTO'ga tushdi va NewReno (SACK'siz) tushmadi. Nima farq qildi?"
     options:
-      - "NewReno har yo'qotishda cwnd'ni kamroq kamaytiradi"
-      - "NewReno partial ACK'ni (recover'gacha yetmagan ACK) keyingi teshik ham yo'qolgan belgisi deb qabul qilib, uni darhol qayta yuboradi; Reno esa bitta qayta yuborishdan keyin recovery'dan chiqadi va qolgan teshiklar uchun yangi duplicate ACK ololmay, RTO kutadi"
-      - "NewReno SACK ishlatadi, Reno esa ishlatmaydi"
-      - "NewReno timeout qiymatini kamaytiradi"
+      - "NewReno har yo'qotishda cwnd'ni kamroq kamaytiradi, shuning uchun ACK oqimi to'xtab qolmaydi"
+      - "NewReno partial ACK'da keyingi teshikni darhol yuboradi, Reno recovery'dan chiqadi"
+      - "NewReno SACK bloklaridan teshiklarni biladi, Reno esa faqat cumulative ACK'ga tayanadi"
+      - "NewReno RTO qiymatini uzaytiradi, shuning uchun duplicate ACK'lar kelishga ulguradi"
     answer: 1
-    explain: "Ikkalasida ham SACK o'chirilgan edi, shuning uchun uchinchi variant noto'g'ri. Farq faqat tiklanish mantig'ida: NewReno recovery'da qoladi va har partial ACK'da navbatdagi teshikni qayta yuboradi (RFC 6582). cwnd'ni kamaytirish miqdori ikkalasida bir xil (ssthresh = FlightSize/2), RTO qiymati ham o'zgarmaydi."
+    explain: "Ikkalasida ham SACK o'chirilgan edi, shuning uchun farq SACK'da emas. Farq faqat tiklanish mantig'ida: NewReno recovery'da qoladi va har partial ACK'da (recover'gacha yetmagan ACK) navbatdagi teshikni qayta yuboradi (RFC 6582). Reno bitta qayta yuborishdan keyin recovery'dan chiqadi va qolgan teshiklar uchun yangi duplicate ACK ololmay, RTO kutadi. cwnd'ni kamaytirish miqdori ikkalasida bir xil (ssthresh = FlightSize/2), RTO qiymati ham o'zgarmaydi."
   - q: "Ulanish uzoq muddat bo'sh turdi (RTO'dan uzoq), keyin yana ma'lumot yuboriladi. `net.ipv4.tcp_slow_start_after_idle = 1` (default). Nima bo'ladi va bu keep-alive pool uchun nimani anglatadi?"
     options:
-      - "cwnd saqlanadi, chunki ulanish yopilmagan"
-      - "Ulanish yopiladi"
-      - "cwnd bo'sh turgandan keyin boshlang'ich oynaga (IW) qaytariladi: pool'dagi uzoq vaqt ishlatilmagan ulanish yangi ulanish kabi slow start'ni qayta bosib o'tadi"
-      - "ssthresh nolga tushadi va ulanish congestion avoidance'da qoladi"
+      - "cwnd saqlanadi: ulanish yopilmagan, demak birinchi javob to'liq oynada ketadi"
+      - "Ulanish kernel tomonidan yopiladi va pool keyingi so'rovga yangisini ochadi"
+      - "cwnd boshlang'ich oynagacha tushadi: pool'dagi ulanish yana slow start'dan o'tadi"
+      - "ssthresh nolga tushadi va ulanish congestion avoidance bilan sekin davom etadi"
     answer: 2
     explain: "Kernel hujjatiga ko'ra, yoqilgan bo'lsa RFC 2861 xatti-harakati: bo'sh turish davri RTO bilan o'lchanadi va cwnd muddati tugaydi (RFC 5681 4.1: cwnd min(IW, cwnd) ga tushiriladi). Shuning uchun kam ishlatiladigan pool ulanishida birinchi katta javob yana bir necha RTT oladi. Sozlamani 0 qilish mumkin, lekin bo'sh turgandan keyingi katta burst xavfi paydo bo'ladi."
   - q: "Congestion avoidance'da cwnd = 40 segment. Har ACK'da `cwnd += SMSS*SMSS/cwnd` formulasi bilan o'sadi. Bitta RTT davomida 40 ta ACK keladi (delayed ACK yo'q). Oyna qanchaga o'sadi?"
@@ -51,21 +51,21 @@ quiz:
       - "O'smaydi, chunki o'sish faqat slow start'da bo'ladi"
       - "1 segmentga: 40 ACK x (1/40) segment"
     answer: 3
-    explain: "Har ACK cwnd'ning 1/cwnd ulushicha segment qo'shadi, cwnd ta ACK'da jami 1 segment. Shuning uchun congestion avoidance chiziqli (+1 segment/RTT), slow start esa eksponensial (har ACK +1 segment, ya'ni RTT da ikki baravar). Birinchi variant slow start qoidasi."
+    explain: "Har ACK cwnd'ning 1/cwnd ulushicha segment qo'shadi, cwnd ta ACK'da jami 1 segment. Shuning uchun congestion avoidance chiziqli (+1 segment/RTT), slow start esa eksponensial (har ACK +1 segment, ya'ni RTT da ikki baravar). Har ACK'da butun segment qo'shish, ya'ni 40 segmentga o'sish, slow start qoidasi."
   - q: "Reno'da fast recovery paytida har keyingi duplicate ACK'da cwnd 1 SMSS ga oshiriladi (inflation). Bu nima uchun kerak?"
     options:
-      - "Yuboruvchi tezroq tiklanishi uchun cwnd'ni doimiy oshiradi"
-      - "Har duplicate ACK qabul qiluvchi yana bitta segment olganini bildiradi: tarmoqdan bitta segment chiqdi, shuning uchun yangi ma'lumot yuborishga ruxsat beriladi va ACK clock to'xtamaydi"
-      - "Qabul qiluvchi oynasi kattalashgani uchun"
-      - "Timeout'ni oldini olish uchun RTO taymerini qayta ishga tushiradi"
+      - "Tiklanishni tezlashtirish uchun: cwnd recovery oxirigacha doimiy ravishda o'sib borishi kerak"
+      - "Dup ACK bitta segment tarmoqdan chiqqanini bildiradi: o'rniga yangisini yuborish mumkin"
+      - "Har dup ACK qabul qiluvchi oynasi kattalashganini bildiradi: cwnd shunga moslanadi"
+      - "Timeout'ning oldini olish uchun: cwnd oshganda RTO taymeri ham qaytadan ishga tushadi"
     answer: 1
     explain: "Yo'qotilgan segment recovery'ni to'xtatib turadi, lekin duplicate ACK'lar yo'ldagi segmentlar yetib borayotganini ko'rsatadi. cwnd'ni shuncha oshirish yuboruvchiga yangi ma'lumot chiqarishga imkon beradi va tarmoqda ssthresh atrofida ma'lumot saqlanadi. Yangi ma'lumotni tasdiqlovchi ACK kelganda cwnd = ssthresh ga qaytariladi (deflation)."
   - q: "`ss -ti` da ulanish uchun `cwnd:10 ssthresh:7` ko'rinyapti va `retrans:0/12`. Bu qanday holatdan darak beradi?"
     options:
-      - "Ulanish hozir slow start'da emas: cwnd ssthresh'dan oshgan va congestion avoidance'da, 12 ta qayta yuborish bo'lgan"
-      - "Ulanish tez o'sib bormoqda: cwnd slow start'da"
-      - "Yuborish to'xtatilgan, cwnd 0"
-      - "ssthresh o'rnatilmagan"
+      - "Slow start tugagan, congestion avoidance ishlayapti; 12 ta qayta yuborish bo'lgan"
+      - "Ulanish tez o'sib bormoqda: cwnd slow start'da, hozir 12 ta segment qayta ketyapti"
+      - "Yuborish to'xtatilgan: retrans 0 bo'lgani uchun cwnd ham amalda nolga teng"
+      - "ssthresh hali o'rnatilmagan: 7 bu boshlang'ich qiymat, yo'qotish bo'lmagan"
     answer: 0
     explain: "cwnd (10) ssthresh (7) dan katta, demak slow start tugagan va congestion avoidance ishlayapti. ssthresh cheksiz (juda katta) emas, demak ulanishda kamida bitta yo'qotishdan keyingi kamayish bo'lgan. `retrans:0/12` joriy qayta yuborilayotgan 0 ta, umrida jami 12 ta qayta yuborilgan degani."
 task:

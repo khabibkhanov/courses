@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Standby'da WAL'ni primary'dan qabul qilib pg_wal'ga yozadigan va uni qo'llaydigan jarayonlar qaysilar?"
     options:
-      - "Walreceiver WAL'ni qabul qilib pg_wal'ga yozadi va flush qiladi, startup jarayoni esa uni REDO bilan qo'llaydi"
-      - "Walsender WAL'ni qabul qiladi, walreceiver esa uni qo'llaydi"
-      - "Checkpointer WAL'ni tarmoqdan oladi, background writer uni qo'llaydi"
-      - "Faqat bitta jarayon, walreceiver, ham qabul qiladi, ham qo'llaydi"
+      - "Walreceiver qabul qilib diskka yozadi, startup jarayoni esa REDO bilan qo'llaydi"
+      - "Walsender standby'da WAL'ni qabul qilib yozadi, walreceiver esa uni REDO bilan qo'llaydi"
+      - "Checkpointer WAL'ni tarmoqdan olib yozadi, background writer esa uni sahifalarga qo'llaydi"
+      - "Walreceiver'ning o'zi WAL'ni qabul qiladi, yozadi va sahifalarga qo'llaydi"
     answer: 0
     explain: "Walsender primary tomonda, walreceiver standby tomonda ishlaydi. Walreceiver WAL'ni yozadi va flush qiladi, qo'llash esa alohida startup jarayonining ishi (recovery). Shuning uchun pg_stat_replication'da flush_lsn va replay_lsn alohida ustun, ular o'rtasidagi farq esa standby'ning replay tezligini ko'rsatadi."
   - q: "pg_stat_replication'da sent_lsn = 0/9000000, flush_lsn = 0/8800000, replay_lsn = 0/8000000. pg_current_wal_lsn() = 0/9000000. Qaysi gap eng ko'p gumon tug'diradi?"
     options:
-      - "Primary yuklangan: current va sent orasida katta farq bor"
-      - "Standby disk va tarmoq tomonida muammo yo'q, faqat primary sekin"
-      - "Hech qanday lag yo'q, chunki sent_lsn primary'ning joriy LSN'iga teng"
-      - "Ikkita gap bor: sent bilan flush o'rtasida 8 MB (tarmoq yoki standby diski), flush bilan replay o'rtasida 8 MB (replay sekin)"
+      - "Primary ortiqcha yuklangan: `pg_current_wal_lsn()` va `sent_lsn` orasida katta farq to'plangan"
+      - "Standby disk va tarmog'ida muammo yo'q: barcha kechikish primary'ning sekin yuborishidan"
+      - "Hech qanday lag yo'q, chunki `sent_lsn` primary'ning joriy LSN'iga to'liq teng"
+      - "Flush'da (tarmoq yoki disk) 8 MB, replay'da esa yana 8 MB orqada qolish bor"
     answer: 3
     explain: "current - sent = 0, demak primary yuborishga ulgurmoqda. sent - flush = 0x800000 = 8 MB: standby WAL'ni yetarlicha tez flush qilmayapti (tarmoq yoki disk). flush - replay = 8 MB: yozilgan, lekin qo'llanmagan WAL bor, ya'ni startup jarayoni ortda. sent_lsn ning teng bo'lishi lag yo'qligini bildirmaydi: u faqat yuborilgan joyni ko'rsatadi."
   - q: "wal_keep_size = 0, slot yo'q, WAL arxivi yo'q. Standby bir soatga o'chib qoldi, primary shu vaqtda katta yozuv yukini ko'rdi. Standby yoqilganda nima bo'lishi mumkin?"
     options:
-      - "Primary standby uchun kerakli WAL'ni abadiy saqlab turadi, shuning uchun standby oson yetib oladi"
-      - "Kerakli WAL segmentlari checkpoint'dan keyin qayta ishlatilgan bo'lishi mumkin; u holda standby'ni yangi base backup'dan qayta qurish kerak"
-      - "Standby avtomatik primary bo'lib qoladi"
-      - "Primary standby ulanmaguncha yangi tranzaksiyalarni qabul qilmaydi"
+      - "Primary standby so'ragan WAL'ni cheksiz saqlab turadi, shuning uchun standby oson yetib oladi"
+      - "Kerakli WAL o'chirilgan bo'lishi mumkin, u holda standby yangi base backup'dan quriladi"
+      - "Standby primary bilan aloqa uzilganini sezib, yoqilishi bilanoq avtomatik primary bo'lib qoladi"
+      - "Primary standby qayta ulanmaguncha yangi yozuv tranzaksiyalarini qabul qilmay turadi"
     answer: 1
     explain: "Slot yoki arxiv bo'lmasa va wal_keep_size nol bo'lsa, primary WAL'ni faqat o'z ehtiyoji (checkpoint, arxivlash) uchun saqlaydi. Standby orqada qolsa, kerakli segment allaqachon o'chirilgan bo'lishi mumkin va standby'ni qayta qurishga to'g'ri keladi. Yechimlar: wal_keep_size, replication slot (83-dars) yoki standby'dan o'qiladigan WAL arxivi."
   - q: "Asinxron streaming replikatsiyada ilova COMMIT'dan muvaffaqiyat javobini oldi, so'ng primary diski butunlay yo'qoldi. Standby promote qilindi. Nima kutish kerak?"
     options:
-      - "Hamma commit saqlangan, chunki COMMIT standby tasdiqlaguncha qaytmaydi"
-      - "Faqat oxirgi checkpoint'gacha bo'lgan ma'lumot saqlangan"
-      - "Primary'ga flush bo'lgan, lekin standby'ga yetib ulgurmagan oxirgi commit'lar yo'qolishi mumkin"
+      - "Hamma commit saqlanadi, chunki COMMIT standby tasdig'ini kutib qaytadi"
+      - "Oxirgi checkpoint'gacha bo'lgan ma'lumot qoladi, keyingisi yo'qoladi"
+      - "Standby'ga yetib ulgurmagan oxirgi commit'lar yo'qolishi mumkin"
       - "Promote ishlamaydi, chunki asinxron standby'ni promote qilib bo'lmaydi"
     answer: 2
-    explain: "Asinxron rejimda COMMIT lokal WAL flush'dan keyin qaytadi, standby tasdig'ini kutmaydi. Yo'qotish miqdori failover paytidagi lag'ga mutanosib. Buni kamaytirish uchun sinxron replikatsiya kerak (84-dars). Birinchi variant aynan sinxron rejimga tegishli, uchinchi va to'rtinchi variantlar noto'g'ri."
+    explain: "Asinxron rejimda COMMIT lokal WAL flush'dan keyin qaytadi, standby tasdig'ini kutmaydi. Yo'qotish miqdori failover paytidagi lag'ga mutanosib. Buni kamaytirish uchun sinxron replikatsiya kerak (84-dars). Standby tasdig'ini kutish aynan sinxron rejimga tegishli. Asinxron standby'ni promote qilsa bo'ladi, checkpoint esa yo'qotish chegarasini belgilamaydi."
   - q: "Hot standby'da max_connections primary'dagidan kichik qo'yilgan. Primary'da kattaroq qiymat WAL orqali keldi. Nima ro'y beradi?"
     options:
-      - "Standby jimgina primary'ning qiymatini qabul qiladi"
-      - "Standby qayta yuklanmasdan qiymatni o'zgartiradi"
-      - "Recovery pauza qilinadi, ogohlantirish yoziladi; standby sozlamasini tuzatib qayta ishga tushirish kerak"
-      - "Primary replikatsiyani uzadi"
+      - "Standby jimgina primary'ning qiymatini qabul qiladi va replikatsiyani davom ettiradi"
+      - "Standby qiymatni restart'siz o'zi oshiradi va recovery davom etadi"
+      - "Recovery pauza qilinadi; standby sozlamasini tuzatib, qayta ishga tushirish kerak"
+      - "Primary standby'dagi kichik qiymatni sezib, replikatsiya ulanishini uzadi"
     answer: 2
     explain: "Hujjatga ko'ra tranzaksiya ID'lari, qulflar va prepared tranzaksiyalar uchun shared memory hajmini belgilovchi parametrlar (max_connections, max_prepared_transactions, max_locks_per_transaction, max_wal_senders, max_worker_processes) standby'da primary'dagidan kichik bo'lmasligi kerak. Aks holda hot standby'da recovery pauza qilinadi. Qiymatlarni oshirishda avval standby'larni, kamaytirishda avval primary'ni o'zgartiring."
   - q: "Idle (yozuvsiz) primary'da pg_stat_replication'ning replay_lag ustuni biroz vaqtdan keyin NULL ko'rsatdi. Bu nimani bildiradi?"
     options:
-      - "Standby uzilgan"
-      - "Lag o'lchovi so'nggi yozuvlar uchun ishlaydi; to'liq yetib olgan va yozuv bo'lmagan tizimda ustunlar qisqa vaqtdan keyin NULL'ga qaytadi"
-      - "Standby replay'ni to'xtatgan"
-      - "wal_receiver_status_interval nolga teng"
+      - "Standby uzilgan, shuning uchun primary lag qiymatini hisoblay olmay qolgan"
+      - "Standby to'liq yetib olgan va yangi yozuv yo'q, ya'ni o'lchanadigan lag qolmagan"
+      - "Standby replay'ni to'xtatgan, shuning uchun lag'ni o'lchab bo'lmay qolgan"
+      - "`wal_receiver_status_interval` nolga teng, ya'ni standby hisobot yubormaydi"
     answer: 1
     explain: "Lag ustunlari so'nggi yozuvlar yozilib, standby'da qo'llanguncha ketgan vaqtni o'lchaydi, bashorat qilmaydi. Hujjatga ko'ra yetib olgan va faolsiz tizimda ular qisqa vaqtdan keyin NULL'ga qaytadi. Monitoring shuni 'ma'lumot yo'q' deb qabul qilsin, xato deb emas. Uzilgan standby esa pg_stat_replication'da umuman qator bo'lmasligi bilan ko'rinadi."
 task:

@@ -22,42 +22,42 @@ quiz:
     explain: "`api.example.com` da 2 nuqta bor, ndots:5 dan kam, shuning uchun search nomlari avval so'raladi: uchta NXDOMAIN va oxirida nomning o'zi. Har nomzod uchun A va AAAA ketadi: 4 x 2 = 8. Darsdagi lokal serverda aynan shu 8 qator ko'rindi."
   - q: "Xuddi shu pod'da kod `api.example.com.` (oxirida nuqta) bilan chaqirildi. Nima o'zgaradi?"
     options:
-      - "Hech narsa, nuqta DNS'da e'tiborga olinmaydi"
-      - "Resolver nuqtani xato deb qaytaradi"
-      - "Nom to'liq (absolyut) hisoblanadi: search ishlatilmaydi, faqat A va AAAA ketadi"
-      - "Faqat AAAA so'rovi ketadi"
+      - "Hech narsa o'zgarmaydi: oxirgi nuqta DNS'da e'tiborga olinmaydi"
+      - "Resolver oxirgi nuqtani bo'sh label deb, xato qaytaradi"
+      - "Nom absolyut hisoblanadi: search ishlatilmaydi, faqat A va AAAA ketadi"
+      - "Search qo'llanadi, lekin AAAA ketmay, faqat A so'raladi"
     answer: 2
     explain: "Oxiridagi nuqta nomni to'liq qiladi va search ro'yxati qo'llanmaydi: 2 so'rov (o'lchovda 220 ms o'rniga 60 ms). Narxi: nuqtali nom Host sarlavhasi va sertifikat tekshiruvida nomga qo'shiladigan holatlarda muammo berishi mumkin, shuning uchun uni faqat DNS qatlamida ishlating va tekshirib ko'ring."
   - q: "Node.js'da `dns.resolve4('shop.internal')` `ENOTFOUND` berdi, `dns.lookup('shop.internal')` esa `192.0.2.99` qaytardi. Sabab nima?"
     options:
-      - "`dns.lookup` keshdan o'qiydi, `dns.resolve4` esa kesh ishlatmaydi"
-      - "`dns.lookup` getaddrinfo orqali /etc/hosts'ni ham ko'radi, `dns.resolve4` esa har doim DNS serverdan so'raydi va /etc/hosts'ni o'qimaydi"
-      - "`dns.resolve4` faqat IPv6 uchun"
-      - "`shop.internal` maxsus domen, uni faqat `dns.lookup` biladi"
+      - "`dns.lookup` Node ichidagi keshdan o'qiydi, `dns.resolve4` esa keshsiz ishlaydi"
+      - "`dns.lookup` /etc/hosts'ni ham ko'radi, `dns.resolve4` esa faqat DNS'dan so'raydi"
+      - "`dns.resolve4` AAAA yozuvlarini so'raydi, `shop.internal` da esa faqat A bor"
+      - "`.internal` maxsus suffiks: DNS kutubxonasi uni rad etadi, getaddrinfo qabul qiladi"
     answer: 1
     explain: "`dns.lookup` operatsion tizim resolver'idan foydalanadi (nsswitch.conf: files, keyin dns), `dns.resolve*` esa tizim resolver'ini chetlab, to'g'ridan-to'g'ri tarmoqqa chiqadi. Darsdagi tajribada `shop.internal` faqat /etc/hosts'da bor edi. "
   - q: "Servis `UV_THREADPOOL_SIZE` ni o'zgartirmagan. 4 ta parallel `dns.lookup` sekin DNS serverga (har javob 300 ms) ketdi. Darsdagi o'lchovda ular qancha vaqtda tugadi va bundan nima kelib chiqadi?"
     options:
-      - "300 ms: lookup'lar bir vaqtda ishlaydi"
-      - "1200 ms: threadpool'da bitta thread bor"
-      - "600 ms: bir vaqtda faqat ikkitasi ishladi; sekin DNS threadpool'ni band qiladi va u bilan o'rtoqlashadigan boshqa ishlar (fayl, zlib, crypto) ham kutadi"
-      - "Vaqt DNS javobiga emas, faqat nomdagi nuqtalar soniga bog'liq"
+      - "300 ms: to'rtala lookup bir vaqtda ishlaydi, chunki DNS kutish thread band qilmaydi"
+      - "1200 ms: lookup'lar bitta thread'da ketma-ket bajariladi, parallel so'rov bo'lmaydi"
+      - "600 ms: ikkitadan ishladi; sekin DNS threadpool'dagi boshqa ishni kutdiradi"
+      - "300 ms: lekin lookup'lar event loop'ni bloklaydi va HTTP so'rovlar kutib qoladi"
     answer: 2
     explain: "O'lchovda default sozlamada 4 ta lookup 600 ms oldi; `dns.resolve4` esa threadpool'siz 300 ms. `dns.lookup` sinxron getaddrinfo'ni threadpool'da bajaradi, shuning uchun sekin resolver boshqa ishlarni ham kechiktiradi. Aniq parallellik soni kutubxona ichki qoidalariga bog'liq: dars buni o'lchab ko'rsatadi, sababini tekshirmagan."
   - q: "Jamoa ndots:5 tufayli DNS yuklamasini kamaytirmoqchi. Qaysi yechim servis nomlarini (`payments`, `payments.prod`) buzmaydi va tashqi nomlar uchun ortiqcha so'rovlarni kamaytiradi?"
     options:
-      - "Pod'ning dnsConfig'ida `ndots` ni 2 qilish va tashqi nomlarni oxiridagi nuqta bilan yozish; ichki nomlar qisqa qoladi"
-      - "`/etc/resolv.conf` dan nameserver qatorini o'chirish"
-      - "Hamma joyda `dns.resolve4` ga o'tish: u search ishlatmaydi, shuning uchun qisqa servis nomlari ham ishlayveradi"
-      - "ndots:0 qilish: nuqtasiz nomlar ham absolyut so'raladi"
+      - "`dnsConfig` da `ndots` ni 2 qilib, tashqi nomlarni oxiridagi nuqta bilan yozish"
+      - "`/etc/resolv.conf` dan nameserver qatorini olib tashlab, tizim default'iga o'tish"
+      - "Hamma joyda `dns.resolve4` ga o'tish: search'siz ham qisqa servis nomlari ishlaydi"
+      - "`ndots` ni 0 qilish: nuqtasiz servis nomlari ham absolyut nom sifatida topiladi"
     answer: 0
     explain: "ndots:2 da `payments` va `payments.prod` (0 va 1 nuqta) hali search orqali hal bo'ladi, `api.example.com` (2 nuqta) esa avval o'zi so'raladi. Nuqta bilan yozilgan nom search'ni to'liq o'chiradi. `dns.resolve4` search ishlatmaydi, shuning uchun `payments` ni hal qilmaydi; ndots:0 esa `payments` ni ham absolyut so'raydi va servis nomlarini buzadi."
   - q: "Production'da pod ichida `dns.lookup` ning sekinligini tekshirmoqchisiz. Qaysi birinchi qadam eng ko'p ma'lumot beradi?"
     options:
-      - "Node'ni qayta ishga tushirish"
-      - "Pod'ning /etc/resolv.conf'ini o'qish va DNS serverga ketayotgan so'rovlarni (tcpdump port 53 yoki server logi) ko'rish: nomzodlar soni, NXDOMAIN ulushi va A/AAAA juftligi shu yerda ko'rinadi"
-      - "Faqat `dns.getServers()` natijasiga qarash: u search va ndots'ni ham ko'rsatadi"
-      - "UV_THREADPOOL_SIZE ni 128 qilish, keyin o'lchash"
+      - "Node jarayonini qayta ishga tushirib, sekinlik yo'qolishini kuzatish"
+      - "resolv.conf'ni o'qib, port 53 ga ketayotgan so'rovlarni kuzatish"
+      - "`dns.getServers()` natijasiga qarash: u search va ndots'ni ko'rsatadi"
+      - "`UV_THREADPOOL_SIZE` ni 128 qilib, keyin kechikishni qayta o'lchash"
     answer: 1
     explain: "Muammo ko'pincha so'rovlar soni (ndots va search) yoki sekin resolver. resolv.conf va port 53 trafigi buni to'g'ridan-to'g'ri ko'rsatadi. `dns.getServers()` faqat nameserver manzillarini beradi. Threadpool'ni kattalashtirish simptomni yengillashtirishi mumkin, lekin so'rovlar sonini kamaytirmaydi."
 task:

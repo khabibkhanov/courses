@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "`docker ps` ishlaganda `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?` chiqdi. Nima bo'lyapti?"
     options:
-      - "CLI image'larni o'zi boshqaradi, faqat registry bilan aloqa uzilgan"
-      - "CLI faqat API mijozi: unix socket orqali dockerd'ga so'rov yubora olmadi (daemon ishlamayapti, socket yo'q yoki huquq yo'q)"
-      - "containerd to'xtagan, shuning uchun CLI buyruqlarni o'qiy olmaydi"
-      - "runc o'chirilgan, CLI konteynerlarni sanay olmaydi"
+      - "CLI image'larni o'zi boshqaradi, hozir registry bilan aloqasi uzilgan"
+      - "CLI unix socket orqali dockerd'ning API'siga ulana olmadi"
+      - "containerd to'xtagan, CLI esa `ps` uchun unga to'g'ridan-to'g'ri ulanadi"
+      - "runc o'chirilgan, shuning uchun CLI ishlayotgan konteynerlarni sanay olmaydi"
     answer: 1
     explain: "docker CLI konteyner yaratmaydi, u dockerd'ning REST API'siga so'rov yuboradi (odatda unix socket). Xato aynan shu ulanish haqida: daemon ishlamasa, socket fayli bo'lmasa yoki foydalanuvchi docker guruhida bo'lmasa shunday bo'ladi."
   - q: "Bir konteyner ishlab turibdi. Uning asosiy jarayonining ota jarayoni (PPID) kim?"
     options:
-      - "dockerd, chunki u konteynerni yaratgan"
-      - "runc, chunki u konteynerni ishga tushirgan"
-      - "docker CLI jarayoni"
-      - "containerd-shim (moby namespace'ida); shim 1-PID'ga qayta ota-ona qilingan, shuning uchun daemon jarayonlari ota bo'lmaydi"
+      - "dockerd: u konteynerni yaratgan va jarayonning ota jarayoni bo'lib qoladi"
+      - "runc: u konteynerni ishga tushirgan va u to'xtaguncha yonida kutib turadi"
+      - "docker CLI: `docker run` buyrug'ini bergan jarayon ota bo'lib qoladi"
+      - "`containerd-shim`: runc chiqib ketadi, konteyner jarayoni shim'da qoladi"
     answer: 3
     explain: "runc konteynerni yaratib chiqib ketadi. Konteyner jarayoni shim'ning bolasi bo'lib qoladi, shim esa containerd'ning bolasi emas, init'ga qayta ota-ona qilingan. Shu sababli shim exit kodi va stdio'ni ushlab turadi, daemon qayta ishga tushishi esa (live-restore bilan) konteynerni o'ldirmaydi."
   - q: "`docker build` da Dockerfile'ning uchinchi stage'i (`lint`) hech qaysi stage tomonidan ishlatilmaydi, ichida `RUN sleep 100` bor. BuildKit bilan build qancha davom etadi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "BuildKit LLB graf tuzadi va faqat target'ga erishiladigan tugunlarni hisoblaydi; bog'liq bo'lmagan stage'lar parallel ishlaydi, ishlatilmaydiganlari o'tkazib yuboriladi. Eski builder hammasini ketma-ket bajarardi."
   - q: "Docker 29 da toza o'rnatilgan serverda `docker info` `Storage Driver: overlayfs` va `driver-type: io.containerd.snapshotter.v1` ko'rsatyapti. Bu nimani bildiradi?"
     options:
-      - "Image'lar containerd image store'da saqlanadi (Docker 29 da toza o'rnatishlar uchun default); eski overlay2 graph driver ishlatilmayapti"
-      - "Docker containerd'siz ishlayapti, overlayfs'ning o'zi image'larni boshqaradi"
-      - "Server Docker 20 dan yangilangan, eski overlay2 saqlangan"
-      - "Konteynerlar overlayfs o'rniga bind mount bilan ishlaydi"
+      - "Image'lar containerd image store'da saqlanadi, overlay2 graph driver emas"
+      - "Docker containerd'siz ishlayapti, image va layer'larni dockerd'ning o'zi boshqaradi"
+      - "Server Docker 20'dan yangilangan va eski overlay2 graph driver saqlanib qolgan"
+      - "Konteynerlar overlayfs mount'i o'rniga layer kataloglariga bind mount bilan ishlaydi"
     answer: 0
     explain: "Docker 29.0 dan boshlab toza o'rnatishda containerd image store default. Yangilangan o'rnatishlar overlay2 graph driver'da qoladi, ularda `Storage Driver: overlay2` ko'rinadi. containerd store multi-platform image va attestation'lar (index) bilan ishlashga imkon beradi."
   - q: "Docker daemon yangilash uchun qayta ishga tushirilmoqda, `live-restore` yoqilmagan. Ishlab turgan konteynerlarga nima bo'ladi?"
     options:
-      - "Hech narsa: konteynerlar containerd-shim ostida, daemon ularga bog'liq emas"
-      - "Konteynerlar pause holatiga o'tadi va daemon qaytgach davom etadi"
-      - "Daemon to'xtaganda konteynerlar ham to'xtatiladi (default); live-restore yoqilgan bo'lsa ular ishlashda davom etadi"
-      - "Faqat restart policy'si `no` bo'lganlar to'xtatiladi"
+      - "Ishlashda davom etadi: shim ostida turgani uchun daemon ularga buyruq bera olmaydi"
+      - "Pause holatiga o'tadi va daemon qaytgach to'xtagan joyidan davom etadi"
+      - "Default holatda daemon to'xtaganda ishlab turgan konteynerlar ham birga to'xtatiladi"
+      - "Restart policy'si `no` bo'lganlar to'xtatiladi, qolganlari ishlayveradi"
     answer: 2
     explain: "Docker hujjatiga ko'ra default'da daemon to'xtaganda ishlab turgan konteynerlar ham to'xtatiladi. daemon.json dagi `live-restore: true` shuni o'zgartiradi. Shim jarayoni bor bo'lishi bu default'ni o'zgartirmaydi: to'xtatishni daemon o'zi buyuradi."
   - q: "CI'da `docker build` har safar 40 soniya ketadi, ikkita mustaqil stage (`deps` 15 s, `assets` 12 s) bor, final stage ikkalasidan `COPY --from` qiladi. Build qancha davom etishi kerak?"
     options:
-      - "27 s: stage'lar ketma-ket"
-      - "15 s va biroz qo'shimcha: BuildKit mustaqil stage'larni parallel bajaradi, yig'indi emas, eng uzun zanjir hal qiladi"
-      - "12 s: kichik stage tezroq tugaydi"
-      - "30 s: parallel bajarilganda ikki baravar sekinlashadi"
+      - "27 s va qo'shimcha: stage'lar Dockerfile'da yozilgan tartibda ketma-ket ketadi"
+      - "15 s va biroz qo'shimcha: mustaqil stage'lar parallel ishlaydi, eng uzuni hal qiladi"
+      - "12 s va biroz qo'shimcha: final stage birinchi tugagan stage bilan davom etadi"
+      - "30 s atrofida: parallel ishlaganda har ikki stage taxminan ikki baravar sekinlashadi"
     answer: 1
     explain: "Wall time eng uzun bog'liqlik zanjiriga teng: max(15, 12) + final stage. Agar CI'da 27 s ko'rilsa, builder BuildKit emas (eski builder) yoki stage'lar bir-biriga bog'langan."
 task:

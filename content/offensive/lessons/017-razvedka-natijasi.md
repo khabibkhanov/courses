@@ -15,49 +15,49 @@ quiz:
   - q: "\"`dev-panel` banneri `FleetPanel/2.3.1`\" va \"FleetPanel 2.3.1 zaif, demak panel buzilishi mumkin\". Bu ikki jumla qanday tasniflanadi?"
     options:
       - "Birinchisi kuzatuv, ikkinchisi tasdiqlanishi kerak bo'lgan gipoteza"
-      - "Ikkalasi ham fakt"
-      - "Ikkalasi ham topilma"
-      - "Birinchisi gipoteza, ikkinchisi fakt"
+      - "Ikkalasi ham fakt, chunki versiya banner'da ko'rsatilgan"
+      - "Ikkalasi ham topilma va hisobotga zaiflik sifatida kiradi"
+      - "Birinchisi gipoteza, ikkinchisi undan kelib chiqqan fakt"
     answer: 0
     explain: "Javobdagi satr kuzatilgan narsa. Undan zaiflik haqida xulosa versiya haqiqiyligi, paket reviziyasi va shartlarga bog'liq, shuning uchun gipoteza."
   - q: "Gipoteza kuchli, lekin nishon uchinchi tomon SaaS'ida. Navbatda qayerga qo'yiladi?"
     options:
-      - "Birinchi, chunki dalil kuchli"
-      - "Kechasi tekshiriladi"
-      - "Faol tekshiruv navbatidan chiqariladi va ruxsat masalasi sifatida mijozga yoziladi"
-      - "Gipoteza o'chiriladi"
+      - "Birinchi o'ringa qo'yiladi, chunki dalil kuchli va ta'sir ehtimoli katta"
+      - "Navbatda qoladi, lekin provayderga sezilmasligi uchun kechasi tekshiriladi"
+      - "Faol tekshiruvdan chiqarilib, ruxsat masalasi sifatida mijozga yoziladi"
+      - "Scope'dan tashqarida bo'lgani uchun gipoteza ro'yxatdan butunlay o'chiriladi"
     answer: 2
     explain: "Ustuvorlik ruxsatdan keyin hisoblanadi. Scope'dan tashqaridagi band o'chirilmaydi: xavf mavjud, uni egasi va provayder hal qiladi."
   - q: "Qaysi gipoteza yaxshi yozilgan?"
     options:
-      - "Server xavfli bo'lishi mumkin"
-      - "Hamma subdomain'larni skanerlash kerak"
-      - "VPN'da parol taxmin qilib ko'ramiz"
-      - "`promo` CNAME'i mavjud bo'lmagan nomga ishora qiladi; provayderda nom egallanishi mumkin; tekshiruv: DNS egasi va provayder hujjati, nomni egallamasdan"
+      - "Server juda eskirgan ko'rinadi, demak u xavfli va buzilishi ham mumkin"
+      - "Hamma subdomain'larni barcha portlar bo'yicha to'liq skanerlab chiqish kerak"
+      - "VPN'da keng tarqalgan parollarni navbat bilan taxmin qilib, kirib ko'ramiz"
+      - "`promo` CNAME'i yo'q nomga: egallash xavfi, egallamay tekshiriladi"
     answer: 3
     explain: "Yaxshi gipoteza dalil, da'vo va uni inkor etishi mumkin bo'lgan xavfsiz tekshiruvni beradi. Qolgan variantlar da'vo emas yoki ruxsat va oqibatni hisobga olmagan amal."
   - q: "NIST SP 800-115 bo'yicha pentest davomida yangi host nomi topildi. Nima qilinadi?"
     options:
       - "Discovery tugagan, yangi ma'lumot e'tiborsiz qoldiriladi"
-      - "Ma'lumot discovery'ga qaytadi: scope tekshiriladi, inventar va gipotezalar yangilanadi"
-      - "Darhol ekspluatatsiya qilinadi"
-      - "Engagement to'xtatiladi"
+      - "Discovery'ga qaytadi: scope tekshirilib, inventar yangilanadi"
+      - "Attack bosqichida bo'lgani uchun darhol ekspluatatsiya qilinadi"
+      - "Reja buzilgani uchun engagement to'liq to'xtatiladi"
     answer: 1
     explain: "Attack bosqichidan discovery'ga qaytish jarayonning odatiy qismi. Har yangi nishon avval scope'dan o'tadi."
   - q: "ATT&CK Reconnaissance ro'yxati hisobot yozishda nimaga yordam beradi?"
     options:
-      - "Qaysi manba turlari tekshirilgani va qaysilari qolganini ko'rsatadi"
-      - "Zaiflik og'irligini avtomatik beradi"
-      - "Ruxsatnoma o'rnini bosadi"
-      - "Har texnikani bajarishni majburiy qiladi"
+      - "Qaysi manba turlari tekshirilganini va qolganini ko'rsatadi"
+      - "Har bir topilgan zaiflikning og'irlik darajasini avtomatik beradi"
+      - "Undagi texnikalarni bajarish uchun alohida ruxsatnoma o'rnini bosadi"
+      - "Ro'yxatdagi har bir texnikani engagement'da bajarishni majburiy qiladi"
     answer: 0
     explain: "Taktika va texnikalar lug'ati qamrovni ko'rsatish uchun. Masalan phishing orqali ma'lumot yig'ish (T1598) ko'p engagement'da taqiqlangan, buni ochiq yozish kerak."
   - q: "Razvedka natijasi mijozga qanday topshiriladi?"
     options:
-      - "Vositalarning xom chiqishi ko'chiriladi"
-      - "Faqat tasdiqlangan kritik topilmalar, inventar kerak emas"
-      - "Inventar, kuzatuvlar, gipotezalar va ularning holati, manba va vaqt bilan; shaxsga doir ma'lumot minimal"
-      - "Xodimlarning barcha ochiq ma'lumoti ilova qilinadi"
+      - "Vositalarning xom chiqishi to'liq ko'chirilib, tahlilsiz ilova qilinadi"
+      - "Faqat tasdiqlangan kritik topilmalar beriladi, inventar kerak emas"
+      - "Inventar, kuzatuv va gipotezalar holati, manbasi hamda vaqti bilan"
+      - "Xodimlar haqida topilgan barcha ochiq ma'lumot to'liq ilova qilinadi"
     answer: 2
     explain: "Inventar mijozning o'zi uchun qimmatli natija va keyingi bosqich asosi. Xom chiqish o'qilmaydi, ortiqcha shaxsiy ma'lumot esa yangi xavf."
 task:

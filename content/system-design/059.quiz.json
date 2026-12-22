@@ -4,10 +4,10 @@
     {
       "q": "Service mesh control plane (masalan istiod) butunlay o'chib qoldi. Ishlab turgan servislar orasidagi trafikka nima bo'ladi?",
       "options": [
-        "Barcha servislararo trafik darhol to'xtaydi",
-        "Proxy'lar oxirgi olingan konfiguratsiya bilan trafikni o'tkazishda davom etadi; yangi o'zgarishlar tarqalmaydi va sertifikatlar vaqt o'tib muddati tugaydi",
-        "Trafik proxy'larni chetlab o'tadi va shifrlanmagan holda ketadi",
-        "Faqat gRPC trafik to'xtaydi"
+        "Proxy'lar control plane'siz qaror qila olmagani uchun servislararo trafik darhol to'xtaydi",
+        "Proxy'lar oxirgi olingan konfiguratsiya bilan ishlayveradi, yangilanishlar to'xtaydi",
+        "Trafik proxy'larni chetlab o'tib, servislar orasida shifrlanmagan holda ketadi",
+        "Ochiq ulanishlar ishlaydi, lekin har qanday yangi so'rov proxy'da rad etiladi"
       ],
       "answer": 1,
       "why": "Data plane va control plane ajratilgan. Data plane mustaqil ishlaydi, lekin yangi pod, qoida va sertifikat yangilanishlari to'xtaydi."
@@ -15,10 +15,10 @@
     {
       "q": "Ilova `http://billing/api` ga so'rov yuboradi va kodida proxy haqida hech narsa yo'q. Klassik sidecar rejimida so'rov qanday qilib proxy'ga tushadi?",
       "options": [
-        "Ilova HTTP_PROXY o'zgaruvchisini o'qiydi",
-        "Pod tarmoq namespace'ida o'rnatilgan iptables qoidalari chiquvchi va kiruvchi TCP trafikni proxy portlariga yo'naltiradi",
-        "DNS billing nomini proxy IP'siga resolve qiladi",
-        "Kubernetes API so'rovni ushlab qoladi"
+        "Ilovaning HTTP klienti Kubernetes pod'ga qo'shgan `HTTP_PROXY` o'zgaruvchisini o'qib, proxy'ga ulanadi",
+        "Pod tarmoq namespace'idagi iptables qoidalari TCP trafikni proxy portiga yo'naltiradi",
+        "Cluster DNS `billing` nomini sidecar proxy'ning IP manziliga resolve qiladi",
+        "Kubernetes API server pod'dan chiqqan so'rovni ushlab, proxy'ga uzatadi"
       ],
       "answer": 1,
       "why": "Init konteyner yoki CNI plagini iptables redirect qoidalarini o'rnatadi, proxy'ning o'z trafigi esa tsikl bo'lmasligi uchun istisno qilinadi."
@@ -48,10 +48,10 @@
     {
       "q": "Mesh qo'yildi, lekin Jaeger'da so'rov span'lari bir-biriga bog'lanmagan holda ko'rinadi. Eng ehtimoliy sabab?",
       "options": [
-        "Mesh tracing'ni qo'llab-quvvatlamaydi",
-        "Ilova kiruvchi so'rovdagi trace header'larini chiquvchi so'rovlarga uzatmayapti",
-        "mTLS trace header'larni o'chirib yuboradi",
-        "Sidecar'lar soni yetarli emas"
+        "Mesh proxy'lari distributed tracing'ni umuman qo'llab-quvvatlamaydi",
+        "Ilova kiruvchi trace header'larini chiquvchi so'rovlarga uzatmayapti",
+        "mTLS shifrlashi trace header'larini yo'lda o'chirib yuboryapti",
+        "Sidecar proxy'lar span'larni bog'lashga yetarli sonda emas"
       ],
       "answer": 1,
       "why": "Proxy ilova ichidagi kiruvchi va chiquvchi so'rov bog'liqligini ko'rmaydi. Header propagation ilova (yoki OpenTelemetry kutubxonasi) vazifasi."
@@ -59,10 +59,10 @@
     {
       "q": "Kubernetes native sidecar (initContainers ichida restartPolicy: Always) qaysi muammoni hal qiladi?",
       "options": [
-        "Sidecar'ning CPU sarfini kamaytiradi",
-        "Sidecar asosiy konteynerdan oldin ishga tushadi va undan keyin to'xtaydi, Job tugashini to'smaydi",
-        "Sidecar'ni boshqa node'ga ko'chiradi",
-        "mTLS'ni avtomatik yoqadi"
+        "Sidecar'ning CPU va xotira sarfini asosiy konteyner limitiga qo'shib, kamaytiradi",
+        "Sidecar ilovadan oldin ishga tushib, undan keyin to'xtaydi va Job'ni to'smaydi",
+        "Sidecar'ni pod'dan chiqarib, node'da bitta umumiy proxy qiladi",
+        "Pod'da mTLS va sidecar injection'ni qo'shimcha sozlamasiz avtomatik yoqadi"
       ],
       "answer": 1,
       "why": "Avval ilova proxy tayyor bo'lmasdan ishga tushishi, o'chishda proxy ilovadan oldin o'lishi va Job'lar tugamasligi muammolari bor edi."
@@ -70,10 +70,10 @@
     {
       "q": "Istio ambient rejimida ztunnel nima qiladi?",
       "options": [
-        "Har pod ichida L7 routing qiladi",
-        "Har node'da bitta proxy sifatida L3/L4 vazifalarni (mTLS, autentifikatsiya, L4 avtorizatsiya, telemetriya) bajaradi, HTTP'ni parse qilmaydi",
-        "Control plane o'rnini bosadi",
-        "Faqat ingress trafikni boshqaradi"
+        "Har pod ichida sidecar sifatida HTTP'ni parse qilib, L7 routing qiladi",
+        "Har node'da proxy sifatida mTLS va L4 vazifalarni bajaradi, HTTP'ni parse qilmaydi",
+        "Control plane o'rnini bosib, node'larga konfiguratsiya va sertifikat tarqatadi",
+        "Klasterga kiruvchi tashqi trafikni qabul qiladigan ingress gateway bo'ladi"
       ],
       "answer": 1,
       "why": "L7 imkoniyatlar kerak bo'lganda alohida waypoint proxy qo'shiladi. Shu tufayli ilova pod'larida sidecar kerak emas."
@@ -81,10 +81,10 @@
     {
       "q": "Mesh proxy POST /charge route'ida 503 xatodan keyin avtomatik retry qilish uchun sozlangan. Xavf nima?",
       "options": [
-        "Xavf yo'q, proxy idempotentlikni o'zi tekshiradi",
-        "Birinchi so'rov aslida bajarilgan bo'lishi mumkin, retry dublikat to'lov hosil qiladi; proxy biznes semantikani bilmaydi",
-        "503 xatoda retry hech qachon ishlamaydi",
-        "Faqat latency oshadi"
+        "Xavf yo'q: proxy takroriy so'rovni aniqlab, idempotentlikni o'zi ta'minlaydi",
+        "So'rov aslida bajarilgan bo'lishi mumkin: retry ikkinchi to'lovni yaratib qo'yadi",
+        "503 javobida retry ishlamaydi, chunki proxy faqat ulanish xatosini takrorlaydi",
+        "Faqat latency oshadi: 503 bo'lgan so'rov serverda bajarilmagani aniq"
       ],
       "answer": 1,
       "why": "Proxy faqat protokol darajasini ko'radi. Non-idempotent operatsiyalar uchun retry faqat idempotency key bilan va ilova darajasida xavfsiz."
@@ -92,10 +92,10 @@
     {
       "q": "3 ta Node.js servis, bitta jamoa, aloqaning asosiy qismi Kafka orqali, compliance talabi yo'q. Mesh bo'yicha eng asosli qaror?",
       "options": [
-        "Darhol sidecar mesh joriy qilish",
-        "Mesh'siz: umumiy HTTP klient kutubxonasi (timeout, retry, trace) va OpenTelemetry yetarli",
-        "Har servisga ikkita sidecar qo'yish",
-        "Kafka'ni mesh bilan almashtirish"
+        "Kelajakni o'ylab, darhol barcha servisga sidecar mesh joriy qilish",
+        "Mesh'siz qolish: umumiy HTTP klient kutubxonasi va OpenTelemetry yetarli",
+        "Trace uchun faqat bitta servisga sidecar mesh'ni majburiy qilish",
+        "Kafka o'rniga mesh orqali sinxron chaqiruvlarga o'tib olish"
       ],
       "answer": 1,
       "why": "Mesh'ning operatsion narxi bu holatda foydasidan oshadi. Signal (mTLS talabi, ko'p til, ko'p gRPC, ko'p jamoa) paydo bo'lganda qayta ko'rish mumkin."
@@ -103,10 +103,10 @@
     {
       "q": "100 000 ta GPS treker uzoq yashovchi TCP ulanish bilan ingest pod'lariga ulangan. Ingest pod'lariga sidecar qo'yishning asosiy xavfi?",
       "options": [
-        "Trekerlar mTLS'ni avtomatik qo'llab-quvvatlaydi, xavf yo'q",
-        "Har ulanish proxy orqali o'tib qo'shimcha xotira va CPU sarflaydi, proxy restart yoki yangilanishida barcha treker ulanishlari uziladi",
-        "Kafka ishlamay qoladi",
-        "DNS ishlamay qoladi"
+        "Trekerlar mTLS'ni bilmagani uchun mesh ularning paketlarini shifrlab buzib yuboradi",
+        "Har ulanish proxy resursini yeydi, proxy restart bo'lsa barcha ulanishlar uziladi",
+        "Proxy binary TCP oqimini o'tkaza olmaydi va nuqtalar Kafka'ga yetib bormaydi",
+        "Sidecar pod DNS'ini egallab, trekerlar ingest manzilini topa olmay qoladi"
       ],
       "answer": 1,
       "why": "Mesh ichki servislararo trafik uchun. Uzoq yashovchi tashqi IoT ulanishlarini proxy orqali o'tkazish resurs va ishonchlilik xavfini oshiradi."

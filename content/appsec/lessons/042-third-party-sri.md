@@ -18,52 +18,52 @@ sources:
 quiz:
   - q: "Sahifa `<script src=\"https://cdn.vendor.example/lib.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\">` yuklaydi. CDN buzilib, lib.js mazmuni o'zgartirildi. Brauzer nima qiladi?"
     options:
-      - "O'zgargan faylni baribir bajaradi"
-      - "Fayl xeshi integrity qiymatiga mos kelmaydi: brauzer skriptni bajarmaydi va tarmoq xatosi bilan rad etadi"
-      - "Faqat ogohlantirish chiqaradi"
-      - "Faylni qayta yuklab, eski nusxani qaytaradi"
+      - "O'zgargan faylni bajaradi: `integrity` faqat CDN keshini yangilash uchun xizmat qiladi"
+      - "Xesh mos kelmaydi: brauzer skriptni bajarmaydi va so'rov tarmoq xatosi bilan tugaydi"
+      - "Konsolga ogohlantirish yozadi, lekin foydalanuvchi uchun skriptni baribir bajaradi"
+      - "Xesh bo'yicha faylning keshdagi asl nusxasini topib, o'sha nusxani bajaradi"
     answer: 1
     explain: "SRI brauzerga yuklangan resurs xeshini kutilgan qiymat bilan solishtirishni buyuradi; mos kelmasa resurs yuklanmaydi (MDN: tarmoq xatosi qaytariladi). Brauzer eski nusxani o'zi topib bermaydi: sahifa shu skriptsiz qoladi."
   - q: "Dasturchi cross-origin CDN skripti uchun `integrity` qo'shdi, lekin `crossorigin` atributini va CDN'dagi CORS sarlavhasini qo'shmadi. Natija?"
     options:
-      - "Hammasi ishlaydi"
-      - "SRI ishlamaydi, lekin skript yuklanadi"
-      - "Skript bloklanadi: cross-origin resurs SRI bilan CORS orqali (crossorigin va Access-Control-Allow-Origin) so'ralishi kerak"
-      - "Faqat bitta brauzerda bloklanadi"
+      - "Hammasi ishlaydi: `integrity` CORS'siz ham xeshni tekshira oladi"
+      - "Skript yuklanadi, lekin brauzer SRI tekshiruvini jimgina o'tkazib yuboradi"
+      - "Skript bloklanadi: cross-origin SRI uchun CORS talab qilinadi"
+      - "Skript yuklanadi, lekin u cookie va DOM'ga kira olmaydigan bo'lib qoladi"
     answer: 2
-    explain: "MDN: SRI bilan cross-origin so'rovlar CORS protokolini ishlatishi shart, aks holda no-cors rejimida SRI'ga ruxsat berilmaydi va so'rov muvaffaqiyatsiz bo'ladi. Cheat sheet ham vendor host'da CORS yoqilgan bo'lishi kerakligini yozadi."
+    explain: "MDN: SRI bilan cross-origin so'rovlar CORS protokolini ishlatishi shart (crossorigin atributi va Access-Control-Allow-Origin sarlavhasi), aks holda no-cors rejimida SRI'ga ruxsat berilmaydi va so'rov muvaffaqiyatsiz bo'ladi. Cheat sheet ham vendor host'da CORS yoqilgan bo'lishi kerakligini yozadi."
   - q: "`integrity=\"sha256-A sha384-B\"`. Skript mazmunining sha256 xeshi A ga teng, sha384 xeshi B ga teng emas. Brauzer qarori?"
     options:
-      - "Yuklamaydi: brauzer eng kuchli algoritm (sha384) xeshlarini tanlaydi va zaifrog'ini e'tiborsiz qoldiradi"
-      - "Yuklaydi, chunki sha256 mos"
-      - "Yuklaydi, chunki hech bo'lmasa bittasi mos"
-      - "Xato tashlaydi, atribut yaroqsiz"
+      - "Yuklamaydi: faqat eng kuchli algoritm (sha384) hisobga olinadi"
+      - "Yuklaydi: ro'yxatda birinchi turgan sha256 xeshi mos keladi"
+      - "Yuklaydi: xeshlarning kamida bittasi mos kelishi yetarli"
+      - "Yuklaydi: ikki algoritm berilsa, atribut e'tiborsiz qoladi"
     answer: 0
     explain: "MDN va SRI spetsifikatsiyasi: bir nechta algoritm bo'lsa faqat eng kuchlisi ishlatiladi (sha256 < sha384 < sha512), qolganlari e'tiborsiz. Bir xil algoritmning bir nechta xeshi esa 'har qaysi biriga mos kelsa' qoidasi bilan ishlaydi (alternativ versiyalar uchun)."
   - q: "Sahifa tag manager skriptini yuklaydi; marketing jamoasi tag manager panelida tag qo'shadi va ularning kodi mijoz brauzerida ishlaydi. SRI shu yerda nima beradi?"
     options:
-      - "Panelda qo'shilgan har qanday tag'ni tekshiradi"
-      - "Hamma xavfni yo'q qiladi"
-      - "Hech qanday ahamiyati yo'q, CSP kifoya"
-      - "Tag manager'ning container fayli tez-tez o'zgaradi, shuning uchun SRI unga amaliy emas; panel orqali kiritilgan kod ham SRI doirasidan tashqari, shu sababli publishing ruxsatlari cheklanadi va o'zgarishlar ilova kodi kabi ko'rib chiqiladi"
+      - "Panelda keyin qo'shiladigan har bir tag'ni alohida xeshlab, tekshirib turadi"
+      - "Container xeshlansa bas: u orqali keladigan hamma kod ham himoyalanadi"
+      - "Hech narsa bermaydi va kerak ham emas: CSP panel kodini o'zi tekshirib chiqadi"
+      - "Deyarli hech narsa: panel kodi SRI'dan tashqari, publishing nazorat qilinadi"
     answer: 3
-    explain: "Cheat sheet tag manager orqali kelgan kod har safar sahifa yuklanganda yangilanishini, remote boshqariladigan event handler'lar sahifa kodi ishonch chegarasining bir qismi bo'lib qolishini yozadi (data layer sandbox emas), va SRI'ni buning uchun faqat boshqaruvlardan biri sifatida tilga oladi. Tavsiya: publishing kirishini cheklash, o'zgarishlarni ilova kodi kabi ko'rib chiqish, imkon bo'lsa server tomonidagi integratsiyalarni afzal ko'rish."
+    explain: "Tag manager'ning container fayli tez-tez o'zgaradi, shuning uchun SRI unga amaliy emas. Cheat sheet tag manager orqali kelgan kod har safar sahifa yuklanganda yangilanishini, remote boshqariladigan event handler'lar sahifa kodi ishonch chegarasining bir qismi bo'lib qolishini yozadi (data layer sandbox emas), va SRI'ni faqat boshqaruvlardan biri sifatida tilga oladi. Tavsiya: publishing kirishini cheklash, o'zgarishlarni ilova kodi kabi ko'rib chiqish, imkon bo'lsa server tomonidagi integratsiyalarni afzal ko'rish."
   - q: "Vendor o'z skriptining yangi versiyasini o'sha URL'da chiqardi. Sizning sahifada eski integrity qiymati qolgan. Nima bo'ladi va bu nimani ko'rsatadi?"
     options:
-      - "Yangi versiya avtomatik ishlaydi"
-      - "Skript xesh mos kelmagani uchun bloklanadi: xavfsiz, lekin ishlamaydigan sahifa; vendor skriptlarini monitoring qilish va hash yangilash jarayoni (yoki versiyalangan, o'zgarmas URL) kerak"
-      - "SRI yangilanishlarni qo'llab-quvvatlamaydi"
-      - "Brauzer yangi xeshni o'zi hisoblaydi"
+      - "Yangi versiya ishlaydi: URL o'zgarmagani uchun eski xesh qo'llanmaydi"
+      - "Skript bloklanadi: versiyalangan URL yoki xeshni yangilash jarayoni kerak"
+      - "Eski versiya ishlayveradi: brauzer integrity'ga mos faylni keshda doim saqlab turadi"
+      - "Brauzer yangi xeshni o'zi hisoblab, sahifadagi integrity qiymatini yangilaydi"
     answer: 1
-    explain: "Cheat sheet 'xavfsiz, lekin ishlamaydigan' uchinchi tomon kodi holatini ogohlantiradi va vendor skriptini muntazam monitoring qilishni tavsiya qiladi. Operatsion jarayon (MarSecOps) hash yangilanishini ham qamrab oladi."
+    explain: "Xesh mos kelmagani uchun natija xavfsiz, lekin ishlamaydigan sahifa. Cheat sheet shu holatni ogohlantiradi va vendor skriptini muntazam monitoring qilishni tavsiya qiladi. Operatsion jarayon (MarSecOps) hash yangilanishini ham qamrab oladi."
   - q: "SRI qaysi xavfni YOPMAYDI?"
     options:
-      - "CDN buzilishi natijasida skript mazmuni almashtirilishi"
-      - "Tranzitda skriptning o'zgartirilishi"
-      - "Vendor domeni egalik huquqi o'tgach yangi skript yuklanishi"
-      - "Siz tekshirib chiqqan vendor skriptining o'zi yig'adigan va vendorga yuboradigan foydalanuvchi ma'lumotlari (referrer, cookie, DOM ma'lumoti)"
+      - "CDN buzilishi natijasida skript mazmunining almashtirilishi"
+      - "Tranzit paytida skript mazmunining o'rtada o'zgartirilishi"
+      - "Vendor domeni boshqaga o'tib, o'sha URL'da yangi skript chiqishi"
+      - "Tekshirilgan skriptning o'zi foydalanuvchi ma'lumotini vendorga yuborishi"
     answer: 3
-    explain: "SRI faqat yaxlitlikni (kutilgan kod bajarilishini) ta'minlaydi. Cheat sheet 3-xavf sifatida ma'lumot oqishini alohida sanaydi: tekshirilgan skript ham sahifadagi ma'lumotni vendorga yuborishi mumkin. Qolgan uch senariyda mazmun o'zgaradi, xesh mos kelmaydi va resurs to'siladi."
+    explain: "SRI faqat yaxlitlikni (kutilgan kod bajarilishini) ta'minlaydi. Cheat sheet 3-xavf sifatida ma'lumot oqishini alohida sanaydi: tekshirilgan skript ham sahifadagi ma'lumotni (referrer, cookie, DOM) vendorga yuborishi mumkin. Qolgan uch senariyda mazmun o'zgaradi, xesh mos kelmaydi va resurs to'siladi."
 task:
   title: "SRI tekshiruvchisi: eng kuchli algoritm qoidasi"
   prompt: |

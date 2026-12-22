@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ext4 default rejimda (`data=ordered`) elektr o'chib qolsa, qayta yuklashdan keyin nimani kutish mumkin?"
     options:
-      - "Oxirgi `write()` gacha hamma fayl mazmuni saqlanadi"
-      - "Har safar bir necha soat `fsck` ishlaydi"
-      - "Fayl tizimi metadata'si izchil holatga qaytadi, lekin oxirgi commit'dan keyingi (odatda 5 soniyagacha) o'zgarishlar yo'qolishi mumkin va ilovaning ko'p yozuvli amallari atomik emas"
-      - "Faqat journal'ga yozilgan fayllar saqlanadi, qolganlari o'chadi"
+      - "Oxirgi `write()` gacha bo'lgan barcha fayl mazmuni to'liq saqlanib qoladi"
+      - "Qayta yuklashda to'liq `fsck` majburiy, u katta diskda bir necha soat ishlaydi"
+      - "Metadata izchil bo'ladi, oxirgi commit'dan keyingi o'zgarishlar yo'qolishi mumkin"
+      - "Journal'ga mazmuni yozilgan fayllargina qoladi, boshqa barcha eski fayllar esa o'chib ketadi"
     answer: 2
     explain: "Journaling fayl tizimi tuzilmasining (bitmap, inode, katalog) izchilligini kafolatlaydi. Hali commit qilinmagan o'zgarishlar (default `commit=5` soniya) yo'qoladi va fayl mazmuni uchun kafolat yo'q. Ilova yozuvlari orasidagi izchillik uchun `fsync` va `rename` kerak (keyingi dars). `fsck` faqat journal replay'dan keyin ham muammo qolsa kerak bo'ladi."
   - q: "Recovery vaqtida jurnalda descriptor va ma'lumot bloklari bor, lekin commit bloki yo'q. Recovery bu tranzaksiya bilan nima qiladi?"
     options:
-      - "Tashlab yuboradi: commit yo'q tranzaksiya hech qachon tugamagan hisoblanadi va asosiy joyga ko'chirilmaydi"
-      - "Baribir qayta o'ynaydi, chunki ma'lumot jurnalda bor"
-      - "Fayl tizimini read-only qiladi va qo'lda `fsck` talab qiladi"
-      - "Faqat descriptor'dagi birinchi blokni yozadi"
+      - "Tashlab yuboradi: commit'siz tranzaksiya tugamagan hisoblanadi va joyiga ko'chirilmaydi"
+      - "Baribir qayta o'ynaydi: ma'lumot jurnalda turgani uning yaroqliligiga yetarli"
+      - "Fayl tizimini read-only qilib ulaydi va administrator qo'lda `fsck` qilishini kutadi"
+      - "Descriptor ko'rsatgan bloklarning birinchisini ko'chirib, qolganlarini tashlaydi"
     answer: 0
     explain: "Commit bloki tranzaksiya to'liq jurnalga tushganini bildiradi. Commit'siz qism qisman yozilgan bo'lishi mumkin va qayta o'ynalsa izchillikni buzadi, shuning uchun tashlanadi (hujjat: commit yo'q yoki checksum mos kelmasa, tranzaksiya replay vaqtida bekor qilinadi). Natijada amal 'umuman bo'lmagan' kabi ko'rinadi: atomiklik."
   - q: "`data=ordered` rejimida bir tranzaksiya uchun yozuvlar tartibi qaysi?"
     options:
-      - "Avval journal'ga metadata va commit, keyin fayl ma'lumoti asosiy joyga"
-      - "Avval commit, keyin ma'lumot va metadata"
-      - "Ma'lumot va metadata bir vaqtda, tartibsiz"
-      - "Avval yangi fayl ma'lumoti asosiy joyiga, keyin metadata journal'ga va commit, oxirida metadata asosiy joyiga (checkpoint)"
+      - "Avval metadata journal'ga va commit, keyin fayl ma'lumoti o'z asosiy joyiga"
+      - "Avval commit bloki, keyin fayl ma'lumoti va metadata journal ichiga yoziladi"
+      - "Ma'lumot va metadata birga journal'ga, commit'dan keyin ikkalasi asosiy joyga"
+      - "Avval ma'lumot joyiga, so'ng metadata journal'ga, commit va checkpoint"
     answer: 3
-    explain: "Ordered rejimida metadata yangi ma'lumot diskka tushgandan keyingina commit qilinadi: inode hech qachon hali yozilmagan blokka ko'rsatmaydi. Laboratoriya modelidagi yozuvlar ro'yxatida bu aniq ko'rinadi (`joyiga: data` birinchi, `journal: COMMIT` o'rtada). Variant 1 writeback tartibi, shuning uchun u 'nol bloklar' xavfini beradi."
+    explain: "Ordered rejimida metadata yangi ma'lumot diskka tushgandan keyingina commit qilinadi: inode hech qachon hali yozilmagan blokka ko'rsatmaydi. Laboratoriya modelidagi yozuvlar ro'yxatida bu aniq ko'rinadi (`joyiga: data` birinchi, `journal: COMMIT` o'rtada). Metadata'ni ma'lumotdan oldin commit qilish writeback'da mumkin va 'nol bloklar' xavfini beradi. Ma'lumotni ham journal'ga yozish esa `data=journal` rejimi."
   - q: "`data=writeback` rejimida o'chishdan keyin fayl tizimi izchil (`fsck` toza), lekin yangi fayl o'qilganda nollar yoki eski axlat chiqadi. Sababi nima?"
     options:
-      - "Journal buzilgan edi"
-      - "Metadata (inode, o'lcham) commit qilindi, lekin fayl ma'lumoti bloklari hali asosiy joyiga yozilmagan edi, shuning uchun inode eski mazmunli blokka ko'rsatadi"
-      - "Fayl tizimi to'liq emas edi, `df` ni tekshirish kerak"
-      - "Replay ma'lumot bloklarini nol bilan to'ldiradi"
+      - "Journal o'chish paytida buzilgan va recovery eski mazmunli bloklarni tiklagan"
+      - "Metadata commit bo'lgan, fayl ma'lumoti esa bloklarga hali yozilmagan edi"
+      - "Fayl tizimida joy tugagan va kernel yangi fayl uchun blok ajrata olmagan edi"
+      - "Replay commit qilingan tranzaksiyaning ma'lumot bloklarini nol bilan to'ldiradi"
     answer: 1
     explain: "Writeback metadata'ni jurnaldan tartibsiz ma'lumotga bog'laydi. Commit'dan keyin o'chish: inode bloka ko'rsatadi, lekin blokka hali yozilmagan. Bu xavfsizlik muammosi ham: blok oldingi egasining ma'lumotini saqlab turgan bo'lishi mumkin. Laboratoriyada shu holat `nollar` ustunida ko'rinadi, `fsck` esa hech narsa topmaydi."
   - q: "Nega jurnali bor fayl tizimida crash'dan keyin tiklash katta diskda ham sekundlar oladi, `fsck` bilan tiklash esa soatlar?"
     options:
-      - "Recovery vaqti journal hajmiga (va tugallanmagan tranzaksiyalarga) bog'liq, butun diskka emas. `fsck` esa hamma inode va bitmap'larni o'qib chiqadi, shuning uchun vaqti disk hajmiga mutanosib"
-      - "Journal ma'lumotni diskdan tezroq o'qiydi"
-      - "`fsck` faqat HDD'da sekin"
-      - "Journal `fsck` ni ichiga oladi va parallel ishga tushiradi"
+      - "Recovery vaqti journal hajmiga bog'liq, `fsck` vaqti esa butun disk hajmiga mutanosib"
+      - "Journal alohida tez xotirada turadi, `fsck` esa sekin disk sektorlarini o'qiydi"
+      - "`fsck` bitta oqimda ishlaydi, recovery esa barcha diskni parallel ravishda tekshiradi"
+      - "Recovery ham butun diskni o'qiydi, lekin checksum tufayli har blokni tez o'tadi"
     answer: 0
     explain: "Journal kichik, cheklangan joy (bu tasvirda 4 MiB): recovery uni boshdan oxirigacha o'qib, commit qilingan bloklarni joyiga yozadi. `fsck` esa izchillikni diskdagi hamma metadata'ni tekshirib topadi, shuning uchun terabaytli diskda soatlar ketadi. Journal 'qaysi joylarga tegilgan' degan savolga tayyor javob."
   - q: "jbd2 journal blokini `new os.Reader(bytes, 0, { little: true })` bilan o'qiganda `magic` `0xC03B3998` o'rniga `0x98393BC0` chiqdi. Nima uchun?"
     options:
-      - "Disk buzilgan"
-      - "Magic faqat ext4 superblock'da bo'ladi"
-      - "jbd2 maydonlari big-endian yoziladi (ext4'ning o'zi little-endian). Reader'ni `little: true`siz oching"
-      - "`u32` faqat 31 bitni o'qiydi"
+      - "Disk buzilgan: jurnal blokidagi baytlar teskari tartibda saqlanib qolgan"
+      - "`magic` faqat ext4 superblock'da bor, jurnal blokida bu o'rinda boshqa maydon"
+      - "jbd2 maydonlari big-endian yozilgan: Reader'ni `little: true` bermasdan ochish kerak"
+      - "`u32` ishorali son o'qiydi, shuning uchun katta qiymat baytlari almashib chiqadi"
     answer: 2
     explain: "Yadro hujjati: jbd2 maydonlari diskda big-endian, ext4 maydonlari esa little-endian. Bitta qurilmada ikkala tartib uchrashi shu yerdan. Diskda baytlar `c0 3b 39 98` tartibida turadi, big-endian o'qilsa `0xC03B3998`, little-endian o'qilsa `0x98393BC0`. Hamma jbd2 o'qishlarida `{ little: true }` ni olib tashlang."
 task:

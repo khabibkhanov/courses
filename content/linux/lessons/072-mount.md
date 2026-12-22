@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "`mount --bind /srv/data /mnt/ro` bajarildi, keyin `mount -o remount,bind,ro /mnt/ro`. `/mnt/ro/f` ga yozish `Read-only file system` beradi. `/srv/data/f` ga yozish esa ishlayaveradi. Nega?"
     options:
-      - "Remount butun fayl tizimini read-only qiladi, `/srv/data` ga yozish ham xato berishi kerak edi, demak xatolik bor"
-      - "`ro` bayrog'i faqat shu mount nuqtasiga (per-mount) qo'yilgan: bir fayl tizimining ikki ko'rinishi, bittasi o'qish uchun"
-      - "Bind mount fayllarni nusxalaydi, shuning uchun `/mnt/ro` alohida nusxa"
-      - "`/srv/data` root huquqi bilan ochilgan, shuning uchun bayroq ta'sir qilmaydi"
+      - "Bu kernel xatosi: remount butun superblock'ni read-only qilishi kerak edi"
+      - "`ro` faqat shu mount nuqtasiga qo'yilgan, fayl tizimining o'zi esa rw qoladi"
+      - "Bind mount fayllarni nusxalaydi, shuning uchun `/mnt/ro` alohida nusxa bo'ladi"
+      - "`/srv/data` ga root yozyapti, root esa `ro` mount bayrog'ini chetlab o'tadi"
     answer: 1
-    explain: "MS_REMOUNT|MS_BIND|MS_RDONLY faqat shu mount nuqtasi bayroqlarini o'zgartiradi, fayl tizimi (superblock) rw qoladi. Shuning uchun asl yo'l orqali yozish ishlaydi. Bind mount nusxa emas, inode ham bir xil (darsdagi `stat` shuni ko'rsatdi). Faqat ikkala bayroq ham qo'yilsa yozish yo'qoladi."
+    explain: "MS_REMOUNT|MS_BIND|MS_RDONLY faqat shu mount nuqtasi bayroqlarini o'zgartiradi, fayl tizimi (superblock) rw qoladi. Shuning uchun asl yo'l orqali yozish ishlaydi: bir fayl tizimining ikki ko'rinishi, bittasi o'qish uchun. Bind mount nusxa emas, inode ham bir xil (darsdagi `stat` shuni ko'rsatdi)."
   - q: "`umount /mnt/data` `target is busy` beradi (chiqish kodi 32). `lsof /mnt/data` bitta `bash` jarayonini `cwd` sifatida ko'rsatadi. Eng to'g'ri harakat?"
     options:
-      - "`umount -f` ni takrorlash"
-      - "Mashinani qayta yuklash"
-      - "`umount -l` ishlatish: jarayon ochiq fayllarga yozishda davom etishi muammo emas"
-      - "Jarayonni to'xtatish yoki uning katalogini boshqa joyga o'zgartirish, keyin `umount`; `-l` faqat mount'ni daraxtdan ajratadi, jarayon esa eski fayl tizimi bilan ishlashda davom etadi"
+      - "`umount -f` ni takrorlash: `-f` band `cwd` ni ham majburan uzib yuboradi"
+      - "Mashinani qayta yuklash: band mount'ni boshqa yo'l bilan bo'shatib bo'lmaydi"
+      - "`umount -l`: jarayon ham darhol eski fayl tizimidan butunlay uzib qo'yiladi"
+      - "Jarayonni to'xtatish yoki `cwd` sini ko'chirib, `umount` qilish"
     answer: 3
-    explain: "Mount'ga ochiq fayl yoki `cwd` bo'lsa unmount rad etiladi. `umount -l` (lazy) mount'ni daraxtdan darhol ajratadi, lekin jarayonlar hali ochiq fayllar bilan ishlaydi va fayl tizimi oxirgi ishlatuvchi chiqquncha haqiqatan unmount bo'lmaydi: bu muammoni yashiradi, hal qilmaydi. Avval kim ushlab turganini aniqlang (`lsof`, `fuser -vm`)."
+    explain: "Mount'ga ochiq fayl yoki `cwd` bo'lsa unmount rad etiladi. `umount -l` (lazy) mount'ni daraxtdan darhol ajratadi, lekin jarayonlar hali ochiq fayllar bilan ishlayveradi va fayl tizimi oxirgi ishlatuvchi chiqquncha haqiqatan unmount bo'lmaydi: bu muammoni yashiradi, hal qilmaydi. Avval kim ushlab turganini aniqlang (`lsof`, `fuser -vm`)."
   - q: "`df /` 13M band deydi, `du -sh /` esa 40K. `/data` hozir alohida fayl tizimi mount nuqtasi, ilgari esa oddiy katalog edi. Katta fayllar qayerda bo'lishi mumkin va qanday ko'rish mumkin?"
     options:
-      - "Mount'dan oldin `/data`ga yozilgan fayllar mount ostida yashiringan; ildiz fayl tizimini boshqa joyga bind qilib (`mount --bind / /mnt/root`) ko'rsa bo'ladi"
-      - "Fayllar journal'da turibdi, `du` ularni ko'rmaydi"
-      - "`du` faqat ochiq fayllarni sanaydi"
-      - "Disk xato bergan, `fsck` kerak"
+      - "Mount ostida yashiringan: ildizni boshqa joyga bind qilib ko'rsa bo'ladi"
+      - "Fayllar journal'da turibdi: `du` uni o'qimaydi, `debugfs` bilan ko'rsa bo'ladi"
+      - "Mount paytida ular o'chirilgan va faqat ochiq fd'da: `lsof +L1` ko'rsatadi"
+      - "Disk bloklari buzilgan va band deb qolgan: `fsck` dan keyin ko'rsa bo'ladi"
     answer: 0
     explain: "Mount nuqtasidagi katalogning eski mazmuni mount ostida qoladi, joy esa ildiz fayl tizimida band. `du` yo'lni mount orqali yurgani uchun uni ko'rmaydi. Bind mount (rekursiv emas) submount'larsiz ildizni ko'rsatadi: darsdagi tajribada `old-dump.sql` shunday topildi."
   - q: "Host'da `/mnt/usb` konteynerga `-v /mnt:/mnt` bilan bind qilingan. Konteyner ishga tushgandan keyin host'da `/mnt/usb` ga disk mount qilindi, konteyner ichidagi `/mnt/usb` esa bo'sh qoldi. Nima yetishmaydi?"
     options:
-      - "Konteynerga `--privileged` kerak"
-      - "Fayl tizimi turini `-v` da ko'rsatish kerak"
-      - "Mount propagation: bind private bo'lgani uchun host'dagi yangi mount ko'rinmaydi; `rslave` (host'dan konteynerga) yoki `rshared` kerak"
-      - "`/mnt` ni qayta mount qilish kerak"
+      - "`--privileged` kerak: usiz konteyner host'dagi yangi mount'larni ko'rmaydi"
+      - "`-v` da fayl tizimi turi yozilmagan: Docker diskni qanday o'qishni bilmaydi"
+      - "Mount propagation: bind private, `rslave` yoki `rshared` kerak"
+      - "Host'da `/mnt` ni `remount` qilish: shunda yangi disk konteynerga ham o'tadi"
     answer: 2
     explain: "Default bind private (yoki shunga o'xshash): yangi mount hodisasi namespace'lar orasida o'tmaydi. `rslave` hodisa faqat host'dan konteynerga o'tishini, `rshared` ikkala tomonga o'tishini beradi (Docker `bind-propagation`, Kubernetes `mountPropagation`: `HostToContainer` va `Bidirectional`)."
   - q: "`unshare -m bash` ichida `mount -t tmpfs x /tmp/m` bajarildi. Boshqa terminalda (asl namespace) `/tmp/m` bo'sh. `unshare -m --propagation unchanged` va `/tmp` shared bo'lsa natija qanday bo'ladi?"
     options:
-      - "Birinchisida ko'rinmaydi (unshare daraxtni private qiladi), ikkinchisida ko'rinadi (peer'lar orasida hodisa o'tadi) va child o'lsa ham mount asl namespace'da qoladi"
-      - "Ikkala holatda ham ko'rinmaydi, namespace har doim ajratadi"
-      - "Ikkala holatda ham ko'rinadi"
-      - "Birinchisida ko'rinadi, ikkinchisida ko'rinmaydi"
+      - "Birinchisida ko'rinmaydi, ikkinchisida ko'rinadi va child chiqqach ham saqlanib qoladi"
+      - "Ikkalasida ham ko'rinmaydi: yangi mount namespace propagation'dan qat'i nazar ajratadi"
+      - "Ikkalasida ham ko'rinadi: `/tmp` shared, `unshare` esa buni o'zgartira olmaydi"
+      - "Ikkinchisida child yashaguncha ko'rinadi, u chiqishi bilan mount ham yo'qoladi"
     answer: 0
     explain: "util-linux unshare yangi namespace'da propagation'ni rekursiv private qiladi. `unchanged` bilan shared mount peer bo'lib qoladi: child'dagi mount asl namespace'ga o'tadi va child chiqqandan keyin ham u yerda turaveradi (darsdagi tajribada `f` fayli qoldi). Shuning uchun `unshare` ichidagi tajribalarda propagation turini bilish muhim."
   - q: "`/proc/self/mountinfo`da qator `88 60 254:0 /tmp/l72a /tmp/l72a rw,relatime shared:2 master:1 - ext4 /dev/vda rw`. Bu mount haqida qaysi gap to'g'ri?"
     options:
-      - "Bu private mount: `shared` so'zi faqat nom"
-      - "Bu 2-guruhga shared a'zosi va 1-guruhning slave'i: 1-guruhdan hodisa oladi va 2-guruh peer'lariga uzatadi, lekin 1-guruhga hech narsa qaytarmaydi"
-      - "U 1 va 2-guruhning ikkalasiga teng huquqli peer"
-      - "`master:1` mount ID 1 bo'lgan fayl tizimiga ildiz ekanini bildiradi"
+      - "Private mount: `shared:2` va `master:1` faqat nom, hodisa o'tmaydi"
+      - "2-guruh a'zosi va 1-guruhning slave'i: 1-dan hodisa oladi, unga qaytarmaydi"
+      - "1 va 2-guruhning teng huquqli peer'i: ikkalasi bilan ikki tomonga almashadi"
+      - "2-guruhning master'i va 1-guruhga a'zo: hodisani 1-guruhga ham yuboradi"
     answer: 1
     explain: "`shared:N` mount shu peer group a'zosi ekanini, `master:M` esa u M guruhining slave'i ekanini bildiradi. Slave hodisani faqat master tomondan qabul qiladi. Kombinatsiya (`shared:2 master:1`) ikki yo'nalishni birlashtiradi. `88` mount ID, `60` ota mount ID. Darsda shu qator real `unshare --propagation slave` va `--make-shared` dan keyin olindi."
 task:

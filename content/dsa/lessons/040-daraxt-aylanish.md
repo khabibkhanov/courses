@@ -22,42 +22,42 @@ quiz:
     explain: "Postorder: chap qism daraxt, o'ng qism daraxt, keyin ildiz. 2 ning qism daraxti: 4, 5, 2; keyin 3; oxirida 1. '1 2 4 5 3' - preorder, '4 2 5 1 3' - inorder, '1 2 3 4 5' - level-order."
   - q: "Tugunlar soni n = 2^20 - 1 bo'lgan perfect binary tree'da qaysi aylanish eng kam qo'shimcha xotira ishlatadi?"
     options:
-      - "BFS: queue ko'pi bilan 20 ta tugun saqlaydi"
-      - "DFS: stack balandlikka (20) mutanosib, BFS esa eng keng sathga (n/2 ga yaqin tugun)"
-      - "Ikkalasi bir xil, chunki hammasi O(n)"
-      - "BFS, chunki queue stack'dan arzon"
+      - "BFS: queue bir vaqtda ko'pi bilan 20 tugun saqlaydi"
+      - "DFS: stack'da 20 tugun, BFS queue'da esa n/2 ga yaqin tugun"
+      - "Ikkalasi bir xil: ikkalasi ham O(n) xotira talab qiladi"
+      - "BFS: queue'dagi element rekursiya stack frame'idan ancha arzon turadi"
     answer: 1
     explain: "DFS da stack ildizdan joriy tugungacha yo'lni saqlaydi: O(h) = O(log n). BFS bir sathning hamma tugunini navbatda ushlaydi, perfect daraxtning oxirgi sathida 2^19 tugun bor. Zanjirga o'xshash chuqur daraxtda esa teskari: DFS O(n), BFS O(1)."
   - q: "Iterativ inorder'da stack bo'sh emas va joriy ko'rsatkich null. Navbatdagi to'g'ri qadam qaysi?"
     options:
-      - "Stack tepasidan olib (pop), qiymatini chiqaramiz, keyin o'ng bolasiga o'tamiz"
-      - "Stack'ni tozalab, ildizga qaytamiz"
-      - "Stack tepasini olmasdan qiymatini chiqaramiz va chapga o'tamiz"
-      - "Aylanishni tugatamiz, chunki null - chekka"
+      - "Stack'dan pop qilib qiymatni chiqaramiz va o'ngga o'tamiz"
+      - "Stack'ni tozalab, ildizdan aylanishni qaytadan boshlaymiz"
+      - "Stack tepasini olmasdan chiqaramiz va yana chapga o'tamiz"
+      - "Aylanishni tugatamiz: null daraxtning oxirini bildiradi"
     answer: 0
     explain: "Chap tomonga null'gacha tushdik, demak stack tepasidagi tugun inorder bo'yicha navbatdagi: uning chap qism daraxti tugagan. Uni pop qilamiz, chiqaramiz va o'ng qism daraxtga o'tamiz (u ham xuddi shunday chapdan boshlanadi). null aylanishni tugatmaydi, faqat stack ham bo'sh bo'lsa tugaydi."
   - q: "Postorder'ni iterativ yozishda 'ildiz, o'ng, chap' tartibida preorder qilib, natijani teskari aylantirdik. Nega bu to'g'ri postorder beradi?"
     options:
-      - "Teskari aylantirish daraxtni ko'zgudagi aksiga o'zgartiradi, shuning uchun inorder chiqadi"
-      - "Faqat perfect daraxtlarda ishlaydi"
-      - "(ildiz, o'ng, chap) ketma-ketligi teskarisi (chap, o'ng, ildiz) bo'ladi: bu aynan postorder, har bir qism daraxt uchun"
-      - "To'g'ri emas: bu level-order beradi"
+      - "Teskari aylantirish daraxtni ko'zgu aksiga o'giradi, ko'zgu preorder'i esa postorder"
+      - "Faqat perfect daraxtlarda to'g'ri: ularda chap va o'ng qismlar o'rin almasha oladi"
+      - "(ildiz, o'ng, chap) ning teskarisi (chap, o'ng, ildiz), ya'ni aynan postorder"
+      - "To'g'ri bermaydi: teskari aylantirilgan preorder daraxtning level-order'i bo'ladi"
     answer: 2
     explain: "Ketma-ketlikni teskari aylantirsak, elementlar tartibi qarama-qarshi bo'ladi: ildiz oxirga, o'ng qism daraxt (teskari) o'rtaga, chap qism daraxt boshiga tushadi. Bu rekursiv ravishda har bir qism daraxt uchun ham to'g'ri, demak natija aynan chap, o'ng, ildiz tartibida. Perfect shartiga bog'liq emas."
   - q: "n tugunli binary tree'ning har qanday aylanishi O(n) vaqt oladi. Eng aniq sabab qaysi?"
     options:
-      - "Daraxt balandligi log n, har bir sathda n ta ish"
-      - "Har bir tugun ketma-ket aylanishda aynan bir marta qayta ishlanadi va har bir qayta ishlash O(1) ish qiladi"
-      - "Har bir tugun uchun barcha qolgan tugunlar ko'riladi, shuning uchun n^2, lekin amalda tezroq"
-      - "Rekursiya doim chiziqli vaqt beradi"
+      - "Balandlik log n bo'lib, har sathda ko'pi bilan n ta ish bajariladi"
+      - "Har tugun bir marta qayta ishlanadi va har safar ish O(1) bo'ladi"
+      - "Har tugunda qolganlari ham ko'riladi, lekin kesh buni chiziqli qiladi"
+      - "Rekursiv funksiya har qanday tuzilmada chiziqli vaqtda ishlaydi"
     answer: 1
     explain: "Rekursiv funksiya har bir tugun uchun bir marta chaqiriladi, qo'shimcha null uchun ham bir marta (n + 1 ta null): jami 2n + 1 chaqiruv, har biri O(1). Balandlik bilan hech qanday bog'liqlik yo'q, balandlik faqat xotirani belgilaydi. 'Log n sath * n' hisobi sathdagi tugunlarni noto'g'ri sanaydi: sathlardagi tugunlar yig'indisi n."
   - q: "Daraxtni nusxalash (xuddi shunday yangi daraxt yaratish) va daraxtni bo'shatish (har bir tugunni o'chirish) uchun qaysi tartiblar mos?"
     options:
-      - "Nusxalash: postorder, bo'shatish: preorder"
-      - "Ikkalasi uchun inorder"
-      - "Ikkalasi uchun level-order"
-      - "Nusxalash: preorder (ota bolalardan oldin yaratiladi), bo'shatish: postorder (bola otadan oldin o'chiriladi)"
+      - "Nusxalash: postorder (avval bolalar), bo'shatish: preorder (avval ota o'chiriladi)"
+      - "Ikkalasiga inorder: u tugunni ikki bolasi orasida qayta ishlab, bog'lanishni saqlaydi"
+      - "Ikkalasiga level-order: ikkala amal ham ildizdan boshlab, sathma-sath bajarilishi shart"
+      - "Nusxalash: preorder (avval ota yaratiladi), bo'shatish: postorder (avval bolalar o'chadi)"
     answer: 3
     explain: "Nusxalashda yangi tugun yaratilib, keyin uning bolalari unga ulanadi: ota avval. O'chirishda tugunni o'chirsak, bolalariga havola yo'qoladi, shuning uchun avval bolalar o'chiriladi: ota oxirida. Inorder esa BST'da tartiblangan chiqarish uchun."
 task:

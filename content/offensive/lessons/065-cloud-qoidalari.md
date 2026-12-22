@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Mijoz EC2'dagi Ubuntu serverida eskirgan paketni tuzatishni so'raydi. Shared responsibility bo'yicha bu kimning ishi?"
     options:
-      - "AWS'ning, chunki server AWS ma'lumot markazida turibdi"
-      - "Mijozning, chunki IaaS'da guest OS va uning yangilanishlari mijoz javobgarligida"
-      - "Ikkalasining ham emas, paket Ubuntu'niki"
-      - "AWS'ning, chunki patch management shared nazorat va AWS uni to'liq bajaradi"
+      - "AWS'niki, chunki server AWS ma'lumot markazida turibdi va gipervizorni u boshqaradi"
+      - "Mijozniki, chunki IaaS'da guest OS va uni yangilash mijoz javobgarligida"
+      - "Hech birining emas: paket Ubuntu'niki, uni Canonical serverda o'zi o'rnatib beradi"
+      - "AWS'niki, chunki patch management shared nazorat va guest OS qismini AWS bajaradi"
     answer: 1
     explain: "EC2 IaaS: guest operatsion tizim, unga o'rnatilgan dasturlar va security group sozlamasi mijozga tegishli. Patch management shared nazorat, lekin AWS o'z infratuzilmasini, mijoz esa guest OS va ilovasini yangilaydi."
   - q: "AWS siyosati bo'yicha qaysi amal mijoz o'z akkauntida ham bajarishi mumkin emas?"
     options:
-      - "O'z EC2 instance'ida port skan"
-      - "O'z API Gateway'ida injection tekshiruvi"
-      - "O'z ilovasiga so'rovlar toshqini (request flooding) yuborib bardoshni sinash"
-      - "O'z RDS bazasida konfiguratsiya auditi"
+      - "O'z EC2 instance'ida ochiq portlarni aniqlash uchun port skan qilish"
+      - "O'z API Gateway'ida injection zaifliklarini so'rovlar bilan tekshirish"
+      - "O'z ilovasini so'rovlar toshqini (flooding) bilan bardoshga sinash"
+      - "O'z RDS bazasida xavfsizlik konfiguratsiyasining auditini o'tkazish"
     answer: 2
     explain: "Siyosat DoS va DDoS, ularning simulyatsiyasi va request, port, protocol flooding'ni taqiqlaydi: hatto o'z aktivingizga ham. Yuklama sinovi alohida Stress Test va DDoS simulation siyosatlari bilan tartibga solinadi."
   - q: "Mijoz SOC'ni sinash uchun yashirin adversary simulyatsiyasi va C2 serverni AWS'da o'rnatmoqchi. Nima qilish kerak?"
     options:
-      - "Simulated Events formasi orqali AWS'ga kamida ikki hafta oldin so'rov yuborish va javobni kutish"
-      - "Hech narsa: AWS mijozning o'z akkaunti"
-      - "Faqat mijozning yozma ruxsati yetarli"
-      - "Testdan keyin AWS'ga hisobot yuborish"
+      - "AWS'ga Simulated Events formasi bilan kamida ikki hafta oldin so'rov berib, javobni kutish"
+      - "Hech narsa: akkaunt mijozniki, shuning uchun C2 server uchun AWS'ga xabar kerak emas"
+      - "Mijozning yozma ruxsatini olish kifoya, chunki AWS mijoz akkauntidagi sinovni nazorat qilmaydi"
+      - "Test tugagach, ishlatilgan C2 manzillari bilan AWS'ga hisobot yuborish kifoya"
     answer: 0
     explain: "Yashirin red team va C2 oldindan AWS ko'rib chiqishini talab qiladi, so'rov boshlanishdan kamida ikki hafta oldin beriladi. Mijozning ruxsati kerak, lekin yetarli emas."
   - q: "Pentester engagement paytida mijozning ochiq repo'sida cloud access key topdi. RoE'da kalitlardan foydalanish haqida hech narsa yozilmagan. Nima qiladi?"
     options:
-      - "Kalit bilan akkauntni to'liq ko'rib chiqib, dalil to'playdi"
-      - "Kalitni bir marta ListBuckets bilan sinab, keyin xabar beradi"
-      - "Kalitni hisobotga to'liq yozib, oxirida topshiradi"
-      - "Kalitni ishlatmaydi, mijozning kelishilgan aloqa kanali orqali darhol xabar beradi va yozma ruxsatsiz davom etmaydi"
+      - "Kalit bilan akkauntni faqat o'qish so'rovlari orqali ko'rib chiqib, sizish ta'siri bo'yicha dalil to'playdi"
+      - "Kalit ishlashini bir marta `ListBuckets` bilan sinab, natija bilan birga mijozga darhol xabar beradi"
+      - "Kalitni to'liq qiymati bilan hisobotga yozib, engagement oxirida boshqa topilmalar qatorida topshiradi"
+      - "Kalitni ishlatmaydi, kelishilgan kanal orqali darhol xabar beradi va yozma ruxsatsiz davom etmaydi"
     answer: 3
     explain: "Sizgan kalit avtomatik ruxsat emas. Microsoft rules of engagement ham boshqalarning kalit va sirlaridan, sizganlaridan ham foydalanishni taqiqlaydi. To'liq qiymat hisobotga tushmaydi; egasi kalitni bekor qiladi va ishlatilganini CloudTrail'dan tekshiradi."
   - q: "Mijoz `avtopark.test` scope'da, lekin unda `cloud:111122223333` yo'q. Pentester cloud akkauntga so'rov yubora oladimi?"
     options:
-      - "Ha, domen cloud'da joylashgan"
-      - "Yo'q: akkaunt scope'da alohida nishon sifatida ko'rsatilmagan, kengaytirish yozma tasdiqni talab qiladi"
-      - "Ha, faqat o'qiydigan so'rovlar bo'lsa"
-      - "Ha, AWS siyosati ruxsat beradi"
+      - "Ha: `avtopark.test` domeni shu cloud akkauntda joylashgani uchun akkaunt ham scope'ga kiradi"
+      - "Yo'q: akkaunt scope'da alohida ko'rsatilmagan, kengaytirishga yozma tasdiq kerak"
+      - "Ha, faqat o'qiydigan so'rovlar bo'lsa: ular holatni o'zgartirmagani uchun kirish emas"
+      - "Ha: AWS siyosati mijoz resurslarini sinashga ruxsat bergani pentester uchun ham yetarli"
     answer: 1
     explain: "AWS siyosati mijoz o'z resurslarini sinashi mumkinligini aytadi, lekin mijozning pentesterga bergan ruxsati alohida. Domen scope'i akkauntni avtomatik qamrab olmaydi. O'qish so'rovlari ham kirishdir."
   - q: "AWS'ning ruxsat etilgan xizmatlar ro'yxatida yo'q xizmatni (masalan ro'yxatda nomlanmagan boshqariladigan servisni) faol sinash kerak bo'ldi. To'g'ri harakat?"
     options:
-      - "AWS Support yoki akkaunt vakili bilan kelishadi, konfiguratsiya auditi bilan cheklanishni ham taklif qiladi"
-      - "Ro'yxatga kirmagani taqiqlanmagani degani, sinayveradi"
-      - "Mijoz parolini so'rab, console'dan qo'lda sinaydi"
-      - "Faqat tunda sinaydi"
+      - "AWS Support yoki vakil bilan kelishadi, hozircha konfiguratsiyani audit qiladi"
+      - "Ro'yxatda yo'q xizmat taqiqlanmagan hisoblanadi, mijoz ruxsati bilan faol sinayveradi"
+      - "Mijozdan console parolini so'rab, o'sha xizmatni avtomatik vositasiz qo'lda faol sinaydi"
+      - "Xizmat yuklamasi kam bo'ladigan tunda, so'rovlar tezligini cheklagan holda sinaydi"
     answer: 0
     explain: "Siyosat ro'yxatdan tashqari xizmatlarni sinamoqchi bo'lgan mijozlar AWS Support yoki akkaunt vakili bilan to'g'ridan-to'g'ri ishlashi kerakligini aytadi. Ungacha mijozning o'z konfiguratsiyasini o'qib tahlil qilish (mijoz ruxsati bilan) alohida ish."
 task:

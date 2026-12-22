@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "pg_stats da bir ustun uchun n_distinct = -0.27, jadvalda 15000 qator. Bu nimani bildiradi?"
     options:
-      - "Ustunda 0.27 ta noyob qiymat bor"
-      - "Statistika buzilgan, n_distinct manfiy bo'lmaydi"
-      - "Noyob qiymatlar soni qatorlar soniga nisbatan 27%: 4000 ga yaqin, va jadval o'ssa noyob qiymatlar ham shu nisbatda o'sadi deb hisoblanadi"
-      - "Qatorlarning 27% i NULL"
+      - "Ustunda 0.27 ta noyob qiymat bor, ya'ni deyarli bitta qiymat takrorlanadi"
+      - "Statistika buzilgan: n_distinct manfiy bo'lmaydi, ANALYZE'ni takrorlash kerak"
+      - "Noyob qiymatlar qatorlarning 27% i (4000 ga yaqin) va jadval bilan o'sadi"
+      - "Qatorlarning 27% i NULL, qolgan 73% ida esa turli qiymatlar turadi"
     answer: 2
     explain: "n_distinct manfiy bo'lsa, u noyob qiymatlar sonining qatorlar soniga nisbati bilan teng, minus ishorasi bilan: 0.27 * 15000 = 4050 ga yaqin. ANALYZE noyob qiymatlar soni jadval bilan birga o'sadi deb o'ylaganda manfiy shakl yoziladi (-1 ustundagi hamma qiymat noyob ekanini bildiradi). NULL ulushi alohida ustunda, null_frac da."
   - q: "Katta jadvalda ANALYZE ikki marta ketma-ket ishga tushirilsa, pg_stats ning n_distinct yoki histogram_bounds qiymatlari bir oz farq qilishi mumkin. Sabab nima?"
     options:
-      - "ANALYZE jadvalning hamma qatorini o'qimaydi: u tasodifiy tanlama (default'da 300 * 100 = 30000 qator) oladi, tanlama har safar boshqacha"
-      - "ANALYZE parallel ishlaydi va natija tartibi o'zgaradi"
-      - "Statistika autovacuum bilan aralashadi"
-      - "pg_stats keshlanadi va eskirgan qiymat ko'rsatadi"
+      - "ANALYZE tasodifiy tanlama oladi va u har safar boshqacha bo'ladi"
+      - "ANALYZE parallel worker'larda ishlab, natija tartibini o'zgartiradi"
+      - "Orada autovacuum jadvalni tozalab, qiymatlarning o'zini o'zgartiradi"
+      - "pg_stats keshlanadi va ikkinchi safar eskirgan qiymatni ko'rsatadi"
     answer: 0
-    explain: "Hujjat statistikani hatto yangilangan bo'lsa ham har doim yaqinlashtirilgan deb ataydi, chunki ANALYZE tanlamaga tayanadi (analyze.c da minrows = 300 * statistics target). Jadval tanlama hajmidan kichik bo'lsa ANALYZE hamma qatorni o'qiydi va natija barqaror; kattaroq bo'lsa tasodifiy farqlar paydo bo'ladi. Boshqa variantlar bunday mexanizmga ega emas."
+    explain: "Hujjat statistikani hatto yangilangan bo'lsa ham har doim yaqinlashtirilgan deb ataydi, chunki ANALYZE tanlamaga tayanadi (analyze.c da minrows = 300 * statistics target). Jadval tanlama hajmidan kichik bo'lsa ANALYZE hamma qatorni o'qiydi va natija barqaror; kattaroq bo'lsa tasodifiy farqlar paydo bo'ladi."
   - q: "kind ustunida 4 ta qiymat bor: view 70%, click 25%, buy 4%, refund 1%. ALTER TABLE ... SET STATISTICS 1 va ANALYZE'dan keyin pg_stats'da faqat view qoldi, refund uchun reja rows=1500 (15000 qatorda). Nega?"
     options:
-      - "refund qatorlari o'chirib yuborilgan"
-      - "refund MCV'dan chiqib ketdi: planner qolgan 30% ni qolgan 3 ta noyob qiymatga teng bo'lib beradi (15000 * 0.3 / 3 = 1500)"
-      - "SET STATISTICS 1 jadvalni 1 qatorga qisqartiradi"
-      - "Planner har doim 10% oladi"
+      - "refund qatorlari ANALYZE paytida o'chirilgan, planner taxminiy son beradi"
+      - "refund MCV'dan chiqdi: qolgan 30% uchta qiymatga teng bo'lib berildi"
+      - "SET STATISTICS 1 tanlamani bitta qatorga qisqartirib, sonlarni buzgan"
+      - "Planner MCV'da yo'q qiymat uchun jadvalning qat'iy 10% ini oladi"
     answer: 1
     explain: "MCV ro'yxati bittaga qisqargach, qolgan qiymatlar bir-biridan ajratilmaydi: ularning umumiy ulushi (1 - 0.7 = 0.3) qolgan noyob qiymatlar soniga (4 - 1 = 3) bo'linadi: 0.1, ya'ni 1500 qator, haqiqiy 150 o'rniga. Shuning uchun noto'g'ri baho ko'pincha statistika detalining yetarli emasligidan, kam uchraydigan qiymatlar bilan skew bo'lganda."
   - q: "Jadvalga 12000 yangi qator qo'shildi, ANALYZE qilinmadi. pg_class.reltuples hali eski (15000), lekin EXPLAIN select * rows=25694 ko'rsatdi. Bu nimaga mos?"
     options:
-      - "Planner reltuples'ni emas, har so'rovda jadvalni sanaydi"
-      - "EXPLAIN xato ishlayapti"
-      - "reltuples avtomatik yangilanadi"
-      - "Planner reltuples va relpages ni joriy fizik hajmga (fayl sahifalari soniga) moslab masshtablaydi, shuning uchun o'sgan jadval qisman hisobga olinadi"
+      - "Planner reltuples'ga qaramaydi, har EXPLAIN'da jadval qatorlarini sanaydi"
+      - "EXPLAIN xato ishlayapti: ANALYZE'gacha rows 15000 ligicha qolishi kerak"
+      - "INSERT pg_class.reltuples'ni yangilagan, katalog esa eskisini ko'rsatmoqda"
+      - "Planner reltuples'ni jadvalning joriy fizik hajmiga moslab masshtablaydi"
     answer: 3
     explain: "Hujjatga ko'ra reltuples va relpages doim yangilanmaydi, planner esa ularni joriy fizik jadval hajmiga masshtablaydi. Shu sababli qator soni baholari yangi hajmga yaqinlashadi (25694 haqiqiy 27000 ga yaqin), lekin ustun statistikasi (MCV, histogram) eski taqsimotni tasvirlashda davom etadi: refund uchun 257 qator kutildi, haqiqatda 12150 edi."
   - q: "default_statistics_target = 100 va ustunda 300 ta noyob qiymat bo'lib, chastotalari ancha farq qiladi. Qaysi qiymatlar uchun baho eng xato bo'ladi?"
     options:
-      - "Eng ko'p uchraydigan 100 ta qiymat uchun"
-      - "MCV ro'yxatiga kirmagan, lekin qolganlarning o'rtacha chastotasidan ancha farq qiladigan qiymatlar: ularga o'rtacha chastota beriladi"
-      - "NULL qiymatlar uchun"
-      - "Hamma qiymat uchun bir xil xato"
+      - "MCV'ga kirgan eng ko'p uchraydigan 100 ta qiymat uchun"
+      - "MCV'ga kirmagan, o'rtachadan ancha farqli qiymatlar uchun"
+      - "NULL qiymatlar uchun: ularning ulushi statistikada yo'q"
+      - "Hamma qiymat uchun xato bir xil, MCV bunga ta'sir qilmaydi"
     answer: 1
     explain: "MCV'dagi qiymatlar uchun chastota saqlangan (tanlama xatosigacha aniq). Ro'yxatdan tashqari qiymatlarga planner qolgan ulushni qolgan noyob qiymatlar soniga bo'lib beradi. Shuning uchun uzun dumdagi qiymatlarning chastotalari bir-biridan farq qilsa, bahoning xatosi ularda yig'iladi. Yechim: ustun uchun statistics target'ni oshirish (laboratoriya mashqi)."
   - q: "pg_stats.correlation = 0.99 bo'lgan ustun bo'yicha range so'rov uchun bu nimani anglatadi?"
     options:
-      - "Ustundagi qiymatlar 99% noyob"
-      - "Ustun boshqa ustun bilan 0.99 bog'liq"
-      - "Ustun qiymatlari jadvalda jismoniy joylashuviga deyarli mos tartiblangan: range skan sahifalarni ketma-ket o'qiydi va indeks skan arzon baholanadi"
-      - "Qatorlarning 99% i NULL emas"
+      - "Ustundagi qiymatlarning 99 foizi noyob, takrorlanishlar deyarli uchramaydi"
+      - "Bu ustun jadvaldagi boshqa ustun bilan 0.99 darajada bog'liqligini bildiradi"
+      - "Qiymatlar diskda deyarli tartib bilan turadi: range skan arzon baholanadi"
+      - "Qatorlarning 99 foizi NULL emas, shuning uchun indeks deyarli to'liq bo'ladi"
     answer: 2
     explain: "pg_stats.correlation bu ustun qiymatlarining mantiqiy tartibi va jadvaldagi jismoniy tartib orasidagi korrelyatsiya (-1..1). 1 ga yaqin bo'lsa, indeks bo'yicha o'qilgan qatorlar yonma-yon sahifalarda joylashgan: heap sahifalari kam, shuning uchun cost modeli indeks skanini arzon baholaydi (52-dars). Ustunlar orasidagi bog'liqlik extended statistics mavzusi (55-dars)."
   - q: "Ilova yangi 5 million qator yukladi, keyin darhol so'rovlar sekinlashdi. Autovacuum ishlamoqda, lekin ANALYZE hali o'tmadi. Autovacuum ANALYZE qachon ishga tushadi?"
     options:
-      - "O'zgargan qatorlar soni autovacuum_analyze_threshold (50) + autovacuum_analyze_scale_factor (0.1) * reltuples dan oshganda"
-      - "Har 5 daqiqada"
-      - "Har kuni yarim tunda"
-      - "Faqat qo'lda ANALYZE chaqirilganda"
+      - "O'zgargan qatorlar 50 + 0.1 * reltuples chegarasidan oshganda"
+      - "Har 5 daqiqada, jadvaldagi o'zgarishlar soniga qaramasdan"
+      - "Har kuni tunda, autovacuum_naptime belgilagan soatda bir marta"
+      - "Jadvalga ommaviy yuklash tugagan zahoti, COMMIT'ning ichida"
     answer: 0
     explain: "Autovacuum jadvalga ANALYZE ni o'zgargan (insert, update, delete) qatorlar soni 50 + 0.1 * reltuples chegarasidan oshganda va worker bo'sh bo'lganda ishga tushiradi. Katta ommaviy yuklashdan keyin esa autovacuum kelguncha reja eski statistikaga tayanadi: bunday yuklashdan keyin qo'lda ANALYZE chaqirish odatiy amaliyot."
 task:

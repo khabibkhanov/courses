@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Data flow diagram'da \"trust boundary\" nima?"
     options:
-      - "Eng tez tarmoq ulanishi"
-      - "Ma'lumot bir ishonch darajasidan boshqasiga o'tadigan chiziq; shu yerda tekshiruv kerak"
-      - "Ikki servis orasidagi HTTP ulanish"
-      - "Ma'lumotlar bazasi jadvali"
+      - "Tarmoqdagi eng tez va himoyalangan ulanish o'tadigan asosiy chiziq"
+      - "Ishonch darajasi o'zgaradigan chiziq; shu yerda tekshiruv kerak"
+      - "Ikki servis orasidagi TLS bilan shifrlangan har qanday HTTP ulanish"
+      - "Maxfiy yozuvlar saqlanadigan ma'lumotlar bazasi jadvali"
     answer: 1
     explain: "Trust boundary - ishonch darajasi o'zgaradigan joy (masalan brauzer va server, tenant va tenant, ilova va uchinchi tomon). Ma'lumot chegaradan o'tganda ishonib bo'lmaydigan deb qaraladi va tekshiriladi."
   - q: "Hujumchi boshqa foydalanuvchi nomidan so'rov yuboradi. STRIDE'ning qaysi kategoriyasi va qaysi xususiyat buziladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Spoofing - o'zini boshqa sifatida ko'rsatish; buziladigan xususiyat autentifikatsiya. Tampering ma'lumot o'zgartirish bilan, Information disclosure oshkor bo'lish bilan bog'liq."
   - q: "Operator mijoz ma'lumotini o'chirdi va keyin \"men qilmadim\" dedi; tizimda hech qanday audit yo'q. STRIDE kategoriyasi?"
     options:
-      - "Denial of service"
-      - "Elevation of privilege"
-      - "Spoofing"
-      - "Repudiation: harakat izi yo'qligi inkor qilishga imkon beradi"
+      - "Denial of service: operator inkor etib, tekshiruvni to'xtatib qo'yadi"
+      - "Elevation of privilege: operator huquqini oshirib olgan"
+      - "Spoofing: u o'zini boshqa operator qilib ko'rsatgan"
+      - "Repudiation: iz yo'qligi harakatni inkor qilishga yo'l beradi"
     answer: 3
     explain: "Repudiation - harakatni keyin inkor qila olish. Nazorat: audit log (81-dars), imzo va o'zgarmas yozuv. Xizmatni to'xtatish DoS, huquqni oshirish EoP bo'lardi."
   - q: "`x-tenant-id` header'idan tenant aniqlanadigan endpoint'ni tahlil qilish uchun eng to'g'ri xulosa?"
     options:
-      - "Header brauzer tomonidan qo'yiladi, shuning uchun ishonchli"
-      - "Header chegaradan keladigan ishonchsiz ma'lumot; tenant tasdiqlangan session'dan olinishi kerak"
-      - "Header'ni base64 qilish kifoya"
-      - "HTTPS bo'lsa header'ni o'zgartirib bo'lmaydi"
+      - "Header'ni brauzerdagi ilova kodi qo'yadi, shuning uchun ishonchli"
+      - "Header ishonchsiz; tenant tasdiqlangan session'dan olinadi"
+      - "Header qiymatini base64 bilan kodlab yuborish himoya uchun kifoya"
+      - "HTTPS ishlatilsa, header'ni o'zgartirib bo'lmaydi"
     answer: 1
     explain: "Header mijoz boshqaradigan ma'lumot: HTTPS uni tashishni himoya qiladi, mijozning o'zi yuborishini emas. Tenant identifikatori server tasdiqlagan manbadan (session) olinadi."
   - q: "STRIDE-per-element yondashuvida data store (masalan PostgreSQL) uchun odatda qaysi kategoriyalar ko'riladi?"
     options:
-      - "Tampering, Information disclosure, Denial of service (va log saqlansa Repudiation)"
-      - "Faqat Spoofing"
-      - "Faqat Elevation of privilege"
-      - "Hech qaysi, chunki baza ichki"
+      - "Tampering, Information disclosure, DoS (log bo'lsa Repudiation)"
+      - "Faqat Spoofing, chunki bazaga har bir servis o'zini isbotlab ulanadi"
+      - "Elevation of privilege, chunki bazada rollar saqlanadi"
+      - "Hech qaysi, chunki baza ichki tarmoqda turadi"
     answer: 0
     explain: "Data store'ga yozish yaxlitlikni, o'qish maxfiylikni, to'lib ketish yoki bloklash mavjudlikni buzadi. Bu STRIDE-per-element ishchi qoidasi."
   - q: "Threat modeling qachon eng foydali?"
     options:
-      - "Production'ga chiqqandan keyin, hodisa yuz berganda"
-      - "Faqat penetration test o'tkazilgandan keyin"
-      - "Dizayn bosqichida va muhim o'zgarishlarda, to'g'irlash arzon bo'lganda"
-      - "Faqat tashqi auditor so'raganda"
+      - "Production'da hodisa bo'lib, zaif joy aniq ma'lum bo'lganda"
+      - "Penetration test tugab, topilmalar ro'yxati tayyor bo'lganda"
+      - "Dizayn va katta o'zgarishlarda, tuzatish arzon paytda"
+      - "Tashqi auditor sertifikat uchun model hujjatini so'raganda"
     answer: 2
     explain: "Dizayn nuqsonini kod yozilgandan keyin tuzatish qimmat. Threat modeling dizayn bosqichida va katta o'zgarishlarda tahdidlarni topib, nazoratlarni arzon qo'shishga imkon beradi."
 task:

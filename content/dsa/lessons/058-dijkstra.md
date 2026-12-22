@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Dijkstra heap'ida (d, u) yozuvi chiqdi va d > dist[u]. Nima qilinadi va nega bu xavfsiz?"
     options:
-      - "Dastur xato beradi: bunday holat bo'lmasligi kerak"
-      - "dist[u] ni d ga o'rnatamiz"
-      - "O'tkazib yuboramiz: u uchun undan yaxshiroq masofa topilgan va u allaqachon (yoki tez orada) qayta ishlangan; eski yozuv 'eskirgan'"
-      - "Hamma qo'shnilarni baribir relax qilamiz, ziyoni yo'q"
+      - "Xato beriladi: heap'da bunday katta yozuv umuman bo'lmasligi kerak edi"
+      - "dist[u] = d qilinadi: keyin chiqqan yozuv yangiroq hisoblanadi"
+      - "O'tkazib yuboriladi: yozuv eskirgan, yaxshiroq masofa bor"
+      - "Qo'shnilar d bilan relax qilinadi va dist[u] shu d ga yangilanadi"
     answer: 2
     explain: "Dijkstra'ning lazy variantida masofa kamayganda yangi yozuv qo'shiladi, eskisi heap'dan o'chirilmaydi. Eski yozuv chiqqanda uning d qiymati dist[u] dan katta: u eskirgan. O'tkazish to'g'ri, chunki kichikroq masofadagi yozuv undan oldin chiqqan va u ning qo'shnilarini relax qilgan. 'Hamma qo'shnini relax qilish' ham natijani buzmaydi, lekin ishni ko'paytiradi: eskirganlarni o'tkazib yuborish murakkablikni O((V + E) log V) da ushlaydi."
   - q: "Dijkstra manfiy vaznli qirra bo'lgan grafda nega noto'g'ri natija berishi mumkin?"
     options:
-      - "Tugun heap'dan chiqqanda uning masofasi qat'iy deb olinadi, lekin keyinroq manfiy qirra orqali kichikroq masofaga yo'l topilishi mumkin"
-      - "Heap manfiy sonlarni saqlay olmaydi"
-      - "Manfiy qirra siklga olib keladi va dastur cheksiz ishlaydi"
-      - "Dijkstra faqat butun vaznlar bilan ishlaydi"
+      - "Chiqqan tugun masofasi qat'iy olinadi, keyin qisqaroq yo'l chiqishi mumkin"
+      - "Heap manfiy qiymatlarni to'g'ri tartiblay olmaydi va minimumni adashtiradi"
+      - "Manfiy qirra har doim sikl yaratadi, shu sabab algoritm cheksiz ishlab qoladi"
+      - "Dijkstra manfiy bo'lmagan butun vaznlargagina mo'ljallangan, kasrda xato beradi"
     answer: 0
     explain: "Isbot manfiy emasligiga tayanadi: qolgan hamma yo'llar hozirgi eng kichik masofadan boshlanib faqat qo'shiladi. Manfiy qirra bilan s -> a = 1, s -> b = 3, b -> a = -5 grafda a 1 bilan chiqib ketadi, haqiqiy masofa esa -2. Heap manfiy sonni saqlay oladi, cheksiz sikl ham bo'lmaydi (har tugun bir marta qayta ishlanadi), butunlik muhim emas. Manfiy vaznlar uchun Bellman-Ford (59-dars)."
   - q: "Qirralar soni V * (V - 1) / 2 ga yaqin zich graf, V = 2000. Qaysi implementatsiya mantiqiy?"
     options:
-      - "Binary heap, O((V + E) log V): heap doim eng yaxshi"
-      - "Fibonacci heap, chunki u har doim tez"
-      - "BFS"
-      - "Heap'siz: har safar hal qilinmaganlar orasidan massivni skan qilib minimumni topish, O(V^2): E ~ V^2 bo'lganda heap'ning log V ko'paytuvchisi foyda bermaydi"
+      - "Binary heap, O((V + E) log V): heap har doim yutadi"
+      - "Fibonacci heap: amalda hamisha eng tez ishlaydi"
+      - "BFS: zich grafda vaznlarni hisoblash shart emas"
+      - "Heap'siz: massivni skan qilib minimum topish, O(V^2)"
     answer: 3
     explain: "Zich grafda E ~ V^2, heap bilan O(V^2 log V), massiv bilan O(V^2). Massiv sodda va konstantasi kichik. Heap siyrak graflarda yutadi (E ~ V). Fibonacci heap nazariy jihatdan O(E + V log V) beradi, lekin amalda murakkab va katta konstantali. BFS vaznlarni hisobga olmaydi."
   - q: "Hamma qirralarning vazni 1. Qaysi algoritm to'g'ri va eng tez?"
     options:
-      - "Dijkstra: BFS vaznli grafda ishlamaydi"
-      - "BFS: O(V + E), log V ko'paytuvchisiz; vazn 1 bo'lganda qirralar soni masofa bo'ladi"
-      - "DFS"
-      - "Bellman-Ford"
+      - "Dijkstra: BFS vazn 1 bo'lsa ham masofani xato beradi"
+      - "BFS: O(V + E), heap va log V ko'paytuvchisi kerakmas"
+      - "DFS: O(V + E), tugunga birinchi yetgan yo'li eng qisqa"
+      - "Bellman-Ford: vaznlar teng bo'lsa bir aylanish yetadi"
     answer: 1
     explain: "Vazn bir xil bo'lsa eng qisqa yo'l = eng kam qirra, BFS buni O(V + E) da topadi. Dijkstra ham to'g'ri bo'lardi (har bir BFS qatlami heap'dan ketma-ket chiqadi), lekin sekinroq: O((V + E) log V). Vazn 0 yoki 1 bo'lsa 0-1 BFS (61-dars)."
   - q: "n = 3, qirralar 0->1 (5), 0->2 (2), 2->1 (1), manba 0. dist[1] ning yakuniy qiymati va tugunlar heap'dan chiqish tartibi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "0 chiqadi: heap'ga (5, 1) va (2, 2) tushadi. Eng kichigi (2, 2): 2 chiqadi va 1 ni 2 + 1 = 3 ga yaxshilaydi, (3, 1) tushadi. Keyin (3, 1) chiqadi, eski (5, 1) oxirida eskirgan sifatida o'tkaziladi. Tartib 0, 2, 1 va dist[1] = 3."
   - q: "Grafda vazni 0 bo'lgan qirralar bor (hammasi manfiy emas). Dijkstra...?"
     options:
-      - "Ishlaydi: isbot faqat vaznlar manfiy emasligiga tayanadi, nol ruxsat etiladi"
-      - "Ishlamaydi: nol vazn siklni cheksiz qiladi"
-      - "Faqat strict musbat vaznlar uchun ishlaydi"
-      - "Faqat nol vaznli qirralar tashlanib ketsa ishlaydi"
+      - "Ishlaydi: vaznlar manfiy bo'lmasa bas, nol mumkin"
+      - "Ishlamaydi: nol vaznli sikl cheksiz aylantiradi"
+      - "Ishlamaydi: isbot vaznlar qat'iy musbat deb oladi"
+      - "Nol vaznli qirralar tashlab yuborilsagina ishlaydi"
     answer: 0
     explain: "Isbotda ishlatiladigan xossa: qirra qo'shilganda masofa kamaymaydi (w >= 0). Nol vazn shu shartga mos. Har tugun bir marta qayta ishlanadi, shuning uchun nol vaznli sikl ham cheksiz aylanishga olib kelmaydi: relax faqat qat'iy yaxshilanishda (nd < dist) bajariladi."
 task:

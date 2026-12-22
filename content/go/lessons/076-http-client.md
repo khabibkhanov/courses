@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Mijoz bir xil serverga ketma-ket 5 ta GET yuboradi. Har javob 1 MB, kod esa faqat `resp.Body.Close()` chaqiradi, tanani o'qimaydi. Go 1.24 da lokal o'lchovda nechta TCP ulanish ochildi?"
     options:
-      - "1 ta, chunki Close ulanishni poolga qaytaradi"
-      - "5 ta: o'qilmagan tana qolgan ulanish qayta ishlatilmadi"
-      - "2 ta, chunki MaxIdleConnsPerHost 2"
-      - "0 ta, HTTP/2 ishlatildi"
+      - "1 ta, chunki `Body.Close()` o'qilmagan ulanishni ham poolga qaytaradi"
+      - "5 ta: tanasi o'qilmay yopilgan ulanishlar pooldan qayta ishlatilmadi"
+      - "2 ta, chunki `MaxIdleConnsPerHost` ning default qiymati 2 ga teng"
+      - "1 ta, chunki Transport qolgan tanani fonda oxirigacha o'qib qo'yadi"
     answer: 1
     explain: "O'lchovda faqat Close qilinganda 5 ta ulanish, tana io.Copy(io.Discard) bilan o'qib tashlanganda esa 1 ta ulanish hisoblandi. Hujjat ham HTTP/1.x keep-alive ulanish tana to'liq o'qilmasa qayta ishlatilmasligi mumkinligini aytadi. Go 1.27 release notes'da bu xatti-harakat yumshatilgan (Close konservativ limitgacha o'zi o'qiydi), lekin katta javoblarda bunga tayanmang."
   - q: "`Client{Timeout: 150 * time.Millisecond}`. Server sarlavhalarni darhol yubordi, tanani esa 500 ms dan keyin. Natija?"
     options:
-      - "Get xato bilan qaytadi, chunki umumiy muddat o'tgan"
-      - "Get muvaffaqiyatli qaytadi, tananing o'qilishi esa muddat o'tgani uchun xato beradi (context deadline exceeded ... while reading body)"
-      - "Timeout faqat ulanish o'rnatilishiga tegadi, tana cheksiz kutiladi"
-      - "Timeout 150 ms dan keyin faqat bitta uzilishsiz urinishni takrorlaydi"
+      - "`Get` ning o'zi xato qaytaradi, chunki umumiy muddatga tana ham oldindan hisoblanadi"
+      - "`Get` muvaffaqiyatli, tanani o'qish esa muddat tugagani uchun xato beradi"
+      - "`Get` ham, o'qish ham muvaffaqiyatli: Timeout sarlavhalar kelgach to'xtatiladi"
+      - "`Get` muvaffaqiyatli, lekin 150 ms dan keyin so'rov avtomatik qayta yuboriladi"
     answer: 1
     explain: "Hujjatga ko'ra Client.Timeout ulanish, redirect'lar va javob tanasini o'qishni qamraydi, taymer Get qaytgandan keyin ham ishlaydi. Lokal sinovda aynan shu chiqdi: sarlavha keldi, ReadAll esa context deadline exceeded xatosini qaytardi."
   - q: "Jamoadan biri `client := &http.Client{Transport: &http.Transport{MaxIdleConnsPerHost: 50}}` yozdi. DefaultTransport bilan solishtirganda nima yo'qoladi?"
     options:
-      - "Hech narsa: yangi Transport DefaultTransport sozlamalarini meros qilib oladi"
-      - "Faqat HTTP/2 yo'qoladi"
-      - "Faqat idle ulanishlar vaqti cheksiz bo'ladi"
-      - "Proxy muhit o'zgaruvchilari (ProxyFromEnvironment), dial va TLS handshake timeout'lari, MaxIdleConns va IdleConnTimeout default'lari: nol qiymatlar cheklovsizlikni bildiradi"
+      - "Hech narsa: yangi `Transport` bo'sh maydonlar uchun `DefaultTransport` sozlamalarini oladi"
+      - "Faqat HTTP/2 qo'llab-quvvatlashi yo'qoladi, qolgan sozlamalar avvalgidek saqlanib qoladi"
+      - "Faqat ulanishlar pooli yo'qoladi: endi har bir so'rov uchun yangi ulanish ochiladi"
+      - "Proxy sozlamasi hamda dial, TLS va idle timeout'larning default qiymatlari yo'qoladi"
     answer: 3
     explain: "DefaultTransport o'z maydonlarini aniq o'rnatadi (30 s dial timeout, TLS handshake 10 s, IdleConnTimeout 90 s, MaxIdleConns 100, Proxy: ProxyFromEnvironment, ForceAttemptHTTP2). Bo'sh &http.Transport{} bularni meros qilmaydi. To'g'ri yo'l: DefaultTransport.(*http.Transport).Clone() qilib, kerakli maydonlarni o'zgartirish."
   - q: "Quyidagilardan qaysi birini ilova kodida avtomatik retry qilish eng xavfsiz?"
     options:
-      - "POST /payments, Idempotency-Key sarlavhasiz"
-      - "POST /orders, server har chaqiruvda yangi buyurtma yaratadi"
-      - "PUT /sensors/7 (to'liq holatni almashtiradi) yoki Idempotency-Key bilan yuborilgan POST"
-      - "PATCH /balance, {\"delta\": -100}"
+      - "`Idempotency-Key` sarlavhasiz yuborilgan `POST /payments` to'lov so'rovi"
+      - "Har chaqiruvda serverda yangi buyurtma yaratadigan `POST /orders` so'rovi"
+      - "`PUT /sensors/7` (holatni to'liq almashtirish) yoki `Idempotency-Key` li `POST`"
+      - "Balansni nisbiy o'zgartiradigan `PATCH /balance` so'rovi, `{\"delta\": -100}` tanasi bilan"
     answer: 2
     explain: "PUT semantikasi bo'yicha idempotent, kalitli POST ham takror qo'llanganda bir xil natija berishi kerak. Qolgan variantlarda takror yuborish ikki marta to'lov, ikki buyurtma yoki ikki marta ayirishga olib keladi. Transport o'zi ham faqat idempotent so'rovlarni (GET, HEAD, OPTIONS, TRACE yoki Idempotency-Key bilan) qayta yuboradi."
   - q: "Servis bitta ichki API serveriga bir vaqtda 50 ta so'rov yuboradi, Transport sozlamalari default. Burst'dan keyin yana burst keladi. Nima kuzatiladi?"
     options:
-      - "Har safar 50 ta ulanish qayta ishlatiladi, chunki MaxIdleConns 100"
-      - "Har burst'da yangi ulanishlar ochiladi: bitta host uchun idle ulanishlar default'da 2 ta bilan cheklangan (DefaultMaxIdleConnsPerHost), qolganlari yopiladi"
-      - "Transport avtomatik HTTP/2 ga o'tib, bitta ulanish ishlatadi, shuning uchun muammo yo'q"
-      - "50 ta so'rov ketma-ket bajariladi, chunki MaxConnsPerHost 1"
+      - "50 ta ulanishning hammasi qayta ishlatiladi, chunki `MaxIdleConns` default qiymati 100"
+      - "Har burst'da yangi ulanishlar ochiladi, chunki bitta host'ga idle ulanish default 2 ta"
+      - "Transport oddiy HTTP'da ham HTTP/2 ga o'tib, hammasini bitta ulanishda yuboradi"
+      - "So'rovlar ikkitadan navbat bilan ketadi, chunki `MaxConnsPerHost` default 2 ta"
     answer: 1
     explain: "MaxIdleConns umumiy chegara (100), MaxIdleConnsPerHost esa bitta host uchun (default 2). Bitta ichki servisga ko'p parallel so'rov yuboradigan klientda ikkinchisini oshirish kerak. MaxConnsPerHost default nol, ya'ni cheklanmagan. HTTP/2 faqat serverda va TLS (yoki aniq sozlangan h2c) bo'lsa ishlaydi."
   - q: "Retry funksiyasi `req.Body` bytes.Reader'dan yaratilgan so'rovni qayta yuboradi, lekin har urinishda bir xil `*http.Request` obyektini `client.Do` ga beradi. Muammo?"
     options:
-      - "Muammo yo'q: Do tanani har safar boshidan o'qiydi"
-      - "Faqat redirect bo'lsa muammo bo'ladi"
-      - "Tana birinchi urinishda iste'mol qilingan; keyingi urinishda bo'sh yuboriladi. Har urinish uchun so'rovni yangidan yarating yoki GetBody bilan tanani qayta oling"
-      - "Go so'rovni klonlaydi, shuning uchun hamma narsa to'g'ri ishlaydi"
+      - "Muammo yo'q: `Do` har chaqiruvda `bytes.Reader` ni o'zi boshiga qaytarib o'qiydi"
+      - "Muammo faqat server redirect qaytarganda bo'ladi, oddiy qayta urinishda tana to'liq"
+      - "Tana iste'mol qilingan: har urinishga so'rovni yangidan yarating yoki `GetBody` oling"
+      - "Muammo yo'q: `Do` har safar so'rovni tanasi bilan birga chuqur klonlab yuboradi"
     answer: 2
     explain: "Request.Body bir marta o'qiladigan oqim. Shuning uchun misolda build funksiyasi har urinishda so'rovni yangidan quradi (bytes.Reader bilan NewRequest GetBody'ni ham o'rnatadi). Yoki req.GetBody() dan yangi tana olinadi."
 task:

@@ -26,10 +26,10 @@
     {
       "q": "`int *make(void) { int a[3] = {1, 2, 3}; return a; }` funksiyasi qaytargan pointerdan `main` darhol `p[0]` ni o'qib 1 ni oldi. Qaysi xulosa to'g'ri?",
       "options": [
-        "Kod to'g'ri: massiv qiymatlari main'ga nusxalanadi",
-        "Kod to'g'ri, chunki o'qish darhol bo'ldi",
-        "Kompilyatsiya xatosi bo'lishi kerak edi",
-        "Bu dangling pointer: frame baytlari hali o'chmagani uchun tasodifan 1 chiqdi, keyingi chaqiruv ularni buzishi mumkin"
+        "Kod to'g'ri: return massivning barcha qiymatlarini main'ga nusxalaydi",
+        "Kod to'g'ri: o'qish darhol bo'lgani uchun frame hali yashab turadi",
+        "Kompilyator bunday kodni kompilyatsiya xatosi bilan to'xtatadi",
+        "Bu dangling pointer: 1 tasodifan chiqdi, frame umri esa tugagan"
       ],
       "answer": 3,
       "why": "return frame'ni o'chirmaydi, faqat stack ko'rsatkichini suradi. a ning umri tugagan, unga murojaat undefined behavior; clang -Wreturn-stack-address bilan ogohlantiradi."
@@ -37,21 +37,21 @@
     {
       "q": "Nega brauzer muhiti lokal massivga qaytarilgan pointer orqali o'qishni xato deb ushlamasligi mumkin?",
       "options": [
-        "Brauzer muhitida stack yo'q",
-        "Brauzer muhiti AddressSanitizer'ning stack-use-after-return tekshiruvini o'chirgan holda ishlaydi (-asan-use-after-return=never)",
-        "WebAssembly lokal massivlarni avtomatik heap'ga ko'chiradi",
-        "Bu xato C da ruxsat etilgan"
+        "Brauzer muhitida stack yo'q, lokal massivlar boshqa joyda turadi",
+        "Brauzer muhitida stack-use-after-return tekshiruvi o'chirib qo'yilgan",
+        "WebAssembly lokal massivlarni avtomatik ravishda heap'ga ko'chiradi",
+        "Bu C da ruxsat etilgan, chunki massiv qaytgach ham yashaydi"
       ],
       "answer": 1,
-      "why": "Qaytgan frame'ni taqiqlangan holda ushlab turadigan rejim o'chirilgan, shuning uchun yagona signal - kompilyator ogohlantirishi."
+      "why": "Brauzer muhiti AddressSanitizer'ning stack-use-after-return tekshiruvini o'chirgan holda ishlaydi (-asan-use-after-return=never). Qaytgan frame'ni taqiqlangan holda ushlab turadigan rejim yo'q, shuning uchun yagona signal - kompilyator ogohlantirishi."
     },
     {
       "q": "Qaysi xotira qiymat berilmasa ham 0 bilan boshlanishi kafolatlangan?",
       "options": [
-        "Funksiya ichidagi `int a[10];`",
-        "`malloc(10 * sizeof(int))` bloki",
-        "Funksiya ichidagi `static int a[10];` va `calloc(10, sizeof(int))` bloki",
-        "Hech biri: C da hech qanday xotira nolga tenglanmaydi"
+        "Funksiya ichida e'lon qilingan `int a[10];` massivi",
+        "`malloc(10 * sizeof(int))` qaytargan yangi heap bloki",
+        "`static int a[10];` va `calloc(10, sizeof(int))` bloki",
+        "Hech biri: C da xotira o'zi nolga tenglanmaydi"
       ],
       "answer": 2,
       "why": "static va global obyektlar 0 bilan boshlanadi, calloc baytlarni nolga tenglaydi. Lokal va malloc xotirasi noaniq."
@@ -70,10 +70,10 @@
     {
       "q": "`char buf[10]; int n = snprintf(buf, sizeof(buf), \"ID-%d\", 12345678);` dan keyin n va buf nimaga teng?",
       "options": [
-        "n = 9, buf = \"ID-123456\"",
-        "n = 11, buf = \"ID-123456\" (9 belgi va NUL), natija qisqartirilgan",
-        "n = 10, buf = \"ID-1234567\"",
-        "Undefined behavior: bufer to'lib ketadi"
+        "n = 9, buf = \"ID-123456\", chunki n yozilgan belgilar soni",
+        "n = 11, buf = \"ID-123456\", chunki n to'liq natija uzunligi",
+        "n = 10, buf = \"ID-1234567\", chunki 10 bayt to'liq ishlatiladi",
+        "Undefined behavior, chunki 11 belgi 10 baytli buferga sig'maydi"
       ],
       "answer": 1,
       "why": "To'liq natija \"ID-12345678\" 11 belgi; snprintf shu uzunlikni qaytaradi, lekin ko'pi bilan 10 - 1 = 9 belgi va NUL yozadi. 11 >= 10, demak qisqartirilgan."
@@ -81,21 +81,21 @@
     {
       "q": "Morris qurti (1988) fingerd orqali qanday tarqalgan?",
       "options": [
-        "fingerd paroli taxmin qilingan",
-        "fingerd heap'dagi blokni ikki marta free qilgan",
-        "fingerd ga ulkan fayl yuborilib, disk to'ldirilgan",
-        "fingerd so'rovni gets bilan stack buferiga o'qigan; 536 baytlik satr buferni to'ldirib, qaytish manzilini buferdagi kodga yo'naltirgan"
+        "Qurt fingerd xizmati ishlatadigan parolni lug'at bo'yicha taxmin qilgan",
+        "Qurt fingerd ni heap'dagi bitta blokni ikki marta free qilishga majburlagan",
+        "Qurt fingerd ga ulkan so'rovlar yuborib, serverning diskini to'ldirgan",
+        "fingerd gets bilan o'qigan, juda uzun satr qaytish manzilini o'zgartirgan"
       ],
       "answer": 3,
-      "why": "Spafford tahliliga ko'ra, gets chegarani tekshirmagan va VAX dagi 4 BSD da main ning qaytish manzili stack'dagi buferga yo'naltirilgan."
+      "why": "Spafford tahliliga ko'ra, fingerd so'rovni gets bilan stack buferiga o'qigan. gets chegarani tekshirmagan: 536 baytlik satr buferni to'ldirib, VAX dagi 4 BSD da main ning qaytish manzilini stack'dagi buferga yo'naltirgan."
     },
     {
       "q": "Lokal `char user[8]` dan keyin turgan `int is_admin` ni overflow buzdi, lekin qaytish manziligacha yetmadi. Stack canary nima qiladi?",
       "options": [
-        "Hech narsa: canary faqat return paytida qaytish manzili oldidagi qiymatni tekshiradi, is_admin buzilishi sezilmaydi",
-        "Dasturni darhol, strcpy paytida to'xtatadi",
-        "is_admin ni avtomatik tiklaydi",
-        "Kompilyatsiya xatosi beradi"
+        "Hech narsa: u faqat return paytida o'z qiymatini tekshiradi",
+        "Dasturni darhol, strcpy buferdan chiqqan paytda to'xtatadi",
+        "is_admin ni funksiya qaytishida eski qiymatiga tiklaydi",
+        "Kompilyatsiya paytida overflow xatosini ko'rsatadi"
       ],
       "answer": 0,
       "why": "Canary qaytish manzilini himoya qiladi va faqat funksiya qaytayotganda tekshiriladi. Qo'shni lokal o'zgaruvchi buzilishini faqat to'g'ri kod yoki sanitizer ushlaydi."
@@ -103,10 +103,10 @@
     {
       "q": "randomize_va_space = 2 bo'lgan Linux'da bir dastur ikki marta ishga tushirildi. Qaysi kuzatuv kutiladi?",
       "options": [
-        "Barcha manzillar ikki safar ham bir xil",
-        "Faqat heap manzili o'zgaradi",
-        "Stack, heap va (PIE dasturda) kod manzillari har safar boshqacha, lekin qismlar orasidagi tartib saqlanadi",
-        "Stack heap'dan pastga ko'chadi"
+        "Barcha manzillar ikki ishga tushirishda ham aynan bir xil qoladi",
+        "Faqat heap manzili o'zgaradi, stack va kod joyida qoladi",
+        "Stack, heap va PIE kod manzillari har safar boshqacha bo'ladi",
+        "Har safar stack heap'dan pastdagi manzillarga ko'chib o'tadi"
       ],
       "answer": 2,
       "why": "Kernel hujjatiga ko'ra 2 qiymati stack, mmap, VDSO, PIE kod va heap'ni tasodifiy joylashtiradi. Bu hujumchi oldindan manzilni bilishini qiyinlashtiradi."

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "s = \"agbcba\" uchun eng uzun palindromik qism satr (substring) va eng uzun palindromik qism ketma-ketlik (subsequence) uzunliklari qanday?"
     options:
-      - "Ikkalasi ham 5"
-      - "Substring 3 (\"bcb\"), subsequence 5 (\"abcba\")"
-      - "Substring 5, subsequence 3"
-      - "Ikkalasi ham 3"
+      - "Ikkalasi ham 5: substring va subsequence uchun \"abcba\" mos keladi"
+      - "Substring 3 (\"bcb\"), subsequence esa 5 (\"abcba\"), g tashlanadi"
+      - "Substring 5 (\"abcba\"), subsequence 3 (\"bcb\"): g ikkinchisini uzadi"
+      - "Ikkalasi ham 3: eng uzun palindrom ikkala holatda \"bcb\" bo'ladi"
     answer: 1
     explain: "Qism satr ketma-ket belgilar bo'lishi shart: \"bcb\" eng uzuni (uzunligi 3). Qism ketma-ketlikda belgilar tashlab ketilishi mumkin: g ni tashlasak \"abcba\" hosil bo'ladi (indekslar 0, 2, 3, 4, 5). Shuning uchun ikki masalaning DP holati ham boshqacha: substring uchun isPal[i][j] mantiqiy, subsequence uchun dp[i][j] uzunlik."
   - q: "isPal[i][j] = (s[i] === s[j]) && (j - i < 2 || isPal[i+1][j-1]) jadvalini i ni 0 dan n - 1 gacha o'stirib, har i uchun j ni i dan n - 1 gacha to'ldirsak nima bo'ladi?"
     options:
-      - "Hammasi to'g'ri ishlaydi"
-      - "O(n^3) ga o'tadi"
-      - "Faqat toq uzunlikdagi palindromlar topiladi"
-      - "isPal[i+1][j-1] hali hisoblanmagan (false) bo'ladi va uzun palindromlar topilmaydi: i ni n - 1 dan 0 gacha kamaytirish yoki uzunlik bo'yicha yurish kerak"
+      - "Hammasi to'g'ri ishlaydi, chunki (i+1, j-1) oldinroq hisoblangan bo'ladi"
+      - "Natija to'g'ri, lekin qayta hisoblash sababli vaqt O(n^3) ga o'tadi"
+      - "Faqat toq uzunlikdagi palindromlar topiladi, juftlari yo'qoladi"
+      - "isPal[i+1][j-1] hali hisoblanmaydi va uzun palindromlar yo'qoladi"
     answer: 3
     explain: "(i, j) ning kirishi (i+1, j-1): qatori i dan keyingi. i o'sib borsa, i+1 qatori hali bo'sh (false). Natijada uzunligi 3 va undan katta palindromlar topilmaydi. To'g'ri tartib: i kamayish, j o'sish, yoki oraliq uzunligi o'sish tartibida."
   - q: "Eng uzun palindromik subsequence rekurrensiyasida s[i] !== s[j] bo'lsa dp[i][j] = max(dp[i+1][j], dp[i][j-1]). Nega?"
     options:
-      - "Ikki chetdan kamida bittasi palindromga kirmaydi: s[i] ni yoki s[j] ni tashlab, qolgan oraliqning eng yaxshisini olamiz"
-      - "Chunki ikkalasini ham tashlaymiz"
-      - "Chunki palindrom uzunligi har doim kamayadi"
-      - "Chunki s[i] va s[j] har doim qo'shnilar"
+      - "Chetlardan kamida bittasi kirmaydi: birini tashlab, eng yaxshisini olamiz"
+      - "Ikkala chet ham palindromga kirmaydi: ichki oraliqning o'zi javob uchun yetarli"
+      - "Oraliq qisqargan sari palindrom uzunligi kamayadi, max shu kamayishni qoplaydi"
+      - "s[i] !== s[j] faqat qo'shni belgilarda uchraydi, shuning uchun bittadan qisqartiramiz"
     answer: 0
     explain: "Chetki belgilar teng bo'lmasa, ular bitta palindromning ikki uchida turolmaydi. Demak optimal palindromda s[i] yoki s[j] ishtirok etmaydi: javob [i+1, j] yoki [i, j-1] dagi eng yaxshisi. Ikkalasini birdan tashlash (dp[i+1][j-1]) yaxshi variantni yo'qotishi mumkin va u doim max'dan kichik yoki teng."
   - q: "Markazdan kengayish (expand around center) usuli n uzunlikdagi satrda eng uzun palindromik qism satrni qancha vaqt va xotirada topadi?"
     options:
-      - "O(n) vaqt, O(1) xotira"
-      - "O(n^2) vaqt, O(n^2) xotira"
-      - "O(n^2) vaqt, O(1) xotira: 2n - 1 ta markaz, har biri eng ko'pi bilan n/2 marta kengayadi"
-      - "O(n log n) vaqt"
+      - "O(n) vaqt, O(1) xotira: har bir markaz o'rtacha bir necha qadamda tugaydi"
+      - "O(n^2) vaqt, O(n^2) xotira: har bir markaz natijasi jadvalda saqlanadi"
+      - "O(n^2) vaqt, O(1) xotira: 2n - 1 ta markazdan kengayamiz"
+      - "O(n log n) vaqt, O(1) xotira: har bir markazda binary search qilinadi"
     answer: 2
     explain: "Markazlar 2n - 1 ta (n ta belgi va n - 1 ta belgilar orasi). Har biri chegaraga yetguncha yoki mos kelmaguncha kengayadi: eng yomon holat O(n). Jami O(n^2), jadval kerak emas. O(n) vaqt Manacher algoritmi bilan (90-dars). DP jadvali O(n^2) xotira oladi."
   - q: "s = \"abcdba\" va t = teskari(s) = \"abdcba\". Eng uzun palindromik subsequence uzunligi bilan LCS(s, t) (72-dars) qanday bog'liq?"
     options:
-      - "LCS(s, t) har doim LPS dan katta"
+      - "LCS(s, t) doim LPS dan katta bo'ladi"
       - "Ular teng: LPS(s) = LCS(s, teskari s)"
-      - "Faqat toq uzunlikda teng"
-      - "Ular bog'liq emas"
+      - "Ular faqat toq javoblarda teng"
+      - "Ular bog'liq emas: ikki alohida masala"
     answer: 1
     explain: "Palindromik subsequence teskari yozilganda o'zgarmaydi, demak u s ning ham, teskari s ning ham subsequence'i: LPS <= LCS. Tenglik ham o'rinli klassik natija: LPS(s) = LCS(s, teskari s). Shuning uchun LPS'ni LCS bilan ham hisoblash mumkin, ikkalasi ham O(n^2). 'Har doim katta' va 'faqat toq uzunlikda teng' noto'g'ri, bog'liq emas degani ham noto'g'ri."
   - q: "Palindromlarga bo'lishning minimal kesishlarini cuts[j] = min over i (cuts[i-1] + 1) (isPal[i][j] bo'lsa) formulasi bilan hisoblayapmiz. Nega isPal jadvalini oldindan hisoblash muhim?"
     options:
-      - "Chunki cuts massivi isPal bilan to'ldiriladi"
-      - "Chunki isPal xotirani kamaytiradi"
-      - "Chunki jadvalsiz har (i, j) ni tekshirish O(n) bo'ladi va jami O(n^3); jadval bilan har bir tekshiruv O(1) va jami O(n^2)"
-      - "Chunki cuts faqat palindromik prefikslarda aniqlangan"
+      - "Chunki cuts massivi isPal jadvalining oxirgi qatoridan nusxa olib to'ldiriladi"
+      - "Chunki isPal jadvali cuts massivi egallaydigan xotirani sezilarli kamaytiradi"
+      - "Chunki jadvalsiz har tekshiruv O(n), jami O(n^3); jadval bilan esa jami O(n^2)"
+      - "Chunki cuts faqat palindromik prefikslarda aniqlanadi, isPal ularni belgilaydi"
     answer: 2
     explain: "cuts hisobida O(n^2) ta (i, j) juftlik uchun 'bu qism palindromma' savol beriladi. Har birini s ning o'zida tekshirsak O(n) vaqt ketadi: O(n^3). isPal jadvali bir marta O(n^2) da quriladi va keyin tekshiruv O(1). Bu 'qayta hisoblash o'rniga eslab qolish' DP g'oyasining o'zi."
 task:

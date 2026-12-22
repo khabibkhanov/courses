@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "dp[i][j] = cost[i][j] + min(dp[i-1][j], dp[i][j-1]) formulasi bilan jadvalni qatorma-qator, chapdan o'ngga to'ldiramiz. Nega tartib to'g'ri?"
     options:
-      - "Chunki min har doim kichik indeksli katakni tanlaydi"
-      - "Chunki formula faqat yuqoridagi va chapdagi kataklarga tayanadi, ular (i, j) dan oldin hisoblangan bo'ladi"
-      - "Chunki jadval kvadrat bo'lishi shart"
-      - "Chunki qatorma-qator o'tish har doim ustunma-ustun o'tishdan tez"
+      - "min har doim indeksi kichikroq katakni tanlab oladi"
+      - "Yuqori va chap kataklar (i, j) dan oldin hisoblangan"
+      - "Jadval kvadrat bo'lgani uchun har qanday tartib mos"
+      - "Qatorma-qator o'tish ustunma-ustundan tezroq ishlaydi"
     answer: 1
     explain: "Tartib bog'liqlikdan kelib chiqadi: dp[i][j] hisoblanayotganda uning kirishlari (yuqori va chap katak) tayyor bo'lishi kerak. Qatorma-qator va chapdan o'ngga yurishda bu shart bajariladi. Ustunma-ustun yurish ham to'g'ri bo'lardi, tezlik farqi esa faqat xotira joylashuvidan (cache) keladi, to'g'rilikdan emas."
   - q: "To'siqli gridda yo'llar sonini sanayapmiz. Boshlang'ich katak (0, 0) to'siq bo'lsa, javob nima va nega?"
     options:
-      - "1, chunki robot allaqachon shu yerda turibdi"
-      - "Dastur xato beradi, chunki jadval bo'sh"
-      - "Hamma kataklar 1 bo'ladi"
-      - "0: dp[0][0] to'siq bo'lgani uchun 0 bo'ladi va undan boshqa hech narsa yig'ilmaydi"
+      - "1: robot allaqachon shu katakda, yo'l bitta hisoblanadi"
+      - "Dastur xato beradi: asos katak bo'lmasa jadval bo'sh qoladi"
+      - "Javob o'zgarmaydi: to'siq tekshiruvi (0, 0) ga tegishli emas"
+      - "0: dp[0][0] = 0 bo'ladi va undan hech narsa yig'ilmaydi"
     answer: 3
     explain: "To'siqli katak uchun dp qiymati 0 (u orqali birorta yo'l o'tmaydi). Asos holat (dp[0][0] = 1) faqat katak bo'sh bo'lganda qo'yiladi. Agar to'siq tekshiruvidan oldin 1 yozib qo'ysak, to'siqning ustidan o'tadigan yo'llar sanalib ketadi: javob noto'g'ri chiqadi."
   - q: "Minimal boshlang'ich salomatlik masalasida (har katak salomatlikni o'zgartiradi, hech qachon 1 dan pastga tushmaslik kerak) nega jadvalni oxirgi katakdan boshlab to'ldiramiz?"
     options:
-      - "Chunki teskari yo'nalish har doim tezroq"
-      - "Chunki massiv indekslari oxiridan boshlanadi"
-      - "Chunki oldinga yo'nalishda 'hozirgi salomatlik' va 'yo'ldagi eng past nuqta' ikki mezonni birga kuzatish kerak, teskarida esa bitta son (kerakli minimum) yetadi"
-      - "Chunki oldinga DP manfiy sonlar bilan ishlamaydi"
+      - "Teskari yo'nalishda cache yaxshiroq ishlab, hisob tezlashadi"
+      - "Massiv indekslari oxiridan boshlansa chegara tekshiruvi kerakmas"
+      - "Teskarida bitta son yetadi, oldinga esa ikki mezon kerak"
+      - "Oldinga yuradigan DP manfiy katak qiymatlari bilan ishlay olmaydi"
     answer: 2
     explain: "Oldinga holatda dp[i][j] 'eng ko'p qolgan salomatlik' deb olinsa ham, 'eng kam kerakli boshlang'ich' deb olinsa ham, ikkinchi mezon yo'qoladi va ikki yo'ldan qaysi biri yaxshiligi aniq bo'lmaydi. need[i][j] 'shu katakka kirishdan oldin kamida qancha kerak' degan bitta son bo'lib, oxirgi katakdan boshlab to'g'ri tenglama beradi. Holatni to'g'ri tanlash tartibni ham belgilaydi."
   - q: "Eng katta kvadrat masalasida (faqat '1' lardan iborat) dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]) formulasidagi min nimani kafolatlaydi?"
     options:
-      - "Uchta qo'shni kvadrat ham kamida dp[i][j] - 1 tomonli bo'lishini: faqat eng kichigi cheklovchi"
-      - "Kvadrat har doim yuqoriga qarab o'sishini"
-      - "Faqat diagonal katak hisobga olinishini"
-      - "Natija maksimal bo'lishini, chunki min 0 bilan almashtiriladi"
+      - "Uchala qo'shni kvadrat tomoni kamida dp[i][j] - 1 bo'lishini"
+      - "Kvadrat har doim yuqoriga va chapga bittadan kengayib borishini"
+      - "Diagonal katakning o'zi javobni belgilab, qolgani tekshirilmasligini"
+      - "Uchta qo'shnidan eng katta kvadratni davom ettirib yuborishni"
     answer: 0
     explain: "(i, j) da tomoni k bo'lgan kvadrat tugashi uchun yuqoridagi, chapdagi va diagonaldagi kataklarda tomoni kamida k - 1 bo'lgan kvadratlar tugashi kerak. Bu uchtaning eng kichigi ruxsat etilgan eng katta k - 1 ni beradi, shuning uchun min olinadi va 1 qo'shiladi. max olsak, bo'sh katakli kvadratni ham sanab yuborardik."
   - q: "Robot o'ngga, pastga va yuqoriga yura oladi (yuqoriga ham). dp[i][j] = cost + min(chap, yuqori, pastki) bilan qatorma-qator to'ldirsak nima bo'ladi?"
     options:
-      - "Hammasi to'g'ri ishlaydi, faqat jadval kattaroq bo'ladi"
-      - "Pastki katak hali hisoblanmagan, chunki holatlar o'zaro bog'liq (sikl) bo'lib qoladi va tartib topilmaydi: bunda graf algoritmi (Dijkstra) kerak"
-      - "Javob doim 0 chiqadi"
-      - "Faqat to'siqlar bor gridda xato beradi"
+      - "Hammasi to'g'ri ishlaydi, faqat har bir katak ikki marta hisoblanadi"
+      - "Bog'liqlik sikl hosil qiladi, to'g'ri tartib yo'q: Dijkstra kerak"
+      - "Javob doim 0 chiqadi, chunki pastki katak bo'sh turgan bo'ladi"
+      - "Xato faqat to'siqli gridda chiqadi, ochiq gridda javob to'g'ri"
     answer: 1
     explain: "DP tartibi uchun holatlar orasidagi bog'liqlik graf sikl bo'lmagan (DAG) bo'lishi kerak. Yuqoriga yurish mumkin bo'lsa, (i, j) va (i-1, j) bir-biriga bog'liq bo'lib qoladi: qaysi birini avval hisoblash noma'lum. Bunday masala eng qisqa yo'l sifatida hal qilinadi (58-dars, grid ustida 55-dars)."
   - q: "n x n gridda min yo'l narxini hisoblashda faqat oxirgi qatorni saqlasak, vaqt va qo'shimcha xotira qanday bo'ladi?"

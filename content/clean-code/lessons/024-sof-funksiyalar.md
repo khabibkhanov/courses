@@ -16,48 +16,48 @@ quiz:
     options:
       - "`function applyDiscount(order) { order.total *= 0.9; return order; }`"
       - "`function isOverdue(rental) { return rental.dueAt < new Date(); }`"
-      - "`function fuelCost(liters: number, pricePerLiter: number) { return liters * pricePerLiter; }`"
-      - "`function nextId() { return ++counter; }`"
+      - "`function fuelCost(liters, price) { return liters * price; }`"
+      - "`function nextId(prefix: string) { return prefix + ++counter; }`"
     answer: 2
     explain: "fuelCost natijasi faqat argumentlarga bog'liq va hech narsani o'zgartirmaydi. applyDiscount argumentni o'zgartiradi, isOverdue yashirin kirish sifatida joriy vaqtni o'qiydi, nextId tashqi holatni o'zgartiradi."
   - q: "TypeScript'da `function sum(xs: readonly number[])` imzosi chaqiruvchiga nimani kafolatlaydi?"
     options:
-      - "Massiv runtime'da muzlatiladi (Object.freeze)"
-      - "Funksiya massivni push, sort, splice kabi mutatsiya qiluvchi metodlar bilan o'zgartirmaydi, chunki ular tipda mavjud emas"
-      - "Massiv elementlari ham chuqur immutable bo'ladi"
-      - "Massivni boshqa joyda ham hech kim o'zgartira olmaydi"
+      - "Massiv runtime'da `Object.freeze` bilan muzlatilib, har qanday o'zgartirishga urinish xato beradi"
+      - "`push`, `sort`, `splice` tipda yo'qligi uchun funksiya massivni ular orqali o'zgartirmaydi"
+      - "Massivning o'zi ham, ichidagi obyektlarning barcha maydonlari ham chuqur immutable bo'ladi"
+      - "Funksiya ishlayotgan paytda massivni boshqa havola orqali ham hech kim o'zgartira olmaydi"
     answer: 1
     explain: "readonly faqat kompilyatsiya vaqtidagi va sayoz (shallow) cheklov: funksiya ichida mutatsiya metodlari tipda yo'q. U runtime'da hech narsa qilmaydi, elementlar ichini himoya qilmaydi va boshqa havolalar orqali o'zgarishni to'xtatmaydi."
   - q: "Bernhardt'ning \"functional core, imperative shell\" yondashuvida core va shell qanday farqlanadi?"
     options:
-      - "Core'da ko'p qaror va tarmoqlanish bor, lekin dependency yo'q; shell'da dependency ko'p, qarorlar esa kam"
-      - "Core frontend, shell backend"
-      - "Core faqat klasslardan, shell faqat funksiyalardan iborat"
-      - "Core'da barcha I/O, shell'da barcha biznes mantiq"
+      - "Core'da qarorlar va tarmoqlanish ko'p, dependency yo'q; shell'da dependency ko'p, qaror esa kam"
+      - "Core'ga frontend kodi, shell'ga esa backend va ma'lumotlar bazasi kodi kiradi"
+      - "Core faqat klass va interfeyslardan, shell esa faqat oddiy funksiyalardan tuziladi"
+      - "Core'da barcha I/O va dependency, shell'da esa butun biznes mantiq va qarorlar turadi"
     answer: 0
     explain: "Bernhardt mantiqni (ko'p yo'llar, dependency'siz) sof core'ga, I/O va koordinatsiyani (kam yo'llar, ko'p dependency) yupqa shell'ga joylashtiradi. Shunda core unit testlar bilan, shell esa kam sonli integratsion testlar bilan tekshiriladi."
   - q: "`const sorted = vehicles.sort(byMileage)` qatoridagi yashirin xavf nima?"
     options:
-      - "sort faqat raqamlarni saralaydi"
-      - "sort yangi massiv qaytaradi, shuning uchun xotira ikki barobar ko'p ketadi"
-      - "sort async ishlaydi"
-      - "sort massivni joyida o'zgartiradi, demak `vehicles`ni ishlatadigan boshqa kod (masalan, React state) ham o'zgaradi"
+      - "`sort` comparator'siz bo'lsagina ishlaydi, aks holda elementlarni satr deb solishtirib, tartibni buzadi"
+      - "`sort` har safar yangi massiv qaytaradi, shuning uchun katta ro'yxatlarda xotira sarfi har chaqiruvda ikki barobar bo'ladi"
+      - "`sort` asinxron ishlaydi, shuning uchun keyingi qatorda `sorted` hali saralanmagan bo'lishi mumkin"
+      - "`sort` massivni joyida o'zgartiradi: `vehicles` ni ishlatadigan boshqa kod ham, masalan React state, ta'sirlanadi"
     answer: 3
     explain: "Array.prototype.sort in-place ishlaydi va o'sha massivni qaytaradi. Yangi nomli o'zgaruvchi yangi massiv degan illuziya beradi. `toSorted` yoki `[...vehicles].sort(...)` xavfsiz."
   - q: "Funksiya ichida lokal massiv yaratib, uni `push` bilan to'ldirib qaytarish funksiyaning sofligini buzadimi?"
     options:
-      - "Ha, har qanday mutatsiya soflikni buzadi"
-      - "Faqat massiv 1000 elementdan katta bo'lsa"
-      - "Yo'q, chunki o'zgarish tashqaridan kuzatilmaydi: lokal holat funksiyadan tashqarida hech kimga ko'rinmaydi"
-      - "Ha, chunki push O(1) emas"
+      - "Ha: `push` mutatsiya bo'lgani uchun funksiya ichidagi har qanday o'zgartirish soflikni buzadi"
+      - "Massiv kichik bo'lsa buzmaydi, katta bo'lsa esa xotira ajratish side effect'ga aylanadi"
+      - "Yo'q: funksiya ichidagi lokal o'zgarish tashqaridan hech kimga ko'rinmaydi va kuzatilmaydi"
+      - "Ha: `const` massivga `push` qilish havolani o'zgartiradi va buni chaqiruvchi sezishi mumkin"
     answer: 2
     explain: "Soflik tashqi kuzatuvchi nuqtai nazaridan o'lchanadi. Funksiya ichida yaratilgan va faqat qaytarilgan obyektni to'ldirish hech kimning ma'lumotini o'zgartirmaydi. Ko'pincha bu reduce bilan yozilgan variantdan o'qilishi osonroq."
   - q: "Sof funksiyani qaysi holatda majburlash eng kam foyda beradi?"
     options:
-      - "Narx hisoblash qoidalari"
-      - "Kichik, lokal skriptdagi ketma-ket I/O operatsiyalari, ularda tarmoqlanuvchi mantiq deyarli yo'q"
-      - "Telemetriya ma'lumotlaridan hodisalarni aniqlash"
-      - "React'da derived state hisoblash"
+      - "Ko'p shartli narx hisoblash qoidalarida, chunki ular tez-tez o'zgarib turadi"
+      - "Tarmoqlanuvchi mantiqi deyarli yo'q, ketma-ket I/O'dan iborat kichik lokal skriptda"
+      - "Telemetriya ma'lumotlaridan yoqilg'i to'kilishi kabi hodisalarni aniqlashda"
+      - "React komponentida mavjud state'dan derived state qiymatlarini hisoblashda"
     answer: 1
     explain: "Agar kodning deyarli hammasi I/O bo'lsa va qarorlar kam bo'lsa, core'ga ajratadigan narsa qolmaydi va qatlamlar faqat sakrash qo'shadi. Qolgan uchtasi tipik core mantiq: ko'p qaror, aniq kirish va chiqish."
 task:

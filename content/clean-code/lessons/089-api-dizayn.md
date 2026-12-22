@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "RFC 9457'ga ko'ra problem details obyektidagi qaysi a'zo klientlar uchun muammo turining asosiy identifikatori?"
     options:
-      - "`title`"
-      - "`detail`"
-      - "`type` - muammo turini aniqlaydigan URI reference"
-      - "`instance`"
+      - "`title`: muammoning qisqa nomi, klient shu matnni solishtiradi"
+      - "`detail`: aynan shu holatning izohi, klient undan turini oladi"
+      - "`type`: muammo turini aniqlaydigan URI reference"
+      - "`instance`: muammoning aynan shu holatini aniqlaydigan URI"
     answer: 2
     explain: "`type` asosiy identifikator va berilmasa default'i `about:blank`. `title` turning qisqa tavsifi, `detail` aynan shu holat uchun izoh, `instance` esa shu holatning o'zini aniqlaydi."
   - q: "Mobil ilova xato turini aniqlash uchun `detail` matnini regex bilan tekshiradi: `/yetarli emas/`. Nega bu noto'g'ri?"
     options:
-      - "RFC 9457'ga ko'ra `detail` inson uchun, aynan shu holatga oid izoh va klientlar uni parse qilmasligi kerak; dasturiy qaror `type` va extension a'zolariga asoslanadi"
-      - "Regex sekin ishlaydi"
-      - "`detail` majburiy a'zo emas, lekin parse qilish mumkin"
-      - "Matn har doim ingliz tilida bo'ladi"
+      - "`detail` inson uchun izoh; dasturiy qaror `type` va extension'larga asoslanadi"
+      - "Regex har bir javobda ishlab, mobil qurilmada sezilarli sekinlik keltirib chiqaradi"
+      - "`detail` majburiy a'zo, shuning uchun uni parse qilsa bo'ladi, faqat regex'siz"
+      - "`detail` matni spec bo'yicha har doim inglizcha bo'lishi kerak, regex esa o'zbekcha"
     answer: 0
     explain: "Spec'ga ko'ra `detail` muammoni tuzatishga yordam berishi kerak va iste'molchilar undan ma'lumot ajratib olmasligi kerak. Kerakli ma'lumot (masalan, `balance`) alohida extension a'zo sifatida beriladi."
   - q: "NestJS'da `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })` o'rnatilgan. Klient `CreateOrderDto`da yo'q bo'lgan `discountPercent: 90` maydonini yubordi. Nima bo'ladi?"
     options:
-      - "Maydon jimgina olib tashlanadi va so'rov bajariladi"
-      - "Maydon entity'ga yoziladi"
-      - "Hech narsa, chunki TypeScript tipi buni oldini oladi"
-      - "So'rov validatsiya xatosi bilan rad etiladi, chunki whitelist'da yo'q xususiyatlar taqiqlangan"
+      - "`discountPercent` olib tashlanib, so'rov bajariladi"
+      - "`discountPercent` entity'ga yozilib, chegirma qo'llanadi"
+      - "TypeScript tipi ortiqcha maydonni runtime'da to'sib qoladi"
+      - "So'rov validatsiya xatosi bilan rad etiladi"
     answer: 3
     explain: "`whitelist` dekoratorsiz xususiyatlarni olib tashlaydi, `forbidNonWhitelisted` esa olib tashlash o'rniga so'rovni rad etadi. TypeScript tiplari runtime'da mavjud emas va hech narsani tekshirmaydi."
   - q: "Controller Prisma `User` entity'sini to'g'ridan-to'g'ri qaytaradi. Keyinchalik jadvalga `passwordHash` va `internalRiskScore` ustunlari qo'shildi. Asosiy muammo nima?"
     options:
-      - "Javob hajmi kattalashadi"
-      - "Ichki ma'lumot modeli API shartnomasiga aylangan: yangi ustunlar avtomatik ravishda tashqariga oqib chiqadi va bazani o'zgartirish API'ni buzadi"
-      - "JSON serializatsiya sekinlashadi"
-      - "Hech qanday muammo yo'q"
+      - "Javob hajmi ortiqcha ustunlar hisobiga kattalashib, trafik sezilarli oshadi"
+      - "Ichki model API shartnomasiga aylangan: yangi ustunlar tashqariga oqib chiqadi"
+      - "Har bir so'rovda `Date` va `Decimal` maydonlari JSON serializatsiyani sekinlatadi"
+      - "Muammo yo'q: Prisma maxfiy nomli ustunlarni javobdan avtomatik olib tashlaydi"
     answer: 1
     explain: "Response DTO ichki model va tashqi shartnoma orasidagi chegara. Usiz har bir migratsiya API o'zgarishi, va maxfiy maydonlar ko'rinmas tarzda oshkor bo'ladi."
   - q: "API'da bir vaqtda `/getVehicles`, `/vehicle/create`, `/vehicles/:id/remove` va javoblarda `vehicle_id`, `vehicleId`, `carId` ishlatiladi. Qaysi tamoyil eng ko'p buzilgan?"
     options:
-      - "Idempotentlik"
-      - "Xavfsizlik"
-      - "Izchillik: bitta tushuncha uchun bitta nom va bitta naqsh (resurs nomi ko'plikda, amal HTTP metodida, maydon nomlari bir xil uslubda)"
-      - "Performance"
+      - "Idempotentlik: bir xil so'rov takrorlansa, natija har safar boshqacha bo'ladi"
+      - "Xavfsizlik: endpoint nomlari va `id`lar ichki tuzilmani tashqariga ochib qo'yadi"
+      - "Izchillik: bitta tushunchaga bitta nom va bitta naqsh tamoyiliga amal qilinmagan"
+      - "Performance: har xil nomlar tufayli javoblarni HTTP cache'lab bo'lmay qoladi"
     answer: 2
     explain: "Bu 12-darsdagi 'bir tushuncha - bir so'z' qoidasining API darajasidagi ko'rinishi. Klient har bir endpoint'ni alohida o'rganishga majbur bo'ladi."
   - q: "500 xato javobida `detail` maydoniga `err.stack` va SQL so'rovi qo'yilgan. RFC 9457'ning xavfsizlik bo'limiga ko'ra bu qanday baholanadi?"
     options:
-      - "Yaxshi, debugging osonlashadi"
-      - "Faqat production'da muammo"
-      - "Normal, agar HTTPS ishlatilsa"
-      - "Xavfli: spec stack dump kabi implementatsiya ichki tafsilotlarini oshkor qilmaslikni va problem'ga qo'shiladigan ma'lumotni sinchiklab tekshirishni talab qiladi; tafsilot logga, klientga esa `instance` yoki request id"
+      - "Yaxshi: `detail` muammoni tushuntirishi kerak, stack esa debugging'ni osonlashtiradi"
+      - "Faqat production'dagi ommaviy API'da muammo, ichki klientlar uchun spec ruxsat beradi"
+      - "Normal holat, agar API HTTPS orqali ishlasa va javobni uchinchi tomon o'qiy olmasa"
+      - "Xavfli: spec stack dump kabi ichki tafsilotlarni javobda oshkor qilmaslikni talab qiladi"
     answer: 3
     explain: "Ichki tafsilotlar hujumchiga tizim haqida ma'lumot beradi. To'g'ri yo'l: klientga umumiy xabar va so'rov identifikatori, to'liq tafsilot esa server logida (88-dars)."
 task:

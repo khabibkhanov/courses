@@ -4,10 +4,10 @@
     {
       "q": "`loans(reader_id, book_id, taken_on, book_title, returned_on)`, kaliti `(reader_id, book_id, taken_on)`. Qaysi normal forma buzilgan?",
       "options": [
-        "1NF: book_title atomar emas",
-        "3NF: returned_on taken_on ga bog'liq",
+        "1NF: book_title atomar emas, chunki u bir necha so'zdan iborat",
+        "3NF: returned_on kalit bo'lmagan taken_on ustuniga bog'liq bo'lib qolgan",
         "2NF: book_title kalitning faqat bir qismi (book_id) ga bog'liq",
-        "Hech biri: jadvalda primary key bor"
+        "Hech biri: composite primary key bor jadval normal formada"
       ],
       "answer": 2,
       "why": "2NF talabi: kalit bo'lmagan ustun butun kalitga bog'liq bo'lsin. Kitob nomini bilish uchun book_id yetarli, shuning uchun u books jadvaliga ko'chiriladi."
@@ -15,10 +15,10 @@
     {
       "q": "`books(id, title, author_id, author_city)` jadvalida muallif ko'chganda uning 3 ta kitobidan faqat bittasining `author_city` si yangilandi. Bu qaysi muammo va uni qanday tuzatish kerak?",
       "options": [
-        "Insert anomaliyasi, author_city ga UNIQUE qo'yish kerak",
-        "3NF buzilishidan kelib chiqqan update anomaliyasi, author_city ni authors jadvaliga ko'chirish kerak",
-        "1NF buzilishi, author_city ni ikki ustunga bo'lish kerak",
-        "Foreign key o'chiqligi, PRAGMA foreign_keys = ON kifoya"
+        "Insert anomaliyasi; author_city ustuniga UNIQUE cheklovi qo'yish kerak",
+        "3NF buzilishi (update anomaliyasi); author_city ni authors ga ko'chirish kerak",
+        "1NF buzilishi; author_city ni har kitob uchun ikki ustunga bo'lish kerak",
+        "Foreign key o'chiqligi; PRAGMA foreign_keys = ON ni yoqishning o'zi kifoya"
       ],
       "answer": 1,
       "why": "author_city id ga emas, author_id ga bog'liq (tranzitiv bog'liqlik). U bir necha qatorda takrorlangani uchun qisman yangilanish qarama-qarshi ma'lumot qoldirdi."
@@ -26,21 +26,21 @@
     {
       "q": "Kitoblar sahifasi har ochilganda `COUNT(*)` bilan olishlar sonini hisoblaydi va o'lchovlar bu so'rov tor joy ekanini ko'rsatdi. `books.loan_count` ustunini qo'shishning asosiy narxi nima?",
       "options": [
-        "Har olish va o'chirishda loan_count ni ham yangilash kerak, aks holda u loans dagi haqiqiy son bilan mos kelmay qoladi",
-        "SQLite bitta jadvalda 5 tadan ortiq ustunga ruxsat bermaydi",
-        "JOIN'lar endi ishlamaydi",
-        "Hech qanday narx yo'q, denormalizatsiya doim foydali"
+        "Har olish va o'chirishda loan_count ni ham yangilab turish",
+        "SQLite'da bitta jadvalga 5 tadan ortiq ustun qo'shib bo'lmasligi",
+        "loan_count qo'shilgach, books bilan loans o'rtasidagi JOIN ishlamasligi",
+        "Narx yo'q: o'qishni tezlatgan denormalizatsiya yozishga tegmaydi"
       ],
       "answer": 0,
-      "why": "Denormalizatsiya o'qishni tezlashtiradi, lekin bir fakt ikki joyda saqlanadi. Izchillikni ilova yoki trigger ta'minlashi kerak."
+      "why": "Denormalizatsiya o'qishni tezlashtiradi, lekin bir fakt ikki joyda saqlanadi. loan_count loans dagi haqiqiy songa mos qolishi uchun izchillikni ilova yoki trigger ta'minlashi kerak."
     },
     {
       "q": "7 qatorli namunada `taken_on -> reader_id` bajarilmoqda (bir sanada faqat bitta kitobxon olgan). Bundan nima kelib chiqadi?",
       "options": [
         "taken_on determinant, shuning uchun reader_id ni boshqa jadvalga ko'chirish kerak",
-        "Bu FD albatta biznes qoida, chunki ma'lumotda qarama-qarshi misol yo'q",
-        "Ma'lumot FD ni faqat rad eta oladi: bu tasodif bo'lishi mumkin, FD ni biznes qoida belgilaydi",
-        "taken_on ni primary key qilish kerak"
+        "Bu FD aniq biznes qoida, chunki namunada unga qarshi misol topilmadi",
+        "Bu tasodif bo'lishi mumkin: FD ni ma'lumot emas, biznes qoida belgilaydi",
+        "taken_on bu jadvalda takrorlanmas ekan, uni primary key qilib belgilash kerak"
       ],
       "answer": 2,
       "why": "Namunada qarama-qarshi misol yo'qligi FD ning har doim bajarilishini isbotlamaydi. Ikki kitobxon bir kunda kitob olishi mumkin, shuning uchun bu bog'liqlik biznes qoida emas."
@@ -59,10 +59,10 @@
     {
       "q": "`study(student, course, teacher)` jadvalida `teacher -> course` va `(student, course) -> teacher` bajariladi, kalitlar `(student, course)` va `(student, teacher)`. Jadval haqida qaysi gap to'g'ri?",
       "options": [
-        "1NF emas, chunki teacher takrorlanadi",
-        "3NF, lekin BCNF emas: teacher determinant, lekin kalit emas",
-        "BCNF, chunki barcha ustunlar kalitga kiradi",
-        "2NF emas, chunki kalit composite"
+        "1NF emas, chunki teacher qiymati bir necha qatorda takrorlanadi",
+        "3NF, lekin BCNF emas: teacher determinant, ammo kalit emas",
+        "BCNF, chunki uchala ustun ham biror kalit tarkibiga kiradi",
+        "2NF emas, chunki ikkala kalit ham composite bo'lib qolgan"
       ],
       "answer": 1,
       "why": "Barcha ustunlar kalitga kiradi, shuning uchun 3NF. BCNF har determinant kalit bo'lishini talab qiladi, teacher esa kalit emas. Ajratishdan keyin (student, course) -> teacher ni jadval cheklovi tekshira olmay qoladi."
@@ -70,10 +70,10 @@
     {
       "q": "`loans_flat` ni 3NF jadvallarga ko'chirgandan keyin ma'lumot yo'qolmaganini eng ishonchli qanday tekshirish mumkin?",
       "options": [
-        "Yangi jadvallardagi qatorlar sonini yig'ib, asl jadvaldagi bilan solishtirish",
-        "PRAGMA foreign_keys = ON qilish",
-        "Asl jadvalni o'chirib, so'rovlar ishlashiga qarash",
-        "JOIN bilan qayta yig'ilgan natijani asl jadval bilan EXCEPT yordamida ikki yo'nalishda solishtirish"
+        "Yangi jadvallardagi qatorlar sonini qo'shib, asl jadval soni bilan solishtirish",
+        "PRAGMA foreign_keys = ON qilib, hech bir bog'lanish xatosi yo'qligini ko'rish",
+        "Asl jadvalni o'chirib, ilovadagi so'rovlar xatosiz ishlashini kuzatib ko'rish",
+        "JOIN bilan qayta yig'ib, asl jadval bilan ikki tomonlama EXCEPT qilish"
       ],
       "answer": 3,
       "why": "Qatorlar sonining tengligi ikki xatoning bir-birini bekor qilishini ushlamaydi. Ikki yo'nalishli EXCEPT to'plamlar tengligini tekshiradi: ikkalasi ham 0 qaytarsa, ajratish ma'lumotni yo'qotmagan."
@@ -103,10 +103,10 @@
     {
       "q": "Kitobxonning telefonlari bitta katakda `'90-111, 93-555'` ko'rinishida saqlangan. `WHERE phones LIKE '%93-555%'` nega ishonchsiz va qanday tuzatiladi?",
       "options": [
-        "LIKE faqat raqamlarda ishlamaydi, telefonni INTEGER qilish kerak",
-        "Bu 3NF buzilishi: telefon boshqa ustunga bog'liq",
-        "Faqat LIKE o'rniga GLOB yozish kifoya",
-        "Bu 1NF buzilishi: '93-5551' ham mos keladi. Har telefon alohida qatorda, UNIQUE bilan, alohida jadvalga ko'chiriladi"
+        "LIKE raqamli matnda ishlamaydi; telefon ustunini INTEGER qilish kerak",
+        "3NF buzilishi: telefon kalit bo'lmagan ustunga bog'liq; uni ajratish kerak",
+        "Sabab LIKE ning registrga befarqligi; uning o'rniga GLOB yozish kifoya",
+        "1NF buzilishi: har telefonni alohida jadval qatoriga ko'chirish"
       ],
       "answer": 3,
       "why": "Katakdagi ro'yxat atomar emas (1NF buzilishi). Qidiruv qism satrga tayanadi va '93-5551' ni ham topadi. Alohida jadvalda `=` aniq qidiradi va UNIQUE takrorni to'xtatadi."

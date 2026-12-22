@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Testda `PaymentGateway` o'rniga `charge()` chaqirilganda har doim `{ status: 'approved' }` qaytaradigan obyekt ishlatildi va test faqat buyurtma holatini tekshiradi. Meszaros bo'yicha bu nima?"
     options:
-      - "Mock"
-      - "Stub: tayyor javob qaytaradi, tekshiruv esa SUT holati orqali"
-      - "Fake"
-      - "Dummy"
+      - "Mock: chaqiruv kutishlari oldindan qo'yilib, tekshiriladi"
+      - "Stub: tayyor javob beradi, tekshiruv SUT holati orqali"
+      - "Fake: to'lov mantiqi ishlaydigan soddalashtirilgan gateway"
+      - "Dummy: parametrni to'ldirish uchun uzatiladi, chaqirilmaydi"
     answer: 1
     explain: "Stub test davomida chaqiruvlarga oldindan tayyorlangan javob beradi. Mock'dan farqi: unga qanday chaqirilishi kerakligi haqida kutish (expectation) qo'yilmagan va test state verification ishlatadi."
   - q: "`InMemoryVehicleRepository` - Map ustida ishlaydigan, `save`, `findById`, `findByPlate` metodlari real ishlaydigan klass. Bu qaysi tur?"
     options:
-      - "Spy"
-      - "Stub"
-      - "Fake: ishlaydigan, lekin production uchun yaramaydigan qisqartirilgan implementatsiya"
-      - "Mock"
+      - "Spy: chaqiruvlar va argumentlarni keyin tekshirish uchun yozib boradigan obyekt"
+      - "Stub: saqlangan narsadan qat'i nazar oldindan tayyorlangan javoblarni qaytaradigan obyekt"
+      - "Fake: ishlaydigan, lekin production uchun yaramaydigan sodda implementatsiya"
+      - "Mock: kutilgan chaqiruvlar oldindan dasturlanib, ularga mosligi tekshiriladigan obyekt"
     answer: 2
     explain: "Fake haqiqiy xatti-harakatga ega: saqlangan narsani qaytaradi, qidiradi. U faqat soddalashtirilgan (xotirada, tranzaksiyasiz). Fowler in-memory ma'lumotlar bazasini fake'ning klassik misoli sifatida keltiradi."
   - q: "Fowler bo'yicha mockist testlarning asosiy xavfi qaysi?"
     options:
-      - "Ular SUT hamkorlarini qanday chaqirishiga bog'lanadi, shuning uchun xatti-harakat saqlangan refaktoring ham testlarni yiqitishi mumkin"
-      - "Ular juda sekin"
-      - "Ular faqat Java'da ishlaydi"
-      - "Ular xatoni joyini aniq ko'rsatmaydi"
+      - "Ular chaqiruvlarga bog'lanib, refaktoringda yiqilishi mumkin"
+      - "Ular har bir hamkorni yaratgani uchun sinov to'plamini juda sekinlashtiradi"
+      - "Ular statik tiplarsiz tillarda ishlamaydi, chunki mock shartnomani bilmaydi"
+      - "Ular xato joyini aniq ko'rsatmaydi: bitta xato ko'p testni birdaniga yiqitadi"
     answer: 0
     explain: "Behavior verification implementatsiyani tekshiradi: qaysi metod, qaysi argument bilan, necha marta. Ichki tuzilma o'zgarsa, natija bir xil bo'lsa ham test yiqiladi. Xato joyini aniq ko'rsatish esa aksincha, mockist testlarning afzalligi."
   - q: "Fowler o'zini qaysi maktabga mansub deb biladi?"
     options:
-      - "Mockist, chunki u izolyatsiyani qadrlaydi"
-      - "Hech qaysi, u TDD'ga qarshi"
-      - "Ikkalasiga ham teng"
-      - "Classicist, lekin mockist TDD'ni jiddiy sinab ko'rmaganini va yaxshi dasturchilar uni afzal ko'rishini tan oladi"
+      - "Mockist: izolyatsiya har bir klassni alohida sinashga imkon beradi"
+      - "Hech qaysi: u TDD'ni ishlatmaydi va bu bahsdan chetda turadi"
+      - "Ikkalasiga teng: uslubni har testda erkin tanlashni to'g'ri biladi"
+      - "Classicist, lekin mockist uslubni jiddiy sinab ko'rmaganini ham ochiq tan oladi"
     answer: 3
     explain: "Fowler o'zini classicist deb ataydi va testlarni implementatsiyaga bog'lashdan xavotirda. Lekin u halol: mockist yondashuvni jiddiy sinamaganini va uni tanlaydigan malakali dasturchilar borligini aytadi."
   - q: "Test `expect(repo.findById).toHaveBeenCalledWith('v-1')` va `expect(repo.save).toHaveBeenCalledTimes(1)` bilan tugaydi, lekin servis qaytargan natija tekshirilmaydi. Bu qaysi muammo?"
     options:
-      - "Mystery Guest"
-      - "Overspecified Software: test qanday ishlashni tekshiradi, nima natija berishini emas"
-      - "Slow Test"
-      - "Bu to'g'ri, chunki natijani tekshirish shart emas"
+      - "Mystery Guest: `'v-1'` identifikatorli mashina qayerda yaratilgani testdan ko'rinmaydi"
+      - "Overspecified Software: test natijani emas, qanday ishlashni tekshiradi"
+      - "Slow Test: repository chaqiruvlarini sanash test ishlash vaqtini sezilarli oshirib yuboradi"
+      - "Muammo yo'q: to'g'ri chaqiruvlar tasdiqlangan bo'lsa, natija ham albatta to'g'ri bo'ladi"
     answer: 1
     explain: "Meszaros Fragile Test sabablaridan biri sifatida Overspecified Software'ni ko'rsatadi: test implementatsiyaning keraksiz detallarini qotiradi. Servis keshni qo'shsa yoki findById o'rniga findByIds ishlatsa, natija to'g'ri bo'lsa ham test yiqiladi."
   - q: "Qaysi holatda behavior verification (mock bilan chaqiruvni tekshirish) haqiqatan o'rinli?"
     options:
-      - "Har doim, chunki u testni izolyatsiya qiladi"
-      - "Repository'dan o'qishni tekshirishda"
-      - "Natija faqat tashqi tizimga chiqadigan side effect bo'lganda, masalan SMS yuborish yoki to'lov provayderiga so'rov, va uni holat orqali kuzatib bo'lmasa"
-      - "Hech qachon"
+      - "Izolyatsiya kerak bo'lgan har bir hamkor uchun, chunki holat tekshiruvi izolyatsiyani buzadi"
+      - "Repository'dan o'qishda, chunki so'rov metodi chaqirilgani natija to'g'riligini kafolatlaydi"
+      - "Natija holat orqali ko'rinmaydigan tashqi side effect bo'lganda, masalan SMS"
+      - "Hech qachon: har qanday xatti-harakatni SUT qaytargan qiymat orqali tekshirish mumkin"
     answer: 2
     explain: "Meszaros ham avval state verification'ni, u yetarli bo'lmaganda behavior verification'ni tavsiya qiladi. Tashqi tizimga chiqadigan buyruq (command) - kuzatiladigan natijaning o'zi. O'qish (query) chaqiruvlarini esa tekshirish odatda ortiqcha."
 task:

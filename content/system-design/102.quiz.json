@@ -27,10 +27,10 @@
     {
       "q": "Paketdagi 25 yozuvdan 2 tasining GPS vaqti 1970 yil (fix yo'q). To'g'ri harakat?",
       "options": [
-        "Butun paketni rad etish (ACK 0)",
-        "23 deb ACK qilish",
-        "Yaroqsiz yozuvlarni invalid topic ga yozib, 25 deb ACK qilish",
-        "Ulanishni uzish"
+        "Butun paketni rad etib, qurilmaga ACK 0 qaytarish",
+        "Yaroqli 23 tasini saqlab, 23 deb ACK qilish",
+        "Yaroqsizlarini invalid topic ga yozib, 25 deb ACK",
+        "Ulanishni uzib, qurilma qayta yuborishini kutish"
       ],
       "answer": 2,
       "why": "Rad etilsa qurilma bir xil yozuvlarni abadiy qayta yuboradi (poison message); ularni alohida saqlab, butun paketni qabul qilish kerak."
@@ -38,10 +38,10 @@
     {
       "q": "Kafka sekinlashdi va gateway ACK larni kechiktirmoqda. Qurilmalardagi ma'lumotga nima bo'ladi?",
       "options": [
-        "Yo'qoladi",
-        "Qurilma buferida qoladi; qurilma tabiiy backpressure buferi bo'lib xizmat qiladi",
-        "Gateway xotirasida cheksiz to'planadi",
-        "Avtomatik UDP ga o'tadi"
+        "Yo'qoladi: qurilma yuborgan zahoti yozuvni o'chiradi, ACK kutilmaydi",
+        "Qurilma buferida qoladi va u tabiiy backpressure buferi bo'lib xizmat qiladi",
+        "Hammasi gateway xotirasida cheksiz to'planadi, qurilma yuborishda davom etadi",
+        "Qurilma avtomatik UDP ga o'tib, ACK siz yuborishni davom ettiradi"
       ],
       "answer": 1,
       "why": "ACK olinmaguncha qurilma yozuvlarni o'chirmaydi va yangisini yubormaydi."
@@ -49,10 +49,10 @@
     {
       "q": "Black box dan 2 soatlik eski nuqtalar keldi. Xaritadagi oxirgi holat qanday yangilanishi kerak?",
       "options": [
-        "Har kelgan nuqta bilan almashtirish",
-        "Faqat kelgan nuqtaning GPS vaqti saqlangandan katta bo'lsa almashtirish",
-        "Server vaqti bo'yicha almashtirish",
-        "Black box nuqtalarini umuman e'tiborsiz qoldirish"
+        "Har kelgan nuqta bilan almashtirish: oxirgi paket eng ishonchli holat",
+        "Faqat nuqtaning GPS vaqti saqlanganidan yangiroq bo'lsa almashtirish",
+        "Server qabul vaqti bo'yicha almashtirish: GPS vaqti tartibga yaramaydi",
+        "Black box nuqtalarini tashlab yuborish: eski ma'lumot tarixga ham kerakmas"
       ],
       "answer": 1,
       "why": "Aks holda mashina xaritada o'tmishdagi joylashuvga sakraydi; shartli LWW event time bo'yicha."
@@ -60,10 +60,10 @@
     {
       "q": "Writer bazaga batch yozdi, lekin Kafka offset ni commit qilishdan oldin o'ldi. Qayta ishga tushganda dublikatlarni nima hal qiladi?",
       "options": [
-        "Kafka exactly-once avtomatik",
-        "(device_id, gps_time) bo'yicha UNIQUE indeks va ON CONFLICT DO NOTHING",
-        "Redis",
-        "Hech narsa, dublikatlar zararsiz"
+        "Kafka consumer sukutda exactly-once, qayta o'qilgan batch bazaga yozilmaydi",
+        "(device_id, gps_time) UNIQUE indeks va `ON CONFLICT DO NOTHING` bilan yozish",
+        "Redis dagi offset bazaga yozish bilan bitta atomik tranzaksiyada commit bo'ladi",
+        "Hech narsa kerak emas: takroriy GPS nuqtalar hisobotlarga ta'sir qilmaydi"
       ],
       "answer": 1,
       "why": "At-least-once qayta ishlash tabiiy kalit bo'yicha idempotent yozish bilan xavfsiz bo'ladi."
@@ -71,10 +71,10 @@
     {
       "q": "Qurilma aloqasiz yurganda geofence dan chiqdi; hodisa 2 soatdan keyin black box bilan aniqlandi. To'g'ri xatti-harakat?",
       "options": [
-        "Dispetcherga darhol jonli push yuborish",
-        "Hodisani event time bilan qayd etish, lekin kechikkan deb belgilab, jonli push yubormaslik",
-        "Hodisani tashlab yuborish",
-        "Qurilmani bloklash"
+        "Dispetcherga \"mashina hozir zonadan chiqdi\" degan jonli push yuborish",
+        "Event time bilan qayd etib, kechikkan deb belgilash, push yubormaslik",
+        "Hodisani tashlab yuborish: 2 soatlik ma'lumot hisobotga ham kerak emas",
+        "Hodisani aniqlangan vaqt bilan yozib, hozir yuz bergandek ko'rsatish"
       ],
       "answer": 1,
       "why": "Hodisa hisobot uchun kerak, lekin 'hozir chiqdi' deb push chalg'itadi; event_time va detected_at farqi bo'yicha qaror."
@@ -82,10 +82,10 @@
     {
       "q": "Bitta tenant 500 mashina uchun 1 oylik yoqilg'i hisobotini so'radi. Boshqa tenantlarga ta'sir qilmaslik uchun eng to'g'ri yondashuv?",
       "options": [
-        "Xom nuqtalardan sinxron hisoblash",
-        "Asinxron hisobot, soatlik/kunlik agregatlardan, alohida resurs (replica yoki analitik baza) va tenant bo'yicha adolatli navbat",
-        "Hisobotlarni taqiqlash",
-        "Primary bazada yuqori prioritet bilan"
+        "Xom GPS nuqtalardan so'rov ichida sinxron hisoblab, natijani darhol qaytarish",
+        "Agregatlardan asinxron hisoblash, alohida resurs va adolatli navbat bilan",
+        "Katta tenantlarga oylik hisobotni taqiqlab, kunlik bilan cheklash",
+        "Primary bazada yuqori prioritet bilan ishga tushirib, so'rovni tezroq tugatish"
       ],
       "answer": 1,
       "why": "Agregatlar 150 million xom nuqta o'rniga ~360 000 qator; izolyatsiya va adolatli navbat shovqinli qo'shnini bartaraf etadi."
@@ -93,10 +93,10 @@
     {
       "q": "10x (1 million qurilma) da birinchi bo'lib qaysi komponent chegaraga yaqinlashadi va Kafka markazdaligi buni qanday osonlashtiradi?",
       "options": [
-        "Redis; uni o'chirish kerak",
-        "Tarixiy baza yozishi va analitika; ClickHouse ni yangi consumer group sifatida mavjud tizimga tegmasdan qo'shish mumkin",
-        "IMEI keshi; uni bazaga ko'chirish kerak",
-        "Notification servis; SMS ni o'chirish kerak"
+        "Redis: oxirgi holat xotiraga sig'maydi; Kafka borligi uchun uni olib tashlasa bo'ladi",
+        "Tarixiy baza; ClickHouse ni yangi consumer group qilib qo'shish mumkin",
+        "IMEI keshi: u million qurilmani ko'tarmaydi; Kafka bazaning o'rnini to'liq bosadi",
+        "Notification servisi: Kafka SMS provayder limitini o'zi avtomatik oshirib beradi"
       ],
       "answer": 1,
       "why": "Yangi saqlash qo'shish = yangi consumer group; ingest va boshqa iste'molchilar o'zgarmaydi."

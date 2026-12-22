@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "var c any = int32(7); var d any = int64(7). c == d natijasi nima?"
     options:
-      - "true, chunki ikkalasi 7"
+      - "true, chunki ikkalasining ham dinamik qiymati 7"
       - "false, chunki dinamik tiplar farq qiladi"
-      - "Panic: tiplar mos emas"
-      - "Kompilyatsiya xatosi"
+      - "Panic: turli tiplar taqqoslanmaydi"
+      - "Kompilyatsiya xatosi: tiplar mos emas"
     answer: 1
     explain: "Spetsifikatsiya: ikki interface qiymati teng bo'lishi uchun dinamik tiplar bir xil va qiymatlar teng bo'lishi kerak (yoki ikkalasi nil). Tiplar farq qilgani uchun natija false; panic faqat tiplar bir xil va taqqoslanmaydigan bo'lganda chiqadi."
   - q: "type Reading struct{ Level float64 }; r := Reading{10}; var b any = r; r.Level = 99. b.(Reading).Level nechaga teng?"
@@ -38,18 +38,18 @@ quiz:
     explain: "Panic dinamik tiplar bir xil va taqqoslanmaydigan (slice, map, func yoki ular bor struct) bo'lganda chiqadi. Tiplar farq qilsa (1 va \"1\", int32 va int64), taqqoslash false bilan tugaydi; nil va slice ham false."
   - q: "Quyidagilardan qaysi biri Go tilining kafolati (spetsifikatsiya), qaysi biri esa gc toolchain'ning implementatsiyasi?"
     options:
-      - "Kafolat: any amd64 da 16 bayt"
-      - "Kafolat: interface qiymati har doim ikki mashina so'zi"
-      - "Kafolat: dinamik tip va qiymat bir xil bo'lsa interface'lar teng; ikki so'zli tuzilma esa gc implementatsiyasi"
-      - "Kafolat: int ni any ga solish har doim heap allokatsiya qiladi"
+      - "Kafolat: any amd64 da 16 bayt, 386 da 8 bayt; gc faqat so'zlar tartibini tanlaydi"
+      - "Kafolat: interface doim ikki mashina so'zi; gc faqat ularning mazmunini tanlaydi"
+      - "Kafolat: bir xil tip va qiymatli interface'lar teng; ikki so'z esa gc ishi"
+      - "Kafolat: int ni any ga solish doim heap allokatsiya qiladi"
     answer: 2
     explain: "Spetsifikatsiya interface'ni dinamik tip va dinamik qiymat orqali tavsiflaydi va tenglik qoidasini beradi, lekin hajm yoki so'zlar sonini belgilamaydi. unsafe.Sizeof natijasi (16 va 386 da 8), allokatsiya qoidalari gc ning joriy xatti-harakati."
   - q: "testing.AllocsPerRun: any ga katta int (1_000_003) solish 1 allokatsiya, *Sensor solish 0 allokatsiya berdi. Eng to'g'ri izoh qaysi?"
     options:
-      - "Pointer'lar har doim stack'da turadi"
-      - "Pointer ma'lumot so'ziga to'g'ridan-to'g'ri yoziladi; int qiymati esa alohida joyga nusxalanib, interface unga ishora qiladi"
-      - "int GC uchun maxsus belgilanadi"
-      - "AllocsPerRun pointer allokatsiyalarini sanamaydi"
+      - "Pointer'lar har doim stack'da turadi, int esa any ga solinganda heap'ga ko'chiriladi"
+      - "Pointer so'zga bevosita yoziladi, int esa alohida joyga nusxalanadi"
+      - "int qiymati GC uchun maxsus belgilanadi va shu belgi alohida joyda saqlanadi"
+      - "AllocsPerRun pointer'li allokatsiyalarni umuman sanamaydi"
     answer: 1
     explain: "Tajribada ikkinchi so'z pointer qiymatining o'ziga teng chiqdi (pointer to'g'ridan-to'g'ri saqlanadi). Pointer bo'lmagan qiymat esa nusxalanib, interface shu nusxaga ishora qilishi kerak, bu esa allokatsiya. Kichik qiymatlar (biz o'lchagan 5) uchun gc maxsus optimizatsiya qiladi, bu implementatsiya tafsiloti."
   - q: "var v any = 7 bo'lsin. fmt.Println(v == 7, v == int64(7)) nima chiqaradi?"

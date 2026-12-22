@@ -4,10 +4,10 @@
     {
       "q": "Scheduler servisi nima uchun exactly-once bajarilishni o'zi kafolatlay olmaydi?",
       "options": [
-        "Worker ishni bajarib, natijani yozishdan oldin o'lishi mumkin, scheduler esa tugaganini bilmay qayta urinadi",
+        "Worker ishni bajarib, natijani yozishdan oldin o'lib qolishi mumkin",
         "PostgreSQL tranzaksiyalari bir nechta qatorni atomik yangilay olmaydi",
-        "Cron ifodalari soniya aniqligini qo'llab-quvvatlamaydi, shuning uchun takrorlanadi",
-        "Lease bir vaqtda faqat bitta worker'ga berilishi mumkin emas"
+        "Cron ifodalari soniya aniqligini qo'llamaydi, shuning uchun takrorlanadi",
+        "Lease'ni bir vaqtning o'zida faqat bitta worker'ga berib bo'lmaydi"
       ],
       "answer": 0,
       "why": "Partial failure: ish bajarilgan-bajarilmaganini scheduler bilmaydi, shuning uchun at-least-once beradi, effektiv bir marta esa idempotent handler orqali erishiladi."
@@ -15,10 +15,10 @@
     {
       "q": "Bir nechta poller bitta `fires` jadvalidan ish olmoqchi. Nega oddiy `FOR UPDATE` emas, `FOR UPDATE SKIP LOCKED` ishlatiladi?",
       "options": [
-        "SKIP LOCKED qulflangan qatorlarni bazadan o'chirib yuboradi",
+        "SKIP LOCKED qulflangan qatorlarni jadvaldan o'chirib, navbatni tozalab boradi",
         "SKIP LOCKED tranzaksiya izolyatsiyasini avtomatik Serializable'ga ko'taradi",
-        "Oddiy FOR UPDATE bitta qatorni bir vaqtda ikki pollerga beradi",
-        "Boshqa poller qulflagan qatorlar kutilmasdan o'tkazib yuboriladi, parallelizm saqlanadi"
+        "Oddiy `FOR UPDATE` bitta qatorni bir vaqtda ikkala poller'ga ham berib yuboradi",
+        "Qulflangan qatorlar kutilmay o'tkazib yuboriladi va parallelizm saqlanadi"
       ],
       "answer": 3,
       "why": "Oddiy FOR UPDATE ikkinchi pollerni birinchi tranzaksiya tugaguncha kutdiradi. SKIP LOCKED band qatorlarni o'tkazib, navbat-o'xshash jadvalda lock contention'dan qochadi."
@@ -26,10 +26,10 @@
     {
       "q": "Claim tranzaksiyasi ichida 5 daqiqalik hisobotni bajarish nima uchun yomon?",
       "options": [
-        "Hisobot natijasi saqlanmay qoladi, chunki tranzaksiya yopilmaydi",
-        "Qulflar, ulanish va vacuum uzoq band bo'ladi, claim esa qisqa bo'lishi kerak",
-        "SKIP LOCKED uzun tranzaksiyada umuman ishlamaydi",
-        "Lease avtomatik ikki baravar uzayib, ish takrorlanadi"
+        "Hisobot natijasi saqlanmay qoladi, chunki ochiq tranzaksiyada yozib bo'lmaydi",
+        "Qulflar, ulanish va vacuum uzoq vaqt band bo'ladi, claim esa qisqa bo'lishi kerak",
+        "`SKIP LOCKED` uzun tranzaksiyada ishlamay, boshqa poller'lar shu qatorni oladi",
+        "Lease avtomatik ravishda ikki baravar uzayib, ish takrorlanadi"
       ],
       "answer": 1,
       "why": "Claim faqat egasi va lease'ni yozadi va commit qiladi. Ish tranzaksiyadan tashqarida bajariladi, aks holda resurslar band qoladi."
@@ -37,10 +37,10 @@
     {
       "q": "Worker 1 uzun GC pauzaga tushdi, lease tugadi, ish Worker 2'ga berildi (fence 8). Worker 1 uyg'ondi va fence 7 bilan `done` yozmoqchi. Nima bo'ladi?",
       "options": [
-        "Yozuv qabul qilinadi, chunki u birinchi boshlagan",
-        "Ikkala yozuv ham qabul qilinib, oxirgisi qoladi",
-        "`WHERE fence = 7` 0 qatorni yangilaydi, eski worker rad etiladi",
-        "Baza deadlock xatosi beradi"
+        "Yozuv qabul qilinadi, chunki ishni u birinchi bo'lib boshlagan",
+        "Ikkala yozuv ham qabul qilinib, oxirgi yozilgani saqlanib qoladi",
+        "`WHERE fence = 7` sharti 0 qatorni yangilaydi va eski worker rad etiladi",
+        "Baza deadlock xatosini beradi va Worker 2 tranzaksiyasini bekor qiladi"
       ],
       "answer": 2,
       "why": "Fencing token eski egani bazaviy darajada to'xtatadi. Lekin Worker 1 tashqi ta'sirni allaqachon bajargan bo'lishi mumkin, shuning uchun handler idempotent bo'lishi kerak."
@@ -48,10 +48,10 @@
     {
       "q": "Quyidagilardan qaysi biri bir occurrence'ning ikki marta yaratilishidan bazaning o'zi bilan himoya qiladi?",
       "options": [
-        "Poll intervalini oshirish",
+        "Poller'larning so'rov oralig'ini (poll interval) ancha oshirish",
         "UNIQUE (schedule_id, scheduled_for) cheklovi",
-        "Worker sonini kamaytirish",
-        "Lease muddatini uzaytirish"
+        "Worker'lar sonini bittagacha kamaytirib qo'yish",
+        "Har bir claim uchun lease muddatini uzaytirish"
       ],
       "answer": 1,
       "why": "Ikki node bir vaqtda bir occurrence'ni yozmoqchi bo'lsa, biri unique violation oladi. Qolgan variantlar bu muammoga bevosita aloqador emas."
@@ -70,10 +70,10 @@
     {
       "q": "Kubernetes CronJob'da `startingDeadlineSeconds` o'rnatilmagan, controller uzoq o'chib qaytdi va 100 dan ko'p jadval o'tkazib yuborilgan. Nima bo'ladi?",
       "options": [
-        "Hammasi ketma-ket ishga tushadi va bazani to'ldirib yuboradi",
-        "CronJob avtomatik o'chiriladi va qayta yaratish kerak bo'ladi",
-        "Faqat eng so'nggi o'tkazib yuborilgan jadval uchun Job boshlanadi, ogohlantirish yoziladi",
-        "Hech qaysi Job boshlanmaydi, controller to'xtab turadi"
+        "Barcha o'tkazib yuborilgan Job'lar ketma-ket ishga tushib, klasterni to'ldiradi",
+        "CronJob avtomatik suspend bo'ladi va uni qo'lda qayta yoqish kerak bo'ladi",
+        "Faqat oxirgi o'tkazib yuborilgan vaqt uchun Job boshlanib, ogohlantiriladi",
+        "CronJob butunlay to'xtaydi: keyingi jadval vaqtlarida ham Job yaratilmaydi"
       ],
       "answer": 2,
       "why": "Hujjatga ko'ra TooManyMissedTimes ogohlantirishi yoziladi va eng so'nggi o'tkazib yuborilgan jadval uchun Job boshlanadi, avvalgilari hech qachon ishga tushmaydi."
@@ -81,10 +81,10 @@
     {
       "q": "Mijoz 'har kuni 02:30 mahalliy vaqt' jadvalini yaratdi. Eng to'g'ri saqlash va hisoblash usuli qaysi?",
       "options": [
-        "IANA nomi bilan zonani saqlab, har safar tzdata bilan hisoblab, scheduled_for ni UTC instant yozish",
-        "Doimiy UTC offset (masalan +05:00) qo'shib, jadvalni shu bo'yicha saqlash",
-        "Hamma jadvalni server zonasida yozib, foydalanuvchiga ko'rsatishda o'girish",
-        "Har yili yanvarda barcha jadvallarni qo'lda qayta hisoblab chiqish"
+        "IANA zona nomini saqlab, tzdata bilan hisoblab, `scheduled_for` ni UTC'da yozish",
+        "Doimiy UTC offset (masalan +05:00) saqlab, jadvalni shu bo'yicha hisoblash",
+        "Jadvallarni server zonasida saqlab, faqat ko'rsatishda mijoz zonasiga o'girish",
+        "Keyingi yil uchun UTC vaqtlarni oldindan bir marta hisoblab, saqlab qo'yish"
       ],
       "answer": 0,
       "why": "Offset DST va qoidalar o'zgarishini hisobga olmaydi. IANA nomi va kutubxona bahorda mavjud bo'lmagan va kuzda takrorlanuvchi vaqtni boshqarishga imkon beradi."
@@ -92,10 +92,10 @@
     {
       "q": "Scheduler ichida 'vaqti keldi' qarori uchun nega har node'ning o'z soati o'rniga bazaning `now()` ishlatiladi?",
       "options": [
-        "Bazaning soati har doim mutlaq to'g'ri va hech qachon siljimaydi",
-        "Node soatlari NTP bilan ham farq qiladi, hamma bitta soatga qarasa nomuvofiqlik kamayadi",
-        "Node'larda soat umuman yo'q, shuning uchun vaqtni baza beradi",
-        "Bu cron ifodasini tezroq hisoblashga imkon beradi"
+        "Bazaning soati mutlaq aniq: u atom soatiga ulangan va hech qachon siljimaydi",
+        "Node soatlari NTP bilan ham farq qiladi, bitta soatga tayanish nomuvofiqlikni kamaytiradi",
+        "Konteyner ichidagi node'larda soat yo'q, shuning uchun vaqtni baza berishi kerak",
+        "`now()` ishlatilsa lease xavfsizligi to'liq ta'minlanib, fencing keraksiz bo'ladi"
       ],
       "answer": 1,
       "why": "34-dars: soatlar siljiydi. Taqqoslashni bitta soatga bog'lash nomuvofiqlikni kamaytiradi, lease xavfsizligi esa baribir fencing token'ga tayanadi."
@@ -103,10 +103,10 @@
     {
       "q": "Nega scheduler uchun eng xavfli nosozlik ko'pincha 'xato' emas, 'jimlik' hisoblanadi va qanday nazorat qilinadi?",
       "options": [
-        "Xatolar loglanmaydi, shuning uchun log hajmini oshirish kerak",
-        "To'xtab qolgan scheduler xato bermaydi: scheduling lag, overdue soni va tashqi dead-man's switch kerak",
-        "Jimlik faqat DST o'tish paytida bo'ladi va shu kunlar kuzatiladi",
-        "Faqat DLQ hajmini kuzatish yetarli, chunki barcha nosozlik u yerga tushadi"
+        "Xatolar loglanmay qoladi; log darajasi va hajmini oshirib kuzatish kifoya",
+        "To'xtagan scheduler xato bermaydi; lag, overdue va dead-man's switch",
+        "Jimlik faqat DST o'tishida yuz beradi; shu ikki kunda qo'lda kuzatib turiladi",
+        "Ish jim yo'qoladi; DLQ hajmini kuzatish yetarli, hamma nosozlik o'sha yerga tushadi"
       ],
       "answer": 1,
       "why": "Ish umuman ishlamasa, xato metrikasi ham yo'q. Lag va overdue ichki signal beradi, tashqi heartbeat kutilgan signal kelmaganini ushlaydi."

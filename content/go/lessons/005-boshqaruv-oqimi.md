@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Go 1.24 toolchain, lekin go.mod'da `go 1.21` yozilgan. Kod: `for i := 0; i < 3; i++ { fs = append(fs, func() int { return i }) }`, keyin hamma fs[k]() chaqiriladi. Natija?"
     options:
-      - "0 1 2, chunki toolchain 1.24"
+      - "0 1 2, chunki semantikani toolchain versiyasi (1.24) belgilaydi"
       - "Kompilyatsiya xatosi: closure tsikl o'zgaruvchisini ushlay olmaydi"
-      - "Natija tasodifiy, chunki goroutine yo'q"
-      - "3 3 3, chunki per-iteration semantikasi go.mod'dagi language version 1.22 yoki undan yuqori bo'lgandagina yoqiladi"
+      - "Tasodifiy qiymatlar, chunki closure'lar i ni turli paytda o'qiydi"
+      - "3 3 3, chunki go.mod'dagi 1.21 per-iteration semantikasini yoqmaydi"
     answer: 3
     explain: "Per-iteration o'zgaruvchilar Go 1.22 da language version darajasida kiritilgan, shuning uchun modulning go qatori hal qiladi (2-dars). Sandbox'dagi Go 1.24.7 toolchain'i `go 1.21` yozilgan modulda shu mantiq bo'yicha umumiy o'zgaruvchini ko'rsatdi (misol: `fuel-3 fuel-3 fuel-3`)."
   - q: "arr := [3]int{1,2,3}. `for i, v := range arr { if i == 0 { arr[2] = 100 }; print(v) }` nimani chop etadi? Slice ([]int) bilan-chi?"
@@ -38,9 +38,9 @@ quiz:
     explain: "Spetsifikatsiya: break eng ichki for, switch yoki select ni tugatadi. Tsiklni to'xtatish uchun for'ga label qo'yib `break label` yoziladi."
   - q: "`var n int64 = 5; for i := range n { _ = i }` da i qanday tipda?"
     options:
-      - "int, chunki range integer uchun doim int beradi"
-      - "int64, chunki n integer tipida bo'lsa, iteratsiya qiymatlari shu tipda bo'ladi"
-      - "uint, chunki indeks manfiy bo'lmaydi"
+      - "int, chunki integer ustida range har doim default int tipini beradi"
+      - "int64, chunki iteratsiya qiymati n ning integer tipini oladi"
+      - "uint, chunki iteratsiya indekslari manfiy bo'la olmaydi"
       - "Kompilyatsiya xatosi: range faqat konstanta bilan ishlaydi"
     answer: 1
     explain: "Spetsifikatsiya: n integer tipida bo'lsa, iteratsiya qiymatlari ham shu tipda. Faqat untyped konstanta (range 3) uchun default type (int) ishlatiladi."

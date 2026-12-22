@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "`set -e` yoqilgan skriptda `f() { false; echo f-ichida; }` e'lon qilingan. `if f; then echo ha; fi` bajarilganda nima chop etiladi?"
     options:
-      - "Hech narsa: `false` skriptni to'xtatadi"
-      - "`f-ichida`, keyin `ha`: funksiya `if` sharti sifatida chaqirilgani uchun uning ichida errexit bostiriladi va `false` e'tiborsiz qoladi, funksiya holati esa oxirgi `echo` niki (0)"
-      - "Faqat `ha`"
-      - "Bash xato xabari beradi"
+      - "Hech narsa: funksiya ichidagi `false` errexit bo'yicha skriptni to'xtatadi"
+      - "`f-ichida`, keyin `ha`: `if` sharti sifatida chaqirilganda errexit ishlamaydi"
+      - "Faqat `ha`: `false` funksiyadan darhol chiqaradi, `if` esa uni muvaffaqiyat deb oladi"
+      - "`f-ichida`, lekin `ha` chiqmaydi: funksiya holati `false` dan qolgan 1 bo'ladi"
     answer: 1
     explain: "Bash qo'llanmasi: if sharti sifatida bajarilayotgan buyruq ichidagi hamma narsada -e e'tiborga olinmaydi. Real bash 5.2 da aynan `f-ichida` va `keyin` chop etildi, `f` ni `if`siz chaqirsangiz esa `false` skriptni to'xtatadi."
   - q: "`./deploy.sh` ni CI ishga tushirdi va `$?` 137 bo'ldi. Eng aniq xulosa?"
     options:
-      - "137 maxsus kod: disk to'lgan"
-      - "Skript sintaksis xatosi bilan tugadi"
-      - "Buyruq topilmadi"
-      - "137 = 128 + 9: jarayon odatda SIGKILL bilan o'ldirilgan (masalan OOM killer). Lekin dastur `exit 137` chaqirgan bo'lishi ham mumkin: ular `$?` da bir xil ko'rinadi, farqi faqat wait status'da"
+      - "137 - disk to'lganini bildiradigan maxsus kod: runner log yozolmay to'xtagan"
+      - "Skriptda sintaksis xatosi bor: bash uni 128 + 9-qator sifatida ko'rsatadi"
+      - "Skript ichidagi buyruq topilmadi: 127 ustiga CI yana 10 qo'shib beradi"
+      - "128 + 9: odatda SIGKILL (masalan OOM), lekin `exit 137` ham shunday"
     answer: 3
     explain: "Shell signal bilan o'lgan bolaning holatini 128 + signal raqami deb yozadi. Darsdagi birinchi laboratoriyada `exit(143)` va SIGTERM ikkalasi `$?` = 143 berdi, real `sh -c 'exit 143'` ham 143 chop etdi."
   - q: "`set -e` ostida `i=0; ((i++))` skriptni to'xtatdi. Nega?"
     options:
-      - "`((...))` buyrug'i ifoda qiymati 0 bo'lsa chiqish kodi 1 beradi, post-increment esa eski qiymatni (0) qaytaradi: errexit uni xato deb hisoblaydi. Yechim `i=$((i+1))` yoki `((++i))`"
-      - "`i` aniqlanmagan edi"
-      - "`++` operatori bash'da yo'q"
-      - "`((` faqat siklda ishlaydi"
+      - "`i++` eski 0 ni qaytaradi: `((...))` kodi 1 bo'ladi va errexit to'xtatadi"
+      - "`i=0` dan keyin `((...))` ichida `i` ko'rinmaydi: `set -e` uni aniqlanmagan deb to'xtaydi"
+      - "`((...))` ichida `++` qo'llanmaydi: bash uni sintaksis xatosi deb bilib, 1 qaytaradi"
+      - "`((...))` `for` sarlavhasidan tashqarida ishlamaydi va xato kod beradi"
     answer: 0
-    explain: "Arifmetik buyruq `(( ))` ifoda noldan farqli bo'lsa 0, nol bo'lsa 1 holat beradi. Real bash 5.2 da `set -e; i=0; ((i++)); echo keyin` `keyin` chop etmadi va kod 1 bilan to'xtadi."
+    explain: "Arifmetik buyruq `(( ))` ifoda noldan farqli bo'lsa 0, nol bo'lsa 1 holat beradi; `i++` esa eski qiymatni (0) qaytaradi. Real bash 5.2 da `set -e; i=0; ((i++)); echo keyin` `keyin` chop etmadi va kod 1 bilan to'xtadi. Yechim: `i=$((i+1))` yoki `((++i))`."
   - q: "`n=0; printf 'a\\nb\\n' | while read -r l; do n=$((n+1)); done; echo $n` nega `0` chop etadi?"
     options:
-      - "`read` hech narsa o'qimaydi"
-      - "`$((n+1))` bash'da ishlamaydi"
-      - "Quvurning har a'zosi alohida jarayon (subshell) da bajariladi: sikl o'z nusxasidagi `n` ni o'zgartiradi, ota shell'dagi `n` esa 0 qoladi. Yechim: `done < <(printf ...)` yoki fayldan yo'naltirish"
-      - "`while` quvurdan keyin ishlamaydi"
+      - "`read` quvurdan o'qiy olmaydi: stdin terminalga bog'liq, sikl bir marta ham ishlamaydi"
+      - "`$((n+1))` sikl ichida hisoblanmaydi: bash uni matn deb oladi va `n` 0 qoladi"
+      - "Sikl quvurning subshell'ida ishlaydi, ota shell'dagi `n` o'zgarmaydi"
+      - "`echo $n` siklni kutmasdan ishlaydi: quvur fonda qoladi va `n` hali 0 bo'ladi"
     answer: 2
     explain: "Quvurdagi har buyruq o'z jarayonida (10-dars: fork). Real natija: quvur bilan `quvur: 0`, `done < <(...)` bilan `redirect: 2`. Qiymatni ota shell'ga qaytarish kerak bo'lsa, siklni ota jarayonda bajaring."
   - q: "`yes | head -1` ni `set -o pipefail` bilan bajarsangiz `$?` nima bo'ladi va nega?"
     options:
-      - "0: oxirgi buyruq `head` muvaffaqiyatli"
-      - "1: `head` xato beradi"
-      - "Quvur osilib qoladi"
-      - "141: `head` bitta qatordan keyin chiqadi, `yes` yopilgan quvurga yozib SIGPIPE (13) oladi, 128 + 13 = 141. pipefail eng o'ngdagi noldan farqli holatni qaytaradi"
+      - "0: pipeline holati oxirgi buyruqniki, `head` esa muvaffaqiyatli tugagan"
+      - "1: `head` kirishni oxirigacha o'qimagani uchun xato qaytaradi, pipefail uni oladi"
+      - "Qaytmaydi: `yes` cheksiz yozadi, pipefail esa uning tugashini kutib osilib qoladi"
+      - "141: `yes` yopilgan quvurga yozganda SIGPIPE (13) oladi, pipefail esa shu kodni qaytaradi"
     answer: 3
     explain: "Real bash: pipefailsiz `PIPESTATUS` = `141 0`, `$?` = 0; `pipefail` bilan `$?` = 141. Shu sababli `set -o pipefail` ostida `| head`, `| grep -q` kabi erta chiqadigan o'quvchilar yolg'on xato beradi."
   - q: "`trap 'echo tozalash' EXIT; set -e; false; echo hech` skripti nima chop etadi va qanday kod bilan tugaydi?"
     options:
-      - "`tozalash`, kod 1: `false` skriptni to'xtatadi, EXIT trap esa har qanday chiqishda ishlaydi"
-      - "`hech`, kod 0"
-      - "Hech narsa, kod 1: trap faqat `exit` buyrug'ida ishlaydi"
-      - "`tozalash` va `hech`, kod 0"
+      - "`tozalash`, kod 1: errexit to'xtatadi, EXIT trap baribir ishlaydi"
+      - "`hech`, kod 0: trap o'rnatilgani uchun errexit `false` ni o'tkazib yuboradi"
+      - "Hech narsa, kod 1: EXIT trap faqat `exit` buyrug'ida ishlaydi"
+      - "`tozalash`, keyin `hech`, kod 0: trap xatoni tutib, davom ettiradi"
     answer: 0
     explain: "EXIT trap shell chiqishida (oddiy tugash, `exit`, errexit) ishlaydi. Real bash: chiqish `tozalash`, kod 1. Shu sababli vaqtinchalik fayllarni `trap cleanup EXIT` bilan tozalash ishonchli."
   - q: "`f() { local x=$(false); echo keyin; }` ni `set -e` ostida chaqirsangiz nima bo'ladi?"
     options:
-      - "Skript to'xtaydi: `$(false)` xato beradi"
-      - "`keyin` chop etiladi: `local` o'zi muvaffaqiyatli bajariladi va `$(false)` holatini yutib yuboradi. Ajratib yozing: `local x; x=$(false)`"
-      - "`local` xato beradi, chunki `x` e'lon qilinmagan"
-      - "`local` ni bash `set -e` ostida rad etadi"
+      - "Skript to'xtaydi: `$(false)` kodi 1, errexit uni darhol ushlaydi"
+      - "`keyin` chiqadi: `local` buyrug'ining o'z holati `$(false)` kodini yutib yuboradi"
+      - "`local` xato beradi: `x` ga bo'sh chiqishni e'lon paytida berib bo'lmaydi"
+      - "Skript to'xtaydi: funksiya ichida `local` xatosi `set -e` ni ikki marta yoqadi"
     answer: 1
     explain: "Real bash 5.2 da `x=$(false)` skriptni to'xtatdi (kod 1), `local x=$(false)` esa `keyin` chop etdi. Buyruq holati `local` buyrug'ining holati bo'ladi, ichki buyruqniki emas."
 task:

@@ -12,18 +12,18 @@ sources:
 quiz:
   - q: "Kodda `const activeVehicleList = new Set<string>()` bor. Martin nuqtai nazaridan muammo nima?"
     options:
-      - "Nomda `Vehicle` so'zi ortiqcha"
-      - "`Set` o'rniga massiv ishlatish kerak"
-      - "Nom `List` deb aytadi, lekin bu List emas: o'quvchi `.push()`, indeks va takrorlanuvchi elementlarni kutishi mumkin"
-      - "Nomda hech qanday muammo yo'q"
+      - "Nomdagi `Vehicle` so'zi ortiqcha, chunki to'plam ichida nima saqlanishi `Set<string>` tipidan ko'rinib turadi"
+      - "Tuzilma noto'g'ri tanlangan: nom `List` deyilgani uchun `Set` o'rniga oddiy massiv ishlatilishi kerak edi"
+      - "Nom `List` deydi, lekin bu `Set`: o'quvchi indeks va takror elementlarni kutishi mumkin"
+      - "Muammo yo'q: kundalik tilda `List` har qanday to'plamni anglatadi va o'quvchi aniq tipni IDE'da ko'radi"
     answer: 2
     explain: "Bu disinformatsiya: nom ma'lumot tuzilmasi haqida noto'g'ri signal beradi. `activeVehicleIds` yoki `activeVehicles` yaxshiroq, chunki ular tuzilma haqida hech narsa va'da qilmaydi."
   - q: "Bitta modulda `getDriver()`, `getDriverInfo()` va `getDriverData()` metodlari bor. Asosiy muammo nima?"
     options:
-      - "Uch metod bir-biridan qanday farq qilishini nomdan bilib bo'lmaydi, chunki Info va Data hech qanday farq bildirmaydi"
-      - "Metodlar soni ko'p"
-      - "`get` prefiksi ishlatilmasligi kerak"
-      - "Metodlar async bo'lishi kerak"
+      - "Uch metod bir-biridan qanday farq qilishini nomdan bilib bo'lmaydi, chunki Info va Data hech narsa demaydi"
+      - "Bitta modulda haydovchi uchun uchta o'qish metodi bo'lishi ortiqcha, ularni bittaga jamlash shart"
+      - "`get` prefiksi Java'dan qolgan odat, TypeScript'da metodlar prefikssiz `driver()` deb atalishi kerak"
+      - "Metodlar ma'lumotni bazadan olgani uchun ularning nomida `fetch` va `Async` so'zlari ko'rsatilishi kerak"
     answer: 0
     explain: "Info va Data shovqin so'zlari: ular ma'noga hech narsa qo'shmaydi. Agar uchta metod haqiqatan turli narsa qaytarsa, farqni ifodalovchi nom kerak: `getDriver`, `getDriverWithLicense`, `getDriverStatsForMonth`."
   - q: "Funksiya imzosi `copyRoute(r1: Route, r2: Route)`. Qaysi nomlash eng yaxshi?"
@@ -36,26 +36,26 @@ quiz:
     explain: "`source` va `target` parametrlarning rolini aytadi, ya'ni ma'noli farq yaratadi. Raqamli suffiks va Info/Data juftligi faqat kompilyatorni qoniqtiradi, o'quvchiga qaysi biri qaysi ekanini aytmaydi."
   - q: "Qaysi holat disinformatsiyaga emas, balki oqilona nomga misol?"
     options:
-      - "`isValid` funksiyasi validatsiya qilib, xatoda exception otadi"
-      - "`totalAmount` soliqsiz summani saqlaydi, soliqli summa `totalAmountWithVat`da"
-      - "`getUser` funksiyasi foydalanuvchi topilmasa yangisini yaratadi"
-      - "`hp` o'zgaruvchisi gipotenuzani saqlaydi"
+      - "`isValid` funksiyasi validatsiya qilib, xato bo'lsa `false` o'rniga exception otadi"
+      - "`totalAmount` soliqsiz summani, `totalAmountWithVat` esa soliqli summani saqlaydi"
+      - "`getUser` funksiyasi foydalanuvchi topilmasa, bazada jimgina yangisini yaratadi"
+      - "`hp` o'zgaruvchisi uchburchak gipotenuzasini saqlaydi va hisobda ishlatiladi"
     answer: 1
     explain: "`totalAmount` va `totalAmountWithVat` farqi nomda aniq ko'rinadi, garchi `subtotal` yanada aniqroq bo'lardi. Qolganlari nom va xatti-harakat orasidagi nomuvofiqlik: `isValid` boolean kutadi, `getUser` yon ta'sirsiz o'qishni va'da qiladi, `hp` boshqa ma'noga ega keng tarqalgan qisqartma."
   - q: "Jamoada `customer` va `client` so'zlari bitta tushuncha uchun aralash ishlatiladi. Bu qaysi turdagi muammo?"
     options:
-      - "Faqat estetik muammo, chunki ma'no bir xil"
-      - "Linter hal qiladigan formatlash muammosi"
-      - "O'quvchini ular turli tushunchalar deb o'ylashga majbur qiladigan farq: u qayerda nima farq borligini qidiradi"
-      - "TypeScript buni tip darajasida aniqlaydi"
+      - "Faqat estetik muammo: ikki so'z bir xil ma'noni bildirgani uchun o'quvchi adashmaydi"
+      - "Formatlash muammosi: linter yoki Prettier bunday nomlarni avtomatik bir xil qiladi"
+      - "O'quvchi ular turli tushunchalar deb o'ylab, farqni qidirishga majbur bo'ladi"
+      - "Tip muammosi: TypeScript ikkala nomni tip darajasida ziddiyat sifatida aniqlaydi"
     answer: 2
     explain: "Ikki xil so'z o'quvchiga ikki xil tushuncha haqida signal beradi. Farq yo'qligini isbotlash uchun u kodni o'qishi kerak. Bu mavzu izchillik haqidagi 12-darsda davom etadi."
   - q: "`interface VehicleTable { ... }` - bu TypeScript tipi ma'lumotlar bazasidagi jadval qatorini tasvirlaydi. Qachon `Table` so'zi shovqin emas?"
     options:
-      - "Hech qachon, u har doim shovqin"
-      - "Agar loyihada Kysely kabi kutubxona ishlatilsa va jadval qatori tipi (`VehicleTable`) domen tipi (`Vehicle`) bilan yonma-yon yashasa, `Table` ularni ma'noli farqlaydi"
-      - "Faqat tip juda katta bo'lsa"
-      - "Faqat interfeys eksport qilinmasa"
+      - "Hech qachon: `Table`, `List`, `Data` kabi tuzilma so'zlari har qanday holatda nomga faqat shovqin qo'shadi"
+      - "Jadval qatori tipi (`VehicleTable`, masalan Kysely'da) domen tipi `Vehicle` bilan yonma-yon yashab, undan farq qilsa"
+      - "Tipda maydon juda ko'p bo'lsa, chunki `Table` qo'shimchasi o'quvchini katta tuzilma haqida ogohlantiradi"
+      - "Interfeys moduldan eksport qilinmasa, chunki ichki tiplarga nomlash qoidalari umuman qo'llanmaydi"
     answer: 1
     explain: "Martin `Table` kabi tuzilma so'zlarini shovqin deb ataydi, lekin bu bir xil narsani ikki marta aytganda to'g'ri. Agar `Vehicle` (domen) va `VehicleTable` (DB qatori) ikki xil shakl bo'lsa, so'z haqiqiy farqni ifodalaydi."
 task:

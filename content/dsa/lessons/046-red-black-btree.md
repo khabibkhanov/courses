@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Red-black tree'da ildizdan har bir bo'sh havolagacha qora tugunlar soni bir xil bo'lishi va qizil tugunning bolasi qizil bo'lmasligi nimaga kafolat beradi?"
     options:
-      - "Eng uzun yo'l eng qisqa yo'ldan ko'pi bilan ikki baravar uzun: balandlik 2 log2(n+1) dan oshmaydi"
-      - "Hamma barglar bir xil chuqurlikda bo'ladi"
-      - "Qidiruv O(1) da ishlaydi"
-      - "Qo'shishda hech qachon rotatsiya kerak bo'lmaydi"
+      - "Eng uzun yo'l eng qisqasidan ko'pi bilan 2 baravar uzun bo'lishiga"
+      - "Hamma barglar ildizdan aynan bir xil chuqurlikda joylashishiga"
+      - "Qidiruv rang bo'yicha yo'naltirilib, O(1) vaqtda ishlashiga"
+      - "Qo'shishda rang almashtirish yetib, rotatsiya kerak bo'lmasligiga"
     answer: 0
     explain: "Qora tugunlar soni hamma yo'lda teng bo'lgani uchun eng qisqa yo'l kamida h_qora uzunlikda, qizillar faqat qora tugunlar orasiga joylasha oladi, shuning uchun eng uzun yo'l ko'pi bilan 2 * h_qora. Barglar bir xil chuqurlikda bo'lishi B-tree xossasi, red-black'da emas. Qidiruv O(log n), qo'shishda esa rotatsiya va rang almashtirish bo'ladi."
   - q: "n = 10^9 ta kalit uchun B-tree'ning har bir tugunida eng ko'pi bilan 1000 ta farzand bor. Eng kam necha daraja yetadi?"
     options:
-      - "30 daraja, xuddi binary daraxtdagidek"
-      - "4 daraja: 3 daraja 1000^3 - 1 = 999 999 999 kalit sig'diradi, bu 10^9 dan bitta kam"
-      - "3 daraja, chunki 1000^3 = 10^9"
-      - "2 daraja"
+      - "30 daraja: farzandlar soni qidiruv chuqurligiga ta'sir qilmaydi"
+      - "4 daraja: 3 daraja ko'pi bilan 999 999 999 kalit sig'diradi"
+      - "3 daraja: 1000^3 = 10^9 bo'lgani uchun hamma kalit sig'adi"
+      - "2 daraja: ildiz va 1000 farzand 10^9 kalitga yetib ortadi"
     answer: 1
     explain: "Eng ko'pi bilan c farzandli daraxt h darajada c^h - 1 kalit sig'diradi. 1000^3 - 1 = 999 999 999 < 10^9, shuning uchun uch daraja yetmaydi, 4 daraja (10^12 - 1) yetadi. Binary daraxtda 2^30 - 1 > 10^9, shuning uchun 30 daraja kerak. 'c^h kalit' deb hisoblash (nol-bitta farqi) 3 darajaga olib kelardi: formulada minus 1 muhim. Bu farq diskdagi sahifa o'qishlari soniga to'g'ridan-to'g'ri o'tadi."
   - q: "B-tree'da barg sahifasi to'lib, yangi kalit sig'maganda nima bo'ladi?"
     options:
-      - "Sahifa o'chiriladi va kalitlar qayta quriladi"
-      - "Daraxt butunlay qayta balanslanadi: O(n)"
-      - "Sahifa ikkiga bo'linadi, o'rta kalit yuqoridagi ota sahifaga ko'tariladi; ota ham to'lsa, bo'linish yuqoriga tarqaladi, ildiz bo'linsa daraxt bir daraja o'sadi"
-      - "Kalit qo'shni sahifaga ko'chiriladi va balandlik o'zgarmaydi, hech qachon bo'linish bo'lmaydi"
+      - "Sahifa o'chirilib, undagi kalitlar boshqa barglarga qaytadan joylanadi"
+      - "Butun daraxt qayta balanslanadi: barcha sahifalar O(n) da qayta yoziladi"
+      - "Sahifa ikkiga bo'linib, o'rta kalit otaga ko'tariladi (yuqoriga tarqalishi mumkin)"
+      - "Sahifa ostida yangi bola ochiladi va faqat shu shoxning balandligi bittaga oshadi"
     answer: 2
     explain: "Split mahalliy amal: faqat bitta yo'ldagi sahifalar o'zgaradi, ya'ni O(h). B-tree balandligi faqat ildiz bo'linganda oshadi, shuning uchun barcha barglar doim bir xil chuqurlikda qoladi. Qo'shniga ko'chirish (rotatsiya/borrow) ba'zi variantlarda bor, lekin split'siz bo'lmaydi."
   - q: "Left-leaning red-black tree'da qo'shishdan keyin h.right qizil, h.left esa qora bo'lib qoldi. Qaysi tuzatish kerak?"
     options:
-      - "rotateRight(h)"
-      - "Hech narsa: bu holat ruxsat etilgan"
-      - "flipColors(h)"
-      - "rotateLeft(h): qizil havola chapga o'tadi"
+      - "rotateRight(h): o'ngdagi qizil bola yuqoriga chiqadi"
+      - "Hech narsa: o'ng qizil havola ruxsat etilgan holat"
+      - "flipColors(h): h va ikkala bolaning rangi almashadi"
+      - "rotateLeft(h): o'ngdagi qizil havola chap tomonga o'tadi"
     answer: 3
     explain: "Left-leaning variantda qizil havola faqat chapga qarashi kerak. O'ng qizil havola rotateLeft bilan chapga o'giriladi. flipColors ikkala bola ham qizil bo'lganda ishlatiladi (4-tugun bo'linadi), rotateRight esa ketma-ket ikkita chap qizil havola bo'lganda."
   - q: "Nega ma'lumotlar bazasi indeksi uchun BST yoki red-black tree emas, B-tree ishlatiladi?"
     options:
-      - "B-tree'da qidiruv O(1)"
-      - "Red-black tree xotirada joylasha olmaydi"
-      - "B-tree har bir sahifadan yuzlab kalit o'qiydi, shuning uchun diskka murojaatlar soni binary daraxtdagiga nisbatan bir necha baravar kam"
-      - "B-tree kalitlarni saralab saqlamaydi, shuning uchun tezroq"
+      - "B-tree qidiruvni O(1) da bajaradi, chunki har sahifa ichida hash jadval turadi"
+      - "Red-black tree faqat xotirada ishlaydi, uning tugunlarini diskka yozib bo'lmaydi"
+      - "B-tree sahifasida yuzlab kalit bor, shuning uchun diskka murojaat ancha kam"
+      - "B-tree kalitlarni saralamay saqlaydi, shuning uchun qo'shish va qidirish tezroq"
     answer: 2
     explain: "Disk va SSD sahifa bo'yicha o'qiladi, bitta o'qish narxi katta. Binary daraxtda har bir qadam alohida sahifa bo'lishi mumkin: log2 n ga yaqin o'qish. B-tree sahifasida yuzlab kalit bor, shuning uchun balandlik 3-4 ga tushadi. Ikkala daraxt ham saralangan tartibni saqlaydi, ikkalasida qidiruv logarifmik."
   - q: "Quyidagi qaysi daraxt red-black emas? Barcha tugunlar qora, lekin chap bola bitta qora tugundan iborat, o'ng bola esa ikki qora tugun zanjiridan iborat."
     options:
-      - "Red-black emas: ildizdan ikki xil yo'lda qora tugunlar soni turlicha (2 va 3)"
-      - "Red-black: hamma tugun qora, demak qoidalar bajarilgan"
-      - "Red-black: ildiz qora va qizil-qizil juft yo'q"
-      - "Red-black emas: hamma tugunlar qora bo'lishi mumkin emas"
+      - "Red-black emas: yo'llarda qora tugunlar soni 2 va 3, teng emas"
+      - "Red-black: barcha tugunlar qora bo'lsa, qoidalar o'z-o'zidan bajariladi"
+      - "Red-black: ildiz qora va qizil-qizil juft yo'q, boshqa shart talab qilinmaydi"
+      - "Red-black emas: hamma tuguni qora daraxt hech qanday shaklda bo'lmaydi"
     answer: 0
     explain: "To'rtta xossadan 'har bir yo'lda qora tugunlar soni teng' buzilgan: chap tomonda ildiz + 1 ta, o'ng tomonda ildiz + 2 ta qora tugun. Hammasi qora daraxt mumkin (mukammal to'la daraxt shunday), lekin shakli bunga mos bo'lishi shart."
 task:

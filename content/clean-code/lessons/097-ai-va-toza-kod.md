@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "AI yordamchi `prisma.vehicle.findManyAndCount()` metodini ishlatgan kod yozdi. Kod IDE'da qizil emas, chunki fayl JavaScript. Bu qanday xato turi va uni qanday ushlash kerak?"
     options:
-      - "Mavjud bo'lmagan (hallucinated) API: tip tekshiruvi, rasmiy hujjat va kodni haqiqatan ishga tushirish bilan ushlanadi"
-      - "Performance muammosi"
-      - "Uslub muammosi, linter tuzatadi"
-      - "Prisma'ning yangi versiyasida bor, xato emas"
+      - "Mavjud bo'lmagan (hallucinated) API: hujjat va ishga tushirish bilan ushlanadi"
+      - "Performance muammosi: metod ikki so'rov yuboradi, profiler bilan ushlanadi"
+      - "Uslub muammosi: metod nomi qoidaga mos emas, uni linter o'zi tuzatib beradi"
+      - "Xato emas: Prisma noma'lum metod nomini runtime'da o'zi generatsiya qiladi"
     answer: 0
     explain: "LLM'lar ishonarli ko'rinadigan, lekin mavjud bo'lmagan metod, flag yoki parametr nomlarini taklif qilishi mumkin. Eng arzon himoya - strict TypeScript, keyin hujjat va kodni haqiqatan bajarish. Ishonarli nom - mavjudlik dalili emas."
   - q: "AI yangi fayl ichida `formatUzs(amount)` yordamchisini yozdi. Loyihada `src/shared/money.ts` da `formatMoney(amount, 'UZS')` allaqachon bor. Review'da nima qilish kerak?"
     options:
-      - "Ikkala funksiyani ham qoldirish, chunki ikkalasi ishlaydi"
-      - "Mavjud yordamchini ishlatishni so'rash: takroriy yordamchi bir kun boshqacha xatti-harakatga ega bo'lib qoladi (masalan, yaxlitlash)"
-      - "Eski funksiyani o'chirib, yangisini hamma joyda ishlatish"
-      - "Bu muhim emas, Nit sifatida belgilash"
+      - "Ikkalasini ham qoldirish, chunki ikkala funksiya hozir bir xil natija beradi"
+      - "Mavjud `formatMoney`ni so'rash: takroriy yordamchi vaqt o'tib ajralib ketadi"
+      - "`formatMoney`ni o'chirib, AI yozgan yangi `formatUzs`ni hamma joyga qo'yish"
+      - "Uni `Nit:` deb belgilash: takroriy formatlash funksiyasi xatoga olib kelmaydi"
     answer: 1
     explain: "AI ko'pincha butun kod bazasini ko'rmaydi va mavjud yordamchini qayta yozadi. Bu bilim takrori (8-dars): ikki joyda bir xil qoida, va ular vaqt o'tishi bilan ajralib ketadi. Bu Nit emas, chunki u kelajakdagi xatoning manbai."
   - q: "AI'dan test yozishni so'radingiz. Natijada test `expect(calculateFine(speed)).toBe((speed - limit) * RATE)` ko'rinishida. Muammo nima?"
     options:
-      - "Test juda qisqa"
-      - "toBe o'rniga toEqual kerak"
-      - "Muammo yo'q"
-      - "Test implementatsiya formulasini takrorlaydi: formula xato bo'lsa, test ham xuddi shu xato bilan o'tadi. Aniq kutilgan qiymatlar va chegaraviy holatlar kerak"
+      - "Test juda qisqa: `arrange` va `act` qismlari alohida qatorlarga ajratilmagan"
+      - "`toBe` o'rniga `toEqual` kerak, chunki raqamlarni `toBe` noto'g'ri solishtiradi"
+      - "Muammo yo'q: formula testda ochiq turgani kutilgan natijani hujjatlashtiradi"
+      - "Test implementatsiya formulasini takrorlaydi va formula xatosini ko'rmaydi"
     answer: 3
     explain: "Test kod qanday ishlashini emas, nima qaytarishi kerakligini tekshirishi kerak. Formulani testda qayta hisoblash kod bilan birga xato qiladi. Google qo'llanmasi so'ragandek: kod buzilsa, test haqiqatan yiqiladimi?"
   - q: "Oddiy talab: \"mashina 30 kundan ortiq GPS signal bermasa, offline deb belgilansin\". AI `VehicleStatusStrategy` interfeysi, `StrategyFactory`, uchta strategiya klassi va DI konfiguratsiyasini yozdi. Qanday baholaysiz?"
     options:
-      - "Yaxshi, chunki kelajakda kengaytirish oson"
-      - "Bu SOLID'ga mos, demak toza"
-      - "Over-engineering: hozirgi talab bitta shart, spekulyativ umumiylik o'qish va o'zgartirish narxini oshiradi"
-      - "Faqat factory ortiqcha, qolgani to'g'ri"
+      - "Yaxshi: yangi status qoidalari chiqsa, strategiya qo'shish oson bo'ladi"
+      - "SOLID'ga to'liq mos, demak toza: har bir qoida o'z klassiga ega bo'ldi"
+      - "Over-engineering: bitta oddiy shart uchun spekulyativ umumiylik yaratilgan"
+      - "Faqat `StrategyFactory` ortiqcha, interfeys va uch strategiya o'rinli"
     answer: 2
     explain: "LLM'lar o'qitish ma'lumotlaridagi \"enterprise\" naqshlarni ko'p takrorlaydi. Google qo'llanmasi over-engineering'ni alohida ogohlantiradi: hozirgi muammoni hal qiling. Bitta sof funksiya va test yetarli (9 va 59-darslar)."
   - q: "Quyidagilardan qaysi biri AI yozgan kodni review qilishda eng foydali amaliyot?"
     options:
-      - "Muallifdan (yoki o'zingizdan) har bir qatorni tushuntira olishni talab qilish va o'zgarishni kichik bo'laklarda qabul qilish"
-      - "AI kodi uchun review'ni tezlashtirish, chunki u sintaksis xato qilmaydi"
-      - "Faqat testlar o'tganini tekshirish"
-      - "AI kodini alohida papkada saqlash"
+      - "Har bir qatorni tushuntirishni talab qilib, kichik bo'laklarda olish"
+      - "AI kodi sintaksis xato qilmagani uchun uning review'sini qisqa va tez o'tkazish"
+      - "AI o'zi yozgan testlar o'tsa, kodni o'qimasdan tasdiqlab, vaqtni ancha tejash"
+      - "AI yozgan kodni alohida papkada saqlab, unga yumshoqroq standart qo'llash"
     answer: 0
     explain: "Kodni kim yozganidan qat'i nazar, PR'ni ochgan odam uning muallifi va har bir qatorni tushunishi kerak. AI katta hajmni arzon yaratadi, shuning uchun kichik o'zgarishlar tamoyili yanada muhim. Sintaksis xatosizlik mantiqiy to'g'rilikni anglatmaydi."
   - q: "Clean Code ikkinchi nashri (2025) haqida qaysi gap to'g'ri?"
     options:
-      - "Unda AI ishlatmaslik tavsiya qilinadi"
+      - "Unda AI yordamida kod yozmaslik qat'iy tavsiya qilinadi"
       - "Unda AI va LLM'larga bag'ishlangan alohida bob bor"
-      - "U butunlay AI haqida"
-      - "Unda AI umuman tilga olinmaydi"
+      - "U butunlay AI bilan kod yozishga bag'ishlangan kitob"
+      - "Unda AI va LLM'lar umuman tilga olinmagan, mavzu eski"
     answer: 1
     explain: "Ikkinchi nashr mundarijasida \"AIs, LLMs, and God Knows What\" nomli bob bor. Bu darsda biz uning mazmunini qayta aytmaymiz, faqat mavzu kitobga kiritilganini qayd etamiz."
 task:

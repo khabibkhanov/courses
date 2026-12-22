@@ -16,26 +16,26 @@ sources:
 quiz:
   - q: "UDP probe'ga javob kelmadi va qayta yuborilgandan keyin ham sukut. Holat qanday?"
     options:
-      - "`closed`, chunki javob yo'q"
-      - "`open|filtered`: xizmat probe'ni jimgina tashlagan bo'lishi ham, filtr to'sgan bo'lishi ham mumkin"
-      - "`open`, chunki rad javobi kelmadi"
-      - "`unfiltered`"
+      - "`closed`, chunki qayta yuborilgan probe'ga ham javob yo'q"
+      - "`open|filtered`: xizmat jim qolgan yoki filtr to'sgan"
+      - "`open`, chunki ICMP rad javobi kelmagani portni tasdiqlaydi"
+      - "`unfiltered`, chunki probe hech qanday filtrga duch kelmagan"
     answer: 1
     explain: "UDP'da tasdiq yo'q. Ochiq port noto'g'ri formatdagi datagrammaga odatda javob bermaydi, DROP qiluvchi firewall ham sukut beradi. Bu ikkisini shu natijadan ajratib bo'lmaydi."
   - q: "UDP probe'ga ICMP type 3 code 3 keldi. Bu nimani bildiradi?"
     options:
-      - "Port ochiq"
-      - "Firewall ma'muriy taqiq qo'ygan"
-      - "Port unreachable: host yetib borildi, bu portda tinglayotgan dastur yo'q (`closed`)"
-      - "TTL tugagan"
+      - "Port ochiq: xizmat ICMP orqali probe'ni tasdiqlagan"
+      - "Firewall paketni ma'muriy taqiq qoidasi bilan to'sgan"
+      - "Port unreachable: host yetib borildi, port `closed`"
+      - "Paket yo'lda TTL tugagani uchun hostga yetmagan"
     answer: 2
     explain: "Code 3 aynan port unreachable. Ma'muriy taqiq code 13, TTL tugashi esa type 11."
   - q: "Nega yopiq UDP portlar ko'p hostda skanni sekinlashtiradi?"
     options:
-      - "Yopiq port handshake'ni kutadi"
-      - "UDP paketlari TCP'dan kattaroq"
-      - "Skaner har portda parol so'raydi"
-      - "Host ICMP xato xabarlari sonini cheklaydi; skaner shu tezlikdan oshsa javoblar kelmay qoladi va natija buziladi"
+      - "Har bir yopiq UDP port handshake tugashini uzoq kutishga majbur qiladi"
+      - "UDP paketlari TCP segmentlaridan katta bo'lib, kanalni to'ldirib qo'yadi"
+      - "Skaner har bir yopiq portda xizmatga mos parol so'rovini ham yuboradi"
+      - "Host ICMP xatolarini cheklaydi, tez skanda javoblar kelmay qoladi"
     answer: 3
     explain: "Nmap hujjati Linux'ning eski yadrosida bu chegara soniyasiga bitta ekanini misol qiladi va 65536 portlik skan 18 soatdan oshishini hisoblaydi. RFC 1812 ham router'larga ICMP xatolarini cheklashni tavsiya qiladi."
   - q: "Soniyasiga bitta ICMP chegarasi bo'lgan hostda 1800 ta yopiq UDP port bor. Skanning quyi vaqt chegarasi qancha?"
@@ -48,10 +48,10 @@ quiz:
     explain: "Har yopiq port bitta ICMP javobi talab qiladi: 1800 javob soniyasiga bittadan 1800 soniya, ya'ni 30 daqiqa. Skaner qancha tez yuborishidan qat'i nazar."
   - q: "`dc01` da 123/udp `open|filtered`. Hisobotga nima yozasiz?"
     options:
-      - "\"NTP xizmati ochiq va zaif\""
-      - "\"123/udp holati aniqlanmadi (javob yo'q); egadan qoida va xizmat ro'yxatini so'rash yoki protokolga mos tekshiruv kerak\""
-      - "\"Port yopiq\""
-      - "Hech narsa: noaniq natija hisobotga kirmaydi"
+      - "\"NTP xizmati ochiq va amplification'ga zaif\""
+      - "\"123/udp holati noma'lum, egasidan so'raladi\""
+      - "\"123/udp porti yopiq, qo'shimcha chora kerak emas\""
+      - "Hech narsa: noaniq natija hisobotga yozilmaydi"
     answer: 1
     explain: "Noaniqlik ham natija. Uni yashirish yoki taxminni fakt qilib yozish noto'g'ri; keyingi qadam bilan birga qayd etiladi."
   - q: "Qaysi holat UDP portni `open` deb ishonchli tasdiqlaydi?"

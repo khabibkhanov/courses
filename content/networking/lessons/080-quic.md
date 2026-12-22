@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Mijozning Initial paketida Length maydoni `44 96` baytlardan iborat. Qiymat nima va u nimani o'lchaydi?"
     options:
-      - "17558 baytga teng: bu butun UDP datagramning o'lchami"
-      - "1174: birinchi ikki bit `01` maydon 2 baytli ekanini bildiradi, qolgan 14 bit qiymatni beradi; qiymat Length maydonidan keyingi baytlarni (packet number va himoyalangan payload) sanaydi"
-      - "0x44 = 68 va 0x96 = 150 alohida maydonlar: paketlar soni va payload uzunligi"
-      - "1174: bu butun paketning, ya'ni birinchi baytdan boshlab, o'lchami"
+      - "17558: ikki bayt to'liq son, u butun UDP datagram o'lchamini o'lchaydi"
+      - "1174: Length maydonidan keyingi baytlar (packet number va payload) uzunligi"
+      - "68 va 150: ikki alohida maydon, paketlar soni hamda payload uzunligi"
+      - "1174: paketning birinchi baytidan boshlab sanalgan to'liq uzunligi"
     answer: 1
     explain: "Variable-length integer'da birinchi baytning yuqori ikki biti uzunlikni beradi: 00 - 1 bayt, 01 - 2 bayt, 10 - 4 bayt, 11 - 8 bayt. 0x4496 dan prefiks bitlarini olib tashlasak 0x0496 = 1174 qoladi. Initial'da bu Length maydonidan keyingi qism (packet number va payload) uzunligi: sarlavha unga kirmaydi, shuning uchun butun paket 1174 dan katta. Datagram o'lchamini UDP header aytadi."
   - q: "Server mijozdan 1200 baytlik Initial datagram oldi. Mijoz manzili hali tasdiqlanmagan. Server handshake yakunlanguncha shu manzilga ko'pi bilan necha bayt yuborishi mumkin?"
     options:
-      - "1200 bayt: javob so'rovdan katta bo'lmasligi kerak"
-      - "2400 bayt: ikki baravar"
-      - "3600 bayt: qabul qilgan baytlarning uch baravari (anti-amplification chegarasi)"
-      - "Cheklov yo'q: handshake paytida server istalgancha yuboradi"
+      - "1200 bayt: javob so'rovdan katta bo'lolmaydi"
+      - "2400 bayt: qabul qilingan baytlarning ikki baravari"
+      - "3600 bayt: qabul qilgan baytlarining uch baravari"
+      - "Cheklov yo'q: handshake paytida istalgancha yuboradi"
     answer: 2
     explain: "UDP'da manba manzili soxtalashtirilishi mumkin: server kichik so'rovga katta javob yuborsa, hujumchi uni uchinchi tomonga yo'naltira oladi. Shuning uchun manzil tasdiqlanguncha server qabul qilgan baytlarning 3 baravaridan ko'p yubormaydi. Mijoz Initial'ni 1200 baytgacha to'ldirishi (padding) shu chegarani serverga yetarli qiladi. Chegara handshake'da ham amal qiladi, u manzil tasdiqlanganda (masalan mijozning Handshake paketi qayta ishlanganda yoki Retry token qaytganda) olib tashlanadi."
   - q: "Telefon Wi-Fi'dan LTE'ga o'tdi: QUIC mijozining paketlari serverga boshqa IP va portdan keldi, lekin Destination Connection ID oldingisi. Server nima qiladi?"
     options:
-      - "Paketni ulanishga tegishli deb biladi (ID bo'yicha), yangi manzilni tekshirish uchun PATH_CHALLENGE yuboradi va tasdiqlanguncha anti-amplification chegarasi ostida yuboradi"
-      - "Paketni tashlaydi, chunki 4-tuple o'zgargan: mijoz yangi handshake qilishi kerak"
-      - "Mijozga stateless reset yuboradi, chunki manzil o'zgargan"
-      - "Yangi manzilni darrov ishonchli deb qabul qiladi va tekshirmaydi"
+      - "ID bo'yicha taniydi va yangi manzilni PATH_CHALLENGE bilan tekshiradi"
+      - "Paketni tashlaydi: 4-tuple o'zgardi, mijoz yangi handshake qilishi kerak"
+      - "Stateless reset yuboradi: manzil o'zgargach, ulanish holati yaroqsiz bo'ladi"
+      - "Yangi manzilni darrov ishonchli deb oladi va tekshirmay to'liq tezlikda yuboradi"
     answer: 0
     explain: "QUIC ulanishni 4-tuple bilan emas, connection ID bilan taniydi. Yangi manzildan kelgan paket migration yoki NAT rebinding bo'lishi mumkin, shuning uchun server manzilni path validation bilan tekshiradi (PATH_CHALLENGE, javobda PATH_RESPONSE). Tekshiruv tugaguncha ortiqcha trafik yo'naltirilishidan himoya sifatida 3 baravar chegarasi amal qiladi. Stateless reset ulanish holati yo'qolganda ishlatiladi, bu holatda esa holat bor."
   - q: "Server 7-raqamli paketni yubordi, u yo'qoldi va ichida javob stream'ining ma'lumoti bor edi. QUIC buni qanday tuzatadi?"
     options:
-      - "O'sha 7-raqamli paketni aynan o'sha packet number bilan qayta yuboradi"
-      - "Stream'ni yopadi va mijoz yangi stream ochishi kerak"
-      - "Yo'qolgan ma'lumotni TCP kabi sequence raqami bo'yicha ilovaga qaytarib so'raydi"
-      - "Paket ichidagi frame'larni (masalan STREAM) yangi, kattaroq packet number bilan yangi paketda qayta yuboradi; packet number hech qachon takrorlanmaydi"
+      - "7-paketni baytma-bayt, aynan o'sha packet number bilan qaytadan yuboradi"
+      - "Stream'ni reset qiladi, mijoz yangi stream ochib so'rovni takrorlashi kerak"
+      - "TCP kabi: mijoz yo'qolgan packet number'ni so'raydi va server o'shani takrorlaydi"
+      - "Paketdagi frame'larni yangi, kattaroq packet number olgan yangi paketda qayta yuboradi"
     answer: 3
     explain: "QUIC'da qayta yuboriladigan narsa paket emas, undagi frame'lar. Har yangi paket yangi packet number oladi, shuning uchun ACK'ning noaniqligi (retransmission ambiguity) yo'q va RTT namunasi aniq. Darsdagi ushlashda server 7-paketni yubordi, u tashlandi, 38 ms atrofida 9-paketda PING va xuddi o'sha HEADERS/DATA frame'larini qayta yubordi. Ma'lumot stream offset'i bo'yicha joylashadi, packet number bo'yicha emas."
   - q: "Kuzatuvchi mijozning birinchi Initial paketini ushladi. U Destination Connection ID'ni ko'radi. Initial paketning payload'ini o'qiy oladimi?"
     options:
-      - "Yo'q: Initial paketlar server sertifikati kaliti bilan shifrlangan"
-      - "Yo'q: kalit faqat mijoz va serverda bor, DCID esa uni berishga yetmaydi"
-      - "Ha: Initial kalitlari DCID va standartda yozilgan qat'iy salt'dan hosil qilinadi, ya'ni ular maxfiylik emas, faqat soddalashtirilgan yaxlitlik himoyasi beradi"
-      - "Ha, lekin faqat mijozning IP manzili ma'lum bo'lsa"
+      - "Yo'q: Initial paketlar server sertifikatidagi ochiq kalit bilan shifrlangan bo'ladi"
+      - "Yo'q: kalit TLS almashinuvidan chiqadi, DCID'ning o'zi uni hisoblashga yetmaydi"
+      - "Ha: Initial kalitlari DCID va standartdagi ochiq salt'dan olinadi, ya'ni ular maxfiy emas"
+      - "Ha, lekin mijoz IP manzilini ham bilsa: kalitni hosil qilishda u ishtirok etadi"
     answer: 2
     explain: "RFC 9001 5.2: Initial secret HKDF-Extract bilan ochiq salt va mijoz tanlagan DCID'dan olinadi, shuning uchun paketni ko'rgan har kim kalitni hisoblay oladi. Darsda DCID'dan hp kalit hosil qilib, birinchi baytdagi himoyani yechdik. Maxfiylik Handshake va 1-RTT kalitlarida (TLS 1.3 almashinuvi natijasi). Initial'da ClientHello ochiq: shuning uchun SNI ko'rinadi (ECH, 88-dars)."
   - q: "Ulanishda srtt = 20 ms, rttvar = 5 ms, peer'ning max_ack_delay'i 25 ms. Application data (1-RTT) uchun PTO nechaga teng?"
     options:
-      - "40 ms: srtt + 4 * rttvar"
-      - "65 ms: srtt + max(4 * rttvar, 1 ms) + max_ack_delay"
+      - "40 ms: srtt + 4 * rttvar, ya'ni 20 ms ustiga yana 20 ms"
+      - "65 ms: srtt + 4 * rttvar + max_ack_delay"
       - "100 ms: 5 * srtt"
-      - "20 ms: srtt, chunki PTO RTT'ga teng"
+      - "45 ms: srtt + max_ack_delay"
     answer: 1
     explain: "RFC 9002 6.2.1: PTO = srtt + max(4 * rttvar, kGranularity) + max_ack_delay. 20 + max(20, 1) + 25 = 65 ms. max_ack_delay Initial va Handshake space'larida 0 deb olinadi, 1-RTT space'da peer e'lon qilgan qiymat (default 25 ms) qo'shiladi. Ketma-ket har PTO muddati ikki baravar oshadi va ACK kelganda boshlang'ich qiymatga qaytadi."
   - q: "Darsdagi hisobda 0-9 raqamli paketlardan 4 va 8 tasdiqlanmadi, eng katta tasdiqlangan raqam 9. Nega 20 ms da faqat 4 yo'qolgan deb belgilandi, 8 esa 40 ms da?"
     options:
-      - "4 eng katta tasdiqlangandan 5 ta orqada: packet threshold (3) darrov ishlaydi. 8 esa faqat 1 ta orqada: unga time threshold (9/8 * max(srtt, oxirgi RTT) = 22.5 ms) o'tishi kerak, 20 ms da u hali o'tmagan"
-      - "4 ma'lumotli paket, 8 esa ACK paketi edi"
-      - "4 va 8 bir xil vaqtda yo'qolgan, 20 ms dagi chiqish xato"
-      - "Time threshold har doim 40 ms ga teng"
+      - "4 uchun packet threshold (3) ishladi, 8 uchun time threshold hali o'tmagan edi"
+      - "4 ma'lumotli paket, 8 esa ACK paketi edi: ACK yo'qolishi ikki baravar kech bilinadi"
+      - "Ikkalasi 20 ms da yo'qolgan deb topilgan, 8 ning chiqishi shunchaki kech yozilgan"
+      - "Time threshold qat'iy 40 ms: 8 shuni kutdi, 4 esa eng eski bo'lib navbatsiz o'tdi"
     answer: 0
     explain: "RFC 9002 6.1: paket yo'qolgan deb sanaladi, agar undan kattaroq raqamli paket tasdiqlangan bo'lsa va (eng katta tasdiqlangandan kPacketThreshold = 3 yoki undan ko'p orqada bo'lsa YOKI kTimeThreshold = 9/8 ga ko'paytirilgan RTT vaqti o'tgan bo'lsa). 8-paket 16 ms da yuborilgan: 20 ms da 4 ms, 40 ms da 24 ms o'tgan, bu 22.5 dan katta. Time threshold qat'iy 40 ms emas, RTT'ga bog'liq. 4 va 8 turi (ma'lumot/ACK) bu qoidada ishtirok etmaydi."
 task:

@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "JavaScript'da `(2 ** 32 + 5) | 0` qiymati nima?"
     options:
-      - "4294967301: Number aniq saqlaydi, | 0 hech narsani o'zgartirmaydi"
-      - "5: bitwise operator operandni 32-bitli butun songa keltiradi (modul 2^32), yuqori bitlar tashlanadi"
-      - "NaN, chunki son 32 bitdan katta"
-      - "TypeError"
+      - "4294967301: Number aniq saqlaydi, `| 0` uni o'zgartirmaydi"
+      - "5: operand 32-bitli songa keltirilib, yuqori bitlari tashlanadi"
+      - "NaN: 32 bitdan katta son ustida bitwise amal bajarilmaydi"
+      - "2147483647: katta son eng katta 32-bitli qiymatda to'xtaydi"
     answer: 1
     explain: "ToInt32 sonni modul 2^32 oladi va 2^31 dan katta bo'lsa 2^32 ayiradi. 2^32 + 5 modul 2^32 da 5 beradi. Shuning uchun `| 0` yuqori bitlarni jimgina tashlaydi, xato bermaydi: katta sonlarda tekshiruv yolg'on natija berishi mumkin."
   - q: "`-8 >> 1` va `-8 >>> 1` mos ravishda nima beradi?"
@@ -30,18 +30,18 @@ quiz:
     explain: ">> belgini saqlaydi (arifmetik siljish): -8 / 2 = -4. >>> avval sonni 32-bitli unsigned deb oladi (-8 uchun 4294967288), nollar bilan to'ldirib siljitadi: 2147483644. Natija doim manfiy emas. Shuning uchun 32-bitli maskani unsigned ko'rish kerak bo'lsa >>> 0 ishlatiladi."
   - q: "x = 0b101100 (44) uchun `x & (x - 1)` qiymati nima va u nimani bildiradi?"
     options:
-      - "0b101000 (40): eng past o'rnatilgan bit o'chirildi"
-      - "0b000100 (4): eng past o'rnatilgan bitning o'zi"
-      - "0b101011 (43)"
-      - "0: x ning hamma biti o'chadi"
+      - "0b101000 (40): eng past yoniq bit o'chdi"
+      - "0b000100 (4): eng past yoniq bitning o'zi"
+      - "0b101011 (43): x dan bitta kichik son chiqadi"
+      - "0b000000 (0): x ning hamma biti o'chib ketadi"
     answer: 0
     explain: "x - 1 eng past o'rnatilgan bitni 0 qiladi va undan pastdagi hamma nollarni 1 qiladi: 101011. x bilan AND qilganda faqat o'sha eng past bit va undan pastdagilar yo'qoladi: 101000 = 40. Eng past bitning o'zini ajratib olish esa x & -x (natija 4)."
   - q: "isPowerOfTwo(n) = n > 0 && (n & (n - 1)) === 0 funksiyasi n = 2 ** 32 + 1 uchun nima qaytaradi va nega?"
     options:
       - "false: n 2 ning darajasi emas, tekshiruv to'g'ri ishlaydi"
-      - "false: n manfiy bo'lib qoladi"
-      - "true: n & (n - 1) hisoblanganda ikkala operand 32-bitga qisqaradi (1 va 0), natija 0 chiqadi, ya'ni noto'g'ri"
-      - "Xato beradi: 32 bitdan katta son"
+      - "false: n 32 bitda manfiy bo'lib, n > 0 sharti bajarilmaydi"
+      - "true: & amali 32 bitga qisqartirib, 1 & 0 = 0 beradi"
+      - "TypeError: & amali 32 bitdan katta sonni qabul qilmaydi"
     answer: 2
     explain: "n = 2^32 + 1 ToInt32 da 1 ga, n - 1 = 2^32 esa 0 ga aylanadi (modul 2^32). 1 & 0 = 0, shart bajarildi va funksiya true qaytaradi, lekin 2^32 + 1 2 ning darajasi emas. To'g'ri yechim: BigInt bilan yoki Math amallari bilan (masalan, n ni 2 ga bo'lib borish)."
   - q: "Quyidagi BigInt ifodalaridan qaysi biri xatosiz ishlaydi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "BigInt bilan BigInt orasida &, |, ^, <<, >> ishlaydi. `5n + 1` aralash tur: TypeError. `9n >>> 2n` TypeError, chunki BigInt'larda cheksiz bosh belgi bitlari bor va nol bilan to'ldirish ma'nosiz. Math funksiyalari BigInt qabul qilmaydi. Natija: 5n & 3n = 1n."
   - q: "Log'da har bir id'li hodisa juft marta yozilgan, faqat bittasi bir marta. Hamma id'larni XOR qilish nega yagona id'ni beradi? Qaysi holatda bu usul ishlamaydi?"
     options:
-      - "Tartib o'zgarmaydi, usul har doim ishlaydi"
-      - "a ^ a = 0 va a ^ 0 = a, XOR kommutativ va assotsiativ: juftlar yo'qoladi. Agar boshqa id'lar 3 marta uchrasa, ular qoladi va usul buziladi"
-      - "XOR faqat musbat sonlar bilan ishlaydi"
-      - "XOR id'larni saralab chiqaradi"
+      - "XOR qo'shishga o'xshaydi: juftlar yig'ilib ketadi, usul har qanday sonda ishlaydi"
+      - "Juftlar a ^ a = 0 bilan yo'qoladi; boshqa id 3 marta uchrasa, usul buziladi"
+      - "XOR eng kichik id'ni ajratib beradi; yagona id eng kichik bo'lmasa, usul buziladi"
+      - "XOR id'larni bit bo'yicha saralaydi; hodisalar tartibi aralash bo'lsa, usul buziladi"
     answer: 1
     explain: "Tartib ahamiyatsiz, shuning uchun bir xil id'lar juftlari a ^ a = 0 bo'lib yo'qoladi va faqat yagona element qoladi. Uch marta uchragan id esa (a ^ a ^ a = a) qoladi: tuzilma shartiga bog'liq. XOR manfiy sonlar bilan ham ishlaydi (32-bit doirasida), saralamaydi."
 task:

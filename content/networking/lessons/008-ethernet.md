@@ -16,12 +16,12 @@ sources:
 quiz:
   - q: "tcpdump serverda ARP so'rovini 'length 42' deb ko'rsatdi, lekin Ethernet minimal frame o'lchami 64 bayt. Bu qanday bo'lishi mumkin?"
     options:
-      - "tcpdump xato hisoblagan: ARP frame'lari har doim 42 bayt, 64 bayt qoidasi faqat IP uchun"
-      - "Ushlash NIC va driver orasida, padding va FCS qo'shilishidan oldin yoki ular olib tashlangandan keyin bo'lgan: kernel frame'ni FCS'siz va ko'pincha padding'siz ko'radi"
-      - "ARP frame'lari 64 baytdan qisqa bo'la oladi, chunki ARP IP emas, link qatlami protokoli"
-      - "Switch frame'ni qisqartirgan, chunki qisqa frame tezroq uzatiladi"
+      - "tcpdump xato sanagan: ARP frame'lari doim 42 bayt, 64 bayt qoidasi faqat IP paketlari uchun"
+      - "Kernel frame nusxasini padding va FCS qo'shilishidan oldin yoki ular olib tashlangach ko'radi"
+      - "ARP frame'lari 64 baytdan qisqa uzatila oladi, chunki ARP IP emas, link qatlami protokoli"
+      - "Switch ortiqcha baytlarni kesib tashlagan, chunki qisqa frame liniyada tezroq uzatiladi"
     answer: 1
-    explain: "14 bayt header va 28 bayt ARP payload 42 bayt beradi. Standart bo'yicha liniyada frame kamida 64 bayt (header, kamida 46 bayt data va 4 bayt FCS), shuning uchun yuboruvchi NIC padding va FCS qo'shadi. tcpdump esa kernel'dagi nusxani ko'radi va bu nusxada FCS yo'q. Birinchi va uchinchi variantlar qoidani noto'g'ri qo'llaydi (qoida har qanday EtherType uchun bir xil). Switch frame o'lchamini o'zgartirmaydi."
+    explain: "14 bayt header va 28 bayt ARP payload 42 bayt beradi. Standart bo'yicha liniyada frame kamida 64 bayt (header, kamida 46 bayt data va 4 bayt FCS), shuning uchun yuboruvchi NIC padding va FCS qo'shadi. tcpdump esa kernel'dagi nusxani ko'radi va bu nusxada FCS yo'q. Qoida faqat IP uchun yoki ARP undan mustasno degan fikrlar noto'g'ri (qoida har qanday EtherType uchun bir xil). Switch frame o'lchamini o'zgartirmaydi."
   - q: "Frame'ning destination MAC manzili 01:00:5e:00:00:fb. Birinchi baytning qaysi xususiyati bu frame'ni bitta qurilmaga emas, guruhga mo'ljallanganini bildiradi?"
     options:
       - "Eng kichik bit (I/G) 1 ga teng: 0x01 = 0b00000001, bu group manzil"
@@ -32,42 +32,42 @@ quiz:
     explain: "Birinchi baytning eng kichik biti I/G (individual/group): 0 unicast, 1 group (multicast va broadcast). 0x01 da u 1. Ikkinchi bit (U/L) manzil ishlab chiqaruvchi bergan (universal) yoki lokal berilganini aytadi va unicast/multicast'ni belgilamaydi. ff:ff:ff:ff:ff:ff faqat broadcast, boshqa group manzillar ham mavjud."
   - q: "Frame'dagi 13-14 baytlar (EtherType yoki length maydoni) 0x0600 (1536) dan katta. Qabul qiluvchi bu qiymatni qanday talqin qiladi?"
     options:
-      - "Payload uzunligi sifatida, shuning uchun frame 1536 baytdan uzun"
-      - "Xato frame: ruxsat etilgan uzunlik 1500 dan oshmaydi"
-      - "Padding uzunligi sifatida"
-      - "EtherType sifatida: payload qaysi protokolga tegishli ekanini ko'rsatadi (0x0800 IPv4, 0x0806 ARP, 0x86dd IPv6)"
+      - "Payload uzunligi sifatida: bunday frame 1536 baytdan katta jumbo frame deb o'qiladi"
+      - "Xato frame sifatida: maydondagi qiymat ruxsat etilgan 1500 dan oshmasligi kerak"
+      - "Padding uzunligi sifatida: qabul qiluvchi shuncha baytni payload oxiridan olib tashlaydi"
+      - "EtherType sifatida: u payload qaysi protokolga tegishli ekanini bildiradi (masalan, 0x0800 IPv4)"
     answer: 3
     explain: "1536 va undan katta qiymat EtherType, 1500 va undan kichigi IEEE 802.3 uzunlik maydoni (keyin LLC header keladi). Oraliq qiymatlar belgilanmagan. Ethernet II da bu maydon doim type, uzunlikni qabul qiluvchi payload'dan emas, frame o'lchamidan biladi (RFC 894 padding'ni IP total length'dan ajratadi)."
   - q: "Server tarmoq kartasida rx_crc_errors soni o'smoqda, lekin tcpdump bu xato frame'larni ko'rsatmayapti. Nega?"
     options:
-      - "tcpdump faqat TCP paketlarni ko'rsatadi, CRC xatolari esa link qatlamiga tegishli"
-      - "FCS tekshiruvi NIC'da bajariladi va noto'g'ri frame kernel'ga ham uzatilmaydi, shuning uchun ushlash dasturi ko'ra olmaydi"
-      - "CRC xatosi bo'lgan frame'lar switch'da tashlangan, lekin hisoblagich server tomonda o'sadi"
-      - "tcpdump frame'larni FCS tekshiruvidan keyin filtrlab qo'yadi, filtr o'chirilsa ko'rinadi"
+      - "tcpdump IP va undan yuqorisini ko'rsatadi, CRC xatosi esa link darajasida"
+      - "NIC FCS'i noto'g'ri frame'ni o'zi tashlaydi va uni kernel'ga, demak tcpdump'ga ham uzatmaydi"
+      - "Bunday frame'larni switch tashlaydi, NIC esa sonini switch'dan olib yozadi"
+      - "tcpdump default filtri xato frame'larni yashiradi, filtrni o'chirib ushlansa ular ko'rinadi"
     answer: 1
     explain: "NIC har qabul qilingan frame'ning FCS'ini hisoblaydi va mos kelmasa frame'ni tashlab, hisoblagichni oshiradi: kernel va tcpdump uni ko'rmaydi. Shuning uchun CRC xatolarini paket ushlash bilan emas, hisoblagichlar (ip -s link, ethtool -S) bilan topiladi. Ikkinchi darajali ehtimol: switch ham xato frame'ni tashlashi mumkin, lekin shunda server hisoblagichi o'smasdi."
   - q: "Ethernet frame'ning FCS'i butun frame (FCS bilan birga) ustidan CRC-32 hisoblanganda doim 0x2144df1c berdi. Bu nimani anglatadi va qachon boshqa qiymat chiqadi?"
     options:
-      - "Bu butun frame'ning imzosi: o'zgartirish mumkin emas, shuning uchun hujum ham aniqlanadi"
-      - "Frame qayta yuborilgan (retransmit); boshqa qiymat yangi frame degani"
-      - "Frame o'zgarishsiz yetib kelgan: CRC xususiyati shundaki, FCS to'g'ri qo'shilgan frame doim bir xil qoldiq beradi; bit buzilsa qoldiq boshqacha chiqadi"
-      - "Bu faqat 64 baytlik frame'larda bo'ladi, uzun frame'larda qoldiq o'zgaradi"
+      - "Bu frame'ning kriptografik imzosi: qoldiq o'zgarsa, hujumchi aralashgani albatta aniqlanadi"
+      - "Frame retransmit qilinganini bildiradi: boshqa qoldiq esa frame birinchi marta kelganini ko'rsatadi"
+      - "Frame buzilmagan: to'g'ri FCS'li frame doim shu qoldiqni beradi, bit buzilsa qoldiq boshqacha chiqadi"
+      - "Bu faqat 64 baytlik minimal frame'larga xos: uzunroq frame'da qoldiq uzunlikka qarab o'zgaradi"
     answer: 2
     explain: "CRC'ning matematik xususiyati: ma'lumot va uning CRC'si birga hisoblansa, natija ma'lumotga bog'liq bo'lmagan konstanta (Ethernet CRC-32 uchun 0x2144df1c). Xato bo'lsa qoldiq boshqa chiqadi, laboratoriyada bitta bit buzilganda 0x0b6ce77e bo'ldi. Lekin CRC xatoni aniqlaydi, hujumdan himoya qilmaydi: hujumchi ma'lumotni o'zgartirib CRC'ni qayta hisoblashi mumkin. Retransmit tushunchasi Ethernet'da yo'q."
   - q: "1 Gbit/s link'da eng ko'p nechta frame uzatish mumkin va nega bu 1 000 000 000 / (64 * 8) = 1 953 125 emas?"
     options:
-      - "1 488 095 frame/s: har frame liniyada 84 bayt band qiladi (8 bayt preamble va SFD, 64 bayt frame, 12 bayt interpacket gap)"
-      - "81 274 frame/s: har frame 1538 bayt band qiladi"
-      - "1 953 125 frame/s to'g'ri: preamble va gap uzatish vaqtiga kirmaydi"
-      - "976 562 frame/s: Ethernet to'liq duplex emas, link yarim vaqt qabul qiladi"
+      - "1 488 095 frame/s: preamble va SFD hamda interpacket gap bilan har frame 84 bayt joy band qiladi"
+      - "81 274 frame/s: har qanday frame liniyada preamble va gap bilan 1538 bayt joy egallaydi"
+      - "1 953 125 frame/s to'g'ri: preamble va interpacket gap uzatish vaqtiga kiritilmaydi"
+      - "976 562 frame/s: Ethernet to'liq duplex emas, shuning uchun link yarim vaqt qabul qiladi"
     answer: 0
-    explain: "Liniyada frame'dan tashqari 7 bayt preamble, 1 bayt SFD va keyingi frame'gacha kamida 12 bayt jim interval bor. Minimal frame uchun 8 + 64 + 12 = 84 bayt, 1e9 / (84 * 8) = 1 488 095. Ikkinchi variant maksimal frame (1500 payload) uchun to'g'ri. Zamonaviy Ethernet to'liq duplex: har yo'nalish alohida va to'liq tezlikda."
+    explain: "Liniyada frame'dan tashqari 7 bayt preamble, 1 bayt SFD va keyingi frame'gacha kamida 12 bayt jim interval bor. Minimal frame uchun 8 + 64 + 12 = 84 bayt, 1e9 / (84 * 8) = 1 488 095. 1538 bayt faqat maksimal frame (1500 payload) uchun to'g'ri. Zamonaviy Ethernet to'liq duplex: har yo'nalish alohida va to'liq tezlikda."
   - q: "Ikki host orasida bir xil ping oddiy frame'lar bilan o'tadi, lekin backend jamoasi MAC manzil bo'yicha foydalanuvchini aniqlash va autentifikatsiya qilmoqchi. Nega bu yomon g'oya?"
     options:
-      - "MAC manzil faqat 6 bayt, shuning uchun unikal emas"
-      - "MAC manzil shifrlanadi va server uni ko'ra olmaydi"
-      - "MAC manzil faqat IPv6 da ishlaydi"
-      - "MAC manzil faqat bitta link segmentida ma'noga ega (router'dan o'tganda frame qayta quriladi) va uni foydalanuvchi o'zgartira oladi, telefonlar esa tasodifiy MAC ishlatishi mumkin"
+      - "MAC manzil atigi 6 bayt, shuning uchun manzillar tez-tez takrorlanadi va unikal bo'lmaydi"
+      - "MAC manzil link'da shifrlanadi, shuning uchun server uni frame ichidan o'qiy olmaydi"
+      - "MAC manzil faqat IPv6 tarmog'ida serverga yetib boradi, IPv4 da u header'ga yozilmaydi"
+      - "MAC manzil faqat bitta link segmentida ma'noga ega va uni foydalanuvchi o'zi o'zgartira oladi"
     answer: 3
     explain: "Har hop'da frame yangi source va destination MAC bilan qayta quriladi, shuning uchun serverga router orqali kelgan so'rovda mijoz MAC'i yo'q, router'ning MAC'i bor. MAC manzilni dasturiy o'zgartirish bir buyruq, zamonaviy telefonlar esa tarmoq bo'yicha tasodifiy lokal MAC ishlatadi. 48 bit uzunligi muammo emas (OUI bilan birga manzillar takrorlanmaydi); MAC shifrlanmaydi va IPv6 ga ham bog'liq emas."
 task:

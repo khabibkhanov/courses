@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Siz mijoz domeni uchun Certificate Transparency loglarini uchinchi tomon qidiruv xizmatidan o'qidingiz. Mijoz serverida nima qoladi?"
     options:
-      - "Web access log'da sizning IP manzilingiz"
-      - "Firewall logida SYN urinishi"
-      - "Hech narsa: so'rov mijoz infratuzilmasiga bormaydi, lekin qidiruv xizmati so'rovingizni ko'rishi mumkin"
-      - "DNS logida AXFR so'rovi"
+      - "Web access log'da CT qidiruvini bajargan qurilmangizning tashqi IP manzili"
+      - "Firewall logida domen uchun yuborilgan SYN ulanish urinishlari"
+      - "Hech narsa: so'rov mijozga bormaydi, qidiruv xizmati ko'rishi mumkin"
+      - "DNS server logida domen zonasini to'liq so'ragan AXFR so'rovi"
     answer: 2
     explain: "CT qidiruvi uchinchi tomon bazasidan o'qiydi, mijozga paket bormaydi. Bu 'iz umuman yo'q' degani emas: qidiruv xizmati so'rovni yozishi mumkin. Web, firewall va DNS izlari faqat mijoz tizimlariga so'rov yuborilganda paydo bo'ladi."
   - q: "PTES tasnifida faqat e'lon qilingan name server'lardan odatiy trafikka o'xshash so'rov yuborish, bruteforce va port skansiz, qaysi turga kiradi?"
     options:
-      - "Yarim-passiv: nishonga trafik bor, lekin u oddiy foydalanuvchi xatti-harakatiga o'xshaydi"
-      - "Passiv: DNS so'rovi hech qachon aktiv hisoblanmaydi"
-      - "Aktiv: nishonga har qanday paket to'liq skan bilan bir xil"
-      - "Razvedka emas, ekspluatatsiya"
+      - "Yarim-passiv: nishonga trafik bor, lekin u oddiy trafikka o'xshaydi"
+      - "Passiv: DNS so'rovi ochiq xizmatga boradi va aktiv hisoblanmaydi"
+      - "Aktiv: nishonga yetgan har qanday paket port skani bilan bir toifada"
+      - "Razvedka emas: serverdan javob olish allaqachon ekspluatatsiyaga kiradi"
     answer: 0
     explain: "PTES semi-passive razvedkani nishonni odatiy internet trafikiga o'xshab ko'rinadigan usullar bilan profillash deb tasvirlaydi: faqat e'lon qilingan name server'lardan so'rov, bruteforce va port skan yo'q. Trafik borligi uchun sof passiv emas, lekin keng enumeratsiya ham emas."
   - q: "`status.avtopark.test` CNAME orqali SaaS provayder serveriga ishora qiladi. Uning HTTP header'larini yig'moqchisiz. Nima to'g'ri?"
     options:
-      - "Nom mijoz domenida, demak scope'da"
-      - "Passiv amal deb hisoblab yuborish mumkin, chunki faqat o'qiladi"
-      - "Faqat bitta so'rov bo'lgani uchun ruxsat shart emas"
-      - "Server provayderniki: unga trafik yuborish uchun egasining ruxsati kerak, mijoz buni bera olmaydi"
+      - "Nom mijoz domenida, demak server ham scope'da va so'rov yuborish mumkin"
+      - "Passiv amal: header'lar faqat o'qiladi, shuning uchun ruxsatsiz yig'sa bo'ladi"
+      - "Bitta oddiy so'rov zarar keltirmagani uchun egasining ruxsati shart emas"
+      - "Server provayderniki: trafik uchun egasining ruxsati kerak"
     answer: 3
     explain: "Aktiv amalda paket real serverga boradi, server esa provayderniki. Nom mijozniki bo'lsa ham scope egalik bo'yicha aniqlanadi. 'Faqat o'qish' va 'bitta so'rov' passivlik belgisi emas."
   - q: "NIST SP 800-115 dagi passive discovery deganda nima nazarda tutiladi?"
     options:
-      - "Qidiruv tizimlaridan ma'lumot yig'ish"
-      - "Tarmoq trafikini sniffer bilan kuzatib, probe paket yubormasdan aktiv host'larni yozib borish"
-      - "ICMP ping yuborib javoblarni tahlil qilish"
-      - "Portlarni sekin skanerlash"
+      - "Qidiruv tizimlari va ochiq manbalardan nishon haqida ma'lumot yig'ish"
+      - "Sniffer bilan trafikni kuzatib, probe yubormasdan host'larni aniqlash"
+      - "ICMP ping yuborib, qaytgan javoblar asosida faol host'larni aniqlash"
+      - "Portlarni IDS sezmaydigan darajada sekin va ehtiyotkorlik bilan skanerlash"
     answer: 1
     explain: "SP 800-115 4.1-bo'limida passive discovery sniffer orqali kuzatishdir va odatda ichki tarmoqdagi host'dan bajariladi. Bu OSINT'dagi 'passiv' bilan bir xil emas, shuning uchun hisobotda qaysi ma'noda yozayotganingizni ayting. Ping va sekin skan aktiv usullar."
   - q: "Mijoz: \"Faqat passiv razvedka qiling, hujjat shart emas, baribir qonuniy\". Qaysi javob to'g'ri?"
     options:
-      - "Passiv amal hech qanday qoidaga bog'liq emas"
-      - "Ruxsat faqat skanerlash uchun kerak"
-      - "Passiv ishda ham yozma scope va RoE kerak: yig'iladigan ma'lumot turi, shaxsga doir ma'lumot, saqlash va o'chirish muddati kelishilishi lozim"
-      - "Passiv ma'lumot ochiq bo'lgani uchun uni cheksiz saqlash mumkin"
+      - "Passiv amal nishonga tegmagani uchun hech qanday qoida va hujjatga bog'liq emas"
+      - "Yozma ruxsat faqat skanerlash uchun kerak, passiv bosqich og'zaki kelishuv bilan boradi"
+      - "Passiv ishda ham yozma scope va RoE, ma'lumot saqlash tartibi kerak"
+      - "Ochiq manbadagi ma'lumot bo'lgani uchun uni kelishuvsiz yig'ib, cheksiz saqlash mumkin"
     answer: 2
     explain: "Passivlik faqat nishonga paket bormasligini bildiradi. Yig'ilgan ma'lumotda shaxsga doir ma'lumot, sizgan sir yoki uchinchi tomon aktivlari bo'lishi mumkin; ularni qanday saqlash va kimga berish kelishilgan bo'lishi kerak."
 task:

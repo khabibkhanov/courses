@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`let top = speeds.iter().max();` (speeds: Vec<f32>) nega kompilyatsiya bo'lmaydi va qanday tuzatiladi?"
     options:
-      - "max faqat Vec ustida ishlaydi, iterator'da yo'q"
-      - "iter() o'rniga into_iter() kerak"
-      - "max Item: Ord talab qiladi, f32 esa Ord emas (NaN); `iter().copied().max_by(|a, b| a.total_cmp(b))` yoki fold(f32::MIN, f32::max) ishlatiladi"
-      - "max har doim Option<f32> o'rniga f32 qaytaradi"
+      - "`max` slice metodi, iterator'da yo'q: avval `speeds.sort()` qilib `last()` oling"
+      - "`iter()` reference beradi, `max` ishlamaydi: `into_iter().max()` kifoya"
+      - "`f32` `Ord` emas (NaN): `copied().max_by(f32::total_cmp)` kabi yo'l kerak"
+      - "`max` `Option<f32>` kutadi, `iter()` esa `&f32` beradi: `map(Some)` qo'shish kerak"
     answer: 2
     explain: "Ord to'liq tartibni talab qiladi, NaN esa hech narsa bilan taqqoslanmaydi, shuning uchun f32 va f64 faqat PartialOrd. Compiler E0277 beradi (f32: Ord is not satisfied). total_cmp NaN'ni ham joylashtiradigan to'liq tartib beradi, f32::max esa NaN'ni e'tiborsiz qoldiradi."
   - q: "`let fast = speeds.iter().filter(|s| **s > 80.0).collect(); println!(\"{}\", fast.len());` qanday xato beradi?"
     options:
-      - "E0382: use of moved value"
-      - "E0502: cannot borrow as mutable"
-      - "Xato yo'q: collect avtomatik Vec yasaydi"
-      - "E0282: type annotations needed. collect() ko'p tipga yig'ishi mumkin (Vec, HashSet, String, ...), qaysisi kerakligini aytish kerak: `let fast: Vec<_> = ...` yoki `.collect::<Vec<_>>()`"
+      - "E0382: `filter` `speeds`ni move qilgani uchun uni keyin ishlatib bo'lmaydi"
+      - "E0502: `filter` closure'i `speeds`ni `&mut` qarzga olib, `collect` bilan to'qnashadi"
+      - "Xato yo'q: `len()` chaqirilgani uchun `collect` avtomatik `Vec` yasaydi"
+      - "E0282: `collect` qaysi tipga yig'ishini bilmaydi, `Vec<_>` yozing"
     answer: 3
     explain: "collect() FromIterator'ni amalga oshirgan har qanday tipni yasay oladi, shuning uchun natija tipi kontekstdan aniq bo'lishi shart. `.len()` chaqirig'i o'zi tipni aniqlamaydi. Annotatsiya (let fast: Vec<_>) yoki turbofish (::<Vec<_>>) kerak."
   - q: "`raw.iter().map(|l| parse(l)).collect::<Result<Vec<Reading>, String>>()` da bir nechta qator yaroqsiz bo'lsa nima bo'ladi?"
     options:
-      - "Yaroqsizlari tashlab yuboriladi, Ok(Vec) qaytadi"
-      - "Birinchi Err uchragan zahoti to'xtaydi va shu Err qaytadi; qolgan qatorlar parse qilinmaydi"
-      - "Hamma xatolar Vec<String> ga yig'iladi"
-      - "Panic bo'ladi"
+      - "Yaroqsiz qatorlar tashlab yuboriladi va qolganlari `Ok(Vec)` bo'lib qaytadi"
+      - "Birinchi uchragan `Err`da to'xtaydi va aynan shu `Err`ni qaytaradi"
+      - "Hamma qator parse qilinadi va barcha xatolar bitta `String`ga ulanib qaytadi"
+      - "Birinchi yaroqsiz qatorda `collect` panic qiladi va `Result` hosil bo'lmaydi"
     answer: 1
     explain: "Result<V, E>: FromIterator<Result<A, E>> birinchi Err'da to'xtaydi (short-circuit), butun natija Err bo'ladi. Yaroqsizlarni tashlash uchun filter_map(|l| parse(l).ok()) ishlatiladi."
   - q: "Quyidagilardan qaysi biri zero-cost abstraction ma'nosini to'g'ri ifodalaydi?"
     options:
-      - "Iterator zanjiri optimizatsiyadan keyin (release) qo'lda yozilgan sikl bilan taxminan bir xil mashina kodiga aylanadi, qo'shimcha runtime xarajati bo'lmaydi"
-      - "Iterator zanjirlari hech qachon xotira ishlatmaydi"
-      - "Iterator zanjiri har doim qo'lda yozilgan sikldan tezroq"
-      - "Debug rejimda ham sikl bilan bir xil tezlikda"
+      - "Release build'da zanjir qo'lda yozilgan siklga yaqin mashina kodiga aylanadi"
+      - "Iterator zanjiri hech qachon heap ishlatmaydi, hatto `collect` chaqirilganda ham"
+      - "Iterator zanjiri har doim qo'lda yozilgan sikldan tezroq ishlashi kafolatlanadi"
+      - "Debug rejimda ham har bir adapter inline qilinib, sikl bilan bir xil tezlik beradi"
     answer: 0
     explain: "The Rust Book: iterator yuqori darajali abstraksiya, lekin taxminan past darajali kod bilan bir xil kodga kompilyatsiya qilinadi. Bu optimizatsiya (inline, monomorphization) natijasi: dev profile (opt-level = 0) da bu qatlamlar inline qilinmaydi va chain sekinroq bo'lishi mumkin. Tezroq degan kafolat yo'q."
   - q: "`let by_vehicle: HashMap<&str, f32> = readings.iter().map(|r| (r.vehicle, r.speed)).collect();` bir mashinaning bir nechta o'lchovi bo'lsa nima bo'ladi?"
     options:
-      - "Dastur panic qiladi"
-      - "Har kalit uchun oxirgi juft qoladi: insert ketma-ket chaqiriladi va eski qiymatni almashtiradi"
-      - "Kompilyatsiya bo'lmaydi"
-      - "Hamma o'lchovlar Vec'ga yig'iladi"
+      - "Takroriy kalit uchraganda `collect` panic qiladi"
+      - "Har kalit uchun oxirgi qiymat qoladi"
+      - "Har kalit uchun birinchi qiymat qoladi"
+      - "Bitta kalit qiymatlari `Vec`ga yig'iladi"
     answer: 1
     explain: "HashMap: FromIterator<(K, V)> har juftni insert qiladi; takroriy kalitda oxirgisi yutadi. Hammasini yig'ish kerak bo'lsa, fold yoki for bilan entry(k).or_default().push(v) ishlatiladi (40-dars)."
   - q: "`let it = v.iter().map(f); let a: Vec<_> = it.collect(); let b: Vec<_> = it.collect();` nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'lmaydi: collect it'ni iste'mol qiladi (self by value), ikkinchi chaqiruv use of moved value (E0382)"
-      - "Ikkala Vec ham to'ladi"
-      - "Ikkinchisi bo'sh bo'ladi"
-      - "Runtime panic"
+      - "E0382: birinchi `collect` `it`ni move qilib iste'mol qiladi"
+      - "Ikkala `Vec` ham to'ladi: `collect` `it`ni faqat borrow qiladi"
+      - "`b` bo'sh bo'ladi: `it` birinchi `collect`da oxiriga yetgan"
+      - "Runtime panic: tugagan iterator'da `next` qayta chaqiriladi"
     answer: 0
     explain: "collect(self) iterator'ni qiymat sifatida oladi. Qayta ishlatish uchun iterator yaratuvchi ifodani qayta chaqiring (v.iter().map(f)) yoki iterator Clone bo'lsa it.clone() ishlating."
 task:

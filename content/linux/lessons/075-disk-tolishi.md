@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Production serverda `df -h` /var uchun 100% ko'rsatadi, lekin `du -sxh /var` atigi 2 GB (fayl tizimi 40 GB). `lsof -nP +L1 | grep /var` nginx jarayonida `access.log (deleted)` 38 GB deb ko'rsatdi. Eng to'g'ri harakat qaysi?"
     options:
-      - "Yana `rm` qilish: fayl hali o'chmagan"
-      - "Diskni fsck bilan tekshirish"
-      - "Faylni nginx yopsin (qayta ochish/reload), shoshilinch bo'lsa `: > /proc/PID/fd/N` bilan hajmini nolga tushirish"
-      - "`/var` ni unmount qilish: joy qaytadi"
+      - "Loglarni yana `rm` qilish: 38 GB fayl hali katalogda, birinchi urinish o'tmagan"
+      - "Serverni to'xtatmay `fsck` ishlatish: `df` ning noto'g'ri blok hisobi tuzaladi"
+      - "nginx'ga faylni yoptirish (reload), shoshilinchda `: > /proc/PID/fd/N` qilish"
+      - "`umount -l /var` qilish: nginx ushlab turgan bloklar shu zahoti bo'shaydi"
     answer: 2
     explain: "unlink(2): nom o'chirilsa ham ochiq fayl oxirgi fd yopilguncha qoladi, joy esa inode bilan ushlanadi. `du` daraxtni yurib faqat nomli fayllarni sanaydi, `df` esa fayl tizimining blok hisobini ko'rsatadi, farq aynan shu 'o'chirilgan lekin ochiq' fayl. Darsdagi tajribada `: > /proc/PID/fd/20` joyni qaytardi. Qayta `rm` ishlamaydi (nom yo'q), fsck bu holat uchun emas, busy fayl tizimini unmount qilib bo'lmaydi."
   - q: "`df -h` 41% band ko'rsatadi, lekin `touch yangi.txt` `No space left on device` beradi. Mavjud fayllarga yozish esa ishlaydi. Birinchi tekshiruv qaysi?"
     options:
-      - "`df -i`: inode'lar 100% band bo'lishi mumkin (ko'p mayda fayl)"
-      - "`free -h`: xotira tugagan"
-      - "`ulimit -n`: ochiq fayllar chegarasi"
-      - "`sysctl vm.swappiness`"
+      - "`df -i`: inode'lar tugagan bo'lishi mumkin"
+      - "`free -h`: yangi fayl uchun RAM yetmayapti"
+      - "`ulimit -n`: ochiq fayllar chegarasi tugagan"
+      - "`sysctl vm.swappiness`: swap sozlamasi xato"
     answer: 0
     explain: "ext4'da inode soni fayl tizimi yaratilganda belgilanadi va har yangi fayl (hatto bo'sh) bitta inode yeydi. Darsdagi `-N 64` tajribasida 52 bo'sh fayldan keyin `IFree` 0, `IUse%` 100% bo'ldi, bloklar esa 1% band edi va mavjud faylga yozish ishladi. Xotira, `ulimit -n` va swappiness bu xatoga aloqador emas."
   - q: "`/data` ga katta fayllar yozilgan edi, keyin uning ustiga alohida disk mount qilindi. `df /` 13 MB band deydi, `du -sxh /` esa 20 KB, `ls /data` faqat `lost+found`ni ko'rsatadi. Eski fayllarni qanday ko'rish mumkin?"
     options:
-      - "Ular o'chib ketgan, qaytarib bo'lmaydi"
-      - "`fsck -f` ishlatish"
-      - "`ls -a /data` yetarli: yashirin fayllar"
-      - "Mount nuqtasi ostidagi katalogni ko'rish uchun rekursiv bo'lmagan bind mount (`mount --bind / /tmp/view`) qilib `/tmp/view/data` ni o'qish yoki vaqtincha unmount qilish"
+      - "Ko'rib bo'lmaydi: ustiga mount qilinganda eski fayllar o'chib ketgan"
+      - "`fsck -f` ishlatish: yo'qolgan fayllarni `lost+found` ga qaytarib beradi"
+      - "`ls -a /data` qilish: eski fayllar yashirin atribut bilan turibdi"
+      - "Ildizni bind mount qilib, `/tmp/view/data` ni o'qish yoki unmount qilish"
     answer: 3
-    explain: "Mount nuqtasi ostida avvalgi fayllar fayl tizimida saqlanadi va joy egallaydi, lekin yo'l bo'yicha ko'rinmaydi. Rekursiv bo'lmagan bind mount (72-dars) tagidagi katalogni ochib beradi: darsdagi tajribada `old-dump.sql` 12582912 bayt bilan ko'rindi. `ls -a` bu yerda yordam bermaydi, fayllar yashirin emas, ustini boshqa mount yopgan."
+    explain: "Mount nuqtasi ostida avvalgi fayllar fayl tizimida saqlanadi va joy egallaydi, lekin yo'l bo'yicha ko'rinmaydi. Rekursiv bo'lmagan bind mount (`mount --bind / /tmp/view`, 72-dars) tagidagi katalogni ochib beradi: darsdagi tajribada `old-dump.sql` 12582912 bayt bilan ko'rindi. `ls -a` bu yerda yordam bermaydi, fayllar yashirin emas, ustini boshqa mount yopgan."
   - q: "`lsof -nP +L1` chiqishida bir qatorda `NLINK` ustuni 0, `NODE` 13, `NAME` oxirida `(deleted)` va `SIZE/OFF` 20971520. Bu nimani anglatadi?"
     options:
-      - "Fayl 0 ta hardlink bilan yaratilgan, ya'ni bu maxsus fayl turi"
-      - "Fayl 20971520 bayt, uning nomi katalogdan olib tashlangan (nlink = 0), lekin jarayon hali ochiq ushlab turibdi va inode (13) bilan 20 MB joy egallaydi"
-      - "Fayl buzilgan, `fsck` kerak"
-      - "Fayl faqat o'qish uchun ochilgan"
+      - "0 ta hardlink bilan yaratilgan maxsus fayl: diskda 20 MB emas, faqat inode bor"
+      - "Nomi o'chirilgan, lekin hali ochiq 20 MB fayl: inode 13 hamon joy egallab turibdi"
+      - "Buzilgan inode: nlink 0 bo'lgani uchun 20 MB joyni faqat `fsck` qaytaradi"
+      - "Fayl to'liq o'chgan: `lsof` 20 MB lik eski yozuvni keshdan ko'rsatyapti, xolos"
     answer: 1
     explain: "`+L1` link soni 1 dan kam ochiq fayllarni tanlaydi. NLINK 0 nomlar qolmaganini ko'rsatadi, `(deleted)` shuni qayd qiladi, `NODE` inode raqami (13), `SIZE/OFF` esa hajm. FD ustunidagi `20w` fd 20 yozish uchun ochiqligini bildiradi. Joy fd yopilguncha bo'shamaydi."
   - q: "Log fayl `/var/log/app.log` ni ilova yozib turibdi. Disk to'lyapti. Qaysi yondashuv to'g'ri va xavfsiz?"
     options:
-      - "`rm app.log`: joy darhol qaytadi"
-      - "`mv app.log app.log.1`, keyin hech narsa qilmaslik: ilova yangi fayl ochadi"
-      - "Faylni ilovaga qayta ochirish (reopen) yoki `copytruncate` kabi mexanizm bilan aylantirish (rotate), va eski nusxani siqish yoki o'chirish"
-      - "`chmod 000 app.log`"
+      - "`rm app.log`: nom o'chishi bilan bloklar bo'shaydi va yangi fayl ochiladi"
+      - "`mv app.log app.log.1` yetarli: ilova keyingi yozuvda o'zi yangi fayl ochadi"
+      - "Ilovaga faylni qayta ochtirish yoki `copytruncate` bilan aylantirib turish"
+      - "`chmod 000 app.log`: ochiq fd'ga yozish to'xtaydi va fayl o'sishdan qoladi"
     answer: 2
     explain: "`rm` yoki `mv` ilovaning ochiq fd'sini o'zgartirmaydi: ilova eski inode'ga yozishda davom etadi (rm bo'lsa joy bo'shamaydi, mv bo'lsa yozuvlar `app.log.1` ga tushadi). To'g'ri yo'l: ilovani faylni qayta ochishga majburlash (ko'p servislar buning uchun signal qabul qiladi) yoki nusxa olib faylni joyida qisqartirish (`copytruncate`). `chmod` ochiq fd'ga ta'sir qilmaydi."
   - q: "Ext4 loop tasvirida `tune2fs -l` quyidagini ko'rsatdi: `Block count: 8192`, `Reserved block count: 409`. Bu ikki raqamdan nimani bilamiz?"
     options:
-      - "409 blok buzilgan va ishlatib bo'lmaydi"
-      - "Fayl tizimi 409 inode'ni zaxiraga olgan"
-      - "Bloklarning 5 foizga yaqini (409/8192) oddiy foydalanuvchidan zaxiralangan va faqat root yoza oladi; shuning uchun oddiy foydalanuvchi uchun 'to'lish' root uchun to'lishdan ertaroq keladi"
-      - "Bu jurnal (journal) hajmi"
+      - "409 blok buzilgan (bad block) deb belgilangan va ulardan hech kim foydalanmaydi"
+      - "409 inode zaxirada: oddiy foydalanuvchi qolgan inode'lardan fayl yarata oladi"
+      - "Taxminan 5% blok root uchun zaxira: oddiy foydalanuvchida disk ertaroq to'ladi"
+      - "409 blok journal'ga ajratilgan: u yerga faqat kernel yozadi, `df` sanamaydi"
     answer: 2
-    explain: "Reserved block count ext4'da superuser uchun zaxira: 409 / 8192 = 4,99%. Bu `df`dagi Size, Used va Avail yig'indisi mos kelmasligiga ham sabab bo'ladi (`Avail` zaxirani hisobga olmaydi). Jurnal alohida, 68-darsda ko'rilgan."
+    explain: "Reserved block count ext4'da superuser uchun zaxira: 409 / 8192 = 4,99%. Shuning uchun oddiy foydalanuvchi uchun 'to'lish' root uchun to'lishdan ertaroq keladi. Bu `df`dagi Size, Used va Avail yig'indisi mos kelmasligiga ham sabab bo'ladi (`Avail` zaxirani hisobga olmaydi). Jurnal alohida, 68-darsda ko'rilgan."
   - q: "Jarayon `/var/lib/app/tmp.dat` faylini ochib, darhol `unlink` qildi (vaqtinchalik fayl uslubi) va 3 GB yozdi. Administrator bu faylning ichini ko'ra oladimi?"
     options:
-      - "Ha: jarayon tirik ekan `cat /proc/PID/fd/N` yoki `cp /proc/PID/fd/N nusxa` bilan o'qish mumkin"
-      - "Yo'q: nom yo'q, demak fayl ham yo'q"
-      - "Faqat `lsof -c` bilan"
-      - "Faqat fsck'dan keyin"
+      - "Ha: jarayon tirik ekan, `/proc/PID/fd/N` orqali o'qish mumkin"
+      - "Yo'q: nom o'chgani bilan fayl mazmuni ham diskdan o'chadi"
+      - "Ha, lekin `lsof -c` orqali: u ochiq faylning ichini chiqaradi"
+      - "Yo'q: faqat jarayon tugagach, `fsck` uni `lost+found` ga qo'yadi"
     answer: 0
     explain: "`/proc/PID/fd/N` ochiq fayl bilan to'g'ridan-to'g'ri bog'langan va `(deleted)` belgisi bilan ham o'qiladi. Darsdagi tajribada o'chirilgan `notes.txt` ning ichi shu yo'l orqali `cp` bilan qayta tiklandi. Bu jarayon faylni yopmaguncha ishlaydi, shundan keyin ma'lumot qaytarilmas yo'qoladi. Vaqtinchalik fayl uchun bu ataylab qo'llanadigan naqsh: jarayon tugaganda joy avtomatik bo'shaydi."
 task:

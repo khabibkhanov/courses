@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Node.js klientingiz bir xil serverning ikki portiga ulanadi. 8081 portga darhol `ECONNREFUSED` keladi, 8080 portga ulanish esa 3 soniya jim turib timeout bilan tugaydi. Qaysi xulosa to'g'ri?"
     options:
-      - "Ikkala holat ham server o'chiq degani: farq faqat kutish vaqtida"
-      - "8081 da server mashinasi javob berdi (kernel RST yubordi), ya'ni IP va link qatlami ishlayapti, shunchaki hech kim tinglamayapti; 8080 da SYN'ga javob umuman kelmadi, ya'ni paket yo'lda yoki firewall'da yo'qolayotgan bo'lishi mumkin"
-      - "8081 da DNS xatosi, 8080 da esa HTTP xatosi bor"
-      - "8080 da ilova sekin ishlayapti, 8081 da esa tarmoq uzilgan"
+      - "Ikkalasida ham server o'chiq: farq faqat klient qancha vaqt kutganida"
+      - "8081 da host RST qaytardi, ya'ni yetib boryapti va tinglovchi yo'q; 8080 ga SYN javobsiz qolyapti"
+      - "8081 da DNS nomni topa olmadi, 8080 da esa HTTP javobi kechikib qoldi"
+      - "8080 da ilova sekin ishlayapti va accept qilmayapti, 8081 da esa klient bilan server orasidagi tarmoq uzilgan"
     answer: 1
-    explain: "ECONNREFUSED ulanishni rad etuvchi RST kelganini bildiradi: demak paket manzilga yetib borgan va u yerdagi TCP stack javob bergan. Timeout esa javob umuman kelmaganini bildiradi: SYN yo'lda yo'qolgan, firewall uni jim tashlagan yoki server javobi qaytib kelmagan. Birinchi variant ikki xatoni aralashtiradi, DNS esa bu yerda ishtirok etmaydi (IP bilan ulanilgan), ilova sekin bo'lsa ulanish baribir o'rnatilgan bo'lardi."
+    explain: "ECONNREFUSED ulanishni rad etuvchi RST kelganini bildiradi: demak paket manzilga yetib borgan va u yerdagi TCP stack javob bergan. Timeout esa javob umuman kelmaganini bildiradi: SYN yo'lda yo'qolgan, firewall uni jim tashlagan yoki server javobi qaytib kelmagan. Ikkala holatda server o'chiq deyish ikki xil xatoni aralashtiradi, DNS esa bu yerda ishtirok etmaydi (IP bilan ulanilgan), ilova sekin bo'lsa ulanish baribir o'rnatilgan bo'lardi."
   - q: "Paket client'dan server'ga bitta router orqali o'tdi. Router'dan oldin va keyin ushlangan nusxalarni solishtirsangiz, qaysi maydonlar farq qiladi?"
     options:
-      - "Faqat TTL"
-      - "IP manzillar va portlar: router ularni o'z manziliga almashtiradi"
-      - "Hech narsa: router paketni o'zgartirmasdan uzatadi"
-      - "Ethernet MAC manzillar, IPv4 TTL va shu sababli IPv4 header checksum; TCP segment va HTTP baytlari bir xil qoladi"
+      - "Faqat TTL: router uni 1 ga kamaytiradi, header'larning qolgan baytlari o'zgarmay o'tadi"
+      - "IP manzillar va portlar: oddiy router har hop'da manba manzili va portini o'zinikiga almashtiradi"
+      - "Hech narsa: router paketni faqat o'qiydi va frame'ni keyingi link'ga aynan o'sha holda uzatadi"
+      - "MAC manzillar, TTL va IPv4 header checksum; TCP segment va HTTP baytlari o'zgarmaydi"
     answer: 3
     explain: "Router har link uchun yangi Ethernet frame yasaydi (MAC manzillar shu link'ning ikki uchi), TTL'ni 1 ga kamaytiradi va header o'zgargani uchun IPv4 checksum'ni qayta hisoblaydi. IP manzil va portlar oddiy router'da o'zgarmaydi (ularni faqat NAT o'zgartiradi, 23-dars). Faqat TTL deyilsa checksum'ni unutgan bo'lasiz, 'hech narsa' esa MAC va TTL'ni inkor qiladi."
   - q: "Tarmoq kartasi 60 baytli Ethernet frame (FCS'siz) qabul qildi, ichida IPv4 va TCP header'lari 20 baytdan, qolgani nol baytlar. IPv4 total length maydoni 40. Segment nechta ilova bayti olib yuribdi?"
     options:
-      - "0: 14 + 20 + 20 = 54 bayt, qolgan 6 bayt Ethernet minimal o'lcham uchun qo'shilgan padding"
-      - "6: frame 60 bayt, header'lar 54 bayt"
-      - "26: IPv4 payload'dan TCP header ayirilgan"
-      - "46: Ethernet payload'ining minimal o'lchami"
+      - "0 bayt: 14 + 20 + 20 = 54, qolgan 6 bayt minimal o'lcham uchun padding"
+      - "6 bayt: frame 60 bayt, header'lar 54 bayt, qoldiq ilova ma'lumoti"
+      - "26 bayt: 46 baytlik Ethernet payload'idan TCP header'i ayiriladi"
+      - "46 bayt: Ethernet payload'ining minimal o'lchami ilova ma'lumotiga teng"
     answer: 0
     explain: "Ilova ma'lumotining uzunligi IPv4 total length (40) dan IP header (20) va TCP header (20) ayirib topiladi: 0. Ethernet minimal frame uchun qisqa payload'ga padding qo'shadi, padding IP paketning bir qismi emas. Frame uzunligidan hisoblash (6 bayt) padding'ni ma'lumot deb xato qabul qiladi."
   - q: "Qabul qiluvchi host Ethernet frame'ni oldi, ichida IPv4 paket. Paket ichidagi segment TCPmi yoki UDPmi ekanini qaysi maydon aytadi?"
     options:
-      - "Ethernet header'idagi EtherType"
-      - "Manzil portining raqami: 80 va 443 TCP, 53 esa UDP"
-      - "IPv4 header'idagi protocol maydoni (6 - TCP, 17 - UDP)"
-      - "TCP yoki UDP header'ining birinchi bayti"
+      - "Ethernet header'idagi EtherType: u transport protokolini aytadi"
+      - "Manzil portining raqami: 80 va 443 TCP'ga, 53 esa UDP'ga tegishli ekani shundan bilinadi"
+      - "IPv4 header'idagi protocol maydoni: undagi 6 qiymati TCP, 17 qiymati esa UDP"
+      - "TCP yoki UDP header'ining birinchi bayti: unda protokol turi turadi"
     answer: 2
     explain: "EtherType faqat frame ichida IPv4, IPv6 yoki ARP borligini aytadi (0x0800, 0x86dd, 0x0806). Keyingi qatlamni IP protocol maydoni tanlaydi. Port esa segment allaqachon TCP yoki UDP deb aniqlangandan keyin ilovani (socket'ni) tanlaydi, shuning uchun port bo'yicha transport protokolini aniqlab bo'lmaydi (53 port DNS'da ikkala protokolda ham ishlatiladi). Transport header'ning o'zi turini aytmaydi: uni o'qish uchun turi oldindan ma'lum bo'lishi kerak."
   - q: "100 baytli JSON'ni TCP orqali Ethernet'da yuboryapsiz (TCP options yo'q, IPv4 options yo'q). FCS bilan hisoblaganda Ethernet, IPv4 va TCP header'lari jami necha bayt qo'shadi va frame'ning qancha qismi foydali ma'lumot?"
     options:
-      - "40 bayt, foydali ulush 71%"
-      - "58 bayt (14 + 20 + 20 + 4), foydali ulush 100 / 158, ya'ni 63% atrofida"
-      - "54 bayt, foydali ulush 65%"
-      - "78 bayt, foydali ulush 56%"
+      - "40 bayt (20 + 20): Ethernet header'i hisoblanmaydi, foydali ulush 100 / 140, ya'ni 71%"
+      - "58 bayt (14 + 20 + 20 + 4), foydali ulush 100 / 158, ya'ni 63%"
+      - "54 bayt (14 + 20 + 20): FCS header emas, foydali ulush 100 / 154, ya'ni 65%"
+      - "78 bayt (1-darsdagi HTTP so'rov uzunligi kabi), foydali ulush 100 / 178, ya'ni 56%"
     answer: 1
     explain: "Ethernet header 14, IPv4 20, TCP 20 va Ethernet FCS 4: jami 58 bayt, frame 158 bayt. 54 baytda FCS hisobga olinmagan, 40 faqat IP va TCP, 78 esa HTTP so'rov uzunligi bo'lib (1-darsdagi misol) header yig'indisi emas. Kichik xabarlarda header'lar ulushi katta, shuning uchun ko'p mayda so'rovlar o'rniga ularni birlashtirish samaraliroq."
   - q: "Ilovangiz TLS'ni o'zi boshqaradi (Node.js `tls`). Yo'ldagi router bu trafikdan nimani o'qiy oladi?"
     options:
-      - "Hamma narsani, chunki TLS faqat ilova qatlamida ishlaydi"
-      - "Faqat Ethernet header'ini: IP header ham shifrlangan"
-      - "Ilovaning HTTP URL va header'larini, lekin tanani emas"
-      - "Ethernet va IPv4 header'larini, odatda TCP port va flag'larni ham; TLS ichidagi HTTP baytlarini emas"
+      - "Hamma narsani: TLS kalitlari ulanish boshida ochiq yuborilgani uchun router HTTP'ni ocha oladi"
+      - "Faqat Ethernet header'ini: TLS IP va TCP header'larini ham HTTP baytlari bilan birga shifrlaydi"
+      - "HTTP URL va header'larini o'qiydi, chunki TLS faqat so'rov va javob tanasini shifrlaydi"
+      - "Ethernet va IPv4 header'larini, odatda TCP portlarini ham; TLS ichidagi HTTP'ni esa o'qiy olmaydi"
     answer: 3
     explain: "TLS faqat TCP segmentning payload'ini shifrlaydi. IP va TCP header'lari ochiq, shuning uchun router, firewall va ECMP hash manzil va portlarni ko'radi. HTTP so'rovi (URL, header'lar, tana) TLS ichida va yo'ldagi qurilmalarga ko'rinmaydi. IP header'ni shifrlash router'ni yo'nalishsiz qoldirardi: shifrlangan IP tunnel (VPN) alohida ichki va tashqi header'lar bilan ishlaydi (98-dars)."
 task:

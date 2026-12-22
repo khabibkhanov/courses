@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Nega bu zanjirda CI workflow klasterga `kubectl apply` qilmaydi, balki config repo'ga yangi image tag yozadi?"
     options:
-      - "`kubectl` GitHub Actions'da ishlamaydi"
-      - "Pull modelida klaster hisob ma'lumotlari klasterning o'zida qoladi: CI faqat registry va config repo'ga yozadi, Argo CD Git bilan klaster holatini moslashtiradi, har o'zgarish Git tarixida qoladi"
-      - "Config repo CI'dan tezroq ishlaydi"
-      - "Argo CD image yig'ishi uchun kerak"
+      - "GitHub Actions runner'larida `kubectl` ishlamaydi, shuning uchun yo'l Git orqali"
+      - "Klaster kalitlari CI'da turmaydi va har bir o'zgarish Git tarixida saqlanib qoladi"
+      - "`kubectl apply` sekin, config repo orqali esa deploy ancha tezroq yetib boradi"
+      - "Argo CD image'ni o'zi yig'adi va buning uchun config repo'dagi tag'ni o'qiydi"
     answer: 1
     explain: "Push modelida CI'da klaster kalitlari turadi va kim nimani deploy qilgani faqat CI log'ida qoladi. Pull modelida (80-dars) CI'ga klasterga kirish kerak emas, holat esa Git'da: rollback `git revert`, audit `git log`. `kubectl` Actions'da ishlaydi, lekin bu yondashuvning xavfsizlik va audit afzalliklari yo'qoladi."
   - q: "Rollout paytida yangi versiya (`sha-3333333`) ishga tushgach crash qildi. Laboratoriyada `maxUnavailable: 0` va readiness probe bor edi. Foydalanuvchilarga nima bo'ldi va nega?"
     options:
-      - "Hamma so'rovlar xato berdi, chunki barcha pod'lar almashtirildi"
-      - "Trafikning yarmi xato berdi"
-      - "Hech narsa: yangi pod hech qachon Ready bo'lmadi, shuning uchun eski pod'lar o'chirilmadi va trafikni qabul qilishda davom etdi; rollout shunchaki to'xtab qoldi"
-      - "Kubernetes avtomatik ravishda eski versiyaga qaytdi"
+      - "Hamma so'rov xato oldi, chunki rollout eski pod'larning barchasini almashtirdi"
+      - "So'rovlarning yarmi xato oldi, chunki trafik eski va yangi pod'larga teng bo'lindi"
+      - "Hech narsa: yangi pod Ready bo'lmadi, eskilari trafikni olishda davom etdi"
+      - "Qisqa uzilish bo'ldi, keyin Kubernetes o'zi avvalgi versiyaga rollback qildi"
     answer: 2
     explain: "`maxUnavailable: 0` bilan eski pod faqat yangisi Ready bo'lgandan keyin o'chiriladi (53-dars). Yangi pod `CrashLoopBackOff`/`Error` holatida qolgani uchun eski pod'lar saqlandi, so'rov xatolari 0. Lekin Kubernetes o'zi rollback qilmaydi: `rollout status` vaqt tugashi bilan xato beradi va qaytarish odamning (yoki progressive delivery'ning, 82-dars) ishi."
   - q: "Argo CD'da `selfHeal: true`. Rollout buzilgach navbatchi `kubectl rollout undo` qildi. Bir necha daqiqadan keyin Deployment yana buzuq versiyada. Nega?"
     options:
-      - "`rollout undo` Kubernetes'da ishlamaydi"
-      - "Argo CD image'ni qayta yig'adi"
-      - "Git hali buzuq tag'ni ko'rsatadi: selfHeal klaster holati Git'dan chetga chiqqanini ko'rib, uni Git holatiga qaytaradi; to'g'ri qaytarish Git'da (`git revert`)"
-      - "Navbatchida RBAC huquqi yetmagan"
+      - "`rollout undo` faqat ConfigMap'ni qaytaradi, image tag'i buzuqligicha qoladi"
+      - "Argo CD image'ni buzuq commit'dan qayta yig'ib, klasterga o'zi yuklaydi"
+      - "Git'da hali buzuq tag turibdi: selfHeal klasterni yana Git holatiga qaytaradi"
+      - "Navbatchining RBAC huquqi yetmagan, shuning uchun `undo` bajarilmay qolgan"
     answer: 2
     explain: "Hujjatga ko'ra selfHeal klasterdagi qo'lda o'zgartirishni Git holatiga qaytaradi. GitOps'da haqiqat manbai Git, shuning uchun incident'da qaytarish ham Git commit orqali bo'ladi. Navbatchi avtomatik sync'ni vaqtincha to'xtatishi mumkin, lekin keyin baribir Git'ni tuzatishi shart."
   - q: "SLO 99.9% / 30 kun. Hodisada 40 daqiqa davomida so'rovlarning 3% xato berdi. Error budget'ning qancha qismi sarflandi?"
     options:
-      - "Hammasi: 40 daqiqa budjet 43 daqiqadan kam, demak deyarli to'liq"
-      - "2.8% atrofida: 40 daqiqa x 3% = 1.2 daqiqa to'liq ishlamaslikka teng, budjet 43.2 daqiqa"
-      - "3%: xato ulushi budjet ulushiga teng"
-      - "40/43.2 = 93%"
+      - "Deyarli hammasi: 40 daqiqa 43 daqiqalik budjetga teng"
+      - "2.8% atrofida: 1.2 daqiqa, budjet esa 43.2 daqiqa"
+      - "3% atrofida: xato ulushi budjet ulushiga tengdir"
+      - "93% atrofida: 40 / 43.2, chunki xato vaqti to'liq"
     answer: 1
     explain: "Budjet to'liq ishlamaslik daqiqalarida o'lchanadi: 30 kun x 0.1% = 43.2 daqiqa. 3% xato 40 daqiqa davom etsa, bu 1.2 daqiqalik to'liq uzilishga teng (40 x 0.03), ya'ni budjetning 1.2 / 43.2 = 2.8% i. Burn rate shu vaqtda 0.03 / 0.001 = 30. Xato ulushini vaqtga ko'paytirmasdan taqqoslash keng tarqalgan xato."
   - q: "Multiwindow alert `1h` va `5m` oynalarning ikkalasi chegaradan oshganda ishlaydi. Hodisa tugaganidan 5 daqiqa o'tgach `1h` hali yuqori, `5m` esa past. Alert holati?"
     options:
-      - "Resolved: qisqa oyna past, shart `and` bilan bog'langan va endi bajarilmaydi"
-      - "Firing davom etadi, chunki soatlik oyna hali yuqori"
-      - "Alert xato holatiga tushadi"
-      - "Alert ikki baravar ko'p xabar yuboradi"
+      - "Resolved: `and` sharti qisqa oyna pastga tushgach bajarilmaydi"
+      - "Firing qoladi, chunki soatlik oyna hali chegaradan yuqori"
+      - "Pending'ga qaytib, `1h` oyna ham tushguncha yopilmay turadi"
+      - "Firing qoladi, chunki resolved uchun `repeat_interval` o'tishi kerak"
     answer: 0
     explain: "Uzun oyna alert'ni sezilarli budjet yonganda ishga tushiradi (shovqinli qisqa sakrashlarni filtrlaydi), qisqa oyna esa hodisa tugagach tez resolved qiladi. Laboratoriyadagi timeline'da shu ko'rinadi: Fast alert hodisa tugagandan keyin bir necha daqiqada resolved bo'ldi, soatlik oyna esa hali yuqori edi."
   - q: "Rollout paytida nega `preStop: sleep` bo'lmaganda ham `maxUnavailable: 0` xatoni to'liq yo'qotmaydi?"
     options:
-      - "`maxUnavailable` faqat pod sonini saqlaydi; pod o'chirilganda Service endpoint'dan chiqishi kube-proxy'ga bir lahza kech yetadi, shuning uchun pod SIGTERM olgach ham ozgina vaqt trafik oladi, preStop sleep shu oraliqni yopadi"
-      - "`preStop` pod'ni tezroq o'chiradi"
-      - "`maxUnavailable: 0` faqat Recreate strategiyasida ishlaydi"
-      - "Xatolar faqat yangi pod'larda bo'ladi"
+      - "Endpoint olib tashlanishi kube-proxy'ga kechroq yetadi va o'layotgan pod hali trafik oladi"
+      - "`preStop` bo'lmasa kubelet eski pod'ni yangisi Ready bo'lishidan oldin o'chiradi"
+      - "`maxUnavailable: 0` faqat Recreate strategiyasida ishlaydi, RollingUpdate'da emas"
+      - "Readiness probe yangi pod'ni ishga tushmasdan oldin Service'ga qo'shib yuboradi"
     answer: 0
     explain: "55-darsdagi mexanizm: endpoint o'chirilishi va SIGTERM parallel ketadi. Laboratoriya modeli ataylab kube-proxy'ni 1 soniya kechiktiradi, shuning uchun preStop'siz har o'chgan pod uchun qisqa xato oynasi qoladi. preStop sleep bu oynani yopadi: pod to'xtashdan oldin trafik oqimi tugaydi."
 task:

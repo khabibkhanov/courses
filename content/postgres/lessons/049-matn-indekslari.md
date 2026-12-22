@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Ma'lumotlar bazasi en_US.UTF-8 locale'da yaratilgan, name ustida oddiy B-tree indeks bor. WHERE name LIKE 'abc%' nima uchun odatda indeksdan foydalanmaydi?"
     options:
-      - "LIKE operatori hech qachon indeks ishlatmaydi"
-      - "Locale tartibida 'abc' bilan boshlanadigan qatorlar ketma-ket joylashmasligi mumkin, shuning uchun prefiksni name >= 'abc' AND name < 'abd' diapazoniga aylantirib bo'lmaydi"
-      - "B-tree faqat sonlarni indekslaydi"
-      - "Chunki LIKE katta-kichik harfni farqlaydi"
+      - "LIKE operatori B-tree opclass'lariga kirmaydi va u bilan ishlamaydi"
+      - "Locale tartibida prefiksni >= va < oralig'iga aylantirib bo'lmaydi"
+      - "en_US.UTF-8 da B-tree matnni emas, uning hash kodini tartiblab saqlaydi"
+      - "LIKE registrni farqlaydi, en_US indeksi esa registrsiz tartiblangan"
     answer: 1
     explain: "Prefiks qidiruvi diapazonga aylantirilishi uchun indeks tartibi qator bo'yicha belgi-belgi (bayt tartibida) bo'lishi kerak. Locale qoidalari esa tinish belgilarini, registrni va diakritiklarni boshqacha tartiblaydi. Hujjat non-C locale'da oddiy indeks LIKE uchun ishlatilmasligini va yechim xxx_pattern_ops yoki C collation ekanini aytadi."
   - q: "text_pattern_ops indeksi yaratildi. U qaysi so'rovga yaramaydi?"
     options:
-      - "WHERE name LIKE 'abc%'"
-      - "WHERE name = 'abcdef'"
-      - "WHERE name >= 'abc' AND name < 'abd' va ORDER BY name"
-      - "WHERE name ~ '^abc'"
+      - "WHERE name LIKE 'abc%' (prefiks bo'yicha qidiruv)"
+      - "WHERE name = 'abcdef' (to'liq qiymat tengligi)"
+      - "WHERE name >= 'abc' AND name < 'abd' ORDER BY name"
+      - "WHERE name ~ '^abc' (boshiga bog'langan regex)"
     answer: 2
     explain: "Pattern ops indeksi qiymatlarni belgi-belgi solishtiradi va locale tartibini bilmaydi, shuning uchun < <= > >= va ORDER BY uchun oddiy opclass'li indeks kerak. Hujjatga ko'ra tenglik so'rovlari pattern_ops indeksidan foydalana oladi. Laboratoriyada ikkala indeks yonma-yon turdi va planner so'rov turiga qarab mosini tanladi."
   - q: "Katalogda WHERE title ILIKE '%cde%' so'rovi jadvalni to'liq skanerlaydi. Qaysi indeks uni tezlashtiradi?"
     options:
-      - "title ustida oddiy B-tree"
-      - "title ustida text_pattern_ops B-tree"
-      - "title ustida hash indeks"
-      - "title ustida GIN indeks, gin_trgm_ops bilan (pg_trgm kengaytmasi)"
+      - "title ustida oddiy B-tree, C collation bilan"
+      - "title ustida text_pattern_ops bilan B-tree"
+      - "title ustida hash indeks, tenglik opclass'i"
+      - "title ustida gin_trgm_ops bilan GIN (pg_trgm)"
     answer: 3
     explain: "B-tree va hash chap-langarli bo'lmagan pattern'ni (boshida % bor) qidira olmaydi. pg_trgm trigram'larni indekslaydi va LIKE, ILIKE hamda regex uchun to'liq indeks qidiruvi beradi: pattern boshida % bo'lishi to'sqinlik qilmaydi. Laboratoriyada Seq Scan 319 buffer, trigram indeksi 124 buffer sarfladi."
   - q: "gin_trgm_ops indeksi bor. WHERE title ILIKE '%cd%' (ikki harf) so'rovi nima uchun indeksdan foydalanmadi?"
     options:
-      - "Ikki harfli pattern'dan uchlik (trigram) olib bo'lmaydi, indeks qidiruvi uchun kalit yo'q"
-      - "ILIKE indeksni hech qachon ishlatmaydi"
-      - "GIN indeks faqat to'liq so'zlarni qidiradi"
-      - "Chunki pattern kichik harfda"
+      - "Ikki harfdan trigram chiqmaydi, indeksda qidiradigan kalit yo'q"
+      - "ILIKE indeksni ishlatmaydi: gin_trgm_ops LIKE uchun mo'ljallangan"
+      - "gin_trgm_ops to'liq so'zlarni saqlaydi, 'cd' esa alohida so'z emas"
+      - "Pattern kichik harfda yozilgan, trigramlar esa katta harfda saqlanadi"
     answer: 0
     explain: "Trigram uch ketma-ket belgi. Ikki belgi kalit hosil qilmaydi, hujjatga ko'ra trigram'siz pattern to'liq indeks skaneriga aylanadi, planner esa jadvalni to'liq skanerlashni afzal ko'radi. Laboratoriyada '%cde%' Bitmap Index Scan bilan, '%cd%' esa Seq Scan bilan bajarildi."
   - q: "Foydalanuvchi 'postgress' deb yozdi va 'postgres' yozuvini topish kerak. pg_trgm'ning qaysi vositasi bu uchun mos?"
     options:
-      - "title = 'postgress'"
-      - "% operatori (similarity) yoki <-> masofa bilan tartiblash, gist_trgm_ops yoki gin_trgm_ops indeksi bilan"
-      - "ORDER BY length(title)"
-      - "Faqat full-text search tsvector"
+      - "title = 'postgress' sharti: B-tree eng yaqin qiymatni o'zi topib beradi"
+      - "pg_trgm'ning % similarity operatori yoki <-> masofa bo'yicha tartiblash"
+      - "ORDER BY length(title): uzunligi yaqin yozuvlar o'xshash deb olinadi"
+      - "Full-text search: to_tsquery imlo xatosi bor so'zni o'zi to'g'rilaydi"
     answer: 1
     explain: "Similarity ikki matnning umumiy trigram'lari ulushini sanaydi, % operatori esa similarity pg_trgm.similarity_threshold dan (standart 0.3) katta bo'lsa rost beradi. KNN tartiblash (title <-> 'matn') faqat GiST bilan indeksdan olinadi, GIN esa bu tartiblashni qo'llamaydi."
   - q: "Operatsion tizim yangi major versiyaga yangilandi va glibc collation'lari o'zgardi. Sizning indekslaringizga nima bo'lishi mumkin?"
     options:
-      - "Hech narsa: indeks collation'dan mustaqil"
-      - "Indekslar o'chib ketadi"
-      - "Indeksdagi tartib eski qoidalarga mos, yangi qoidalarga esa mos emas: indeks buzilgan hisoblanadi, uni REINDEX bilan qayta qurish va ALTER COLLATION ... REFRESH VERSION bilan versiyani yangilash kerak"
-      - "Faqat UNIQUE indekslar buziladi"
+      - "Hech narsa: indeks saralash tartibini o'zida saqlaydi, collation'ga bog'liq emas"
+      - "Glibc yangilanganda PostgreSQL matn indekslarini o'chirib, qaytadan quradi"
+      - "Indeks tartibi yangi qoidalarga mos kelmay qoladi: uni REINDEX qilish kerak"
+      - "UNIQUE indekslar buziladi, oddiy indekslar esa tartibni o'zi moslab oladi"
     answer: 2
     explain: "Hujjatga ko'ra collation ta'rifi o'zgarishi indekslarni buzishi mumkin, chunki tizim saqlangan obyektlar ma'lum tartibda deb hisoblaydi. Bunday holda collation'ga bog'liq obyektlarni REINDEX bilan qayta qurish kerak, so'ng ALTER COLLATION ... REFRESH VERSION versiyani yangilaydi (bu buyruq qayta qurish to'g'ri bajarilganini tekshirmaydi)."
   - q: "Bazaning collation'i C. text ustidagi oddiy B-tree indeks LIKE 'abc%' ni bajara oladimi?"
     options:
-      - "Ha: C collation'da tartib bayt bo'yicha, shuning uchun oddiy opclass'li indeks prefiks qidiruviga yaraydi va pattern_ops kerak emas"
-      - "Yo'q: LIKE uchun doim pattern_ops kerak"
-      - "Faqat varchar ustunlarida"
-      - "Faqat ICU collation bilan"
+      - "Ha: C collation'da tartib bayt bo'yicha, pattern_ops kerak emas"
+      - "Yo'q: LIKE uchun istalgan collation'da text_pattern_ops kerak"
+      - "Ha, lekin ustun turi varchar bo'lsa, text ustunida esa yo'q"
+      - "Yo'q: buning uchun C emas, ICU collation'li indeks kerak bo'ladi"
     answer: 0
     explain: "Hujjat: C locale'dan foydalansangiz xxx_pattern_ops kerak emas, chunki oddiy opclass'li indeks C locale'da pattern-matching so'rovlar uchun yaraydi. Shu sababli kamdan-kam hollarda C collation'li alohida indeks (name COLLATE \"C\") ham yechim bo'ladi."
 task:

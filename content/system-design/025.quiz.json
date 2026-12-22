@@ -26,10 +26,10 @@
     {
       "q": "Redis Cluster ga 3 ta yangi tugun qo'shildi, lekin bitta tugun hamon 100% CPU va tarmoqda. Eng ehtimolli sabab va yechim?",
       "options": [
-        "Slot lar qayta taqsimlanmagan, shuning uchun rebalance qilish kifoya",
-        "Replikalar yetarli emas, shuning uchun yana replika qo'shish kerak",
-        "Hot key: kalit bitta slot da, shuning uchun lokal L1 cache yoki kalit nusxalari kerak",
-        "maxmemory juda kichik, shuning uchun uni oshirish kerak"
+        "Slot'lar qayta taqsimlanmagan: yana bir bor rebalance qilish muammoni yopadi",
+        "Replikalar yetarli emas: yana replika qo'shilsa, primary yozuvlari bo'linadi",
+        "Hot key bitta slot'da: lokal L1 cache yoki kalit nusxalari kerak",
+        "`maxmemory` juda kichik: uni oshirish CPU va tarmoq yuklamasini kamaytiradi"
       ],
       "answer": 2,
       "why": "Kalit doim bitta slot ga tushadi, tugun qo'shish uni bo'lmaydi. Hot key ni ilova tomonida cache lash yoki nusxalash kerak."
@@ -37,10 +37,10 @@
     {
       "q": "Cache-aside da yozuvchi bazani yangilab, keyin cache dan kalitni DEL qiladi. Qaysi tartib eskirgan qiymat qolish oynasini toraytiradi va nega?",
       "options": [
-        "Avval DEL, keyin baza: cache bo'sh turgan payt o'quvchilar bazadan yangi qiymatni oladi",
-        "Avval baza, keyin DEL: eski qiymat faqat juda sekin o'quvchi tufayli qaytib kirishi mumkin",
-        "Tartib farq qilmaydi, chunki DEL buyrug'ining o'zi atomar bajariladi",
-        "Avval DEL, keyin baza, chunki baza commit i odatda DEL dan sekinroq tugaydi"
+        "Avval DEL, keyin baza: o'quvchilar bo'sh cache'ni ko'rib, yangi qiymatni oladi",
+        "Avval baza, keyin DEL: eski qiymat faqat juda sekin o'quvchi tufayli qaytadi",
+        "Tartib farq qilmaydi: DEL atomar bo'lgani uchun eski qiymat qaytib kirmaydi",
+        "Avval DEL, keyin baza: baza commit'i DEL'ni o'zi bilan atomar qilib qo'yadi"
       ],
       "answer": 1,
       "why": "DEL dan keyin baza yangilanguncha o'tgan vaqtda o'quvchi eski qiymatni cache ga yozishi oson. Avval baza yangilansa, bu faqat o'quvchi juda sekin bo'lganda sodir bo'ladi. TTL va lease baribir kerak."
@@ -71,9 +71,9 @@
       "q": "Hujumchi bazada mavjud bo'lmagan 10^9 xil tasodifiy ID bilan so'rov yubormoqda, har ID bir marta uchraydi. Qaysi himoya ishlamaydi?",
       "options": [
         "Negative caching: har ID bir marta uchragani uchun 'yo'q' belgisi qayta ishlatilmaydi",
-        "Mavjud kalitlar Bloom filteri, u mavjud bo'lmagan ID larni bazagacha o'tkazmaydi",
-        "ID formati va imzosini (HMAC) tekshirish, noto'g'ri ID larni darhol rad etish",
-        "So'rovlar tezligini cheklash (rate limiting), hujumchi IP lari va kalit bo'yicha"
+        "Mavjud kalitlar Bloom filteri: yo'q ID'larning ko'pini bazaga o'tkazmaydi",
+        "ID formati va HMAC imzosini tekshirib, noto'g'ri ID'larni darhol rad etish",
+        "Hujumchi IP'lari bo'yicha rate limiting bilan so'rovlar tezligini cheklash"
       ],
       "answer": 0,
       "why": "Negative cache faqat takrorlanuvchi 'yo'q' kalitlarga yordam beradi. Tasodifiy ID larda har so'rov miss, shuning uchun Bloom filter, tekshirish va rate limiting kerak."
@@ -92,10 +92,10 @@
     {
       "q": "Hot key 50 ta app instance tomonidan o'qiladi, jami 20 000 so'rov/s. Har instance da 1 soniyalik L1 cache qo'shildi. Redis ga taxminan qancha so'rov boradi?",
       "options": [
-        "20 000 so'rov/s: L1 hot key ga yordam bermaydi",
-        "~50 so'rov/s: har instance sekundiga bir marta yangilaydi",
-        "400 so'rov/s",
-        "1 so'rov/s"
+        "Taxminan 20 000 so'rov/s",
+        "Taxminan 50 so'rov/s",
+        "Atigi 400 so'rov/s",
+        "Atigi 1 so'rov/s"
       ],
       "answer": 1,
       "why": "Har instance TTL (1 s) ichida kalitni bir marta Redis dan oladi: 50 / 1 s = 50 so'rov/s. Narxi: instance lar o'rtasida 1 soniyagacha eskirish."
@@ -103,10 +103,10 @@
     {
       "q": "Ko'p regionli tizimda yozish primary ga ketadi, o'qish esa lokal replikadan. Yozgandan keyin cache dan DEL qilinadi, lekin cache baribir eski qiymat bilan qayta to'lmoqda. Eng ishonchli yechim?",
       "options": [
-        "TTL ni oshirish, shunda cache kamroq yangilanadi va eski qiymat kamroq uchraydi",
-        "Cache ni butunlay o'chirib, hamma o'qishni to'g'ridan-to'g'ri bazaga yo'naltirish",
-        "DEL ni ketma-ket ikki marta yuborish, shunda eski qiymat albatta o'chadi",
-        "Invalidatsiyani replika o'zgarishni qo'llagandan keyin, bazaning o'zgarish oqimidan (CDC) qilish"
+        "TTL'ni ancha oshirish: cache kamroq yangilanadi va eski qiymat kam tushadi",
+        "Cache'ni o'chirib, barcha o'qishlarni lokal replikaning o'ziga yo'naltirish",
+        "DEL'ni yozishdan keyin darhol ketma-ket ikki marta yuborib, natijani mustahkamlab qo'yish",
+        "Invalidatsiyani replika o'zgarishni qo'llagach, o'zgarish oqimidan (CDC) qilish"
       ],
       "answer": 3,
       "why": "DEL replika yangilanmasdan oldin kelsa, keyingi miss eski qiymatni replikadan o'qiydi. Replikaning o'zi qo'llagan o'zgarishlar asosidagi invalidatsiya tartibni to'g'ri saqlaydi."

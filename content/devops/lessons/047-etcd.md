@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Jamoa control plane uchun 4 ta etcd member o'rnatdi: \"3 dan ko'proq, demak ishonchliroq\". Raft kvorumi nuqtai nazaridan bu to'g'rimi?"
     options:
-      - "To'g'ri: 4 member 2 ta nosozlikka chidaydi"
-      - "To'g'ri: 4 member 3 tadan tezroq yozadi"
-      - "Yo'q: kvorum 3 (4/2+1), shuning uchun 4 member ham faqat 1 ta nosozlikka chidaydi, xuddi 3 member kabi, lekin ko'proq resurs va yozishda ko'proq tasdiq kerak. Toq son (3 yoki 5) tejamkorroq"
-      - "Yo'q: etcd faqat 1 ta member bilan ishlaydi"
+      - "Ha: 4 member 2 tasi qulasa ham qolgan ikkitasi bilan yozishda davom etadi"
+      - "Ha: qo'shimcha member yozuvni ikki juftga bo'lib, commit'ni tezlashtiradi"
+      - "Yo'q: kvorum 3, shuning uchun 4 member ham atigi 1 ta nosozlikka chidaydi"
+      - "Yo'q: juft sonli klasterda Raft leader saylay olmaydi va yozuv qabul qilmaydi"
     answer: 2
     explain: "Yozuv commit bo'lishi uchun a'zolarning ko'pchiligi (n/2 + 1) tasdiqlashi kerak. 3 member: kvorum 2, 1 ta nosozlik. 4 member: kvorum 3, yana 1 ta nosozlik. 5 member: kvorum 3, 2 ta nosozlik. Juft son qo'shimcha nosozlik chidamliligini bermaydi, lekin tarmoq bo'linishida teng bo'linish xavfini oshiradi."
   - q: "Ikki mijoz Deployment'ni o'qidi (resourceVersion 1011). Birinchisi yozdi (1012). Ikkinchi `PUT` qildi va `409 Conflict: the object has been modified` oldi. Nima to'g'ri harakat?"
     options:
-      - "Obyektni qayta o'qish, o'z o'zgarishini yangi nusxaga qo'llash va yana yozish (retry-on-conflict)"
-      - "Xuddi shu so'rovni o'zgartirmasdan qayta yuborish"
-      - "resourceVersion maydonini manifest'dan o'chirib yozish, shunda server ruxsat beradi"
-      - "Klasterni qayta ishga tushirish"
+      - "Obyektni qayta o'qib, o'z o'zgarishini yangi nusxaga qo'llab, qaytadan yozish"
+      - "Xuddi shu so'rovni o'zgartirmasdan, server qabul qilguncha qayta yuborish"
+      - "Manifest'dan `resourceVersion` ni o'chirib, eski nusxani qayta yozib yuborish"
+      - "API server'ni qayta ishga tushirib, osilib qolgan optimistik qulfni bo'shatish"
     answer: 0
     explain: "409 optimistik qulfning to'g'ri signali: sizning nusxangiz eskirgan. Yagona xavfsiz yo'l yangi nusxani o'qib, o'zgarishni qayta hisoblash. Aynan o'sha so'rovni qayta yuborish yana 409 beradi. `resourceVersion`ni olib tashlash conflict'ni o'chiradi, lekin boshqa odamning o'zgarishini jimgina bosib ketadi (lost update)."
   - q: "`kubectl get cm -o yaml > cm.yaml`, kimdir ConfigMap'ni o'zgartirdi, siz `cm.yaml` ni tahrirlab `kubectl replace -f cm.yaml` qildingiz va `409 Conflict` oldingiz. Agar `cm.yaml` dan `resourceVersion` qatorini o'chirsangiz nima bo'ladi?"
     options:
-      - "Yana 409, chunki replace har doim conflict tekshiradi"
-      - "Server obyektni birlashtiradi (merge), ikkala o'zgarish ham saqlanadi"
-      - "Xato: `resourceVersion` majburiy maydon"
-      - "Replace muvaffaqiyatli bo'ladi va boshqa odamning o'zgarishi jimgina yo'qoladi: sharti yo'q, shuning uchun oxirgi yozuvchi yutadi"
+      - "Yana 409: `replace` `resourceVersion` bo'lmasa ham versiyani solishtiradi"
+      - "Server ikki nusxani maydonma-maydon merge qilib, ikkala o'zgarishni saqlaydi"
+      - "Validatsiya xatosi: `PUT` uchun `resourceVersion` majburiy maydon hisoblanadi"
+      - "Replace muvaffaqiyatli o'tadi va boshqa odamning o'zgarishi jimgina yo'qoladi"
     answer: 3
     explain: "`PUT`da `resourceVersion` bo'lsa, server uni saqlangan versiya bilan taqqoslaydi (compare-and-swap). Yo'q bo'lsa, shart yo'q va PUT to'liq almashtiradi. Real klasterda aynan shunday bo'ldi: `green` o'rniga `red` yozildi, hech qanday ogohlantirishsiz. Replace merge qilmaydi."
   - q: "k3s'da (SQLite/kine) bir ConfigMap `resourceVersion` 5870, boshqa bir Pod'niki 5874. Bu raqamlar nimani bildiradi?"
     options:
-      - "Har obyekt turi o'z hisoblagichiga ega, raqamlar bir-biriga bog'liq emas"
-      - "Ikkalasi ham bitta global revision hisoblagichidan (kine'da jadval qatorining `id`si, etcd'da global revision) olingan: har yozuv uni bittaga oshiradi, shuning uchun raqamlar klasterdagi umumiy yozuvlar tartibini ko'rsatadi"
-      - "5874 Pod 4 marta o'zgargan degani"
-      - "Raqamlar tasodifiy identifikator"
+      - "Har resurs turining o'z hisoblagichi bor, ikki raqam o'zaro bog'liq emas"
+      - "Ikkalasi ham klasterdagi bitta umumiy global revision hisoblagichidan olingan"
+      - "ConfigMap 5870 marta, Pod esa 5874 marta o'zgartirilganini bildiradi"
+      - "Bular obyektning UID'idan hosil qilingan, hech qanday tartibi yo'q tasodifiy identifikatorlar"
     answer: 1
     explain: "Storage'dagi har yozuv yangi revision oladi va `metadata.resourceVersion` aynan shu. Shuning uchun 'fon' (events, lease'lar) yozuvlari ham raqamni oshiradi. Solishtirish faqat bir tur ichida mantiqli (hujjat), lekin raqamning manbai umumiy."
   - q: "Controller uzoq uzilgach `watch?resourceVersion=<eski>` ochdi va `410 Expired: too old resource version` oldi. Bu nima sabab bo'lgan va nima qilinadi?"
     options:
-      - "Server buzilgan, qayta urinish kerak"
-      - "Mijoz tokenining muddati tugagan"
-      - "Server eski revision'larni compaction bilan tozalagan (default 5 daqiqada bir marta): mijoz keshni tashlab, yangi `list` qilib, undan kelgan `resourceVersion` bilan watch'ni qayta boshlaydi"
-      - "Watch faqat bitta marta ochilishi mumkin"
+      - "etcd ma'lumoti buzilgan: watch'ni o'sha versiya bilan qayta ochib turish kerak"
+      - "Controller tokeni eskirgan: yangi token olib, o'sha versiyadan davom etish kerak"
+      - "Compaction tarixni o'chirgan: yangi `list` qilib, watch ochish kerak"
+      - "Watch bir mijozga bir marta beriladi: controller'ni qayta nom bilan ulash kerak"
     answer: 2
     explain: "MVCC har yozuv uchun yangi versiya saqlaydi, compaction eskilarini o'chiradi (aks holda DB cheksiz o'sadi). Tarixi tozalangan versiyadan watch ochib bo'lmaydi: 'kimlar qanday o'zgargan' ma'lumoti yo'q. Relist yangi boshlang'ich nuqta beradi."
   - q: "k3s default'da SQLite bilan ishlayapti. Jamoa ikkinchi server (control plane) node qo'shmoqchi. Nima kerak?"
     options:
-      - "Yangi server'ni `k3s server --server https://...` bilan qo'shsa bo'ladi, SQLite o'zi replikatsiya qiladi"
-      - "Hech narsa: k3s avtomatik ko'chiradi"
-      - "SQLite bir nechta server'ni qo'llamaydi: ma'lumot bazasini embedded etcd (`--cluster-init`, kamida 3 server) yoki tashqi SQL/etcd'ga o'tkazish kerak"
-      - "Faqat agent node qo'shish mumkin, control plane har doim bitta"
+      - "Ikkinchisini `--server` bilan ulash: SQLite ma'lumot fayli node'lar orasida o'zi ko'chib turadi"
+      - "Hech narsa: ikkinchi server qo'shilganda k3s bazani etcd'ga avtomatik o'tkazadi"
+      - "Bazani embedded etcd yoki tashqi SQL'ga o'tkazish: SQLite bitta server'ga mo'ljallangan"
+      - "SQLite faylini NFS'ga qo'yib, ikkala server'ga o'sha bitta faylni ulash kifoya"
     answer: 2
     explain: "kine hujjati: SQLite backend faqat bitta kine nusxasini qo'llaydi, bir nechta server uchun tashqi SQL, NATS yoki embedded etcd kerak. HA'da Raft kvorumi uchun toq sonli server (3 yoki 5). Replikatsiyani SQLite bajarmaydi."
   - q: "API server `etcdserver: mvcc: database space exceeded` xatosini qaytaryapti va yozuvlar rad etilyapti, o'qish ishlayapti. Eng ehtimoliy sabab va yo'l?"
     options:
-      - "Disk to'lgan, diskni tozalash yetarli"
-      - "Kvorum yo'qolgan: member qo'shish kerak"
-      - "Sertifikat muddati tugagan"
-      - "etcd'ning backend o'lchami quota'dan (default 2 GiB) oshib, NOSPACE alarmi yoqilgan: eski revision'lar compaction qilinmagan yoki juda ko'p yozuv (masalan events). Compaction, defragmentatsiya va alarmni o'chirish kerak, sababni topish uchun hajm bo'yicha eng katta resurslarga qarang"
+      - "Node diski 100% to'lgan: log va image'larni o'chirishning o'zi yozuvni tiklaydi"
+      - "etcd kvorumi yo'qolgan: yozishni tiklash uchun yangi member qo'shish kerak"
+      - "etcd sertifikati tugagan: o'qish keshdan beriladi, sertifikatni yangilash kerak"
+      - "etcd quota'si to'lgan: compaction, defrag va alarmni o'chirish kerak"
     answer: 3
     explain: "Quota oshgach etcd faqat o'qish rejimiga o'tadi va alarm bilan yozishni to'xtatadi. Disk to'lmagan bo'lishi mumkin: bu etcd'ning o'z chegarasi. Kvorum yo'qolsa xato boshqacha ('no leader', timeout). Defragmentatsiya compaction'dan keyin bo'sh joyni diskka qaytaradi."
 task:

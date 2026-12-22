@@ -16,60 +16,60 @@ sources:
 quiz:
   - q: "Developer `api.service` ichiga `Wants=postgresql.service` yozdi, `After=` yozmadi. Reboot'dan keyin API ba'zan `ECONNREFUSED` bilan yiqiladi, ba'zan ishlaydi. Sabab nima?"
     options:
-      - "`Wants=` faqat birinchi boot'da ishlaydi, keyingilarida e'tiborga olinmaydi"
-      - "`Wants=` bilan systemd PostgreSQL'ni API'dan keyin ishga tushiradi"
-      - "`Wants=` faqat target unit'larida ishlaydi, service'da e'tiborsiz qoldiriladi"
-      - "`Wants=` unit'ni tranzaksiyaga qo'shadi, lekin tartib o'rnatmaydi: ikkalasi parallel boshlanadi va birinchi so'rov DB tayyor bo'lmasdan kelishi mumkin"
+      - "`Wants=` faqat birinchi boot'da hisobga olinadi, keyin systemd uni keshdan o'qimaydi"
+      - "`Wants=` PostgreSQL'ni API ishga tushib bo'lgandan keyingina boshlashni belgilaydi"
+      - "`Wants=` faqat target'larda ishlaydi, `.service` ichida yozilsa e'tiborsiz qoladi"
+      - "`Wants=` unit'ni tortadi, lekin tartib bermaydi: ular parallel boshlanadi"
     answer: 3
     explain: "Requirement va ordering dependency'lar mustaqil: `Wants=` kimni tortishni, `After=` kim kimdan keyin boshlanishini aytadi. `After=` bo'lmasa ikki unit bir to'lqinda parallel boshlanadi va yutgan tomon tasodifga bog'liq. `Wants=` har boot'da ishlaydi va service'da ham yoziladi, tartibni esa hech qachon o'zi belgilamaydi."
   - q: "`After=postgresql.service` yozilgan, lekin `Wants=`/`Requires=` yo'q. `systemctl start api.service` qilinganda PostgreSQL ishlamayotgan edi. Nima bo'ladi?"
     options:
-      - "systemd PostgreSQL'ni avval ishga tushiradi, chunki `After=` uni talab qiladi"
-      - "API start bo'lmaydi va `dependency failed` xatosi chiqadi"
-      - "PostgreSQL ishga tushmaydi: `After=` faqat ikkalasi ham shu tranzaksiyada bo'lsa tartibni belgilaydi, unit'ni tortmaydi"
-      - "systemd PostgreSQL'ni bir vaqtning o'zida parallel ishga tushiradi"
+      - "Avval PostgreSQL ishga tushadi: `After=` uni ham tranzaksiyaga qo'shadi"
+      - "API start bo'lmaydi: `After=` uchun `dependency failed` xatosi chiqadi"
+      - "PostgreSQL ishga tushmaydi: `After=` faqat tartibni belgilaydi"
+      - "Ikkalasi parallel ishga tushadi: `After=` unit'ni tortib keladi"
     answer: 2
-    explain: "`After=` ordering dependency, u unit'ni tranzaksiyaga qo'shmaydi. Shu sabab tartib kerak bo'lsa ham, unit'ni tortish uchun alohida `Wants=` yoki `Requires=` yoziladi. Birinchi va to'rtinchi variantlar `After=` ni `Requires=` bilan adashtiradi. Ikkinchisi `Requires=` bo'lganda to'g'ri bo'lardi."
+    explain: "`After=` ordering dependency, u unit'ni tranzaksiyaga qo'shmaydi. Shu sabab tartib kerak bo'lsa ham, unit'ni tortish uchun alohida `Wants=` yoki `Requires=` yoziladi. `After=` PostgreSQL'ni o'zi ishga tushiradi yoki parallel tortib keladi degan fikr uni `Requires=`/`Wants=` bilan adashtiradi. `dependency failed` esa `Requires=` bo'lib, PostgreSQL ishga tushmay qolganda chiqardi."
   - q: "Servis `Requires=db.service` va `After=db.service` bilan yozilgan. `db.service` ishga tushishda xato bilan yiqildi. API haqida to'g'ri gap qaysi?"
     options:
-      - "API boshlanmaydi: `After=` bor, shuning uchun dependency yiqilganda systemd uning start job'ini bajarmaydi"
-      - "API baribir ishga tushadi, chunki `Requires=` faqat tartibni belgilaydi"
-      - "API ishga tushadi va keyin systemd uni darhol to'xtatadi"
-      - "systemd `db.service`ni cheksiz qayta urinadi va API'ni kutadi"
+      - "API boshlanmaydi: yiqilgan dependency'dan keyin u umuman start qilinmaydi"
+      - "API baribir ishga tushadi: `Requires=` faqat tartibni belgilaydi, xolos"
+      - "API avval ishga tushadi, so'ng systemd uni darhol to'xtatib qo'yadi"
+      - "systemd `db.service` ni cheksiz qayta urinadi, API esa navbatda kutadi"
     answer: 0
     explain: "systemd.unit hujjatiga ko'ra `Requires=` bo'lgan dependency ishga tushmasa va unga `After=` qo'yilgan bo'lsa, bu unit boshlanmaydi. `Wants=` bo'lganda esa API baribir boshlanardi (laboratoriyadagi ikkinchi jadval). Qayta urinish `Restart=` bilan boshqariladi, dependency bilan emas."
   - q: "Node.js servisi tashqi API'ga start paytida DNS orqali murojaat qiladi. Developer `After=network.target` yozdi, lekin ba'zan boot'da `EAI_AGAIN` oladi. Nima to'g'ri tuzatish?"
     options:
-      - "`After=network.target` ni `Before=network.target` ga almashtirish"
-      - "`Wants=network-online.target` va `After=network-online.target` qo'shish, shuningdek ilovada qayta urinish yozish"
-      - "`Requires=network.target` qo'yish"
-      - "`DefaultDependencies=no` qo'yish"
+      - "`After=network.target` o'rniga `Before=network.target` yozib, tartibni almashtirish"
+      - "`network-online.target` ga `Wants=` va `After=`, ilovada esa qayta urinish"
+      - "`Requires=network.target` qo'shish: shunda DNS tayyor bo'lguncha servis kutib turadi"
+      - "`DefaultDependencies=no` qo'yib, servisni tarmoq bilan birga erta boshlash"
     answer: 1
     explain: "`network.target` passiv unit: start'ni deyarli kechiktirmaydi va interfeys sozlanganini kafolatlamaydi. Sozlangan tarmoq kerak bo'lsa `network-online.target` ga `Wants=` va `After=` yoziladi. Shunda ham ilova tashqi tarmoq uzilishiga chidamli bo'lishi kerak: target faqat boot paytidagi holatni bildiradi. `Before=` va `Requires=` bu masalani hal qilmaydi."
   - q: "Administrator `/usr/lib/systemd/system/api.service` faylini tahrir qilib `Environment=` qo'shdi. Paket yangilangandan keyin o'zgarish yo'qoldi. To'g'ri yo'l qaysi?"
     options:
-      - "Faylga `chattr +i` qo'yish"
-      - "Faylni `/run/systemd/system/` ga ko'chirish"
-      - "`/etc/systemd/system/api.service.d/override.conf` yaratib, o'zgarishni `[Service]` ostida yozish va `systemctl daemon-reload` qilish"
-      - "Paket menejeriga yangilashni taqiqlash"
+      - "Faylga `chattr +i` qo'yib, paket menejeri uni qayta yoza olmaydigan qilish"
+      - "Tahrirlangan faylni `/usr/lib` dan `/run/systemd/system/` ga ko'chirib qo'yish"
+      - "`/etc/systemd/system/api.service.d/` da drop-in yozib, `daemon-reload` qilish"
+      - "Paket menejerida bu paketni hold qilib, yangilanishini butunlay to'xtatish"
     answer: 2
     explain: "`/etc/systemd/system` yuklash yo'lida `/usr/lib/systemd/system` dan oldin turadi va paket yangilanishi unga tegmaydi. Drop-in fayl asosiy fayldan keyin o'qiladi va faqat o'zgarishni saqlaydi (`systemctl edit` shuni yaratadi). `/run` qayta yuklashda tozalanadi, `chattr` paket menejerini sindiradi."
   - q: "`systemctl enable api.service` bajarildi, lekin `systemctl start` qilinmadi. Server qayta yuklandi. Natija nima va nega?"
     options:
-      - "`api.service` ishlamaydi: `enable` faqat qo'lda start qilishni ruxsat beradi"
-      - "Faqat `default.target` grafik bo'lsa ishga tushadi"
-      - "Faqat `Restart=always` bo'lsa ishga tushadi"
-      - "`api.service` ishga tushadi: `[Install]` dagi `WantedBy=multi-user.target` bo'yicha `multi-user.target.wants/` ichida symlink yaratilgan va u `Wants=` sifatida o'qiladi"
+      - "Ishga tushmaydi: `enable` unit'ga qo'lda start qilishga ruxsat beradi, xolos"
+      - "Faqat `default.target` grafik bo'lsa ishga tushadi, serverda esa o'chiq qoladi"
+      - "Faqat unit'da `Restart=always` bo'lsa ishga tushadi, aks holda o'chiq qoladi"
+      - "Ishga tushadi: `enable` yaratgan `.wants/` symlink'i boot paytida o'qiladi"
     answer: 3
     explain: "`enable` hozir hech narsani ishga tushirmaydi: u `[Install]` bo'limi bo'yicha symlink yaratadi. Boot'da `default.target` (odatda `multi-user.target` ni tortadi) `.wants/` katalogidagi har symlink'ni `Wants=` sifatida o'qiydi. Darsdagi `ls -l` chiqishidagi symlink'lar shu. `Restart=` boshqa vazifa (jarayon tushganda qayta ishga tushirish)."
   - q: "Ikki unit bir-birini `After=` bilan ko'rsatgan: `a.service` -> `After=b.service`, `b.service` -> `After=a.service`, ikkalasi `Wants=` bilan tortilgan. `systemd-analyze verify` nima ko'rsatadi?"
     options:
-      - "Ordering tsikli haqida xabar: tranzaksiya tuzib bo'lmaydi va start job'i yaratilmaydi"
-      - "Hech narsa: systemd ular birini ixtiyoriy tanlab boshlaydi"
-      - "Faqat ogohlantirish, ikkalasi parallel ishga tushadi"
-      - "`Requires=` yo'qligi haqida xato"
+      - "Ordering tsikli xabari chiqadi: ikkala `After=` talabini birga bajarib bo'lmaydi"
+      - "Hech narsa: systemd ikkalasidan birini ixtiyoriy tanlab, birinchi boshlaydi"
+      - "`After=` lar bir-birini bekor qiladi va ikkalasi hech qanday xabarsiz parallel boshlanadi"
+      - "`Requires=` yo'qligi sababli `After=` yaroqsiz degan sintaksis xatosi chiqadi"
     answer: 0
-    explain: "Ordering grafi yo'naltirilgan, tsiklsiz bo'lishi kerak. Tsiklda hech bir unit birinchi bo'la olmaydi. Haqiqiy chiqishda systemd 'Found ordering cycle' va 'unfixable cyclic ordering dependency' deb yozadi; darsdagi tahlil ham shu holatni ko'rsatadi. Parallel boshlash faqat ordering bo'lmaganda bo'ladi."
+    explain: "Ordering grafi yo'naltirilgan va tsiklsiz bo'lishi kerak. Tsiklda hech bir unit birinchi bo'la olmaydi. Haqiqiy chiqishda systemd 'Found ordering cycle' va 'unfixable cyclic ordering dependency' deb yozadi; darsdagi tahlil ham shu holatni ko'rsatadi. Parallel boshlash faqat ordering bo'lmaganda bo'ladi."
 task:
   title: "Start to'lqinlarini hisoblash"
   prompt: |

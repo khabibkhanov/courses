@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Paketda ikki fayl: a_first.go va telemetry.go, ikkalasida init() bor. Qaysi biri avval ishlaydi?"
     options:
-      - "Spetsifikatsiya tartibni kafolatlamaydi, tasodifiy"
-      - "telemetry.go, chunki u asosiy fayl"
-      - "Ikkala init bir vaqtda goroutine'larda"
-      - "a_first.go: go buyrug'i fayllarni nom tartibida beradi, init'lar manbada uchrash tartibida chaqiriladi"
+      - "Tasodifiy: go buyrug'i har build'da fayllarni boshqa tartibda beradi"
+      - "telemetry.go, chunki paketning asosiy fayli avval ishlanadi"
+      - "Ikkalasi bir vaqtda, alohida goroutine'larda"
+      - "a_first.go: go buyrug'i fayllarni nom tartibida beradi"
     answer: 3
     explain: "Spetsifikatsiya: init funksiyalari kompilyatorga berilgan tartibda chaqiriladi va build tizimlariga fayllarni leksik nom tartibida berish tavsiya etiladi. Standart go buyrug'i shunday qiladi. Shu sababli fayl nomiga tayanish mo'rt: fayl qayta nomlansa tartib o'zgaradi."
   - q: "var total = base + extra; var base = load(\"base\"); var extra = load(\"extra\") bir faylda shu tartibda. Qaysi tartibda baholanadi?"
     options:
-      - "total, base, extra"
-      - "base, extra, total: bog'liqliklar tayyor bo'lganda baholanadi"
-      - "extra, base, total"
-      - "Kompilyatsiya xatosi: oldindan foydalanish"
+      - "total, base, extra: o'zgaruvchilar qat'iy e'lon tartibida baholanadi"
+      - "base, extra, total: avval bog'liqliklar tayyor qilinadi"
+      - "extra, base, total: bog'liqliklar teskari tartibda"
+      - "Kompilyatsiya xatosi: base e'londan oldin ishlatilgan"
     answer: 1
     explain: "Paket darajasidagi o'zgaruvchi bog'liqliklari tayyor bo'lgan eng birinchi e'lon qilinganini tanlab, qadamma-qadam initsializatsiya qilinadi. total base va extra'ga bog'liq, shuning uchun ular avval baholanadi (base, keyin extra). Funksiya ichidagi tartib bundan farq qiladi."
   - q: "var defaultEnc = registry[\"json\"] va init() ichida registry[\"json\"] = ... bo'lsa, defaultEnc qiymati?"
     options:
-      - "Doim nol qiymat: barcha paket o'zgaruvchilari init'dan oldin baholanadi"
-      - "init natijasi, chunki init oldin ishlaydi"
-      - "Tasodifiy"
-      - "Kompilyatsiya xatosi"
+      - "Nol qiymat: paket o'zgaruvchilari init'dan oldin baholanadi"
+      - "init yozgan qiymat, chunki init paket o'zgaruvchilaridan oldin ishlaydi"
+      - "Tasodifiy: o'zgaruvchi va init tartibi kafolatlanmagan"
+      - "Kompilyatsiya xatosi: registry[\"json\"] hali yozilmagan"
     answer: 0
     explain: "Spetsifikatsiya: avval paketning barcha paket-darajali o'zgaruvchilari initsializatsiya qilinadi, so'ng init funksiyalari chaqiriladi. defaultEnc init'dan oldin baholanib, bo'sh map'dan nol qiymat (interface uchun nil) oladi."
   - q: "import _ \"example.com/l10/a/driver/mem\" nima qiladi?"
     options:
-      - "Paketni import qilmaydi, faqat tekshiradi"
-      - "Paketning eksport qilingan nomlarini hozirgi fayl scope'iga ochadi"
-      - "Paketni dasturga bog'laydi va uning o'zgaruvchi hamda init'larini bajaradi, nomlarga murojaat qilmaydi"
-      - "Paketdan faqat o'zgaruvchilarni oladi, init'ni emas"
+      - "Paketni dasturga bog'lamaydi, faqat kompilyatsiya bo'lishini tekshiradi"
+      - "Paketning eksport qilingan nomlarini prefikssiz fayl scope'iga ochadi"
+      - "Paketni bog'lab, init'larini bajaradi, nomlarini esa fayl scope'iga qo'shmaydi"
+      - "Paketning o'zgaruvchilarini initsializatsiya qiladi, init'ni chaqirmaydi"
     answer: 2
     explain: "Blank import paketni faqat yon ta'sir (initsializatsiya) uchun import qiladi. Misol: ro'yxatga olish init() da bo'ladigan driver paketlari. Nom yaratmaydi, shu sababli 'imported and not used' xatosi ham bo'lmaydi."
   - q: "example.com/ext moduli example.com/l10/a/internal/cfg paketini import qilsa nima bo'ladi?"
     options:
-      - "Ishlaydi, chunki paket eksport qilingan nomlarga ega"
-      - "Faqat go vet ogohlantiradi"
-      - "Faqat run-time xato"
-      - "go buyrug'i qurish bosqichida xato beradi: use of internal package ... not allowed"
+      - "Ishlaydi, chunki cfg paketidagi eksport qilingan nomlar hammaga ochiq"
+      - "Build o'tadi, faqat go vet internal import haqida ogohlantiradi"
+      - "Build o'tadi, lekin import run-time'da internal xatosi bilan to'xtaydi"
+      - "go buyrug'i build'da xato beradi: use of internal package ... not allowed"
     answer: 3
     explain: "internal katalogi go buyrug'ining qoidasi, til spetsifikatsiyasida emas: internal'ning ota katalogi daraxti tashqarisidan import qilish taqiqlangan. Biz buni sandbox'da ikkinchi modul bilan sinadik."
   - q: "var _ Sensor = (*Fuel)(nil) satrining vazifasi?"
     options:
-      - "Run-time'da Fuel ni Sensor'ga aylantiradi"
-      - "Kompilyatsiya vaqtida *Fuel Sensor'ni qondirishini tekshiradi va hech narsa ajratmaydi"
-      - "Global nil pointer yaratadi"
-      - "Fuel metodlarini Sensor'ga qo'shadi"
+      - "Run-time'da nil Fuel pointer'ni Sensor interface qiymatiga aylantiradi"
+      - "*Fuel Sensor'ni qondirishini kompilyatsiya vaqtida tekshiradi"
+      - "Keyin ishlatish uchun global nil Sensor pointer'ini yaratib qo'yadi"
+      - "Sensor interface metodlarini Fuel tipiga avtomatik ravishda qo'shadi"
     answer: 1
     explain: "Blank o'zgaruvchiga tayinlash bog'lanish yaratmaydi, lekin tayinlash qoidalari tekshiriladi. Metod imzosi o'zgarsa, xato paketning o'zida kompilyatsiya vaqtida chiqadi, interface ishlatilgan joyda emas."
 task:

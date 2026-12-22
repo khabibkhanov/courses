@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Artefakt reestrini qachon yuritish kerak?"
     options:
-      - "Engagement tugagach, eslab qolganlar bo'yicha tiklab"
-      - "Faqat kritik topilma bo'lsa"
-      - "Har o'zgarishdan oldin yoki darhol keyin, egasi va teskari amali bilan"
-      - "Mijoz so'raganda"
+      - "Engagement tugagach, jamoa a'zolari eslab qolganlari bo'yicha ro'yxatni tiklaganda"
+      - "Faqat kritik topilmaga olib kelgan o'zgarishlar uchun, qolganlari qaytarilmaydi"
+      - "Har bir o'zgarishdan oldin yoki darhol keyin, egasi va teskari amali bilan"
+      - "Mijoz tozalash hisobotini so'raganda, server loglaridan qayta yig'ib chiqqan holda"
     answer: 2
     explain: "Oxirida tiklashda artefaktlar unutiladi. Reestr o'zgarish paytida yozilsa, tozalash ro'yxat bo'yicha ish bo'ladi va uzilib qolgan engagement'da ham davom ettiriladi."
   - q: "Test akkaunti o'chirildi, lekin uning cloud access key'i haqida hech narsa yozilmagan. Eng to'g'ri harakat?"
     options:
-      - "Akkaunt yo'q, muammo yo'q deb hisoblash"
-      - "Cloud akkauntidagi kalitlar ro'yxatini egasi bilan tekshirib, test davrida yaratilganlarini o'chirish va dalil yozish"
-      - "CloudTrail yozuvlarini o'chirish"
-      - "Keyingi engagement'ga qoldirish"
+      - "Akkaunt o'chirilgani uchun uning kalitlari ham yo'q deb hisoblab, bandni yopish"
+      - "Egasi bilan kalitlar ro'yxatini tekshirib, testda yaratilganini o'chirib, dalil yozish"
+      - "Kalit ishlatilgani ko'rinmasligi uchun tegishli CloudTrail yozuvlarini o'chirish"
+      - "Kalitni hozircha qoldirib, uni keyingi engagement boshida birga tozalash"
     answer: 1
     explain: "Turli tizimdagi kirish vositalari alohida yashaydi. Har biri o'z egasi va tekshiruvi bilan yopiladi. Jurnallarni o'chirish esa hech qachon tozalash emas."
   - q: "Mijoz: \"Test paytidagi loglarni ham tozalab bering, SIEM toza tursin\" deydi. Pentester nima qiladi?"
     options:
-      - "Bajaradi, mijoz egasi"
-      - "Faqat o'z IP'siga tegishli qatorlarni o'chiradi"
-      - "Jurnal xizmatini vaqtincha to'xtatadi"
-      - "Rad etadi va tushuntiradi: jurnallar dalil va auditning bir qismi; test hodisalarini belgilash yoki SIEM'da filtrlash mijoz jamoasining o'z siyosati bilan hal qilinadi"
+      - "Bajaradi: mijoz tizim egasi bo'lgani uchun uning og'zaki so'rovi yetarli"
+      - "Faqat o'z IP manziliga tegishli qatorlarni o'chirib, qolgan jurnalga tegmaydi"
+      - "Jurnal xizmatini vaqtincha to'xtatib, keyingi test hodisalarini yozdirmaydi"
+      - "Rad etadi: jurnal dalildir, test hodisalari o'chirilmay, belgilanadi"
     answer: 3
     explain: "Jurnalni o'chirish yoki yig'ishni to'xtatish izni yashirishdir va haqiqiy hodisani ham ko'mishi mumkin. Test hodisalari belgilanadi, o'chirilmaydi."
   - q: "`4726` hodisasi `pt-test-01` uchun yozildi. Bu tozalash tugaganini isbotlaydimi?"
     options:
-      - "Yo'q: guruh a'zoligi, kalitlar, fayllar, sozlama o'zgarishlari va boshqa tizimlardagi artefaktlar alohida tekshiriladi"
-      - "Ha, akkaunt o'chgani hamma narsa o'chgani"
-      - "Ha, agar alert chiqmagan bo'lsa"
-      - "Yo'q, hodisa hech narsani anglatmaydi"
+      - "Yo'q: guruh, kalit, fayl va boshqa artefaktlar alohida tekshiriladi"
+      - "Ha: akkaunt o'chirilgach, u yaratgan barcha fayl va kalitlar ham avtomatik yo'qoladi"
+      - "Ha: hodisadan keyin alert chiqmagan bo'lsa, tozalash to'liq tugagan hisoblanadi"
+      - "Yo'q: `4726` akkaunt bloklanganini bildiradi, o'chirilganini umuman tasdiqlamaydi"
     answer: 0
     explain: "Hodisa bitta amalni tasdiqlaydi. Reestrdagi har band o'z dalilini oladi."
   - q: "Test davomida tasodifan noma'lum fayl va noma'lum admin akkaunt topildi. Ular sizning reestringizda yo'q. To'g'ri harakat?"
     options:
-      - "Tozalash bilan birga ularni ham o'chirish"
-      - "Hisobot oxirida yozish"
-      - "Akkaunt parolini o'zgartirish"
-      - "Tegmaslik, favqulodda aloqa orqali darhol xabar berish: bu haqiqiy hodisa bo'lishi mumkin"
+      - "Tozalash paytida ularni ham o'chirib, muhitni toza holatda topshirish"
+      - "Ularni yakuniy hisobot oxirida qayd qilib, ishni rejadagidek davom ettirish"
+      - "Noma'lum akkaunt parolini o'zgartirib, faylni karantin papkasiga ko'chirish"
+      - "Tegmasdan, favqulodda aloqa orqali darhol xabar berish kerak"
     answer: 3
     explain: "O'zingiz yaratmagan narsani o'chirish dalilni yo'qotadi. Bu incident response ishi va RoE'dagi aloqa zanjiri ishlaydi."
   - q: "Retest paytida tozalash ham tekshirilishi uchun hisobotga nima kiradi?"
     options:
       - "Artefaktlar ro'yxati, har birining holati, dalili, sanasi va ochiq qolganlari"
-      - "Faqat \"tozalandi\" so'zi"
-      - "Pentester kompyuteridagi buyruqlar tarixi"
-      - "Hech narsa, tozalash ichki ish"
+      - "Tozalash bajarilgani va barcha o'zgarishlar qaytarilgani haqidagi umumiy tasdiq jumlasi"
+      - "Pentester kompyuteridagi buyruqlar tarixining to'liq, tartiblanmagan va izohsiz nusxasi"
+      - "Hech narsa: tozalash pentest jamoasining ichki ishi bo'lib, mijozga hisobot qilinmaydi"
     answer: 0
     explain: "Mijoz o'zi tekshira olishi kerak. Ochiq qolgan band egasi va muddati bilan ko'rsatiladi."
 task:

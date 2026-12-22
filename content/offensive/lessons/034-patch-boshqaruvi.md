@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`app01` da `sudo` `1.9.15p5-3ubuntu5`, Ubuntu 24.04 uchun tuzatilgan versiya `1.9.15p5-3ubuntu5.24.04.1`. Upstream `1.9.17p1` ga teng emas. Xulosa?"
     options:
-      - "Zaif, chunki upstream 1.9.17p1 dan kichik; faqat upstream'ga o'tish yechim"
-      - "Zaif: o'rnatilgan paket distributiv tuzatgan versiyadan kichik, shu paketni xavfsizlik yangilanishiga ko'tarish kerak"
-      - "Zaif emas: asosiy versiya raqami bir xil"
-      - "Aniqlab bo'lmaydi: paket versiyasi ahamiyatsiz"
+      - "Zaif: upstream 1.9.17p1 dan kichik, shuning uchun yechim upstream'dan o'rnatish"
+      - "Zaif: paket distributiv tuzatgan versiyadan kichik, uni yangilash lozim bo'ladi"
+      - "Zaif emas: `1.9.15p5-3ubuntu5` asosiy versiyasi tuzatilgan paketniki bilan bir xil"
+      - "Aniqlab bo'lmaydi: distributiv reviziyasi xavfsizlik holatini ko'rsatmaydi"
     answer: 1
     explain: "Distributiv tuzatishni backport qiladi, shuning uchun o'lchov distributivning tuzatilgan versiyasi. dpkg taqqoslashi bo'yicha 3ubuntu5 undan kichik."
   - q: "Zaif paketli VPN appliance uchun vendor patch hali chiqarmagan. Qaysi javob to'g'ri?"
     options:
-      - "Patch chiqquncha hech narsa qilmaslik"
-      - "Topilmani yopish, chunki patch yo'q"
-      - "Funksiyani o'chirish yoki kirishni cheklash kabi vaqtinchalik choralar, monitoring, egasi va qayta ko'rish sanasi bilan; patch chiqqach almashtirish"
-      - "Topilmani faqat CVSS'ini pasaytirib qayta yozish"
+      - "Patch chiqquncha hech narsa qilmaslik, chunki yechim vendor zimmasida"
+      - "Topilmani yopish: patch mavjud bo'lmasa, uni bajarib ham bo'lmaydi"
+      - "Vaqtinchalik cheklov va monitoring, egasi hamda qayta ko'rish sanasi bilan"
+      - "Kirish cheklanmasdan, topilmaning CVSS balini pasaytirib qayta yozish"
     answer: 2
     explain: "Kompensatsion nazorat xavfni kamaytiradi, zaiflikni yo'qotmaydi. Shuning uchun u vaqtinchalik, egasi bor va patch chiqqanda almashtiriladi."
   - q: "Kompensatsion nazorat qo'yildi: db01 ga faqat app01 ulana oladi. Skaner topilmani baribir ko'rsatadi. Nima to'g'ri?"
     options:
-      - "Skaner xato qildi, topilmani o'chiring"
-      - "Zaif paket joyida; nazorat yetib borishni cheklaydi. Topilma ochiq qoladi, holati va nazorati yoziladi, patch muddati saqlanadi"
-      - "Topilma endi false positive"
-      - "Skanerni o'sha host'dan chiqarib tashlang"
+      - "Skaner xato qilgan: nazorat qo'yilgani uchun topilmani o'chirish kerak"
+      - "Zaiflik bor, nazorat uni cheklaydi: topilma ochiq qoladi, patch muddati ham"
+      - "Topilma endi false positive: faqat app01 ulansa, paket zaif hisoblanmaydi"
+      - "Skaner `db01` host'iga yetmasligi kerak, shunda topilma hisobotdan yo'qoladi"
     answer: 1
     explain: "False positive - zaiflik yo'qligi. Bu yerda zaiflik bor, faqat ekspluatatsiya qiyinlashgan. Ikkalasini aralashtirish keyinchalik firewall o'zgarganda xavfni unutishga olib keladi."
   - q: "Patch o'rnatildi, lekin xizmat qayta ishga tushirilmadi. Retest nimani tekshirishi kerak?"
     options:
-      - "Faqat paket ro'yxatidagi versiyani"
-      - "Faqat o'zgarish so'rovi (ticket) yopilganini"
-      - "Faqat banner'ni"
-      - "Yangi versiya diskda ham, ishlayotgan jarayonda ham kuchga kirganini (restart yoki reboot talabi)"
+      - "Faqat paket ro'yxatidagi versiyani: u yangi bo'lsa, zaiflik yopilgan"
+      - "Faqat o'zgarish ticket'i yopilganini va mas'ulning tasdig'i borligini"
+      - "Faqat xizmat banner'ini: undagi raqam ishlayotgan kodni isbotlab beradi"
+      - "Yangi versiya diskda va ishlayotgan jarayonda kuchga kirganini"
     answer: 3
     explain: "NIST 800-40r4 verify bosqichi patch o'rnatilganini va kuchga kirganini tekshirishni talab qiladi. Diskdagi yangi fayl xotiradagi eski kutubxonani almashtirmaydi."
   - q: "BOD 26-04 muddatni belgilashda qaysi to'plamga qaraydi?"
     options:
-      - "Aktiv ochiqligi, KEV'da bo'lishi, ekspluatatsiyani avtomatlashtirish mumkinligi, texnik ta'sir darajasi"
-      - "Faqat CVSS base balli"
-      - "Faqat EPSS"
-      - "Server yoshi va operatsion tizim turi"
+      - "Ochiqlik, KEV holati, ekspluatatsiyani avtomatlashtirish, texnik ta'sir"
+      - "CVSS base balli, CVSS Environmental balli, CVE yoshi va vendor reytingi"
+      - "EPSS ehtimoli, EPSS percentile'i, public exploit soni va patch hajmi"
+      - "Server yoshi, operatsion tizim turi, egasining bo'limi va zaxira nusxasi"
     answer: 0
     explain: "Direktiva to'rt o'zgaruvchi bo'yicha qaror qiladi. Bu AQSh federal idoralari uchun ko'rsatma; boshqa tashkilot uni namuna sifatida o'qiydi, majburiyat emas."
   - q: "Risk qabul qilindi (accept) deyilgan istisno qanday bo'lishi kerak?"
     options:
-      - "Og'zaki kelishuv"
-      - "Muddatsiz, chunki yangilab bo'lmaydi"
-      - "Vakolatli egasi, asosi, kompensatsion nazorati va tugash sanasi yozilgan, qayta ko'riladigan"
-      - "Pentester imzolaydigan"
+      - "Tizim egasi bilan og'zaki kelishilgan, yozma hujjat talab qilinmaydigan"
+      - "Muddatsiz: tizimni yangilab bo'lmasa, qayta ko'rib chiqishdan ma'no yo'q"
+      - "Egasi, asosi, nazorati va tugash sanasi yozilgan, qayta ko'riladigan"
+      - "Pentester imzolaydigan: riskni topgan mutaxassis uni o'zi qabul qiladi"
     answer: 2
     explain: "Riskni tizim egasi qabul qiladi, pentester emas. Muddatsiz istisno vaqt o'tib unutiladi."
 task:

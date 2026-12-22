@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`ingest-api` Service'i `type: NodePort`, `nodePort` ko'rsatilmagan. Klaster standart sozlamada. Qaysi port tayinlanishi mumkin va u qayerda ochiladi?"
     options:
-      - "80 yoki 8080: Service porti bilan bir xil, faqat bitta node'da"
-      - "Har qanday bo'sh port, faqat control plane node'da"
-      - "30000-32767 oralig'idan port (odatda dynamic bandning yuqori qismidan), kube-proxy uni har node'da ochadi"
-      - "1024 dan yuqori istalgan port, `--nodeport-addresses` bilan belgilangan node'da"
+      - "Service porti bilan bir xil 80 yoki 8080; pod turgan node'da ochiladi"
+      - "Istalgan bo'sh port; control plane node'ida kube-proxy orqali ochiladi"
+      - "30000-32767 oralig'idan port tayinlanadi; u har bir node'da ochiladi"
+      - "1024 dan yuqori istalgan port; bitta tanlangan node'da ochiladi"
     answer: 2
     explain: "NodePort diapazoni API server'ning `--service-node-port-range` bayrog'i bilan belgilanadi, standart 30000-32767. 8080 ni qo'lda yozsangiz API server `provided port is not in the valid range` xatosi bilan rad etadi (bu darsda real ko'rsatilgan). Avtomatik tayinlash avval dynamic bandni ishlatadi, shu sababli odatda 30086 dan yuqori port chiqadi."
   - q: "Service `type: LoadBalancer`, lekin bare-metal klasterda `EXTERNAL-IP` abadiy `<pending>`. Pod'lar va NodePort ishlayapti. Nima yetishmayapti?"
     options:
-      - "Tashqi IP bergan va uni Service status'iga yozadigan load balancer controller (cloud provider, MetalLB yoki k3s ServiceLB kabi)"
-      - "`kube-proxy`ni qayta ishga tushirish kerak"
-      - "Service'da `sessionAffinity: ClientIP` yo'q"
-      - "`externalTrafficPolicy: Local` qo'yish kerak"
+      - "Tashqi IP ajratib, uni Service status'iga yozib beradigan load balancer controller"
+      - "`kube-proxy`ni qayta ishga tushirib, tashqi IP qoidasini qayta yozdirish"
+      - "Service'ga `sessionAffinity: ClientIP` qo'yib, tashqi IP so'ralishini yoqish"
+      - "`externalTrafficPolicy: Local` qo'yib, kube-proxy IP ajratishini yoqish"
     answer: 0
     explain: "Kubernetes `LoadBalancer` turini faqat tasvirlaydi, tashqi balansirovka qiluvchini yaratish cloud-controller-manager yoki boshqa controller'ning ishi. Hech kim yo'q bo'lsa Service NodePort sifatida ishlayveradi, lekin `status.loadBalancer` bo'sh qoladi. Laboratoriyada `loadBalancer: false` konfiguratsiyasi aynan shu holatni beradi."
   - q: "`externalTrafficPolicy: Local` bilan LoadBalancer Service'ni 3 node'li klasterda ishlatyapsiz. Faqat 1 ta node'da `ingest-api` pod'i bor. Tashqi balansirovka qiluvchi qaysi node'larga trafik yuborishi kerak?"
     options:
-      - "Uchala node'ga bir xil: kube-proxy kerakli node'ga o'zi yo'naltiradi"
-      - "Faqat pod bor node'ga: balansirovka qiluvchi `healthCheckNodePort` orqali har node'dan sog'liqni so'raydi, pod'i yo'q node'lar 503 qaytaradi va ro'yxatdan chiqariladi"
-      - "Faqat control plane node'ga"
-      - "Hech qaysisiga: `Local` bilan Service tashqaridan ishlamaydi"
+      - "Uchala node'ga bir xil: kube-proxy trafikni pod turgan node'ga o'zi uzatadi"
+      - "Pod bor node'ga: `healthCheckNodePort` tekshiruvi orqali qolganlari chiqariladi"
+      - "Control plane node'iga: `Local` rejimida kirish nuqtasi o'sha bo'ladi"
+      - "Hech qaysisiga: `Local` qo'yilgan Service klaster tashqarisidan ochilmaydi"
     answer: 1
     explain: "`Local` bilan kube-proxy trafikni boshqa node'ga o'tkazmaydi (ikkinchi hop yo'q, manba IP saqlanadi), shuning uchun pod'i yo'q node paketni tashlab yuboradi. Balansirovka qiluvchi shuni bilishi uchun Kubernetes `healthCheckNodePort` ajratadi: u har node'dagi kube-proxy'dan `localEndpoints` sonini oladi. Darsda real javob ko'rsatilgan: `localEndpoints: 2`."
   - q: "Headless Service (`clusterIP: None`) uchun `nslookup` nima qaytaradi va `iptables-save`da qoida bormi?"
     options:
-      - "Bitta ClusterIP; qoidalar bor"
-      - "Hech narsa: headless Service DNS'da ro'yxatga olinmaydi"
-      - "Bitta CNAME yozuvi; qoidalar yo'q"
-      - "Selector'ga mos barcha tayyor pod'larning IP'lari (A yozuvlari); kube-proxy uchun qoida yaratilmaydi"
+      - "Bitta ClusterIP qaytadi; DNAT qoidalari har pod uchun yoziladi"
+      - "Hech narsa qaytmaydi: headless Service DNS'ga yozilmaydi; qoida yo'q"
+      - "Service'ga bitta CNAME qaytadi; kube-proxy qoidasi yaratilmaydi"
+      - "Tayyor pod'larning IP'lari A yozuvlari bo'lib qaytadi; kube-proxy qoidasi yo'q"
     answer: 3
     explain: "Headless Service'ga virtual IP berilmaydi, kube-proxy uni umuman ko'rmaydi (real node'da `grep -c l64/api-headless` natijasi 0). DNS esa EndpointSlice'dagi tayyor pod IP'larini A yozuvi sifatida qaytaradi, mijoz o'zi tanlaydi. Shu sababli StatefulSet va client-side balansirovka uchun ishlatiladi."
   - q: "`db` nomli ExternalName Service `db.example.com` ga yo'naltirilgan. Pod'dan `curl https://db/` HTTPS bilan ulanishga urinsangiz nima bo'lishi mumkin?"
     options:
-      - "TLS sertifikat xatosi yoki noto'g'ri `Host` sarlavhasi: ExternalName faqat DNS darajasida CNAME beradi, proksilamaydi, mijoz esa `db` nomini yuboradi"
-      - "Hammasi ishlaydi: kube-proxy trafikni db.example.com ga DNAT qiladi"
-      - "ClusterIP olinadi va ulanish rad etiladi"
-      - "CoreDNS NXDOMAIN qaytaradi, chunki tashqi nomlar ruxsat etilmagan"
+      - "TLS sertifikat yoki `Host` nomi mos kelmaydi: ExternalName faqat CNAME"
+      - "Hammasi ishlaydi: kube-proxy trafikni `db.example.com` manziliga DNAT qiladi"
+      - "`db`ga ClusterIP beriladi, lekin endpoint yo'qligi uchun rad etiladi"
+      - "CoreDNS NXDOMAIN qaytaradi: CNAME tashqi domenga ishora qila olmaydi"
     answer: 0
     explain: "ExternalName iptables'da qoida yaratmaydi (real node'da `grep -c l64/db` 0), faqat CNAME qaytaradi. Mijoz so'rovda `db` nomini ishlatadi, server sertifikati esa `db.example.com` uchun berilgan, shuning uchun TLS tekshiruvi muvaffaqiyatsiz bo'ladi. Hujjat ham HTTP va HTTPS bilan muammolar haqida ogohlantiradi."
   - q: "Nega NodePort diapazoni ikkita band'ga (static va dynamic) bo'lingan?"
     options:
-      - "Static band faqat UDP uchun, dynamic band TCP uchun"
-      - "Static band tezroq ishlaydi, chunki kube-proxy uni oldin tekshiradi"
-      - "Static band control plane servislari uchun ajratilgan"
-      - "Avtomatik tayinlash avval dynamic bandni ishlatadi, shuning uchun qo'lda tanlangan port (static band) bilan to'qnashuv ehtimoli kamayadi"
+      - "Static band UDP portlari uchun, dynamic band esa TCP portlari uchun"
+      - "Static band tezroq ishlaydi, chunki kube-proxy uning qoidalarini oldin tekshiradi"
+      - "Static band control plane komponentlarining Service'lari uchun zaxiralangan"
+      - "Qo'lda va avtomatik tanlangan portlar to'qnashuvini kamaytirish uchun"
     answer: 3
     explain: "Standart diapazonda static band 30000-30085, dynamic band 30086-32767. Bu Kubernetes 1.27+ dagi KEP-3668'ning natijasi: `nodePort` ni qo'lda yozadigan foydalanuvchi va avtomatik tayinlash bir portga tushib qolmasligi uchun. Dynamic band to'lib qolsa, avtomatik tayinlash static bandga ham o'tishi mumkin."
 task:

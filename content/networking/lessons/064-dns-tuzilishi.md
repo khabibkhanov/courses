@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "example.com zonasida eu.example.com uchun alohida zona delegation qilingan (NS yozuvi bor). Resolver example.com'ning authoritative serveridan app.eu.example.com ni so'radi. Server nima qaytaradi?"
     options:
-      - "NXDOMAIN, chunki app.eu.example.com bu zonada saqlanmaydi"
-      - "Javob yozuvini o'zi yaratadi, chunki example.com domain'i eu.example.com ni ham o'z ichiga oladi"
-      - "Referral: aa bayrog'isiz javob, authority bo'limida eu.example.com uchun NS, additional'da glue manzillari"
-      - "REFUSED, chunki eu.example.com boshqa zonaga tegishli"
+      - "NXDOMAIN (aa bilan): app.eu.example.com example.com zonasida saqlanmagani uchun"
+      - "NOERROR va bo'sh answer (aa bilan): nom eu ostida, demak bu zonada yozuv yo'q"
+      - "Referral: aa bayrog'isiz javob, authority'da eu.example.com NS, additional'da glue"
+      - "REFUSED: eu.example.com boshqa zona, shuning uchun server bu so'rovni rad etadi"
     answer: 2
     explain: "Zona kesimidan pastdagi nomlar uchun server authoritative emas. U 4.3.2 qadamlari bo'yicha bola zonaning NS yozuvlarini authority bo'limiga, ular uchun bor bo'lgan manzillarni additional bo'limiga qo'yadi va resolverni bola zona serverlariga yo'naltiradi (aa yo'q). NXDOMAIN nom mavjud emasligini bildiradi, bu yerda esa nom boshqa zonada bor. Domain daraxtning bo'lagi, zona esa bitta server to'plami javob beradigan qism: ikkalasi bir xil emas. REFUSED server o'z zonasiga tegishli bo'lmagan nom uchun beriladi."
   - q: "com zonasida example.com uchun faqat NS ns1.example.com yozilgan va ns1.example.com'ning A yozuvi (glue) yo'q. Nima bo'ladi?"
     options:
-      - "Resolver ns1.example.com manzilini topish uchun example.com serveridan so'rashi kerak, u esa shu serverning o'zi: aylanib qoladi va example.com ga yetib bo'lmaydi"
-      - "Hech narsa: resolver manzilni keshdan oladi"
-      - "TLD server javobni o'zi hosil qiladi va aa bayrog'ini qo'yadi"
-      - "Resolver ns1.example.com ni root serverdan so'raydi va root manzilni biladi"
+      - "ns1 manzili uchun shu zonaning o'zidan so'rash kerak: halqa hosil bo'ladi"
+      - "Hech narsa bo'lmaydi: resolver ns1 manzilini o'z keshidan olib ishlayveradi"
+      - "com serveri ns1 manzilini o'zi hosil qilib, javobga aa bayrog'ini qo'yadi"
+      - "Resolver ns1 manzilini root serverdan so'raydi, root esa uni biladi"
     answer: 0
     explain: "Server nomi delegation qilingan zonaning ichida bo'lsa (in-bailiwick), manzilini faqat shu zonadan olish mumkin, zonaga esa shu manzilsiz kirib bo'lmaydi. Glue shu doirani uzadi: ota zona manzilni referral bilan birga beradi. Kesh birinchi so'rovda bo'sh. Root faqat TLD delegationlarini biladi. TLD o'z zonasida bo'lmagan nom uchun authoritative emas."
   - q: "dig +norec bilan com serveridan example.com NS so'raldi. Javobda NS yozuvlari authority bo'limida, aa bayrog'i yo'q. Shu NS to'plami example.com'ning o'z serveridan so'ralsa nima o'zgaradi?"
     options:
-      - "Hech narsa: ikkala server bir xil javob beradi"
-      - "Ota zona NS'ni answer bo'limida beradi, bola authority'da"
-      - "Bola server REFUSED qaytaradi, chunki NS faqat ota zonadan so'raladi"
-      - "Bola zona serveri bir xil NS to'plamini answer bo'limida va aa bayrog'i bilan beradi: apex'dagi NS zonaning o'z ma'lumoti, ota zonadagisi esa delegation"
+      - "Hech narsa o'zgarmaydi: NS to'plami bir xil, demak bo'lim va bayroqlar ham bir xil"
+      - "Ota zona NS'ni answer'da aa bilan beradi, bola serveri esa uni authority'da qaytaradi"
+      - "Bola server REFUSED qaytaradi, chunki NS yozuvlari faqat ota zonadan so'raladi"
+      - "Bola server o'sha NS to'plamini answer bo'limida va aa bayrog'i bilan o'z ma'lumoti deb beradi"
     answer: 3
     explain: "Ota zonadagi NS yozuvlari ota uchun authoritative ma'lumot emas, ular zona kesimini belgilaydi, shuning uchun aa yo'q va ular referralda authority'da keladi. Bola zonaning apex NS yozuvlari uning o'z ma'lumoti: aa bilan answer'da keladi. Ikki to'plam mos bo'lishi kerak, ammo ular ikki alohida joyda saqlanadi va ikki alohida kishi yuritishi mumkin."
   - q: "Zona uchun ota zonada ikkita NS (ns1, ns2) delegation qilingan, ns2 serveri esa o'chiq. Resolver'lar nima ko'radi?"
     options:
-      - "Hammasi ishlaydi, chunki DNS har doim ikkala server javobini kutadi"
-      - "Resolver ns2 ni tanlagan so'rovlar timeout bo'ladi va keyingi serverga o'tadi: o'rtacha kechikish oshadi, ba'zi resolver'lar ns2 ni yaxshi xotirlab, tez-tez ns1 ga boradi"
-      - "Resolver ota zonadan NS ni o'chirib tashlaydi"
-      - "Barcha so'rovlar SERVFAIL bilan tugaydi, chunki to'plam to'liq emas"
+      - "Sezilarli farq bo'lmaydi: resolver ikkala NS'ga bir vaqtda so'rov yuboradi"
+      - "ns2 tanlansa, timeout bo'lgach ns1 ga o'tiladi: bunday so'rovlar kechikadi"
+      - "Resolver javob bermagan ns2 yozuvini ota zonadagi delegation'dan o'chirtiradi"
+      - "So'rovlar SERVFAIL bilan tugaydi, chunki delegation qilingan NS to'plami to'liq emas"
     answer: 1
-    explain: "NS to'plami zahira va yuk taqsimlash uchun. Resolver bitta server javob bermasa boshqasiga o'tadi, lekin ketgan vaqt (timeout) so'rov kechikishiga qo'shiladi. Resolver'lar server tezligini kuzatib, yaxshisini afzal ko'radi, shu sababli buzilgan server ba'zi foydalanuvchilarga sezilmaydi, boshqalarga sekinlik beradi. Hamma so'rov yiqilmaydi, faqat bitta server qolsa va u ham ishlamasa."
+    explain: "NS to'plami zahira va yuk taqsimlash uchun. Resolver bitta server javob bermasa boshqasiga o'tadi, lekin ketgan vaqt (timeout) so'rov kechikishiga qo'shiladi. Resolver'lar server tezligini kuzatib, yaxshisini afzal ko'radi, shu sababli buzilgan server ba'zi foydalanuvchilarga sezilmaydi, boshqalarga sekinlik beradi. So'rovlar faqat delegation'dagi barcha serverlar javob bermasa to'liq yiqiladi."
   - q: "Root server example.com A yozuvini bilishi kerakmi? Nima uchun root zona faqat TLD'larga delegation beradi?"
     options:
-      - "Ha, root hamma yozuvni saqlaydi, shuning uchun ham Internet'da yagona nuqta bor"
-      - "Yo'q: root zona faqat TLD'lar uchun NS va glue'ni saqlaydi, qolgan ma'lumot delegation bilan quyi zonalar egalarida; shu tufayli ma'lumot taqsimlangan va root yuklamasi kichik"
-      - "Ha, lekin faqat birinchi so'rovda, keyin TLD olib qo'yadi"
-      - "Yo'q, chunki root faqat IP manzillarni saqlaydi, nomlarni emas"
+      - "Ha: root barcha domain yozuvlarining nusxasini saqlaydi va so'rovga o'zi javob beradi"
+      - "Yo'q: root faqat TLD'larga delegation'ni saqlaydi, qolgan ma'lumot quyi zonalarda"
+      - "Ha, lekin faqat birinchi so'rov uchun: keyin bu yozuvni TLD server o'ziga olib qo'yadi"
+      - "Yo'q, chunki root serverlar faqat IP manzillarni saqlaydi, domain nomlarini emas"
     answer: 1
     explain: "Delegation boshqaruvni ham, ma'lumotni ham quyiga uzatadi: root TLD'lar uchun, TLD esa o'z zonalari ostidagi zonalar uchun NS beradi. Shu sababli bitta markaziy ma'lumot bazasi yo'q va yangi yozuv uchun root'ga murojaat kerak emas. Root'ga so'rov faqat keshda TLD NS yo'q bo'lganda keladi."
   - q: "Ichki DNS zonasiga kimdir uzunligi 70 belgi bo'lgan label (masalan pod nomi) bilan nom qo'shmoqchi. Nima uchun bu nom ishlamaydi?"
     options:
-      - "DNS label'ida faqat lotin harflari bo'lishi mumkin"
-      - "Zona ichida ikki nuqtadan ko'p label bo'lmaydi"
-      - "Label 63 oktetgacha, to'liq nom esa 255 oktetgacha: uzunroq label simli formatda ifodalanmaydi (uzunlik maydoni 6 bit)"
-      - "Faqat root zonada uzun label taqiqlangan"
+      - "DNS label'ida faqat lotin harflari mumkin, pod nomida esa raqam va chiziqcha bor"
+      - "Bitta zonada nom chuqurligi ikki label bilan cheklangan, pod nomi bunga sig'maydi"
+      - "Label 63 oktetdan oshmaydi: simli formatda label uzunligi uchun atigi 6 bit ajratilgan"
+      - "Uzun label faqat TLD ostida ruxsat etiladi, ichki zonalarda 32 oktet chegarasi bor"
     answer: 2
     explain: "RFC 1034 3.1 va RFC 1035 2.3.4: label 63 oktetdan, nom 255 oktetdan uzun bo'lmaydi. Label uzunligi baytining yuqori ikki biti siqish ko'rsatkichi uchun band (65-darsda batafsil), shuning uchun uzunlikka 6 bit qoladi. Daraxt chuqurligi yoki harflar tarkibi bu chegarani belgilamaydi."
 task:

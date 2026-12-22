@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "pg_stat_statements ni o'rnatish uchun faqat CREATE EXTENSION pg_stat_statements bajarildi, lekin pg_stat_statements view'i xato bilan ishlamayapti (modul shared_preload_libraries orqali yuklanmagan). Nima yetishmaydi?"
     options:
-      - "Hech narsa: view'ni qayta yaratish kifoya"
-      - "Rol uchun SUPERUSER atributi"
-      - "Modul postmaster ishga tushganda yuklanishi kerak: shared_preload_libraries ga qo'shib, serverni qayta ishga tushirish. CREATE EXTENSION faqat SQL obyektlarini yaratadi"
-      - "Faqat pg_stat_statements.track ni 'all' qilish"
+      - "View'ni o'chirib qayta yaratish: modul birinchi so'rovda o'zi yuklanadi"
+      - "Rolga SUPERUSER atributini berib, sessiyani qayta ochish kerak"
+      - "`shared_preload_libraries`ga qo'shib, serverni qayta ishga tushirish"
+      - "`pg_stat_statements.track`ni `all` qilib, reload berish"
     answer: 2
     explain: "Extension ikki qismdan iborat: SQL obyektlari (CREATE EXTENSION yaratadi) va C kutubxona. Hook o'rnatadigan va umumiy xotira oladigan modul serverni qayta ishga tushirishni talab qiladigan shared_preload_libraries orqali yuklanadi. Qayta ishga tushirishsiz sodir bo'lmaydi."
   - q: "citext extension'i o'rnatilgan. DROP FUNCTION citext_hash(citext) nima beradi?"
     options:
-      - "Xato: funksiyani extension talab qiladi, o'rniga DROP EXTENSION citext ishlating"
-      - "Funksiya o'chadi, qolgan obyektlar qoladi"
-      - "Hech narsa: extension obyektlarini o'chirib bo'lmaydi, ular faqat o'qiladi"
-      - "Funksiya o'chadi va extension avtomatik DROP bo'ladi"
+      - "Xato: funksiyani extension talab qiladi, o'rniga `DROP EXTENSION citext` kerak"
+      - "Funksiya o'chadi, extension'ning qolgan obyektlari esa ishlayveradi"
+      - "Xato: extension obyektlarini hech qanday yo'l bilan o'chirib bo'lmaydi"
+      - "Funksiya o'chadi va butun extension ham avtomatik ravishda DROP bo'ladi"
     answer: 0
     explain: "CREATE EXTENSION har obyektni pg_depend da 'e' (extension) turida extension'ga bog'laydi. Bunday obyektni alohida o'chirib bo'lmaydi, laboratoriyada shu xato ko'rindi. Faqat DROP EXTENSION hammasini bir butun olib tashlaydi."
   - q: "Hook nima va ikki extension bitta hook'ni (masalan, ExecutorStart_hook) ishlatsa nima uchun to'qnashmaydi?"
     options:
-      - "Hook - SQL trigger turi; ikkita trigger ketma-ket ishlaydi"
-      - "Hook - konfiguratsiya parametri; qiymatlar vergul bilan birlashadi"
-      - "Hook - server ichidagi global funksiya ko'rsatkichi; extension uni _PG_init da o'z funksiyasi bilan almashtiradi va oldingi qiymatni saqlab, o'z funksiyasidan so'ng (yoki oldin) chaqiradi: zanjir hosil bo'ladi"
+      - "SQL trigger turi: server ikki extension trigger'ini nomi bo'yicha ketma-ket ishlatadi"
+      - "Konfiguratsiya parametri: ikki extension qiymati vergul bilan birlashtiriladi"
+      - "Global funksiya ko'rsatkichi: extension oldingisini saqlab, uni ham chaqiradi"
       - "Server bitta hook'ga faqat bitta extension'ni qo'yishga ruxsat beradi"
     answer: 2
     explain: "Hook global ko'rsatkich (planner_hook, ExecutorStart_hook va hokazo). Konvensiya: _PG_init da oldingi qiymatni (prev_...) saqlash va uni chaqirish. pg_stat_statements va auto_explain shu usulda bir vaqtda ishlaydi. Chaqirmaslik zanjirni uzadi va boshqa extension'ni o'chirib qo'yadi."
   - q: "Jadval qaysi table access method bilan saqlanishini katalogdan qanday bilish mumkin?"
     options:
-      - "pg_class.relkind orqali"
-      - "pg_class.relam -> pg_am.oid va amname; default'ni default_table_access_method belgilaydi"
-      - "pg_extension.extname orqali"
-      - "pg_stat_user_tables.access_method orqali"
+      - "`pg_class.relkind`dagi harfni o'qib, undan metod nomini aniqlash"
+      - "`pg_class.relam`ni `pg_am.oid` bilan bog'lab, `amname`ni ko'rish orqali"
+      - "`pg_extension.extname`ni jadval `oid`si bilan bog'lab ko'rish"
+      - "`pg_stat_user_tables.access_method` ustunini to'g'ridan-to'g'ri o'qish"
     answer: 1
     explain: "pg_class.relam jadval (yoki indeks) uchun access method'ning pg_am dagi OID'ini saqlaydi. Laboratoriyada jadval 'heap' (amtype t), indeks 'btree' (amtype i) bilan chiqdi. default_table_access_method CREATE TABLE da USING berilmaganda qo'llanadi."
   - q: "Jamoa 'o'z storage engine'imiz bo'lsin' deb CREATE ACCESS METHOD fastheap TYPE TABLE HANDLER heap_tableam_handler yozdi. Natija nima va nima uchun bu hali haqiqiy yangi storage emas?"
     options:
-      - "Xato: heap handler'ni qayta ishlatib bo'lmaydi"
-      - "Yangi, tezroq storage paydo bo'ladi, chunki nom boshqa"
-      - "Server avtomatik ravishda jadvalni ustunli saqlashga o'tkazadi"
-      - "Yangi pg_am yozuvi yaratiladi, lekin handler heap'ning o'zi: xatti-harakat bir xil. Haqiqiy yangi storage uchun TableAmRoutine'ni o'zi to'ldiradigan C handler kerak"
+      - "Xato: `heap_tableam_handler` band, uni ikkinchi access method'da ishlatib bo'lmaydi"
+      - "Yangi, tezroq storage paydo bo'ladi, chunki nomi boshqa metodga alohida kod beriladi"
+      - "Server handler'ni tahlil qilib, yangi jadvallarni ustunli saqlashga avtomatik o'tkazadi"
+      - "`pg_am`da yangi yozuv paydo bo'ladi, lekin handler heap'niki: xatti-harakat bir xil"
     answer: 3
     explain: "pg_am faqat nom va handler funksiyani saqlaydi, xatti-harakatni handler qaytargan TableAmRoutine belgilaydi. Laboratoriyada heap2 jadvallari heap kabi ishladi; ALTER TABLE ... SET ACCESS METHOD ham ishladi. Bu mexanizmni ko'rsatadi, yangi storage engine'ni emas."
   - q: "Production'da extension'ni PostgreSQL major versiyasiga o'tkazishda eng to'g'ri qadam qaysi?"
     options:
-      - "Yangi serverda binar paketlar mavjudligini va extension'ning shu versiyaga mosligini oldindan tekshirish; keyin pg_available_extension_versions va ALTER EXTENSION ... UPDATE bilan yangilash rejasini tuzish"
-      - "Extension'larni o'chirib, yangi serverda qayta yaratish: ma'lumot extension'ga bog'liq emas"
-      - "Hech narsa qilmaslik: extension serverning bir qismi"
-      - "Faqat shared_preload_libraries ni tozalash"
+      - "Yangi versiyaga mos paketlarni oldindan tekshirib, `ALTER EXTENSION ... UPDATE` rejalash"
+      - "Extension'larni o'chirib, yangi serverda qayta yaratish: ma'lumot ularga bog'liq emas"
+      - "Hech narsa qilmaslik: extension serverning qismi va u bilan birga o'zi yangilanadi"
+      - "`shared_preload_libraries`ni tozalash: extension'lar yangi versiyaga o'zi moslashadi"
     answer: 0
     explain: "Extension'ning C kutubxonasi har major versiya uchun alohida kompilyatsiya qilinadi; katalogdagi extversion esa ALTER EXTENSION UPDATE bilan yangilanadi (laboratoriyada pg_extension_update_paths yo'lni ko'rsatdi). Extension'ni o'chirib qayta yaratish esa uning turlarini ishlatadigan ustunlarni ham o'chiradi, shuning uchun xavfli (98-darsda batafsil)."
   - q: "PostgreSQL 19 hujjat eslatmalariga ko'ra extension mualliflariga qaysi o'zgarishlar ta'sir qiladi?"
     options:
-      - "Barcha hook'lar olib tashlandi"
-      - "Table access method interfeysi butunlay almashtirildi"
-      - "get_relation_info_hook olib tashlandi va o'rniga build_simple_rel_hook qo'shildi; index access method handler'lari statik IndexAmRoutine strukturasini ishlatadi"
-      - "CREATE EXTENSION faqat superuser uchun cheklandi"
+      - "Hamma planner va executor hook'lari olib tashlanib, o'rniga SQL event trigger'lar keldi"
+      - "Table access method interfeysi butunlay almashtirildi: `TableAmRoutine` o'rniga SQL handler keldi"
+      - "`get_relation_info_hook` o'rnini `build_simple_rel_hook` oldi, `IndexAmRoutine` statik bo'ldi"
+      - "CREATE EXTENSION superuser bilan cheklandi va trusted extension'lar olib tashlandi"
     answer: 2
     explain: "release-19 eslatmasi aynan shularni aytadi: optimizer hook'i almashtirildi va IndexAmRoutines statik ajratiladigan bo'ldi. C-extension mualliflari yangi major versiyaga kodni moslashtirib qayta kompilyatsiya qilishlari kerak; hook imzolari major versiyalar orasida o'zgarishi mumkin."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Jamoa yangi \"DevOps engineer\" lavozimini ochdi. U deploy skriptlarini yozadi, dasturchilar esa kodni hali ham ikki haftada bir \"release\" bo'limiga topshiradi va production muammolarini ko'rmaydi. Bu darsdagi ta'rif bo'yicha nima bo'ldi?"
     options:
-      - "DevOps joriy qilindi, chunki avtomatlashtirish bor"
-      - "Dev va Ops orasidagi devor joyida qoldi, faqat uning orasiga uchinchi jamoa qo'shildi: o'zgarish oqimi va qayta aloqa yo'li qisqarmadi"
-      - "Bu to'g'ri yondashuv, faqat Kubernetes yetishmaydi"
-      - "DevOps faqat startaplar uchun, katta jamoada lavozim yagona yo'l"
+      - "DevOps joriy qilindi: deploy skriptlari yozilgani avtomatlashtirish borligini bildiradi"
+      - "Devor joyida qoldi, orasiga uchinchi jamoa qo'shildi: oqim va qayta aloqa qisqarmadi"
+      - "Bu to'g'ri yondashuv, lekin DevOps to'liq bo'lishi uchun Kubernetes yetishmayapti"
+      - "Katta jamoada DevOps aynan shunday alohida lavozim orqali joriy qilinadi, boshqa yo'l yo'q"
     answer: 1
     explain: "DevOps lavozim yoki asbob emas, balki o'zgarishni commit'dan production'gacha tez va xavfsiz olib borish va production'dan tez qayta aloqa olishga qaratilgan madaniyat va amaliyotlar. Yangi lavozim devorni olib tashlamasa, CALMS'dagi Culture va Sharing bajarilmaydi. Kubernetes yoki kompaniya hajmi bu yerda sabab emas."
   - q: "DORA ta'rifi bo'yicha change lead time qayerdan qayergacha o'lchanadi?"
     options:
-      - "Vazifa (ticket) ochilgandan production'ga chiqqunicha"
-      - "PR ochilgandan merge bo'lgunicha"
-      - "CI pipeline boshlangandan tugagunicha"
-      - "O'zgarish version control'ga commit qilingandan production'da deploy bo'lgunicha"
+      - "Vazifa (ticket) ochilgandan o'sha o'zgarish production'ga chiqqunicha"
+      - "PR ochilgandan review tugab, asosiy branch'ga merge bo'lgunicha"
+      - "CI pipeline ishga tushgandan deploy bosqichi muvaffaqiyatli tugagunicha"
+      - "Version control'ga commit qilingandan production'da deploy bo'lgunicha"
     answer: 3
     explain: "dora.dev ta'rifi: commit'dan production'gacha. Ticket'dan boshlangan vaqt (mahsulot lead time) rejalashtirish va navbatni ham o'z ichiga oladi, uni jamoa yetkazib berish tizimi to'liq nazorat qilmaydi. PR review va CI vaqti lead time'ning faqat bo'laklari."
   - q: "Laboratoriyada A jamoa 2 haftada bir (40 o'zgarish bilan), B jamoa har ish kuni (4 o'zgarish bilan) deploy qildi. Har o'zgarish bir xil 3% ehtimol bilan xato olib keladi. Nega A ning change fail rate'i ancha yuqori?"
     options:
-      - "Katta deploy'da hech bo'lmasa bitta xato o'zgarish bo'lish ehtimoli 1 - 0.97^n, n = 40 da bu 70% atrofida, n = 4 da 11.5% atrofida"
-      - "A jamoaning kodi sifatsizroq"
-      - "Juma kuni deploy qilingani uchun"
-      - "A jamoa testlarni kamroq yozgan"
+      - "40 ta o'zgarishli deploy'da kamida bitta xato bo'lish ehtimoli 4 talikdagidan ancha katta"
+      - "A jamoaning kodi sifatsizroq: har bir o'zgarishining xato qilish ehtimoli yuqoriroq"
+      - "A jamoa juma kunlari deploy qilgan, dam olish kuni oldidan xatolar ko'proq chiqadi"
+      - "A jamoa testlarni kamroq yozgan, shuning uchun xatolar production'gacha yetib borgan"
     answer: 0
     explain: "Modelda kod sifati ikki jamoada bir xil (har o'zgarish 3%). Farq faqat partiya hajmida: deploy xato bo'lishi uchun undagi o'zgarishlardan bittasining xatosi yetarli. Juma va testlar modelda yo'q. Real hayotda kichik partiya xatoni topishni ham osonlashtiradi, bu tiklash vaqtida ko'rinadi."
   - q: "Rahbar har jamoaga \"choraklik maqsad: haftada kamida 20 deploy\" qo'ydi. dora.dev ogohlantirishiga ko'ra nima kutiladi?"
     options:
-      - "Hammasi yaxshilanadi, chunki deployment frequency barqarorlik bilan bog'liq"
-      - "Hech narsa o'zgarmaydi, metrika faqat hisobot uchun"
-      - "Jamoalar metrikani \"o'ynatadi\": bo'sh yoki mayda deploy'lar ko'payadi, lekin yetkazib berish tizimi yaxshilanmaydi"
-      - "Change fail rate avtomatik nolga tushadi"
+      - "Hammasi yaxshilanadi, chunki yuqori deployment frequency barqarorlik bilan birga keladi"
+      - "Hech narsa o'zgarmaydi, chunki metrika hisobot uchun va jamoa xulqiga ta'sir qilmaydi"
+      - "Metrika \"o'ynatiladi\": mayda deploy'lar ko'payadi, tizim yaxshilanmaydi"
+      - "Change fail rate nolga yaqinlashadi, chunki har bir deploy ichida o'zgarish juda kam bo'ladi"
     answer: 2
     explain: "dora.dev metrikani maqsadga aylantirishni xato deb ataydi: bu metrikani o'ynatish ehtimolini oshiradi (Goodhart qonuni). Metrikalar xizmat yoki ilova darajasida tizimni yaxshilash uchun, jamoalarni solishtirish yoki ularga reja qo'yish uchun emas."
   - q: "Kechagi deploy'dan keyin xatolar ko'paydi, jamoa 40 daqiqadan keyin tuzatish (hotfix) deploy qildi. DORA metrikalarida bu qanday aks etadi?"
     options:
-      - "Faqat deployment frequency oshadi"
-      - "Kechagi deploy change fail rate'ga, 40 daqiqa failed deployment recovery time'ga, hotfix deploy esa deployment rework rate'ga tushadi"
-      - "Bu incident, DORA metrikalariga ta'sir qilmaydi"
-      - "Faqat change lead time oshadi, chunki hotfix kech yozildi"
+      - "Deployment frequency oshadi, xolos: hotfix ham deploy, qolgan metrikalar o'zgarmaydi"
+      - "Change fail rate, failed deployment recovery time va deployment rework rate'da"
+      - "Deploy vaqtida pipeline yiqilmagani uchun DORA metrikalarining hech birida ko'rinmaydi"
+      - "Change lead time'da ko'rinadi, chunki hotfix asl o'zgarishdan ancha kech production'ga chiqdi"
     answer: 1
     explain: "Darhol aralashuv talab qilgan deploy change fail rate'ga, uning tiklanish vaqti failed deployment recovery time'ga kiradi. Incident sababli rejadan tashqari qilingan deploy deployment rework rate'ning ta'rifi. Hotfix deploy frequency'ni ham oshiradi, lekin buni yaxshilanish deb hisoblash xato: shuning uchun metrikalar birga o'qiladi."
   - q: "Accelerate kitobi va DORA tadqiqotlari tempo (throughput) va barqarorlik (instability) haqida qaysi xulosaga kelgan?"
     options:
-      - "Tez deploy qilish har doim barqarorlikni pasaytiradi, bittasini tanlash kerak"
-      - "Barqarorlik muhim emas, faqat tezlik"
-      - "Bu ikki narsa o'zaro bog'liq emas"
-      - "Yaxshi natija ko'rsatgan jamoalarda ikkalasi birga yaxshi: kichik va tez-tez o'zgarishlar xatoni ham, tiklash vaqtini ham kamaytiradi"
+      - "Tez deploy qilish barqarorlikni pasaytiradi, shuning uchun jamoa bittasini tanlashi kerak"
+      - "Barqarorlik tempga bog'liq emas va uni alohida sekin release jarayoni bilan ta'minlash kerak"
+      - "Ikkalasi bir-biriga bog'liq emas: tempni oshirish barqarorlikka na foyda, na zarar beradi"
+      - "Kuchli jamoalarda tezlik ham, barqarorlik ham birga yaxshi: ular orasida majburiy tanlov yo'q"
     answer: 3
     explain: "Tadqiqot \"tezlik yoki barqarorlik\" degan an'anaviy tanlovni tasdiqlamagan: kuchli jamoalar ikkala guruh metrikalarida ham yaxshi. Mexanizm laboratoriyada ko'rinadi: kichik partiya xato ehtimolini ham, aybdor o'zgarishni topish vaqtini ham kamaytiradi."
 task:

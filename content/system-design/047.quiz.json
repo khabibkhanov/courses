@@ -15,10 +15,10 @@
     {
       "q": "Kalit device_id bo'lgan topicda partitionlar soni 24 dan 36 ga oshirildi. Nima bo'ladi?",
       "options": [
-        "Kafka mavjud yozuvlarni avtomatik yangi partitionlarga ko'chiradi",
-        "Hech narsa o'zgarmaydi, hash partitionlar sonidan mustaqil",
-        "Ko'p kalitlar yangi partitionga tushadi, eski yozuvlar eski joyda qoladi va o'tish paytida kalit bo'yicha tartib buzilishi mumkin",
-        "Topic qayta yaratilishi kerak"
+        "Kafka mavjud yozuvlarni kalit hash'i bo'yicha yangi partitionlarga ko'chiradi",
+        "Hech narsa o'zgarmaydi: kalit joylashuvi partitionlar soniga bog'liq emas",
+        "Ko'p kalitlar boshqa partitionga o'tadi va kalit tartibi buzilishi mumkin",
+        "Eski kalitlar o'z partitionida qoladi, faqat yangi kalitlar yangilariga tushadi"
       ],
       "answer": 2,
       "why": "hash(key) mod N formulasi N o'zgarganda kalitlarni boshqa partitionlarga xaritalaydi, Kafka esa eski ma'lumotni ko'chirmaydi."
@@ -37,21 +37,21 @@
     {
       "q": "Consumer har bir poll() da 500 yozuv oladi, har biri 1 s qayta ishlanadi, max.poll.interval.ms default (5 daqiqa). Nima bo'ladi?",
       "options": [
-        "500 s > 300 s, consumer guruhdan chiqariladi, rebalance bo'ladi, commit qilinmagan yozuvlar boshqa consumer'da qayta ishlanadi",
-        "Hammasi normal, heartbeat alohida thread'da",
-        "Kafka yozuvlarni avtomatik ravishda kichik batch'larga bo'ladi",
-        "Consumer'ning session.timeout.ms oshiriladi"
+        "Consumer guruhdan chiqariladi, commit qilinmaganlar qayta ishlanadi",
+        "Muammo yo'q: heartbeat alohida thread'dan borib, a'zolikni saqlaydi",
+        "Kafka batch'ni o'zi maydalab, har bo'lakdan keyin poll() qiladi",
+        "Broker max.poll.interval.ms'ni ish davomiyligiga qarab uzaytiradi"
       ],
       "answer": 0,
-      "why": "poll() lar orasidagi vaqt max.poll.interval.ms dan oshsa, consumer o'lgan deb hisoblanadi. max.poll.records ni kamaytirish kerak."
+      "why": "Bitta batch 500 s ishlanadi, chegara esa 300 s. poll() lar orasidagi vaqt max.poll.interval.ms dan oshsa, consumer guruhdan chiqariladi va rebalance bo'ladi; commit qilinmagan yozuvlar boshqa consumer'da qayta ishlanadi. max.poll.records ni kamaytirish kerak."
     },
     {
       "q": "Yangi consumer group yaratildi, auto.offset.reset default qiymatida. Topicda 7 kunlik tarix bor. Guruh nimani o'qiydi?",
       "options": [
-        "7 kunlik tarixni boshidan",
-        "Xato beradi",
-        "Oxirgi 1 000 ta yozuvni",
-        "Faqat guruh yaratilgandan keyin yozilgan yozuvlarni"
+        "7 kunlik tarixni eng boshidan boshlab o'qiydi",
+        "Commit qilingan offset yo'qligi uchun xato beradi",
+        "Har partitiondan oxirgi 1 000 ta yozuvni o'qiydi",
+        "Faqat guruh boshlanganidan keyingi yozuvlarni"
       ],
       "answer": 3,
       "why": "auto.offset.reset default latest. Tarixni o'qish uchun earliest kerak."
@@ -59,10 +59,10 @@
     {
       "q": "Nega Kafka TLS yoqilganda CPU ni sezilarli ko'proq ishlatadi?",
       "options": [
-        "TLS da batch ishlamaydi",
-        "TLS page cache'ni o'chiradi",
-        "Shifrlash foydalanuvchi maydonida bo'lgani uchun sendfile (zero-copy) ishlatilmaydi",
-        "TLS da replikatsiya ikki baravar ko'payadi"
+        "TLS yoqilsa producer batch'lay olmay, yozuvni yakka shifrlaydi",
+        "TLS page cache'ni chetlab o'tib, o'qishda diskka boradi",
+        "Shifrlash sabab sendfile (zero-copy) yo'lini ishlatib bo'lmaydi",
+        "TLS har yozuvni ikki marta replikatsiya qilib, ishni ko'paytiradi"
       ],
       "answer": 2,
       "why": "Kafka hujjatiga ko'ra TLS bilan sendfile ishlatilmaydi, ma'lumot foydalanuvchi maydoniga ko'chirilib shifrlanadi."
@@ -70,10 +70,10 @@
     {
       "q": "Consumer yozuvlarni boshqa thread'lar pool'iga beradi va darhol yana poll() chaqiradi, auto commit yoqilgan. Qulashda qanday xavf bor?",
       "options": [
-        "Faqat dublikat",
-        "Qayta ishlanmagan yozuvlar commit qilingan bo'lishi va yo'qolishi mumkin",
-        "Hech qanday xavf yo'q",
-        "Rebalance bo'lmaydi"
+        "Faqat dublikat: commit doim qayta ishlash tugagandan keyin bo'ladi",
+        "Ishlanmagan yozuv commit bo'lib, qulashda yo'qolishi mumkin",
+        "Xavf yo'q: auto commit pool'dagi thread'lar tugashini kutadi",
+        "Rebalance bo'lmay qoladi, chunki poll() juda tez chaqiriladi"
       ],
       "answer": 1,
       "why": "Auto commit poll() ichida oldingi poll qaytargan offset'larni commit qiladi, ular hali pool'da qayta ishlanayotgan bo'lishi mumkin. Bu at-most-once'ga olib keladi."
@@ -92,13 +92,13 @@
     {
       "q": "Kalit sifatida tenant_id tanlandi. Bitta mijozda 5 000 mashina, qolgan 300 mijozda o'rtacha 20 tadan. Asosiy muammo?",
       "options": [
-        "Tartib buziladi",
-        "Retention ishlamaydi",
-        "Kafka tenant_id ni kalit sifatida qabul qilmaydi",
-        "Hot partition: katta mijozning hamma yozuvlari bitta partitionga tushib, bitta consumer'ni bo'g'adi"
+        "Bitta mashina hodisalari bir necha partitionga sochilib, tartib buziladi",
+        "Kichik mijozlarning yozuvlari retention tugamasdan oldin o'chib ketadi",
+        "Kafka kalitlar soni 301 dan oshmagani uchun yukni taqsimlay olmaydi",
+        "Hot partition: katta mijozning butun oqimi bitta partitionga tushadi"
       ],
       "answer": 3,
-      "why": "Bir xil kalit doim bitta partitionga tushadi. Kalit tartib kerak bo'lgan eng kichik birlik (vehicle_id) bo'lishi kerak."
+      "why": "Bir xil kalit doim bitta partitionga tushadi va uni bitta consumer qayta ishlaydi. Kalit tartib kerak bo'lgan eng kichik birlik (vehicle_id) bo'lishi kerak."
     },
     {
       "q": "KRaft rejimida 2 ta controller bir vaqtda ishdan chiqsa ham klaster metadata'si ishlashi uchun nechta controller kerak?",

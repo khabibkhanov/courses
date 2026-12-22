@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Node.js serveri 5000 ta ulanishni ushlab turibdi. Socket'lardan ma'lumotni qaysi mexanizm o'qiydi?"
     options:
-      - "libuv thread pool'idagi thread'lar, har biri bir nechta socket'ni blocking o'qiydi"
-      - "Har ulanish uchun alohida operatsion tizim thread'i"
-      - "Loop thread'ida epoll (Linux'da) orqali kuzatilgan non-blocking socket'lar: tayyor bo'lganda thread read() qiladi va callback'ni chaqiradi"
-      - "Kernel ma'lumotni to'g'ridan-to'g'ri JavaScript buferiga yozadi va ilovaga signal beradi"
+      - "libuv thread pool'idagi thread'lar: har biri socket'larni blocking read() qiladi"
+      - "Har ulanishga ochilgan alohida OS thread'i, u o'z socket'ini kutib turadi"
+      - "Loop thread'i: epoll bilan kuzatib, tayyor non-blocking socket'dan read() qiladi"
+      - "Kernel ma'lumotni JavaScript buferiga o'zi yozib, ilovaga signal yuboradi"
     answer: 2
     explain: "libuv hujjatiga ko'ra tarmoq I/O har doim bitta thread'da, loop thread'ida bajariladi va epoll bilan kuzatiladi. Thread pool faqat fayl tizimi, getaddrinfo/getnameinfo va uv_queue_work uchun. Real strace'da ham read va write loop thread'ida, epoll_pwait chaqiruvlari bilan almashinadi."
   - q: "`dns.lookup()` ni har so'rovda ko'p chaqirgan servis, DNS resolver sekinlashganda fayl o'qish operatsiyalarida ham kechikish ko'rdi. Eng ehtimoliy sabab?"
     options:
-      - "TCP backlog to'lgan"
-      - "Event loop'dagi epoll_wait ishlamay qolgan"
-      - "dns.lookup UDP port'larni tugatgan"
-      - "dns.lookup() getaddrinfo'ni libuv thread pool'ida sinxron chaqiradi; sekin lookup'lar kichik pool'ni band qilib, fayl operatsiyalarini ham kutdiradi"
+      - "TCP accept backlog to'lib, DNS javoblari va fayl hodisalari navbatda kutib qolgan"
+      - "Event loop'dagi epoll_wait DNS javobini kutib bloklanib, fayllarni ham to'xtatgan"
+      - "dns.lookup() UDP ephemeral portlarni tugatib, fayl descriptor'lari yetmay qolgan"
+      - "dns.lookup() libuv thread pool'ini band qiladi, fayl amallari ham shu pool'da"
     answer: 3
     explain: "Node hujjati: dns.lookup() asinxron ko'rinadi, lekin getaddrinfo(3) ga sinxron chaqiruv sifatida libuv thread pool'ida bajariladi. Fayl tizimi operatsiyalari ham shu pool'da. Pool kichik bo'lgani uchun sekin DNS ularni ham to'sadi (dns.resolve* tarmoq so'rovi qiladi va pool'ni ishlatmaydi). 71-darsda batafsil."
   - q: "Handler `socket.write(chunk)` ni sikl ichida chaqiryapti va natijaga qaramayapti, mijoz esa sekin o'qiyapti. Nima kuzatiladi?"
     options:
-      - "Ma'lumot Node'ning ichki navbatida to'planadi va jarayon xotirasi o'sadi (writableLength katta), kernel Send-Q esa to'lgan holda turadi"
-      - "write() xato tashlaydi"
-      - "Kernel avtomatik ravishda eski ma'lumotni tashlaydi"
-      - "Faqat Send-Q o'sadi, Node xotirasi o'zgarmaydi"
+      - "Ma'lumot Node'ning ichki navbatida to'planib, xotira o'sib boradi"
+      - "Kernel buferi to'lgach write() xato tashlaydi va handler shu yerda to'xtaydi"
+      - "Kernel Send-Q'dagi eng eski ma'lumotni tashlab, yangisiga joy ochib beradi"
+      - "write() sikli kernel buferi bo'shaguncha bloklanadi, Node xotirasi o'zgarmaydi"
     answer: 0
     explain: "net.Socket'da write() har doim ishlaydi: kernel qabul qilmagan qism Node xotirasida navbatga turadi (hujjatdagi 'memory may grow'). Darsdagi o'lchovda 2000 ta 16 KiB chunk'dan keyin Node navbatida 28.8 MB turdi, kernel yo'lida esa atigi 4.0 MB. write() false qaytarsa, 'drain' ni kutish kerak."
   - q: "Node serveri `listen(8080)` bilan standart backlog'da ishga tushdi, lekin `ss -lnt` da Send-Q 128 ko'rinyapti. Nega?"
     options:
-      - "Node.js standart backlog'ni 128 qiladi"
-      - "Kernel'dagi `net.core.somaxconn` 128 bo'lgani uchun Node so'ragan 511 jim ravishda 128 ga tushirilgan"
-      - "`tcp_max_syn_backlog` 128 bo'lgani uchun"
-      - "Send-Q ustuni LISTEN socket uchun yuborilgan baytlarni ko'rsatadi, backlog bilan bog'liq emas"
+      - "Node.js'ning `listen()` uchun standart backlog qiymati aslida 128 ga teng"
+      - "`somaxconn` 128 bo'lgani uchun so'ralgan 511 jim ravishda 128 ga tushirilgan"
+      - "`tcp_max_syn_backlog` 128 bo'lgani uchun accept queue ham shunga kesilgan"
+      - "Send-Q LISTEN socket'da backlog emas, yuborilmagan baytlarni ko'rsatadi"
     answer: 1
     explain: "Node hujjatiga ko'ra standart backlog 511 va haqiqiy uzunlikni OS belgilaydi. Backlog somaxconn'dan katta bo'lsa kernel uni jim kesadi (56-57 darslar), Send-Q esa LISTEN socket'da aynan shu kesilgan chegarani ko'rsatadi. Bu mashinada somaxconn 4096 bo'lgani uchun Send-Q 511 chiqdi."
   - q: "Production'da bitta so'rov 300 ms sinxron hisoblash bajaradi. Shu 300 ms ichida boshqa mijozning oddiy so'rovi qancha kutadi va nega?"
     options:
-      - "Kutmaydi: kernel handshake'ni tugatadi va ilova boshqa thread'da javob beradi"
-      - "Bir necha millisekund: epoll thread'i alohida ishlaydi"
-      - "300 ms ga yaqin: yagona loop thread'i band bo'lgani uchun epoll_pwait'dan keyingi callback'lar ishga tushmaydi; ma'lumot kernel buferida kutadi"
-      - "Faqat yangi ulanishlar kutadi, mavjud ulanishlar bevosita javob oladi"
+      - "Kutmaydi: handshake'ni kernel tugatadi va Node javobni boshqa thread'da beradi"
+      - "Bir necha millisekund: epoll alohida thread'da ishlab, callback'larni bajaradi"
+      - "300 ms gacha: yagona loop thread'i band, ma'lumot kernel buferida kutib turadi"
+      - "Yangi ulanishda 300 ms, ochiq ulanishda esa so'rov darhol javob oladi"
     answer: 2
     explain: "Darsdagi o'lchovda tinch holatda 5 ms bo'lgan so'rov, 300 ms'lik handler ishlayotganda yuborilsa 252 ms oldi. Handshake kernel tomonidan tugaydi va ma'lumot kernel buferiga tushadi, lekin uni faqat loop thread'i o'qiy oladi. Yechim: og'ir ishni worker thread (worker_threads) yoki alohida jarayonga berish."
   - q: "`socket.write()` `false` qaytardi. To'g'ri harakat qaysi?"
     options:
-      - "Yozishni to'xtatmay davom ettirish: Node o'zi hal qiladi"
-      - "Socket'ni darhol `destroy()` qilish"
-      - "write() ni qayta chaqirish, chunki ma'lumot yozilmagan"
-      - "Yangi yozishni to'xtatib, 'drain' hodisasini kutish; shundan keyin davom etish"
+      - "Yozishda davom etish: Node navbatni o'zi boshqarib, xotirani cheklaydi"
+      - "Socket'ni darhol `destroy()` qilish, chunki ulanish endi yaroqsiz"
+      - "Oxirgi write() ni qayta chaqirish, chunki o'sha ma'lumot yozilmagan"
+      - "Yangi yozishni to'xtatib, 'drain' hodisasini kutish va keyin davom etish"
     answer: 3
     explain: "false ma'lumot qabul qilingan, lekin ichki navbat highWaterMark'ga yetgan degani (ma'lumot yo'qolmaydi, qayta yozish uni takrorlaydi). Hujjatga ko'ra 'drain' bufer yana bo'sh bo'lganda chiqadi. Shu tartib mijozning sekin o'qishini yozuvchiga yetkazadi: backpressure."
 task:

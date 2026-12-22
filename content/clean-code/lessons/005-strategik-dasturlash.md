@@ -12,10 +12,10 @@ sources:
 quiz:
   - q: "Ousterhout bo'yicha taktik dasturlashning asosiy xatosi nimada?"
     options:
-      - "Taktik dasturchi kodni sekin yozadi"
-      - "Taktik dasturchi test yozmaydi"
-      - "Har bir vazifada asosiy maqsad - tezroq ishlaydigan qilish, va kelajak uchun kichik murakkabliklar qo'shilishi qabul qilinadi; bular yig'ilib tizimni sekinlashtiradi"
-      - "Taktik dasturchi faqat yangi texnologiyalarni ishlatadi"
+      - "Taktik dasturchi har bir vazifani juda sekin bajaradi, chunki yechimni uzoq o'ylab, ortiqcha loyihalab o'tiradi"
+      - "Taktik dasturchi test yozmaydi, shuning uchun uning kodidagi xatolar faqat production'ga chiqqandan keyin topiladi"
+      - "Maqsad faqat tezroq ishlatish bo'lib, kichik murakkabliklar qabul qilinadi va yig'ilib tizimni sekinlashtiradi"
+      - "Taktik dasturchi yangi texnologiyalarga o'ch bo'lib, har bir vazifada loyihaga yana bitta kutubxona qo'shib ketadi"
     answer: 2
     explain: "Taktik dasturlashda har bir qaror alohida olganda oqilona ko'rinadi. Muammo yig'indida: murakkablik inkremental (3-dars), va taktik yondashuv uni tizimli ravishda to'playdi."
   - q: "Jamoadagi bir dasturchi boshqalardan 2-3 baravar tez feature chiqaradi, menejer uni maqtaydi, lekin uning kodiga tegish kerak bo'lganda boshqalar kunlab qiynaladi. Ousterhout bunday dasturchini qanday ataydi?"
@@ -28,10 +28,10 @@ quiz:
     explain: "Tactical tornado - tez kod chiqaradigan, lekin orqasidan vayronagarchilik qoldiradigan dasturchi. Uning narxini boshqalar to'laydi va bu menejmentga ko'rinmaydi, shuning uchun u ko'pincha qahramon sifatida ko'riladi."
   - q: "Ousterhout strategik dasturlash uchun qancha investitsiya tavsiya qiladi?"
     options:
-      - "Vaqtning 50% ini refaktoringga"
-      - "Har sprint oxirida bitta to'liq refaktoring haftasi"
-      - "Faqat loyiha boshida katta dizayn bosqichi"
-      - "Doimiy kichik investitsiya: rivojlanish vaqtining taxminan 10-20% i"
+      - "Vaqtning 50% i refaktoringga: yozilgan har bir yangi feature'ga teng tozalash ishi"
+      - "Har sprint oxirida yangi ishlarni to'xtatib, bir haftani to'liq refaktoringga berish"
+      - "Loyiha boshida bir marta katta dizayn bosqichi o'tkazib, keyin unga qat'iy amal qilish"
+      - "Doimiy kichik investitsiya: rivojlanish vaqtining taxminan 10-20 foizini dizaynga ajratish"
     answer: 3
     explain: "Ousterhout kichik va doimiy investitsiyani taklif qiladi, katta bir martalik dizayn bosqichini emas. Raqam uning tajribaviy bahosi, o'lchangan statistika emas. Muhimi - investitsiya har kungi ishning qismi."
   - q: "Pragmatic Programmer'dagi ETC tamoyili qaysi savolni beradi?"
@@ -44,18 +44,18 @@ quiz:
     explain: "ETC - Easier to Change. Thomas va Hunt fikricha, yaxshi dizaynning boshqa ko'p tamoyillari shu bitta qadriyatning xususiy holati. U strategik dasturlashning amaliy savoli sifatida ishlatilishi mumkin."
   - q: "Startap mahsulotni 3 oy ichida bozorga chiqarishi kerak. Ousterhout pozitsiyasiga eng yaqin javob qaysi?"
     options:
-      - "Taktik dasturlash oqlanadi, chunki startapda kod baribir qayta yoziladi"
-      - "Strategik dasturlash faqat katta kompaniyalar uchun"
-      - "Startap ham strategik bo'lishi kerak: dastlabki tez yutuq keyingi sekinlashish va eng yaxshi muhandislarni jalb qilish qiyinligi bilan to'lanadi, kod esa amalda kamdan-kam qayta yoziladi"
-      - "Barcha kodni avval to'liq loyihalash kerak"
+      - "Taktik dasturlash oqlanadi, chunki startapda kod baribir tez orada qayta yoziladi va hozirgi dizaynning ahamiyati yo'q"
+      - "Strategik dasturlash faqat katta kompaniyalarga mos, startap esa bozorga chiqqunicha dizaynga vaqt sarflamasligi kerak"
+      - "Startap ham strategik bo'lishi kerak: taktik tezlik tez orada sekinlashuvga aylanadi, kod kam qayta yoziladi"
+      - "Startap avval butun tizimni batafsil loyihalab chiqishi va shundan keyingina birinchi qator kodni yozishi kerak"
     answer: 2
     explain: "Ousterhout startaplardagi taktik yondashuvga qarshi chiqadi: \"keyin qayta yozamiz\" va'dasi kamdan-kam bajariladi, sifatsiz kod esa yaxshi muhandislarni jalb qilishni qiyinlashtiradi. Bu uning fikri va bu borada haqiqatan ham tajribali odamlar orasida turli qarashlar bor."
   - q: "Singan derazalar (broken windows) g'oyasi taktik dasturlash bilan qanday bog'liq?"
     options:
-      - "Ular bir-biriga zid"
-      - "Bitta tuzatilmagan yomon joy boshqalarga \"bu yerda sifat muhim emas\" degan signal beradi va taktik qarorlar tezlashadi"
-      - "Singan derazalar faqat UI xatolariga tegishli"
-      - "Singan derazalar - bu xavfsizlik zaifliklari"
+      - "Ular bir-biriga zid: buzilgan joylarni ko'rgan jamoa odatda ehtiyotkorroq va strategikroq ishlay boshlaydi"
+      - "Tuzatilmagan yomon joy \"bu yerda sifat muhim emas\" degan signal berib, keyingi taktik qarorlarni ko'paytiradi"
+      - "Singan derazalar faqat foydalanuvchiga ko'rinadigan UI xatolariga tegishli, ichki kodga aloqasi yo'q"
+      - "Singan derazalar xavfsizlik zaifliklarini anglatadi, taktik dasturlash esa ularni yopishni kechiktiradi"
     answer: 1
     explain: "Thomas va Hunt dasturiy entropiya haqida yozganda, tuzatilmagan yomon dizayn yoki kod boshqalarni ham beparvoroq bo'lishga undashini aytadi. Bu taktik qarorlarning o'z-o'zini kuchaytiradigan zanjirini yaratadi."
 task:

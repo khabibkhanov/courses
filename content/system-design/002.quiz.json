@@ -16,10 +16,10 @@
     {
       "q": "2009 yildagi Jeff Dean jadvali bilan 2026 dagi raqamlarni solishtirganda qaysi xulosa to'g'ri?",
       "options": [
-        "Barcha raqamlar taxminan 100 baravar yaxshilangan",
-        "Tasodifiy disk o'qish SSD tufayli ~100 baravar tezlashgan, qit'alararo round trip esa fizika tufayli deyarli o'zgarmagan",
-        "RAM endi SSD bilan bir xil tezlikda",
-        "Data-markaz ichidagi round trip endi nanosoniyalarda o'lchanadi"
+        "Disk, tarmoq va xotiraga oid barcha raqamlar taxminan 100 baravar yaxshilangan",
+        "Tasodifiy o'qish SSD bilan ~100x tezlashdi, qit'alararo RTT deyarli o'zgarmadi",
+        "RAM va SSD tezligi endi tenglashdi, shuning uchun xotirada kesh saqlash shart emas",
+        "Data-markaz ichidagi round trip endi bir necha nanosoniya bilan o'lchanadigan bo'ldi"
       ],
       "answer": 1,
       "why": "HDD seek ~10 ms edi, NVMe SSD random read ~100 µs. Qit'alararo latency yorug'lik tezligi bilan cheklangan va apparat bilan tuzalmaydi."
@@ -33,10 +33,10 @@
     {
       "q": "SLO 99.99% oylik availability. Nega bu talab amalda avtomatik failover ni talab qiladi?",
       "options": [
-        "Chunki 99.99% faqat Kubernetes da mumkin",
-        "Oyiga atigi ~4.3 daqiqa ishlamaslikka ruxsat bor, bu inson alert ga reaksiya qilib muammoni tushunishiga ham yetmaydi",
-        "Chunki 99.99% oyiga 43 daqiqa ruxsat beradi",
-        "Avtomatik failover talab qilinmaydi, faqat backup kerak"
+        "99.99% availability ga faqat Kubernetes dagi self-healing orqali erishiladi",
+        "Oyiga atigi ~4.3 daqiqa uzilish mumkin, inson alert ga ulgurib tuzata olmaydi",
+        "99.99% oyiga 43 daqiqa uzilishga ruxsat beradi, navbatchiga bu vaqt yetmaydi",
+        "Bu talab failover ni talab qilmaydi: muntazam backup va qo'lda tiklash yetadi"
       ],
       "answer": 1,
       "why": "30 kun x 24 x 60 x 0.0001 ≈ 4.32 daqiqa. Qo'lda tiklash odatda bundan uzoqroq davom etadi."
@@ -62,10 +62,10 @@
     {
       "q": "Back-of-envelope natija: tizimga 1 000 yozuv/s kerak, tanlangan baza esa sizning sinovlaringizda 100 000 yozuv/s ko'taradi. Eng to'g'ri keyingi qadam qaysi?",
       "options": [
-        "Darhol batafsil benchmark o'tkazish",
-        "Bu qismni chuqur tekshirishga vaqt sarflamay, boshqa xavfliroq joyga (masalan, hajm yoki narx) o'tish",
-        "Shardingni oldindan qo'shish",
-        "Bazani tezroq bazaga almashtirish"
+        "Darhol batafsil benchmark o'tkazib, bazaning aniq chegarasini o'lchash",
+        "Bu qismni qo'yib, xavfliroq joyga (masalan, hajm yoki narx) o'tish",
+        "Kelajakdagi o'sishni ko'zlab, shardingni hozirdan loyihaga qo'shib qo'yish",
+        "Zaxirani yanada oshirish uchun bazani tezroq ishlaydigan boshqasiga almashtirish"
       ],
       "answer": 1,
       "why": "Natija chegaradan 100 baravar uzoq bo'lsa, aniqroq o'lchov qarorni o'zgartirmaydi. Benchmark faqat natija chegaraga yaqin bo'lganda kerak."
@@ -73,10 +73,10 @@
     {
       "q": "Hisob-kitobda sezgirlik tahlilining maqsadi nima?",
       "options": [
-        "Natijani iloji boricha aniq qilish",
-        "Qaysi taxmin o'zgarsa natija eng ko'p o'zgarishini topib, aynan o'shani birinchi aniqlashtirish",
-        "Barcha taxminlarni 2 baravar oshirib, xavfsizlik zaxirasi qo'shish",
-        "Interviewer ga ko'proq raqam ko'rsatish"
+        "Barcha taxminlarni imkon qadar aniqlab, natijani oxirgi xonagacha to'g'ri qilish",
+        "Natijaga eng ko'p ta'sir qiladigan taxminni topib, birinchi o'shani aniqlashtirish",
+        "Barcha taxminlarni 2 baravar oshirib, natijaga bir xil xavfsizlik zaxirasi qo'shish",
+        "Interviewer ga har bir taxmin bo'yicha imkon qadar ko'proq oraliq raqam ko'rsatish"
       ],
       "answer": 1,
       "why": "Masalan, video misolida saqlash muddati va qaysi video bulutga kerakligi natijani bir necha baravar o'zgartiradi, shuning uchun mijozga birinchi shu savollar beriladi."

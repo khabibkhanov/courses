@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Standby'dagi 5 daqiqalik hisobot so'rovi ERROR: canceling statement due to conflict with recovery bilan to'xtadi, DETAIL: User query might have needed to see row versions that must be removed. Sababi nima?"
     options:
-      - "Primary'da VACUUM standby'dagi snapshot hali ko'rishi mumkin bo'lgan qator versiyalarini o'chirdi, WAL replay shu yozuvga yetganda max_standby_streaming_delay o'tib ketdi"
-      - "Standby diski to'ldi"
-      - "Primary'da shu jadvalga INSERT bo'ldi"
-      - "Standby'da statement_timeout tugadi"
+      - "Primary VACUUM snapshot'ga kerak versiyalarni o'chirdi va replay delay'i tugadi"
+      - "Standby diski to'ldi, shuning uchun recovery eng eski so'rovni bekor qilib joy bo'shatdi"
+      - "Primary'da shu jadvalga INSERT bo'ldi va yangi qatorlar so'rov snapshot'ini buzdi"
+      - "Standby'da `statement_timeout` tugadi va server buni konflikt deb xabar qildi"
     answer: 0
     explain: "Bu snapshot konflikti: primary VACUUM standby'dagi so'rovlarni bilmaydi va qatorlarni o'chiradi; standby bu WAL yozuvini qo'llashi shart, shuning uchun delay parametri tugagach so'rovni bekor qiladi. INSERT yoki disk to'lishi bu xabarni bermaydi, statement_timeout esa boshqa xato matni (canceling statement due to statement timeout) chiqaradi."
   - q: "max_standby_streaming_delay = 30s. Standby'dagi so'rov A konflikt tufayli WAL replay'ni 28 soniya kechiktirdi va tugadi. Darhol ikkinchi konfliktli so'rov B boshlandi. B ga qancha vaqt beriladi?"
     options:
-      - "Yana to'liq 30 soniya"
-      - "Cheksiz"
-      - "Ancha kam: kechikish parametri WAL standby'ga yetib kelgan paytdan hisoblanadi, replay ortda qolgani uchun B uchun qolgan grace period 2 soniya yoki undan kam"
-      - "0 soniya, B darhol bekor qilinadi"
+      - "Yana to'liq 30 soniya, chunki delay har bir so'rov uchun alohida hisoblanadi"
+      - "Cheksiz, chunki bitta konfliktdan keyin delay tekshiruvi o'chib qoladi"
+      - "Ancha kam: delay WAL yetib kelgan paytdan hisoblanadi va deyarli tugagan"
+      - "0 soniya, chunki ikkinchi konfliktli so'rov darhol bekor qilinadi"
     answer: 2
     explain: "Hujjatga ko'ra delay parametri har so'rovga alohida berilgan vaqt emas, WAL standby'ga qabul qilinganidan boshlab hisoblanadigan umumiy chegara. A replay'ni 28 soniya ushlab turgani uchun keyingi yozuvlar allaqachon kechikkan va B uchun qolgan imkon kam. Bu parametr so'rov davomiyligi chegarasi emas."
   - q: "hot_standby_feedback = on qilindi va standby'dagi so'rovlar bekor bo'lishi to'xtadi. Primary'da nima kuzatiladi?"
     options:
-      - "Hech qanday o'zgarish yo'q"
-      - "Primary'da VACUUM standby'dagi eng eski snapshot'ga qadar ko'rinadigan qatorlarni o'chira olmaydi, shuning uchun dead tuple'lar to'planib bloat o'sishi mumkin"
-      - "Primary standby'ni avtomatik sinxron qiladi"
-      - "Standby'dagi so'rovlar primary'ga qo'shimcha WAL yozishga majbur qiladi"
+      - "Hech qanday o'zgarish bo'lmaydi, chunki feedback faqat standby ichida ishlaydi"
+      - "VACUUM standby'ga kerak dead qatorlarni o'chirmaydi va bloat o'sishi mumkin"
+      - "Primary standby'ni sinxron qiladi va har commit uning javobini kutadi"
+      - "Standby'dagi har so'rov primary'ni qo'shimcha WAL yozishga majburlaydi"
     answer: 1
     explain: "Standby xmin'ini primary'ga yuboradi va primary VACUUM shu gorizontdan keyin o'chirilgan qatorlarni olib tashlay olmaydi. Hujjatga ko'ra bu bloatga olib kelishi mumkin, lekin holat xuddi o'sha so'rovlar primary'ning o'zida ishlaganidek bo'ladi. Feedback sinxronlikni o'zgartirmaydi va WAL yozmaydi."
   - q: "Standby'ga ega klasterda hot_standby_feedback yoqilgan, slot yo'q. Standby tarmoq muammosi bilan 10 daqiqa uzildi, shu paytda primary'da VACUUM ishladi. Standby qaytganda uzoq so'rovlar nima bo'ladi?"
     options:
-      - "Feedback qayta tiklanguncha uzilish paytida VACUUM qatorlarni o'chirgan bo'lishi mumkin, shuning uchun konfliktlar yana mumkin: slot (primary_slot_name) xmin'ni uzilishda ham ushlab turadi"
-      - "Hech narsa bo'lmaydi, feedback uzilishda ham saqlanadi"
-      - "Primary standby'ni o'chirib tashlaydi"
-      - "Standby avtomatik promote bo'ladi"
+      - "Uzilishda VACUUM qatorlarni o'chirgan bo'lishi mumkin: konfliktlar qaytadi"
+      - "Hech narsa o'zgarmaydi, chunki feedback'dagi xmin uzilishda ham saqlanib turadi"
+      - "Primary 10 daqiqa javob bermagan standby'ni klasterdan butunlay o'chirib tashlaydi"
+      - "Standby primary bilan aloqani yo'qotgani uchun avtomatik promote bo'ladi"
     answer: 0
     explain: "Hujjatga ko'ra hot_standby_feedback o'zi, physical slotsiz, standby uzilgan davrda himoya bermaydi. Physical slot xmin'ni slot'da saqlaydi va uzilishdan keyin ham qatorlarni VACUUM'dan himoya qiladi (83-dars). Shuning uchun feedback va slot'ni birga ishlatish tavsiya qilinadi."
   - q: "Standby'da index-only scan'ni bajarayotgan so'rov konflikt bilan bekor bo'ldi, holbuki primary'da jadvalda hech qator o'chirilmagan edi, faqat VACUUM ishladi. Qanday tushuntirasiz?"
     options:
-      - "VACUUM har doim hamma so'rovni bekor qiladi"
-      - "Index-only scan faqat primary'da ishlaydi"
-      - "VACUUM sahifani visibility map'da all-visible deb belgiladi va standby'dagi snapshot ko'ra olmaydigan qator bo'lishi mumkin; index-only scan visibility map bilan kelishgan snapshot talab qiladi"
-      - "Standby'da indekslar yo'q"
+      - "VACUUM standby'da ishlayotgan hamma so'rovni sababidan qat'i nazar bekor qiladi"
+      - "Index-only scan primary'da ishlaydi, standby'da esa u doim konfliktga uchraydi"
+      - "VACUUM sahifani all-visible qildi va bu standby'dagi eski snapshot'ga zid keldi"
+      - "Standby'da indekslar yangilanmaydi, shuning uchun VACUUM'dan keyin ular buziladi"
     answer: 2
     explain: "Hujjat buni alohida aytadi: VACUUM sahifani all-visible deb belgilashi uchun standby'da hamma so'rovga ko'rinmaydigan qator bo'lmasligi kerak, aks holda konflikt. Shuning uchun o'chiriladigan qatori yo'q jadvalda ham VACUUM konflikt keltirishi mumkin (41-dars index-only scan va visibility map)."
   - q: "Standby ham HA uchun (tez failover kerak), ham uzoq analitik so'rovlar uchun ishlatiladi. Qaysi sozlama ikkalasini bir vaqtda ham qoniqtirmaydi?"
     options:
-      - "hot_standby = on"
-      - "Katta max_standby_streaming_delay (yoki -1): so'rovlar bekor bo'lmaydi, lekin replay orqada qoladi, failover sekinlashadi va lag o'sadi"
-      - "primary_conninfo"
-      - "wal_level = replica"
+      - "`hot_standby = on`: standby so'rov qabul qilsa, failover imkonsiz bo'lib qoladi"
+      - "Katta yoki -1 `max_standby_streaming_delay`: replay ortda qoladi, failover cho'ziladi"
+      - "`primary_conninfo`: u ko'rsatilsa, standby analitik so'rovlarni rad eta boshlaydi"
+      - "`wal_level = replica`: bu darajada standby'da uzoq so'rovlar ishga tushmaydi"
     answer: 1
     explain: "Delay parametri bekor qilish va replay lag o'rtasidagi savdo. Uzun delay so'rovlarni saqlaydi, lekin WAL qo'llanishi kechikadi: HA standby uchun bu failover paytidagi ma'lumot yo'qotish va tiklanish vaqtini oshiradi. Hujjat HA standby'da delay'ni qisqa, hisobot standby'ida esa uzun qo'yishni maslahat beradi; ular uchun ajratilgan alohida standby'lar eng toza yechim."
 task:

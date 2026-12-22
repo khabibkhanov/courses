@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "kube-apiserver 1.36 versiyada. Qaysi kubelet versiyalari qo'llab-quvvatlanadi?"
     options:
-      - "Faqat 1.36"
-      - "1.36, 1.35, 1.34 va 1.33: apiserver'dan yangi emas, 3 minor'gacha eski"
-      - "1.37 gacha: kubelet apiserver'dan bir minor yangi bo'lishi mumkin"
-      - "Istalgan versiya, kubelet mustaqil"
+      - "Faqat 1.36: kubelet va apiserver minor versiyasi aynan bir xil bo'lishi shart"
+      - "1.33 dan 1.36 gacha: apiserver'dan yangi emas, ko'pi bilan 3 minor eski"
+      - "1.35 dan 1.37 gacha: farq ikkala tomonga ham bir minor bo'lishi mumkin"
+      - "Istalgan versiya: kubelet apiserver'dan mustaqil yangilanadi va skew yo'q"
     answer: 1
     explain: "Kubelet kube-apiserver'dan yangi bo'lmasligi va 3 minor'gacha eski bo'lishi mumkin (1.25 dan boshlab). Shuning uchun 1.36 apiserver bilan 1.36, 1.35, 1.34 va 1.33 kubelet qo'llab-quvvatlanadi. 1.37 kubelet apiserver'dan yangi, bu qo'llab-quvvatlanmaydi."
   - q: "Klaster 1.34 da. Maqsad 1.36. Qanday yo'l to'g'ri?"
     options:
-      - "`kubeadm upgrade apply v1.36.0` to'g'ridan-to'g'ri, kubeadm o'zi oraliq versiyalarni bajaradi"
-      - "Avval worker'larni 1.36 ga, keyin control plane'ni"
-      - "Control plane'ni 1.35 ga, keyin 1.36 ga (minor'ni o'tkazib bo'lmaydi); har bosqichda skew qoidalariga rioya"
-      - "Control plane'ni o'chirib yangisini ko'taring, chunki yangilash qo'llab-quvvatlanmaydi"
+      - "`kubeadm upgrade apply v1.36.0` ni bajarish: kubeadm oraliq versiyani o'zi o'tadi"
+      - "Avval worker'larni 1.36 ga, keyin control plane'ni 1.35 orqali 1.36 ga ko'tarish"
+      - "Control plane'ni avval 1.35 ga, keyin 1.36 ga ko'tarish, skew'ga rioya qilib"
+      - "Control plane'ni o'chirib, 1.36 da yangisini ko'tarish, chunki yangilash yo'q"
     answer: 2
     explain: "kubeadm upgrade minor versiyani o'tkazib yuborishni qo'llab-quvvatlamaydi: 1.34 dan 1.35 ga, keyin 1.36 ga. Worker'larni control plane'dan oldin yangilash kubelet apiserver'dan yangi bo'lishiga olib keladi, bu qoida bilan taqiqlangan."
   - q: "`kubectl drain` PDB bilan himoyalangan pod'ni evict qila olmadi. Nima bo'ladi?"
     options:
-      - "Eviction API 429 qaytaradi, drain xabar chiqarib qayta urinadi (timeout bo'lmasa kutadi), pod PDB ruxsat berguncha o'chirilmaydi"
-      - "Pod darhol majburan o'chiriladi"
-      - "Drain xatosiz tugaydi va pod node'da qoladi"
-      - "API server PDB'ni o'chirib tashlaydi"
+      - "Eviction 429 qaytadi, drain qayta urinadi va pod PDB ruxsat berishini kutadi"
+      - "Drain bir necha urinishdan keyin PDB'ni chetlab, pod'ni majburan o'chiradi"
+      - "Drain xatosiz muvaffaqiyatli tugaydi, himoyalangan pod esa node'da qoladi"
+      - "API server node'ni bo'shatish uchun shu PDB obyektini o'zi o'chirib tashlaydi"
     answer: 0
     explain: "Drain eviction API orqali ishlaydi va PDB'ni hurmat qiladi. Ruxsat bo'lmasa eviction 429 (TooManyRequests) bilan qaytadi, kubectl 'Cannot evict pod as it would violate the pod's disruption budget.' deb yozib, qayta urinadi. Real k3s'da aynan shu xato chiqdi."
   - q: "Deployment 3 replica, PDB `minAvailable: 3`. Node'ni drain qilmoqchisiz. Natija?"
     options:
-      - "Drain muvaffaqiyatli, replica'lar boshqa node'larga ko'chadi"
-      - "ALLOWED DISRUPTIONS = 0, shuning uchun eviction bloklanadi va drain tugamaydi, yangilash to'xtab qoladi"
-      - "PDB faqat voluntary bo'lmagan uzilishlarga ta'sir qiladi, drain bu yerda ishlaydi"
-      - "Deployment avtomatik 4 replica'ga o'tadi"
+      - "Drain muvaffaqiyatli tugaydi: replica'lar avval boshqa node'da ochilib, keyin ko'chadi"
+      - "ALLOWED DISRUPTIONS = 0: eviction bloklanadi va drain tugamay, to'xtab qoladi"
+      - "Drain ishlaydi, chunki PDB ixtiyoriy emas, balki kutilmagan uzilishlarni cheklaydi"
+      - "Deployment drain'ni sezib vaqtincha 4 replica'ga o'tadi va eviction davom etadi"
     answer: 1
     explain: "minAvailable replica'lar soniga teng bo'lsa, bitta ham ixtiyoriy uzilishga yo'l qolmaydi: ALLOWED DISRUPTIONS 0. Drain eviction'lari 429 oladi va node'ni bo'shatib bo'lmaydi. Yechim: PDB'ni maxUnavailable: 1 ga yumshatish yoki replica sonini oshirish."
   - q: "`cordon` va `drain` farqi nima?"
     options:
-      - "cordon node'ni unschedulable qiladi (yangi pod joylanmaydi, mavjudlari qoladi); drain cordon qiladi va mavjud pod'larni eviction bilan ko'chiradi"
-      - "Farqi yo'q, ikkalasi ham pod'larni o'chiradi"
-      - "cordon pod'larni evict qiladi, drain faqat node'ni belgilaydi"
-      - "cordon faqat control plane node'lari uchun"
+      - "cordon yangi pod joylashni to'xtatadi; drain esa mavjud pod'larni ham ko'chiradi"
+      - "Farqi yo'q: ikkalasi ham node'ni yopib, undagi pod'larni darhol o'chiradi"
+      - "cordon mavjud pod'larni evict qiladi, drain esa node'ni belgilab qo'yadi xolos"
+      - "cordon control plane node'lari uchun, drain esa worker node'lar uchun ishlatiladi"
     answer: 0
     explain: "cordon: node'ga unschedulable belgisi qo'yiladi, scheduler unga yangi pod joylamaydi, ishlab turganlar tegilmaydi. drain: avval cordon, keyin mavjud pod'larni (DaemonSet va mirror pod'lardan tashqari) eviction API bilan chiqarish. Yangilashdan keyin `uncordon` kerak."
   - q: "Node'dagi kubelet minor versiyaga yangilanadi. Nega avval drain qilinadi?"
     options:
-      - "Drain kubelet binary'ni yuklab oladi"
-      - "Kubelet drain qilinmagan node'da ishga tushmaydi"
-      - "Faqat sertifikatlarni yangilash uchun"
-      - "Minor versiya kubelet'ni joyida yangilash qo'llab-quvvatlanmaydi; yangilashdan keyin barcha konteynerlar qayta ishga tushadi (spec hash o'zgaradi), shuning uchun pod'lar oldin boshqa node'larga ko'chiriladi"
+      - "Drain jarayonida yangi kubelet binary'si node'ga yuklab olinadi va o'rnatiladi"
+      - "Drain qilinmagan node'da yangilangan kubelet xizmati umuman ishga tushmaydi"
+      - "Drain node'ning eskirgan sertifikatlarini yangilash uchun talab qilinadi"
+      - "Joyida minor yangilash qo'llanmaydi, konteynerlar ham qayta ishga tushadi"
     answer: 3
     explain: "Hujjat: minor versiya kubelet'ni joyida yangilash qo'llab-quvvatlanmaydi, yangilashdan oldin node'ni drain qiling. kubeadm hujjati ham yangilashdan keyin konteyner spec hash o'zgargani uchun hamma konteynerlar qayta ishga tushishini yozadi."
   - q: "PDB uchun nima uchun `unhealthyPodEvictionPolicy: AlwaysAllow` tavsiya qilinadi?"
     options:
-      - "Sog'lom pod'larni PDB'siz evict qilish uchun"
-      - "PDB'ni butunlay o'chiradi"
-      - "Tayyor bo'lmagan (unhealthy) pod'lar PDB'ni to'ldirmaydi: crash qilayotgan pod node drain'ini abadiy to'sib qo'ymasligi uchun ularni evict qilishga ruxsat beriladi"
-      - "Drain tezligini ikki baravar oshiradi"
+      - "Sog'lom pod'larni ham PDB hisobiga olmasdan istalgan paytda evict qilish uchun"
+      - "Unhealthy pod paydo bo'lishi bilan PDB'ni butunlay o'chirib, drain'ni ochish uchun"
+      - "Crash qilayotgan pod'lar node drain'ini to'sib qo'ymasligi uchun kerak"
+      - "Eviction so'rovlarini parallel yuborib, drain tezligini ikki baravar oshirish uchun"
     answer: 2
     explain: "Default (IfHealthyBudget) bo'yicha ishlamayotgan pod'lar budget yetarli bo'lmasa evict qilinmaydi va crash qilayotgan pod drain'ni to'sib qo'yishi mumkin. AlwaysAllow bilan unhealthy pod'lar PDB'ga qaramay evict qilinadi; k8s-drain hujjati bu siyosatni tavsiya qiladi."
 task:

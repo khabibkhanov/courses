@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "Foydalanuvchi `http://fleet.example` ni birinchi marta ochadi, server HTTPS'ga redirect qiladi va javobda `Strict-Transport-Security: max-age=31536000` beradi. Keyingi haftada u yana `http://fleet.example` ni yozsa nima bo'ladi?"
     options:
-      - "Yana HTTP so'rov tarmoqqa chiqadi, keyin redirect keladi"
-      - "Brauzer manzilni o'zi https:// ga almashtiradi va HTTP so'rov yuborilmaydi"
-      - "Hech narsa: HSTS faqat sessiya davomida ishlaydi"
-      - "Brauzer saytni bloklaydi"
+      - "Yana HTTP so'rov tarmoqqa chiqadi, so'ng server HTTPS'ga yo'naltiradi"
+      - "Brauzer o'zi https:// ga almashtiradi, HTTP so'rov chiqmaydi"
+      - "HSTS brauzer yopilgach o'chadi, shuning uchun hammasi qayta takrorlanadi"
+      - "Brauzer HTTP manzilni xavfli deb topib, saytni butunlay bloklaydi"
     answer: 1
     explain: "HSTS xotirada qolgach, brauzer max-age davomida shu host uchun http:// ni ichki yangilaydi. Lekin eng birinchi tashrifda (HSTS hali ma'lum emas) so'rov HTTP orqali chiqadi: HSTS faqat keyingi tashriflarni himoya qiladi."
   - q: "Hujumchi ochiq Wi-Fi'da `http://fleet.example` so'rovini ushlab, javobga `Strict-Transport-Security: max-age=0` qo'shib qo'ydi. Brauzer nima qiladi?"
     options:
-      - "HSTS xotirasini o'chiradi"
-      - "Siyosatni 0 sekundga o'rnatadi va saytni ochmaydi"
-      - "Qabul qilmaydi: HSTS header'i HTTP orqali kelganda e'tiborsiz qoldiriladi"
-      - "Foydalanuvchiga ogohlantirish ko'rsatadi"
+      - "Saqlangan HSTS xotirasini o'chiradi va keyingi so'rovni HTTP bilan yuboradi"
+      - "Siyosatni 0 soniyaga o'rnatib, saytni ochmay qo'yadi"
+      - "E'tiborsiz qoldiradi: HTTP orqali kelgan HSTS hisobga olinmaydi"
+      - "Foydalanuvchiga ogohlantirish chiqarib, tanlashni so'raydi"
     answer: 2
     explain: "RFC 6797 va MDN: HSTS header'i faqat HTTPS orqali kelgandagina hisobga olinadi, HTTP orqali kelsa brauzer uni e'tiborsiz qoldiradi. Aks holda ochiq tarmoqdagi hujumchi siyosatni o'zgartira olardi. Shuning uchun max-age=0 HTTP orqali ta'sir qilmaydi."
   - q: "Foydalanuvchi yuklagan fayl `Content-Type: text/plain` bilan beriladi, lekin ichida `<script>...</script>` bor. `X-Content-Type-Options: nosniff` nima beradi?"
     options:
-      - "Fayl HTML sifatida talqin qilinishining oldini oladi: brauzer e'lon qilingan turga amal qiladi"
-      - "Faylni shifrlaydi"
-      - "Faylni yuklashni bloklaydi"
-      - "Skript bajarilishini CSP kabi cheklaydi"
+      - "Brauzer e'lon qilingan turga amal qiladi, HTML deb taxmin qilmaydi"
+      - "Brauzer faylni diskka tushirishdan oldin tarkibini shifrlab saqlaydi"
+      - "Brauzer ichida skript borligini sezib, faylni yuklashni bloklaydi"
+      - "Brauzer fayldagi skriptni CSP kabi manbasi bo'yicha cheklaydi"
     answer: 0
     explain: "nosniff brauzerga Content-Type'ga ishonish va tarkibdan boshqa tur taxmin qilmaslikni buyuradi. Bu fayl yuklash yo'li bilan XSS'ni qiyinlashtiradi. Boshqa variantlar nosniff vazifasi emas."
   - q: "`Referrer-Policy: no-referrer` ni qaysi holatda ehtiyotkorlik bilan qo'llash kerak?"
     options:
-      - "Hech qachon: u xavfsizlikni pasaytiradi"
-      - "URL'da sezgir parametr (token) bo'lgan sahifalarda o'rnatish shart emas"
-      - "Tashqi saytlarga havola bo'lmasa kerak emas"
-      - "Analitika yoki Referer'ga tayanadigan CSRF tekshiruvi bo'lsa, bu tekshiruv ishlamay qolishi mumkin"
+      - "Umuman qo'llamaslik kerak: u boshqa himoyalarni ham o'chirib yuboradi"
+      - "URL'ida sezgir token bor sahifalarda: u token'ni tashqariga oqizadi"
+      - "Tashqi havolasi yo'q sahifada: ichki o'tish buziladi"
+      - "Referer'ga tayanadigan CSRF tekshiruvi yoki analitika bo'lsa"
     answer: 3
     explain: "no-referrer Referer header'ini umuman yubormaydi. Bu maxfiylikni oshiradi, lekin Referer'ga tayanadigan analitika yoki Origin/Referer asosidagi himoya (38-dars) buziladi. Sezgir qiymatni URL'dan olib tashlash esa alohida va undan yaxshiroq chora."
   - q: "`Permissions-Policy: camera=(), geolocation=(self)` nimani anglatadi?"
     options:
-      - "Sahifa va uning iframe'lari kameradan foydalana olmaydi; geolokatsiya faqat shu origin'ga ruxsat"
-      - "Kamera hamma uchun ruxsat, geolokatsiya taqiqlangan"
-      - "Foydalanuvchidan ruxsat so'ralmaydi"
-      - "Faqat iframe'larga ta'sir qiladi"
+      - "Kamera hamma uchun o'chiq; geolokatsiya faqat shu origin'ga"
+      - "Kamera hamma uchun ochiq; geolokatsiya o'z sahifada ham taqiqlangan"
+      - "Kamera va geolokatsiya o'z origin'da so'rovsiz avtomatik yoqiladi"
+      - "Cheklov iframe'larga tegishli, sahifaning o'ziga ta'sir ko'rsatmaydi"
     answer: 0
     explain: "Bo'sh ro'yxat `()` funksiyani hamma uchun, jumladan o'z sahifa va iframe'lar uchun o'chiradi. `(self)` faqat shu origin'ga ruxsat beradi. Maqsad: kerak bo'lmagan imkoniyatni o'chirib, XSS yoki uchinchi tomon iframe'dan suiiste'mol qilishni cheklash."
   - q: "Ilova javobida `X-Powered-By: Express` va `Server: nginx/1.18.0` bor. Eng to'g'ri baho qaysi?"
     options:
-      - "Jiddiy zaiflik: darhol tuzatish shart"
-      - "Zaiflik emas, lekin hujumchiga texnologiya va versiyani oshkor qiladi; olib tashlash ma'lumot oqishini kamaytiradi, ammo asosiy himoya yangilashdir"
-      - "Zararsiz: hujumchi baribir bilib oladi, shuning uchun ahamiyatsiz"
-      - "Faqat HTTPS'da muammo"
+      - "Jiddiy zaiflik: hujumchi shu header'ning o'zi orqali serverni egallay oladi"
+      - "Zaiflik emas, lekin versiyani oshkor qiladi; olib tashlagan ma'qul"
+      - "Ahamiyatsiz: hujumchi baribir bilib oladi, olib tashlash foydasiz"
+      - "Muammo HTTPS'siz saytda: shifrlangan javobda header ko'rinmaydi"
     answer: 1
     explain: "Versiya oshkor bo'lishi o'z-o'zidan zaiflik emas, lekin hujumchining ishini osonlashtiradi. Header'ni olib tashlash arzon va foydali, ammo xavfsizlik patch'larni o'z vaqtida o'rnatishga tayanadi, yashirishga emas."
 task:

@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Jadvalda 64 belgili token ustida faqat WHERE token = $1 so'rovi bor. Hash indeks shu ustun uchun B-tree'dan nega kichik bo'lishi mumkin?"
     options:
-      - "Hash indeks kalitni siqib saqlaydi, shuning uchun u har doim kichik"
-      - "Hash indeks faqat 4 baytlik hash kodini va TID'ni saqlaydi, kalitning o'zini emas: kalit qancha uzun bo'lsa, farq shuncha katta"
-      - "Hash indeks faqat birinchi 4 belgini indekslaydi"
-      - "Hash indeks NULL qiymatlarni va takrorlanuvchi qiymatlarni o'tkazib yuboradi"
+      - "Hash indeks kalitni siqilgan holda saqlaydi, B-tree esa uni siqmasdan yozadi"
+      - "Hash indeks kalit o'rniga 4 baytlik hash kodi va TID saqlaydi"
+      - "Hash indeks token'ning birinchi 4 belgisini indekslab, qolganini heap'da qoldiradi"
+      - "Hash indeks NULL va takrorlanuvchi qiymatlarni o'tkazib yuborib, joy tejaydi"
     answer: 1
     explain: "Hash indeks tuple'i kalit qiymatini emas, uning 32 bitli hash kodini saqlaydi, shuning uchun kalit hajmi indeks hajmiga ta'sir qilmaydi. B-tree esa kalitning to'liq nusxasini saqlaydi. Bu ham indeksni lossy qiladi (hash to'qnashuvi bo'lishi mumkin), shuning uchun heap'dagi qiymat qayta tekshiriladi. Kalitni siqib saqlash ham, faqat birinchi belgilarni indekslash ham yo'q."
   - q: "Quyidagilardan qaysi biri hash indeks bilan bajarib bo'lmaydi?"
@@ -30,42 +30,42 @@ quiz:
     explain: "Hash access method unique indekslarni qo'llamaydi: CREATE UNIQUE INDEX xatoga olib keladi ('access method \"hash\" does not support unique indexes'). Tenglik qidiruvi va bitmap scan ishlaydi. EXCLUDE USING hash (... WITH =) esa laboratoriyada yaratiladi: u cheklov sifatida tenglik bo'yicha takrorlanishni taqiqlaydi, lekin UNIQUE yoki PRIMARY KEY o'rnini to'liq bosmaydi."
   - q: "Hash indeksdagi ntuples = 50000, ffactor = 307, maxbucket = 255. Navbatdagi INSERT split'ni boshlaydimi?"
     options:
-      - "Yo'q: split ntuples ffactor * (maxbucket + 1) = 78592 dan oshgandagina kerak bo'ladi, hozir 50000 shundan kichik"
-      - "Ha: ntuples bucket'lar soniga bo'lingandagi o'rtacha 195 dan katta"
-      - "Ha: split har safar overflow page kerak bo'lganda boshlanadi"
-      - "Yo'q: split faqat VACUUM paytida bo'ladi"
+      - "Yo'q: ntuples hali ffactor * (maxbucket + 1) = 78592 chegarasidan oshmagan"
+      - "Ha: bucket boshiga o'rtacha 195 yozuv to'g'ri kelyapti, bu chegaradan katta"
+      - "Ha: split har safar biror bucket uchun overflow page kerak bo'lganda boshlanadi"
+      - "Yo'q: split INSERT paytida emas, navbatdagi VACUUM ichida bajariladi"
     answer: 0
     explain: "Split sharti: ntuples > ffactor * (maxbucket + 1). Bu yerda 307 * 256 = 78592, 50000 undan kichik, demak hali bucket qo'shilmaydi. Split foreground'da, INSERT ichida bajariladi, VACUUM'ga bog'liq emas. Overflow page alohida mexanizm: bitta bucket to'lsa zanjir uzayadi, lekin bucket soni o'zgarmaydi."
   - q: "Ustunda faqat 10 xil qiymat bor, jadvalda 50000 qator. shard bo'yicha hash indeks yaratildi. Nima kuzatiladi?"
     options:
-      - "Indeks B-tree'dan ham kichik chiqadi, chunki hash qiymatlar kam"
-      - "PostgreSQL bunday indeksni yaratishni rad etadi"
-      - "Ko'p bucket bo'sh qoladi, 10 ta bucket esa overflow page zanjirlari bilan o'sadi: qidiruv har zanjirni to'liq aylanadi"
-      - "Bucket'lar soni 10 ga tenglashadi"
+      - "Hash qiymatlari bor-yo'g'i 10 ta bo'lgani uchun indeks B-tree'dan ham kichik chiqadi"
+      - "PostgreSQL takroriy qiymatlar juda ko'pligini ko'rib, hash indeks yaratishni rad etadi"
+      - "10 ta bucket uzun overflow zanjirlari bilan o'sadi, qidiruv esa zanjirni to'liq aylanadi"
+      - "Bucket'lar soni xil qiymatlar soniga moslashib, 10 taga tushadi va zanjir bo'lmaydi"
     answer: 2
     explain: "Bir xil qiymat har doim bir xil bucket'ga tushadi. Laboratoriyada shu ko'rinadi: 256 ta bucket page bilan birga 120 ta overflow page paydo bo'ladi va qidiruv zanjirni oxirigacha o'qiydi. Hujjat hash indeksni noyob yoki deyarli noyob ma'lumotlar uchun tavsiya qiladi. Bucket'lar soni qiymatlar soniga emas, ntuples va ffactor'ga bog'liq."
   - q: "SELECT * FROM sessions WHERE token > 'ff' uchun token ustida hash indeks bor. Planner nima qiladi?"
     options:
-      - "Hash indeksni ishlatadi, chunki hash tartibni saqlaydi"
-      - "Seq Scan tanlaydi: hash indeks faqat = ni qo'llaydi, hash kodlar kalitlar tartibini saqlamaydi"
-      - "Indeksni avtomatik B-tree'ga aylantiradi"
-      - "Xato qaytaradi"
+      - "Hash indeksni ishlatadi, chunki hash kodlar kalitlar tartibini saqlab qoladi"
+      - "Seq Scan tanlaydi: hash indeks = ni qo'llaydi, kalit tartibini saqlamaydi"
+      - "Indeksni shu so'rov uchun avtomatik B-tree'ga aylantirib, oraliqni o'qiydi"
+      - "Xato qaytaradi, chunki > operatori hash opclass'iga kiritilmagan bo'ladi"
     answer: 1
     explain: "Hash funksiya kalitlar orasidagi tartibni yo'q qiladi, shuning uchun >, <, BETWEEN, LIKE 'abc%' va ORDER BY hash indeks bilan bajarilmaydi. Planner bunday so'rovga boshqa indeks bo'lmasa Seq Scan beradi (laboratoriyada shunday). Xato qaytmaydi: shunchaki indeks yaroqsiz."
   - q: "Hash indeksli jadvaldagi ommaviy DELETE'dan keyin indeks fayli hajmi o'zgarmadi. Nima qilish mumkin?"
     options:
-      - "VACUUM FULL indeks faylini qisqartiradi, boshqa yo'li yo'q"
-      - "Hech narsa: hash indeks hech qachon qisqarmaydi va REINDEX ham yordam bermaydi"
-      - "ALTER INDEX ... SET (fillfactor) darhol faylni qisqartiradi"
-      - "REINDEX bilan qayta qurish: oddiy VACUUM bo'sh overflow page'larni qayta ishlatishga tayyorlaydi, lekin faylni operatsion tizimga qaytarmaydi va bucket'lar sonini kamaytirmaydi"
+      - "VACUUM FULL bo'sh bucket'larni kesadi, REINDEX esa bunda yordam bermaydi"
+      - "Hech narsa: hash indeks qisqarmaydi va REINDEX ham eski hajmda qayta quradi"
+      - "ALTER INDEX ... SET (fillfactor = 100) faylni darhol zichlab, qisqartiradi"
+      - "REINDEX bilan qayta qurish: oddiy VACUUM faylni OS'ga qaytarib bera olmaydi"
     answer: 3
-    explain: "Hujjatga ko'ra hash indeksni qisqartirish yoki bucket sonini kamaytirish imkoni yo'q, faqat REINDEX uni qayta quradi. VACUUM bo'sh overflow page'larni boshqa bucket'larda ishlatish uchun bo'shatadi, xolos. fillfactor faqat yangi qurilayotgan indeksga ta'sir qiladi."
+    explain: "Hujjatga ko'ra hash indeksni qisqartirish yoki bucket sonini kamaytirish imkoni yo'q, faqat REINDEX uni qayta quradi. Oddiy VACUUM bo'sh overflow page'larni boshqa bucket'larda ishlatish uchun bo'shatadi, xolos: fayl OS'ga qaytmaydi. fillfactor faqat yangi qurilayotgan indeksga ta'sir qiladi."
   - q: "Quyidagi holatlardan qaysi birida B-tree o'rniga hash indeks tanlash mantiqli?"
     options:
-      - "Juda uzun, deyarli noyob kalit (masalan 64 belgili token yoki URL) bo'yicha faqat tenglik qidiruvi bo'ladi"
-      - "created_at bo'yicha oxirgi yozuvlarni ORDER BY bilan olish kerak"
-      - "email ustida UNIQUE cheklovi kerak"
-      - "(tenant_id, status) ikki ustun bo'yicha filtr kerak"
+      - "Uzun, deyarli noyob kalit (token yoki URL) bo'yicha tenglik qidiruvi"
+      - "created_at bo'yicha oxirgi yozuvlarni ORDER BY ... LIMIT bilan olish kerak"
+      - "email ustida UNIQUE cheklovi kerak va qidiruv faqat tenglik bilan bo'ladi"
+      - "(tenant_id, status) ikki ustuni bo'yicha birgalikda tenglik filtri kerak"
     answer: 0
     explain: "Hash indeks uchun ideal holat: uzun, deyarli noyob kalit va faqat tenglik. UNIQUE, ORDER BY va ko'p ustunli indeks hash qo'llamaydigan imkoniyatlar. Shunda ham farq (hajm, bir-ikki buffer) har doim sezilarli bo'lmaydi: B-tree'ni almashtirishdan oldin o'lchang."
 task:

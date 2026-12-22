@@ -23,45 +23,45 @@ quiz:
       - "198.51.100.53 dan 53 portga, ID 0xfadc, savol `api.example.com A`"
       - "198.51.100.53 dan 40399 portga, ID 0xfadc, savol `pay.example.com A`"
     answer: 1
-    explain: "RFC 5452 9.1: javob manba va qabul qiluvchi manzillari, port, ID, nom, sinf va tur bo'yicha so'rovga mos kelishi shart; bittasi mos kelmasa u yaroqsiz. Birinchi variantda manba boshqa, uchinchisida port boshqa, to'rtinchisida savol boshqa."
+    explain: "RFC 5452 9.1: javob manba va qabul qiluvchi manzillari, port, ID, nom, sinf va tur bo'yicha so'rovga mos kelishi shart; bittasi mos kelmasa u yaroqsiz. 192.0.2.66 dan kelgan paketda manba boshqa, 53 portga kelgan paketda port boshqa, `pay.example.com A` savolli paketda savol boshqa."
   - q: "Resolver barcha so'rovni bitta qat'iy manba portdan (53) yuboradi, ID esa tasodifiy 16 bit. Manba portni tasodifiy tanlaydigan resolver bilan solishtirganda qidiruv fazosi qanday o'zgaradi?"
     options:
-      - "O'zgarmaydi: port javob mosligiga kirmaydi"
-      - "Taxminan ikki barobar oshadi"
-      - "Port ID bilan birga qo'shimcha ID kabi ishlaydi: tasodifiy port qidiruv fazosini ID fazosining (65536) tartibidagi ko'paytuvchiga oshiradi, ya'ni 2 dan ~16 bitga"
-      - "ID'ning o'zi 32 bitga kengayadi"
+      - "O'zgarmaydi: port javob mosligiga kirmaydi, faqat ID va savol nomi tekshiriladi"
+      - "Taxminan ikki barobar oshadi: hujumchi ID'dan tashqari bitta portni ham topadi"
+      - "Port qo'shimcha entropiya: fazo ID ustiga yana qariyb 16 bitgacha kengayadi"
+      - "DNS xabaridagi ID maydoni port bilan qo'shilib, o'zi 32 bitga kengaytiriladi"
     answer: 2
     explain: "RFC 5452: port javobni moslashning bir qismi, tasodifiy port 16 bitgacha qo'shimcha entropiya beradi (ruxsat etilgan ~64000 port). Darsdagi hisobda qidiruv fazosi 131072 dan 8.4 milliardgacha o'sdi. 'Ikki barobar' va 'port kirmaydi' noto'g'ri; ID maydoni DNS formatida 16 bitligicha qoladi."
   - q: "Nega bitta resolver'da bir xil savol uchun bir vaqtda ko'p kutilayotgan so'rov bo'lishi xavfli (RFC 5452 5-bo'lim)?"
     options:
-      - "Server javobni ikki marta yuboradi"
-      - "Resolver ID'larni ishlatib bo'ladi va yangisini bera olmaydi"
-      - "Har yangi so'rov TTL'ni nolga tushiradi"
-      - "Soxta paket bir xil savolli har qanday kutilayotgan so'rovga mos kelishi mumkin: D ta so'rov bo'lsa muvaffaqiyat ehtimoli D barobar oshadi (birthday effekti)"
+      - "Server bir xil savolga ikki marta javob beradi, ikkinchisi soxta sanaladi"
+      - "Resolver bo'sh ID'larni tugatib qo'yadi va yangi so'rovga ID ajrata olmay qoladi"
+      - "Har yangi so'rov keshdagi TTL'ni nolga tushirib, yozuvni muddatidan oldin o'chiradi"
+      - "Soxta paket ulardan istalgan biriga mos kelsa bo'ldi: ehtimol D barobar oshadi"
     answer: 3
     explain: "P_s = D*F/(N*P*I): D qancha katta bo'lsa, F ta paket orasidan mos keladiganini topish ehtimoli shuncha yuqori. Shuning uchun resolver bir xil savolni parallel yubormasligi (bir so'rovni kutishi) kerak. ID'lar tugamaydi (65536), TTL esa keshga tegishli, kutilayotgan so'rovga emas."
   - q: "Ochiq rekursiv server (internetdan hammaga javob beradi) nega faqat o'ziga zarar emas, boshqalarga ham xavf tug'diradi?"
     options:
-      - "UDP so'rovda manba manzil soxta bo'lishi mumkin: kichik so'rovga katta javob soxta manzil egasiga ketadi va server o'zi bilmagan holda hujumda ishtirok etadi"
-      - "Ochiq server TCP ulanishlarini tugatib qo'yadi"
-      - "Ochiq server har so'rovni DNSSEC bilan imzolaydi va CPU'ni to'ldiradi"
-      - "Javoblar keshda qolmaydi, shuning uchun autoritativ serverga yuklama oshadi"
+      - "Soxta manbali kichik so'rovga katta javob qurbonga boradi: bu kuchaytirish hujumi"
+      - "Ochiq server begonalarning TCP ulanishlarini uzib, ularning xizmatini to'xtatadi"
+      - "Ochiq server har javobni DNSSEC bilan imzolab, mijozlarning CPU'sini to'ldiradi"
+      - "Ochiq server javoblarni keshlamaydi va autoritativ serverlar yuklamadan yiqiladi"
     answer: 0
     explain: "UDP'da manba manzil tekshirilmaydi (ingress filtering bo'lmasa). RFC 5358: rekursiv server hammaga javob bersa, kuchaytirish koeffitsienti 80 atrofida bo'lishi mumkin. Himoya: rekursiyani faqat o'z mijozlariga ochish. Boshqa variantlar mexanizmni noto'g'ri tasvirlaydi."
   - q: "O'z DNS serveringizdan 1250 baytlik javob, 56 baytlik so'rovga qaytdi (darsdagi o'lchov: koeffitsient ~22). Eng samarali chora qaysi?"
     options:
-      - "Server UDP portini 5353 ga o'zgartirish"
-      - "Faqat ishonchli mijozlarga rekursiya va keraksiz katta javoblarni cheklash; tarmoq chetida soxta manbali paketlarni filtrlash (BCP 38, RFC 2827)"
-      - "Javoblarning TTL'ini oshirish"
-      - "Faqat IPv6'da ishlash"
+      - "DNS server UDP portini 53 dan 5353 ga o'zgartirib, hujumchidan yashirish"
+      - "Rekursiyani ishonchlilarga cheklash va soxta manbali paketlarni filtrlash"
+      - "Javoblar TTL'ini oshirib, resolver'lar serverga kamroq so'rov yuborishiga erishish"
+      - "Serverni faqat IPv6'da ishlatish, chunki IPv6'da manba manzilni soxtalab bo'lmaydi"
     answer: 1
     explain: "Muammo katta javob va soxta manba birikmasida. Server tomonida kimga javob berishini cheklash (RFC 5358), tarmoq tomonida soxta manbali paketni chiqarmaslik (ingress filtering). Portni almashtirish bilan hujum yo'qolmaydi, TTL javob hajmiga tegmaydi, IPv6 esa muammoni yo'qotmaydi."
   - q: "DoT yoki DoH yoqilgan stub'li korporativ tarmoq cache poisoning'dan to'liq himoyalanganmi?"
     options:
-      - "Ha: shifrlash hamma DNS bo'lagini himoya qiladi"
-      - "Ha, chunki TLS DNSSEC o'rnini bosadi"
-      - "Yo'q: DoT/DoH faqat stub va rekursiv resolver orasini yopadi; resolver va autoritativ serverlar orasidagi UDP bo'lagi ochiq, uni tasodifiy ID, port va DNSSEC validatsiyasi himoyalaydi"
-      - "Yo'q: DoH javoblari har doim keshlanmaydi"
+      - "Ha: shifrlash stub'dan autoritativ serverlargacha hamma DNS bo'lagini yopadi"
+      - "Ha, chunki TLS DNSSEC o'rnini bosadi: javob mazmuni ham kanalda imzolanadi"
+      - "Yo'q: resolver va autoritativ serverlar orasi UDP'da ochiq qoladi"
+      - "Yo'q: DoH javoblari keshlanmaydi, shuning uchun har so'rov qayta zaharlanadi"
     answer: 2
     explain: "Poisoning rekursiv resolver keshiga autoritativ serverdan kelayotgan javob orqali tushadi; bu bo'lak 70-darsdagi mexanizmlar bilan shifrlanmaydi. DNSSEC (RFC 4033) javob manbasi va yaxlitligini kriptografik tekshiradi, TLS esa faqat kanalni himoyalaydi."
 task:

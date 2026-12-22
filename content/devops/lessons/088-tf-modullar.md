@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "`terraform.tfvars` da `replicas = 3`, shell'da `TF_VAR_replicas=2`, buyruq `terraform plan -var-file=prod.tfvars` (u yerda `replicas = 4`). Qaysi qiymat ishlatiladi?"
     options:
-      - "2, chunki muhit o'zgaruvchisi eng yaqin manba"
-      - "3, chunki `terraform.tfvars` avtomatik o'qiladi"
-      - "4, chunki buyruq qatoridagi `-var-file` fayllari avtomatik yuklanadigan manbalardan keyin keladi va ularni bosib o'tadi"
-      - "Terraform xato beradi: bir o'zgaruvchiga uch manba berib bo'lmaydi"
+      - "2: muhit o'zgaruvchisi `TF_VAR_replicas` shell'da turgani uchun fayllardan ustun"
+      - "3: `terraform.tfvars` avtomatik o'qiladi va qo'lda berilgan fayldan ustun turadi"
+      - "4: buyruq qatoridagi `-var-file` avtomatik manbalarni bosib o'tadi"
+      - "Terraform xato beradi: bitta o'zgaruvchiga uch xil manbadan qiymat berib bo'lmaydi"
     answer: 2
     explain: "Ustuvorlik pastdan yuqoriga: default, `TF_VAR_*`, `terraform.tfvars`, `terraform.tfvars.json`, `*.auto.tfvars` (alifbo tartibida), keyin `-var` va `-var-file` buyruq qatoridagi tartibda (oxirgisi g'olib). Real Terraform 1.17.3 da shu tartib tekshirildi: `-var-file=prod.tfvars` qiymati 4 berdi."
   - q: "Modul ichida `aws_vpc.this` bor. Ildiz konfiguratsiyada VPC id'sini `aws_instance` ga berish kerak. Qaysi yo'l ishlaydi?"
     options:
-      - "Modulda `output \"vpc_id\" { value = aws_vpc.this.id }` e'lon qilib, ildizda `module.net.vpc_id` deb yozish"
-      - "Ildizda `module.net.aws_vpc.this.id` deb to'g'ridan-to'g'ri yozish"
-      - "Ildizda `aws_vpc.this.id` deb yozish, chunki modul resurslari umumiy nom maydonida"
-      - "Modul resursining id'sini qo'lda ko'chirib, o'zgaruvchiga yozish"
+      - "Modulda `output` e'lon qilib, ildizda uni `module.net.vpc_id` deb ishlatish"
+      - "Ildizda `module.net.aws_vpc.this.id` deb ichki resursga to'g'ridan murojaat"
+      - "Ildizda `aws_vpc.this.id` deb yozish: modul resurslari umumiy nom maydonida"
+      - "VPC id'sini konsoldan qo'lda ko'chirib, ildizda o'zgaruvchiga yozib qo'yish"
     answer: 0
     explain: "Modul inkapsulyatsiya chegarasi: tashqaridan faqat `output` ko'rinadi, ichki resurs atributlari ko'rinmaydi. `module.net.aws_vpc.this` faqat state manzili (`terraform state list` da) va `-target` uchun ishlatiladi, ifodada emas."
   - q: "`db_password` o'zgaruvchisi `sensitive = true`, output ham `sensitive = true`. Kim va qayerda parolni baribir ko'ra oladi?"
     options:
-      - "Hech kim: Terraform uni shifrlaydi"
-      - "Faqat `terraform apply` ni ishga tushirgan odam"
-      - "Faqat modul muallifi"
-      - "State faylini o'qiy oladigan har kim (qiymat state'da ochiq matnda) va `terraform output -json` ni ishga tushirgan har kim"
+      - "Hech kim: `sensitive` qiymat state va output'da shifrlangan holda turadi"
+      - "`terraform apply` ni ishga tushirgan odam: unga qiymat ochiq chop etiladi"
+      - "Modul muallifi: `sensitive` qiymatni modul ichidagi log'da ochiq ko'radi"
+      - "State'ni o'qiy oladigan yoki `terraform output -json` ishlatgan har kim"
     answer: 3
     explain: "`sensitive` faqat plan va apply chiqishida qiymatni `<sensitive>` bilan yashiradi. State'da qiymat ochiq matnda saqlanadi: real tajribada parol `prod.tfstate` da 5 marta uchradi, `terraform output -json` esa uni to'liq chiqardi. Shuning uchun state'ga kirish huquqini cheklash va sirlarni secret manager'dan o'qish kerak (115-dars)."
   - q: "Jamoa dev va prod uchun bitta konfiguratsiya va ikkita CLI workspace ishlatadi. Prod'ni bir martalik xato apply'dan himoyalash nuqtai nazaridan asosiy kamchilik nima?"
     options:
-      - "Workspace'lar ikkita turli provider versiyasini ishlata olmaydi"
-      - "Ikkala muhit bir xil kod, bir xil backend va bir xil credential'lar bilan ishlaydi: `terraform workspace select` ni unutib, dev uchun mo'ljallangan buyruq prod'ga tegishi mumkin va ruxsatlarni ajratib bo'lmaydi"
-      - "Workspace'larda `terraform plan` ishlamaydi"
-      - "Har workspace uchun alohida repozitoriy kerak"
+      - "Workspace'lar bitta konfiguratsiyada ikki xil provider versiyasini ishlata olmaydi"
+      - "Muhitlar kod, backend va credential'ni bo'lishadi: `select` unutilsa, prod o'zgaradi"
+      - "Workspace ichida `terraform plan` ishlamaydi va apply ko'r-ko'rona bajariladi"
+      - "Har bir workspace uchun alohida repozitoriy kerak bo'lib, kod ikki joyda ajralib ketadi"
     answer: 1
     explain: "Workspace faqat state'ni ajratadi (bir backend ichida). Joriy workspace faqat bitta CLI holati, hammasi bir xil kod va odatda bir xil IAM rol. Prod uchun ko'pincha alohida backend (alohida bucket/hisob) va alohida credential'lar tavsiya etiladi; workspace'lar yagona-akkaunt, vaqtinchalik muhitlarga (PR preview) qulay."
   - q: "`variable \"replicas\"` da `validation { condition = var.replicas >= 1 && var.replicas <= 10 }` bor. Kimdir `-var replicas=12` bilan plan ishga tushirdi. Nima bo'ladi?"
     options:
-      - "Plan xato bilan to'xtaydi (`Invalid value for variable` va `error_message` matni); resurslar o'zgarmaydi"
-      - "Plan o'tadi, apply 12 ta replika yaratadi, keyin xato beradi"
-      - "Terraform qiymatni 10 ga qirqadi va davom etadi"
-      - "Validation faqat `terraform validate` da ishlaydi, plan'da emas"
+      - "Plan `Invalid value for variable` xatosi bilan to'xtaydi"
+      - "Plan o'tadi, apply 12 ta replika yaratib, keyin xato beradi"
+      - "Terraform qiymatni 10 ga qirqib, ogohlantirish bilan davom etadi"
+      - "Validation `terraform validate`da ishlaydi, plan esa 12 bilan o'tadi"
     answer: 0
     explain: "O'zgaruvchi validation'i qiymat berilgan zahotiyoq, plan davomida tekshiriladi va nosoz qiymat plan'ni to'xtatadi: apply'gacha yetmaydi. Real Terraform'da xato matni `var.replicas is 12` va `error_message` ni ko'rsatdi."
   - q: "Yangi klon qilingan repozitoriyda `terraform plan` \"Module not installed ... Run terraform init to install all modules\" xatosini berdi. Nima qilish kerak?"
     options:
-      - "Modul papkasini qo'lda `.terraform/` ichiga nusxalash"
-      - "State'ni o'chirib qayta boshlash"
-      - "Modulning source yo'lini absolyut yo'lga almashtirish"
-      - "`terraform init` ni ishga tushirish: u modullarni (va provider'larni) yuklaydi va `.terraform/modules/modules.json` ni yozadi"
+      - "Modul papkasini `.terraform/modules` ichiga qo'lda nusxalab qo'yish"
+      - "State faylini o'chirib, modulni yangi state bilan boshidan rejalashtirish"
+      - "Modulning `source` qiymatini mahalliy absolyut yo'lga almashtirib qo'yish"
+      - "`terraform init` ishga tushirish: u modul va provider'larni yuklaydi"
     answer: 3
     explain: "Modul manbasi (mahalliy papka, Git yoki registry) `init` da `.terraform/modules` ga o'rnatiladi. Source yoki versiya o'zgarsa ham `init` kerak. `.terraform/` git'ga kiritilmaydi, shuning uchun har yangi klon va CI ishi `init` bilan boshlanadi."
   - q: "Ikkita muhit (dev, prod) uchun bitta konfiguratsiya, `backend \"s3\" {}` bo'sh va `terraform init -backend-config=env/prod.hcl`. Buning ustunligi nima?"
     options:
-      - "Ikkala muhit bitta state faylini bo'lishadi va tezroq ishlaydi"
-      - "Har muhit o'zining bucket/key'i va state'iga ega bo'ladi: bitta muhitdagi buzilish yoki qulf boshqasiga ta'sir qilmaydi; muhitni almashtirishda `init -reconfigure` kerak"
-      - "Backend e'lonida o'zgaruvchi ishlatib bo'lmaydi, shuning uchun bu majburiy sintaksis"
-      - "Prod'da `plan` ishlamaydi"
+      - "Ikkala muhit bitta state faylini bo'lishadi va plan sezilarli tezroq ishlaydi"
+      - "Har muhit o'z state'iga ega: biridagi buzilish yoki qulf boshqasiga o'tmaydi"
+      - "Backend blokida o'zgaruvchi ishlatsa ham bo'ladi, bu shunchaki qisqaroq sintaksis"
+      - "`init` bir marta qilinadi va keyin muhit `-var-file` bilanoq almashib ketaveradi"
     answer: 1
     explain: "Backend bloki o'zgaruvchilarni qabul qilmaydi, shuning uchun muhitga xos qismlar (bucket, key, role) `-backend-config` bilan beriladi. Real tajribada `path=state/dev.tfstate` va `path=state/prod.tfstate` ikkita alohida fayl berdi. Muhit almashganda `terraform init -reconfigure` backend'ni qayta sozlaydi."
 task:

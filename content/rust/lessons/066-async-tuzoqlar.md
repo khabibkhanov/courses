@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`current_thread` runtime'dagi async vazifa ichida `std::thread::sleep(Duration::from_millis(200))` chaqirilsa, shu runtime'dagi boshqa vazifalar uchun nima bo'ladi?"
     options:
-      - "Hech narsa: runtime avtomatik boshqa thread ochadi"
-      - "Faqat shu vazifa 200 ms kutadi, qolganlari ishlayveradi"
-      - "Boshqa vazifalar ham 200 ms ishlamaydi: thread band, executor yangi vazifani poll qila olmaydi"
-      - "Kompilyator xato beradi, chunki async ichida sleep taqiqlangan"
+      - "Hech narsa: runtime bloklanishni sezib, o'zi yangi thread ochadi"
+      - "Faqat shu vazifa 200 ms kutadi, qolganlari bemalol ishlayveradi"
+      - "Ular ham 200 ms to'xtaydi: yagona thread band, hech biri poll qilinmaydi"
+      - "Kompilyator xato beradi: async kodda `thread::sleep` taqiqlangan"
     answer: 2
     explain: "Async vazifa `.await` nuqtasidagina executor'ga boshqaruvni qaytaradi. `std::thread::sleep` hech qachon qaytarmaydi, shuning uchun bu thread'dagi barcha vazifalar to'xtaydi. Kompilyator bunga xato bermaydi (u shunchaki oddiy funksiya chaqiruvi). `multi_thread`da boshqa worker'lar ishlayveradi, lekin bitta worker kamayadi."
   - q: "Quyidagilardan qaysi biri `spawn_blocking` uchun mos ish EMAS?"
     options:
       - "Sinxron kutubxona orqali 300 ms davom etadigan fayl o'qish"
-      - "Cheksiz kutib turadigan, tashqaridan to'xtatilmaydigan tinglovchi (masalan, server loop)"
-      - "5 soniyalik rasm siqish (CPU ishi)"
-      - "Bir martalik og'ir parol hash hisoblash"
+      - "Tashqaridan to'xtatilmaydigan cheksiz server loop"
+      - "Katta rasmni 5 soniya davomida siqadigan og'ir CPU ishi"
+      - "Bir martalik, CPU'ni og'ir band qiladigan parol hash hisobi"
     answer: 1
     explain: "`spawn_blocking` ichidagi kodni `abort()` bilan bekor qilib bo'lmaydi va u blocking pool'dan (standart 512 thread) bitta thread'ni egallaydi. Tugamaydigan ish pool'ni to'ldirib qo'yadi, bunday ish uchun alohida `std::thread::spawn` yaxshiroq. Qolgan uchtasi tugaydigan, cheklangan ishlar."
   - q: "`mpsc::unbounded_channel` o'rniga `mpsc::channel(100)` ishlatishning asosiy ma'nosi nima?"
     options:
-      - "Xabarlar tezroq yetkaziladi"
-      - "Kanal bir nechta iste'molchini qo'llaydi"
+      - "Xabarlar iste'molchiga unbounded kanalga qaraganda ancha tezroq yetib boradi"
+      - "Kanal bir vaqtning o'zida 100 tagacha iste'molchi bilan ishlay oladi"
       - "Xabar yo'qolmasligi kafolatlanadi, ishlab chiqaruvchi esa hech qachon kutmaydi"
-      - "Iste'molchi sekin bo'lsa, `send().await` to'lgan kanalda kutadi va ishlab chiqaruvchi sekinlashadi: xotira cheksiz o'smaydi (backpressure)"
+      - "Sekin iste'molchida `send().await` kutadi: xotira cheksiz o'smaydi"
     answer: 3
     explain: "Chegaralangan kanal tizimga yukni o'zi boshqarish imkonini beradi: to'lgan kanalda `send` kutadi, `try_send` esa `Full` xatosini qaytaradi. Unbounded kanalda ishlab chiqaruvchi tezroq bo'lsa, xabarlar xotirada to'planaveradi va oxir-oqibat xotira tugaydi. Tezlik bilan va ko'p iste'molchi bilan aloqasi yo'q (mpsc baribir bitta iste'molchi)."
   - q: "`async fn saqla() { ... }` ni `saqla();` deb (`.await`siz) chaqirdingiz. Nima bo'ladi?"
     options:
-      - "Funksiya fon vazifa sifatida o'zi ishga tushadi"
-      - "Hech narsa bajarilmaydi: future yaratiladi va darhol drop bo'ladi; compiler `unused_must_use` ogohlantirishini beradi"
-      - "Funksiya sinxron bajariladi, `.await` ixtiyoriy"
-      - "Runtime paniklaydi"
+      - "Funksiya fonda alohida task bo'lib o'zi ishga tushadi"
+      - "Hech narsa bajarilmaydi: future drop bo'lib ketadi"
+      - "Funksiya sinxron bajariladi, `.await` esa ixtiyoriy"
+      - "Runtime panic: future'ni kutmay tashlash taqiqlangan"
     answer: 1
-    explain: "Future'lar dangasa (58-dars): poll qilinmaguncha hech narsa qilmaydi. `saqla()` faqat future qiymatini yaratadi, uni hech kim poll qilmaydi. Fon ishga tushirish uchun `tokio::spawn(saqla())`, kutish uchun `saqla().await` kerak. JavaScript'dan farq: Promise darhol ishlay boshlaydi, Rust future'i esa yo'q."
+    explain: "Future'lar dangasa (58-dars): poll qilinmaguncha hech narsa qilmaydi. `saqla()` faqat future qiymatini yaratadi, u darhol drop bo'ladi va compiler `unused_must_use` ogohlantirishini beradi. Fon ishga tushirish uchun `tokio::spawn(saqla())`, kutish uchun `saqla().await` kerak. JavaScript'dan farq: Promise darhol ishlay boshlaydi, Rust future'i esa yo'q."
   - q: "Bir vaqtda ko'pi bilan 3 ta tashqi so'rov yuborilishi kerak, lekin 1000 ta vazifa spawn qilingan. Qaysi vosita shu uchun?"
     options:
-      - "`Semaphore::new(3)` va har vazifada `acquire_owned().await` natijasini ish tugaguncha ushlab turish"
-      - "`Mutex<u32>` hisoblagich va tsiklda sleep"
-      - "`mpsc::unbounded_channel` ochish"
-      - "`spawn_blocking` ishlatish"
+      - "`Semaphore::new(3)`: har vazifa permit'ni ishi tugaguncha ushlab turadi"
+      - "`Mutex<u32>` hisoblagich va joy bo'shashini tsiklda sleep bilan kutish"
+      - "`mpsc::unbounded_channel` ochib, so'rovlarni u orqali navbatlash"
+      - "Har so'rovni `spawn_blocking` ga berib, pool'ga cheklashni qoldirish"
     answer: 0
     explain: "Semaphore ruxsatlar (permit) soni bilan parallellikni cheklaydi: permit tugasa, `acquire` kutadi, permit drop bo'lganda qaytadi. Mutex+sleep band kutish, unbounded kanal esa umuman cheklamaydi, `spawn_blocking` esa async ishni cheklash uchun emas."
   - q: "Async funksiya ichida `Runtime::new().unwrap().block_on(fut)` yozildi. Natija?"
     options:
-      - "Ishlaydi, faqat sekinroq"
-      - "E0277 kompilyatsiya xatosi"
-      - "Runtime'da panic: `Cannot start a runtime from within a runtime`"
-      - "Deadlock, lekin panic emas"
+      - "Ishlaydi, faqat ichki runtime yaratilgani uchun biroz sekinroq"
+      - "E0277 xatosi: `block_on` ni async funksiya ichida yozib bo'lmaydi"
+      - "Runtime panic: `Cannot start a runtime from within a runtime`"
+      - "Deadlock: ikkala runtime bir-birini jim kutadi, panic chiqmaydi"
     answer: 2
     explain: "tokio bu holatni ataylab ushlaydi: runtime thread'ini bloklash boshqa vazifalarni to'xtatadi, shuning uchun u panic qiladi va `.await` ishlatishni tavsiya qiladi. Kompilyator tekshirmaydi, chunki `block_on` oddiy sinxron funksiya. Sinxron kod ichidan async chaqirish kerak bo'lsa, `Handle` yoki alohida runtime tashqarida ishlatiladi (Bridging with sync code)."
 task:

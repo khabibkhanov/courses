@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ikkita Rc bir-birini ushlaydi (a -> b va b -> a). Ikkalasining o'zgaruvchisi scope'dan chiqdi. Nima bo'ladi?"
     options:
-      - "Strong count har birida 2 dan 1 ga tushadi, lekin 0 ga yetmaydi: ikkalasi ham bo'shatilmaydi (xotira oqadi). Dastur panic qilmaydi, UB yo'q"
-      - "Rust sikllarni topadi va ikkalasini ham bo'shatadi"
-      - "Kompilyatsiya xatosi"
-      - "Dastur crash bo'ladi"
+      - "Count 1 da qoladi: ikkalasi ham bo'shatilmaydi, xotira oqadi"
+      - "Rust sikl detektori havolalarni topib, ikkalasini ham bo'shatadi"
+      - "Borrow checker siklni aniqlab, kompilyatsiya xatosi beradi"
+      - "Har biri ikkinchisini drop qiladi va dastur double free bilan yiqiladi"
     answer: 0
     explain: "Rc faqat sanash bilan ishlaydi, sikl detektori yo'q. Har bir Rc'ni ikkinchisi ushlab turadi, shuning uchun hisoblagich 0 ga yetmaydi va Drop chaqirilmaydi. Rust xotira oqishini xavfsiz deb hisoblaydi (use-after-free yoki data race emas); bu mantiqiy xato."
   - q: "`Weak<T>` strong count'ga qanday ta'sir qiladi?"
     options:
-      - "Oshiradi, xuddi Rc kabi"
-      - "Kamaytiradi"
-      - "Ta'sir qilmaydi: Weak qiymatni tirik ushlab turmaydi, alohida weak count'da sanaladi. Qiymat strong count 0 bo'lganda bo'shatiladi (Weak bo'lsa ham)"
-      - "Strong count'ni nolga tushiradi"
+      - "Oshiradi: `Weak` ham `Rc` kabi qiymatni o'zi drop bo'lguncha ushlab turadi"
+      - "Kamaytiradi: `downgrade` mavjud strong havolani weak havolaga aylantirib yuboradi"
+      - "Ta'sir qilmaydi: `Weak`lar strong'dan alohida weak count'da sanaladi"
+      - "Nolga tushiradi: `Weak` yaratilgach, qiymat keyingi qatorda bo'shatiladi"
     answer: 2
     explain: "Rc::downgrade weak count'ni oshiradi, strong'ni emas. Qiymat (T) strong 0 bo'lganda drop qilinadi; heap bloki (boshqaruv ma'lumoti) weak 0 bo'lganda qaytariladi. Shuning uchun Weak sikl hosil qilmaydi."
   - q: "Nega `Weak::upgrade()` `Option<Rc<T>>` qaytaradi?"
     options:
-      - "Compiler yengillik uchun"
-      - "Qiymat allaqachon bo'shatilgan bo'lishi mumkin (barcha strong yo'q): bunday holda None. Some bo'lsa, yangi Rc strong count'ni bittaga oshirib, qiymatni upgrade davomida tirik ushlaydi"
-      - "Weak ichida qiymat yo'q, uni yaratish kerak"
-      - "Thread-safety uchun"
+      - "Compiler chaqiruvchini `match` yozishga majburlash uchun, qiymat doim bor"
+      - "Qiymat allaqachon bo'shatilgan bo'lishi mumkin: unda `None`"
+      - "`Weak` qiymatni saqlamaydi: `upgrade` uni qayta yaratolmasa `None`"
+      - "Boshqa thread qiymatni lock qilgan bo'lsa, kutmasdan `None` qaytadi"
     answer: 1
     explain: "Weak qiymatni tirik ushlab turmaydi, shuning uchun u dangling bo'lishi mumkin. upgrade buni tip darajasida ifodalaydi: None bo'lsa qiymat yo'q, Some(rc) bo'lsa u rc ushlab turgan paytda xavfsiz."
   - q: "Daraxt tugunida `parent: RefCell<Weak<Node>>` va `children: RefCell<Vec<Rc<Node>>>`. Nega aynan bunday?"
     options:
-      - "Ikkalasi ham Rc bo'lsa kompilyatsiya bo'lmaydi"
-      - "Weak tezroq"
-      - "Vec<Weak> ruxsat etilmagan"
-      - "Ota bolalarga egalik qiladi (strong), bola otaga faqat kuzatadi (weak): ota drop bo'lsa bolalar ham drop bo'ladi, sikl yo'q va bola otasi yo'qolganini upgrade() == None orqali biladi"
+      - "Ikkalasi ham `Rc` bo'lsa, compiler siklni ko'rib, tipni rad etadi"
+      - "`Weak` `Rc`dan tezroq, otaga esa bolalarga qaraganda ko'proq murojaat qilinadi"
+      - "`Vec<Weak<Node>>` mumkin emas, `RefCell` ichidagi `parent` esa `Weak` bo'lishi shart"
+      - "Ota bolalarga egalik qiladi, bola esa otani faqat kuzatadi: sikl yo'q"
     answer: 3
     explain: "Egalik yo'nalishi yuqoridan pastga (ota -> bola). Teskari yo'nalish (bola -> ota) strong bo'lsa sikl hosil bo'lardi. Weak teskari havolani sikl yaratmasdan beradi. Ota yo'qolsa, bolaning parent.upgrade() None qaytaradi."
   - q: "`child.parent.borrow().name` (parent: RefCell<Weak<Node>>) nega kompilyatsiya bo'lmaydi?"
     options:
-      - "Weak'da name maydoni yo'q (E0609): avval upgrade() qilib Option<Rc<Node>> olish kerak"
-      - "RefCell borrow'ni qo'llab-quvvatlamaydi"
-      - "name private"
-      - "Weak Clone emas"
+      - "`Weak`da `name` yo'q (E0609): avval `upgrade()` kerak"
+      - "`borrow()` natijasidan maydon o'qilmaydi: `borrow_mut()` kerak"
+      - "`name` private: ota tugun maydonlari boladan ko'rinmaydi"
+      - "`Weak` `Clone` emas, `borrow()` esa undan nusxa oladi"
     answer: 0
     explain: "borrow() Ref<Weak<Node>> beradi; Weak<Node> da name maydoni yo'q. Weak orqali qiymatga kirish uchun upgrade() chaqiriladi: `child.parent.borrow().upgrade().map(|p| p.name.clone())`."
   - q: "Rc/Weak daraxtiga muqobil sifatida indekslarga asoslangan tuzilma (Vec<Node> + parent: Option<usize>) qachon mantiqli?"
     options:
-      - "Hech qachon: u xavfsiz emas"
-      - "Faqat thread'lar bilan"
-      - "Faqat 10 tadan kam tugun"
-      - "Tugunlar ko'p bo'lib, hammasi bir egasi (arena) ichida yashasa: sikl muammosi yo'q, drop oddiy, cache'ga qulay, RefCell runtime tekshiruvi kerak emas; evaziga tugunni o'chirish va indekslarni yaroqli saqlash qiyinroq"
+      - "Hech qachon: indekslar `unsafe` talab qiladi va xotira xavfsizligini buzadi"
+      - "Daraxt thread'lar orasida bo'lishilganda: indekslar `Vec`ni avtomatik `Sync` qiladi"
+      - "Daraxt kichik bo'lib, tugunlar mustaqil egalarga ega bo'lishi kerak bo'lganda"
+      - "Tugunlar ko'p bo'lib bitta arena'da yashasa: Rc sikli ham, `RefCell` ham kerak bo'lmaydi"
     answer: 3
     explain: "Arena yondashuvi egalikni bitta kolleksiyaga beradi, havolalar esa indeks (Copy). Sikllar xotira oqishiga olib kelmaydi, borrow checker oddiy qoidalar bilan ishlaydi. Kamchilik: indeks tugun o'chirilganda yaroqsiz bo'lib qolishi mumkin va u tip tizimi tomonidan tekshirilmaydi."
 task:

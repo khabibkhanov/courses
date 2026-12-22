@@ -15,49 +15,49 @@ quiz:
   - q: "Emulyatsiyada LDAP orqali foydalanuvchilarni sanash \"missed\" chiqdi, izoh: manba yig'ilmaydi (edr). Birinchi tuzatish qaysi?"
     options:
       - "Kerakli log manbasini SIEM'ga ulash, keyin qoida yozib qayta sinash"
-      - "Yangi SIEM qoidasi yozish"
-      - "Texnikani rejadan olib tashlash"
-      - "Alert darajasini critical qilish"
+      - "Darhol yangi SIEM qoidasi yozish, manba kelmasa ham u texnikani ushlaydi"
+      - "Manbasi yo'q texnikani rejadan olib tashlab, natijani qayta hisoblash"
+      - "Shu texnikaga tegishli alert darajasini critical qilib, sinovni takrorlash"
     answer: 0
     explain: "Kelmayotgan ma'lumot ustida qoida ishlamaydi. Avval manba, keyin qoida, keyin qayta emulyatsiya. Daraja va rejani o'zgartirish ko'rinmaslikni yo'qotmaydi."
   - q: "Natija \"logged\" nimani bildiradi?"
     options:
-      - "Hujum to'xtatildi"
-      - "Alert berdi, lekin yopildi"
-      - "Hodisa yig'ilgan, lekin mos alert yo'q: tahlilchi uni o'zi topishi kerak"
-      - "Log manbasi mavjud emas"
+      - "Hujum himoya vositasi tomonidan to'xtatilgan va bloklash jurnalga yozilgan"
+      - "Alert berilgan, lekin tahlilchi uni zararsiz deb baholab, yopib qo'ygan"
+      - "Hodisa yig'ilgan, alert yo'q: uni tahlilchi o'zi topishi kerak"
+      - "Kerakli log manbasi ulanmagan, shuning uchun hodisa SIEM'da umuman yo'q"
     answer: 2
     explain: "Yig'ilgan hodisa tergovda yordam beradi, lekin o'z vaqtida ogohlantirmaydi. Manba yo'qligi \"missed\" toifasiga kiradi."
   - q: "\"Yangi domen akkaunti\" qoidasi HR yangi xodim yaratganda ham alert berdi. To'g'ri yondashuv qaysi?"
     options:
-      - "Qoidani o'chirish"
-      - "Kontekst qo'shish: akkaunt yaratishning tasdiqlangan jarayoni (tiket, mas'ul akkaunt) bilan solishtirish va false positive darajasini o'lchash"
-      - "Barcha 4720 hodisalarini logdan chiqarish"
-      - "Emulyatsiya natijasini noto'g'ri deb hisoblash"
+      - "Qoidani o'chirib, yangi akkauntlarni oyda bir marta qo'lda ko'rib chiqishga o'tish"
+      - "Tasdiqlangan tiket va mas'ul akkaunt kontekstini qo'shib, false positive'ni o'lchash"
+      - "SIEM'ga shovqin tushmasligi uchun barcha `4720` hodisalarini yig'ishdan chiqarish"
+      - "HR jarayonidagi alert yolg'on bo'lgani uchun emulyatsiya natijasini noto'g'ri deb hisoblash"
     answer: 1
     explain: "Qoida o'z vazifasini bajaryapti, unga kontekst kerak. O'chirish ko'r nuqta yaratadi, loglarni kesish tergov imkonini yo'qotadi."
   - q: "Tenantlar orasidagi faktura o'qish sinovi hech qanday alert bermadi. Bu nimani ko'rsatadi?"
     options:
-      - "Sinov noto'g'ri bajarilgan"
-      - "Faktura o'qilishi xavfsiz"
-      - "Firewall'ni qattiqlashtirish yetadi"
-      - "Tarmoq va umumiy qoidalar ilova mantig'idagi buzilishni ko'rmaydi; ilova darajasida obyekt egasi bo'yicha hodisa kerak"
+      - "Sinov noto'g'ri bajarilgan: haqiqiy buzilish bo'lganda firewall albatta alert berardi"
+      - "Faktura o'qilishi xavfsiz: server 200 qaytargan va monitoring hech narsa sezmagan"
+      - "Muammo tarmoqda: firewall qoidalari qattiqlashtirilsa, bunday so'rovlar darhol ko'rinadi"
+      - "Umumiy qoidalar ilova mantig'ini ko'rmaydi, obyekt egasi bo'yicha hodisa kerak"
     answer: 3
     explain: "So'rov 200 status bilan o'tadi va oddiy trafikdan farqlanmaydi. Faqat ilova kim qaysi tenant obyektini so'raganini biladi."
   - q: "Emulyatsiyada yaratilgan `pt-test-01` akkaunti haqida qaysi qoida to'g'ri?"
     options:
-      - "Keyingi sinovlar uchun qoldiriladi"
-      - "Real xodim nomi bilan yaratiladi, shunda ko'zga tashlanmaydi"
-      - "Kelishilgan nom bilan yaratiladi, darhol qayd etiladi va engagement oxirida o'chirilgani dalil bilan tasdiqlanadi"
-      - "SOC ko'rmasligi uchun log o'chiriladi"
+      - "Keyingi sinovlarda qayta yaratmaslik uchun akkaunt domenda faol holda qoldiriladi"
+      - "SOC sezmasligi uchun akkaunt mavjud real xodim nomiga o'xshatib yaratiladi"
+      - "Kelishilgan nom bilan yaratiladi, qayd etiladi va oxirida o'chirilgani isbotlanadi"
+      - "Test tugagach, akkaunt yaratilgani haqidagi log yozuvlari SIEM'dan o'chirib tashlanadi"
     answer: 2
     explain: "Test artefakti oldindan kelishilgan, oson ajratiladigan va qaytariladigan bo'ladi (87-dars). Yashirinish va log o'chirish kursning va RoE'ning chegarasidan tashqarida."
   - q: "Qamrov jadvalida 15 texnikadan 9 tasi \"detected\". Hisobotga qaysi gap to'g'ri?"
     options:
-      - "Kelishilgan 15 texnika protsedurasidan 9 tasida alert chiqdi; natija shu protseduralar va shu muhit uchun"
-      - "Monitoring hujumlarning 60 foizini to'xtatadi"
-      - "ATT&CK matritsasining 60 foizi qoplangan"
-      - "Qolgan 6 tasi ahamiyatsiz"
+      - "Kelishilgan 15 protseduraning 9 tasida alert chiqdi, shu muhit uchun"
+      - "Joriy monitoring real hujumlarning 60 foizini aniqlab, to'liq to'xtata oladi"
+      - "Tashkilot ATT&CK matritsasidagi texnikalarning 60 foizini qoplagan"
+      - "Alert bermagan qolgan 6 texnika ahamiyatsiz, ular hisobotga kirmaydi"
     answer: 0
     explain: "O'lchov faqat sinalgan protseduralar haqida. Texnikaning boshqa protsedurasi boshqa iz qoldirishi mumkin, alert esa to'xtatish emas."
 task:
