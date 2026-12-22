@@ -181,7 +181,7 @@ Avtopark uchun savol "qaysi trafikni ko'rmasam, eng katta zarar ko'raman" dan bo
 | Internet chegarasi | kirish urinishlari, tashqi boshqaruv kanali, chiqayotgan hajm | ofis va serverlar orasidagi harakat |
 | Ofis va server segmentlari orasi | admin portlari, baza ulanishlari | bir segment ichidagi trafik |
 | DMZ oldida | `api` va sayt so'rovlari (shifr ochilgan joyda to'liq) | TLS ichidagi tarkib, agar termination keyinroqda bo'lsa |
-| Bulut (trafik nusxasi yoki flow loglari) | instanslar orasidagi yo'l | agentsiz payload |
+| Bulut (trafik nusxasi yoki flow loglari) | instanslar orasidagi yo'l | flow logida ilova ma'lumoti bo'lmaydi |
 
 Sensor nusxa oladigan SPAN port yuk ostida paket tashlashi mumkin, tap esa barcha trafik nusxasini beradi, lekin o'rnatish uchun uzilish talab qiladi (800-94). NAT'dan tashqaridagi sensor ichki manzilni ko'rmaydi: alertdagi manba faqat NAT jurnali bilan aniqlanadi (43-dars). Sensorni bir marta qo'yib unutish ham xavfli: tarmoq o'zgarsa, yangi segment sensor yonidan o'tib ketadi.
 
@@ -312,6 +312,10 @@ check("sample capture'da yolg'on alert yo'q", () => sids(N.sample()).length === 
 ## Amaliy misol: 4000 alertni saralash
 
 Muammodagi tungi navbatni ko'rib chiqaylik. Avval alertlar qoida bo'yicha guruhlanadi: bitta `sid` 3900 ta bo'lsa, muammo odatda qoidada yoki bitta manbada. Keyin manba bo'yicha: hamma alert bitta zaxira serveridan bo'lsa, bu ko'proq konfiguratsiya masalasi; o'ttizta stansiyadan bo'lsa, yo qoida juda keng, yo haqiqatan tarqalgan hodisa. Uchinchi qadam natija: ulanishlar rad etilganmi yoki o'rnatilgan (`conn_state`, 45-dars). Shundan keyingina qoida sozlanadi: `threshold` bilan jimitish, manba va port bo'yicha tor istisno yoki qoidani toraytirish. Qaysi birini tanlaganingiz va nega, navbat jurnaliga yoziladi, aks holda keyingi smena o'sha 4000 ni qayta ko'radi.
+
+## Qoidalar umri
+
+Qoida yozilgan kunidan boshlab eskiradi: server ko'chadi, port o'zgaradi, ilova yangi sarlavha yuboradi. Har qoidani chorakda bir ko'ring: oxirgi 90 kunda nechta alert, nechta TP, oxirgi sinov qachon o'tgan. Hech qachon ishlamagan qoida yo keraksiz, yo trafik unga yetib bormayapti; ikkinchisini sinov trafigi bilan tekshiring.
 
 ## Qachon qo'llamaslik kerak
 

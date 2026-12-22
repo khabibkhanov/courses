@@ -156,6 +156,8 @@ Ilova darajasidagi STRIDE usuli AppSec kursida (4 va 5-darslar). SOC modeli esa 
 | Shifrlash va to'xtatish | `fs01` | ish jarayoni | `T1486` Data Encrypted for Impact | sysmon, windows |
 | Ma'lumot chiqarish | istalgan buzilgan host | mijoz ma'lumoti | `T1567` Exfiltration Over Web Service | proxy, flow, cloudtrail |
 
+Jadvalni o'qishda oxirgi ustun eng muhimi: har yo'l uchun "biz buni qayerda ko'ramiz" savoliga javob bo'lmasa, o'sha qatorga detection emas, avval log manbai kerak. Bir qatorda bir nechta manba bo'lishi yaxshi: biri uzilsa, ikkinchisi qoladi. To'xtatadigan nazoratni ham yozing: MFA, tarmoq segmentatsiyasi, zaxira nusxa. Bu tahdid modelini 3-darsdagi profil bilan bog'laydi.
+
 Bu jadval kursning modeli. Haqiqiy tashkilotda u arxitektura diagrammasi va egalar bilan suhbatdan chiqadi (`ID.RA-03`: ichki va tashqi tahdidlarni yozish; `ID.RA-04`: ehtimol va ta'sir).
 
 ## Chuqurroq: ekspozitsiya, ehtimol va ATT&CK guruhlari
@@ -165,6 +167,24 @@ Bu jadval kursning modeli. Haqiqiy tashkilotda u arxitektura diagrammasi va egal
 Zaiflik va ta'sirni ajrating: `ID.RA-01` zaiflikni, `ID.RA-05` esa tahdid, zaiflik, ehtimol va ta'sir birgalikda ustuvorlik berishini aytadi. CVSS balli o'zi xavf emas (AppSec kursining 7-darsi, 104-darsda batafsil).
 
 **ATT&CK guruhlari** - ochiq manbalarda kuzatilgan faoliyat klasterlari. Sahifaning o'zi ikki ogohlantirish beradi: turli tashkilotlar bir xil faoliyatni har xil nomlashi va ro'yxat mos kelmasligi mumkin; ko'rsatilgan texnikalar faqat ochiq hisobotlardan yig'ilgan qism. Amaliy ishlatish: o'z sohangizga oid hisobotlarda takrorlanadigan texnikalarni detection rejasiga qo'shish. Noto'g'ri ishlatish: "bu texnika guruh X'niki, demak hujumchi X". Atribut SOC kundalik ishining natijasi emas.
+
+### Inventar nega eskiradi
+
+Aktivlar ro'yxati bir marta yozilib, keyin yashaydi deb o'ylash xato. Server o'chiriladi, test muhiti qoladi, xodim ishdan ketadi, yangi SaaS xizmati karta bilan sotib olinadi va SOC buni alertdan bilib qoladi. Shuning uchun inventarning ikki o'lchovi bor: qamrov (nechta aktiv yozilgan) va yangilik (yozuv qachon tasdiqlangan).
+
+Eskirishni kamaytiradigan uch odat:
+
+- yaratish va o'chirish jarayoniga inventar qadamini qo'shish: cloud resursi egasi belgisiz yaratilmaydi;
+- logda paydo bo'lgan, ammo inventarda yo'q nomni alohida navbatga tushirish;
+- har chorakda egalarga o'z ro'yxatini tasdiqlatish.
+
+Farqning ikkala tomoni ham muhim. Logda bor, inventarda yo'q nom boshqarilmaydigan qurilma yoki yozilmagan xizmat bo'lishi mumkin. Inventarda bor, logi yo'q aktiv esa ko'r joy: u o'chgan, log yuborishi uzilgan yoki hech qachon ulanmagan. Ikkinchi holat xavfliroq, chunki hech qanday alert uni eslatmaydi.
+
+Severity uchun ham inventar kerak. `db01` dagi g'alati kirish va test serveridagi xuddi shunday kirish bir xil qoidadan chiqadi, lekin navbatda bir xil turmaydi. 6-darsdagi severity matritsasi aktiv muhimligini aynan shu yozuvdan oladi.
+
+### Modelni qachon yangilash
+
+Tahdid modeli sana bilan yoziladi. Yangi internetga ochiq xizmat, yangi yetkazib beruvchi ulanishi, arxitektura ko'chishi yoki jiddiy hodisa uni qayta ko'rishga sabab bo'ladi. Qayta ko'rishda uch narsani tekshiring: crown jewels ro'yxati o'zgardimi, yangi yo'l paydo bo'ldimi, eski yo'lda ko'rinish yo'qoldimi. Uzun hujjat shart emas: bitta jadval, egasi va keyingi ko'rib chiqish sanasi yetadi. Natijasi ish ro'yxati bo'lishi kerak: qaysi log ulanadi, qaysi qoida yoziladi, qaysi kirish yopiladi. Ro'yxat chiqmasa, model qarorga xizmat qilmayapti.
 
 ## Misol: log va inventar mos keladimi
 
@@ -253,6 +273,8 @@ check("katta to'plam bilan", () => { const d = soc.day({ date: "2026-03-03", see
 **Hamma narsani "critical" deb belgilamang.** Agar 40 aktivdan 35 tasi `critical` bo'lsa, ustun tartib yo'q. Crown jewels ro'yxati qisqa va har biri uchun sababi yozilgan bo'lsin.
 
 **Tahdid modelini ATT&CK matritsasini to'ldirishga aylantirmang.** 100 ta texnikani "rejaga" yozishdan ko'ra, bitta muhim yo'lni oxirigacha ko'rib chiqish foydaliroq (39-darsda qamrov).
+
+**Skanerni ruxsatsiz ishlatmang.** Inventar to'ldirish uchun tarmoq skaneri ham ta'sirli amal: u zaif qurilmani to'xtatishi va boshqa tizimning alertlarini uyg'otishi mumkin. Skanerlash oynasi, manzillar doirasi va egasining yozma roziligi oldindan kelishiladi, skaner manbasi esa SOC ga ma'lum qilinadi (2-dars).
 
 ## Amalda nima qilish kerak
 

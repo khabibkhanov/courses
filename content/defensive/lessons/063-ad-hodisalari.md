@@ -17,6 +17,8 @@ sources:
     note: "T1558.003 Kerberoasting: SPN'li servis akkauntlari, RC4 (etype 23) xavfi, AES va uzun parol tavsiyalari, aniqlashda 4769 va so'rovlar soni"
   - id: ms-kb-rc4-2026
     note: "KB5073381 (CVE-2026-20833): 2026-yil yanvar audit bosqichi, aprel va iyul enforcement bosqichlari, msds-SupportedEncryptionTypes"
+  - id: ms-appendix-l
+    note: "Kuzatiladigan hodisalar ro'yxati: guruh a'zoligi (4728, 4729, 4732, 4733, 4756, 4757) va Kerberos hodisalari ID'lari"
 quiz:
   - q: "Bitta oddiy foydalanuvchi akkauntidan bir daqiqada oltita turli servis akkaunt uchun 4769, hammasida `TicketEncryptionType` = `0x17`. Bu nimani isbotlaydi?"
     options:

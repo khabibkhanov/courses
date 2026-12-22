@@ -163,7 +163,7 @@ type=EXECVE    msg=audit(1773090110.000:4): argc=4 a0="systemctl" a1="enable" a2
 type=PROCTITLE msg=audit(1773090110.000:4): proctitle=73797374...
 ```
 
-`msg=audit(vaqt:seriya)` ikkala son ham bir xil bo'lsa, bu bitta hodisa. `SYSCALL` kim va qaysi dastur, `EXECVE` argumentlar, `PATH` tegilgan fayl, `PROCTITLE` buyruq satrining xom nusxasi. `syscall=59` `x86_64` da `execve`, `257` esa `openat`.
+`msg=audit(vaqt:seriya)` ikkala son ham bir xil bo'lsa, bu bitta hodisa. `SYSCALL` kim va qaysi dastur, `EXECVE` argumentlar, `PATH` tegilgan fayl, PROCTITLE esa buyruq satrining xom nusxasi. `syscall=59` `x86_64` da `execve`, `257` esa `openat`.
 
 ## Chuqurroq: auid, sessiya, kodlash va yo'qotish
 

@@ -145,6 +145,19 @@ stateDiagram-v2
 
 Triage natijasi uchta: false positive (qoida noto'g'ri), benign true positive (voqea bo'lgan, lekin ruxsatli), true positive (haqiqiy va ruxsatsiz). NIST SP 800-61r3 ning `RS.MA-02` qismi hodisa haqiqatan yuz berganini tekshirib, jiddiyligi va shoshilinchligini baholashni aytadi.
 
+### Triage savollari
+
+Triage tez, lekin tasodifiy bo'lmasligi kerak. Kurs tahlilchidan har alertga bir xil savollarni so'raydi:
+
+- Alert qaysi loglarga asoslangan va ular haqiqatan yetib kelganmi?
+- Bu obyekt kimniki, qanchalik muhim?
+- Shu harakat odatdagimi: oldin shu vaqtda, shu manbadan bo'lganmi?
+- Ruxsat bormi: o'zgarish so'rovi, skaner jadvali, pentest oynasi?
+- Qoidaning o'zi nimani tekshiradi, qayerda xato bersa bo'ladi?
+- Agar rost bo'lsa, eng yomon oqibat nima va u hozir davom etyaptimi?
+
+Javob "bilmayman" bo'lishi mumkin va u ham kartaga yoziladi. Ruxsatli ishni "benign true positive" deb belgilashda kim va qaysi hujjat bilan ruxsat berganini ko'rsating: og'zaki "bu biznikilar" degan gap bir hafta o'tib tekshirilmaydi. Shu yozuvlar qoidani sozlash uchun xom ashyo bo'ladi.
+
 ### Navbat, severity va ustuvorlik
 
 `RS.MA-03` hodisalarni turi bo'yicha toifalab (ma'lumot sizishi, ransomware, akkaunt egallash, xizmatni to'xtatish), qanchalik tez javob berish kerakligini belgilaydi. 61r3 alohida aytadiki, resurs cheklangani uchun hodisalar birinchi kelgan - birinchi xizmat tartibida ko'rilmaydi.
@@ -190,9 +203,55 @@ Infratuzilma: proxy logi 02:10 dan kechikmoqda
 
 Kirayotgan tahlilchi qabul qilganini yozadi. Egasiz karta topshirilmaydi: avval egasi belgilanadi.
 
+**Yopish mezoni.** Karta "zerikarli bo'ldi" degani uchun yopilmaydi. Yopilish yozuvida verdict, uning asosi, qilingan amallar va kuzatuvga qoldirilgan belgi bo'ladi. `recovered` holatidan yopishdan oldin tizim egasi xizmat normal ishlayotganini tasdiqlaydi va belgilangan muddat ichida qayta paydo bo'lish kuzatiladi. Belgi qaytsa, karta yana `investigating` ga o'tadi va sabab izohga yoziladi. 61r3 `RS.AN-06` tergov harakatlarini yozib borishni va yozuvlarning yaxlitligi hamda kelib chiqishini saqlashni tavsiya qiladi: kim qaysi buyruqni qachon bajarganini keyin tiklab bo'lsin. Post-mortem ayblash uchun emas: qaysi qadam kechikdi, qaysi ma'lumot yo'q edi, qaysi runbook yangilanadi degan savollarga javob beradi.
+
 **Yuklama.** Google SRE kitobi on-call bo'yicha shunday chegara qo'yadi: muhandislik ishiga vaqtning kamida 50 foizi, on-call'ga 25 foizdan ko'p emas; 12 soatlik smenada o'rtacha ko'pi bilan 2 ta hodisa. Bu ishlab chiqarish on-call'i uchun, SOC alert navbati boshqacha, lekin fikr bir xil: doimiy haddan tashqari yuklama xato va charchoqqa olib keladi, uni o'lchash va kamaytirish kerak (7 va 36-darslar).
 
 **Runbook va playbook.** Bu kursda runbook - bitta alert yoki amalni bajarish qadamlari, playbook - hodisa turidagi qarorlar va tartib. Har qadamda egasi, tasdiq talabi va "bajarildi" mezoni bo'lsin. Eski runbook zararli: oyda bir marta mashq va haqiqiy hodisalardan keyin yangilang.
+
+### Eskalatsiya xabari va holat yangilanishi
+
+Eskalatsiya "bir qarab qo'ying" degan xabar emas. Qabul qiluvchi qayta so'ramasdan qaror qila olishi kerak. Yaxshi xabar besh qismdan iborat:
+
+1. **Nima ko'rildi:** fakt, vaqti (UTC va mahalliy farqi bilan) va manbasi.
+2. **Nima tekshirildi:** ruxsat so'rovi kimga yuborildi, qanday javob keldi.
+3. **Nima noma'lum:** masalan, kirishdan keyingi buyruqlar logi hali ko'rilmagan.
+4. **Nima so'ralyapti:** containment uchun tasdiq, ikkinchi tahlilchi yoki tizim egasi.
+5. **Muddat:** keyingi yangilanish qachon bo'ladi.
+
+```text
+INC-1, SEV2. 22:07Z (mahalliy 03:07) www da deploy uchun 203.0.113.20 dan parol bilan
+muvaffaqiyatli SSH kirish, oldidan ko'p muvaffaqiyatsiz urinish. Egasi ruxsatni
+tasdiqlamadi (hali javob yo'q). Noma'lum: kirishdan keyingi harakatlar, boshqa hostlar.
+So'rov: manbani bloklash va akkauntni vaqtincha o'chirishga tasdiq. Keyingi xabar 22:40Z.
+```
+
+Faktni taxmindan ajrating: "hujumchi kirdi" emas, "shu manzildan muvaffaqiyatli kirish bor, egasi tasdiqlamadi". Bu farq 8-darsda dalil darajasi sifatida qaytadi. Javob kelmasa, mezon zaxira kontaktga o'tishni aytishi kerak: aks holda eskalatsiya bitta telefonga bog'lanib qoladi.
+
+Tashqariga xabar berish (mijoz, regulyator, organ) alohida qaror. Uni L1 o'zi qabul qilmaydi: kim va qaysi muddatda xabar berishi 2-darsdagi majburiyatlar asosida oldindan yozilgan bo'lishi kerak.
+
+### Runbook qanday ko'rinadi
+
+Runbook tunda charchagan odam o'qiydi, shuning uchun qisqa va aniq bo'lsin. Bitta SSH alerti uchun namuna:
+
+```text
+RUNBOOK: linux SSH - ko'p muvaffaqiyatsiz urinishdan keyin kirish
+Egasi: SOC yetakchisi. Oxirgi sinov: sana yoziladi.
+1. Kirish bo'lgan host, akkaunt, manba IP va vaqtni kartaga yozing.
+2. Manba ichkimi, ruxsatli skaner yoki ma'mur tarmog'imi: inventar va ruxsat ro'yxatini tekshiring.
+3. Akkaunt egasiga alohida kanal orqali savol yuboring.
+4. Kirishdan keyingi sessiya, sudo va yangi kalit yozuvlarini ko'ring.
+5. Eskalatsiya: ruxsat tasdiqlanmasa yoki sudo ko'rinsa, darhol L2.
+Bajarildi mezoni: verdict va uning asosi kartada.
+```
+
+Qadamlarda "tekshiring" so'zi yetarli emas: qayerda va qanday natija nimani anglatishi yozilsin. Alert yopilganda runbook'ga "nima yetishmadi" degan qisqa izoh qo'shilsa, hujjat tirik qoladi.
+
+### Kichik jamoada jarayon
+
+Avtopark SOC'ida kunduzi ikki-uch kishi bor, tunda bitta on-call. Bunday jamoada jarayon shunday soddalashadi: navbat bitta, severity uch-to'rt darajali, L1 va L2 roli navbatchiga, incident lead roli SOC yetakchisiga beriladi, u bo'lmasa oldindan tayinlangan zaxiraga. Qoida bitta: rolni kim bajarayotgani har doim ma'lum bo'lsin. Bir odam ikki rolda bo'lsa, muhim o'zgartirishdan oldin ikkinchi odamning, masalan tizim egasining, tasdig'i olinadi.
+
+Kechalik stsenariy: 22:07Z da alert keladi (mahalliy vaqtda 03:07), navbatchi kartani ochadi, egasiga xabar yuboradi, javob yo'qligi va crown jewel emasligini, lekin kirish muvaffaqiyatli ekanini yozadi, severity qo'yadi va runbook bo'yicha eskalatsiya qiladi. Ertalab kunduzgi smena shu kartadan davom etadi, hech kimga qo'ng'iroq qilib "nima bo'lgandi" deb so'ramaydi.
 
 ## Misol: karta va playbook
 
@@ -219,6 +278,8 @@ obyektlar: host:www user:deploy ip:203.0.113.20
 verdict: true-positive - keyingi: incident ochish, scoping va eskalatsiya
 severity: SEV2
 ```
+
+Natijadagi birinchi qator kartani SIEM ochganini, keyingilari L1 va L2 harakatini ko'rsatadi. Izoh maydoni nega eskalatsiya qilinganini saqlaydi, ertangi smena shuni o'qiydi.
 
 `www` muhimligi `medium`, ta'sir 3 va harakat davom etyapti deb olingan: SEV2. Severity omillarining qiymati tahlilchining qarori, model faqat hisoblaydi. Yopishga urinish izohsiz o'tmaydi va holat sakrab bo'lmaydi.
 

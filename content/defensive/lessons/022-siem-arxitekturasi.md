@@ -199,9 +199,23 @@ Qatlamlarni tanlashda uch savol bor: tahlilchi odatda qancha orqaga qaraydi, qon
 
 **XDR**: bir nechta manba (endpoint, pochta, identity, tarmoq) signalini bitta tergovda bog'lashni maqsad qilgan mahsulotlar nomi. Chegarasi mahsulotlar orasida qat'iy emas, 52-darsda batafsil.
 
-**SOAR** (security orchestration, automation and response): alert ustidagi takrorlanadigan ishlarni ish oqimiga aylantirish, masalan boyitish, ticket ochish, tasdiq so'rab javob amalini bajarish. MITRE kitobi SOAR alohida bozor segmenti sanalsa-da, SIEM va case management ham shunga yaqin natijalarga erishishini ta'kidlaydi. Ya'ni SOAR funksiya, albatta alohida mahsulot emas. Avtomatlashtirilgan javob 91-darsda ko'riladi.
+**SOAR** (security orchestration, automation and response): alert ustidagi takrorlanadigan ishlarni ish oqimiga aylantirish, masalan boyitish, ticket ochish, tasdiq so'rab javob amalini bajarish. MITRE kitobi SOAR alohida bozor segmenti sanalsa-da, SIEM va case management ham shunga yaqin natijalarga erishishini ta'kidlaydi. Ya'ni SOAR funksiya, albatta alohida mahsulot emas. Avtomatlashtirilgan javob 93-darsda ko'riladi.
 
 Elastic Security kabi SIEM mahsulotlari bu funksiyalarning bir qismini birga beradi: integratsiyalar orqali yig'ish va tayyor aniqlash qoidalari. Qaysi vositani tanlasangiz ham, yuqoridagi jadvaldagi o'lchovlar sizniki bo'lib qoladi.
+
+### Hajmni oldindan hisoblash
+
+Arxitektura rejasi oddiy arifmetikadan boshlanadi. Kunlik hajm `hodisalar soni x o'rtacha yozuv hajmi`, saqlash esa shu son, kunlar va koeffitsientning ko'paytmasi. Masalan parametr sifatida: kuniga 20 GB xom log, issiq qatlamda 30 kun va indeks bilan koeffitsient 1.5 bo'lsa, faqat shu qatlam 900 GB joy talab qiladi. Koeffitsient siqish, indeks va nusxalar soniga bog'liq, uni boshqa tashkilot raqamidan emas, o'z ma'lumotingizning bir haftalik sinovidan oling.
+
+Hisobga o'sishni ham qo'shing. Yangi mikroservis, batafsil audit yoqilishi yoki debug darajasi tasodifan qolishi hajmni bir kunda bir necha barobar oshirishi mumkin. Litsenziya yoki disk limiti to'lganda tizim nima qilishini oldindan biling: yangi yozuvni rad etadimi, eskisini o'chiradimi, navbatda ushlab turadimi. Har uch javob boshqa xavf: rad etish ko'r davr ochadi, eskini o'chirish tergov chuqurligini kamaytiradi, navbat esa kechikishni oshiradi.
+
+### Qidiruv narxi
+
+Saqlashdan tashqari qidiruv ham resurs oladi. Keng vaqt oralig'i, boshida yulduzchali matn qidiruvi va ko'p noyob qiymatli guruhlash eng qimmat amallar. Qoidalar muntazam ishlagani uchun yomon yozilgan bitta qoida tahlilchilarning interaktiv qidiruvini ham sekinlashtiradi. Shuning uchun qoida egasi uning ishlash vaqtini ham kuzatishi kerak (26-darsda so'rov tartibi haqida).
+
+### Alert qanday ma'lumot olib yurishi kerak
+
+Zanjir oxiridagi alert tahlilchi uchun yakuniy mahsulot. Unda kamida qoida nomi va versiyasi, mos kelgan hodisalarning identifikatorlari, vaqt oralig'i, asosiy obyektlar (manba, akkaunt, host) va boyitilgan kontekst bo'lsin. Faqat "brute force aniqlandi" degan matn tahlilchini so'rovni qayta yozishga majbur qiladi. Hodisa identifikatorlari saqlansa, alert asl yozuvga qaytadi va qaror dalil bilan yoziladi.
 
 ## Misol: bir kunlik loglar butun yo'ldan o'tadi
 

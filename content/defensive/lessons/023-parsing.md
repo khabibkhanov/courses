@@ -157,6 +157,30 @@ Parse xatolarini tashlab yubormang. Ular uch narsani bildirishi mumkin: format o
 
 Foiz yetarli emas: "muvaffaqiyatli" parse ham noto'g'ri qiymat berishi mumkin. Shuning uchun muhim maydonlarning to'ldirilganlik ulushi va qiymat taqsimoti ham o'lchanadi (masalan `user.name` bo'sh yozuvlar ulushi).
 
+### Ko'p qatorli, qirqilgan va kodlash muammolari
+
+Har log bitta qator emas. Ilovaning stack trace'i o'nlab qatorga bo'linadi va yig'uvchi ularni bitta yozuvga birlashtirmasa, har qator alohida, ko'pi esa parse bo'lmaydigan yozuvga aylanadi. Teskari xato ham bor: noto'g'ri birlashtirish qoidasi ikki voqeani bitta yozuvga yopishtiradi. Birlashtirishni manbaga yaqin, yig'uvchi darajasida hal qiling.
+
+Qirqilish ham ko'p uchraydi. Transport xabar uzunligini cheklaydi (11-darsdagi syslog), yig'uvchi buferi to'lganda yozuv yarmida uzilishi mumkin. Qirqilgan JSON darrov xato beradi, qirqilgan matn esa regexga mos kelib, oxirgi maydoni kalta qiymat bilan o'tib ketishi mumkin: `port 40022` o'rniga `port 40`. Qator oxiridagi doimiy qismni ankerlash shu holatni ham ushlaydi.
+
+Kodlash va boshqaruv belgilari alohida e'tibor talab qiladi. Mijozdan kelgan qiymatda yangi qator belgisi bo'lsa va ilova uni ekranlamasdan yozsa, bitta yozuv ikkitaga bo'linadi va ikkinchisi begona yozuvdek ko'rinadi (16-dars). Himoya ilova tomonida: tuzilgan format yoki maxsus belgilarni ekranlash.
+
+### Kalit-qiymat va JSON tuzoqlari
+
+Kalit-qiymat formatida yagona standart yo'q: qo'shtirnoq, ekranlash, bo'sh qiymat va takror kalit har mahsulotda boshqacha. Takror kalit kelsa, parseringiz birinchisini oladimi yoki oxirgisinimi, bilib qo'ying va testga yozing. JSON'da ham JavaScript `JSON.parse` takror kalitning oxirgisini oladi, boshqa kutubxonalar boshqacha tutishi mumkin. Yana bir holat maydon turining o'zgarishi: kecha son bo'lgan `status` bugun matn kelsa, indeks uni rad etishi mumkin. Bunday rad etilgan hujjatlar ham parse xatosi kabi sanalishi kerak.
+
+Uzunlik chegarasini ham parser oldiga qo'ying. Kutilmagan uzun qiymat (yuzlab kilobaytli User-Agent yoki yo'l) indeksni shishiradi va regex ishini og'irlashtiradi. Kesib tashlasangiz, kesilganini belgilaydigan maydon qo'shing va asl uzunlikni saqlang: tergovda aynan uzunlik g'ayrioddiylik belgisi bo'lishi mumkin.
+
+### Parse muammosi topilganda tartib
+
+1. Foiz qachondan o'zgarganini aniqlang va shu vaqtdagi o'zgarishlarni ko'ring (yangilanish, konfiguratsiya, yangi qurilma).
+2. Xato qatorlardan namunalar oling va xabar turiga qarab guruhlang.
+3. Qaysi qoidalar shu maydonlarga tayanishini ro'yxat qiling: bu davrda ular ko'r bo'lgan.
+4. Parserni tuzating, namunalarni testga qo'shing.
+5. Saqlangan asl yozuvlarni qayta ishlang va ko'r davr bo'yicha qoidalarni qayta yuriting.
+
+Beshinchi qadam ko'pincha unutiladi. Parser tuzalgani o'tgan kunlardagi hodisalar tekshirilganini bildirmaydi.
+
 ### Parser testlari
 
 Parser kod, demak unda testlar bo'lishi kerak. To'plamga har xabar turidan haqiqiy namuna, rad etilishi kerak qatorlar (qirqilgan, begona, chegaraviy qiymatli) va har ishlab chiqarishda topilgan xato kiradi. Namunalar real logdan olinsa, shaxsga doir qiymatlarni almashtiring.
@@ -166,6 +190,12 @@ Parser kod, demak unda testlar bo'lishi kerak. To'plamga har xabar turidan haqiq
 Ko'p regex dvigateli **backtracking** ishlatadi: mos kelmasa orqaga qaytib boshqa bo'linishni sinaydi. OWASP xavfli naqsh belgilarini aytadi: takrorlanadigan guruh, uning ichida yana takror yoki ustma-ust tushadigan variantlar. Klassik misol `^(a+)+$`: `aaaaX` kirishida 16 yo'l bor, har qo'shimcha `a` bu sonni ikki barobar oshiradi. Bunday naqsh logdagi uzun qiymatga duch kelsa, parser bir qatorda uzoq ishlaydi va navbat o'sadi: oqibati kuzatuvning to'xtashi.
 
 Himoya: ichma-ich takrorlardan qoching, `.*` o'rniga aniqroq belgilar sinfini ishlating, kirish uzunligini cheklang va ijro vaqtiga chegara qo'ying. Elastic grok'da **watchdog** shu vazifani bajaradi: hujjatda `ingest.grok.watchdog.max_execution_time` default qiymati 1 soniya, chegaradan oshgan ifoda uziladi va processor xato beradi. Chegaraning o'zi xatoni yashirmasin: bunday xatolar ham sanalsin.
+
+### Nimani o'lchash kerak
+
+Parser sog'lig'i uchun to'rt ko'rsatkich foydali. Birinchisi parse foizi, manba va parser bo'yicha alohida: umumiy foiz kichik manbaning butunlay buzilganini yashiradi. Kuniga bir million qatorli proxy logi yonida besh yuz qatorli VPN logi to'liq o'qilmay qolsa, umumiy foiz deyarli o'zgarmaydi. Ikkinchisi muhim maydonlarning to'ldirilganlik ulushi (`source.ip`, `user.name`, vaqt). Uchinchisi hodisa vaqtining o'qilishi: vaqt ajratilmasa, tizim ko'pincha qabul vaqtini qo'yadi va voqealar tartibi buziladi. To'rtinchisi yangi, ilgari ko'rilmagan xabar shakllari soni: ular manba o'zgarganining erta belgisi.
+
+Har ko'rsatkichga chegara va egasi kerak. Chegara oshganda kim qaraydi, qancha muddatda tuzatadi, shu davrda qaysi qoidalar ishonchsiz deb belgilanadi: bular yozib qo'yilmasa, dashboard'dagi qizil raqamga hamma ko'nikib qoladi.
 
 ## Misol: SSH va aralash formatli qatorlar
 

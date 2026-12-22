@@ -1,0 +1,42 @@
+- term: file integrity monitoring
+  aliases: [FIM]
+  uz: "Muhim fayllarning ma'lum yaxshi holati (mazmun digesti va atributlari) bilan joriy holatini solishtirib, o'zgarishlarni ko'rsatadigan nazorat."
+  course: defensive
+  lesson: 57
+- term: o'zgarish oynasi
+  uz: "Rejali ish uchun tiket, vaqt oralig'i va yo'llar bilan oldindan belgilangan muddat; FIM shovqinini kamaytiradi, lekin o'zgarish qonuniyligining isboti emas."
+  course: defensive
+  lesson: 57
+- term: baseline muhri
+  uz: "Baseline o'zgartirilmaganini tekshirish uchun maxfiy kalit bilan hisoblangan HMAC yoki raqamli imzo; kalit kuzatilayotgan hostda saqlanmaydi."
+  course: defensive
+  lesson: 57
+- term: application allowlisting
+  aliases: [allowlisting, allowlist, whitelisting]
+  uz: "Faqat oldindan ruxsat etilgan dasturlar bajarilishi, qolgani rad etilishi tamoyilidagi nazorat."
+  course: defensive
+  lesson: 58
+- term: publisher qoidasi
+  aliases: [publisher qoidalari]
+  uz: "Faylni raqamli imzosidagi ishlab chiqaruvchi bo'yicha ruxsat beradigan yoki rad etadigan qoida; yangilanishga chidamli, lekin qamrovi keng."
+  course: defensive
+  lesson: 58
+- term: ASR qoidalari
+  aliases: [attack surface reduction]
+  uz: "Microsoft Defender'da ma'lum xavfli xulqlarni (masalan ofis dasturidan child process) bloklaydigan yoki audit qiladigan qoidalar to'plami."
+  course: defensive
+  lesson: 58
+- term: hardening
+  uz: "Tizimda faqat ish uchun zarur imkoniyatni qoldirib, keraksizini o'chirish va qolganini cheklash."
+  course: defensive
+  lesson: 59
+- term: configuration drift
+  aliases: [drift]
+  uz: "Tizimning haqiqiy sozlamasi vaqt o'tishi bilan kelishilgan baseline'dan uzoqlashishi."
+  course: defensive
+  lesson: 59
+- term: systemd sandboxing
+  aliases: [sandboxing]
+  uz: "Unit faylidagi direktivalar bilan xizmat processining fayl tizimi, imtiyoz va syscall imkoniyatlarini cheklash."
+  course: defensive
+  lesson: 59

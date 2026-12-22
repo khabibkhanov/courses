@@ -216,7 +216,7 @@ soc.table(z.files, ["name", "mime", "size", "complete"]);
  tarif.txt | text/plain | 3840 | true
 ```
 
-Olti ulanishdan uchta xizmat tanildi, ikkitasi `-` (ma'lumot uzatilmagani uchun). `ssl.log` faqat handshake boshidagi `ClientHello` ko'rganini beradi; haqiqiy Zeek'da `version`, `cipher`, `established` va sertifikat bilan bog'liq ma'lumot ham bor, laboratoriyaning `client_version` va `offered_alpn` maydonlari esa o'z nomlashi.
+Olti ulanishdan uchta xizmat tanildi, ikkitasi `-` (ma'lumot uzatilmagani uchun). `ssl.log` faqat handshake boshidagi `ClientHello` ko'rganini beradi; haqiqiy Zeek'da `version`, `cipher`, `established` kabi maydonlar ham bor, laboratoriyaning `client_version` va `offered_alpn` maydonlari esa o'z nomlashi.
 
 ### uid va uid'lararo bog'lanish
 
@@ -306,6 +306,14 @@ conn.log ustida boshlang'ich savollar: qaysi ichki host eng ko'p noyob tashqi ma
 ## Sensor sog'lig'i
 
 Zeek loglari sukut saqlasa, uch narsani tekshiring: sensor jarayoni ishlayaptimi, interfeysga trafik kelyaptimi (hajm odatdagidek) va `capture_loss.log` yo'qotish ko'rsatmayaptimi. Tarmoq o'zgarishidan keyin (yangi VLAN, yangi switch, bulutga ko'chirish) SPAN sozlamasini qayta tekshiring: sensor bir bo'lim uchun ko'r bo'lib qolgani faqat hodisadan keyin ma'lum bo'lishi mumkin. Yaxshi amaliyot har sensor uchun sinov ulanishi: ma'lum manzilga davriy so'rov va uning logda paydo bo'lishini tekshiradigan alert.
+
+## Zeek'ni joriy etishda qarorlar
+
+Uch qaror natijani belgilaydi. Sensor qayerda turishi: internet chegarasi tashqi aloqani, server segmenti oldidagi nuqta admin yo'llarini ko'radi (44-darsdagi joylashuv jadvali shu yerda ham amal qiladi). Qaysi loglar SIEM'ga borishi: `conn.log` hajmi eng katta, shuning uchun narx va foydani hisoblang (21-dars). Qancha saqlash: xulosa loglari uzoq, batafsil protokol loglari qisqaroq. Fayl ajratishni (file extraction) sukut bo'yicha yoqmang: ajratilgan fayllar nozik ma'lumot va zararli baytlar ombori bo'lib qoladi, kirish va tozalash qoidasisiz bu yangi xavf.
+
+### Loglarni birga o'qish
+
+Bitta log kam gapiradi. Odatiy yo'l: `conn.log` dan shubhali ulanishni toping, uning `uid` qiymati bo'yicha `http.log`, `ssl.log` yoki `files.log` dagi mos qatorni oching, keyin o'sha hostning shu vaqt atrofidagi `dns.log` so'rovlarini ko'ring. Mos qator yo'qligi ham ma'lumot: protokol tanilmagan, shifrlangan yoki sensor paket yo'qotgan bo'lishi mumkin. Qaysi biri ekanini tekshirmasdan "ilova trafigi bo'lmagan" deb yozmang.
 
 ## Qachon qo'llamaslik kerak
 

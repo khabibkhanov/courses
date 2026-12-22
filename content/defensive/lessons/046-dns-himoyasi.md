@@ -156,6 +156,12 @@ Ro'yxatdan o'tgan domenni ajratish ham nozik: `example.co.uz` kabi holatda oxirg
 - **Reputatsiya va yangilik**: tahdid ma'lumoti va domen yoshi (73-76 darslar).
 - **Jarayon konteksti**: so'rovni brauzer emas, odatda DNS so'ramaydigan jarayon berayotgani (ATT&CK aniqlash strategiyasi ham shunga tayanadi; process telemetriyasi 53-darsda).
 
+### Chegarani o'z muhitingizdan oling
+
+Tayyor raqam yo'q. Avval bir-ikki haftalik DNS logidan baseline yig'ing: mijoz va domen juftligi bo'yicha noyob nomlar soni, uzunlik taqsimoti, har mijozning kunlik `NXDOMAIN` domenlari. Keyin chegarani shunday qo'yingki, odatdagi eng katta qonuniy qiymatlar (antivirus, CDN, monitoring) istisno ro'yxatida aniq nom bilan tursin, qoida esa qolganiga qarasin. Baseline yig'ilgan davrda zararlanish bo'lgan bo'lishi mumkinligini unutmang: eng katta qiymatlarni qo'lda ko'rib chiqing.
+
+Bitta oyna ham yetarli emas. Qisqa oyna keskin portlashni, uzun oyna (kun, hafta) esa sekin va oz hajmli kanalni ko'rsatadi: ikkalasi alohida qoida. So'zlardan yasalgan DGA nomlari harf tasodifiyligi bilan ajralmaydi, shuning uchun unda `NXDOMAIN` portlashi, yangi domen va tahdid ma'lumoti asosiy belgilar bo'ladi. Qoidaning bunday ko'r nuqtalari qoida tavsifida yozib qo'yilsin: keyingi tahlilchi "toza" natijani noto'g'ri talqin qilmasin.
+
 ```mermaid
 flowchart LR
   H["ws-121"] -->|"uzun nom"| R["Ichki resolver (siyosat, RPZ)"]
@@ -165,6 +171,12 @@ flowchart LR
 ```
 
 Resolver'ni o'tkazib yuboradigan so'rov logda ham, RPZ'da ham ko'rinmaydi.
+
+### Resolver joylashuvi va shifrlangan DNS
+
+Aniqlash va bloklash resolver nuqtasida ishlaydi. Agar stansiya ofis resolver'ini chetlab, to'g'ridan-to'g'ri tashqi serverga so'rasa, ichki log bo'sh qoladi. Shifrlangan DNS (DoH, DoT) esa so'rov mazmunini tarmoq sensoridan yashiradi: sensor faqat resolver manziliga shifrlangan ulanishni ko'radi. CISA va NSA qo'llanmasi shu sababli zarur bo'lmasa chiquvchi 53 (DNS) va 853 (DoT) portlarini, ruxsatsiz DoH serverlariga trafikni bloklashni va brauzerlarni korporativ sozlash bilan boshqarishni tavsiya qiladi. Aks holda eng yaxshi siyosat faqat unga bo'ysungan qurilmalarga ta'sir qiladi.
+
+Protective DNS shu g'oyaning xizmat ko'rinishi: resolver so'ralgan nom va qaytgan IP'ni tahdid ma'lumoti bilan solishtiradi va shubhali javobni o'zgartiradi. U DNSSEC yoki shifrlashni almashtirmaydi va IP orqali yuradigan trafikni ko'rmaydi.
 
 ## Misol: tunnel, CDN va DGA
 
@@ -222,7 +234,7 @@ CDN, minSubLen 30: 0 nomzod
 DGA domenlari soni: 100
 ```
 
-CDN nomlarining entropiyasi (3.57) DGA nomlarinikiga (3.72) yaqin: entropiya ularni ajratmaydi. Uzunlik shartisiz CDN tunnel nomzodi bo'lib chiqadi, `minSubLen` 30 bilan esa yo'q. DGA domenlari esa 100 ta alohida guruhga tarqaladi, ya'ni domen bo'yicha sanash uni ko'rmaydi. DGA uchun mijoz bo'yicha hisoblanadi (mashqda).
+CDN nomlarining entropiyasi (3.57) DGA nomlarinikiga (3.72) yaqin: entropiya ularni ajratmaydi. DGA nomlari ikki labeldan iborat, subdomeni yo'q (uzunligi 0), shuning uchun tunnel qoidasi ularni ko'rmaydi. Uzunlik shartisiz CDN tunnel nomzodi bo'lib chiqadi, `minSubLen` 30 bilan esa yo'q. DGA domenlari esa 100 ta alohida guruhga tarqaladi, ya'ni domen bo'yicha sanash uni ko'rmaydi. DGA uchun mijoz bo'yicha hisoblanadi (mashqda).
 
 ### RPZ va sinkhole
 
@@ -256,6 +268,18 @@ avtopark.test -> o'zgarishsiz
 
 400 so'rov `NXDOMAIN` bilan javoblangan bo'lardi, bu yerda siyosatga tushgan bitta manba. Aniq nom (`ok...`) wildcard'dan ustun chiqdi. Siyosat yoqilgach ham DNS logidagi so'rovlar **yo'qolmaydi**: ular zararlangan host ro'yxati. CISA'ning protective DNS qo'llanmasi javobning uch turini aytadi: `NXDOMAIN`, ogohlantirish sahifasiga yo'naltirish yoki sinkhole. Bloklash sababni yo'qotmaydi: host baribir tekshiriladi va tozalanadi.
 
+### Alert tushganda
+
+Tunnel nomzodi uchun tahlilchi yozadigan tartib:
+
+1. **Domen kimniki.** Egasi, ro'yxatdan o'tgan sana, kompaniyaning tanish xizmatimi. Tanish antivirus yoki CDN bo'lsa, istisno egasi bilan tasdiqlanadi.
+2. **Kim so'rayapti.** Host va foydalanuvchi, so'rovni qaysi jarayon bergani (EDR), qachon boshlangan.
+3. **Hajm.** So'rovlar soni va nom uzunligidan yuk hajmining yuqori chegarasi chamalanadi. Bu chama, o'lchov emas.
+4. **Javob.** `TXT` javoblarda nima qaytgani: tahlil ham ma'lumotni **ochmasdan** faqat hajm va vaqtni qayd etadi.
+5. **Qaror.** Domenni RPZ'ga qo'shish, hostni ajratish, qayerdan boshlanganini orqaga qarab izlash.
+
+Domenni bloklash faqat kanalni uzadi. Sabab hostda qoladi: o'sha jarayon boshqa domenga o'tishi mumkin, shuning uchun host tekshirilmaguncha hodisa yopilmaydi.
+
 ### Mashq: DGA nomzodlari
 
 ```soc run
@@ -282,6 +306,20 @@ check("NOERROR sanalmaydi", () => dgaNomzod(dga.map((x) => ({ ...x, rcode: "NOER
 check("chegara aynan noyob domen soni bo'yicha", () => { const r = [1, 2, 3].map((i) => q("10.20.10.2", `x${i}.test`)); return dgaNomzod(r, 3).join() === "10.20.10.2" && dgaNomzod(r, 4).length === 0; });
 check("ikki mijoz tartiblangan", () => dgaNomzod([...dga, ...dga.map((x) => ({ ...x, src: "10.20.10.104" }))], 10).join() === "10.20.10.104,10.20.10.118");
 ```
+
+## Nimani o'lchash
+
+RPZ ishlayaptimi degan savolga zona yuklangani javob bermaydi. Kuzating: siyosatga tushgan so'rovlar soni, nechta mijoz, yolg'on bloklash murojaatlari va istisnolar soni. Sinov domeni (zonangizda ataylab qo'yilgan, zararsiz nom) davriy so'ralib, `NXDOMAIN` qaytgani tekshirilsa, siyosat jimgina o'chib qolgani darhol bilinadi.
+
+## Joriy etish tartibi
+
+RPZ'ni ishga tushirishda shoshilmang. Avval zonani `passthru` yoki faqat log rejimida yuklang va kimning so'rovlari tushayotganini ko'ring. Ro'yxat manbasini bilib oling: o'zingiz yozgan bloklar, tahdid ma'lumoti xizmati yoki protective DNS provayderi. Har manba uchun egasi, yangilanish tezligi va xato bloklashni qaytarish yo'li bo'lsin. Muhim xizmatlar (bank, mijozlar API'si, yangilanish serverlari) alohida ro'yxatda `passthru` bilan turadi, chunki tashqi manbadagi xato ular ustiga tushishi mumkin. Sinkhole manzili alohida ajratilgan host bo'lib, faqat ulanishni yozadi va boshqa hech narsa qilmaydi: u internetga chiqmaydi, xizmat bermaydi va unga faqat ichki tarmoqdan yetiladi.
+
+### Alert kelganda birinchi savollar
+
+DNS signali o'zi hukm emas, saralash boshlanishi. Tahlilchi shu tartibda so'raydi: nomni qaysi host so'ragan (resolver logida forwarder emas, asl mijoz ko'rinyaptimi), javob nima bo'lgan (`NOERROR`, `NXDOMAIN`, RPZ ushlagani), so'rovdan keyin o'sha host javobdagi manzilga ulanganmi (`conn.log` yoki flow), shu domenni yana kim so'ragan. Bloklangan so'rov "hujum to'xtadi" degani emas: host nega bu nomni so'raganini topmaguncha ish yopilmaydi. Aksincha, noyob va uzun nomlar qonuniy xizmatda ham uchraydi, shuning uchun istisnoni egasi va muddati bilan yozing.
+
+Qoidani yoqishdan oldin uni o'tgan davr loglarida sinab ko'ring: nechta nom va nechta host ushlanadi, ulardan qanchasi ma'lum qonuniy xizmat. Natija sizning muhitingizga tegishli bo'ladi, boshqa tashkilot chegarasini ko'chirib bo'lmaydi.
 
 ## Qachon qo'llamaslik kerak
 

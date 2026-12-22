@@ -174,6 +174,30 @@ Uch holatni ajrating:
 
 Audit jadvalidagi "bor" so'zi odatda birinchi holatni bildiradi. SOC uchun uchinchisi muhim. `AU-2` yozilgani auth.log bir serverda o'chganini ko'rsatmaydi (30-dars).
 
+### Bitta natijani profilga yozish
+
+Profil qatori faqat "bor" yoki "yo'q" bo'lmaydi. `DE.CM` ga tegishli bitta qator (kurs namunasi) shunday ko'rinadi:
+
+| Maydon | Yozuv |
+|---|---|
+| Doira | mijozlar API'si va `db01` |
+| Natija | ma'lumot bazasiga kirish kuzatiladi |
+| Joriy | yozilgan: audit talabi bor, baza logi markazga kelmaydi |
+| Maqsad | samarali: notanish akkaunt kirishi alert beradi |
+| Dalil | yo'q; yaratiladigan dalil: sinov yozuvi va alert kartasi |
+| Egasi va muddat | ma'lumotlar bazasi ma'muri, chorak oxiri |
+| CIS va 800-53 bog'lanishi | Control 8; AU-2, SI-4 |
+
+Bunday qator rahbar uchun ham, navbatchi uchun ham o'qiladi: rahbar nima uchun resurs kerakligini, navbatchi esa hozir bu yerda ko'r ekanini biladi. Ko'r joy alohida ahamiyatga ega: shu aktivda alert yo'qligini "tinch" deb o'qimaslik kerak.
+
+Qatorlarni bir yo'la hammasini yozmang. Eng muhim xizmatdan boshlang, har qator uchun "bu yopilsa, qaysi qaror o'zgaradi" deb so'rang. Javob yo'q qator hozircha kutadi.
+
+### Bo'shliqni qanday tanlash
+
+Bo'shliqlar doim vaqtdan ko'p bo'ladi. Tanlash uchun uch savol yetadi: bu bo'shliq qaysi aktivga tegadi, u orqali o'tadigan hujum qanchalik ehtimolli, yopish qancha mehnat talab qiladi. Arzon va muhim aktivga tegadigan ish (masalan, bor bo'lgan logni markazga yuborish) qimmat yangi mahsulotdan oldin turadi. Vazn sonlari qarorni tushuntirish vositasi, o'lchov emas: ikki kishi boshqa vazn qo'ysa, bahs sonda emas, faraz qilingan oqibatda bo'lsin.
+
+Misol uchun: VPN akkauntlarida ko'p bosqichli tasdiq yoqilganmi degan savol himoya funksiyasiga kiradi, VPN kirishlari markazga kelib ko'rib chiqiladimi degan savol aniqlashga. Birinchisi "ha" bo'lib ikkinchisi "yo'q" bo'lsa, o'g'irlangan sessiya sezilmay qolishi mumkin. Profil ikkalasini alohida qator qilib ko'rsatadi, shuning uchun bitta yaxshi nazorat boshqasining yo'qligini yashirmaydi.
+
 ## Misol: profil hujum izini ko'radimi
 
 > **Ta'lim maqsadida.** Laboratoriyadagi SSH parol tanlash, password spraying, pochta akkaunti buzilishi va cloud kalit suiiste'moli faqat sintetik log izlaridir. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
@@ -274,6 +298,8 @@ check("bo'sh ro'yxat", () => gapPlan([]).length === 0);
 **Tier va ballni raqobatga aylantirmang.** "Biz 2.8 ball oldik" degan raqam ikki tashkilot orasida solishtirib bo'lmaydi, chunki shkala va doira har xil. Har ball yonida dalil yozing.
 
 **Sertifikat xavfsizlik emas.** Audit o'tgan kuni yopilgan bo'shliq uch oydan keyin yana ochilishi mumkin; profil vaqt bo'yicha yangilanadi.
+
+**Ko'chirilgan maqsadga ergashmang.** Boshqa tashkilotning Target Profile'i sizning xavfingizni bilmaydi. Community Profile yoki namuna boshlang'ich ro'yxat beradi, lekin qaysi natija ustuvor ekanini o'z aktivlaringiz, majburiyatlaringiz (2-dars) va navbatchi soni hal qiladi. Bajarib bo'lmaydigan maqsad yozilsa, jadval bir yil o'zgarmaydi va unga ishonch yo'qoladi.
 
 ## Amalda nima qilish kerak
 

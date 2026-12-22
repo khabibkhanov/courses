@@ -1,0 +1,78 @@
+- term: log yozuvi
+  uz: "Tizimda bo'lgan hodisaning vaqt, manba, kim va nima maydonlari bilan qayd etilgan ko'rinishi. Hodisaning o'zi emas, uning dalili."
+  course: defensive
+  lesson: 9
+- term: bog'lovchi identifikator
+  uz: "Bir so'rov yoki sessiyaga tegishli yozuvlarni turli manbalarda bir-biriga ulash uchun har biriga qo'shiladigan umumiy qiymat."
+  course: defensive
+  lesson: 9
+- term: maskalash
+  uz: "Parol, token yoki shaxsiy ma'lumot kabi maxfiy qiymatni logga yozishdan oldin yashirish yoki qisqartirish."
+  course: defensive
+  lesson: 9
+- term: NTP
+  uz: "Kompyuter soatini tarmoq orqali aniqroq manbalarga moslashtiruvchi protokol (Network Time Protocol)."
+  course: defensive
+  lesson: 10
+- term: stratum
+  uz: "NTP iyerarxiyasida server etalon vaqt manbasidan necha pog'ona uzoqligini bildiradigan daraja; aniqlik kafolati emas."
+  course: defensive
+  lesson: 10
+- term: soat og'ishi
+  uz: "Host soati bilan etalon vaqt orasidagi farq. Turli manbalar yozuvlarini tartiblashni buzadi."
+  course: defensive
+  lesson: 10
+- term: PRI
+  uz: "Syslog xabari boshidagi burchakli qavs ichidagi son: facility 8 ga ko'paytirilib, severity qo'shiladi."
+  course: defensive
+  lesson: 11
+- term: octet counting
+  uz: "Syslog'ni TCP yoki TLS orqali uzatishda har xabar oldiga uning baytlardagi uzunligi yoziladigan ramkalash usuli."
+  course: defensive
+  lesson: 11
+- term: structured data
+  uz: "RFC 5424 xabaridagi kvadrat qavsli, nomlangan kalit va qiymatlardan iborat qism."
+  course: defensive
+  lesson: 11
+- term: journald
+  uz: "systemd'ning log xizmati: yozuvlarni indeksli binar journal'da saqlaydi va jarayon haqidagi ayrim maydonlarni o'zi qo'shadi."
+  course: defensive
+  lesson: 12
+- term: journalctl
+  uz: "journald saqlagan yozuvlarni o'qish va filtrlash buyrug'i."
+  course: defensive
+  lesson: 12
+- term: LogLevel
+  uz: "sshd sozlamasi: qaysi darajadagi xabarlar logga yozilishini belgilaydi; past daraja ba'zi kirish urinishlarini ko'rsatmaydi."
+  course: defensive
+  lesson: 12
+- term: auditd
+  uz: "Linux audit tizimining kernel bergan yozuvlarni diskka yozadigan xizmati."
+  course: defensive
+  lesson: 13
+- term: auid
+  aliases: [loginuid]
+  uz: "Tizimga kirgan paytda o'rnatiladigan va sudo bilan o'zgarmaydigan foydalanuvchi identifikatori."
+  course: defensive
+  lesson: 13
+- term: PROCTITLE
+  uz: "Audit hodisasidagi buyruq satrining nusxasini saqlaydigan yozuv turi; ko'pincha hex ko'rinishida keladi."
+  course: defensive
+  lesson: 13
+- term: logon turi
+  aliases: [LogonType]
+  uz: "Windows logon hodisasida sessiya qaysi usulda ochilganini ko'rsatadigan raqam (masalan 2 interaktiv, 3 tarmoq)."
+  course: defensive
+  lesson: 14
+- term: audit policy
+  uz: "Windows qaysi hodisalarni Security logiga yozishini kategoriya va subcategory darajasida belgilaydigan sozlama."
+  course: defensive
+  lesson: 14
+- term: Logon ID
+  uz: "Bitta kompyuterdagi logon sessiyasi identifikatori; o'sha sessiyaning keyingi hodisalarini bog'laydi."
+  course: defensive
+  lesson: 14
+- term: SubStatus
+  uz: "4625 hodisasida logon nima uchun muvaffaqiyatsiz bo'lganini aniqroq ko'rsatadigan kod."
+  course: defensive
+  lesson: 14

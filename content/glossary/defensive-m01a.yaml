@@ -1,0 +1,90 @@
+- term: egasizlantirish
+  aliases: ["anonimlashtirish"]
+  uz: "Shaxsga doir ma'lumotni qayta ishlash yo'li bilan u kimga tegishli ekanini aniqlab bo'lmaydigan holga keltirish. Batafsil shartlari 2-darsda."
+  course: defensive
+  lesson: 2
+- term: pseudonymization
+  aliases: ["psevdonimlashtirish"]
+  uz: "Shaxsni ko'rsatuvchi qiymatni almashtirilgan belgi bilan yozish; kalit saqlanadigan bo'lsa, qayta bog'lash mumkin qoladi."
+  course: defensive
+  lesson: 2
+- term: kiberxavfsizlik subyekti
+  aliases: []
+  uz: "Kiberxavfsizlik to'g'risidagi qonun (O'RQ-764) majburiyat yuklaydigan tashkilot; hodisa haqida xabar berish tartibi shu maqomga bog'liq."
+  course: defensive
+  lesson: 2
+- term: Organizational Profile
+  aliases: ["Current Profile", "Target Profile"]
+  uz: "CSF 2.0 da tashkilotning erishilayotgan (Current) va maqsad qilingan (Target) natijalarini yozadigan hujjat."
+  course: defensive
+  lesson: 3
+- term: Implementation Group
+  aliases: ["IG1"]
+  uz: "CIS Controls Safeguard'larining resurs va xavfga mos to'plami; IG1 boshlang'ich asosiy gigiyena."
+  course: defensive
+  lesson: 3
+- term: Community Profile
+  aliases: []
+  uz: "Muayyan soha yoki texnologiya uchun e'lon qilingan CSF natijalarining umumiy bazasi."
+  course: defensive
+  lesson: 3
+- term: crown jewels
+  aliases: []
+  uz: "Yo'qolishi, oshkor bo'lishi yoki to'xtashi tashkilot uchun eng og'ir oqibat beradigan kichik aktivlar to'plami."
+  course: defensive
+  lesson: 4
+- term: ekspozitsiya
+  aliases: []
+  uz: "Aktivga kim va qayerdan yetib bora olishi: internet, VPN yoki faqat ichki tarmoq."
+  course: defensive
+  lesson: 4
+- term: tahdid modeli
+  aliases: []
+  uz: "Nimani himoya qilish, unga qaysi yo'llar bilan borilishi va har qadamda nima ko'rinishi haqidagi yozma savollar va javoblar."
+  course: defensive
+  lesson: 4
+- term: runbook
+  aliases: []
+  uz: "Bitta alert yoki amalni bajarish qadamlari, egasi va bajarilganlik mezoni yozilgan qisqa hujjat (kurs ta'rifi)."
+  course: defensive
+  lesson: 6
+- term: incident lead
+  aliases: ["Incident Commander"]
+  uz: "E'lon qilingan hodisada holatni yuritadigan, ishni taqsimlaydigan va aloqani muvofiqlashtiradigan rol."
+  course: defensive
+  lesson: 6
+- term: benign true positive
+  aliases: []
+  uz: "Qoida to'g'ri ishlagan, voqea bo'lgan, lekin u ruxsatli yoki zararsiz faoliyat bo'lgan triage natijasi."
+  course: defensive
+  lesson: 6
+- term: MTTD
+  aliases: []
+  uz: "Hodisa boshlanishidan aniqlanishigacha o'tgan o'rtacha yoki median vaqt; ta'rif va qamrov bilan birga aytiladi."
+  course: defensive
+  lesson: 7
+- term: MTTR
+  aliases: []
+  uz: "Aniqlanishdan hal qilinishgacha o'tgan vaqt (kurs ta'rifi); R so'zi boshqa jamoalarda boshqacha talqin qilinadi."
+  course: defensive
+  lesson: 7
+- term: Little qonuni
+  aliases: ["Little's law"]
+  uz: "Barqaror tizimda o'rtacha elementlar soni L kelish tezligi va turish vaqti ko'paytmasiga teng: L = λW."
+  course: defensive
+  lesson: 7
+- term: Analysis of Competing Hypotheses
+  aliases: ["ACH"]
+  uz: "Bir nechta gipotezani dalillar matritsasida solishtirib, asosan ularni rad etishga urinadigan tahlil usuli."
+  course: defensive
+  lesson: 8
+- term: confirmation bias
+  aliases: []
+  uz: "Tanlangan fikrni tasdiqlovchi dalilni izlash va qarshi dalilni e'tiborsiz qoldirish moyilligi."
+  course: defensive
+  lesson: 8
+- term: Key Assumptions Check
+  aliases: []
+  uz: "Xulosa tayanadigan asosiy farazlarni ro'yxatlab, har birining asosini so'roq qilish."
+  course: defensive
+  lesson: 8

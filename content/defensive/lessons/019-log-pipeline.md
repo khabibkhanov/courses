@@ -195,7 +195,7 @@ EPS o'rtacha emas, **cho'qqi** qiymatda olinadi. Hodisa paytida log ko'payadi: p
 
 Pipeline'ning o'zi log manbasi: tashlangan hodisalar, qayta urinishlar, bufer to'ldirilishi, eng eski yuborilmagan yozuv yoshi, manbadan oxirgi hodisa vaqti. Oxirgisi eng foydalisi: agent o'chirilsa yoki tarmoq uzilsa, boshqa hech qanday metrika yuborilmaydi, faqat "bu host 15 daqiqadan beri jim" degan alert ishlaydi (30-dars).
 
-NIST SP 800-92 log boshqaruvini infratuzilma va jarayon sifatida ko'rishni tavsiya qiladi: manbadan saqlash va ko'rib chiqishgacha har qismning egasi bo'lsin. Hujjat 2006 yildagi, asboblar o'zgargan, lekin egalik savoli o'sha.
+NIST SP 800-92 log boshqaruvini infratuzilma va butun tashkilot bo'ylab jarayon sifatida ko'radi. Amaliy xulosa (kurs tavsiyasi): manbadan omborgacha har qismning egasi bo'lsin. Hujjat 2006 yildagi, asboblar o'zgargan.
 
 ### Agent, agentsiz va oraliq qabul qiluvchi
 

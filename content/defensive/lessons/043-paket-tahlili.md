@@ -215,7 +215,22 @@ console.log(`snaplen 96: kesilgan ${kes.truncated} ta paket`);
 ```
 
 ```text
-@@x@@
+sarlavha: d4 c3 b2 a1 02 00 04 00 00 00 00 00 00 00 00 00 00 00 04 00 01 00 00 00
+linktype 1, snaplen 262144, paket 25, kesilgan 0
+udp: 4 paket
+tcp and dst port 80: 6 paket
+host 10.20.20.12: 1 paket
+udp or tcp and port 80: 12 paket
+udp or (tcp and port 80): 16 paket
+ id.resp_h    | id.resp_p | proto | conn_state | orig_bytes | resp_bytes
+--------------+-----------+-------+------------+------------+------------
+ 10.20.10.10  | 53        | udp   | SF         | 35         | 51
+ 203.0.113.80 | 80        | tcp   | SF         | 85         | 3907
+ 203.0.113.90 | 443       | tcp   | RSTO       | 135        | 0
+ 10.20.10.10  | 53        | udp   | SF         | 40         | 40
+ 10.20.20.11  | 23        | tcp   | REJ        | 0          | 0
+ 10.20.20.12  | 3389      | tcp   | S0         | 0          | 0
+snaplen 96: kesilgan 5 ta paket
 ```
 
 Sarlavhaning birinchi baytlari `d4 c3 b2 a1`: mikrosekundli magic'ning little-endian yozilishi, keyin versiya 2.4. Filtr qatorlarida `udp or tcp and port 80` va `udp or (tcp and port 80)` turli son beradi: birinchisi `(udp or tcp) and port 80` kabi o'qiladi va DNS'ni tashlab yuboradi. Qavs yozish odat bo'lsin. Jadvaldagi `conn_state` savolga qisqa javob: 80-port `SF` (o'rnatilib, to'g'ri yopilgan), 443 `RSTO` (ulanishni boshlovchi uzgan), 23 `REJ` (rad etilgan), 3389 `S0` (javobsiz). Bu belgilar 45-darsda batafsil. `snaplen 96` bilan qayta yozilganda katta paketlar kesiladi: metadata qoladi, tarkib ketadi.
@@ -240,7 +255,11 @@ console.log(`to'liq: ${g.complete}, sha256 ${g.sha256.slice(0, 16)}...`);
 ```
 
 ```text
-@@x@@
+GET /tarif.txt HTTP/1.1
+HTTP/1.1 200 OK | Content-Type: text/plain | Content-Length: 3840
+tarif.txt 3840 bayt, to'liq: true, sha256 c0a378441030c867...
+teshik: [{"at":1460,"len":1460}]
+to'liq: false, sha256 0cd83e4684126a25...
 ```
 
 Fayl 3840 bayt, hash bor. Bitta segment olib tashlanganda o'sha 3840 baytning 1460 tasi nol bilan to'ladi va `complete` `false` bo'ladi. Hash boshqacha chiqdi: **to'liq bo'lmagan faylning hash'ini reputatsiya bazasida qidirmang**, "topilmadi" degan javob hech narsani anglatmaydi. Tahlilchi yozadi: "`ws-101` 05:00:00 da `files.example.net` dan `tarif.txt` so'ragan; javob to'liq (3840 bayt, SHA-256 ...); matn zararsiz o'quv jadvali; boshqa tekshirilmagan".
@@ -281,7 +300,9 @@ for (const dt of [10, 610, 300]) {
 ```
 
 ```text
-@@x@@
++10s: 10.20.10.101
++610s: 10.20.10.102
++300s: javob yo'q
 ```
 
 Bitta port o'n daqiqada ikki xil xodimga tegishli bo'ldi. Vaqt noto'g'ri bo'lsa yoki sensor soati og'sa, tergov begunoh odamga olib boradi.
@@ -320,6 +341,8 @@ check("bo'sh ro'yxat", () => yigish([], 7).text === "" && yigish([], 7).gaps.len
 ## Oqim yig'ish nimani o'zgartiradi
 
 Fayl, so'rov yoki sertifikat paketlar ustida emas, yig'ilgan oqim ustida o'qiladi. Shuning uchun IDS ham (44-dars), Zeek ham (45-dars) avval yig'adi, keyin tekshiradi. Tahlilchi uchun amaliy xulosa: paketlar ro'yxatidan matn izlash natija bermasa, bu matn yo'qligini isbotlamaydi, avval oqimni yig'ing.
+
+Boshqa tahlilchi xulosangizni qayta tekshira olishi kerak: ishlatilgan filtr, oqimning ikki uchi va vaqt oralig'ini hisobotga ko'chiring. Shunda bahs xotira ustida emas, bitta fayl va bitta hash ustida boradi.
 
 ## Qachon qo'llamaslik kerak
 

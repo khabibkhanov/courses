@@ -29,7 +29,7 @@ quiz:
   - q: "Mijoz NTP so'rovida `offset = +12 s`, `delay = 8 ms` oldi. Bu nimani anglatadi?"
     options:
       - "Mijoz soati serverdan 12 soniya oldinda"
-      - "Server soati mijoz soatidan taxminan 12 soniya oldinda, ya'ni mijoz orqada"
+      - "Server soati mijoz soatidan 12 soniya oldinda, ya'ni mijoz orqada"
       - "Tarmoq kechikishi 12 soniya"
       - "Og'ish 8 ms, qolgani shovqin"
     answer: 1

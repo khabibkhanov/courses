@@ -164,6 +164,27 @@ Normalizatsiya to'rt qatlamdan iborat:
 
 Uchinchi qatlam ko'p unutiladi. Bir odam uch manbada uch xil yozilsa, `dc(user.name)` uni uch kishi deb sanaydi.
 
+### Xaritalash jadvali namunasi
+
+Uch manbaning login yozuvi uchun jadval shunday ko'rinadi:
+
+| Umumiy maydon | `sshd` matni | Windows `4625` | Identity provider |
+|---|---|---|---|
+| `user.name` | `for` dan keyingi nom | `TargetUserName` | yozuvdagi foydalanuvchi |
+| `source.ip` | `from` dan keyingi manzil | `IpAddress` (`-` bo'lsa qo'yilmaydi) | so'rov manzili |
+| `event.outcome` | `Failed` yoki `Accepted` | hodisa raqami (`4625` yoki `4624`) | `result` maydoni |
+| sabab | xabar matni | `Status`, `SubStatus` | `reason` |
+
+Jadvalning har katagi qaror. `invalid user` so'zi akkaunt umuman yo'qligini bildiradi, oddiy `Failed password` esa akkaunt bor, parol noto'g'ri. Umumiy sxemada bu farq yo'qolsa, spraying tahlilida muhim belgi yo'qoladi: uni alohida maydonda saqlang.
+
+### Bir nechta foydalanuvchili hodisalar
+
+Ko'p voqeada ikki yoki undan ortiq shaxs bor: kim amal qildi, kimning nomidan, kimga ta'sir qildi. ECS shu uchun `user` maydonlarini turli joylarda qayta ishlatadi, jumladan `user.effective.*` (amal bajarilayotgan akkaunt) va `user.target.*` (amal yo'naltirilgan akkaunt). `sudo` qatorida `deploy` bajaruvchi, `root` esa effective foydalanuvchi. Ikkalasini bitta `user.name` ga yozsangiz, "kim root bo'ldi" va "kim buyruq berdi" savollari aralashib ketadi.
+
+### Qayerda normallashtirish kerak
+
+Yozishda normallashtirish (ingest) qoidalarni tez va sodda qiladi, lekin xarita xatosi saqlangan yozuvga singadi. So'rovda normallashtirish (alias yoki view orqali) eski ma'lumotga ham yangi xaritani qo'llaydi, lekin har so'rov qimmatroq. Ko'p jamoa tez-tez ishlatiladigan maydonlarni yozishda, kam ishlatiladiganlarni so'rovda xaritalaydi. Qaysi yo'l tanlansa ham, xarita versiyasi qayd qilinsin: ECS o'zi semantik versiyalash bilan chiqariladi, major versiya almashishi maydon nomlariga ta'sir qilishi mumkin.
+
 ### Yo'qotish joylari
 
 - Sxemada mos maydon yo'q manba xususiyati tushib qoladi. ECS ruxsat beradi: xaritaga sig'magan ma'lumot o'z nomli maydon sifatida qo'shiladi.
@@ -183,6 +204,16 @@ flowchart LR
 ### Xaritani sinash
 
 Xarita ham kod: har manba turi uchun namuna kirish va kutilgan chiqish testda turadi. Tekshiruv uch narsani ko'radi: ruxsat etilgan qiymatlar (`event.category`, `event.type`, `event.outcome`), muhim maydonlar to'ldirilganligi va hodisalar soni (normalizatsiya yozuv yo'qotmasligi kerak).
+
+### Normalizatsiya sifatini o'lchash
+
+Sxema joriy etilgani uning to'g'ri ishlayotganini bildirmaydi. Har manba bo'yicha quyidagilarni kuzating: kirgan va chiqqan yozuvlar soni tengmi; `event.category` bo'sh yozuvlar ulushi; ruxsat etilmagan qiymatli yozuvlar; `user.name` va `source.ip` to'ldirilganligi; `event.ingested` va `@timestamp` orasidagi farq taqsimoti. Alohida savol: umumiy turkumga tushmagan, "boshqa" deb qolgan yozuvlar qancha. Bu ulush katta bo'lsa, qoidalar ko'rmaydigan katta maydon bor.
+
+Qiyosiy sinov ham foydali: bitta voqeani ataylab hosil qiling (masalan test akkaunt bilan noto'g'ri parol) va u uch manbada ham kutilgan turkum, natija va akkaunt nomi bilan chiqqanini tekshiring. Shunday sinov xaritadagi xatoni haqiqiy hodisadan oldin topadi. Sinovni egasi bilan kelishilgan test akkauntida va oldindan e'lon qilingan vaqtda o'tkazing, shunda navbatchi uni hujum deb tergov qilmaydi.
+
+### Egalik
+
+Umumiy lug'atning egasi bo'lishi kerak. Har jamoa o'z maydonini o'zicha nomlasa (`client_ip`, `clientIp`, `ip_addr`), normalizator cheksiz istisnolar ro'yxatiga aylanadi. Yangi xizmat ulanishidan oldin maydon nomlari, qiymatlar va vaqt formati kelishilsa, parser ishi ham, qoida ishi ham kamayadi. Bu kelishuvni bir sahifalik hujjat va namunaviy yozuvlar bilan boshlash kifoya.
 
 ## Misol: bitta savol, uch manba
 
@@ -226,6 +257,8 @@ source.ip'siz muvaffaqiyatsiz kirish: 4
 
 Ikki xil hujum shakli bir jadvalda: `203.0.113.20` bitta akkauntni ko'p marta sinagan (brute force), `203.0.113.11`-`13` esa ko'p akkauntni kam marta (spraying). Ikkinchi qator muhim: manzilsiz muvaffaqiyatsiz kirishlar `by source.ip` guruhlashida **umuman ko'rinmaydi**. Lab `stats by` kalit maydoni yo'q qatorni tashlaydi. Guruhlashdan oldin nechta yozuv kalitsiz ekanini tekshiring.
 
+Tahlilchi qarori: shu jadvaldan keyin `by source.ip` natijasiga tayanib "boshqa manba yo'q" deb yozmaydi. U avval manzilsiz yozuvlarni `by host.name` yoki `by user.name` bo'yicha alohida ko'radi va hisobotda bu to'rt yozuv manzil bo'yicha tahlilga kirmaganini qayd qiladi.
+
 Endi o'sha hodisalarning OCSF klasslari:
 
 ```soc run
@@ -251,6 +284,8 @@ console.log(soc.siem.checkEcs({ "event.category": ["login"], "event.type": ["sta
   "event.outcome ruxsat etilmagan: failed"
 ]
 ```
+
+Klass taqsimoti bir necha narsani ko'rsatadi. `Authentication` klassiga Windows, Linux va identity provider yozuvlari birga tushgan. `API Activity` esa cloud va Kubernetes audit yozuvlarini birlashtiradi: ikkalasida ham kim qaysi API amalini chaqirgani asosiy savol. `HTTP Activity` web server va proxy loglarini qamraydi, lekin ularda tomonlar ma'nosi teskari: web logida manba tashqi mijoz, proxy logida ichki ish stansiyasi. Bitta klassda turgani ularni bitta qoida bilan bir xil talqin qilish mumkin degani emas, `event.dataset` ni hisobga oling.
 
 Oxirgi satr sxema tekshiruvining foydasi: `login` va `failed` mantiqan tushunarli, lekin ruxsat etilgan qiymatlar emas. Bunday yozuvlar `event.category=authentication` so'rovida ko'rinmaydi.
 

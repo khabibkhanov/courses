@@ -207,6 +207,12 @@ Spetsifikatsiyaga ko'ra korrelyatsiyada faqat eng tashqi qoida `level`, `status`
 
 ## Chuqurroq: zanjir, aliases va oyna
 
+### Chegarani qayerdan olish
+
+`condition` dagi son standartdan kelmaydi. Uni uch manbadan yig'ing. Birinchisi oddiy kunlar: bir manbadan bir soatda nechta turli akkaunt xato parol bilan uriniadi, eng yuqori qiymat qancha va u qaysi manba (ofis NAT, VPN chiqishi, mobil operator). Ikkinchisi aniqlamoqchi bo'lgan xatti-harakat: akkaunt bloklash siyosati tufayli hujumchi har akkauntga oz urinish qiladi, demak sanoq birligi urinish emas, akkaunt. Uchinchisi sinov: chegaradan bitta kam namunada jim, chegaraning o'zida alert.
+
+Chegarani pastga tushirsangiz, erta va ko'proq ushlaysiz, lekin umumiy NAT ortidagi oddiy xatolar ham alert beradi. Ko'tarsangiz, kichik akkaunt ro'yxati bilan urinish ko'rinmay qoladi. Avtopark MChJ kabi bir necha o'n xodimli kompaniyada "10 akkaunt" xodimlarning katta qismi degani; o'n ming xodimli tashkilotda esa bu juda kichik son. Shuning uchun boshqa tashkilotdan ko'chirilgan son deyarli har doim noto'g'ri.
+
 ### Zanjir
 
 Correlation boshqa correlation'ga tayanishi mumkin. Spetsifikatsiyadagi misol: avval "10 ta muvaffaqiyatsiz kirish" (`event_count`, Windows `4625`), keyin "shu foydalanuvchining muvaffaqiyatli kirishi" (`4624`) - `temporal_ordered` bilan. Ichki qoida guruhlagan maydon tashqi qoidaga o'tmaydi: tashqi qoida o'z `group-by` ini ishlatadi.
@@ -218,6 +224,12 @@ flowchart LR
   B --> D
   D --> E["Alert: spraying manbasidan kirish"]
 ```
+
+### temporal yoki temporal_ordered
+
+Tartib talabi ma'noni o'zgartiradi. "Xatolardan keyin muvaffaqiyat" da tartib shart: muvaffaqiyat oldin bo'lsa, u parol tanlash natijasi emas. "Bitta hostda foydalanuvchi ro'yxatini ko'rish, tarmoq sozlamasini ko'rish va domen guruhini so'rash" kabi razvedka buyruqlarida esa tartib ahamiyatsiz, shuning uchun `temporal` mos: tartibni talab qilish faqat o'tkazib yuborishga olib keladi. Spetsifikatsiya `temporal_ordered` ni xuddi shu `temporal` ga tartib talabi qo'shilgan holat deb ta'riflaydi.
+
+Tartibli zanjirda oyna nimadan boshlab o'lchanishini ham biling. Laboratoriyada ichki `event_count` natijasi chegara kesilgan paytni oladi, tashqi qoidaning `timespan` i shu paytdan hisoblanadi. Boshqa vosita birinchi yoki oxirgi ichki hodisani olishi mumkin. Mashqdagi ssenariyda tasdiqlash chegaradan o'n daqiqadan ko'proq keyin keladi, ya'ni 10 daqiqalik tashqi oyna uni o'tkazib yuborgan bo'lardi.
 
 ### aliases
 
@@ -341,6 +353,10 @@ for (const a of alerts) console.log(`${a.time.slice(11, 19)} ${a.level.padEnd(8)
 ```
 
 Uchta `high` alert "kimdir urinyapti" deydi, `critical` alert "urinish natija berdi" deydi. Navbatda ikkinchisi birinchi ko'riladi: akkaunt sessiyalarini bekor qilish va parolni almashtirish (89-dars). Spraying alertlarini o'chirib yubormang: muvaffaqiyat hali bo'lmagan paytda ular yagona ogohlantirish.
+
+### Alertdan keyingi savollar
+
+Correlation alerti oddiy alertdan boyroq: u guruh kaliti va unga kirgan hamma hodisani beradi. Tahlilchi shundan boshlaydi. Manba IP tashkilotnikimi yoki begona? Ro'yxatdagi akkauntlar orasida servis yoki admin akkaunt bormi? Shu manbadan boshqa ilovalarga ham urinish bo'lganmi? Muvaffaqiyatli kirish bo'lsa, undan keyin nima qilingan: pochta qoidasi, yangi MFA qurilmasi, fayl yuklash? Qoida matniga shu savollar uchun kerakli maydonlarni `fields` ro'yxatida yozib qo'yish javob vaqtini qisqartiradi.
 
 ### Mashq: MFA bosimi
 
