@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Tergovda ws-117 da PID 4120 bo'lgan `powershell.exe` topildi. Ikki soat oldin ham PID 4120 boshqa process'ga tegishli bo'lgan. Ikki yozuvni to'g'ri ajratadigan maydon qaysi?"
     options:
-      - "`ProcessId`, chunki har process noyob raqam oladi"
-      - "`Image`, chunki fayl yo'li o'zgarmaydi"
-      - "`ProcessGuid`: PID qayta ishlatilsa ham u har process uchun alohida"
-      - "`User`, chunki bitta akkaunt bitta PID oladi"
+      - "`ProcessId`: operatsion tizim har process'ga noyob va qaytarilmas raqam beradi"
+      - "`Image`: fayl yo'li har process uchun bir marta yoziladi va takrorlanmaydi"
+      - "`ProcessGuid`: PID qayta ishlatilsa ham har process'da alohida"
+      - "`User` va `ProcessId` juftligi: bitta akkaunt bir PID'ni ikki marta olmaydi"
     answer: 2
     explain: "PID faqat shu paytda tirik process'lar orasida noyob, tugagan process'ning raqami keyin boshqasiga berilishi mumkin. ProcessGuid aynan shu chalkashlikni yopish uchun qo'shilgan. Image va User ko'p process'da bir xil bo'ladi."
   - q: "Konfiguratsiyada `ProcessCreate` uchun include va exclude qoidalari bor. Bitta process ikkalasiga ham mos keldi. Nima bo'ladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Microsoft hujjati exclude mosliklari ustun turishini aytadi. Shuning uchun keng exclude (masalan butun papka bo'yicha) include qilmoqchi bo'lgan narsangizni ham jimgina yutadi."
   - q: "Sysmon Event ID 1 da fayl hash'i bor. Bu hash nimani isbotlaydi?"
     options:
-      - "Fayl zararli emasligini"
-      - "Shu paytda ishga tushgan faylning aynan shu tarkibda ekanini. Zararli yoki zararsizligini alohida tekshirish aniqlaydi"
-      - "Faylni kim yozganini"
-      - "Process qaysi serverga ulanganini"
+      - "Fayl Sysmon tekshiruvidan o'tgan, zararli emasligini"
+      - "Ishga tushgan fayl aynan shu tarkibda ekanini, hukmni esa emas"
+      - "Faylni kim yaratganini"
+      - "Imzo ishonchli nashriyotniki ekanini"
     answer: 1
     explain: "Hash fayl tarkibining identifikatori. U boshqa hostlarda shu faylni qidirish va reputatsiya tekshirish imkonini beradi, lekin o'zi hukm emas. Bitta baytni o'zgartirish yangi hash beradi, shuning uchun yo'q hash ham xavfsizlik belgisi emas."
   - q: "Ws-117 da tashqi manzilga davriy ulanishlar flow logda bor, Sysmon'da esa Event ID 3 yo'q. Eng ehtimoliy sabab?"
     options:
-      - "Ulanish bo'lmagan, flow log yolg'on"
-      - "Sysmon faqat fayl hodisalarini yozadi"
-      - "Ulanish shifrlangani uchun Sysmon ko'rmaydi"
-      - "Tarmoq ulanishi hodisasi default o'chiq, konfiguratsiyada yoqilmagan"
+      - "Flow eksporteri manzilni xato yozgan"
+      - "Sysmon tarmoqni ko'rmaydi, u faqat process va fayl hodisalarini yozadi"
+      - "Ulanish TLS bilan shifrlangani uchun Sysmon drayveri uni payqamaydi"
+      - "Event ID 3 default o'chiq va konfiguratsiyada yoqilmagan"
     answer: 3
     explain: "Sysmon hujjati Event ID 3 default o'chiqligini aytadi. Shifrlash ulanish metama'lumotiga (manzil, port, process) xalaqit bermaydi. Flow log va Sysmon boshqa-boshqa narsani ko'radi."
   - q: "SOC ogohlantirishisiz Sysmon xizmati to'xtab qoldi va host jim bo'ldi. Qaysi nazorat buni birinchi bo'lib ko'rsatadi?"
     options:
-      - "Shu hostdagi Sysmon Event ID 1 sonini ko'rish"
-      - "Har host uchun kutilgan hodisa oqimi: jim qolish va Event ID 4 hamda 16 o'zgarishlarini alohida alert qilish"
-      - "Hostni darhol tarmoqdan uzish"
-      - "Kompaniya bo'yicha hodisalar umumiy soniga qarash"
+      - "Event ID 1 lar sonining kunlik hisoboti"
+      - "Har host oqimining jim qolishiga va Event ID 4, 16 ga alert"
+      - "Xizmat to'xtaganda keladigan Event ID 255"
+      - "Kompaniya bo'yicha hodisalar umumiy soni tushib ketishiga qo'yilgan alert"
     answer: 1
     explain: "Yo'q bo'lgan hodisa o'zi signal bermaydi, jim qolishni alohida o'lchash kerak (30-dars). Event ID 4 xizmat holati, 16 konfiguratsiya o'zgarishi. Umumiy son bitta hostning jimligini yashiradi."
   - q: "Windows'da faqat 4688 yoqilgan, `CommandLine` maydoni bo'sh. Nima qilish kerak?"
     options:
-      - "4688 command line yoza olmaydi, faqat Sysmon yozadi"
-      - "Event ID'ni 4689 ga almashtirish"
-      - "Audit Process Creation ostidagi command line qo'shish group policy'sini yoqish va undagi sirlar xavfini hisobga olish"
-      - "Parent process nomini o'chirish"
+      - "Sysmon o'rnatish, chunki 4688 sxemasida buyruq satri maydoni umuman yo'q"
+      - "4689 (process tugashi) auditini yoqish, buyruq satri o'sha hodisaga yoziladi"
+      - "Command line policy'sini yoqish va sirlar xavfini hisobga olish"
+      - "Audit Process Creation'da Failure'ni ham yoqish, maydon shunda to'ladi"
     answer: 2
     explain: "4688 hujjati bu maydon default bo'sh ekanini va alohida policy kerakligini aytadi. Yoqqandan keyin command line ichidagi parol va tokenlar ham logga tushadi, shuning uchun kirish huquqi va maskalash rejalashtiriladi."
 task:

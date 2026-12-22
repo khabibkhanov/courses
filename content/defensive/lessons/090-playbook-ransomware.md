@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Fayl serverida shifrlash davom etmoqda. EDR orqali tarmoqdan ajratish mumkin. Eng to'g'ri birinchi harakat?"
     options:
-      - "Serverni darhol quvvatdan uzish"
-      - "Tarmoqdan ajratish: xotira va jarayonlar dalil uchun saqlanadi, tarqalish to'xtaydi"
-      - "Shifrlanayotgan fayllarni ko'chirib olishni kutish"
-      - "Avval to'liq antivirus skanini ishga tushirish"
+      - "Serverni darhol quvvatdan uzib, shifrlashni to'xtatish"
+      - "Serverni o'chirmasdan tarmoqdan ajratib, xotirani saqlab qolish"
+      - "Shifrlanmagan fayllarni boshqa serverga ko'chirish"
+      - "Avval to'liq antivirus skanini yurgizish"
     answer: 1
     explain: "CISA qo'llanmasi ajratishni birinchi qo'yadi; quvvatdan uzish faqat ajratib bo'lmaganda, chunki volatile dalil yo'qoladi."
   - q: "Oxirgi zaxira nusxa kecha 23:00 da olingan, birinchi shubhali hodisa esa kecha 20:00 da. Qaysi xulosa to'g'ri?"
     options:
-      - "Eng yangi nusxa har doim eng yaxshisi"
-      - "Kechki nusxa shifrlashdan oldin olingan bo'lsa, u toza"
-      - "20:00 dan keyingi nusxa persistence yoki o'zgarishlarni o'z ichiga olishi mumkin: oldingi, tekshirilgan va ajratilgan nusxadan boshlang, yangisini faqat ma'lumot sifatida alohida tekshiring"
-      - "Nusxadan tiklab bo'lmaydi"
+      - "Ma'lumot kam yo'qolsin deb eng yangi nusxadan tiklash"
+      - "Kechki nusxa shifrlash boshlanishidan oldin olingan bo'lsa, uni toza deb hisoblash mumkin"
+      - "20:00 dan oldingi, tekshirilgan va ajratilgan nusxadan boshlash"
+      - "23:00 nusxasini antivirusdan o'tkazib tiklash"
     answer: 2
     explain: "Buzilish shifrlashdan ancha oldin boshlanadi. Keyingi nusxadan olingan tizim hujumchi qoldirgan narsani qaytarishi mumkin."
   - q: "Rahbar: \"To'lasak tez tiklanamiz\". SOC tahlilchisining javobi?"
     options:
-      - "Bu SOC qarori emas; CISA to'lovni rag'batlantirmaydi: u fayllar qaytishini kafolatlamaydi. Qaror rahbariyat va legalda, SOC fakt beradi"
-      - "Ha, to'lov kalitni kafolatlaydi"
-      - "SOC to'lovni o'zi amalga oshiradi"
-      - "Javob bermaslik kerak"
+      - "Bu SOC qarori emas: rahbariyat va legal hal qiladi, SOC fakt beradi"
+      - "To'lov kalitni kafolatlaydi, uni tavsiya qilish kerak"
+      - "SOC qamrovni tugatgach, to'lov qilish yoki qilmaslikni incident commander nomidan o'zi hal qiladi"
+      - "Zaxira bor, demak rahbariyatga aytish shart emas"
     answer: 0
     explain: "Tahlilchining hissasi: qamrov, zaxira holati, dalil. To'lov huquqiy va sanksiya xavfiga ega rahbariyat qarori."
   - q: "Tiklash tartibida domen kontroller va ma'lumotlar bazasi birinchi bo'lishining sababi?"
     options:
-      - "Ularni tiklash eng oson"
-      - "Ular eng ko'p diskni egallaydi"
-      - "Alifbo tartibi"
-      - "Boshqa xizmatlar ularga bog'liq: bog'liqlik tartibni ustuvorlikdan oldin belgilaydi"
+      - "Ular boshqalardan tezroq va osonroq tiklanadi"
+      - "Shifrlash odatda avval shularga tegadi, shuning uchun navbat ham shunday bo'ladi"
+      - "RTO'si eng katta tizim har doim birinchi tiklanadi"
+      - "Autentifikatsiya va ma'lumot kabi bog'liqliklar ular orqali ochiladi"
     answer: 3
     explain: "Autentifikatsiya va ma'lumotsiz ustuvor veb-xizmat ham ishlamaydi. RTO jadvali bog'liqlikni hisobga olishi kerak."
   - q: "Hamma shifrlangan hostni tikladingiz, lekin kirish yo'li topilmagan. Nima qilasiz?"
     options:
-      - "Xizmatlarni ochib, keyin qaraysiz"
-      - "Antivirus yangilansa yetarli"
-      - "Kirish yo'li va persistence topilmaguncha tarmoqqa qaytarishni ehtiyot bilan, segmentda va kuchaytirilgan kuzatuv bilan cheklaysiz"
-      - "Parolni o'zgartirmaslik ham mumkin"
+      - "Xizmatlarni to'liq ochib, kirish yo'lini parallel ravishda ish vaqtida qidirish"
+      - "Barcha hostlarda antivirus bazasini yangilab, tarmoqni odatdagi holatiga qaytarish"
+      - "Qaytarishni segment va kuchaytirilgan kuzatuv bilan cheklash"
+      - "Parollarni almashtirib, hodisani yopish"
     answer: 2
     explain: "Ildiz sabab yopilmasa, tiklangan muhit yana buziladi. Tiklash va tergov parallel, lekin ochish mezoni bor."
 task:

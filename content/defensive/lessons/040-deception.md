@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Nima uchun yaxshi joylashtirilgan tuzoqning alertlari odatda kam yolg'on bo'ladi?"
     options:
-      - "Chunki u shifrlangan"
-      - "Chunki unga hech bir qonuniy ish tegmasligi kerak"
-      - "Chunki hujumchi uni ko'rmaydi"
-      - "Chunki u faqat ish vaqtida ishlaydi"
+      - "Chunki tuzoq alerti boshqa qoidalar bilan korrelyatsiyadan o'tadi"
+      - "Unga hech bir qonuniy ish tegmasligi kerak, har murojaat g'alati"
+      - "Chunki hujumchi uni haqiqiy aktivdan hech qachon ajrata olmaydi"
+      - "Chunki tuzoq hodisalari zararsiz skanerlarga umuman ko'rinmaydi"
     answer: 1
     explain: "Signal qiymati kutilayotgan foydalanish yo'qligidan keladi. Lekin skanerlar va inventar vositalari tegishi mumkin."
   - q: "Canary akkaunt uchun qaysi sozlama to'g'ri?"
     options:
-      - "Haqiqiy huquqlar berib, ishonchli ko'rsatish"
-      - "Haqiqiy xodim akkauntini ishlatish"
-      - "Parolini wiki'da ochiq yozib, huquq berish"
-      - "Hech qanday haqiqiy huquqsiz, har bir urinish alert beradigan"
+      - "Haqiqiy huquqlar berib, hujumchiga ishonchli ko'rinadigan qilish"
+      - "Ishdan ketgan xodimning eski akkauntini huquqlari bilan birga qoldirish"
+      - "Parolni wiki'da ochiq yozib, faqat o'qish huquqini berish"
+      - "Haqiqiy huquqsiz, har urinishi alert beradigan akkaunt"
     answer: 3
     explain: "Tuzoq yangi xavf yaratmasligi kerak: undan foydalanilsa ham hech narsaga erisha olmaslik lozim."
   - q: "Inventar skaneri har kecha tuzoq akkaunt nomini o'qiydi. Eng to'g'ri yechim?"
     options:
-      - "Ma'lum skanerdan kelgan o'qishni past darajaga tushirib, qayd etib borish"
-      - "Tuzoq alertini butunlay o'chirish"
-      - "Hamma manbani istisno qilish"
-      - "Skanerni bloklash"
+      - "Ma'lum skanerning aynan shu o'qishini past darajada qayd etish"
+      - "Kechasi tuzoq qoidasini o'chirib, skaner tugagach qayta yoqib qo'yish"
+      - "Skaner akkauntini hamma tuzoq qoidalaridan butunlay chiqarib tashlash"
+      - "Skaner hostini katalogdan bloklab, inventar ishini to'liq to'xtatish"
     answer: 0
     explain: "Manba ishonchli bo'lsa ham u buzilishi mumkin; yozuv qolsin. Boshqa har qanday manba yuqori darajada."
   - q: "7 kunlik fon trafikda tuzoq qoidasi 0 marta ishladi. Bu nimani isbotlaydi?"
     options:
-      - "Tarmoqda hujum yo'q"
-      - "Sintetik fonda yolg'on moslik yo'q; tuzoq ishlashini esa alohida sinov isbotlaydi"
-      - "Tuzoq ishlayapti"
-      - "Qoida xato"
+      - "Shu 7 kunda hujum bo'lmaganini, chunki tuzoqqa hech kim tegmadi"
+      - "Fonda yolg'on moslik ko'rinmadi; tuzoq ishlashi esa isbotlanmagan"
+      - "Tuzoq ishlayotganini, chunki qoida yuklandi va xato bermadi"
+      - "Qoida xato yozilganini, chunki to'g'ri qoida ba'zan mos keladi"
     answer: 1
     explain: "Jim qoida ham ishlayotgan, ham buzilgan bo'lishi mumkin. Vaqti-vaqti bilan ruxsat etilgan sinov tegishini o'tkazing."
   - q: "AWS kalitli canarytoken uchun nimani rejalashtirish kerak?"
     options:
-      - "Alert darhol keladi"
-      - "Alert umuman kelmaydi"
-      - "Xabar Amazon loglash tizimidan o'tgani uchun 2-30 daqiqa kechikishi mumkin"
-      - "Faqat haftada bir keladi"
+      - "Alert kalit ishlatilgan zahoti keladi"
+      - "Kalit nusxalangan paytdayoq xabar keladi"
+      - "Xabar 2-30 daqiqa kechikib kelishi mumkin"
+      - "Xabarlar kuniga bir marta jamlab yuboriladi"
     answer: 2
     explain: "Canarytokens hujjati shu kechikishni yozadi; javob rejasi buni hisobga olsin."
 task:

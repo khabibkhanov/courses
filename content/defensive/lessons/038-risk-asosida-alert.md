@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Risk asosida alerting qaysi muammoni hal qiladi?"
     options:
-      - "Alohida o'zi alert bo'lishga arzimaydigan signallarning birgalikda jiddiy bo'lishini ko'rsatish"
-      - "Log yo'qolishini"
-      - "Qoidalardagi sintaksis xatosini"
-      - "Hujumni avtomatik to'xtatishni"
+      - "Zaif signallar birgalikda jiddiy bo'lishini obyekt darajasida ko'rsatish"
+      - "Past precision'li qoidalarni butunlay o'chirib, ularning logini ham saqlamaslik"
+      - "Har zaif qoidaning precision'ini chegarani ko'tarib alohida-alohida oshirish"
+      - "Bir xil alert takrorlarini vaqt oynasida bostirib, navbatni sezilarli kamaytirish"
     answer: 0
     explain: "Har signal obyektga ball qo'shadi va chegara obyekt bo'yicha qo'yiladi. Log yetkazish, sintaksis va javob boshqa muammolar."
   - q: "`ws-118` bitta qoidaning 6 signalidan eng yuqori ball oldi, `fs01` to'rt xil qoidadan. `minRules: 2` qo'yilsa nima bo'ladi?"
     options:
-      - "Ikkalasi ham alert bo'ladi"
-      - "Ikkalasi ham o'chadi"
-      - "`fs01` qoladi, `ws-118` risk alert bo'lmaydi, garchi uning signallari haqiqiy exfiltration"
-      - "`ws-118` balli oshadi"
+      - "Ikkalasi ham alert bo'ladi, chunki balli 100 chegarasidan yuqori"
+      - "`ws-118` qoladi, chunki eng yuqori ball qoidalar sonidan ustun turadi"
+      - "`fs01` qoladi; `ws-118` bitta qoida bilan risk alert bo'lmaydi"
+      - "Ikkalasi chiqadi, chunki `minRules` takroriy signalni ham sanaydi"
     answer: 2
     explain: "Xilma-xillik talabi takroriy shovqinni kesadi, lekin bitta qoida ko'radigan haqiqiy hujumni ham kesadi. Shunday jiddiy qoida o'zi alohida alert berishi kerak."
   - q: "Ball `R(t) = sum ball_i * 0.5^((t - t_i)/halfLife)` bo'yicha so'nadi. Yarim yemirilish juda qisqa bo'lsa nima bo'ladi?"
     options:
-      - "Sekin kechadigan faoliyat yig'ilmaydi: eski signal keyingisi kelguncha deyarli yo'qoladi"
-      - "Hamma obyekt alert beradi"
-      - "Ball hech qachon kamaymaydi"
-      - "FP ko'payadi"
+      - "Sekin faoliyat yig'ilmaydi: keyingi signalgacha eski ball deyarli yo'qoladi"
+      - "Ballar kamaymay qoladi va eski shovqin cheksiz to'planaveradi"
+      - "Faqat birinchi signal hisobda qoladi, keyingilarining balli nolga tushadi"
+      - "Sekin hujum osonroq ushlanadi, chunki har signal to'liq ball beradi"
     answer: 0
     explain: "Signallar 12 soat oralatib kelsa va yarim yemirilish 1 soat bo'lsa, eng yuqori ball bitta signal balli atrofida qoladi."
   - q: "User bo'yicha risk hisobida spraying nishoni bo'lgan 16 akkaunt risk alert oldi. To'g'ri talqin?"
     options:
-      - "16 akkauntning hammasi egallangan"
-      - "Akkaunt hujum nishoni bo'lgani va egallangani har xil narsa; ularni ajratish uchun muvaffaqiyatli kirish alohida tekshiriladi va hujum bitta voqea sifatida guruhlanadi"
-      - "Risk hisobi butunlay yaroqsiz"
-      - "Chegarani 1000 ga ko'tarish kerak"
+      - "16 akkauntning hammasi egallangan, ularni darhol bloklash kerak"
+      - "Nishon bo'lish egallanish emas: muvaffaqiyatli kirish alohida tekshiriladi"
+      - "Risk hisobi yaroqsiz: spraying ko'rgan akkauntlarga ball yozilmasligi kerak"
+      - "Chegarani eng yuqori nishon ballidan balandga ko'tarish kifoya"
     answer: 1
     explain: "Signal nishonga yozilgan. Obyekt sifatida manba tanlansa yoki signal turi 'nishon' va 'aktor' deb ajratilsa, navbat bitta voqeaga qisqaradi."
   - q: "Bitta shovqinli qoida bir akkauntga kuniga 200 marta ball qo'shadi. Eng maqsadli yechim?"
     options:
-      - "Barcha chegaralarni ikki baravar oshirish"
-      - "Akkauntni butunlay istisno qilish"
-      - "So'nishni o'chirish"
-      - "Har obyekt uchun shu qoidaning umumiy hissasini cheklash va qoidaning o'zini tuzatish"
+      - "Barcha obyektlar uchun risk chegarasini ikki baravar ko'tarish"
+      - "Shu akkauntni risk hisobidan butunlay istisno qilib, navbatni bo'shatish"
+      - "Yarim yemirilishni bir necha daqiqaga tushirib, takrorlarni tez so'ndirish"
+      - "Har obyektda shu qoidaning hissasini cheklash va qoidani tuzatish"
     answer: 3
     explain: "Cheklov takrorni ta'sirsiz qiladi, lekin boshqa qoidalar signalini saqlaydi. Chegarani oshirish haqiqiy zanjirlarni ham yo'qotadi."
   - q: "Risk alert chiqdi. Tahlilchiga qaysi ma'lumot albatta kerak?"
     options:
-      - "Faqat yakuniy ball"
-      - "Faqat obyekt nomi"
-      - "Qaysi qoidalar, qachon va qancha ball qo'shgani hamda asl hodisalarga havola"
-      - "Chegara qiymati"
+      - "Yakuniy ball va uning boshqa obyektlar ballari orasidagi o'rni"
+      - "Obyekt nomi, bo'limi va xodimning o'tgan oylardagi o'rtacha risk balli"
+      - "Qaysi qoida qachon qancha ball qo'shgani va asl hodisalarga havola"
+      - "Chegara qiymati, yarim yemirilish va ball shkalasining joriy versiyasi"
     answer: 2
     explain: "Ball xulosa emas, saralash vositasi. Dalilni ko'rmasdan qaror qabul qilib bo'lmaydi."
 task:

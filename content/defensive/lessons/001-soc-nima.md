@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Firewall bir kunda 40 000 ta rad etilgan ulanishni yozdi. SOC tilida bu nima?"
     options:
-      - "40 000 ta incident: har biri hujum urinishi"
-      - "40 000 ta event. Ulardan qaysi biri alert bo'lishini qoida, qaysi biri incident ekanini esa tahlil hal qiladi"
-      - "40 000 ta alert, chunki firewall ularni rad etgan"
-      - "Hech narsa: rad etilgan ulanish yozilmasligi kerak edi"
+      - "40 000 ta incident: har bir rad etilgan ulanish alohida hujum urinishi"
+      - "40 000 ta event: alert yoki incident ekani qoida va tahlildan keyin ma'lum bo'ladi"
+      - "40 000 ta alert: firewall rad etilganlarni shubhali deb o'zi belgilaydi"
+      - "Event ham emas: ulanish bloklangani uchun tizimda hech narsa bo'lmagan"
     answer: 1
     explain: "Event kuzatilgan har qanday hodisa. Rad etilgan ulanish ham event, u keyin tergovda kerak bo'ladi. Alert qoida yoki modelning \"bunga odam qarasin\" degan signali, incident esa tahlil tasdiqlagan, xavfsizlikka haqiqatan tahdid soladigan holat."
   - q: "Laboratoriyada `Failed password` satrlarini manba bo'yicha sanaydigan qoida 140 ta hodisaning hammasini topdi, lekin ssenariyning ikki hodisasi o'tib ketdi. Ular nega eng muhimi?"
     options:
-      - "Ular shunchaki shovqin edi"
-      - "Ular boshqa ssenariyga tegishli edi"
-      - "Ular qoida chegarasidan past bo'lgani uchun muhim emas"
-      - "Ular muvaffaqiyatli kirish va undan keyingi `sudo` buyrug'i: urinish emas, natija aynan shu yerda ko'rinadi"
+      - "Ular fon shovqini: 140 ta urinish topilgach, qolgan ikki satr xulosani o'zgartirmaydi"
+      - "Ular boshqa ssenariy hodisalari va bu qoidaning recall'iga kirmasligi kerak edi"
+      - "Ular chegaradan past manbadan: chegara 1 ga tushsa, qoida ikkalasini ham topadi"
+      - "Ular muvaffaqiyatli kirish va `sudo`: urinishlar natija berganini ko'rsatadi"
     answer: 3
     explain: "Muvaffaqiyatsiz urinishlar internetga ochiq SSH uchun odatiy manzara. Qaror o'zgaradigan joy shu manbadan `Accepted password` va undan keyingi buyruq. Recall 0.986 yaxshi ko'rinadi, lekin yo'qolgan 0.014 aynan hodisaning og'irligini belgilaydi."
   - q: "SOC va NOC (network operations center) farqi nimada?"
     options:
-      - "SOC asosan kiberhujumlarni qidiradi, NOC esa tarmoq va IT uskunalarining ishlashini ta'minlaydi"
-      - "SOC faqat bulutni, NOC faqat ofis tarmog'ini kuzatadi"
-      - "NOC tunda, SOC kunduzi ishlaydi"
-      - "Farqi yo'q, ikkalasi bitta jamoaning ikki nomi"
+      - "SOC asosan hujumni qidiradi, NOC tarmoq va uskunaning ishlashini ta'minlaydi"
+      - "SOC bulut va ilovalarni himoya qiladi, NOC esa ofis tarmog'i bilan serverlarni"
+      - "NOC hamma alertni birinchi bo'lib ko'radi, SOC faqat u yuborganini tergaydi"
+      - "Vazifasi bir xil: NOC tarmoq loglarini, SOC endpoint loglarini kuzatadi"
     answer: 0
     explain: "MITRE kitobi shu farqni beradi: ikkalasi ham doimiy kuzatadi, lekin savol boshqa. Server javob bermayapti degan signal NOC uchun nosozlik, SOC uchun esa balki hujum belgisi. Shuning uchun ular aloqada ishlaydi, ammo vazifasi bir xil emas."
   - q: "Yangi SOC tahlilchisi birinchi kuni 60 ta alert ko'rdi va hammasini \"false positive\" deb yopdi, sabab yozmadi. Asosiy muammo nima?"
     options:
-      - "60 ta alert juda kam"
-      - "U avval barcha hostlarni tarmoqdan uzishi kerak edi"
-      - "Yopish sababi va tekshirilgan dalil yozilmagan: xatoni keyin topib bo'lmaydi, qoidani ham tuzatib bo'lmaydi"
-      - "Alertlarni faqat rahbar yopishi mumkin"
+      - "U har bir alertda avval hostni tarmoqdan uzib, keyin tekshirishi kerak edi"
+      - "False positive alertni faqat shu qoidaning muallifi yopishi mumkin"
+      - "Sabab va dalil yozilmagan: xatoni topib ham, qoidani tuzatib ham bo'lmaydi"
+      - "Bir kunda 60 ta alert yopish juda tez: har biriga minimal vaqt shart"
     answer: 2
     explain: "Alertni yopish qaror, qaror esa dalil bilan yoziladi. Sababsiz yopilgan alert keyin hodisa bo'lib chiqsa, nima ko'rilganini hech kim bilmaydi; qoida egasi ham nimani sozlashni bilmaydi. Hostni uzish esa tahlildan keyingi, narxi bor qaror."
   - q: "`dataset.truth` laboratoriyada qaysi hodisa hujumga tegishli ekanini aytadi. Real SOC'da uning o'rnini nima bosadi?"
     options:
-      - "SIEM har hodisaga shunday belgini o'zi qo'yadi"
-      - "Hech narsa to'liq bosmaydi: haqiqat tergov, nazoratli sinov va keyinchalik topilgan hodisalar orqali qisman ma'lum bo'ladi"
-      - "ATT&CK bazasi"
-      - "Firewall'ning rad etish belgisi"
+      - "SIEM korrelyatsiyasi har bir hodisaga hujum yoki oddiy ish degan belgini o'zi qo'yadi"
+      - "To'liq o'rinbosar yo'q: tergov, sinov va kech topilgan holatlar qisman ko'rsatadi"
+      - "ATT&CK bazasi: logdagi hodisa biror texnikaga mos kelsa hujum, aks holda oddiy ish"
+      - "EDR va firewall verdikti: ular bloklamagan har qanday hodisa oddiy ish hisoblanadi"
     answer: 1
     explain: "Real muhitda recall'ni aniq bilib bo'lmaydi, chunki ko'rilmagan hujum ro'yxatda yo'q. Shuning uchun nazoratli sinov (purple team, 106-dars) va hunting (78-81 darslar) kerak bo'ladi."
   - q: "Kompaniyada hali aktivlar ro'yxati va markaziy log yo'q. Rahbar SOC uchun birinchi navbatda qimmat SIEM olmoqchi. Eng asosli maslahat qaysi?"
     options:
-      - "Eng qimmatini olish: vosita qolganini o'zi hal qiladi"
-      - "SOC umuman kerak emas"
-      - "Darhol 24/7 smena yollash"
-      - "Avval nimani himoya qilish kerakligini, kim javob berishini va qaysi loglar borligini aniqlash, vositani shundan keyin tanlash"
+      - "Eng keng imkoniyatli SIEM olish: log manbalari va mas'ullar ulash paytida aniqlanadi"
+      - "Avval 24/7 smena yollash: qaysi aktiv muhimligini odamlar ish jarayonida topib oladi"
+      - "Hamma tizimdan hamma logni yig'ib, himoya maqsadiga keyin o'tish"
+      - "Avval nimani himoya qilish, kim javob berishi va qaysi loglar borligini aniqlash"
     answer: 3
     explain: "MITRE strategiyalarining birinchisi nimani va nega himoya qilayotganini bilish, ikkinchisi SOC'ga vakolat berish; ma'lumot va vosita tanlash 7 va 8-strategiyalarda keladi. Bo'sh SIEM yoki nima qilishni bilmaydigan smena himoya bermaydi."
 task:

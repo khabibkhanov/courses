@@ -16,56 +16,56 @@ sources:
 quiz:
   - q: "`auid=1002 uid=0` yozuvi nimani bildiradi?"
     options:
-      - "Tizimga 1002 uid'li foydalanuvchi sifatida kirgan odam hozir root nomidan ishlayapti"
-      - "root 1002 foydalanuvchisiga o'tgan"
-      - "Ikki foydalanuvchi bir vaqtda ishlayapti"
-      - "Yozuv buzilgan"
+      - "1002 bilan kirgan akkaunt hozir root huquqida ishlayapti"
+      - "root kirib, `su` bilan 1002 ga o'tilgan"
+      - "`uid=0` esa 1002 ning amali rad etilganini bildiradi"
+      - "Loginsiz xizmat root nomidan ishlagan"
     answer: 0
     explain: "`auid` (loginuid) kirish paytida o'rnatiladi va `sudo` yoki `su` bilan o'zgarmaydi. `uid` hozirgi huquqni ko'rsatadi. Shu juftlik 'root nima qildi' emas, 'kim root sifatida qildi' savoliga javob beradi."
   - q: "Qoidada `-F auid>=1000 -F auid!=unset` bor. Web server jarayonidan ishga tushgan buyruq bu qoidaga tushadimi?"
     options:
-      - "Ha, chunki uid 33 kichik"
-      - "Ha, har execve tushadi"
-      - "Yo'q: tizimga kirmagan xizmat jarayonining auid'i o'rnatilmagan, shuning uchun filtrdan o'tmaydi"
-      - "Faqat buyruq root bo'lsa"
+      - "Ha: web serverning `uid=33` qiymati 1000 dan kichik, demak xizmat buyrug'i sifatida o'tadi"
+      - "Ha: `execve` har qaysi jarayonda mos keladi"
+      - "Yo'q: loginsiz ishga tushgan xizmatning `auid` qiymati o'rnatilmagan"
+      - "Faqat buyruq root huquqida ishlasa, chunki audit root amallarini doim yozadi"
     answer: 2
     explain: "Daemonlar loginsiz ishga tushadi va auid'i 4294967295 (unset). Interaktiv faoliyat filtri aynan ularni chiqarib tashlaydi, shuning uchun xizmat foydalanuvchilari uchun alohida qoida kerak."
   - q: "Bitta buyruq uchun audit logida `SYSCALL`, `EXECVE` va `PROCTITLE` satrlari bor. Ularni nima bog'laydi?"
     options:
-      - "Host nomi"
+      - "Bir xil `node=` host nomi"
       - "`msg=audit(vaqt:seriya)` dagi bir xil vaqt va seriya raqami"
-      - "Bir xil pid"
-      - "Satrlarning ketma-ket kelishi kafolati"
+      - "Takrorlanadigan `pid` qiymati"
+      - "Satrlarning faylda doim ketma-ket, yonma-yon kelishi"
     answer: 1
     explain: "Bitta hodisa bir nechta yozuvga bo'linadi va ular vaqt hamda seriya raqami bo'yicha yig'iladi. Satrlar orasiga boshqa hodisa yozuvlari tushishi mumkin, shuning uchun ketma-ketlikka tayanib bo'lmaydi."
   - q: "`a2=6563686F202273616C6F6D22` kabi qiymat nimani bildiradi?"
     options:
-      - "Argument shifrlangan"
-      - "Argument ataylab yashirilgan, demak hujum"
-      - "Bo'sh joy yoki qo'shtirnoq bor argument hex ko'rinishida yozilgan, ausearch -i uni o'qiladigan shaklga aylantiradi"
-      - "Yozuv buzilgan"
+      - "Argument shifrlangan, kalit `auditd` da"
+      - "Argument ataylab yashirilgan, hex ko'rinish obfuskatsiya belgisi hisoblanadi"
+      - "Bo'sh joy yoki qo'shtirnoqli argument hex yozilgan, `ausearch -i` ochadi"
+      - "Argument ikkilik fayl mazmuni, shuning uchun uni matnga aylantirib bo'lmaydi"
     answer: 2
     explain: "Kernel bo'sh joy, qo'shtirnoq yoki ko'rinmas bayt bor qiymatni hex qiladi. Bu log yozuvi buzilmasligi uchun, shubha belgisi emas."
   - q: "`auditctl -s` da `lost 1500` chiqdi. Eng to'g'ri xulosa?"
     options:
-      - "Hammasi joyida, bu statistika"
-      - "Audit navbati to'lgan va kernel yozuvlarni tashlagan: shu davrda iz to'liq emas"
-      - "1500 ta hujum bo'lgan"
-      - "auditd o'chirilgan"
+      - "Ishga tushgandan beri 1500 hodisa hech bir qoidaga mos kelmagan, bu odatiy"
+      - "Kernel 1500 ta yozuvni tashlagan: shu davrdagi iz to'liq emas"
+      - "1500 ta yozuv hali navbatda kutyapti, `auditd` ularni keyinroq diskka yozadi"
+      - "`auditd` 1500 ta eski yozuvni rotatsiyada o'chirgan, ular arxivdan tiklanadi"
     answer: 1
-    explain: "lost kernel navbati to'lgani uchun tashlangan yozuvlar soni. Qoidalarni toraytiring, backlog limitini oshiring va bu davr uchun 'iz yo'q' degan xulosani chiqarmang."
+    explain: "`lost` - kernel tashlagan yozuvlar soni (odatda navbat to'lgani uchun), navbatda kutayotganlar esa `backlog` da ko'rinadi. Qoidalarni toraytiring, backlog limitini oshiring va bu davr uchun 'iz yo'q' degan xulosani chiqarmang."
   - q: "Qoida ro'yxatida umumiy `always` qoidasidan keyin shovqinli jarayon uchun `never` qoidasi turibdi. Nima bo'ladi?"
     options:
-      - "`never` har doim ustun"
-      - "Hodisa ikki marta yoziladi"
-      - "Qoidalar yuklanmaydi"
-      - "Birinchi mos kelgan qoida ishlaydi, shuning uchun `never` kech: bostirish qoidalari tepada turishi kerak"
+      - "`never` o'rnidan qat'i nazar doim ustun"
+      - "Ikkala qoida ham ishlaydi: hodisa yoziladi, keyin `never` uni logdan o'chiradi"
+      - "Kernel qoidalar faylini rad etadi"
+      - "Birinchi mos qoida hal qiladi: hodisa yozilaveradi, `never` kech qolgan"
     answer: 3
     explain: "Qoidalar tartib bilan tekshiriladi va birinchi mosi hal qiladi. Istisnolarni umumiy qoidadan oldin yozing."
 task:
   title: "Audit matnidan persistence va xizmat buyruqlarini ajratish"
   prompt: |
-    `triage(text)` funksiyasini yozing. U xom audit matnini oladi (`soc.logs.parseAudit` yordamida) va topilmalar ro'yxatini hodisalar tartibida qaytaradi:
+    `triage(text)` funksiyasini yozing. U xom audit matnini oladi (`soc.logs.parseAudit` yordamida; har hodisada `types`, `fields` (masalan `auid`, `uid`), `argv` va `paths` (`name`, `nametype`) bor) va topilmalar ro'yxatini hodisalar tartibida qaytaradi:
 
     - `PATH` yozuvi `nametype=CREATE` va fayl `/etc/cron.d/` yoki `/etc/systemd/system/` ichida, yoki `/.ssh/authorized_keys` bilan tugasa: `"persist:<yo'l>"`.
     - `EXECVE` hodisasida `auid` `4294967295` (o'rnatilmagan) va `uid` `0` emas: `"service-exec:<argv bo'sh joy bilan>"`.
@@ -151,7 +151,7 @@ Zamonaviy shakl `-a always,exit` bilan syscall qoidasi. Eski `-w` watch shakli e
 -e 2
 ```
 
-Bu namuna, tayyor to'plam emas: yo'llar va foydalanuvchi raqami sizning muhitingizga mos bo'lsin. `-k` kaliti keyin qidirish uchun yorliq. Bir qoidada `arch` ko'rsating: 32 va 64 bitli syscall raqamlari farq qiladi, shuning uchun 64 bitli tizimda `b32` uchun alohida qoida ham kerak bo'ladi. `-e 2` konfiguratsiyani qulflaydi: o'zgartirish rad etiladi va faqat qayta yuklash bilan o'zgaradi.
+Bu namuna, tayyor to'plam emas: yo'llar va foydalanuvchi raqami sizning muhitingizga mos bo'lsin. `-k` kaliti keyin qidirish uchun yorliq. Bir qoidada `arch` ko'rsating: 32 va 64 bitli syscall raqamlari farq qiladi, shuning uchun 64 bitli tizimda `b32` uchun alohida qoida ham kerak bo'ladi. `-e 2` konfiguratsiyani qulflaydi: o'zgartirish urinishi rad etiladi va qoidalarni faqat hostni qayta ishga tushirib o'zgartirish mumkin.
 
 Qoidalar tartib bilan tekshiriladi va **birinchi mos kelgani** ishlaydi. Shuning uchun istisnolar (`never`) umumiy qoidalardan oldin turadi.
 

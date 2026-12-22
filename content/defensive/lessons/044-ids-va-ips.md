@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`content:\"MAXFIY-BELGI\";` qoidasi paket darajasida tekshirilsa, matn ikki segmentga bo'linganda nima bo'ladi?"
     options:
-      - "Baribir topadi, chunki matn bir xil"
-      - "Har ikki segmentda alert beradi"
-      - "Hech bir segmentda butun matn yo'q, shuning uchun oqim yig'ilmasa moslik topilmaydi"
-      - "Qoida sintaksis xatosi beradi"
+      - "Baribir topadi: paket tekshiruvi segmentlarni o'zi ulab o'qiydi"
+      - "Ikki alohida alert beradi: har segmentda matnning qismi bor"
+      - "Butun matn hech bir segmentda yo'q, shuning uchun moslik topilmaydi"
+      - "Qoida ikkinchi segment kelganda qayta yuklanib, sintaksis xatosi beradi"
     answer: 2
     explain: "Paket chegarasi ilova matni chegarasi emas. Sensor TCP oqimini yig'ib tekshirishi kerak, aks holda bo'lingan matn o'tib ketadi."
   - q: "IPS rejimida `drop` qoidasi mosligi oqimdagi ikkinchi segmentda tugaydi. Birinchi segment haqida nima deyish mumkin?"
     options:
-      - "Birinchi segment allaqachon uzatilgan bo'lishi mumkin: bloklash moslik aniqlangan joydan boshlanadi"
-      - "IPS birinchi segmentni ham qaytarib oladi"
-      - "IPS har doim butun faylni to'liq yig'maguncha hech narsa o'tkazmaydi"
-      - "Drop qoidasi faqat alert beradi"
+      - "U o'tib bo'lgan bo'lishi mumkin: bloklash faqat moslikdan boshlanadi"
+      - "IPS uni moslikdan keyin qabul qiluvchi buferidan qaytarib oladi"
+      - "IPS butun faylni yig'ib tekshirmaguncha bir bayt ham o'tkazmaydi"
+      - "U ham tashlanadi: `drop` qarori butun oqimga orqaga qo'llanadi"
     answer: 0
     explain: "Sensor moslikni ko'rguncha oldingi baytlar o'tib ketishi mumkin. Shuning uchun IPS'ni ma'lumot sizib chiqishidan to'liq himoya deb bo'lmaydi. Real mahsulotlarda bufer va stream sozlamalari bu xulqni o'zgartiradi."
   - q: "Yangi qoidani to'g'ridan-to'g'ri `drop` bilan yoqish nega xavfli?"
     options:
-      - "Drop qoidalari alert yozmaydi"
-      - "Drop har doim `alert` dan sekin"
-      - "Suricata drop'ni qo'llamaydi"
-      - "False positive qonuniy ulanishni uzadi va sabab tarmoq nosozligi kabi ko'rinadi: avval alert rejimida o'lchang"
+      - "`drop` alert yozmaydi, shuning uchun nima to'silgani hech qayerda ko'rinmaydi"
+      - "`drop` paketni to'liq nusxalab ushlab turadi va `alert` dan ancha sekin"
+      - "Mijoz darhol aniq rad xabarini oladi va SOC'ga shikoyatlar ko'payib ketadi"
+      - "Yolg'on moslik qonuniy ulanishni uzadi: avval alert rejimida o'lchang"
     answer: 3
     explain: "`drop` paketni jimgina tashlaydi, mijozda esa vaqt tugashi (timeout) ko'rinadi. Avval passiv yoki alert rejimida haqiqiy trafikda FP o'lchanadi."
   - q: "`threshold: type limit, track by_src, count 1, seconds 300` nima qiladi?"
     options:
-      - "300 soniyada bir manbadan 1 ta voqea bo'lmaguncha alert yo'q"
-      - "Har manba uchun 300 soniyada ko'pi bilan 1 ta alert yozadi, voqealarni to'xtatmaydi"
-      - "Manbani 300 soniyaga bloklaydi"
-      - "Faqat 300 ta paketgacha ishlaydi"
+      - "Manbadan 300 soniyada kamida 2 voqea bo'lsa alert yozadi"
+      - "Har manbaga 300 soniyada ko'pi bilan 1 alert yozadi"
+      - "Birinchi alertdan keyin manbani 300 soniyaga bloklaydi"
+      - "300 soniyadan keyin qoidani o'chirib, hisobni to'xtatadi"
     answer: 1
     explain: "`limit` alert sonini cheklaydi. Trafik o'zgarmaydi: bloklash `drop` yoki boshqa qurilma ishi. `threshold` turi esa aksincha, chegaraga yetgandagina alert beradi."
   - q: "SPAN portdagi passiv IDS shifrlangan HTTPS ichidagi aniq matnni qidirayotgan qoidani ishga tushirmadi. Sababi?"
     options:
-      - "Qoida noto'g'ri yozilgan"
-      - "Passiv sensor paketni ko'rmaydi"
-      - "Sensor TLS ichidagi ma'lumotni ko'rmaydi: shifr ochilmasa, payload qoidasi bunday trafikda ko'r"
-      - "SNI buferi payload'ni ochadi"
+      - "Qoidada 80 porti yozilgan, 443 qo'shilsa, mos kelar edi"
+      - "Passiv sensor SPAN portdan faqat sarlavhalarni oladi, payload'ni emas"
+      - "Sensor TLS ichidagi payload'ni ko'rmaydi: shifr ochilmagan"
+      - "`tls.sni` buferi qo'shilmagan, u bo'lsa shifrlangan tana ham ochilardi"
     answer: 2
     explain: "Shifrlangan trafikda metadata (SNI, sertifikat, hajm, vaqt) qoladi. Tarkibni ko'rish uchun TLS termination nuqtasida yoki host'da qarash kerak."
   - q: "Qoida mazmuni o'zgartirildi, `sid` bir xil. Yana nima qilish kerak?"
     options:
-      - "`rev` ni oshirish, shunda alertlar qaysi versiya bergani ko'rinadi"
-      - "Yangi `sid` olib, eskisini qoldirish"
-      - "Hech narsa"
-      - "`msg` ni bo'shatish"
+      - "`rev` ni oshirib, yangi versiyani eskisidan ajratish"
+      - "Yangi `sid` olib, eski qoidani yoqilgancha qoldirish"
+      - "Hech narsa: `sid` mazmunni to'liq aniqlaydi"
+      - "`msg` ga sana qo'shib, `rev` ni qoldirish"
     answer: 0
     explain: "`sid` qoidani, `rev` uning versiyasini bildiradi. Tergovda eski alert qaysi mantiqdan chiqqanini bilish uchun kerak."
 task:

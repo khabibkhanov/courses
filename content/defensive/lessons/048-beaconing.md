@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ichki hostlarning 22 tasi bitta tashqi manzilga har 300 soniyada bir xil hajmda ulanadi va beacon balli eng yuqori. Birinchi xulosa qaysi?"
     options:
-      - "22 ta host zararlangan, hammasi ajratiladi"
-      - "Ball yuqori bo'lgani uchun manzil darhol bloklanadi"
-      - "Bu umumiy davriy xizmatga o'xshaydi: egasi va maqsadi tekshirilib, tasdiqlansa tor istisno qilinadi"
-      - "Ball hisobi buzilgan"
+      - "22 host zararlangan: hammasini ajratib, manzilni bloklash kerak"
+      - "Ball eng yuqori, demak boshqaruv serveri: darhol bloklanadi"
+      - "Umumiy xizmatga o'xshaydi: manzil egasi va maqsadi tekshiriladi"
+      - "Ball hisobi buzilgan: haqiqiy kanal doim eng yuqori ball oladi"
     answer: 2
     explain: "Ball faqat davriylikni o'lchaydi. Ko'p mijozli, bir xil naqshli trafik odatda telemetriya yoki agent. Tekshirmasdan bloklash ham, tekshirmasdan istisno qilish ham xato."
   - q: "Beacon qoidasi interval medianasini va MAD'ni ishlatadi, o'rtacha va standart og'ishni emas. Nega?"
     options:
-      - "Bitta katta tanaffus (noutbuk uyquga ketishi) o'rtacha va og'ishni keskin buzadi, mediana va MAD esa kam ta'sirlanadi"
-      - "MAD hisoblash uchun kamroq ma'lumot kerak va shuning uchun har doim aniqroq"
-      - "Standart og'ishni flow logidan hisoblab bo'lmaydi"
-      - "Mediana doim o'rtachadan katta"
+      - "Bir nechta katta tanaffus mediana va MAD'ni kam o'zgartiradi"
+      - "MAD'ga ancha kamroq ulanish kerak, u har qanday taqsimotda aniqroq"
+      - "Standart og'ishni flow logidagi vaqt belgilaridan hisoblab bo'lmaydi"
+      - "Mediana doim o'rtachadan katta, shu sabab jitter oshirib baholanmaydi"
     answer: 0
     explain: "Mediana va MAD chetdagi qiymatlarga chidamli. Bu ularning har doim yaxshi ekanini anglatmaydi: taqsimot ikki cho'qqili bo'lsa, ular ham yanglishadi."
   - q: "Qoida oxirgi 1 soatlik oynada kamida 10 ta ulanish talab qiladi. Har 4 soatda ulanadigan kanal uchun natija?"
     options:
-      - "Albatta topiladi"
-      - "Yuqori ball bilan chiqadi"
-      - "Ko'rinmaydi: oyna va minimal son bunday davrga mos emas, uzunroq oynali alohida hisob kerak"
-      - "Faqat UDP bo'lsa topiladi"
+      - "Topiladi, chunki intervallar teng va jitter nolga yaqin"
+      - "Past ball bilan chiqadi: qisqa oynada ham davr sanaladi"
+      - "Ko'rinmaydi: uzunroq oynali alohida hisob kerak"
+      - "Faqat ochiq ulanishda topiladi: interval `duration`dan olinadi"
     answer: 2
     explain: "Oynada bitta yoki nol ulanish bo'ladi. Himoyachi qisqa va uzun oynali ikkita hisob yuritadi va kamyob yangi manzillarni alohida ko'radi."
   - q: "Ball 0.88, mijoz bitta, manzil kecha ko'rinmagan, nom yangi ro'yxatdan o'tgan toifasida. Qaysi qadam to'g'ri?"
     options:
-      - "Hisobotga 'zararli dastur tasdiqlandi' deb yozib yopish"
-      - "Alertni ball 0.9 dan past bo'lgani uchun yopish"
-      - "Manzilni istisnoga qo'shish"
-      - "Hostda qaysi jarayon ulanayotganini tekshirish va shu vaqt atrofidagi DNS, proxy, pochta izlarini yig'ish"
+      - "Hisobotga \"zararli dastur tasdiqlandi\" deb yozib, hodisani yopish"
+      - "Ball 0.9 dan past bo'lgani uchun alertni yopib, keyingi oynani kutish"
+      - "Manzilni muddatsiz istisnoga qo'shib, navbatni qisqartirish"
+      - "Jarayonni va shu vaqtdagi DNS, proxy, pochta izlarini tekshirish"
     answer: 3
     explain: "Belgilar birgalikda kuchli, lekin hukm uchun jarayon va boshlanish sababi kerak. Chegara raqami qaror emas."
   - q: "`soc.net.beacons` natijasida `allow: [manzil]` berish qanday ko'r nuqta ochadi?"
     options:
-      - "Hech qanday"
-      - "Shu manzilga har qanday host, jumladan zararlangan host ulansa ham qoida ko'rmaydi"
-      - "Faqat tungi ulanishlar yashirinadi"
-      - "Jitter hisobi to'xtaydi"
+      - "Ko'r nuqta yo'q: istisno faqat tasdiqlangan hostlarga amal qiladi"
+      - "Zararlangan host ham shu manzilga ulansa, qoida uni ko'rmaydi"
+      - "Faqat shu manzilga tungi ulanishlar yashirinadi, kunduzgi ko'rinadi"
+      - "Jitter hisobi to'xtab, ball nolga tushadi, lekin qator qoladi"
     answer: 1
     explain: "Manzil bo'yicha istisno kim va qanday ulanayotganini e'tiborga olmaydi. Torroq istisno host guruhi, port va kutilgan davr bo'yicha yoziladi va muddati belgilanadi."
   - q: "Kanal proxy orqali ketsa va sizda faqat ichki flow bor bo'lsa, `id.resp_h` nimani ko'rsatadi?"
     options:
-      - "Haqiqiy tashqi manzilni"
-      - "Proxy manzilini: tashqi nomni proxy logidan olish kerak"
-      - "Foydalanuvchi nomini"
-      - "Sertifikat egasini"
+      - "Tashqi manzilni: proxy maqsad IP'ni o'zgartirmaydi"
+      - "Proxy manzilini: tashqi nom proxy logida turadi"
+      - "Foydalanuvchi nomini: proxy uni flow yozuviga qo'shadi"
+      - "Tashqi serverning sertifikatida yozilgan nomni"
     answer: 1
     explain: "Proxy bor muhitda hamma tashqi ulanish bitta ichki manzilga ketadi. Beacon hisobi proxy logidagi host maydoni bo'yicha qurilishi kerak."
 task:

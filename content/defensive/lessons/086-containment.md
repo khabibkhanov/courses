@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Fayl serverida faol shifrlash ketyapti. Dalilni saqlab, tarqalishni to'xtatadigan eng mos birinchi qadam qaysi?"
     options:
-      - "Serverni elektr tarmog'idan uzish"
-      - "Hostni EDR orqali tarmoqdan ajratish, o'chirmaslik"
-      - "Diskni formatlash"
-      - "Faqat manba IP'ni bloklash"
+      - "Serverni elektrdan darhol uzish: shifrlash ham, iz yozilishi ham to'xtaydi"
+      - "Hostni EDR orqali tarmoqdan ajratish, lekin o'chirmaslik"
+      - "Diskni formatlab, zaxiradan tiklashni darhol boshlash"
+      - "Faqat C2 manziliga firewall'da blok qo'yib, serverni qoldirish"
     answer: 1
     explain: "Ajratish tarmoq orqali harakatni to'xtatadi va xotirani saqlaydi. O'chirish xotira va ulanishlarni yo'qotadi, format dalilni yo'q qiladi, IP bloklash ichki tarqalishga tegmaydi. Mahalliy process ishlayverishini hisobga oling va kerak bo'lsa keyingi qadam ko'riladi."
   - q: "Akkaunt paroli almashtirildi. Qaysi xavf ochiq qolishi mumkin?"
     options:
-      - "Hech qanday: parol almashsa hamma narsa tugaydi"
-      - "Faqat eski parol bilan yangi kirish"
-      - "Allaqachon berilgan sessiya va token muddatigacha ishlashi mumkin"
-      - "Akkaunt o'z-o'zidan o'chadi"
+      - "Hech qanday: parol almashishi barcha sessiya va tokenlarni zahoti bekor qiladi"
+      - "Faqat eski parol bilan hujumchi yangi sessiya ochishi mumkin"
+      - "Berilgan sessiya va tokenlar muddati tugaguncha ishlayverishi mumkin"
+      - "Faqat MFA o'chib, hujumchi ikkinchi faktorsiz kiradi"
     answer: 2
     explain: "Parol almashtirish yangi parol bilan kirishni boshqaradi. Berilgan sessiya alohida bekor qilinadi (65-dars)."
   - q: "Nega containment oldidan 'bu amal qaysi dalilni yo'qotadi' degan savol beriladi?"
     options:
-      - "O'chirilgan xotira va ulanishlar qaytmaydi, kerak bo'lsa avval yig'ib olinadi yoki boshqa usul tanlanadi"
-      - "Amalni hech qachon bajarmaslik uchun"
-      - "Kuzatuvni yopish uchun"
-      - "Qonun har qanday amaldan keyin hisobot talab qiladi"
+      - "Yo'qolgan xotira va ulanishlar qaytmaydi: avval yig'iladi yoki boshqa usul tanlanadi"
+      - "Dalil yo'qotadigan har qanday amal taqiqlangani uchun uni ro'yxatdan chiqarish kerak"
+      - "Amaldan keyin xotiradagi hamma narsani loglardan tiklab bo'lishini oldindan tekshirish uchun"
+      - "Dalil yo'qolsa hodisa avtomatik yopiladi va eradication bosqichiga o'tib bo'lmaydi"
     answer: 0
     explain: "Ba'zi amallar qaytmas. Volatile dalil tartibi 95-darsda, lekin qaror hozir qabul qilinadi."
   - q: "Rahbar 'hujumchini yana bir hafta kuzataylik' deydi. r3 nimani eslatadi?"
     options:
-      - "Kuzatish har doim taqiqlangan"
-      - "Kuzatish avtomatik tasdiqlanadi"
-      - "Faqat rahbar qarori yetarli"
-      - "Kechiktirishni avval huquqshunos bilan muhokama qilish kerak, kutish davomida hujumchi huquqini oshirishi yoki boshqa tizimga o'tishi mumkin"
+      - "Kuzatish har qanday holatda taqiqlangan, shuning uchun taklif muhokamasiz rad etiladi"
+      - "Rahbar vakolati yetarli: yozma buyruq bo'lsa, jamoa qo'shimcha maslahatsiz kutadi"
+      - "Kuzatish xavfsiz, chunki sezilganini bilmagan hujumchi yangi tizimga o'tmaydi"
+      - "Avval huquqshunos bilan muhokama: kutishda hujumchi huquq oshirishi yoki tarqalishi mumkin"
     answer: 3
     explain: "Hujjat bunday strategiyani bajarishdan oldin huquq bo'limi bilan maslahatlashishni aytadi va kechiktirish xavfli ekanini ta'kidlaydi."
   - q: "`contain` modelida `block-ip` amali `c2` va `login` ni yopdi. Real tizimda bunga nima deyiladi?"
     options:
-      - "Hodisa to'liq ushlandi"
-      - "Vaqtinchalik chora: manzil oson almashadi, ichki tarqalish va mavjud sessiyalar qoladi"
-      - "IP bloklash eradication'ni almashtiradi"
-      - "Endi loglar kerak emas"
+      - "Hodisa ushlandi: C2 yopilgach qolgan yo'llar ishlamaydi"
+      - "Tor chora: manzil almashishi mumkin, ichki tarqalish va sessiyalar qoladi"
+      - "Bu eradication: hujumchining persistence'i ham olib tashlandi"
+      - "Bu tiklanish: hostni endi foydalanuvchiga qaytarish mumkin"
     answer: 1
     explain: "Bloklash foydali, lekin tor. `missing` ro'yxati qolgan yo'llarni ko'rsatadi."
   - q: "Muvaffaqiyatli containment'dan keyin yangi shubhali iz chiqdi. To'g'ri javob?"
     options:
-      - "Izni e'tiborsiz qoldirish: bosqich tugagan"
-      - "Darhol tiklashni boshlash"
-      - "Texnik tahlilga qaytib, qamrovni qayta aniqlash va containment'ni kengaytirish"
-      - "Kartani yopish"
+      - "Izni keyingi hodisaga qoldirish: containment tasdiqlangan, bosqich qayta ochilmaydi"
+      - "Darhol tiklashni boshlash, chunki toza nusxadan tiklash yangi izni ham yo'q qiladi"
+      - "Tahlilga qaytib, qamrovni qayta aniqlab, containment'ni kengaytirish"
+      - "Yangi izga bog'lanmagan alohida karta ochib, joriy kartani o'zgarishsiz yopish"
     answer: 2
     explain: "CISA playbook'i ham yangi belgi topilsa qamrovni qayta aniqlash uchun tahlilga qaytishni aytadi."
 task:

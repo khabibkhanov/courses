@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Sinovdan keyin hisobot: \"ssenariy aniqlandi\". Nega bu yetarli emas?"
     options:
-      - "Chunki aniqlash foizda yozilishi shart"
-      - "Ssenariyda bitta qadam alert bergani qolgan qadamlar ko'rinmasligini yashiradi; qadam bo'yicha natija kerak"
-      - "Chunki purple team faqat persistence'ni sinaydi"
-      - "Alert soni kam bo'lsa sinov o'tmagan hisoblanadi"
+      - "Aniqlash natijasi har doim qoidalar qamrovi foizida yozilishi shart"
+      - "Bitta qadamdagi alert qolgan qadamlar ko'rinmasligini yashiradi"
+      - "Ssenariy aniqlangan bo'lsa, har qadam uchun kamida bitta qoida ishlagan demakdir"
+      - "Ssenariy kamida uch xil alert bergandagina aniqlangan deb hisoblanadi"
     answer: 1
     explain: "Bitta kech qadamdagi alert bilan ham ssenariy \"ushlangan\" bo'ladi. Qaysi qadam ko'rinmagani va nega ko'rinmagani yaxshilash rejasini beradi."
   - q: "Qadam hodisasi manbada bor, markazga kelgan, lekin alert yo'q. Bo'shliq turi qaysi?"
     options:
-      - "Telemetriya bo'shlig'i"
-      - "Yig'ish bo'shlig'i"
-      - "Javob bo'shlig'i"
-      - "Aniqlash (qoida) bo'shlig'i"
+      - "Telemetriya bo'shlig'i: hostda audit sozlamasi hodisani yozmayapti"
+      - "Yig'ish bo'shlig'i: agent hodisani yetkazmayapti yoki parse qilmayapti"
+      - "Javob bo'shlig'i: navbatchi alertni ko'rib, runbook'ni bajarmagan"
+      - "Aniqlash bo'shlig'i: mos qoida yo'q yoki uning sharti hodisaga to'g'ri kelmaydi"
     answer: 3
     explain: "Ma'lumot bor va kelgan, uni tanlaydigan mantiq yo'q yoki sharti mos emas. Yangi log emas, qoida ishlanadi."
   - q: "Sinov oldidan nima yozma kelishiladi?"
     options:
-      - "Doira, vaqt oynasi, sinov manbalari, to'xtatish sharti, kimga xabar berilishi va vakolat beruvchi"
-      - "Faqat ishlatiladigan vosita nomi"
-      - "Faqat hisobot formati"
-      - "Hech narsa, aks holda SOC tayyorlanib oladi"
+      - "Doira, vaqt, manbalar, to'xtatish sharti, xabar beriladiganlar va vakolat"
+      - "Ishlatiladigan vosita va uning versiyasi; qolgani sinov davomida kelishiladi"
+      - "Hisobot formati va balli; hostlar ro'yxati sinovdan keyin yoziladi"
+      - "Og'zaki kelishuv, chunki yozma reja SOC'ni oldindan tayyorlaydi"
     answer: 0
     explain: "Yozma Rules of Engagement jamoaga vakolat beradi va haqiqiy hodisani sinovdan ajratishga yordam beradi. Kimlar oldindan bilmasligi ham aynan shu hujjatda tanlanadi."
   - q: "Sinov paytida sinov rejasida yo'q manzildan shu hostga ulanish ko'rindi. Nima qilasiz?"
     options:
-      - "Sinovning bir qismi deb yopasiz"
-      - "Sinov tugashini kutasiz"
-      - "Haqiqiy hodisa deb ko'rasiz, incident tartibini boshlaysiz va sinovni to'xtatasiz"
-      - "Qoidani vaqtincha o'chirasiz"
+      - "Sinovning kutilmagan qismi deb belgilab, matritsaga qo'shasiz"
+      - "Sinov oynasi tugashini kutib, keyin shu manzilni alohida tekshirasiz"
+      - "Sinovni to'xtatib, incident tartibini darhol boshlaysiz"
+      - "Manzilni sinov allowlist'iga qo'shib, alert shovqinini kamaytirasiz"
     answer: 2
     explain: "Sinov oynasi hujumchi uchun ham parda bo'lishi mumkin. Rejada yo'q manba sinov emas, deb qaraladi."
   - q: "Parser yangilandi, qoidalar o'zgarmadi. Eski sinovni qayta ishga tushirish nima uchun?"
     options:
-      - "Hisobot sanasini yangilash uchun"
-      - "Regressiya: maydon nomi yoki turi o'zgarsa qoida jim o'lishi mumkin va buni faqat sinov ko'rsatadi"
-      - "Qayta ishga tushirish shart emas"
-      - "Alert sonini ko'paytirish uchun"
+      - "Hisobot sanasini yangilab, auditorga qoidalar tekshirilganini ko'rsatish uchun"
+      - "Regressiya tekshiruvi: maydon o'zgarib, qoida jim o'lgan bo'lishi mumkin"
+      - "Shart emas: qoida matni o'zgarmagan bo'lsa, natijasi ham o'zgarmaydi"
+      - "Parser yangilangach alert soni kamaymasligini, ko'payishini ta'minlash uchun"
     answer: 1
     explain: "Qoida matni o'zgarmasa ham unga keladigan ma'lumot o'zgaradi. Saqlangan namunalar va davriy sinov buzilishni hodisadan oldin topadi."
   - q: "Hamma sinov o'tdi. Qaysi xulosa halol?"
     options:
-      - "Tizim hujumga chidamli"
-      - "Boshqa texnikani sinash shart emas"
-      - "Aniqlash qoidalari mukammal"
-      - "Sinalgan texnikaning sinalgan ko'rinishi shu muhitda, shu sanada aniqlandi"
+      - "Tizim shu aktyorning hujumlariga to'liq chidamli ekani isbotlandi"
+      - "Sinalgan texnikalar yopildi, endi ularni qayta sinash shart emas"
+      - "Qoidalar shu texnikalarning barcha bajarilish yo'llarini ko'radi"
+      - "Faqat sinalgan namuna shu muhitda, shu sanada aniqlangani ko'rsatildi"
     answer: 3
     explain: "Bitta texnikaning ko'p bajarilish yo'li bor. Natija sinalgan namuna va sana bilan cheklanadi."
 task:

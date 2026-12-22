@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "OAuth'da `scope` nimani belgilaydi?"
     options:
-      - "Foydalanuvchi parolining murakkabligini"
-      - "Ilovaga beriladigan token bilan nima qilish mumkinligini"
-      - "Ilova serverining joylashuvini"
-      - "Token shifrlash algoritmini"
+      - "Foydalanuvchi ilovaga kirishda qanday MFA usulidan o'tishi kerakligini"
+      - "Ilovaga beriladigan token bilan qaysi resursda nima qilish mumkinligini"
+      - "Ilova tokenini qaysi IP manzil va qurilmalardan ishlatishi mumkinligini"
+      - "Berilgan access token qancha vaqt yaroqli bo'lib turishini"
     answer: 1
     explain: "RFC 6749 bo'yicha scope so'ralayotgan kirish doirasi. Token shu doirada ishlaydi."
   - q: "Foydalanuvchi parolini almashtirdi. Unga consent berilgan uchinchi tomon ilovasi haqida nima deyish mumkin?"
     options:
-      - "Barcha token albatta bekor bo'ldi"
-      - "Ilova o'chirildi"
-      - "Parol almashtirish yetarli kafolat emas: token turiga qarab saqlanib qolishi mumkin, ruxsat va tokenlarni alohida bekor qilish kerak"
-      - "Ilova yana parol so'raydi"
+      - "Parol almashgani uchun ilovaga chiqarilgan barcha tokenlar va grant albatta bekor bo'lgan"
+      - "Consent parolga bog'langani uchun ilova tenantdan avtomatik o'chiriladi va qayta rozilik so'raydi"
+      - "Kafolat yo'q: ilovaning grant va tokenlari alohida tekshirilib, bekor qilinishi kerak"
+      - "Ilova keyingi so'rovda yangi parolni so'raydi, foydalanuvchi kiritmaguncha ma'lumotni o'qiy olmaydi"
     answer: 2
     explain: "Microsoft hujjatidagi jadvalda ayrim token turlari parol almashtirilganda yashab qoladi. Grant va refresh tokenlar alohida bekor qilinadi."
   - q: "Delegated va application ruxsatining farqi?"
     options:
-      - "Delegated foydalanuvchi nomidan, application esa foydalanuvchisiz ishlaydi"
-      - "Delegated faqat o'qish, application faqat yozish"
-      - "Farqi yo'q"
-      - "Application ruxsatini foydalanuvchi o'zi beradi"
+      - "Delegated kirgan foydalanuvchi nomidan, application esa foydalanuvchisiz ishlaydi"
+      - "Delegated ruxsat faqat o'qishga, application ruxsati esa faqat yozish va o'chirishga beriladi"
+      - "Ikkalasi bir xil qamrovga ega, farqi faqat tokenning amal qilish muddatida bo'ladi"
+      - "Application ruxsatini har bir foydalanuvchi o'zi beradi va u faqat o'z ma'lumotiga ta'sir qiladi"
     answer: 0
     explain: "Application ruxsati kirgan foydalanuvchisiz ishlaydi, shuning uchun qamrovi butun tashkilot bo'lishi mumkin."
   - q: "Zararli ilovani topdingiz. Microsoft qo'llanmasi nega uni darhol o'chirish emas, avval o'chirib qo'yishni (disable) tavsiya qiladi?"
     options:
-      - "O'chirish qimmatroq"
-      - "Ilova o'chirilsa, yangi consent bilan qayta paydo bo'lishi mumkin; disable esa yangi token berilishini to'sadi"
-      - "Disable loglarni o'chiradi"
-      - "O'chirish mumkin emas"
+      - "O'chirish audit logidagi consent yozuvlarini ham yo'q qiladi, disable esa loglarni to'xtatadi"
+      - "O'chirilgan ilova yangi rozilik bilan qaytishi mumkin, disable yangi tokenni to'sadi"
+      - "Disable chiqarilgan access tokenlarni bir zumda bekor qiladi, o'chirish esa bunday qilmaydi"
+      - "Uchinchi tomon ilovasini tenantdan o'chirib bo'lmaydi, faqat nashriyot uni olib tashlay oladi"
     answer: 1
     explain: "O'chirilgan ilovaga yana rozilik berilsa, u qaytadi. O'chirib qo'yilgan holat buni to'sadi va dalil ham saqlanadi."
   - q: "Ilova nashriyoti tasdiqlangan (verified), lekin `Mail.Send` so'raydi. Xulosa?"
     options:
-      - "Xavfsiz, chunki tasdiqlangan"
-      - "Zararli, chunki pochta yuboradi"
-      - "Tasdiq nashriyot kimligini bildiradi, ruxsat kengligi va ehtiyoj alohida baholanadi"
-      - "Tekshirish shart emas"
+      - "Xavfsiz: tasdiqlangan nashriyot so'ragan ruxsatlar Microsoft tomonidan tekshirilgan hisoblanadi"
+      - "Zararli: tasdiqlangan bo'lsa ham `Mail.Send` so'ragan ilova firibgarlik uchun yaratilgan"
+      - "Tasdiq faqat nashriyot kimligini bildiradi, ruxsatga ehtiyoj bor-yo'qligi alohida baholanadi"
+      - "Faqat `offline_access` ham so'ralsa tekshiriladi, aks holda `Mail.Send` foydalanuvchisiz ishlamaydi"
     answer: 2
     explain: "Verified publisher kim ekanini tasdiqlaydi; ilovaga shuncha ruxsat kerakmi degan savolga javob bermaydi."
   - q: "`offline_access` scope'i nima beradi?"
     options:
-      - "Internet yo'q paytda ilova ishlaydi"
-      - "Faqat profil ma'lumoti"
-      - "Admin huquqi"
-      - "Ilova refresh token olib, foydalanuvchi qatnashmasdan yangi access token so'ray oladi"
+      - "Qurilmada internet yo'q paytda ham ilova pochta va fayllarning mahalliy nusxasini o'qiydi"
+      - "Foydalanuvchi oflayn bo'lsa, ilova faqat uning profil ma'lumotini ko'ra oladi xolos"
+      - "Foydalanuvchi ruxsatlariga admin darajasidagi qo'shimcha huquq qo'shadi va uni uzaytiradi"
+      - "Refresh token orqali foydalanuvchi qatnashmasdan yangi access token olib turish imkonini"
     answer: 3
     explain: "Refresh token uzoq yashaydi va yangi access token olish uchun ishlatiladi."
 task:
@@ -142,7 +142,7 @@ Microsoft Graph ma'lumotnomasida `Mail.Read`, `Mail.Send` va `Files.ReadWrite.Al
 
 Uchinchi tomon ilovalari ko'rinmas aktivga aylanadi. Har biri uchun: nomi va identifikatori, nashriyot tasdiqlanganmi, qaysi scope'lar, delegated yoki application, kim rozilik bergan (foydalanuvchi yoki admin), nechta foydalanuvchi, oxirgi ishlatilgan vaqt, egasi (tashkilot ichida javobgar kishi). Egasi yo'q ilova egasiz server kabi: hech kim uni yangilamaydi, kerakligini bilmaydi va hodisada savolga javob bermaydi.
 
-Manbalar: identity provayder portali yoki API'si va audit logi. Microsoft qo'llanmasi consent hodisasini audit logidan "Consent to application" harakati bo'yicha qidirishni va `IsAdminContent` qiymatiga qarashni ko'rsatadi. Yozuv kechikib chiqishi mumkin (o'ttiz daqiqadan bir sutkagacha), shuning uchun "logda yo'q" degan xulosa vaqtni hisobga olsin.
+Manbalar: identity provayder portali yoki API'si va audit logi. Microsoft qo'llanmasi consent hodisasini audit logidan "Consent to application" harakati bo'yicha qidirishni va `IsAdminConsent` qiymatiga qarashni ko'rsatadi (playbook matnida u `IsAdminContent` deb yozilgan). Yozuv kechikib chiqishi mumkin (o'ttiz daqiqadan bir sutkagacha), shuning uchun "logda yo'q" degan xulosa vaqtni hisobga olsin.
 
 ### Scope'ni o'qish
 

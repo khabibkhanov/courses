@@ -20,26 +20,26 @@ sources:
 quiz:
   - q: "Xatda SPF `pass`, lekin MAIL FROM domeni `tarqatma.example.net`, From sarlavhasida esa `avtopark.test`. DKIM yo'q. DMARC natijasi?"
     options:
-      - "pass, chunki SPF o'tdi"
-      - "fail, chunki SPF o'tgan domen From domeniga moslashmagan (alignment yo'q)"
-      - "none, chunki DKIM yo'q"
-      - "temperror"
+      - "pass: SPF o'tgani yuboruvchi IP ruxsatli ekanini ko'rsatadi, DMARC uchun shu yetarli"
+      - "fail: SPF o'tgan `tarqatma.example.net` From domeni `avtopark.test` bilan moslashmagan"
+      - "none: DKIM imzosi bo'lmagan xatda DMARC baholanmaydi va domen siyosati qo'llanmaydi"
+      - "temperror: MAIL FROM va From domenlari farq qilsa, baholash keyinroq qayta uriniladi"
     answer: 1
     explain: "DMARC faqat From domeniga moslashgan (aligned) SPF yoki DKIM pass'ni hisoblaydi. Begona domenning SPF'i From haqida hech narsa isbotlamaydi."
   - q: "Xat mailing list orqali o'tdi: ro'yxat uni o'z serveridan yubordi va oxiriga izoh qo'shdi. Eng ehtimoliy natija?"
     options:
-      - "SPF va DKIM ikkalasi ham pass"
-      - "SPF pass, DKIM fail"
-      - "SPF va DKIM ikkalasi ham moslikni yo'qotishi mumkin, DMARC fail"
-      - "DKIM pass, chunki tana imzolanmaydi"
+      - "SPF va DKIM ikkalasi ham pass, chunki ro'yxat xatni asl yuboruvchi nomidan uzatadi"
+      - "SPF pass, DKIM fail: ro'yxat serveri `From` domenining SPF yozuvidan meros oladi"
+      - "SPF moslashmaydi, DKIM o'zgartirishdan buzilishi mumkin: DMARC fail"
+      - "DKIM pass, chunki imzo faqat sarlavhalarni qamraydi va tanaga qo'shilgan satrga sezgir emas"
     answer: 2
     explain: "SPF yuboruvchi IP'ni tekshiradi, u ro'yxat serveriniki. DKIM esa tana hash'ini imzolaydi: qo'shilgan satr imzoni buzadi."
   - q: "`avtopark-hujjat.test` domenidan kelgan xat DKIM bilan imzolangan va DMARC pass. Nima deyish mumkin?"
     options:
-      - "Xat shu domendan vakolat bilan yuborilgan, lekin domen bizniki yoki halol ekani isbotlanmadi"
-      - "Xat xavfsiz"
-      - "Xat Avtopark MChJ'dan"
-      - "DMARC xato ishlagan"
+      - "Xat shu domendan yuborilgan, lekin domen bizniki yoki halol ekani isbotlanmagan"
+      - "Xat xavfsiz: imzo va siyosat tekshiruvi zararli havola hamda biriktirmalarni ham inkor qiladi"
+      - "Xat Avtopark MChJ'dan, chunki qabul qiluvchi server o'xshash domenlarni asosiy domenga bog'laydi"
+      - "DMARC xato ishlagan: nomi `avtopark` bilan boshlanadigan begona domen o'ta olmasligi kerak edi"
     answer: 0
     explain: "DMARC From domenining haqiqiyligini tekshiradi, o'xshash domen esa o'z yozuvlarini e'lon qilishi mumkin. Ko'rinishdagi o'xshashlik alohida tekshiruv talab qiladi."
   - q: "SPF yozuvida `include`, `a`, `mx` kabi DNS so'rovli termlar 11 taga yetdi. RFC 7208 bo'yicha natija?"
@@ -52,18 +52,18 @@ quiz:
     explain: "Baholashda DNS so'rovi qiladigan termlar 10 tadan oshmasligi kerak, oshsa natija permerror."
   - q: "Policy `p=none` bo'lganda DMARC nima beradi?"
     options:
-      - "Soxta xatlar avtomatik rad etiladi"
-      - "Qabul qiluvchidan choralar so'ralmaydi, lekin hisobotlar orqali kim sizning domeningizdan yuborayotgani ko'rinadi"
-      - "DKIM o'chadi"
-      - "SPF talab qilinmaydi va tekshirilmaydi"
+      - "Soxta xatlar qabul qiluvchida avtomatik rad etiladi va jo'natuvchiga xato xabari qaytadi"
+      - "Chora so'ralmaydi, lekin hisobotlarda domen nomidan yuborayotgan manbalar ko'rinadi"
+      - "Xatlar DKIM'siz yuborilsa ham DMARC natijasi har doim pass deb yoziladi va hisobotga kirmaydi"
+      - "SPF va DKIM tekshiruvi to'xtatiladi, qabul qiluvchi faqat domen egasiga nusxa xat yuboradi"
     answer: 1
     explain: "p=none - kuzatuv bosqichi: aggregate hisobotlar yordamida qonuniy manbalar topiladi, keyin siyosat kuchaytiriladi."
   - q: "ARC haqida qaysi gap to'g'ri?"
     options:
-      - "ARC DMARC o'rnini bosadi"
-      - "ARC IETF Internet Standard hisoblanadi"
-      - "ARC tajriba (Experimental) maqomida: vositachi ko'rgan autentifikatsiya natijasini zanjir qilib saqlaydi, qabul qiluvchi vositachiga ishonsagina foyda beradi"
-      - "ARC xat tanasini shifrlaydi"
+      - "ARC DMARC o'rnini bosadi: zanjir butun bo'lsa, qabul qiluvchi xatni DMARC pass deb hisoblaydi"
+      - "ARC IETF Internet Standard bo'lib, qabul qiluvchi uning natijasiga rioya qilishi majburiy"
+      - "ARC Experimental: vositachi ko'rgan natijani saqlaydi va vositachiga ishonilsagina foydali"
+      - "ARC xat tanasini vositachilar orasida shifrlaydi va shu bilan DKIM imzosini saqlab qoladi"
     answer: 2
     explain: "RFC 8617 Experimental. Zanjir butunligi vositachining halolligini isbotlamaydi, ishonch qarori qabul qiluvchida qoladi."
 task:

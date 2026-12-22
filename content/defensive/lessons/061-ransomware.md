@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "`backup.exe` bir daqiqada 80 ta yuqori entropiyali fayl yozdi va detektor alarm berdi. To'g'ri munosabat?"
     options:
-      - "Darhol hostni o'chirish"
-      - "Detektorni o'chirib qo'yish"
-      - "Kontekstni tekshirish: yo'l, imzo, jadval, nishon papka. Qonuniy bo'lsa, faqat shu aniq process va joy uchun tor istisno, canary va tiklash signallari esa qoladi"
-      - "Hamma backup dasturlarini ishonchli deb ro'yxatga kiritish"
+      - "Hostni darhol o'chirish: yuqori entropiyali ommaviy yozuv shifrlashni isbotlaydi"
+      - "Detektorni o'chirish, chunki zaxira dasturi bor serverda u foydali signal bermaydi"
+      - "Yo'l, imzo, jadval va nishonni tekshirib, faqat shu process uchun tor istisno yozish"
+      - "Nomi `backup.exe` bo'lgan hamma dasturni ishonchli ro'yxatga kiritib, alarmni yopish"
     answer: 2
-    explain: "Zaxira dasturi shifrlovchiga o'xshab ko'rinadi. Keng istisno ko'r joy, alarmni o'chirish esa nazoratni yo'qotish."
+    explain: "Zaxira dasturi shifrlovchiga o'xshab ko'rinadi. Tor istisno shu shovqinni yumshatadi, canary va tiklash signallari esa qoladi. Keng istisno ko'r joy, alarmni o'chirish esa nazoratni yo'qotish."
   - q: "Canary faylga tegildi. Nega bu boshqa signallardan kuchliroq?"
     options:
-      - "Canary faylini oddiy ish jarayoni tegmasligi uchun maxsus qo'yilgan: tegilishi kutilmagan"
-      - "Chunki canary hamma shifrlashni to'xtatadi"
-      - "Chunki canary shifrlanmaydi"
-      - "Chunki u faylni zaxiralaydi"
+      - "Unga oddiy ish jarayoni tegmasligi kerak, shuning uchun har tegilish kutilmagan"
+      - "Canary'ga tegilsa, operatsion tizim processni o'zi to'xtatadi"
+      - "Canary fayl shifrlanmaydi, shuning uchun undan boshqa fayllarning kaliti tiklanadi"
+      - "Canary boshqa fayllarning zaxira nusxasini saqlaydi va tiklashni tezlashtirib beradi"
     answer: 0
     explain: "Canary signal beradi, himoya qilmaydi. Indeksator yoki zaxira tegishi mumkin bo'lgani uchun ular oldindan sinovda aniqlanadi."
   - q: "Tiklash nusxalarini o'chirish buyrug'i ko'rildi, shifrlash hali yo'q. Nima qilinadi?"
     options:
-      - "Fayllar shifrlanguncha kutiladi"
-      - "Bu eng erta signallardan biri: darhol tekshiriladi, kim va qaysi process, hostni ajratish qarori tayyorlanadi"
-      - "Ahamiyatsiz, administrator ishi"
-      - "Faqat hisobotga yoziladi"
+      - "Shifrlash dalili paydo bo'lguncha kutiladi, aks holda yolg'on ajratish xavfi katta"
+      - "Erta signal: kim va qaysi process ekani tekshiriladi, ajratish qarori tayyorlanadi"
+      - "Tizim vositasi ishlatilgani uchun administrator ishi deb yopiladi va yozib qo'yilmaydi"
+      - "Hisobotga yozilib, keyingi ish kuni zaxira jamoasi bilan haftalik ko'rikda tekshiriladi"
     answer: 1
     explain: "T1490 tiklashni imkonsiz qilish uchun shifrlashdan oldin bajarilishi mumkin. Rejali zaxira ishimi, tekshirib, tez qaror qabul qilinadi."
   - q: "Hostni tarmoqdan ajratib bo'lmaydi va CISA tavsiyasiga ko'ra quvvatni o'chirish qoldi. Narxi nima?"
     options:
-      - "Hech qanday"
-      - "Zaxira nusxalar o'chadi"
-      - "Disk albatta buziladi"
-      - "Xotiradagi (volatile) dalil yo'qoladi, shuning uchun bu faqat tarmoqdan ajratib bo'lmaganda"
+      - "Narxi yo'q: disk saqlanib qoladi, tergovga kerakli hamma narsa esa diskda turadi"
+      - "Offline zaxira nusxalar ham shu server bilan birga o'chib, tiklab bo'lmay qoladi"
+      - "Shifrlangan fayllar quvvat o'chishi bilan tiklab bo'lmas darajada buziladi"
+      - "Uchuvchan xotiradagi tergov dalili yo'qoladi, shuning uchun bu faqat oxirgi chora"
     answer: 3
     explain: "Guide bu qadamni xotira dalillarini yo'qotishini eslatib, faqat boshqa yo'l bo'lmaganda tavsiya qiladi."
   - q: "Zaxira nusxa bor, lekin tiklash hech qachon sinalmagan. Asosiy xavf?"
     options:
-      - "Zaxira katta joy egallaydi"
-      - "Kerak paytda u to'liq bo'lmasligi, buzilgan yoki hujumchi yeta oladigan joyda bo'lishi mumkin"
-      - "Hech qanday xavf yo'q"
-      - "Antivirus zaxirani o'chiradi"
+      - "Zaxira ko'p joy egallab, ishlab chiqarish serverlarining diskini to'ldirib qo'yishi"
+      - "Kerak paytda nusxa chala, buzuq yoki undan tiklab bo'lmaydigan bo'lib chiqishi"
+      - "Sinalmagan zaxirani antivirus zararli deb hisoblab, avtomatik o'chirib yuborishi"
+      - "Sinov qilinmagan zaxira fayllari hujumchiga ma'lumotni olib chiqish uchun yo'l ochishi"
     answer: 1
     explain: "CISA zaxirani muntazam sinashni tavsiya qiladi. Sinalmagan zaxira taxmin."
 task:
@@ -184,7 +184,7 @@ CISA guide'idagi javob ro'yxati shunday mantiqqa ega: avval ta'sirlangan tizimla
 
 Tiklashda shoshqaloqlik ikkinchi hodisaga olib keladi: guide toza tizimlarni qayta zararlamaslik va zaxiradan tiklashdan oldin yuklovchi (dropper) va boshqa qoldiqlarni aniqlashni eslatadi. Ildiz sabab yopilmagan zaxira tiklash xuddi shu hujumga qayta eshik ochadi (87-dars).
 
-To'lov haqidagi qaror texnik tahlilchiga tegishli emas: huquqiy, moliyaviy va rahbariyat masalasi (88-dars). Tahlilchi faktlarni beradi: nima shifrlangan, zaxira holati, ma'lumot chiqqani haqida dalil bor yoki yo'q. To'lov tiklanishni ham, oshkor qilinmaslikni ham kafolatlamaydi.
+To'lov haqidagi qaror texnik tahlilchiga tegishli emas: huquqiy, moliyaviy va rahbariyat masalasi (90-dars). Tahlilchi faktlarni beradi: nima shifrlangan, zaxira holati, ma'lumot chiqqani haqida dalil bor yoki yo'q. To'lov tiklanishni ham, oshkor qilinmaslikni ham kafolatlamaydi.
 
 ## Misol: signallarni o'lchash
 

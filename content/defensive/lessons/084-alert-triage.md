@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Qoida \"deploy akkaunti sudo ishlatdi\" deb signal berdi. Harakat haqiqatan bo'lgan va egasi chipta bilan rejali deploy ekanini tasdiqlagan. Qaysi qaror?"
     options:
-      - "False positive: qoidani o'chirish kerak"
-      - "True positive: hostni ajratish"
-      - "Benign true positive: tasdiqni biriktirib yopish, takrorlansa tor va muddatli istisno"
-      - "Hech narsa yozmasdan yopish"
+      - "False positive: deploy ishi ruxsatli, demak qoida noto'g'ri ishlagan va o'chiriladi"
+      - "True positive: sudo haqiqatan bajarilgan, shuning uchun host darhol tarmoqdan ajratiladi"
+      - "Benign true positive: tasdiqni biriktirib yopish, takrorlansa tor istisno"
+      - "Shovqin deb izohsiz yopish, chunki egasi tasdiqlagan ish uchun yozuv yuritilmaydi"
     answer: 2
     explain: "Qoida ko'rgan narsa haqiqatan bo'lgan, demak false positive emas. Ruxsat etilgani uchun incident ham emas. Butun qoidani o'chirish begona sudo'ni ham ko'rmay qolishga olib keladi."
   - q: "Ruxsatni faqat akkaunt egasi tasdiqlay oladi, u esa hozir javob bermayapti. Aktiv muhim va kirish muvaffaqiyatli. Nima qilinadi?"
     options:
-      - "Kechgacha kutiladi, keyin false positive deb yopiladi"
-      - "Ruxsat bor deb faraz qilib yopiladi"
-      - "Akkaunt o'chirib tashlanadi"
-      - "Alert yopilmaydi: noma'lum holat yoziladi va eskalatsiya mezoni bo'yicha ko'tariladi"
+      - "Kechgacha javob bo'lmasa, false positive deb yopiladi"
+      - "Kirish muvaffaqiyatli, demak parol egasida deb yopiladi"
+      - "Akkaunt darhol o'chirib tashlanadi, tasdiq keyin so'raladi"
+      - "Yopilmaydi: noma'lum holat yozib qo'yilib, eskalatsiya qilinadi"
     answer: 3
     explain: "Javob yo'qligi ruxsat dalili emas. Muhim aktivda muvaffaqiyatli va tasdiqlanmagan kirish kutib turmaydi. O'chirish esa qaytmas va dalilni yo'qotadi."
   - q: "`Failed password for invalid user ubuntu` satrini ko'rib \"ubuntu akkaunti buzilgan\" degan qoida chiqdi. Nima noto'g'ri?"
     options:
-      - "Hech narsa, urinish buzilishni isbotlaydi"
-      - "Qoida tasvirlagan narsa bo'lmagan: bunday akkaunt yo'q va kirish bo'lmagan"
-      - "Faqat manba IP noto'g'ri"
-      - "Port raqami katta"
+      - "Hech narsa: akkaunt nomi bilan urinish bo'lgani uning buzilganiga yetarli"
+      - "Bunday akkaunt yo'q va kirish bo'lmagan: qoida noto'g'ri"
+      - "Faqat daraja noto'g'ri: urinish ham buzilish, lekin low bo'lishi kerak"
+      - "Akkaunt buzilgan, invalid so'zi iz yashirish uchun"
     answer: 1
-    explain: "`invalid user` akkaunt mavjud emasligini bildiradi, urinish esa muvaffaqiyatli kirish emas. Bu false positive va qoidani tuzatish kerak."
+    explain: "`invalid user` sshd bu nomni yaroqli akkaunt deb qabul qilmaganini bildiradi (odatda bunday akkaunt yo'q), urinish esa muvaffaqiyatli kirish emas. Bu false positive va qoidani tuzatish kerak."
   - q: "Navbatda 40 ta past alert va crown jewel'da bitta yangi alert bor. 800-61r3 ga mos tartib qaysi?"
     options:
-      - "Eng eskisidan boshlash"
-      - "Hammasini bir vaqtda ochish"
-      - "Past alertlarni tekshirmasdan o'chirish"
-      - "Xavf omillari bo'yicha crown jewel'dagini birinchi ko'rish"
+      - "Eng eski alertdan boshlab, kelish tartibida ko'rib chiqish"
+      - "Avval 40 ta past alertni tez yopib, keyin crown jewel'ga o'tish"
+      - "Past alertlarni ommaviy yopib, faqat bittasini qoldirish"
+      - "Xavf omillari bo'yicha crown jewel'dagi alertni birinchi bo'lib ko'rish"
     answer: 3
     explain: "Hujjat birinchi kelganga birinchi xizmat qilmaslikni tavsiya qiladi. Past alertlar ko'rib chiqilmay o'chirilmaydi, ular navbatda qoladi."
   - q: "Nega yopish sababi majburiy maydon bo'lishi kerak?"
     options:
       - "Qaror keyin tekshirilsin va qoida egasi nimani tuzatishni bilsin"
-      - "SIEM litsenziyasi talab qiladi"
-      - "Alert soni kamayadi"
-      - "Tahlilchi tezroq yopadi"
+      - "SIEM sababsiz alertni yopilgan hisoblamay, statistikadan chiqarib tashlaydi"
+      - "Sabab maydoni kunlik yopishlar sonini cheklab turadi"
+      - "Sabab keyingi shunday alertni avtomatik istisno qiladi"
     answer: 0
     explain: "Sababsiz yopish xatoni topishga ham, false positive manbasini tuzatishga ham imkon bermaydi."
   - q: "15 daqiqa tugadi, holat hali aniq emas. To'g'ri qadam?"
     options:
-      - "False positive deb yopish: vaqt tugadi"
-      - "Aniqlanmaguncha cheksiz davom etish"
-      - "Ko'rilgan faktlar va ochiq savollar bilan tergovga o'tkazish yoki eskalatsiya qilish"
-      - "Alertni boshqa tahlilchiga izohsiz berish"
+      - "False positive deb yopish: vaqtida dalil topilmagani hujum yo'qligini ko'rsatadi"
+      - "Aniq hukm chiqmaguncha shu alertda davom etib, qolganlarini surish"
+      - "Faktlar va ochiq savollar bilan tergovga yoki eskalatsiyaga o'tkazish"
+      - "Alertni izohsiz boshqa tahlilchiga berish, u oldingi xulosaga bog'lanmasligi uchun"
     answer: 2
     explain: "Time box navbatni ushlab turish uchun; u qarorni majburan chiqarish emas. Noaniq holat noaniq deb yoziladi va uzatiladi."
 task:

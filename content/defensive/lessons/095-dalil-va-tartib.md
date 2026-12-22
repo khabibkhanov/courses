@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Server shubhali tashqi ulanish bilan ishlab turibdi. Tahlilchi birinchi bo'lib nimani olishi kerak?"
     options:
-      - "Disk image: u eng katta, shuning uchun avval boshlanishi kerak"
-      - "Serverni o'chirib, diskni ajratib olishni"
-      - "Ulanishlar, processlar va xotira: ular o'chishda birinchi yo'qoladi"
-      - "Markaziy log serveridagi eski yozuvlarni"
+      - "Disk image: u eng katta, avval boshlanadi"
+      - "Serverni o'chirib, diskini ajratib olish"
+      - "Ulanishlar, processlar va xotira: ular eng tez yo'qoladi"
+      - "Markaziy log serveridagi eski yozuvlar: hujumchi ularni birinchi o'chiradi"
     answer: 2
     explain: "RFC 3227 tartibi eng uchuvchan manbadan barqarorga boradi. Disk va markaziy log o'sha soatda yo'qolmaydi, ulanish va process jadvali esa bir necha soniyada o'zgaradi. O'chirish ularni butunlay yo'qotadi."
   - q: "Chain of custody jurnalida har yozuv oldingisining hash'ini o'z ichiga oladi. Bu nimani isbotlamaydi?"
     options:
-      - "O'rtadagi yozuv o'zgartirilganini sezishni"
-      - "Jurnal oxiridan kesilmaganini yoki boshidan qayta hisoblanmaganini, agar oxirgi hash tashqarida saqlanmasa"
-      - "Yozuvlar tartibi buzilganini sezishni"
-      - "Bir dalil hash'i o'zgarganini sezishni"
+      - "O'rtadagi yozuv tahrirlanganini sezishni"
+      - "Jurnal kesilmagan yoki qayta hisoblanmaganini"
+      - "Ikki yozuvning o'rni almashtirilib, tartibi buzilganini sezishni"
+      - "Bir yozuvdagi dalil hash'i keyin boshqa qiymatga almashtirilganini sezishni"
     answer: 1
     explain: "Zanjirning o'zi ichki izchillikni ko'rsatadi. Kimdir oxirgi ikki yozuvni olib tashlasa, qolgani hali ham izchil. Oxirgi hash (yoki imzo) boshqa joyda saqlansa, kesish va qayta yozish ko'rinadi."
   - q: "Dalil hash'i yig'ilganda va tekshiruvdan keyin bir xil chiqdi. To'g'ri xulosa qaysi?"
     options:
-      - "Dalil yig'ilgan paytdan beri o'zgarmagan; unda nima bo'lgani to'g'riligi haqida esa bu hech narsa demaydi"
-      - "Ma'lumot rost ekani isbotlandi"
-      - "Dalil sud uchun avtomatik yaroqli"
-      - "Manba tizim buzilmagan bo'lgan"
+      - "Baytlar o'sha paytdan beri o'zgarmagan, mazmun rostligi esa noma'lum"
+      - "Dalil ichidagi log yozuvlari rost va hech kim ularni tahrirlamagan"
+      - "Dalil sudda avtomatik qabul qilinadi, chunki hash xalqaro standart bilan hisoblangan"
+      - "Manba tizim yig'ish paytida buzilmagan va unda begona dastur bo'lmagan"
     answer: 0
     explain: "Hash faqat ikki paytdagi baytlar mosligini ko'rsatadi. Yig'ishdan oldin o'zgartirilgan log ham bir xil hash beradi. Yuridik yaroqlilik tartibga va yurisdiksiyaga bog'liq."
   - q: "Tahlilchi ishlab turgan diskda `tar` bilan butun katalog arxivini yaratmoqchi. RFC 3227 nega ogohlantiradi?"
     options:
-      - "`tar` shifrlamaydi"
-      - "`tar` faqat Windows'da ishlaydi"
-      - "Arxiv juda katta bo'ladi"
-      - "Hamma fayllarni o'qish ularning access time qiymatini o'zgartirishi mumkin, ya'ni dalilning bir qismi buziladi"
+      - "`tar` arxivni shifrlamasdan yozadi"
+      - "`tar` faylning faqat nomini oladi, tarkibini esa alohida o'qish kerak bo'ladi"
+      - "Arxiv dalil omboriga sig'masligi mumkin"
+      - "Fayllarni o'qish access time'ini o'zgartirishi mumkin"
     answer: 3
     explain: "2.2 bo'limi fayllar access time'ini o'zgartiradigan dasturlarni ishlatmaslikni aytadi. Avval image olinadi yoki mount qoidalari nazorat qilinadi."
   - q: "Jurnalda: A yig'di, keyin 'B tekshirdi' yozuvi bor, lekin A dan B ga topshirish yozuvi yo'q. Bu nima?"
     options:
-      - "Hech narsa: jamoada hamma dalilga kira oladi"
-      - "Custody uzilishi: o'sha oraliqda dalil kimda va qanday saqlangani noma'lum, izoh va tuzatuvchi yozuv kerak"
-      - "Dalil soxtalashtirilgani isbotlandi"
-      - "Faqat jurnal formati xatosi"
+      - "Muammo emas: bitta jamoa a'zosi dalilga yozuvsiz kirishi mumkin"
+      - "Custody uzilishi: oraliqni yangi, tushuntiruvchi yozuv bilan qayd etish kerak"
+      - "Dalil soxtalashtirilgani isbotlandi, shuning uchun u tergovdan chiqariladi"
+      - "Format xatosi: A dan B ga topshirish qatorini eski vaqt bilan jimgina qo'shib qo'ysa bo'ladi"
     answer: 1
     explain: "Uzilish soxtalashtirishni isbotlamaydi, lekin kafolatni yo'qotadi. Uni yashirib bo'lmaydi: nima bo'lgani yangi yozuv bilan tushuntiriladi, eski yozuv o'zgartirilmaydi."
   - q: "Tizimni tarmoqdan uzishdan oldin RFC 3227 qanday xavfni eslatadi?"
     options:
-      - "Uzish hech qachon xavfli emas"
-      - "Uzish hash'ni o'zgartiradi"
-      - "Ba'zi zararli dastur tarmoq yo'qolganini sezib dalilni o'chirishga sozlangan bo'lishi mumkin, shuning uchun qaror o'ylab qilinadi"
-      - "Uzilgan hostdan image olib bo'lmaydi"
+      - "Xavf yo'q: uzish dalilga umuman tegmaydi"
+      - "Uzish diskdagi fayllar hash'ini o'zgartiradi"
+      - "Zararli dastur uzilishni sezib, dalilni o'chirishi mumkin"
+      - "Uzilgan hostdan xotira nusxasini ham, disk image'ni ham olib bo'lmay qoladi"
     answer: 2
     explain: "2.2 bo'limi tarmoqdan uzish yoki filtrlash 'deadman switch'larni ishga tushirishi mumkinligini yozadi. Bu containment'ni bekor qilmaydi, lekin uchuvchan dalil imkon qadar oldin olinadi."
 task:

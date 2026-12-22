@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Rahbar \"biz CSF bo'yicha Tier 3 bo'lishimiz kerak, shunda hamma subkategoriya bajarilgan bo'ladi\" deydi. Nima noto'g'ri?"
     options:
-      - "CSF'da Tier yo'q"
-      - "Tier faqat davlat tashkilotlariga tegishli"
-      - "Tier xavfni boshqarish amaliyotining qat'iyligini tavsiflaydi; subkategoriya bajarilganini emas, profil esa aynan natijalarni belgilaydi"
-      - "Tier 4 dan boshlash shart"
+      - "CSF 2.0 da Tier'lar olib tashlangan, o'rniga funksiya ballari kiritilgan"
+      - "Tier 3 yetmaydi: hamma subkategoriya uchun Tier 4 (Adaptive) kerak"
+      - "Tier amaliyot qat'iyligini tavsiflaydi, kerakli natijalarni profil belgilaydi"
+      - "Tier har subkategoriyaga qo'yiladi, umumiy daraja talab qilib bo'lmaydi"
     answer: 2
     explain: "Tier'lar boshqaruv amaliyotining qanchalik tizimli ekanini tavsiflaydi (Partial, Risk Informed, Repeatable, Adaptive). Qaysi natijalar kerakligi Organizational Profile'da yoziladi; Tier uni tanlashda yordam beradi."
   - q: "Jamoa faqat web va Linux loglarini yig'adi. CSF bo'yicha qaysi xulosa to'g'ri?"
     options:
-      - "DE.CM bajarilgan, chunki log yig'ilyapti"
-      - "Ba'zi natijalar qisman: cloud va IdP faoliyati kuzatilmaydi, demak o'sha manbalardagi hujum izi ko'rinmaydi"
-      - "Faqat Recover funksiyasi qolgan"
-      - "CSF log manbalarini baholamaydi, shuning uchun savol ma'nosiz"
+      - "DE.CM bajarilgan: log yig'ish talab qilinadi, web va Linux loglari yig'ilyapti"
+      - "DE.CM qisman: cloud va IdP kuzatilmaydi, u yerdagi iz ko'rinmaydi"
+      - "DE.CM'ga aloqasiz: cloud va IdP'ni GV.SC shartnomasi to'liq yopadi"
+      - "Bu Protect bo'shlig'i: cloud va IdP'da MFA bo'lsa, kuzatuv shart emas"
     answer: 1
     explain: "DE.CM natijalari tarmoq, xodim faoliyati, tashqi provayder va dasturiy muhit monitoringini ajratadi. Laboratoriyada cloud va IdP ssenariylarining izlari yig'ilmagan manbada edi. Log borligi natijani to'liq bajarmaydi."
   - q: "Kichik jamoada xavfsizlik uchun bir kishi bor. Qayerdan boshlash oqilona?"
     options:
-      - "NIST 800-53 ning barcha control'larini joriy qilish"
-      - "SOAR sotib olish"
-      - "IG3 Safeguard'lari bilan boshlash, chunki u eng kuchli"
-      - "CIS IG1 to'plami va CSF profili: inventar, hisoblar, log va zaxira kabi bazaviy natijalar"
+      - "SP 800-53 Rev. 5 dagi hamma control'ni navbat bilan joriy etish"
+      - "Avval SOAR olish: avtomatlashtirish yetishmayotgan nazoratlarni yopadi"
+      - "IG3 dan boshlash: unda hamma Safeguard bor, qayta ish qilinmaydi"
+      - "CIS IG1 va tanlangan CSF natijalari: inventar, hisoblar, log, zaxira"
     answer: 3
     explain: "CIS IG1 ni bazaviy gigiyena sifatida, resursi cheklangan tashkilot uchun ham qo'llanadigan to'plam deb ta'riflaydi. 800-53 katalogi va IG3 boshlanish nuqtasi emas; SOAR ma'lumot va jarayonsiz foyda bermaydi."
   - q: "Auditor \"AU-11 bor\" deb belgilashni so'raydi, chunki logrotate sozlangan. Halol javob qaysi?"
     options:
-      - "Saqlash muddati maqsadga mos belgilanganini va eski yozuv haqiqatan topilishini dalil bilan ko'rsatish kerak; sozlama o'zi bajarilganlik emas"
-      - "Ha, logrotate bor, demak bajarilgan"
-      - "Yo'q, AU-11 faqat magnit lentaga tegishli"
-      - "AU-11 SOC'ga aloqasi yo'q"
+      - "Muddat asoslanganini va eski yozuv topilishini dalil bilan ko'rsatish kerak"
+      - "Ha: logrotate konfiguratsiyasi muddatni belgilaydi, bu to'liq dalil"
+      - "Yo'q: AU-11 faqat o'zgarmas (WORM) saqlash bilan bajariladi"
+      - "AU-11 SOC ishi emas: savol tizim administratoriga berilishi kerak"
     answer: 0
     explain: "AU-11 audit yozuvlarini saqlash haqida. Konfiguratsiya borligi yozuv saqlanib, qidirib topilishini isbotlamaydi. Tekshiruv dalili kerak."
   - q: "Gap tahlilida ikki bo'shliq: RS.MA-01 (0 -> 2, vazn 4) va ID.AM-01 (2 -> 3, vazn 5). `(maqsad - joriy) x vazn` qoidasida qaysi oldin?"
     options:
-      - "ID.AM-01, chunki vazni katta"
+      - "ID.AM-01: vazni 5, 4 dan katta"
       - "RS.MA-01: 2 x 4 = 8, ID.AM-01: 1 x 5 = 5"
-      - "Ikkalasi teng"
-      - "Funksiya tartibi bo'yicha har doim Identify oldin"
+      - "Teng: ikkalasida ham bo'shliq bor"
+      - "ID.AM-01: Identify funksiyasi oldin turadi"
     answer: 1
     explain: "Bu kursdagi sodda ustuvorlik balli. Funksiyalar ketma-ket bosqich emas, shuning uchun tartib vazn va bo'shliqdan chiqadi; haqiqiy qarorda bog'liqlik (inventarsiz monitoring ishlamaydi) ham hisobga olinadi."
   - q: "Profilni kim tuzadi va nimaga tayanadi?"
     options:
-      - "Faqat vendor hisoboti"
-      - "Har safar NIST beradigan tayyor profil, o'zgartirmasdan"
-      - "Tashkilot o'z missiyasi, manfaatdor tomonlar, tahdid va talablarga tayanib; Community Profile asos bo'lishi mumkin"
-      - "Faqat penetration test natijasi"
+      - "Vositalar vendori: u qaysi natijalar yoqilganini biladi, profil uning hisobotidan ko'chiriladi"
+      - "NIST har soha uchun majburiy tayyor profil beradi, tashkilot uni o'zgartirmasdan qabul qiladi"
+      - "Tashkilot missiyasi, tahdid va talablariga tayanadi; Community Profile asos bo'ladi"
+      - "Pentest guruhi: topilmalar maqsad profili, tuzatilgani joriy profil"
     answer: 2
     explain: "CSF profili tashkilot sharoitiga moslanadi; Community Profile boshlang'ich asos bo'la oladi, lekin o'zining maqsad profili o'rnini bosmaydi."
 task:

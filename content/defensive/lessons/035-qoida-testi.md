@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Regressiya namunasi nima uchun kerak?"
     options:
-      - "Qoida sintaksisini tekshirish uchun"
-      - "Bir marta ushlangan yoki o'tkazib yuborilgan holat keyingi o'zgarishda yana buzilmasligini kafolatlash uchun"
-      - "Qoidani tezlashtirish uchun"
-      - "Alertlar sonini kamaytirish uchun"
+      - "Qoida sintaksisi va majburiy metadata maydonlari to'g'riligini tekshirish"
+      - "Ilgari o'tkazib yuborilgan yoki FP bergan holat qayta paydo bo'lmasligini tekshirish"
+      - "Qoidaning katta log hajmida qancha vaqtda ishlashini har o'zgarishda o'lchash"
+      - "Ishlab chiqarishdagi oylik alert sonini oldindan bashorat qilish"
     answer: 1
     explain: "Incident yoki xatodan olingan namuna doimiy testga aylanadi va keyingi tuning uni buzsa CI yiqiladi."
   - q: "Faqat ijobiy testi bor qoida qanday xatoni o'tkazib yuboradi?"
     options:
-      - "Hamma hodisaga alert beradigan qoidani"
-      - "Sintaksis xatosini"
-      - "id yo'qligini"
-      - "Noto'g'ri sanani"
+      - "Haddan tashqari keng, hammasiga alert beradigan qoidani"
+      - "YAML sintaksisi buzilib, umuman o'qilmaydigan qoidani"
+      - "id maydoni yo'qligi yoki UUID formatiga mos kelmasligini"
+      - "Chegarasi juda baland bo'lib, hujum namunasida jim qoladigan qoidani"
     answer: 0
     explain: "Juda keng qoida ijobiy testdan bemalol o'tadi. Uni salbiy namuna ushlaydi."
   - q: "Chegara `gte: 5` bo'lsa, eng foydali salbiy namuna qaysi?"
     options:
-      - "Umuman hodisasiz ro'yxat"
-      - "Boshqa log turidagi hodisalar"
-      - "50 ta rad etish"
-      - "Aynan 4 ta rad etish"
+      - "Hodisasiz bo'sh ro'yxat, chunki qoida unda mutlaqo jim qolishi shart"
+      - "Boshqa log turidan olingan va qoidaga aloqasi yo'q hodisalar to'plami"
+      - "Bir daqiqada 50 ta rad etish, chunki katta son chegarani yaxshi sinaydi"
+      - "Oyna ichida chegaradan bitta kam, ya'ni aynan 4 ta rad etish"
     answer: 3
     explain: "Chegaradan bitta kam namuna shart aniq joyida ekanini tekshiradi."
   - q: "Sigma spetsifikatsiyasiga ko'ra qaysi holatda qoidaga yangi id berish maqsadga muvofiq?"
     options:
-      - "Sarlavhadagi imlo xatosi tuzatilganda"
-      - "description kengaytirilganda"
-      - "Qoida logikasi tubdan o'zgarganda"
-      - "Repozitoriyda papka o'zgarganda"
+      - "Sarlavhadagi imlo xatosi tuzatilib, matn mazmuni aniqroq qilinganda"
+      - "description kengaytirilib, falsepositives ro'yxatiga yangi band qo'shilganda"
+      - "Qoida logikasi tubdan o'zgarib, endi boshqa xatti-harakatni aniqlaganda"
+      - "Qoida fayli repozitoriyda boshqa papkaga ko'chirilganda"
     answer: 2
     explain: "Katta mantiqiy o'zgarish, hosila va birlashtirish holatlarida yangi id va related bilan bog'lash tavsiya etiladi."
   - q: "CI'da konvertatsiya bosqichi nimani tekshirmaydi?"
     options:
-      - "Backend qoidani tarjima qila olishini"
-      - "Tarjima qilingan so'rov SIEM'dagi haqiqiy maydonlarda kutilgan hodisalarni topishini"
-      - "Pipeline fayli topilishini"
-      - "Qo'llab-quvvatlanmagan konstruksiya xatosini"
+      - "Backend qoida konstruksiyalarini tarjima qila olishini"
+      - "Tarjima qilingan so'rov SIEM'da kutilgan hodisalarni topishini"
+      - "Ko'rsatilgan pipeline fayli topilishi va qoidaga qo'llanishini"
+      - "Qo'llab-quvvatlanmagan correlation turi xato bilan to'xtashini"
     answer: 1
     explain: "Muvaffaqiyatli konvertatsiya faqat so'rov hosil bo'lganini bildiradi. Maydon nomlari mos kelmasa, so'rov jim qoladi."
   - q: "Review'dan o'tgan qoidaning status'i `experimental`. Uni darhol navbatga ulashdan oldin nima qilish ma'qul?"
     options:
-      - "Jim rejimda ishlatib, alert soni va precision'ni o'lchash"
-      - "Level'ni critical qilish"
-      - "Testlarni o'chirish"
-      - "id'ni o'zgartirish"
+      - "Jim rejimda ishlatib, real ma'lumotda alert soni va precision'ni navbatga tushirmasdan o'lchash"
+      - "Level'ni critical qilib, tahlilchilar e'tiborini darhol shu qoidaga qaratish"
+      - "Testlar o'tgani uchun status'ni stable qilib, to'g'ridan-to'g'ri navbatga ulash"
+      - "Yangi id berib, eski qoida bilan related orqali bog'lab qo'yish"
     answer: 0
     explain: "Sintetik namunalar real shovqinni ko'rsatmaydi; bosqichli joriy etish haqiqiy FP'ni navbat to'lmasdan ochib beradi."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Kechasi skaner 0 ta topilma ko'rsatdi, ertalab bucket 20 daqiqa ochiq bo'lib yana yopilgan. Nima uchun ko'rinmadi?"
     options:
-      - "Davriy holat tekshiruvi ikki o'lchov orasidagi o'zgarishni ko'rmaydi: o'zgarish hodisasini kuzatish kerak"
-      - "Chunki bucket ochilishi konfiguratsiya emas"
-      - "Skaner faqat server diskini tekshiradi"
-      - "Chunki hisobot faqat kritik topilmalarni ko'rsatadi"
+      - "Davriy tekshiruv ikki o'lchov orasidagi o'zgarishni ko'rmaydi: hodisani kuzatish kerak"
+      - "Bucket'ning ochilishi konfiguratsiya emas, ma'lumot amali, shuning uchun posture qoidasiga kirmaydi"
+      - "Skaner resursning faqat yaratilish paytidagi shablonini baholaydi, keyingi holatni o'qimaydi"
+      - "Yopilgan bucket topilmasi skaner tarixidan avtomatik o'chiriladi, shuning uchun 0 ko'rinadi"
     answer: 0
     explain: "Holat tekshiruvi surat. Qisqa umr ko'rgan o'zgarish CloudTrail hodisasi yoki konfiguratsiya tarixidan ko'rinadi."
   - q: "Account darajasida Block Public Access to'liq yoqilgan, bucket darajasida o'chiq. Natija?"
     options:
-      - "Bucket darajasi ustun, ochiq"
-      - "S3 eng cheklovchi birikmani qo'llaydi, ya'ni account sozlamasi baribir himoya qiladi"
-      - "Sozlamalar bir-birini bekor qiladi"
-      - "Faqat ACL'lar ta'sir qiladi"
+      - "Bucket sozlamasi ustun, chunki u resursga yaqinroq, demak bucket ommaviy bo'ladi"
+      - "S3 eng cheklovchi birikmani qo'llaydi, shuning uchun account sozlamasi bucket'ni himoya qiladi"
+      - "Ikki daraja ziddiyatli bo'lsa S3 ikkalasini ham e'tiborsiz qoldirib, bucket policy'ni qo'llaydi"
+      - "Account sozlamasi faqat undan keyin yaratilgan bucket'larga ta'sir qiladi, eskisi ochiq qoladi"
     answer: 1
     explain: "AWS hujjatiga ko'ra access point, bucket va account sozlamalari farqli bo'lsa, eng cheklovchisi qo'llanadi. Bucket darajasidagi topilma shuning uchun kontekst bilan baholanadi."
   - q: "`sg-app` da 443 port `0.0.0.0/0` uchun ochiq. To'g'ri baho?"
     options:
-      - "Har ochiq port kritik topilma"
-      - "Xizmat ommaviy veb bo'lsa kutilgan holat; qoida 80 va 443 ni alohida ko'radi, egasi va maqsad yozilgan bo'lishi kerak"
-      - "Portni darhol yopish kerak"
-      - "Konfiguratsiya tekshiruvi portni ko'ra olmaydi"
+      - "Har qanday `0.0.0.0/0` qoidasi kritik: port raqamidan qat'i nazar hodisa ochiladi"
+      - "Ommaviy HTTPS xizmati uchun kutilgan holat bo'lishi mumkin: egasi va maqsadi yozilsin"
+      - "443 shifrlangan port bo'lgani uchun har qanday resursda, ma'lumotlar bazasida ham xavfsiz"
+      - "Portni darhol auto-fix bilan yopib, egasiga keyin xabar berish kerak"
     answer: 1
     explain: "Ochiqlik maqsadga bog'liq. Boshqaruv va baza portlari ochiqligi boshqa masala."
   - q: "Prod saytning bucket'i ataylab ommaviy. Auto-fix Block Public Access yoqsa nima bo'ladi?"
     options:
-      - "Sayt ishlamay qolishi mumkin: bunday resurs uchun avtomatik tuzatish emas, egasi bilan CDN orqasiga o'tkazish rejasi"
-      - "Hech narsa o'zgarmaydi"
-      - "Sayt tezlashadi"
-      - "Faqat log yozuvi o'zgaradi"
+      - "Sayt ishlamay qolishi mumkin: avval egasi bilan bucket'ni CDN orqasiga o'tkazish rejasi kerak"
+      - "Sayt ishlayveradi, chunki Block Public Access faqat yangi obyektlarga ta'sir qiladi"
+      - "Sayt ishlayveradi: mavjud bucket policy ruxsati Block Public Access sozlamasidan ustun turadi"
+      - "S3 yozuvlari to'xtaydi, lekin ommaviy o'qish avvalgidek davom etadi va foydalanuvchi sezmaydi"
     answer: 0
     explain: "Tuzatish ham o'zgarish: uzilishga olib kelishi mumkin. Teg yoki ro'yxat bilan istisno va egasi ko'rsatiladi."
   - q: "`StopLogging` chaqirildi, auto-fix darhol `StartLogging` qildi. Ish tugadimi?"
     options:
-      - "Ha, log qayta yozilyapti"
-      - "Ha, agar trail multi-region bo'lsa"
-      - "Yo'q, trailni butunlay o'chirish kerak"
-      - "Yo'q: kim va nega o'chirgani tekshiriladi, o'chiq davr logi qaytmaydi"
+      - "Ha: log qayta yozilyapti, demak CloudTrail tiklandi va topilma yopilishi mumkin"
+      - "Ha, agar trail multi-region bo'lsa: boshqa region yozuvlari o'chiq davrni to'ldiradi"
+      - "Yo'q: trail buzilgan deb o'chirib, yangisini yaratmaguncha ma'lumot ishonchsiz bo'ladi"
+      - "Yo'q: kim va nega o'chirgani tekshiriladi, o'chiq turgan davr logi esa qaytmaydi"
     answer: 3
     explain: "Sozlama tuzaldi, hodisa emas. Kim o'chirgani va oraliqda nima bo'lgani alohida savol."
   - q: "Posture topilmasi `critical`, lekin resurs test akkauntida va ma'lumot yo'q. Nima ustuvorlikni belgilaydi?"
     options:
-      - "Faqat qoida darajasi"
-      - "Topilmalar soni"
-      - "Qoida darajasi, internetdan yetib bo'lishi, ma'lumot qiymati va egasi birga"
-      - "Topilmaning yoshi"
+      - "Qoidaning `critical` darajasi: u kontekstdan mustaqil va birinchi navbatda bajariladi"
+      - "Shu qoida bo'yicha barcha akkauntlardagi topilmalar soni: ko'pi birinchi bo'lib tuzatiladi"
+      - "Qoida darajasi internetdan yetib bo'lish, ma'lumot qiymati va egasi bilan birga baholanadi"
+      - "Topilmaning yoshi: eng eski yozuv har doim eng xavflisi hisoblanib, navbat boshiga qo'yiladi"
     answer: 2
     explain: "Daraja boshlang'ich taxmin. Ekspozitsiya va ma'lumot qiymati tartibni o'zgartiradi (4-darsdagi crown jewels)."
 task:

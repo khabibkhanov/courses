@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`source.ip` maydoni ba'zi manbada bo'sh. Normalizator nima qilishi kerak?"
     options:
-      - "\"-\" yoki \"0.0.0.0\" yozishi"
-      - "Maydonni umuman qo'ymasligi: yo'qlik haqiqiy, soxta qiymat esa qidiruv va guruhlashni buzadi"
-      - "Server IP'sini yozishi"
-      - "Hodisani o'chirishi"
+      - "Manzil o'rniga \"0.0.0.0\" yozishi"
+      - "Maydonni umuman qo'ymasligi, yo'qlikni yo'qlik holida qoldirishi"
+      - "Hodisani qabul qilgan serverning IP manzilini manba sifatida yozib qo'yishi"
+      - "Hodisani omborga yozmay tashlab yuborishi"
     answer: 1
     explain: "Soxta qiymat guruhlashda bitta \"manba\" bo'lib chiqadi va yolg'on korrelyatsiya yaratadi. Yo'q maydon yo'qligicha qoladi, lekin qoida yozuvchi buni bilishi kerak."
   - q: "`event.outcome=failure` bo'yicha qidiruv firewall'ning `deny` hodisalarini topmadi. Nega bu xato emas?"
     options:
-      - "Firewall loglari normallashtirilmaydi"
-      - "`deny` har doim muvaffaqiyat"
-      - "Qoidadagi ruxsat etilgan qiymat `failure` emas, `denied`"
-      - "Natija (outcome) hamma hodisada bo'lmaydi: bu yerda ruxsat yoki rad `event.type` (`denied`) bilan bildirilgan"
+      - "Firewall loglari ECS turkumlariga kirmaydi, ularni faqat xom matn bo'yicha qidirish mumkin"
+      - "ECS `deny` ni muvaffaqiyatli amal deb biladi va doim `success` yozishni talab qiladi"
+      - "Ruxsat etilgan qiymat `denied`: firewall `event.outcome=denied` deb yozgan bo'ladi"
+      - "Natija hamma hodisada bo'lmaydi, rad `event.type` bilan bildirilgan"
     answer: 3
     explain: "`event.outcome` ishlab chiqaruvchi nuqtai nazaridan muvaffaqiyat yoki muvaffaqiyatsizlik; ma'nosi bo'lmagan hodisada to'ldirilmaydi. `denied` alohida `event.type` qiymati."
   - q: "Normalizatsiyadan keyin asl logni o'chirish mumkinmi?"
     options:
-      - "Ha, ECS hamma narsani saqlaydi"
+      - "Ha, ECS manbaning hamma maydonini o'z nomlariga yo'qotishsiz ko'chiradi"
       - "Ha, agar parse foizi 100 bo'lsa"
-      - "Yo'q: xaritalash maydonni yo'qotishi yoki noto'g'ri tanlashi mumkin, tergov va qayta ishlash uchun asl yozuv kerak"
-      - "Faqat Windows loglarida"
+      - "Yo'q, xaritalash yo'qotishli yoki xato bo'lishi mumkin"
+      - "Faqat Windows loglarida, chunki ularning asl nusxasi hostda qoladi"
     answer: 2
     explain: "Normalizatsiya talqin. Talqindagi xatoni asl yozuvsiz tuzatib bo'lmaydi."
   - q: "OCSF'da `class_uid` 3002 nimani bildiradi?"
     options:
-      - "Authentication klassi"
-      - "Network Activity"
-      - "Process Activity"
-      - "Muvaffaqiyatsiz hodisa"
+      - "Identity & Access Management ichidagi Authentication"
+      - "Identity & Access Management ichidagi akkaunt o'zgarishlari"
+      - "Tarmoq ulanishlarini tavsiflaydigan Network Activity"
+      - "Parol xato bo'lib tugagan har qanday muvaffaqiyatsiz hodisa"
     answer: 0
     explain: "3002 Identity & Access Management kategoriyasidagi Authentication klassi. Network Activity 4001, Process Activity 1007. Natija klass raqamida kodlanmaydi."
   - q: "Ikki parser bir xil login yozuvini `user.name=A.Karimov` va `user.name=a.karimov` qilib chiqardi. Asosiy xavf?"
     options:
-      - "Disk ko'proq ishlatiladi"
+      - "Indeksda ikki xil qiymat saqlanib, disk sarfi ikki baravar oshib ketadi"
       - "Guruhlash va korrelyatsiya bir odamni ikki kishi deb sanaydi"
-      - "ECS tekshiruvi o'tmaydi"
-      - "Hech qanday xavf yo'q"
+      - "ECS tekshiruvi katta harfli `user.name` li yozuvni rad etadi"
+      - "Xavf yo'q: qidiruv tizimi foydalanuvchi nomida registrni har doim e'tiborsiz qoldiradi"
     answer: 1
     explain: "Nom bir xil bo'lsa ham qiymat shakli farq qilsa bog'lanmaydi. Normalizatsiya faqat maydon nomi emas, qiymat ko'rinishini ham qamraydi."
   - q: "Ilovangizda `locked` natijasi bor. ECS'ga qanday xaritalash mantiqiy?"
     options:
       - "`event.outcome` ga `locked` yozish"
-      - "`success` deb yozish"
-      - "`event.outcome=failure`, sababni alohida maydonda (masalan `event.reason`) saqlash"
-      - "Hodisani tashlab yuborish"
+      - "`event.outcome=success` deb yozish"
+      - "`event.outcome=failure`, sabab `event.reason` da"
+      - "ECS'da bunday natija yo'qligi uchun hodisani omborga yozmay tashlab yuborish"
     answer: 2
     explain: "`event.outcome` faqat `success`, `failure`, `unknown`. Tafsilot yo'qolmasligi uchun sabab alohida maydonda saqlanadi."
 task:
@@ -175,7 +175,7 @@ Uch manbaning login yozuvi uchun jadval shunday ko'rinadi:
 | `event.outcome` | `Failed` yoki `Accepted` | hodisa raqami (`4625` yoki `4624`) | `result` maydoni |
 | sabab | xabar matni | `Status`, `SubStatus` | `reason` |
 
-Jadvalning har katagi qaror. `invalid user` so'zi akkaunt umuman yo'qligini bildiradi, oddiy `Failed password` esa akkaunt bor, parol noto'g'ri. Umumiy sxemada bu farq yo'qolsa, spraying tahlilida muhim belgi yo'qoladi: uni alohida maydonda saqlang.
+Jadvalning har katagi qaror. `invalid user` so'zi odatda akkaunt yo'qligini bildiradi (qoida bilan rad etilgan akkauntda ham chiqadi, 12-dars), oddiy `Failed password` esa akkaunt yaroqli, parol noto'g'ri. Umumiy sxemada bu farq yo'qolsa, spraying tahlilida muhim belgi yo'qoladi: uni alohida maydonda saqlang.
 
 ### Bir nechta foydalanuvchili hodisalar
 
@@ -255,7 +255,7 @@ console.log("source.ip'siz muvaffaqiyatsiz kirish:", soc.q(norm, "event.category
 source.ip'siz muvaffaqiyatsiz kirish: 4
 ```
 
-Ikki xil hujum shakli bir jadvalda: `203.0.113.20` bitta akkauntni ko'p marta sinagan (brute force), `203.0.113.11`-`13` esa ko'p akkauntni kam marta (spraying). Ikkinchi qator muhim: manzilsiz muvaffaqiyatsiz kirishlar `by source.ip` guruhlashida **umuman ko'rinmaydi**. Lab `stats by` kalit maydoni yo'q qatorni tashlaydi. Guruhlashdan oldin nechta yozuv kalitsiz ekanini tekshiring.
+Ikki xil hujum shakli bir jadvalda: `203.0.113.20` bitta akkauntni ko'p marta sinagan (brute force), `203.0.113.11`-`13` esa ko'p akkauntni kam marta (spraying). Jadval ostidagi satr muhim: manzilsiz muvaffaqiyatsiz kirishlar `by source.ip` guruhlashida **umuman ko'rinmaydi**. Lab `stats by` kalit maydoni yo'q qatorni tashlaydi. Guruhlashdan oldin nechta yozuv kalitsiz ekanini tekshiring.
 
 Tahlilchi qarori: shu jadvaldan keyin `by source.ip` natijasiga tayanib "boshqa manba yo'q" deb yozmaydi. U avval manzilsiz yozuvlarni `by host.name` yoki `by user.name` bo'yicha alohida ko'radi va hisobotda bu to'rt yozuv manzil bo'yicha tahlilga kirmaganini qayd qiladi.
 

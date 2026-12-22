@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Yangi (foydalanuvchi, IP) juftligi bo'yicha 22 ta natija chiqdi, 21 tasi mobil provayder manzillari. Eng to'g'ri yaxshilash?"
     options:
-      - "Hammasini incident qilish"
-      - "Barqarorroq belgi bo'yicha solishtirish (mamlakat, ASN, qurilma holati) va shu bilan qanday holat yashirinishini yozish"
-      - "Mobil foydalanuvchilarni doimiy istisno qilish"
-      - "Ovni to'xtatish"
+      - "Barcha 22 natijaga incident ochish: har yangi manba xavf"
+      - "Mamlakat, ASN yoki qurilma kabi barqaror belgi bilan solishtirib, ko'r nuqtani yozish"
+      - "Mobil qurilmadan kiradiganlarni ov va detection'dan doimiy chiqarish"
+      - "Kalitga soat va daqiqani qo'shib, har kirishni alohida juftlik qilish"
     answer: 1
     explain: "IP tez o'zgaradi, shuning uchun kalit juda nozik. Barqarorroq kalit shovqinni kamaytiradi, lekin o'sha mamlakat ichidagi hujumchini ko'rmaydi; bu chegara hisobotga yoziladi."
   - q: "Lateral movement ovida beshta SMB ulanishdan to'rttasi yangi juftlik, beshinchisi (ws-103 dan fs01) baseline'da bor. Nimadan xulosa qilinadi?"
     options:
-      - "Beshinchisi xavfsiz, chunki oldin ham bo'lgan"
-      - "Yangi juftlik usuli foydasiz"
-      - "Yangi juftlik ma'lum yo'ldan yurgan harakatni ko'rmaydi; fan-out va jarayon yoki servis yozuvi bilan to'ldiriladi"
-      - "fs01 ni baseline'dan o'chirish kerak"
+      - "Beshinchi ulanish xavfsiz: baseline'da bor juftlikni hujumchi ishlata olmaydi"
+      - "Yangi juftlik usuli foydasiz, chunki bitta tanish yo'l butun natijani bekor qiladi"
+      - "Usul tanish yo'ldagi harakatni ko'rmaydi; fan-out va servis yozuvi bilan to'ldiriladi"
+      - "fs01'ni baseline'dan o'chirib tashlash kerak, shunda usul har qanday harakatni ko'radi"
     answer: 2
     explain: "Tanish yo'l orqali harakat yangilik belgisi bermaydi. Boshqa o'lchov (qisqa vaqtda manzillar soni) va endpoint dalili shu bo'shliqni yopadi."
   - q: "Ota domen bo'yicha noyob subdomen soni yuqori. Bu qaysi holatda ham bo'ladi?"
     options:
-      - "Faqat DNS tunnel paytida"
-      - "Faqat DNSSEC yoqilganda"
-      - "Faqat phishing paytida"
-      - "CDN yoki shunga o'xshash xizmatlar tasodifiy nomlar bersa, shuning uchun uzunlik, host soni va so'rov turi bilan birga o'qiladi"
+      - "Faqat DNS tunnel paytida: qonuniy xizmatlar bir domen ostida ko'p noyob nom yaratmaydi"
+      - "Faqat rezolverda DNSSEC tekshiruvi yoqilganda, imzo yozuvlari yangi nom hisoblanganda"
+      - "Faqat phishing kampaniyasida, har qurbonga alohida havola subdomeni yuborilganda"
+      - "CDN kabi xizmat tasodifiy nomlar berganda; uzunlik va manba soni bilan o'qiladi"
     answer: 3
     explain: "Ko'p noyob nom qonuniy xizmatlarda ham uchraydi. Birikma belgisi aniqroq, lekin u ham isbot emas."
   - q: "`m.ergasheva` akkaunti bilan boshqa mamlakatdan muvaffaqiyatli kirish topildi, MFA talab qilinmagan, qurilma boshqarilmagan. Birinchi to'g'ri xulosa?"
     options:
-      - "Bu haqiqiy akkaunt kirishi shubhali: foydalanuvchi va manba tekshiriladi, oldin shu manbadan urinishlar qidiriladi, holat eskalatsiya qilinadi"
-      - "Parol to'g'ri kiritilgani uchun qonuniy"
-      - "Akkaunt albatta buzilgan, hech narsa tekshirilmaydi"
-      - "MFA talab qilinmagani uchun tizim xatosi, xavfsizlikka aloqasi yo'q"
+      - "Shubhali: foydalanuvchi, manba va oldingi urinishlar tekshirilib, eskalatsiya qilinadi"
+      - "Qonuniy: parol to'g'ri kiritilgan va sessiya ochilgan, demak egasining o'zi kirgan"
+      - "Akkaunt buzilgani isbotlangan: foydalanuvchidan so'ramasdan uning hosti qayta o'rnatiladi"
+      - "Faqat MFA sozlamasi xatosi: nazorat jamoasiga beriladi, kirishning o'zi tekshirilmaydi"
     answer: 0
     explain: "T1078 aynan haqiqiy ma'lumot bilan kirishni anglatadi, parolning to'g'riligi hech narsani oqlamaydi. Lekin safar yoki yangi qurilma ham mumkin, tekshiruv shart."
   - q: "Sekin DNS kanali soatiga bir necha qisqa so'rov yuborsa, nima uchun hajm va uzunlik chegaralari ko'rmaydi?"
     options:
-      - "DNS shifrlanadi"
-      - "Har bir o'lchov oddiy foydalanish darajasida qoladi; davriylik va uzoq muddatli noyob nomlar sonini alohida o'lchash kerak"
-      - "Sysmon DNS yozmaydi"
-      - "Sekin kanal DNS'da mumkin emas"
+      - "DNS so'rovlari shifrlangani uchun SIEM nom uzunligi va sonini umuman hisoblay olmaydi"
+      - "Har o'lchov oddiy darajada qoladi; davriylik va uzoq muddatli nom soni o'lchanadi"
+      - "Sysmon va rezolver qisqa nomli so'rovlarni yozmaydi, shuning uchun ma'lumot yetib kelmaydi"
+      - "DNS kanali faqat katta hajmda ishlaydi, soatiga bir necha so'rov ma'lumot tashimaydi"
     answer: 1
     explain: "ATT&CK DNS beacon'lari kam muloqot qilishi mumkinligini aytadi. Hajm chegarasi tez kanalni ushlaydi, sekinini emas."
   - q: "Ov natijasida hech narsa topilmadi. Nima yozilmaydi?"
     options:
-      - "Gipoteza va doira"
-      - "Qaysi so'rov ishlatilgani"
-      - "Tarmoqda hujum yo'q degan umumiy xulosa"
-      - "Qaysi manba yetishmagani"
+      - "Gipoteza, ATT&CK texnikasi, baseline davri va tekshirilgan vaqt"
+      - "Ishlatilgan so'rov va shovqinni kamaytirishda nima yo'qotilgani"
+      - "Butun tarmoqda hech qanday hujum yo'q degan umumiy xulosa"
+      - "Qaysi manba yetishmagani va qaysi savol ochiq qolgani"
     answer: 2
     explain: "Xulosa faqat tekshirilgan xulq, doira va ma'lumotga tegishli. Umumiy tozalik haqida da'vo asossiz."
 task:

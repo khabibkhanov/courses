@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Yangi firewall siyosati `corp -> internet` uchun hech qanday qoida yozmagan va default `deny`. Joriy etishdan oldin kechagi flow loglarini siyosatdan o'tkazdingiz va 268 ta guruh rad etilishi ko'rindi. Eng to'g'ri qaror qaysi?"
     options:
-      - "Siyosatni darhol yoqish: rad etilgan hamma narsa shubhali"
-      - "Rad etilgan guruhlarni egalari va maqsadi bo'yicha saralab, kerakli egress'ni tor qoida bilan ochish, keyin auditni takrorlash"
-      - "Default'ni `allow` qilish, shunda hech narsa uzilmaydi"
-      - "Flow loglarini o'chirish: ular chalg'itadi"
+      - "Siyosatni darhol yoqish: rad etilgan guruhlar shubhali, tekshirilsin"
+      - "Rad etilganlarni egasi bilan saralab, tor qoida ochib, qayta audit qilish"
+      - "Default'ni `allow` qilib, zararli yo'llarnigina `deny` bilan yopish"
+      - "Rad etilgan hamma guruhga `any` portli `allow` qo'shib, keyin toraytirish"
     answer: 1
     explain: "Audit siyosat nimani uzishini ko'rsatadi, nima zararli ekanini emas. Kechagi oddiy veb trafigi ham shu ro'yxatda. Default'ni `allow` qilish esa default deny'ning butun ma'nosini yo'qotadi."
   - q: "Ikki ish stansiyasi bir xil VLAN va subnet'da. Zonalar orasidagi firewall'da `corp -> corp` deny qoidasi bor. Bu qoida ikkalasi orasidagi SMB ulanishini to'xtatadimi?"
     options:
-      - "Ha, deny qoidasi zonadagi hamma trafikka tegadi"
-      - "Ha, agar qoida ro'yxatda birinchi bo'lsa"
-      - "Yo'q, chunki SMB shifrlangan"
-      - "Yo'q: bir segment ichidagi trafik zonalararo firewall'dan o'tmaydi, buning uchun host firewall yoki switch darajasidagi izolyatsiya kerak"
+      - "Ha, `deny` qoidasi zonadagi har bir paketga, qayerdan o'tsa ham, tegadi"
+      - "Ha, agar bu qoida ro'yxatda har qanday `allow` qoidasidan oldin turgan bo'lsa"
+      - "Yo'q, chunki SMB shifrlangan va firewall uning portini aniqlay olmaydi"
+      - "Yo'q: bir segment ichidagi trafik zonalararo firewall'dan o'tmaydi"
     answer: 3
     explain: "Paket faqat marshrutlanadigan chegaradan o'tsa, chegaradagi qurilma uni ko'radi. Model hamma juftlikni tekshiradi, real tarmoqda esa L2 ichidagi trafik firewall'ga yetib bormaydi."
   - q: "Qoidalar tartibi: 1) `allow corp -> servers 443,445`; 2) `deny ws-101 -> db01`. Dispetcher stansiyasi `ws-101` db01 ga 445 bilan ulana oladimi?"
     options:
-      - "Ha, birinchi mos kelgan qoida yutadi, ikkinchisi bu port uchun hech qachon ishlamaydi"
-      - "Yo'q, deny har doim allow'dan ustun"
-      - "Yo'q, chunki aniqroq manbali qoida ustun turadi"
-      - "Javob firewall ishlab chiqaruvchisidan qat'i nazar har doim noma'lum"
+      - "Ha: birinchi mos kelgan `allow` qaror beradi, `deny`gacha yetmaydi"
+      - "Yo'q: `deny` ro'yxatda qayerda tursa ham `allow` dan ustun keladi"
+      - "Yo'q: manbasi aniq host bo'lgan qoida zona qoidasidan ustun"
+      - "Faqat 443 bilan: 445 ikkinchi `deny` qoidasiga tushadi"
     answer: 0
     explain: "Bu darsdagi model va ko'p firewall tartibli ro'yxatni yuqoridan pastga o'qiydi. Aniq istisnoni umumiy ruxsatdan oldin yozish kerak. Ba'zi mahsulotlar boshqacha ustunlik ishlatadi, shuning uchun hujjatni tekshiring."
   - q: "Zero trust haqida qaysi gap NIST SP 800-207 ruhiga mos?"
     options:
       - "Ofis tarmog'idagi qurilma ishonchli, tashqaridagisi ishonchsiz"
-      - "VPN qo'yilsa, ichki tarmoqdagi tekshiruv kerak emas"
-      - "Tarmoqdagi joylashuv o'z-o'zidan ishonch bermaydi: kirish har sessiya uchun siyosat va holat asosida beriladi"
-      - "Zero trust bitta mahsulot sotib olish bilan tugaydigan loyiha"
+      - "VPN orqali kirgan foydalanuvchini ichkarida qayta tekshirmaslik"
+      - "Joylashuv ishonch bermaydi: har sessiyada kirish tekshiriladi"
+      - "VLAN orasida firewall bo'lsa, identity tekshiruvi shart emas"
     answer: 2
     explain: "800-207 tarmoqdagi joylashuvga asoslangan yashirin ishonchni rad etadi. Segmentatsiya zero trust'ning bir qismi bo'lishi mumkin, lekin uni to'liq almashtirmaydi."
   - q: "Siyosatda oltinchi qoida bor: `allow ws-101 -> ws-102 445`. Undan yuqorida `deny corp -> corp` turibdi. Nima qilish kerak?"
     options:
-      - "Hech narsa, qoida zararsiz chunki ishlamaydi"
-      - "Qoidani yo egasiga qaytarib sababini aniqlash, yo o'chirish: soyadagi qoida niyat bilan haqiqat farq qilayotganini ko'rsatadi"
-      - "Uni ro'yxat oxiriga ko'chirish"
-      - "`deny` qoidasini o'chirish"
+      - "Hech narsa qilmaslik: ishlamaydigan qoida zararsiz"
+      - "Egasidan sababini aniqlab, qoidani tuzatish yoki o'chirish"
+      - "Ro'yxat oxiriga ko'chirib, kelajak uchun zaxirada saqlash"
+      - "Ishlashi uchun `deny corp -> corp` qoidasini olib tashlash"
     answer: 1
     explain: "Kimdir bu ruxsatni kerak deb yozgan. Yoki ish haligacha buzilgan va u boshqa yo'l topgan, yoki ehtiyoj yo'qolgan. Ikkalasida ham qarash kerak."
   - q: "Segmentatsiyadan keyin buzilgan bitta dispetcher stansiyasidan ma'muriy portlar orqali yetib boriladigan aktivlar 41 tadan 4 taga tushdi. Bu nimani isbotlaydi?"
     options:
-      - "Hujum endi imkonsiz"
-      - "Qolgan 4 ta server himoyalangan"
-      - "Aniqlash qoidalari endi kerak emas"
-      - "Modeldagi qoidalar bo'yicha portlar orqali yetib borish yo'li qisqardi; ochiq qolgan yo'llar va ilova darajasidagi zaiflik hali ham tekshirilishi kerak"
+      - "Hujumchi qolgan yo'llar bilan hech narsaga erisha olmasligini"
+      - "Qolgan 4 ta server endi himoyalangan va ularni alohida kuzatish shart emasligini"
+      - "Lateral movement aniqlash qoidalari endi ortiqcha bo'lib, o'chirish mumkinligini"
+      - "Modeldagi port yo'llari qisqardi; ochiqlari hali tekshirilishi kerak"
     answer: 3
     explain: "Model faqat tarmoq ruxsatini hisoblaydi. Ruxsat etilgan 443 yoki 445 orqali parol o'g'irlash, zaiflik yoki noto'g'ri huquq baribir ishlaydi."
 task:

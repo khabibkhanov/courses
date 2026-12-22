@@ -6,7 +6,7 @@ summary: "Himoya sohasidagi rollar (NICE Framework), xavfsiz uy laboratoriyasi, 
 duration: 45
 sources:
   - id: nist-nice
-    note: "NICE Framework: kategoriyalar va Protection and Defense ish rollari; komponentlar 2.2.0 (2025-04-28)"
+    note: "NICE Framework: kategoriyalar va Protection and Defense ish rollari; komponentlar 2.2.0 (2026-04-28)"
   - id: security-onion
     note: "Security Onion: bepul va ochiq platforma; 3-versiya hujjatidagi minimal uskuna talablari"
   - id: wazuh
@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Ish beruvchiga eng ishonchli ko'rinadigan namuna qaysi?"
     options:
-      - "O'nta vosita nomi sanalgan ro'yxat"
-      - "O'z laboratoriyasidagi iz bo'yicha qisqa hisobot: faktlar, dalil, cheklov va tavsiya"
-      - "Begona saytni skanerlash natijasi"
-      - "Ko'chirilgan qoidalar to'plami"
+      - "O'ttizta vosita va buyruq nomi daraja bilan sanalgan ro'yxat"
+      - "O'z laboratoriyasidagi izdan fakt, dalil va cheklovli hisobot"
+      - "Ruxsat so'ramay skanerlangan begona saytdan topilgan zaifliklar hisoboti"
+      - "Ommaviy repozitoriydan olingan, sinalmagan qoidalar to'plami"
     answer: 1
     explain: "Yozma namuna fikrlash va halollikni ko'rsatadi. Ruxsatsiz skanerlash esa qonunbuzarlik va rad etilish sababi."
   - q: "Uy laboratoriyasida qoida nima?"
     options:
-      - "Istalgan IP ni sinash mumkin, agar zarar bo'lmasa"
-      - "Real ish joyi loglarini uyga olib kelish qulay"
-      - "Faqat o'zingizga tegishli yoki yozma ruxsat berilgan tizim, sintetik yoki ommaviy o'quv ma'lumoti"
-      - "Jamoat Wi-Fi mashq uchun yaxshi"
+      - "Zarar yetkazmasa, internetdagi istalgan IP ni tekshirsa bo'ladi"
+      - "Ish joyining real loglarini uyda mashq uchun ishlatish"
+      - "O'zingizniki yoki ruxsatli tizim hamda sintetik yoki o'quv ma'lumoti"
+      - "Jamoat Wi-Fi'da passiv tinglash ruxsatsiz ham mumkin"
     answer: 2
     explain: "Ruxsatsiz kirish 278-2 doirasiga tushishi mumkin; ish loglari shaxsga doir ma'lumot va ish beruvchi mulki."
   - q: "CySA+ haqida 2026-yil dekabr holatiga to'g'risi?"
     options:
-      - "Imtihon faqat amaliy, savolsiz"
-      - "Sertifikat ish topishni kafolatlaydi"
-      - "Hech qanday tajriba tavsiya qilinmaydi"
-      - "Joriy versiya CS0-004; CompTIA to'rt yilga yaqin tahlilchi tajribasini tavsiya qiladi"
+      - "V3 ham, V4 ham chiqmagan: joriy versiya CS0-002, imtihon faqat amaliy"
+      - "Sertifikat olgan nomzodga SOC ishi kafolatlanadi va tajriba so'ralmaydi"
+      - "CS0-004 joriy; 4 yil tajriba majburiy shart"
+      - "Joriy versiya CS0-004; 4 yilga yaqin tajriba tavsiya qilinadi"
     answer: 3
     explain: "CompTIA sahifasi shunday yozadi: V4 2026-06-23 da chiqdi, tavsiya etilgan tajriba 4 yilga yaqin. Bu kirish sharti emas, tavsiya."
   - q: "NICE Framework nimaga yordam beradi?"
     options:
-      - "Ish rollari va ularning vazifa, bilim, ko'nikmalarini umumiy tilda ta'riflashga"
-      - "Litsenziya berishga"
-      - "Oylik belgilashga"
-      - "SIEM tanlashga"
+      - "Ish rollarining vazifa, bilim va ko'nikmasini umumiy tilda ta'riflash"
+      - "Mutaxassisga rol bo'yicha rasmiy litsenziya berish va uni davriy ravishda yangilash"
+      - "Har bir ish roli uchun oylik maosh oralig'ini va lavozim darajasini belgilash"
+      - "SOC uchun SIEM va boshqa vositalarni talablar bo'yicha solishtirib tanlash"
     answer: 0
     explain: "Framework atamalar lug'ati. U rolni tasdiqlamaydi va sertifikat bermaydi."
   - q: "Hisobotda \"hujumchi shubhasiz xodim edi\" yozilgan. Nima qilasiz?"
     options:
-      - "Qoldiraman, ishonchli eshitiladi"
-      - "Xulosaga ko'proq sifat qo'shaman"
-      - "Faktni (IP, vaqt, hisob) taxmindan ajrataman, ishonch darajasi va muqobil izoh yozaman"
-      - "Ismini ham qo'shaman"
+      - "Qoldiraman: qat'iy xulosa rahbariyatga tez qaror qabul qilishga yordam beradi"
+      - "Akkaunt nomi yetarli dalil, shuning uchun \"shubhasiz\"ni saqlab, vaqtni qo'shaman"
+      - "Faktni taxmindan ajratib, ishonch darajasi va muqobil izoh yozaman"
+      - "Xodim ismi va lavozimini qo'shib, gapni kuchaytiraman"
     answer: 2
     explain: "Akkaunt harakati odam harakati ekanini isbotlamaydi. Ortiqcha qat'iy ifoda ishonchni yo'qotadi."
 task:
@@ -59,7 +59,7 @@ task:
   prompt: |
     `review(text)` funksiyasini yozing. Ommaga chiqariladigan yozma namunadagi muammolar ro'yxatini qaytaring (satrlar massivi), tartibsiz bo'lsa ham bo'ladi:
     - quyidagi sarlavhalardan qaysi biri yo'q bo'lsa `"yo'q: <nom>"`: `Qamrov`, `Vaqt chizig'i`, `Dalil`, `Cheklovlar`, `Tavsiya` (sarlavha `## <nom>` satri);
-    - hujjat oralig'ida yoki xususiy bo'lmagan har bir IPv4 uchun `"ip: <manzil>"`. Ruxsat etilgan: `192.0.2.x`, `198.51.100.x`, `203.0.113.x`, `10.x.x.x`, `192.168.x.x`;
+    - quyidagi ruxsat etilgan hujjat va xususiy oraliqlarga kirmaydigan har bir IPv4 uchun `"ip: <manzil>"`. Ruxsat etilgan: `192.0.2.x`, `198.51.100.x`, `203.0.113.x`, `10.x.x.x`, `192.168.x.x`;
     - `.example` bilan tugamaydigan har bir email uchun `"email: <manzil>"`.
   lang: ts
   starter: |
@@ -104,7 +104,7 @@ Bu dars va'da bermaydi. U rollarni ajratadi, xavfsiz mashq joyi va ish namunasi 
 
 ### NICE Framework
 
-NIST NICE Framework (komponentlar versiyasi 2.2.0, 2025-04-28) kiberxavfsizlik ishini vazifa, bilim va ko'nikma orqali ta'riflaydi. NICCS dagi kategoriyalar: Oversight and Governance, Design and Development, Implementation and Operation, Protection and Defense, Investigation. Protection and Defense ish rollari va kursdagi mos bo'limlar (moslik kurs talqini):
+NIST NICE Framework (komponentlar versiyasi 2.2.0, 2026-04-28) kiberxavfsizlik ishini vazifa, bilim va ko'nikma orqali ta'riflaydi. NIST komponentlaridagi beshta kategoriya: Oversight and Governance, Design and Development, Implementation and Operation, Protection and Defense, Investigation (NICCS portali Cyberspace Effects va Cyberspace Intelligence bilan yettita ko'rsatadi). Protection and Defense ish rollari va kursdagi mos bo'limlar (moslik kurs talqini):
 
 | Ish roli | Kursda yaqin mavzu |
 |---|---|

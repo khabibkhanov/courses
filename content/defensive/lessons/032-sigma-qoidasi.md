@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Selection ichida `EventID: 4769` va `TicketEncryptionType: '0x17'` yozilgan. Ular qanday bog'lanadi?"
     options:
-      - "OR: bittasi mos kelsa yetarli"
-      - "AND: bitta map ichidagi barcha maydonlar birga bajarilishi kerak"
-      - "Tartib bilan: avval biri, keyin ikkinchisi"
-      - "Condition aytmaguncha bog'lanmaydi"
+      - "OR: map ichidagi juftliklardan bittasi mos kelsa, blok rost hisoblanadi"
+      - "AND: bitta map ichidagi barcha juftliklar bitta hodisada birga bajarilishi shart"
+      - "Tartib bilan: avval `EventID`, keyin boshqa hodisada ikkinchi maydon tekshiriladi"
+      - "Bog'lanish `condition` da `and` yoki `or` yozilmaguncha aniqlanmay turadi"
     answer: 1
     explain: "Sigma'da map ichidagi juftliklar AND, ro'yxat ichidagi qiymatlar yoki map'lar OR bilan bog'lanadi."
   - q: "`CommandLine|contains: [delete, shadows]` nimaga mos keladi?"
     options:
-      - "Faqat ikkala so'z birga bo'lsa"
-      - "Faqat `delete shadows` ketma-ket bo'lsa"
-      - "Faqat katta-kichik harf aynan mos bo'lsa"
-      - "Ikkala so'zdan istalgan biri bo'lsa; ikkalasini talab qilish uchun `contains|all`"
+      - "Faqat ikkala so'z birga bo'lsa, chunki bitta maydonga berilgan ro'yxat AND bo'ladi"
+      - "Faqat `delete shadows` ketma-ketligiga, so'zlar orasi ham aynan mos bo'lishi shart"
+      - "Ikkalasidan biriga, lekin katta-kichik harf qoidadagidek aynan yozilgan bo'lsa"
+      - "Ikkalasidan istalgan biriga, chunki qiymatlar ro'yxati standart holatda OR bilan bog'lanadi"
     answer: 3
     explain: "Ro'yxat standart holatda OR. `all` modifier'i uni AND'ga aylantiradi. Qiymatlar standartda registrga sezgir emas."
   - q: "Qoidaga `filter` qo'shildi: `ServiceName: InventarAgent` va `not`. Qanday ko'r nuqta paydo bo'ldi?"
     options:
-      - "Hech qanday, chunki nom aniq"
-      - "Qoida endi hech qachon ishlamaydi"
-      - "Shu nomdagi har qanday servis, fayl yo'li qanday bo'lishidan qat'i nazar, o'tkazib yuboriladi"
-      - "Faqat katta harfli nomlar o'tadi"
+      - "Ko'r nuqta yo'q: servis nomi aniq yozilgani uchun faqat o'sha bitta fayl chiqariladi"
+      - "Qoida butunlay jim bo'ladi, chunki `not` butun `selection` natijasini inkor qiladi"
+      - "Shu nomli har qanday servis, fayli qayerda bo'lsa ham, o'tib ketadi"
+      - "`InventarAgent` o'rnatilgan hostlardagi boshqa barcha servislar ham ko'rinmay qoladi"
     answer: 2
     explain: "Istisno faqat nomga tayanadi. Yo'l, imzo yoki host sharti qo'shilmasa, nomni bir xil qo'ygan har qanday fayl yopiladi."
   - q: "`logsource` nima uchun kerak?"
     options:
-      - "Qoida qaysi turdagi loglarga qo'llanishini aytadi; konverter va muhit moslamasi shu asosda indeks va maydonlarni tanlaydi"
-      - "Alert kimga borishini"
-      - "Qoida muallifini"
-      - "Log qancha saqlanishini"
+      - "Qaysi turdagi logga qo'llanishini, konverter indeks va maydonni shunga qarab tanlaydi"
+      - "Alert qaysi navbatga va qaysi jamoaga yo'naltirilishini hamda kim javobgar ekanini"
+      - "Qaysi indeks va serverdan o'qishni qat'iy belgilaydi, konverter uni o'zgartira olmaydi"
+      - "Qoidaga mos kelgan loglar qancha muddat saqlanishi va kimga ochiq bo'lishini"
     answer: 0
     explain: "category, product va service mantiqiy manbani tasvirlaydi. Real indeks va maydon nomlariga o'tkazish konvertatsiya sozlamasida qilinadi."
   - q: "Qoida real muhitda bir marta ham alert bermadi, lab'da esa ishlaydi. Eng ehtimolli texnik sabab qaysi?"
     options:
-      - "Sigma real muhitda ishlamaydi"
-      - "Condition'da `and` ishlatilgan"
-      - "Level noto'g'ri"
-      - "Maydon nomlari yoki logsource moslamasi o'sha muhitdagi ma'lumotga mos emas"
+      - "Sigma formati `EventID` kabi sonli qiymatli shartlarni real SIEM'ga o'gira olmaydi"
+      - "`condition` dagi `and` real backend'da OR ga aylanib, qidiruv bo'sh natija beradi"
+      - "`level` past qo'yilgani uchun SIEM mos hodisalarni natijaga umuman chiqarmaydi"
+      - "Maydon nomlari yoki logsource moslamasi o'sha muhit ma'lumotiga mos emas"
     answer: 3
     explain: "Qidirilayotgan maydon boshqacha nomlansa, shart jim yolg'on bo'ladi: xato xabari chiqmaydi. Shuning uchun maydon xaritasi haqiqiy namunada sinaladi."
   - q: "`condition: selection and not filter_machine` da `not` nimaga tegishli?"
     options:
-      - "Butun ifodaga"
-      - "Faqat `filter_machine` blokiga: `not` `and` dan kuchliroq bog'lanadi"
-      - "`selection` blokiga"
-      - "Keyingi qoidaga"
+      - "Butun `selection and filter_machine` ifodasiga, chunki `not` eng oxirida qo'llanadi"
+      - "Faqat `filter_machine` blokiga, chunki `not` operatori `and` operatoridan kuchliroq bog'lanadi"
+      - "Ikkala blokka alohida, ya'ni `not selection and not filter_machine` deb o'qiladi"
+      - "`selection` ga, chunki `not` o'zidan oldin turgan operandga tegishli bo'ladi"
     answer: 1
     explain: "Spetsifikatsiya ustuvorligi: or, and, not, x of, qavs (eng kuchsizdan eng kuchliga)."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Loglarda hash zanjiri bor. Hujumchi o'rtadagi bitta yozuvni o'zgartirdi, keyingi xeshlarni qayta hisoblamadi. Tekshiruv nimani ko'rsatadi?"
     options:
-      - "Hech narsa: zanjir faqat o'chirishni topadi"
-      - "Zanjir shu yozuvda buziladi: saqlangan xesh yozuvdan qayta hisoblanganiga mos emas"
-      - "Faqat oxirgi yozuv xato"
-      - "Shifr ochilmaydi"
+      - "Hech narsani: tahrir sezilmaydi"
+      - "Shu yozuvda zanjir buziladi: xesh mos kelmaydi"
+      - "Faqat oxirgi yozuvdagi xesh xato chiqadi, tahrir o'rnini aniqlab bo'lmaydi"
+      - "Yozuvlar ochilmay qoladi, chunki zanjir ularni oldingi xesh bilan shifrlaydi"
     answer: 1
     explain: "Har xesh yozuv va oldingi xeshdan hisoblanadi. Mazmun o'zgarsa, qayta hisoblangan qiymat saqlanganiga mos kelmaydi va birinchi buzilgan o'rin ko'rinadi."
   - q: "Hujumchi oxirgi 200 yozuvni kesib tashladi. Qolgan zanjir ichki jihatdan butunmi?"
     options:
-      - "Yo'q, har doim buziladi"
-      - "Zanjir umuman hisoblanmaydi"
-      - "Ha: kesilganini faqat tashqarida saqlangan oxirgi xesh yoki yozuvlar soni ko'rsatadi"
-      - "Faqat UDP'da butun"
+      - "Yo'q: qolgan xeshlar ham buziladi"
+      - "Yo'q: birinchi yozuvdagi `GENESIS` qiymati yozuvlar sonini o'zida saqlab turadi"
+      - "Ha: buni faqat tashqaridagi head yoki son ko'rsatadi"
+      - "Ha, va buni hech narsa ko'rsatmaydi"
     answer: 2
     explain: "Qolgan har juft mos keladi. Head yoki sonni boshqa ishonch chegarasida (digest, boshqa akkaunt) saqlamasangiz, kesish ko'rinmaydi."
   - q: "Hujumchi hamma yozuvni o'zgartirib, zanjirni boshidan qayta hisobladi. Nima uni ushlaydi?"
     options:
-      - "U nazorat qilmaydigan kalit bilan imzolangan yoki tashqarida saqlangan digest"
-      - "Zanjirning o'zi"
-      - "Yozuvlarni siqish"
-      - "Tezroq disk"
+      - "Uning qo'li yetmaydigan joyda saqlangan yoki imzolangan digest"
+      - "Zanjirning o'zi: qayta hisoblangan xeshlar boshqacha ko'rinadi"
+      - "Har yozuvga qo'shilgan ikkinchi, uzunroq xesh algoritmi bilan hisoblash"
+      - "Yozuvlarni siqib saqlash, chunki siqilgan faylni qayta yozib bo'lmaydi"
     answer: 0
     explain: "Zanjirni istalgan kishi qayta hisoblay oladi. Imzo kaliti yoki tashqi nusxa hujumchining qo'lida bo'lmasagina qayta yozish aniqlanadi."
   - q: "S3 Object Lock'da compliance rejimi governance'dan nimasi bilan farq qiladi?"
     options:
-      - "Compliance'da hech narsa yozib bo'lmaydi"
-      - "Governance'da hech kim o'chira olmaydi"
-      - "Farq faqat narxda"
-      - "Compliance'da muddat tugagunicha hech kim, jumladan root ham, versiyani o'chira yoki o'zgartira olmaydi"
+      - "Compliance'da bucket butunlay qulflanib, yangi obyekt ham yozib bo'lmaydi"
+      - "Compliance'da faqat root o'chira oladi"
+      - "Compliance muddatni qisqartirishga ruxsat beradi, governance esa bermaydi"
+      - "Compliance'da root ham muddatgacha versiyani o'chira olmaydi"
     answer: 3
     explain: "Governance'da maxsus ruxsati bor foydalanuvchi chetlab o'tishi mumkin. Compliance'da retention rejimi o'zgarmaydi va muddat qisqartirilmaydi."
   - q: "Loglarni compliance rejimida 7 yilga qulflash taklif qilindi, ichida login va IP bor. Asosiy xavf?"
     options:
-      - "Hash zanjiri ishlamaydi"
-      - "Xato qulflangan shaxsga doir ma'lumotni muddat tugagunicha o'chirib bo'lmaydi; muddat maqsadga mos bo'lishi shart"
-      - "Ombor tez o'qiladi"
-      - "Faqat narx kamayadi"
+      - "Hash zanjiri va digest ishlamay qoladi"
+      - "Ortiqcha shaxsiy ma'lumotni muddatgacha o'chirib bo'lmaydi"
+      - "Object Lock shaxsiy ma'lumotli fayllarni rad etadi"
+      - "Tergovchi loglarni o'qiy olmaydi"
     answer: 1
     explain: "WORM qaytarib bo'lmaydigan qaror. O'RQ-547 muddatni maqsad bilan bog'laydi, shuning uchun muddat oldindan asoslanadi va avval governance rejimida sinab ko'riladi."
   - q: "`aws cloudtrail validate-logs` qaysi shartda ishlaydi?"
     options:
-      - "Fayllar istalgan joyga ko'chirilgan bo'lsa ham"
-      - "Faqat lokal diskdagi nusxada"
-      - "Log va digest fayllari CloudTrail yetkazgan S3 joyida bo'lsa"
-      - "Faqat trail o'chiq bo'lsa"
+      - "Fayllar boshqa joyga ko'chirilgan, ammo digest'lar yonida bo'lsa"
+      - "Log va digest fayllari lokal diskka yuklab olingan bo'lsa"
+      - "Log va digest fayllari CloudTrail yetkazgan S3 joyida tursa"
+      - "Trail avval to'xtatilgan va yangi fayllar kelmayotgan bo'lsa"
     answer: 2
     explain: "Hujjatga ko'ra CLI ko'chirilgan yoki yuklab olingan fayllarni tekshirmaydi; boshqa joydagi fayl uchun o'z tekshiruvchingiz kerak."
 task:

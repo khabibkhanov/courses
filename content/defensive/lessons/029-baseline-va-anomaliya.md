@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Oxirgi 8 kunlik trafik (MB): 12, 9, 11, 10, 13, 11, 10, 400. 400 ni o'rtacha va standart og'ish bilan baholasak z = 2.5 chiqadi va 3 chegarasidan o'tmaydi. Nega?"
     options:
-      - "400 aslida normal qiymat"
-      - "Chetga chiqqan qiymatning o'zi o'rtacha va standart og'ishni shishirib, o'zini yashiradi"
-      - "z-score faqat manfiy qiymatlarni ko'radi"
-      - "Ma'lumot juda ko'p"
+      - "400 shu tarix uchun normal qiymat, chunki u uch sigma qoidasidan o'tmagan"
+      - "400 ning o'zi o'rtacha va standart og'ishni shishirib, o'z ballini pasaytiradi"
+      - "z-score faqat normal taqsimotda hisoblanadi, boshqa ma'lumotda 3 dan oshmaydi"
+      - "Chegara 3 emas, 3.5 bo'lishi kerak edi, shunda 400 anomal deb topilardi"
     answer: 1
     explain: "Bu masking: tekshirilayotgan qiymat o'lchov asosiga kirib, markazni va tarqalishni o'ziga tortadi. Mediana va MAD bitta katta qiymatga deyarli sezgir emas."
   - q: "Akkaunt ro'yxatidagi baseline soat 05:00 uchun har kuni 0 xato login ko'rsatadi, bugun esa 33 ta. MAD = 0. To'g'ri xulosa?"
     options:
-      - "Ball hisoblab bo'lmaydi, demak hodisa normal"
-      - "Ball cheksiz, avtomatik bloklash kerak"
-      - "Bu slotda tarqalish yo'q, z-score qo'llanmaydi; alohida qoida (masalan mutlaq chegara) bilan baholanadi"
-      - "Tarixni o'chirib, qaytadan yig'ish kerak"
+      - "Ball hisoblab bo'lmadi, demak bu slot uchun hodisa odatiy deb yopiladi"
+      - "MAD 0 bo'lgani uchun ball cheksiz: manba darhol avtomatik bloklanishi kerak"
+      - "Tarqalish nol, z-score ishlamaydi: mutlaq chegara kabi alohida qoida kerak"
+      - "Tarix yaroqsiz: uni o'chirib, bugungi 33 tani ham qo'shib qaytadan yig'ish kerak"
     answer: 2
     explain: "Nolga bo'lish imkonsiz, \"ball yo'q\" degani \"xavf yo'q\" emas. Nol tarixli slotlarda mutlaq chegara va boshqa signallar ishlaydi."
   - q: "Modelda tashqi trafik bo'yicha 6 ta host anomal chiqdi, ulardan 5 tasining bugungi hajmi 1 MB dan kichik. Nima qilish kerak?"
     options:
-      - "Nisbiy ballga mutlaq minimal hajm shartini qo'shish: statistik farq hamma vaqt ahamiyatli farq emas"
-      - "Barchasini incident deb ochish"
-      - "MAD o'rniga o'rtachaga qaytish"
-      - "Baseline'ni bekor qilish"
+      - "Ball yoniga mutlaq minimal hajm (ahamiyat) shartini qo'shish"
+      - "Oltitasini ham incident deb ochish: ball 3.5 dan yuqori"
+      - "O'rtacha va standart og'ishga qaytish: ular doim kam alert beradi"
+      - "Eng katta balli hostni istisnoga qo'shib, qolgan beshtasini tekshirish"
     answer: 0
     explain: "Tarix deyarli nol bo'lsa, bir necha yuz kilobayt ham juda katta ball beradi. Ahamiyat chegarasi ball bilan birga qo'llanadi."
   - q: "Birinchi marta ko'rilgan `user + davlat` juftligi nima?"
     options:
-      - "Akkaunt buzilganining isboti"
-      - "Har doim e'tiborsiz qoldiriladigan shovqin"
-      - "Faqat yangi xodimlarda bo'ladi"
-      - "Tekshirishga loyiq signal; safar, VPN yoki yangi operator ham shunday ko'rinadi"
+      - "Akkaunt buzilganining isboti, chunki tarixda bunday juftlik hech bo'lmagan"
+      - "Shovqin: yangi juftlik deyarli har doim mobil tarmoqdan, ularni yopaverish mumkin"
+      - "Baseline xatosi: to'g'ri yig'ilgan tarixda yangi juftlik paydo bo'lmasligi kerak"
+      - "Tekshirishga arziydigan signal: safar yoki VPN ham shunday ko'rinadi"
     answer: 3
     explain: "Yangi obyekt \"tarixda yo'q\" degan gapni aytadi, zararli degan gapni emas. Kontekst (qurilma, MFA, keyingi amallar) qarorni belgilaydi."
   - q: "Hujumchi bir oy davomida kuniga sal ko'proq ma'lumot yuklab, hajmni asta oshirdi. Sirpanuvchi 30 kunlik baseline nima qiladi?"
     options:
-      - "Albatta ushlaydi"
-      - "Asta o'sgan qiymatlarni \"odatiy\" ga qo'shib yuborishi mumkin, shuning uchun uzun davr yoki tengdoshlar bilan solishtirish ham kerak"
-      - "Alertlarni ko'paytiradi"
-      - "Hech qanday ma'lumot saqlamaydi"
+      - "Albatta ushlaydi, chunki 30 kunlik mediana hujumdan oldingi darajada qotib turadi"
+      - "Asta o'sishni \"odatiy\"ga qo'shib yuborishi mumkin: boshqa taqqoslash ham kerak"
+      - "Har kuni alert beradi, chunki har yangi qiymat kechagisidan katta bo'ladi"
+      - "Ushlaydi, chunki asta o'sishda MAD nolga tushib, ball keskin ko'tariladi"
     answer: 1
     explain: "Baseline ko'rganini normal deb qabul qiladi. Uzunroq oyna, muzlatilgan etalon davr yoki peer group taqqoslashi shu ko'r nuqtani kamaytiradi."
   - q: "T1078 (Valid Accounts) faoliyatini aniqlashda baseline nega foydali?"
     options:
-      - "Chunki parol to'g'ri bo'lgani uchun faqat xatti-harakat odatdan farqi ko'rinishi mumkin"
-      - "Chunki baseline parolni tekshiradi"
-      - "Chunki to'g'ri akkaunt bilan hech narsa qilib bo'lmaydi"
-      - "Chunki zararli fayl albatta yaratiladi"
+      - "Parol to'g'ri, shuning uchun farq ko'pincha vaqt, qurilma kabi xatti-harakatda ko'rinadi"
+      - "Baseline ishlatilgan parolning o'g'irlanganini uning xeshidan aniqlab beradi"
+      - "Qonuniy akkaunt bilan zararli amal qilib bo'lmaydi, faqat login vaqti qoladi"
+      - "Bunda zararli fayl albatta qoladi, baseline esa uning hajmini o'lchab beradi"
     answer: 0
     explain: "Qonuniy hisob bilan kirishda login muvaffaqiyatli va ko'pincha zararli fayl yo'q. Qoladigani vaqt, manba, qurilma va amallardagi g'ayrioddiylik."
 task:

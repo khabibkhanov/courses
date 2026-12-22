@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "`YANGILOVCHI.EXE-1A2B3C4D.pf` Prefetch papkasida bor, run count 2. Qaysi xulosa asosli?"
     options:
-      - "Kim va qaysi argument bilan ishga tushirgani ma'lum"
-      - "Shu nomli dastur shu tizimda ishga tushirilgan va oxirgi vaqtlari qayd qilingan; kim va nima uchun esa boshqa manbadan"
-      - "Fayl faqat yuklab olingan, ishga tushmagan"
-      - "Dastur zararli ekani isbotlandi"
+      - "Dasturni kim va qaysi argument bilan ishga tushirgani"
+      - "Shu nomli dastur ishga tushirilgan, kim va nima uchun esa noma'lum"
+      - "Fayl faqat yuklab olingan: run count yuklab olishlar sonini bildiradi, ishga tushirishni emas"
+      - "Dastur zararli ekani isbotlandi: Prefetch faqat shubhali dasturlar uchun yaratiladi"
     answer: 1
     explain: "Prefetch nom, hash, ishga tushirishlar soni va vaqtlarni saqlaydi. Foydalanuvchi va buyruq satri u yerda yo'q, zararlilik esa fayl tahliliga bog'liq."
   - q: "Serverda `.pf` fayli topilmadi. Dastur ishlamaganmi?"
     options:
-      - "Ha, Prefetch hamma narsani yozadi"
-      - "Ha, chunki fayl yo'q"
-      - "Yo'q: Prefetch o'chirilgan, sozlamada yoqilmagan yoki o'chirib tashlangan bo'lishi mumkin, yo'qlik dalil emas"
-      - "Yo'q, demak fayl tizimi buzilgan"
+      - "Ha: Prefetch har bir ishga tushirishni yozadi"
+      - "Ha: serverda `.pf` yo'qligi yetarli dalil"
+      - "Yo'q: Prefetch o'chiq yoki fayl o'chirilgan bo'lishi mumkin"
+      - "Yo'q: dastur ishlab, `.pf` faylini o'zi o'chirgan"
     answer: 2
-    explain: "Artefakt yo'qligi ko'p sababga ega. Jarayon yaratish logi (4688, Sysmon 1) yoki EDR ko'rsatmasa ham ular o'chiq bo'lishi mumkin."
+    explain: "Artefakt yo'qligi ko'p sababga ega. Javob uchun process yaratilishi logi (4688, Sysmon 1) va EDR ham qaraladi, lekin ular ham o'chiq bo'lishi mumkin."
   - q: "Amcache'da `yangilovchi.exe` yozuvi bor. Eng ehtiyotkor xulosa?"
     options:
-      - "Fayl tizimda bo'lgan va ro'yxatga olingan; ishga tushganini bu yozuv o'z-o'zidan isbotlamaydi"
-      - "Foydalanuvchi uni ikki marta ishga tushirgan"
-      - "Fayl hozir ham diskda"
-      - "Fayl imzolangan"
+      - "Fayl tizimda qayd etilgan, ishga tushgani isbotlanmagan"
+      - "Foydalanuvchi faylni kamida bir marta ishga tushirgan, chunki Amcache faqat bajarilganni yozadi"
+      - "Fayl hozir ham diskda o'zgarmay turibdi"
+      - "Fayl imzosi tekshirilib tasdiqlangan"
     answer: 0
     explain: "Amcache inventar turidagi yozuv: mavjudlik haqida. Bajarilganlik uchun Prefetch yoki process hodisasi kerak."
   - q: "Run kalitining LastWrite vaqti 05:16:20. Bu nimani aytadi?"
     options:
-      - "Qiymatdagi dastur 05:16:20 da ishlagan"
-      - "Aynan shu qiymat o'sha vaqtda qo'shilgan"
-      - "Kompyuter o'sha vaqtda yoqilgan"
-      - "Kalit (undagi biror narsa) oxirgi marta o'shanda o'zgartirilgan; qaysi qiymat o'zgargani va ishga tushgani alohida tekshiriladi"
+      - "Qiymatdagi dastur 05:16:20 da ishga tushib, ishlashda davom etgan"
+      - "Aynan shu qiymat o'sha paytda qo'shilgan va keyin tegilmagan"
+      - "Kompyuter shunda yoqilgan va `Run` dagi dasturlar o'qilgan"
+      - "Shu kalitdagi biror narsa oxirgi marta o'sha paytda o'zgargan"
     answer: 3
     explain: "Vaqt kalit darajasida saqlanadi. Sysmon 13 kabi hodisa qaysi qiymat va qaysi process yozganini beradi."
   - q: "SRUM `chrome.exe` uchun 2 GB yuborilganini ko'rsatdi. Ma'lumot qayerga ketgan?"
     options:
-      - "Google serveriga"
-      - "SRUM manzilni saqlamaydi: proxy, DNS va flow loglari bilan aniqlanadi"
-      - "Hujumchi serveriga"
-      - "Hech qayerga, bu lokal nusxa"
+      - "Brauzer jarayoni bo'lgani uchun Google serverlariga, ya'ni bu oddiy sinxronlash"
+      - "SRUM manzilni saqlamaydi: proxy, DNS va flow loglaridan aniqlanadi"
+      - "Hujumchiga: katta hajm yetarli isbot"
+      - "Hech qayerga: bu faqat lokal kesh"
     answer: 1
     explain: "Network Data Usage jadvali ilova, foydalanuvchi, interfeys va bayt sonini beradi, manzil esa yo'q."
   - q: "O'chirilgan faylning MFT yozuvini topmadingiz. Qaysi izoh to'g'ri?"
     options:
-      - "Fayl hech qachon bo'lmagan"
-      - "MFT yozuvi faqat papkalar uchun"
-      - "Yozuv keyingi fayl uchun qayta ishlatilgan bo'lishi mumkin, shuning uchun yo'qlik isbot emas"
-      - "Disk albatta buzilgan"
+      - "Fayl bo'lmagan: MFT yozuvlari abadiy"
+      - "MFT yozuvi faqat papkalar uchun ochiladi"
+      - "Yozuv boshqa faylga qayta ishlatilgan bo'lishi mumkin"
+      - "Disk shikastlangan: sog'lom NTFS o'chirilgan fayl yozuvini hech qachon yo'qotmaydi"
     answer: 2
     explain: "Microsoft: o'chirilganda MFT yozuvi bo'sh deb belgilanadi va qayta ishlatilishi mumkin."
 task:

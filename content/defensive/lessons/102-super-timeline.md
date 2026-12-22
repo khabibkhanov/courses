@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Web server soati 120 soniya oldinda. Timeline uchun qaysi tuzatish to'g'ri?"
     options:
-      - "Web hodisalariga 120 soniya qo'shish"
-      - "Web hodisalaridan 120 soniya ayirish va tuzatishni hisobotda yozish"
-      - "Xom logni o'zgartirib, qayta saqlash"
-      - "Tuzatishsiz saralash, farq kichik"
+      - "Web vaqtiga 120 soniya qo'shish"
+      - "Web vaqtidan 120 soniya ayirib, yozib qo'yish"
+      - "Xom web logdagi vaqtlarni to'g'rilab, faylni qayta saqlash va eskisini o'chirish"
+      - "Farq kichik, tuzatishsiz saralash"
     answer: 1
     explain: "Soat oldinda bo'lsa, yozilgan vaqt haqiqiy vaqtdan katta. Xom log o'zgarmaydi, tuzatish alohida qadam va hujjatlanadi."
   - q: "Dedup `tolerance` 120 soniya qilinganda har 60 soniyada takrorlanadigan tashqi ulanishlar bitta qatorga tushdi. Nima yo'qoldi?"
     options:
-      - "Hech narsa: ular bir xil"
-      - "Faqat rang"
-      - "Muntazam takror (beaconing belgisi) va ulanishlar soni"
-      - "Manba nomi"
+      - "Hech narsa: tavsifi bir xil qatorlar aslida bitta ulanishning nusxalari"
+      - "Faqat jadvaldagi vizual zichlik: ma'lumot `also` ustunida to'liq qoladi"
+      - "Muntazam takror, ya'ni ulanishlar soni va oralig'i"
+      - "Faqat qolgan qatorning manba nomi"
     answer: 2
     explain: "Bir manbaning takrori takror hodisa bo'lishi mumkin. Dedup faqat bir hodisaning turli manbalardagi nusxalari uchun."
   - q: "Vaqt maydonida zona ko'rsatilmagan `2026-03-10 09:00:00` qiymati bor. Nima qilasiz?"
     options:
-      - "Manbaning zonasini konfiguratsiya yoki nazorat hodisasi bilan aniqlayman, aniqlanmasa noaniq deb belgilayman"
-      - "UTC deb jim qabul qilaman"
-      - "Toshkent vaqti deb jim qabul qilaman"
-      - "Qatorni o'chiraman"
+      - "Manba zonasini aniqlayman, bo'lmasa noaniq deb belgilayman"
+      - "RFC 3339 bo'yicha zonasiz qiymat UTC hisoblanadi, shuning uchun o'zgartirmayman"
+      - "Server Toshkentda, +05:00 deb jim qabul qilaman"
+      - "Zonasiz qator tartibni buzadi, shuning uchun uni timeline'dan o'chirib tashlayman"
     answer: 0
     explain: "Jim taxmin tartibni soatlarga siljitishi mumkin. Zonani isbotlang yoki cheklov sifatida yozing."
   - q: "Timeline'da `WINWORD` dan keyin `powershell` ishga tushgan. Bu nimani isbotlaydi?"
     options:
-      - "Word hujjati powershell'ni ishga tushirganini"
-      - "Hech qanday bog'liqlik yo'qligini"
-      - "Foydalanuvchi aybdorligini"
-      - "Faqat vaqt tartibini; sabab uchun ota process yoki boshqa bog'lovchi dalil kerak"
+      - "Word hujjatidagi makro `powershell` ni ishga tushirganini"
+      - "Ikki process o'rtasida hech qanday bog'liqlik yo'qligini"
+      - "Foydalanuvchi hujjatni ochib, buyruqni ataylab o'zi ishga tushirganini"
+      - "Faqat vaqt tartibini, sababni ota process maydoni ko'rsatadi"
     answer: 3
     explain: "Yaqin vaqt sabab emas. ProcessGuid yoki ota process maydoni bog'lanishni ko'rsatadi (53-dars)."
   - q: "Pivot nuqta sifatida nima eng foydali?"
     options:
-      - "Timeline boshidagi birinchi qator"
-      - "Ishonchli vaqtli, aniq hodisa: alert, fayl yaratilishi yoki kirish"
-      - "Eng ko'p takrorlanadigan qator"
-      - "Tasodifiy tanlangan qator"
+      - "Timeline boshidagi eng birinchi qator"
+      - "Alert yoki kirish kabi ishonchli vaqtli, aniq bir hodisa"
+      - "Eng ko'p takrorlanadigan qator: takror soni uning muhimligini ko'rsatadi"
+      - "Hali hech kim ko'rmagan, tasodifiy tanlangan qator: u tahlilni xolis qiladi"
     answer: 1
     explain: "Pivot ma'lum nuqtadan oldin va keyin nima bo'lganini so'raydi, shuning uchun nuqta o'zi ishonchli bo'lsin."
   - q: "Nega super timeline'dagi qatorlarda manba ustuni saqlanadi?"
     options:
-      - "Har vaqtning ma'nosi va ishonchliligi manbaga bog'liq, tekshirish uchun manbaga qaytiladi"
-      - "Jadval chiroyli ko'rinishi uchun"
-      - "Fayl hajmi uchun"
-      - "Uni saqlash shart emas"
+      - "Har vaqtning ma'nosi va ishonchliligi uning manbasiga bog'liq"
+      - "Saralashda vaqt teng chiqsa, manba nomi haqiqiy tartibni aniqlab beradi"
+      - "Dedup faqat bir manbaning takrorlarini yig'ishi uchun ustun kerak bo'ladi"
+      - "Manba nomi soat og'ishini o'zi tuzatib, `skew` ni keraksiz qiladi"
     answer: 0
     explain: "Bitta vaqt yaratilish, o'zgarish yoki qabul vaqti bo'lishi mumkin. Manba va vaqt turi yo'qolsa, qator talqin qilinmaydi."
 task:
@@ -226,7 +226,7 @@ Ikki hodisa orasidagi farq og'ish noaniqligidan kichik bo'lsa, qaysi biri oldin 
 
 ## Misol: phishing zanjiri
 
-> **Ta'lim maqsadida.** Phishing izi bu yerda sintetik log sifatida berilgan; xodim harakati faqat vakolat doirasida yig'iladi (O'RQ-547, 10 va 19-moddalar). Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Phishing izi bu yerda sintetik log sifatida berilgan; xodim harakati faqat vakolat doirasida yig'iladi (O'RQ-547, 10 va 19-moddalar, kurs talqini). Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Tuzatishdan oldin va keyin
 

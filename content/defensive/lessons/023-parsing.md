@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Parser yangilanganidan keyin `auth` manbasida parse foizi 100 dan 82 ga tushdi, alertlar soni ham kamaydi. Eng to'g'ri xulosa?"
     options:
-      - "Hujum kamaydi, bu yaxshi"
-      - "18 foiz yozuv maydonlarsiz qolgan bo'lishi mumkin, qoidalar ularni ko'rmaydi: parse bo'lmagan namunalar tekshiriladi"
-      - "Manba yopilgan"
-      - "Indeks to'lgan"
+      - "Hujum kamaygan, holat yaxshilangan"
+      - "Bir qism yozuv maydonsiz qolib, qoidalar ularni ko'rmayapti"
+      - "Manba o'chib qolgan: parse foizi 82 bo'lsa, yozuvlarning 82 foizi yetib kelmayapti"
+      - "Indeks to'lgan: yangi yozuvlar qabul qilinmayapti va eski alertlar o'chirilyapti"
     answer: 1
     explain: "Parse foizi qamrov o'lchovi. Foiz tushishi bilan alert kamayishi \"tinchlik\" emas, ko'r nuqta belgisi. Avval parse bo'lmagan qatorlarni ko'rib, format o'zgargan yoki yangi xabar turi paydo bo'lganini aniqlash kerak."
   - q: "`user=(?<user>[^ ]+)` naqshi bilan ilova foydalanuvchi nomini ajratadi. Nom ichida bo'sh joy bo'lsa nima bo'ladi?"
     options:
-      - "Parser albatta xato beradi"
-      - "Qoida ikki marta ishlaydi"
-      - "Hech narsa: bo'sh joy bo'lishi mumkin emas"
-      - "Nom qisqarib yoki noto'g'ri ajraladi, parse esa muvaffaqiyatli hisoblanishi mumkin"
+      - "Parser xato qaytarib, qatorni parse bo'lmaganlar ro'yxatiga albatta tushiradi"
+      - "Regex dvigateli bo'sh joyni o'zi ekranlab, nomni butunligicha ajratib beradi"
+      - "Hech narsa: login tizimlari nomda bo'sh joyni qabul qilmaydi, bu holat bo'lmaydi"
+      - "Nom noto'g'ri ajraladi, parse esa muvaffaqiyatli sanalishi mumkin"
     answer: 3
     explain: "Eng xavfli holat jimgina noto'g'ri parse: yozuv bor, maydon bor, qiymat noto'g'ri. Foydalanuvchi nomi mijozdan keladi, shuning uchun unga hech qanday shakl va'dasi yo'q."
   - q: "Regex `$` bilan tugamaydi. Bu nima uchun muammo bo'lishi mumkin?"
     options:
-      - "Regex sekinlashadi"
-      - "Qatorning oxiridagi kutilmagan qism e'tiborsiz qoladi va format o'zgarganini hech kim sezmaydi"
-      - "Regex umuman ishlamaydi"
-      - "Hamma qator rad etiladi"
+      - "Backtracking eksponensial o'sib ketadi"
+      - "Ortiqcha dum jim qabul qilinib, format o'zgarishi sezilmaydi"
+      - "Dvigatel naqshni ishga tushirmaydi"
+      - "Oxiri ochiq naqsh hech qaysi qatorga mos kelmaydi"
     answer: 1
     explain: "Oxiri ankerlanmagan naqsh qo'shimcha matnni jimgina qabul qiladi. To'liq ankerlash format o'zgarishini parse xatosi sifatida ko'rsatadi."
   - q: "Nega `^(a+)+$` kabi naqsh log pipeline'ida xavfli?"
     options:
-      - "U hech qachon mos kelmaydi"
-      - "U maydon nomlarini o'zgartiradi"
-      - "Mos kelmaydigan uzun kirishda backtracking yo'llari keskin ko'payadi va ishlov navbati to'xtab qolishi mumkin"
-      - "U faqat JSON'da ishlamaydi"
+      - "Bu naqsh yaroqsiz, hech qachon mos kelmaydi"
+      - "Ikki ochko'z takror maydon nomlarini aralashtirib, qiymatlarni siljitib yuboradi"
+      - "Mos kelmaydigan uzun kirishda backtracking yo'llari keskin ko'payadi"
+      - "U faqat matnda ishlaydi, JSON qatoriga duch kelsa parser jarayoni qulaydi"
     answer: 2
     explain: "Takrorlanadigan guruh ichida yana takrorlash bir satrni bo'lishning ko'p usulini beradi. Mos kelmaslikda dvigatel hammasini sinaydi."
   - q: "`action=deny src= dport=abc` qatori kv parserdan o'tdi. Qaysi tekshiruv uni ushlaydi?"
     options:
-      - "Maydonlar turi va ma'nosi bo'yicha validatsiya: src bo'sh emas va IP, dport son va 1-65535"
-      - "Qator uzunligini tekshirish"
-      - "Parser nomini o'zgartirish"
-      - "Parse foizi: u o'zi buni ko'rsatadi"
+      - "Har bir maydon qiymatining turi va ma'nosini validatsiya qilish"
+      - "Qator uzunligini eng kichik va eng katta chegara bilan solishtirish"
+      - "Har kalit bir martadan kelgani va tartibi o'zgarmaganini tekshirish"
+      - "Parse foizini kuzatish: bo'sh qiymatli qator xato deb sanaladi"
     answer: 0
     explain: "Kalitlar borligi qiymatlar to'g'riligini bildirmaydi. Parse foizi bu qatorni muvaffaqiyatli deb sanaydi."
   - q: "Parser testlari to'plamida nima bo'lishi shart?"
     options:
-      - "Faqat to'g'ri qatorlar"
-      - "Faqat hozirgi log fayli"
-      - "To'g'ri qatorlar va rad etilishi kerak bo'lgan qatorlar: qirqilgan, buzilgan, chegaraviy qiymatli"
-      - "Faqat katta hajmli fayl"
+      - "Faqat to'g'ri qatorlar, chunki parserning vazifasi aynan shularni ajratib berish"
+      - "Bugungi log faylining to'liq nusxasi"
+      - "To'g'ri qatorlar va rad etilishi kerak bo'lganlari"
+      - "Juda katta hajmli fayl, chunki parser xatolari faqat yuk ostida chiqadi"
     answer: 2
     explain: "Negativ testlarsiz \"hamma narsani qabul qiladigan\" parser ham testdan o'tadi. Real muammolar qirqilgan va noto'g'ri qatorlarda chiqadi."
 task:
@@ -222,7 +222,7 @@ db01 sudo[51427]:   deploy : PWD=/srv/app ; USER=root ; COMMAND=/
 ikki parser bilan: 212 / 212
 ```
 
-Bitta parser bilan 212 qatordan 5 tasi o'qilmadi, foiz 0.976. Qaraganda bular `sudo` qatorlari ekan. Eng muhim voqeadan biri (parol tanlangach ishlatilgan `sudo`) aynan shu 2.4 foizning ichida. "97.6 foiz yaxshi natija" degan baho adashtiradi: qaysi qatorlar qolganini ko'rmaguncha foizning og'irligi noma'lum.
+Bitta parser bilan 212 qatordan 5 tasi o'qilmadi, foiz 0.976. Qaraganda bular `sudo` qatorlari ekan. Eng muhim voqealardan biri (parol tanlangach ishlatilgan `sudo`) aynan shu 2.4 foizning ichida. "97.6 foiz yaxshi natija" degan baho adashtiradi: qaysi qatorlar qolganini ko'rmaguncha foizning og'irligi noma'lum.
 
 Endi turli formatlar aralashgan oqim: uchtasi to'g'ri, biri qirqilgan JSON, biri boshqa vaqt formatidagi matn va bittasi shubhali kv qatori.
 

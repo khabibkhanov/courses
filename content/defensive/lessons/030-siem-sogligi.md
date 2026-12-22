@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Tunda 01:00-03:00 da SIEM'da birorta ham alert yo'q. Qaysi xulosa asosli?"
     options:
-      - "Hujum bo'lmagan"
-      - "Alert yo'qligining o'zi hech narsani isbotlamaydi: manbalar kelyaptimi va kechikish qancha, avval shu tekshiriladi"
-      - "SIEM yaxshi sozlangan"
-      - "Barcha qoidalar buzuq"
+      - "Hujum bo'lmagan, chunki yoqilgan qoidalar bu oraliqda birorta ham moslik topmagan"
+      - "Sukut o'zi hech narsani isbotlamaydi: avval log kelishi va kechikishi tekshiriladi"
+      - "SIEM yaxshi sozlangan: tungi soatda yolg'on alert bermagani shuni ko'rsatadi"
+      - "Qoidalar buzilgan: sog'lom SIEM ikki soat ichida kamida bitta alert chiqaradi"
     answer: 1
     explain: "Alert faqat yetib kelgan va parse qilingan hodisadan chiqadi. Ma'lumot kelmasa, sukut qoidaning emas, quvurning holatini bildiradi."
   - q: "`windows` manbasidan oxirgi hodisa 3 soniya oldin keldi, lekin yetkazish kechikishi p95 = 2 soat. Manba holati qanday?"
     options:
-      - "Sog'lom, chunki hodisalar kelyapti"
-      - "Jim"
-      - "Kechikayotgan: oxirgi kelish vaqti yangi, ammo mazmuni eski; real vaqt qoidalari kech ishlaydi"
-      - "Yo'q"
+      - "Sog'lom, chunki oxirgi kelishdan beri 3 soniya o'tgan va bu `maxSilence` dan ancha kam"
+      - "Jim, chunki so'nggi 2 soatda sodir bo'lgan hodisalar hali to'liq yetib kelmagan"
+      - "Kechikayotgan: kelish yangi, mazmun eski, real vaqt qoidasi kech ishlaydi"
+      - "Parse-broken, chunki bunday katta kechikish maydonlar ajratilmayotganini bildiradi"
     answer: 2
     explain: "\"Oxirgi kelgan vaqt\" yangi bo'lishi buferdan eski yozuvlar oqayotgani bilan bir xil ko'rinadi. Shuning uchun kechikish alohida o'lchanadi."
   - q: "Kichik ofisda tunda Windows Security loglari bir necha soat yo'q. Nega faqat hodisa soniga qarab \"manba jim\" alerti yomon?"
     options:
-      - "Chunki tunda hodisa bo'lmasligi mumkin; heartbeat agent tirikligini hodisa hajmidan ajratadi"
-      - "Chunki Windows tunda log yozmaydi"
-      - "Chunki alertlar tunda taqiqlangan"
-      - "Chunki SIEM soni noto'g'ri sanaydi"
+      - "Tunda hodisa bo'lmasligi ham mumkin, heartbeat buni agent nosozligidan ajratadi"
+      - "Windows Security log tunda yozishni to'xtatib turadi, shuning uchun son doim nol bo'ladi"
+      - "Hodisa soni faqat parse qilingach hisoblanadi, tunda esa parser ishga tushirilmaydi"
+      - "SIEM jimlikni faqat kunlik hisobotda ko'radi, soatlik chegara qo'yib bo'lmaydi"
     answer: 0
     explain: "Hajmga asoslangan chegara sokin soatlarda yolg'on beradi yoki chegarani juda kengaytirishga majbur qiladi. Agent muntazam yuboradigan signal esa sukunatning sababini ajratadi."
   - q: "Yangilanishdan keyin parse foizi 100% dan 62% ga tushdi, hodisalar soni o'zgarmadi. Nima sodir bo'lgan?"
     options:
-      - "Hech narsa, hodisa soni bir xil"
-      - "Disk to'lgan"
-      - "Hujumchi aniq loglarni o'chirgan"
-      - "Format o'zgargan, hodisalarning bir qismida maydon ajratilmayapti va ularga tayangan qoidalar ularni ko'rmaydi"
+      - "Hech narsa: hodisa soni o'zgarmagani uchun qoidalar avvalgidek hammasini ko'radi"
+      - "Disk to'lgani uchun yozuvlarning 38 foizi omborga yetib kelmay tashlab yuborilgan"
+      - "Hujumchi loglarning 38 foizini o'chirib, o'rniga bo'sh yozuvlar qoldirib ketgan"
+      - "Format o'zgargan: hodisalarning bir qismida maydonlar ajralmayapti va qoida ularni ko'rmaydi"
     answer: 3
     explain: "Hajm o'zgarmasa ham mazmun ko'rinmas bo'lishi mumkin. Parse xatolari ulushi hajmdan alohida kuzatiladi (23-dars)."
   - q: "Sog'liq dashboard'ida 14 ta grafik bor va hech kim qaramaydi. Eng yaxshi qadam?"
     options:
-      - "Yana grafik qo'shish"
-      - "Har ko'rsatkichni alertga aylantirish"
-      - "Qaror o'zgartiradigan oz ko'rsatkichni egasi va harakati bilan qoldirib, qolganini olib tashlash yoki ikkinchi sahifaga o'tkazish"
-      - "Dashboard'ni kunlik hisobotga PDF qilish"
+      - "14 grafikning har biriga alert qo'yish, shunda jamoa ularga qarashga majbur bo'ladi"
+      - "Dashboard'ni har kuni PDF qilib butun jamoaga yuborib, o'qilishini kutish"
+      - "Egasi va aniq harakati bor oz sonli ko'rsatkichni qoldirib, qolganini olib tashlash"
+      - "Har manba va har host uchun yana grafik qo'shib, ko'rinishni to'liqroq qilish"
     answer: 2
     explain: "Signal harakatga olib kelishi kerak. Hech kim ishlatmaydigan ko'rsatkich e'tiborni suyultiradi."
   - q: "Kritik manba uchun `health` holati `ok`. Qaysi muhim savol hali ochiq qoladi?"
     options:
-      - "Kutilgan barcha hostlar shu manba ichida yuboryaptimi va qoidaga kerak Event ID yoziladimi"
-      - "Hodisalar umuman kelyaptimi"
-      - "Kechikish o'lchanganmi"
-      - "Manba nomi to'g'rimi"
+      - "Kutilgan har host yuboryaptimi va kerakli Event ID yozilyaptimi"
+      - "Manbadan hodisalar umuman kelyaptimi va oxirgi hodisa qachon yetib kelgan"
+      - "Manbaning p95 kechikishi o'lchanganmi va u belgilangan `maxLag` dan kichikmi"
+      - "Manba SIEM'da to'g'ri nomlanganmi va dashboard'dagi qatori yashil rangdami"
     answer: 0
     explain: "Manba darajasidagi `ok` bitta host jim qolganini yoki audit policy o'zgarib muhim hodisa turi yozilmay qolganini yashiradi. Qamrov host va hodisa turi bo'yicha tekshiriladi."
 task:

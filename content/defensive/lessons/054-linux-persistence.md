@@ -32,50 +32,50 @@ sources:
 quiz:
   - q: "Baseline bilan taqqoslash `ssh.service` hash'i o'zgarganini ko'rsatdi, fayl `openssh-server` paketiga tegishli. Birinchi qadam?"
     options:
-      - "Zaxiradan qayta tiklash"
-      - "Paket menejeri bilan tekshirish va shu vaqtdagi yangilanish yozuvini ko'rish: o'zgarish rasmiy yangilanishdanmi"
-      - "Farqni e'tiborsiz qoldirish, chunki paketga tegishli"
-      - "Hostni o'chirish"
+      - "Faylni darhol zaxiradan tiklash, chunki xizmat unit'ining har qanday o'zgarishi persistence"
+      - "`dpkg -V` va yangilanish jurnali bilan o'zgarish rasmiy yangilanishdanligini tekshirish"
+      - "Farqni yopish, chunki paketga tegishli faylni faqat paket menejeri o'zgartira oladi"
+      - "Hostni darhol o'chirib, diskdan nusxa olgandan keyingina o'zgarish sababini izlash"
     answer: 1
     explain: "Paketga tegishlilik joyning qayerdan kelganini aytadi, o'zgarish qonuniyligini emas. Yangilanish jurnali va paket tekshiruvi farqni tushuntirishi yoki tushuntirmasligi mumkin."
   - q: "`assess` funksiyasi yangi izohsiz SSH kalitiga 0 ball berdi. Xulosa?"
     options:
-      - "Kalit xavfsiz"
-      - "Kalit xavfli, ball noto'g'ri hisoblangan"
-      - "Qoidalarda SSH kalitiga oid belgi yo'q; baseline farqi uni ko'rsatadi, egasi va sababi aniqlanmaguncha tekshiriladi"
-      - "Kalit paketdan kelgan"
+      - "Kalit tasdiqlangan: 0 ball baholash qoidalari uni toza deb topganini anglatadi"
+      - "Baholash funksiyasi buzilgan: har yangi kalit eng yuqori ballni olishi kerak edi"
+      - "Qoidalarda kalitga oid belgi yo'q; baseline farqi bo'yicha egasi va sababi tekshiriladi"
+      - "Kalit paket bilan kelgan, chunki paketsiz yozuvlarga baholash doim ball beradi"
     answer: 2
     explain: "Ball faqat mavjud belgilarga qaraydi. \"0 ball\" \"toza\" degani emas; yangi kirish huquqi inventarda egasi va sababi bilan bo'lishi kerak."
   - q: "Rejalashtirilgan vazifalar ko'rigida `/etc/cron.d` va foydalanuvchi crontab'lari tekshirildi. Yana qaysi joy vaqt bo'yicha ishga tushirishni beradi?"
     options:
-      - "Faqat shell profillari"
-      - "`/etc/hosts`"
-      - "`/var/log`"
-      - "systemd timer'lar (`systemctl list-timers --all`)"
+      - "Shell profillari: `/etc/profile.d` skriptlari belgilangan soatda ishlaydi"
+      - "`/etc/ld.so.preload`: undagi kutubxona jadval bo'yicha yuklanadi"
+      - "`authorized_keys`, chunki `command=` opsiyasi buyruqni jadval asosida bajaradi"
+      - "systemd timer'lar: cron'dan alohida jadval, `systemctl list-timers --all` bilan ko'riladi"
     answer: 3
     explain: "Timer unit cron'ga muqobil jadval mexanizmi va T1053.006 sifatida alohida ko'rsatiladi. Faqat crontab'ni tekshirish uni o'tkazib yuboradi."
   - q: "Tergovchi `dpkg -V` bo'yicha hech qanday farq ko'rmadi. Bu nimani isbotlamaydi?"
     options:
-      - "Serverda begona fayllar yo'qligini: u faqat paketdan kelgan fayllarni bazadagi ma'lumot bilan solishtiradi"
-      - "Paketlar o'rnatilganini"
-      - "Buyruq ishlaganini"
-      - "Tizimda paket menejeri borligini"
+      - "Begona fayl yo'qligini: paketsiz yangi fayl bu tekshiruvga umuman kirmaydi"
+      - "Tekshirilgan paket fayllarining mazmuni bazadagi MD5 qiymatiga mos kelganini"
+      - "Bazada ro'yxatdan o'tgan paket fayllari solishtirilgani, ya'ni buyruq ishlaganini"
+      - "Paket bazasida MD5 qiymati bor fayllarda tasodifiy buzilish ko'rinmaganini"
     answer: 0
     explain: "Hech bir paketga tegishli bo'lmagan yangi fayl bu tekshiruvda ko'rinmaydi. dpkg hujjati ham uni xavfsizlik tekshiruvi deb hisoblamaslikni aytadi."
   - q: "Audit qoidasi `/etc/cron.d` yozuvini ko'rsatdi: `auid=1002`, `uid=0`, `exe=/usr/bin/tee`. Eng foydali o'qish?"
     options:
-      - "`tee` zararli dastur"
-      - "Login qilgan 1002 foydalanuvchi huquqni root'ga oshirib faylni yozgan; sessiya va sudo yozuvlari tekshiriladi"
-      - "Faylni kimdir masofadan yuklagan, shu yozuv isbotlaydi"
-      - "Bu tizimning o'zi"
+      - "`tee` ning o'zi zararli dastur: tizim papkasiga u orqali faqat hujumchi yozadi"
+      - "1002 bilan login qilgan foydalanuvchi root huquqida yozgan; sessiya va sudo tekshiriladi"
+      - "Fayl masofadan yuklangan: `auid=1002` tashqi tarmoqdan kelgan ulanish raqamini bildiradi"
+      - "Yozuvni tizim demoni qilgan, chunki `uid=0` odam emas, xizmat ishlaganini isbotlaydi"
     answer: 1
     explain: "`auid` asl login identifikatorini saqlaydi, `uid` esa amaldagi huquq. Yozuvning mazmuni va manbasi uchun boshqa dalil kerak."
   - q: "Buzilgan hostni tekshirishda baseline yo'q. Eng to'g'ri yondashuv?"
     options:
-      - "Tekshirishni to'xtatish"
-      - "Hammasini o'chirib tashlash"
-      - "Paketga tegishlilik, fayl vaqtlari, loglar va bir xil roldagi boshqa host bilan solishtirish, ishonch darajasini past deb yozish"
-      - "Faqat fayl nomlariga qarash"
+      - "Tekshirishni to'xtatish, chunki baseline'siz hech qaysi farqni dalil bilan ko'rsatib bo'lmaydi"
+      - "Paketga tegishli bo'lmagan hamma faylni o'chirib, qayta o'rnatish"
+      - "Paket, vaqt, log va shu roldagi host bilan solishtirib, ishonchni past deb yozish"
+      - "Hozirgi holatni baseline deb saqlab, faqat bundan keyin paydo bo'ladigan farqlarni tekshirish"
     answer: 2
     explain: "Baseline bo'lmasa solishtirish manbalari yig'iladi, lekin natija cheklovi yozib qo'yiladi. Nom yoki vaqt bitta o'zi dalil emas."
 task:

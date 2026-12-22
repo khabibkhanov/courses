@@ -30,18 +30,18 @@ quiz:
     explain: "3 Network. 2 Interactive, 5 Service, 7 Unlock, 10 RemoteInteractive."
   - q: "4624 dagi `Subject` kim?"
     options:
-      - "Doim tizimga kirgan foydalanuvchi"
-      - "Kirilayotgan kompyuter nomi"
-      - "Logon haqida xabar bergan akkaunt; kirgan akkaunt `New Logon` bo'limida"
-      - "Domain administratori"
+      - "Kirgan foydalanuvchining o'zi"
+      - "Ulanish boshlangan manba kompyuterning tarmoq nomi"
+      - "Logon haqida xabar bergan akkaunt; kirgani `New Logon` da"
+      - "Imtiyoz bergan domain administratori"
     answer: 2
     explain: "Subject logonni so'ragan yoki qayd qilgan tomon, New Logon esa sessiya ochilgan akkaunt. Qoida yozishda ikkisini aralashtirish tipik xato."
-  - q: "`C:\\Windows\\Temp` dan xizmat o'rnatilgani haqida 4697 umuman yo'q. Birinchi tekshiriladigan narsa nima?"
+  - q: "`C:\\Windows\\Temp` dan xizmat o'rnatilgani gumon qilinyapti, ammo 4697 umuman yo'q. Birinchi tekshiriladigan narsa nima?"
     options:
-      - "Demak xizmat o'rnatilmagan"
-      - "Shu hostda `Security System Extension` audit subcategory'si yoqilganmi va log yetib kelyaptimi"
-      - "Antivirus versiyasi"
-      - "Foydalanuvchi parolining yoshi"
+      - "Hech narsa: 4697 yo'qligi xizmat o'rnatilmaganini to'liq isbotlaydi"
+      - "`Security System Extension` auditi yoqilganmi va log yetib kelyaptimi"
+      - "Antivirus bazasining versiyasi, chunki eski baza hodisa yozilishini to'sib qo'yadi"
+      - "`Process Creation` subcategory'si, chunki 4697 ni aynan shu sozlama yozdiradi"
     answer: 1
     explain: "Hodisa yo'qligi policy o'chiqligini ham, yig'ish uzilganini ham bildirishi mumkin."
   - q: "4688 da `Process Command Line` bo'sh. Sababi eng ehtimol nima?"

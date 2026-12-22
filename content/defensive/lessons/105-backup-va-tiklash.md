@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Jamoa har kecha 02:00 da nusxa oladi va RPO 4 soat deb yozilgan. Nima noto'g'ri?"
     options:
-      - "Hech narsa: nusxa har kuni olinadi"
-      - "RPO tiklash davomiyligini o'lchaydi"
-      - "Kunlik nusxa bilan yo'qotish 24 soatgacha yetishi mumkin, demak 4 soatlik RPO bajarilmaydi"
-      - "RPO faqat ransomware hodisasida hisoblanadi"
+      - "Hech narsa: tiklash 4 soatda tugasa, 4 soatlik RPO bajariladi"
+      - "RPO tiklash vaqtini o'lchaydi, nusxa oralig'iga aloqasi yo'q"
+      - "Yo'qotish 24 soatgacha yetadi, demak 4 soatlik RPO bajarilmayapti"
+      - "RPO faqat ransomware'da hisoblanadi, disk nosozligida emas"
     answer: 2
-    explain: "RPO ma'lumot qaysi nuqtagacha tiklanishi kerakligini belgilaydi. Nusxalar oralig'i 24 soat bo'lsa, 23:59 dagi hodisa deyarli bir kunlik ishni yo'qotadi. Tezroq nusxa yoki WAL arxivi kerak."
+    explain: "RPO ma'lumot qaysi nuqtagacha tiklanishi kerakligini belgilaydi. Nusxalar oralig'i 24 soat bo'lsa, keyingi nusxadan sal oldingi (01:59) hodisa deyarli bir kunlik ishni yo'qotadi. Tezroq nusxa yoki WAL arxivi kerak."
   - q: "Hujumchi muhitda 6 kundan beri bo'lgani aniqlandi, shifrlash bugun boshlandi. Qaysi nusxa nomzod?"
     options:
-      - "Kechagi nusxa, chunki u eng yangi"
-      - "Birinchi buzilish belgisidan oldingi, yaxlitligi tekshirilgan eng yangi nusxa; keyingi ma'lumot alohida tekshirib tiklanadi"
-      - "Eng eski nusxa, chunki u eng toza"
-      - "Istalgan nusxa, keyin antivirus bilan tozalanadi"
+      - "Kechagi nusxa: shifrlashdan oldingi eng yangi holat"
+      - "Buzilishdan oldin olingan nusxalarning tekshirilgan eng yangisi"
+      - "Saqlanayotgan eng eski nusxa: u albatta toza bo'ladi"
+      - "Kechagi nusxani tiklab, keyin antivirus skaneri bilan tozalab ishga tushirish"
     answer: 1
     explain: "Shifrlash kuni hujum boshlangan kun emas. Buzilishdan keyingi nusxada hujumchining qoldirgan narsasi bo'lishi mumkin. Eng eskisi esa keraksiz ko'p ma'lumot yo'qotadi."
   - q: "Nusxalar har kecha \"muvaffaqiyatli\" deb hisobot beradi. Bu nimani isbotlaydi?"
     options:
-      - "Nusxa olish ishi xatosiz tugagan; tiklanib ishlaydigan tizim chiqishini isbotlamaydi"
-      - "Tiklash RTO ichida bo'lishini"
-      - "Nusxada zararli narsa yo'qligini"
-      - "Nusxa o'zgartirilmasligini"
+      - "Faqat nusxa olish ishi xatosiz tugagani, boshqa narsa emas"
+      - "Shu nusxadan tizim RTO ichida tiklanib, so'rovlarga javob bera oladi"
+      - "Nusxadagi fayllar orasida zararli dastur yo'q"
+      - "Saqlangan nusxani keyin hech kim, hatto ma'mur ham o'zgartira olmaydi"
     answer: 0
     explain: "Faqat restore testi tiklanishni, hash solishtirish yaxlitlikni, vaqt o'lchovi RTO ni ko'rsatadi."
   - q: "Zaxira serveri domenga qo'shilgan va domain admin bilan boshqariladi. Asosiy xavf qaysi?"
     options:
-      - "Nusxa sekin olinadi"
-      - "Disk tez to'ladi"
-      - "Domen administratori akkaunti egallansa, ishlab turgan tizim bilan birga nusxalar ham o'chiriladi"
-      - "3-2-1 qoidasi taqiqlaydi"
+      - "Domenga qo'shilgan server nusxani sekin oladi va RPO oynasiga sig'maydi"
+      - "Domen siyosati zaxira agentlarini to'sib, ba'zi hostlar nusxasiz qoladi"
+      - "Domen admin egallansa, tizim bilan birga nusxalar ham o'chiriladi"
+      - "3-2-1 qoidasi zaxira serverini domenga qo'shishni to'g'ridan-to'g'ri taqiqlaydi"
     answer: 2
     explain: "Ransomware bosqichida nusxalar ataylab qidiriladi. Alohida identifikatsiya, o'zgarmas yoki oflayn nusxa shu umumiy nuqtani uzadi."
   - q: "Baza 2 TB, o'lchangan tiklash tezligi 100 MB/s, RTO 4 soat. Xulosa?"
     options:
-      - "RTO bajariladi, chunki 2 TB kichik"
-      - "Faqat nusxalashning o'zi 5.5 soatdan oshadi: RTO bu usul bilan bajarilmaydi"
-      - "RTO nusxalashga bog'liq emas"
-      - "Tezlikni hisobga olish shart emas"
+      - "RTO bajariladi: 100 MB/s da 2 TB taxminan 33 daqiqada ko'chadi"
+      - "Nusxalashning o'zi 5.5 soatdan oshadi, demak 4 soatlik RTO bajarilmaydi"
+      - "RTO nusxalashni qamramaydi, u tizim ishga tushgach sanaladi"
+      - "Tezlik muhim emas: o'zgarmas nusxa tiklashni tezlashtiradi"
     answer: 1
     explain: "2 000 000 MB / 100 MB/s = 20 000 s, ya'ni 5.6 soat atrofida, tayyorgarlik va tekshiruvsiz. Yo tezlik va parallellik oshiriladi, yo issiq replika, yo RTO qayta kelishiladi."
   - q: "Hodisa paytida toza nusxadan tiklangan server yana shifrlandi. Eng ehtimolli kamchilik qaysi?"
     options:
-      - "Nusxa hajmi katta bo'lgan"
-      - "RPO juda kichik tanlangan"
-      - "Tiklash kechasi bajarilgan"
-      - "Kirish yo'li va egallangan akkauntlar yopilmasdan, tiklangan tizim o'sha tarmoqqa ulangan"
+      - "Nusxa hajmi katta bo'lgani uchun tiklash uzoq davom etgan"
+      - "RPO juda kichik tanlanib, nusxaga shifrlangan fayl tushgan"
+      - "Nusxa hash tekshiruvidan o'tgan, lekin disk nosozligi qaytalangan"
+      - "Kirish yo'li va akkauntlar yopilmasdan o'sha tarmoqqa ulangan"
     answer: 3
     explain: "Tiklash eradication o'rnini bosmaydi (87-dars). Toza tizim alohida segmentda ko'tariladi va ildiz sabab yopilgandan keyin ulanadi."
 task:
@@ -135,7 +135,7 @@ RTO orqaga emas, oldinga qaraydi: hodisadan keyin qancha vaqtda ishga tushamiz. 
 
 ### 3-2-1 va o'zgarmas nusxa
 
-Keng tarqalgan 3-2-1 qoidasi (NCCoE qo'llanmasi uni US-CERT tavsiyasi sifatida keltiradi): faylning **3** nusxasi (asl va ikki zaxira), **2** xil saqlash vositasida, **1** tasi boshqa joyda. Qoida yong'in va disk nosozligi davridan qolgan. Ransomware uchun unga yana ikki shart qo'shiladi:
+Keng tarqalgan 3-2-1 qoidasi (NCCoE qo'llanmasi ham uni keltiradi): faylning **3** nusxasi (asl va ikki zaxira), **2** xil saqlash vositasida, **1** tasi boshqa joyda. Qoida yong'in va disk nosozligi davridan qolgan. Ransomware uchun unga yana ikki shart qo'shiladi:
 
 - **Oflayn yoki o'zgarmas nusxa.** CISA #StopRansomware qo'llanmasi muhim ma'lumotning oflayn, shifrlangan nusxasini saqlashni aytadi, chunki ko'p ransomware avval yetib boradigan nusxalarni o'chirishga yoki shifrlashga urinadi. O'zgarmas saqlash (Object Lock, WORM, 20-dars) shu maqsadga xizmat qiladi: muddat tugamaguncha nusxani ma'mur ham o'chira olmasligi kerak.
 - **Alohida identifikatsiya.** Zaxira tizimi ishlab turgan domen akkaunti bilan boshqarilsa, bitta egallangan akkaunt hammasini yo'q qiladi.

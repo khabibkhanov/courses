@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Yuklash katalogida kutilmagan `.php` fayl topildi. Birinchi harakat?"
     options:
-      - "Faylni darhol o'chirish va kartani yopish"
-      - "Dalilni saqlash (loglar, fayl nusxasi va hash, process va ulanishlar), keyin containment"
-      - "Serverni qayta yoqish"
-      - "Fayl ichidagi buyruqlarni sinab ko'rish"
+      - "Faylni darhol o'chirib, web serverni tozalangan deb kartani yopish"
+      - "Avval dalilni saqlab, keyin serverni trafikdan chiqarish"
+      - "Serverni qayta yoqib, shubhali process va ulanishlarni to'xtatish"
+      - "Faylga sinov so'rovi yuborib, nima qilishini javobidan bilish"
     answer: 1
     explain: "O'chirish yoki qayta yoqish dalilni yo'q qiladi va kirish yo'li ochiq qoladi. Noma'lum faylni ishga tushirish esa hech qachon."
   - q: "Faylning `mtime` qiymati oxirgi rejali deploy vaqtiga to'g'ri keladi. Bu nimani isbotlaydi?"
     options:
-      - "Fayl qonuniy"
-      - "Fayl zararli"
-      - "Hech narsani o'zi: vaqt belgisi o'zgartirilishi mumkin, mazmun known-good nusxa bilan solishtiriladi"
-      - "Deploy tizimi buzilgan"
+      - "Fayl qonuniy: u rejali deploy bilan kelgan"
+      - "Fayl zararli: vaqt deploy'ga ataylab moslangan"
+      - "Vaqtning o'zi hech narsani isbotlamaydi, mazmun solishtiriladi"
+      - "Deploy pipeline buzilgan, chunki begona fayl faqat shu yo'l bilan shu vaqtni oladi"
     answer: 2
     explain: "NSA va ASD qo'llanmasi shubhali tizimdagi vaqt belgisiga ishonmaslikni aytadi. Uni faqat tartib belgisi sifatida ishlating."
   - q: "`php-fpm` process'i `/usr/bin/id` ni ishga tushirdi. Bu nega kuchli signal?"
     options:
-      - "Web ilova runtime'i odatda bunday tizim utilitasini chaqirmaydi: web so'rov orqali buyruq bajarilayotgan bo'lishi mumkin"
-      - "`id` buyrug'i zararli dastur"
-      - "Har qanday bola process zararli"
-      - "auditd faqat hujumda yozadi"
+      - "Web ilova runtime'i odatda bunday tizim utilitasini chaqirmaydi"
+      - "`id` o'zi zararli dastur hisoblanadi"
+      - "Har qanday bola process Linux'da kompromiss belgisi"
+      - "auditd faqat hujum paytida yozuv qoldiradi"
     answer: 0
     explain: "Signal ota va bola juftligidan chiqadi. Ba'zi ilovalar haqiqatan tashqi process chaqiradi, shuning uchun baseline bilan solishtiriladi."
   - q: "Serverdagi web shell o'chirildi, zaiflik tuzatilmadi. Ertaga nima bo'lishi mumkin?"
     options:
-      - "Hech narsa, muammo yo'qoldi"
-      - "Shu yo'l orqali fayl qayta yuklanadi; qolgan persistence yoki o'g'irlangan sirlar ham ishlayveradi"
-      - "Server tezroq ishlaydi"
-      - "Faqat loglar to'ladi"
+      - "Hech narsa: hujumchining serverdagi yagona tayanchi shu fayl edi"
+      - "Fayl shu yo'l bilan qaytishi, o'g'irlangan sirlar esa ishlayverishi mumkin"
+      - "O'sha nomdagi fayl qaytmaydi: server uni endi rad etadi"
+      - "Hujumchi IP'si bloklansa, zaiflik xavfsiz bo'ladi"
     answer: 1
     explain: "Fayl oqibat, kirish yo'li esa sabab. Redeploy, patch va sir almashtirish birga bajariladi."
   - q: "Web server ma'lumotlar bazasi parolini o'qiy oladi. Playbook'da `secrets` qadami nimani talab qiladi?"
     options:
-      - "Faqat administrator parolini almashtirish"
-      - "Sirlar fayli o'qilmagan deb hisoblash"
-      - "Server yeta oladigan barcha sirlarni (DB, API kalit, token, cloud rol) almashtirish, chunki o'qilgan bo'lishi mumkin"
-      - "Kutish va faqat loglarni kuzatish"
+      - "Faqat DB administratori parolini almashtirish"
+      - "O'qish logi yo'q sirlarni xavfsiz deb hisoblash"
+      - "Server yeta oladigan barcha sirlarni almashtirish"
+      - "Sirlarni o'qish isbotlanmaguncha almashtirmay, loglarni kuchaytirilgan kuzatuvga olish"
     answer: 2
     explain: "Serverda buyruq bajarilgan bo'lsa, u yerdagi sirlar o'qilgan deb qabul qilinadi. O'qilmaganini isbotlash qiyin."
 task:

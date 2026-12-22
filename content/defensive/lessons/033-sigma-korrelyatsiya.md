@@ -22,42 +22,42 @@ quiz:
     explain: "Guruh manba, sanaladigan qiymat akkaunt. group-by user bo'lsa, har akkauntda bir-ikki urinish bor va chegara hech qachon kesilmaydi."
   - q: "Xodim parolini o'n ikki marta xato terdi. Qaysi qoida jim qoladi?"
     options:
-      - "event_count group-by src, gte 10"
+      - "`event_count`, group-by `src`, `gte: 10`, chunki xatolar bitta xodimniki"
       - "Ikkalasi ham jim"
-      - "Ikkalasi ham alert beradi"
-      - "value_count group-by src, field user, gte 10"
+      - "Ikkalasi ham alert beradi, chunki 12 > 10"
+      - "`value_count`, group-by `src`, field `user`, `gte: 10`"
     answer: 3
     explain: "event_count hodisani sanaydi va 12 >= 10. value_count turli akkauntni sanaydi, u bitta."
-  - q: "Qoida oyna 1 daqiqa, urinishlar har 20-60 soniyada turli akkauntga. Nima bo'ladi?"
+  - q: "`value_count` qoidasida chegara 10 akkaunt, oyna 1 daqiqa. Urinishlar har 20-60 soniyada turli akkauntga boryapti. Nima bo'ladi?"
     options:
       - "Oynaga kam qiymat tushadi, chegara kesilmaydi va qoida jim qoladi"
-      - "Qoida aniqroq bo'ladi"
-      - "Har urinish alert beradi"
-      - "Sigma oynani o'zi kengaytiradi"
+      - "Qoida aniqroq bo'ladi: faqat eng tez hujumlar qoladi, hech biri o'tib ketmaydi"
+      - "Har urinish alohida alert beradi, chunki har oynada bittadan akkaunt bo'ladi"
+      - "Sigma oynani chegaraga yetguncha o'zi kengaytirib, alertni kechroq beradi"
     answer: 0
-    explain: "Oyna shu chegaraga yetadigan hodisalar sig'adigan bo'lishi kerak. Tor oyna false negative beradi."
+    explain: "Oyna chegaraga yetadigan hodisalar sig'adigan kenglikda bo'lishi kerak. Tor oyna false negative beradi."
   - q: "temporal va temporal_ordered farqi nimada?"
     options:
-      - "temporal faqat bitta qoida qabul qiladi"
-      - "temporal_ordered group-by ishlatmaydi"
-      - "temporal'da qoidalar oynada istalgan tartibda, temporal_ordered'da ro'yxatdagi tartibda kelishi kerak"
-      - "Farqi yo'q"
+      - "`temporal` bitta manba ichida, `temporal_ordered` esa turli manbalar orasida ishlaydi"
+      - "`temporal` bitta qoida yetishini, `temporal_ordered` esa hammasini talab qiladi"
+      - "`temporal` da hodisalar istalgan tartibda kelishi mumkin, `temporal_ordered` da ro'yxatdagidek"
+      - "`temporal` da `group-by` majburiy, `temporal_ordered` da esa tartib uni almashtiradi"
     answer: 2
     explain: "Tartib talabi \"xatolardan keyin muvaffaqiyat\" kabi holatni \"avval kirib, keyin boshqa joyda xato\" dan ajratadi."
   - q: "Konverter maqsad SIEM'da tartibni tekshira olmaydi. Spetsifikatsiya nima kutadi?"
     options:
-      - "Qoidani jimgina o'zgarmasdan konvertatsiya qilish"
-      - "Foydalanuvchiga cheklov haqida ogohlantirish: tartibsiz moslik yolg'on alert berishi mumkin"
-      - "Qoidani o'chirish"
-      - "Har doim xato bilan to'xtash, istisnosiz"
+      - "Qoidani o'zgarishsiz konvertatsiya qilish, chunki tartib tekshiruvi ixtiyoriy tavsiya"
+      - "Cheklov haqida ogohlantirish: tartibsiz moslik yolg'on alert beradi"
+      - "`temporal_ordered` ni jimgina `event_count` ga almashtirib, chegarani 2 qilish"
+      - "Qoidani ombordan o'chirib, o'rniga ikkita alohida bazaviy qoida yaratish"
     answer: 1
     explain: "Spetsifikatsiya ba'zi cheklovlarni ogohlantirish, ba'zilarini xato sifatida belgilaydi. Tartib tekshirilmasa, foydalanuvchi buni bilishi kerak."
   - q: "`aliases` qachon kerak?"
     options:
-      - "Qoidaga qisqa nom berish uchun"
-      - "Maydon bir xil nomda bo'lganda"
-      - "Alertni boshqa jamoaga yuborish uchun"
-      - "Korrelyatsiyadagi hodisalarda bir xil qiymat turli nomli maydonlarda bo'lganda"
+      - "Correlation va bazaviy qoidalarga `name` o'rniga qisqaroq taxallus berish kerak bo'lganda"
+      - "Bir xil maydon nomi ikki manbada butunlay turli ma'nodagi qiymatni saqlaganda"
+      - "Bir xil nomli maydonda IPv4 va IPv6 manzillar aralash holda kelganda"
+      - "Bir xil qiymat (masalan IP yoki akkaunt) turli manbalarda turli nomli maydonlarda turganda"
     answer: 3
     explain: "Masalan web logida manba `src`, firewall'da shu IP `dst`. Alias ikkalasini bitta group-by kalitiga bog'laydi."
 task:
@@ -333,7 +333,7 @@ oyna 15m: 4 alert
 oyna 1h : 3 alert
 ```
 
-Tor oynaga o'nta turli akkaunt sig'maydi va qoida butunlay jim. Kengroq oyna ko'proq ushlaydi, lekin ko'proq qonuniy urinishni ham to'playdi. 15 daqiqada alert soni bir soatlikdan ko'p: hujum orasidagi tanaffus bitta manbani ikki alertga bo'ldi. Alert soni aniqlash sifatining o'lchovi emas.
+Tor oynaga o'nta turli akkaunt sig'maydi va qoida butunlay jim. Kengroq oyna ko'proq ushlaydi, lekin ko'proq qonuniy urinishni ham to'playdi. 15 daqiqada alert soni bir soatlikdan ko'p, chunki `203.0.113.12` va `203.0.113.11` manbalari hujum orasidagi tanaffus sababli ikki martadan alert berdi, `203.0.113.13` esa bu oynada umuman ushlanmadi. Alert soni aniqlash sifatining o'lchovi emas.
 
 ### Zanjir: spraying'dan keyin kirish
 

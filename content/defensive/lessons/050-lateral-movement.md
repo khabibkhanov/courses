@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`ws-103` to'rt stansiyaga 445-portda birinchi marta ulandi, hammasi 5 daqiqada. Baseline'da bu juftliklar yo'q. To'g'ri talqin?"
     options:
-      - "Aniq ransomware"
-      - "Zararsiz, chunki ws-103 administrator stansiyasi"
-      - "Kuchli shubha: host roli, o'zgarish oynasi, akkaunt va nishonlardagi hodisalar tekshiriladi"
-      - "Firewall noto'g'ri ishlayapti"
+      - "Aniq ransomware: bunday tezlikda tarqalish faqat zararli dasturga xos"
+      - "Zararsiz: administrator stansiyasi uchun bu odatiy holat"
+      - "Kuchli shubha: rol, o'zgarish oynasi, akkaunt, nishon tekshiriladi"
+      - "Shunchaki skan: 445-portdagi flow kirish urinishi bo'lmaganini isbotlaydi"
     answer: 2
     explain: "Administrator stansiyasi qonuniy ravishda ham ko'p hostga ulanadi, lekin yangilik va tezlik tekshiruvni talab qiladi. Rol o'zi oqlamaydi: aynan admin akkauntlari nishon bo'ladi."
   - q: "`4624` hodisasi qaysi kompyuterda yoziladi?"
     options:
-      - "Har doim domain controller'da"
-      - "Kirishni boshlagan (manba) kompyuterda"
-      - "Firewall'da"
-      - "Kirilgan, ya'ni sessiya ochilgan kompyuterda"
+      - "Har doim domain controller'da: hisobni faqat u tekshiradi"
+      - "Manba kompyuterda, chunki parol o'sha yerda kiritiladi"
+      - "Manba va nishonda bir xil: manba logining o'zi yetarli"
+      - "Kirilgan, ya'ni sessiya ochilgan kompyuterning o'z logida"
     answer: 3
     explain: "Microsoft hujjati: hodisa sessiya ochilgan mashinada yaratiladi. Shuning uchun lateral movement'ni ko'rish uchun server va stansiyalarning Security logi ham yig'ilishi kerak."
   - q: "`LogonType` 3 va 10 orasidagi farq qaysi?"
     options:
-      - "3 tarmoq orqali kirish (masalan ulashilgan papka), 10 Remote Desktop kabi masofadagi interaktiv sessiya"
-      - "3 konsoldagi kirish, 10 xizmat akkaunti"
-      - "3 muvaffaqiyatsiz, 10 muvaffaqiyatli"
-      - "3 faqat Linux, 10 faqat Windows"
+      - "3 tarmoq orqali kirish, 10 Remote Desktop kabi interaktiv sessiya"
+      - "3 konsoldagi interaktiv kirish, 10 xizmat akkauntining ishga tushishi"
+      - "3 NTLM orqali kirish, 10 esa faqat Kerberos chiptasi bilan kirish"
+      - "3 boshqa akkaunt bilan tarmoqqa chiqish, 10 ulashilgan papkaga kirish"
     answer: 0
     explain: "Tur kirish usulini ko'rsatadi. Shu sababli bir xil akkaunt uchun 3 odatiy, 10 esa kutilmagan bo'lishi mumkin."
   - q: "Baseline sifatida yakshanba kuni logi olindi va seshanba kuni 25 ta yangi ichki juftlik chiqdi. Sababi nima?"
     options:
-      - "Seshanba kuni hujum bo'lgan"
-      - "Baseline vakil emas: dam olish kuni faqat bir qism xodim ishlagan"
-      - "Port ro'yxati xato"
-      - "Flow logi ikki marta yozilgan"
+      - "Seshanba kuni tarqalish bo'lgan: yangi juftliklar buni isbotlaydi"
+      - "Baseline vakil emas: dam olish kunida faqat bir qism ish ketadi"
+      - "Port ro'yxati tor: port qo'shilsa, yangi juftliklar kamayadi"
+      - "Flow ikki marta yozilgan: har takror yangi juftlik sanaladi"
     answer: 1
     explain: "Yangilik faqat solishtiriladigan davrga nisbatan. Davr ish haftasini, rollarni va davriy ishlarni qamramasa, qoida shovqin beradi."
   - q: "Graf bo'yicha `A -> B` 10:00 da, `B -> C` 09:00 da. `A` dan `C` ga yo'l bormi (vaqtni hisobga olib)?"
     options:
-      - "Ha, ikki qirra ketma-ket ulangan"
-      - "Ha, chunki manzillar bir xil"
-      - "Yo'q: B dan C ga o'tish A B ga yetib borguncha sodir bo'lgan"
-      - "Buni faqat DNS logi hal qiladi"
+      - "Ha: ikki qirra B da ulanadi, demak A dan C ga to'liq yo'l bor"
+      - "Ha: B -> C oldinroq bo'lgani A ning tayyorgarligini ko'rsatadi"
+      - "Yo'q: B dan C ga o'tish A dan B ga kirishdan oldin bo'lib bo'lgan"
+      - "Graf hal qilmaydi: yo'lni vaqtdan qat'i nazar DNS logi tasdiqlaydi"
     answer: 2
     explain: "Vaqtsiz graf sabab-oqibat tartibini buzadi. Lekin soatlar og'ishi bo'lsa, tartibni ehtiyotkorlik bilan o'qish kerak (10-dars)."
   - q: "`4648` hodisasini ko'rgan tahlilchi nimani bilishi kerak?"
     options:
-      - "U har doim hujum belgisi"
-      - "U faqat muvaffaqiyatsiz kirishda yoziladi"
-      - "U faqat Linux'da bo'ladi"
-      - "U rejadagi vazifalar va RUNAS kabi qonuniy holatlarda ham, tizim faoliyatida ham paydo bo'ladi"
+      - "U parol o'g'irlanganining ishonchli belgisi: yakka alert yetarli"
+      - "U faqat nishonda, xato kirishda 4625 o'rniga yoziladi"
+      - "U faqat DC'da Kerberos chiptasi berilganini bildiradi"
+      - "U rejadagi vazifa va RUNAS kabi qonuniy ishlarda ham uchraydi"
     answer: 3
     explain: "Microsoft uni muntazam hodisa sifatida tasvirlaydi. Qiymat kontekstda: qaysi jarayon, qaysi akkaunt, qaysi server."
 task:
@@ -156,7 +156,7 @@ Foydali maydonlar: `TargetUserName`, `IpAddress`, `WorkstationName`, `Authentica
 
 ### Yangi juftlik
 
-Ichki tarmoqda ulanishlar juda barqaror: stansiya fayl serveri, DC va bir necha xizmatga chiqadi. Stansiyadan stansiyaga SMB ko'p tashkilotda deyarli yo'q. Shuning uchun baseline'da bo'lmagan `(manba, nishon, admin port)` juftligi kam shovqinli belgi. Uning uchun sharti baseline **vakil** bo'lishi: ish kunlari, tungi zaxira, oylik ishlar.
+Ichki tarmoqda ulanishlar juda barqaror: stansiya fayl serveri, DC va bir necha xizmatga chiqadi. Stansiyadan stansiyaga SMB ko'p tashkilotda deyarli yo'q. Shuning uchun baseline'da bo'lmagan `(manba, nishon, admin port)` juftligi kam shovqinli belgi. Buning sharti baseline **vakil** bo'lishi: ish kunlari, tungi zaxira, oylik ishlar.
 
 ### Graf va vaqt
 

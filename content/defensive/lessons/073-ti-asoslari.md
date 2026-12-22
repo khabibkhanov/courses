@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Rahbariyat 'tahdidlar haqida ma'lumot bering' deb so'radi. TI ishini nimadan boshlash kerak?"
     options:
-      - "Uchta ommaviy feed'ga ulanib, IOC'larni firewall'ga yuklashdan"
-      - "Eng mashhur tahdid guruhlarining ro'yxatini tuzishdan"
-      - "Qaysi qarorni kim qabul qilishi va unga qaysi savolga javob kerakligini aniqlashdan"
-      - "Barcha loglarni yana bir SIEM'ga yig'ishdan"
+      - "Sohada ko'p ishlatiladigan uchta ommaviy feed'ni ulab, IOC'larni firewall'ga yuklashdan"
+      - "Sohaga hujum qiladigan mashhur guruhlar va ularning ATT&CK texnikalari ro'yxatini tuzishdan"
+      - "Kim qaysi qarorni qabul qilishi va unga qaysi savol kerakligini aniqlashdan"
+      - "SIEM'ga yetmayotgan barcha log manbalarini ulab, saqlash muddatini bir yilga uzaytirishdan"
     answer: 2
     explain: "Sikl yo'naltirishdan boshlanadi: iste'molchi va uning savoli aniqlanmasa, yig'ilgan narsa kimga kerakligi noma'lum qoladi. Feed va ro'yxat javob bo'lishi mumkin, lekin savolsiz tanlanadi."
   - q: "Feed'dagi domen laboratoriyada 168 ta hodisaga mos keldi, ularning birortasi zararli emas. Qaysi xulosa to'g'ri?"
     options:
-      - "Indikator juda keng (oddiy trafikka ham tushadi) va alert sifatida shovqin beradi; ro'yxatdan chiqarish va sababini manbaga aytish kerak"
-      - "Domen juda faol, demak xavf katta"
-      - "Feed to'g'ri ishlayapti, chunki moslik bor"
-      - "Log manbalari buzilgan"
+      - "Indikator juda keng va shovqin beradi: faol ro'yxatdan chiqarib, sababini manbaga aytish"
+      - "Moslik ko'p, demak faoliyat keng tarqalgan: indikatorga yuqori ustuvorlik berib, blokga o'tkazish"
+      - "Feed ishlayapti: moslik bor, zararli tasdiq esa tergov chuqurlashgach albatta paydo bo'ladi"
+      - "Domen tasdiqlanmagan log manbalaridan kelgan, parser va yig'ish zanjirini tuzatish kerak"
     answer: 0
     explain: "Moslik soni foyda emas. Zararli moslik yo'q va hajm katta bo'lsa, bu false positive manbai. Qaror: allowlist yoki rad etish va manbaga qaytar aloqa."
   - q: "NIST SP 800-150 ma'nosida quyidagilardan qaysi biri threat intelligence'ga eng yaqin?"
     options:
-      - "Har qanday IP manzillar ro'yxati"
-      - "Antivirus signature bazasi"
-      - "SIEM'ga tushgan barcha loglar"
-      - "Yig'ilgan, o'zgartirilgan, tahlil qilingan, talqin qilingan yoki boyitilgan, qaror uchun kontekst beradigan tahdid ma'lumoti"
+      - "Ochiq manbadan olinib, har kecha SIEM'ga avtomatik yuklanadigan IP manzillar ro'yxati"
+      - "Antivirus ishlab chiqaruvchisi yuborib turadigan signature bazasi va uning yangilanishlari"
+      - "Tashkilotning barcha manbalaridan SIEM'ga to'plangan va bir sxemaga keltirilgan loglar"
+      - "Tahlil qilingan yoki boyitilib, aniq qaror uchun kontekst beradigan tahdid ma'lumoti"
     answer: 3
     explain: "Farq qayta ishlov va kontekstda. Xom ro'yxat cyber threat information bo'lishi mumkin, lekin intelligence uchun u qaror egasiga kerakli kontekst berishi lozim."
   - q: "SOC navbatchisi uchun eng foydali mahsulot qaysi?"
     options:
-      - "Sohadagi geosiyosiy tendensiyalar haqida yillik sharh"
-      - "Vosita va texnika tavsifi, qaysi logda qanday ko'rinishi va birinchi tekshiruv"
-      - "Keyingi yil byudjeti uchun risk taqdimoti"
-      - "Raqobatchilar ro'yxati"
+      - "Sohaga qaratilgan geosiyosiy tendensiyalar va motivlar haqida choraklik yoki yillik sharh"
+      - "Texnika tavsifi, u qaysi logda qanday ko'rinishi va navbatchi qiladigan birinchi tekshiruv"
+      - "Keyingi yil byudjeti uchun tahdid aktorlari va kutilayotgan yo'qotishlar taqdimoti"
+      - "Tahdid guruhining tarixi, ehtimoliy davlat aloqasi va boshqa nomlari keltirilgan profil"
     answer: 1
     explain: "Navbatchi qarorni daqiqalarda qabul qiladi, unga kuzatiladigan belgi va birinchi qadam kerak. Qolganlari boshqa iste'molchi uchun."
   - q: "Vendor hisoboti hujumni ATT&CK'dagi mashhur group nomiga bog'lagan. Tahlilchi nima qilishi kerak?"
     options:
-      - "Nomni bitta manba bahosi deb belgilab, kuzatilgan texnikalar va o'z loglaridagi dalilga tayanish"
-      - "Nomni fakt sifatida incident kartasiga yozib, shu guruhning barcha texnikalarini qidirish bilan cheklanish"
-      - "Hisobotni butunlay e'tiborsiz qoldirish"
-      - "Guruh nomi bo'yicha barcha IP'larni bloklash"
+      - "Nomni bitta manbaning bahosi deb belgilab, xulosani o'z loglaridagi dalilga tayantirish"
+      - "Nomni fakt sifatida kartaga yozib, qidiruvni shu guruhga yozilgan texnikalar bilan cheklash"
+      - "Vendor baholari xato bo'lishi mumkinligi uchun texnika va belgilarni ham e'tiborsiz qoldirish"
+      - "ATT&CK sahifasida yo'q texnika loglarda ko'rinsa, uni shu hodisaga aloqasiz deb chiqarib tashlash"
     answer: 0
     explain: "ATT&CK Groups sahifasi turli tashkilot ta'riflari qisman ustma-ust tushishi va texnikalar ro'yxati to'liq emasligini aytadi. Nom qidiruvga yo'nalish beradi, dalilni almashtirmaydi."
   - q: "Talab bo'yicha uch oy davomida birorta mos yozuv kelmadi. Bu nimani anglatadi?"
     options:
-      - "Xavf yo'q"
-      - "Talab noto'g'ri, o'chirilishi shart"
-      - "Feed narxi oshirilishi kerak"
-      - "Manba yoki yig'ishda bo'shliq bor bo'lishi mumkin; talabni yopishdan oldin manbalar va iste'molchi bilan tekshirish kerak"
+      - "Xavf yo'q: uch oy javobsiz qolgani tahdid bu muhitga qaratilmaganini tasdiqlaydi"
+      - "Talab noto'g'ri qo'yilgan: javobsiz talab avtomatik o'chirilib, ro'yxatdan chiqariladi"
+      - "Ichki manbalar yetarli emas, shuning uchun qimmatroq pullik feed'ga o'tish kerak"
+      - "Manba yoki yig'ishda bo'shliq bo'lishi mumkin: tekshirmasdan talab yopilmaydi"
     answer: 3
     explain: "Ma'lumot yo'qligi xavf yo'qligini isbotlamaydi. Bo'shliq yozib qo'yiladi va sababi (manba, filtr, talab) tekshiriladi."
 task:

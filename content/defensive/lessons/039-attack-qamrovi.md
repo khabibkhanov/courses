@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Hisobotda \"ATT&CK qamrovi 83%\" yozilgan. Birinchi so'raladigan savol?"
     options:
-      - "Grafik rangi qanday?"
-      - "Maxraj nima: qaysi texnikalar ro'yxati va qaysi platformalar?"
-      - "Qoidalar qaysi tilda yozilgan?"
-      - "Kim tasdiqlagan?"
+      - "Qoidalarning necha foizi oxirgi chorakda alert berib turgan?"
+      - "Maxraj nima: qaysi texnikalar va platformalar sanalgan?"
+      - "Bu son boshqa tashkilotlarning o'rtachasidan ancha yuqorimi?"
+      - "Qoidalar Sigma formatida yozilib, repozitoriyada saqlanadimi?"
     answer: 1
     explain: "Maxrajsiz foiz taqqoslanmaydi: 36 texnikadan hisoblangan 83% va 147 texnikadan hisoblangan 21% bir xil qoidalar paketi."
   - q: "Telemetriya yig'ilmaydigan texnika uchun qoida yozilgan. Qanday hisoblanadi?"
     options:
-      - "Qamrov bor, chunki qoida bor"
-      - "Sinalgan hisoblanadi"
-      - "Amalda qamrov yo'q: qoida hodisa ko'rmaydi"
-      - "Yarim ball"
+      - "Qamrov bor: qoida yoqilgan, telemetriya alohida o'lchanadi"
+      - "Sinalgan hisoblanadi, agar sintaksis tekshiruvidan o'tsa"
+      - "Amalda qamrov yo'q: qoida kerakli hodisani ko'rmaydi"
+      - "Yarim ball: manba ulansa, qoida albatta ishlab ketadi"
     answer: 2
     explain: "Qoida kirish ma'lumotisiz hech qachon ishlamaydi. Faqat windows va linux logi bilan qoida foizi 83% qolgan, amalda 14%."
   - q: "Texnikada bitta tor qoida bor va u sinalgan. To'g'ri talqin?"
     options:
-      - "Shu texnikaning bir variantida ishlaganini bilamiz, boshqa usullari haqida xulosa yo'q"
-      - "Texnika to'liq qoplangan"
-      - "Qoida yolg'on alert bermaydi"
-      - "Texnika endi kerak emas"
+      - "Sinalgan variantda ishlagan; boshqa variant va usullar haqida xulosa yo'q"
+      - "Texnika to'liq qoplangan: sinovdan o'tgan qoida eng yuqori daraja"
+      - "Qoida aniq: sinov real muhitda yolg'on alert bo'lmasligini ko'rsatdi"
+      - "Sub-texnikalar ham qoplangan: ular ota texnika darajasini oladi"
     answer: 0
     explain: "Bitta texnika ko'p usulda bajariladi. Yashil katak faqat sinalgan namunalar haqida."
   - q: "DeTT&CT nimalarni bir-biridan alohida baholaydi?"
     options:
-      - "Faqat alertlar soni va xarajat"
-      - "Faqat hujum guruhlari"
-      - "Faqat qoida tili"
-      - "Data source sifati, visibility va detection"
+      - "Alert soni, tahlilchi vaqti va litsenziya xarajatini"
+      - "Hujum guruhlari, ularning faolligi va sohaga qiziqishini"
+      - "Qoida tili, so'rov tezligi va repozitoriya hajmini"
+      - "Data source sifati, visibility va detection qamrovini"
     answer: 3
     explain: "Iz ko'rish imkoni (visibility) va uni avtomatik topish (detection) boshqa-boshqa narsa."
   - q: "Sinalgan qoida bir yil oldin tekshirilgan. Xaritada nima qilish kerak?"
     options:
-      - "Sinalgan darajasida qoldirish"
-      - "Darajani tushirish yoki eskirgan deb belgilash va qayta sinash"
-      - "Qoidani o'chirish"
-      - "Maxrajdan chiqarish"
+      - "Sinalgan darajasida qoldirish: qoida matni o'zgarmagan"
+      - "Eskirgan deb belgilash va hozirgi muhitda qayta sinash"
+      - "Qoidani o'chirish: bir yil alert bermagan qoida keraksiz"
+      - "Texnikani maxrajdan vaqtincha chiqarib, foizni qayta hisoblash"
     answer: 1
     explain: "Log formati, parser va muhit o'zgaradi. Eski sinov bugungi holatni isbotlamaydi."
   - q: "D3FEND texnikasi ATT&CK texnikasiga bog'langan. Bu nimani anglatadi?"
     options:
-      - "Himoya o'rnatildi va sinaldi"
-      - "Hujum imkonsiz bo'ldi"
-      - "Ikkalasi umumiy artefaktlar orqali bog'langan nomzod; muhitda ishlashini tekshirish kerak"
-      - "Qonun talabi"
+      - "Himoya o'rnatilgan va shu ATT&CK texnikasiga qarshi sinovdan o'tganini"
+      - "Shu chora yoqilsa, hujumchi texnikaning birorta variantini bajara olmasligini"
+      - "Umumiy artefakt orqali bog'langan nomzod, hali tekshirilmagan"
+      - "Ikkalasini MITRE bitta mitigation sifatida tavsiya qilishini"
     answer: 2
     explain: "Bog'lanish D3FEND'ning artefakt modelidan avtomatik chiqariladi. Bu g'oya manbasi, dalil emas."
 task:

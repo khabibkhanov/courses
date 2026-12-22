@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Inventar `dc01` da `windows` hodisalari borligini, `sysmon` hodisalari yo'qligini ko'rsatdi. Qaysi xulosa to'g'ri?"
     options:
-      - "`dc01` da shubhali process bo'lmagan"
-      - "Sysmon bilan olinadigan process va fayl tafsilotlari bu hostda ko'rinmaydi; bu bo'shliq deb yoziladi"
-      - "`dc01` buzilgan, chunki log yetishmayapti"
-      - "Windows Security logi bor ekan, Sysmon hech qachon kerak emas"
+      - "Sysmon yozuvi yo'q, demak `dc01` da shubhali process bo'lmagan"
+      - "Sysmon beradigan process tafsiloti bu hostda ko'rinmaydi: bu bo'shliq"
+      - "`dc01` buzilgan: Sysmon o'chirilgan deb darhol eskalatsiya qilinadi"
+      - "Windows Security logi bor, domain controller'da Sysmon shart emas"
     answer: 1
     explain: "Manba yo'qligi hodisa yo'qligini ham, buzilishni ham isbotlamaydi. U faqat qaysi savolga javob bera olmasligingizni aytadi. Security logi ba'zi savollarni yopadi, hammasini emas."
   - q: "Qoidalar paketi mashq to'plamida uch ssenariyning uchalasini ushladi va yolg'on alert bermadi. Nimani aytish mumkin?"
     options:
-      - "Real muhitda ham false positive bo'lmaydi"
-      - "Har uch hujumning har bir qadami aniqlanadi"
-      - "Qoidalar shu generator yaratgan izlarda ishlaydi; real trafik va boshqa uslubdagi hujum haqida bu natija hech narsa demaydi"
-      - "Qoidalarni endi sinash shart emas"
+      - "Real muhitda ham qoidalar shunday nol false positive bilan ishlashda davom etadi"
+      - "Har uch hujumning har bir qadami aniqlanishi shu natija bilan isbotlandi"
+      - "Faqat shu generator izlarida ishlaydi; real trafikni isbotlamaydi"
+      - "Qoidalar sinovdan o'tdi, parser yoki manba o'zgarsa ham qayta sinash shart emas"
     answer: 2
     explain: "Ssenariyni ushlash qadamlarning hammasini ushlash emas: recall 1 dan past, qamrov jadvalida ham bo'sh kataklar bor. Qoidalar shu generatorga moslangan, shuning uchun nol false positive real muhitga ko'chmaydi."
   - q: "Real AWS akkauntida S3 data event'lar yoqilmagan. `GetObject` sonini sanaydigan qoida nima qiladi?"
     options:
-      - "Hech qachon ishlamaydi va bu jimlikdan bilinmaydi"
-      - "Management event'lardan `GetObject` ni tiklaydi"
-      - "Sintaksis xatosi beradi"
-      - "Faqat yozish amallarida ishlaydi"
+      - "Jim turadi: hech qanday xato xabari ham chiqmaydi"
+      - "Management event'lardan `GetObject` sonini tiklab sanaydi"
+      - "Qoida yuklanayotganda \"manba topilmadi\" xatosini beradi"
+      - "Yozish amallarini sanab, alert beradi"
     answer: 0
     explain: "Qoida o'ziga keladigan hodisalar ustida ishlaydi. Manba yo'q bo'lsa natija bo'sh, xato xabari ham yo'q. Shuning uchun har qoida qaysi manbaga bog'liqligini va u yoqilganini alohida tekshirish kerak."
   - q: "Qamrov jadvalida `T1021.004` uchun telemetriya ustuni bo'sh. Bu nimani bildiradi?"
     options:
-      - "SSH orqali lateral movement hech qanday iz qoldirmaydi"
-      - "Laboratoriyaning texnika-manba jadvalida bu texnikaga manba biriktirilmagan; o'z muhitingizda `sshd` va flow yozuvlari nimani ko'rsatishini o'zingiz tekshirasiz"
-      - "ATT&CK bu texnikani o'chirgan"
-      - "Qoida yozish mumkin emas"
+      - "SSH orqali lateral movement hostda ham, tarmoqda ham iz qoldirmaydi"
+      - "Model jadvalida manba biriktirilmagan; o'zingizda tekshirasiz"
+      - "ATT&CK bu texnikani eskirgan deb o'chirgan, u maxrajdan chiqadi"
+      - "Bu texnikaga qoida yozib bo'lmaydi, faqat tarmoqni to'sish bilan himoyalanadi"
     answer: 1
     explain: "Jadval model ma'lumotidan hisoblanadi. SSH kirishi `sshd` satrida va tarmoq oqimida ko'rinadi, shuni keyingi darslarda ko'rasiz. Bo'sh katak savol beradi, hukm chiqarmaydi."
   - q: "Hodisani tekshirishga kirishishdan oldin soat mintaqasi va manbalar kechikishini nega yozib olish kerak?"
     options:
-      - "SIEM litsenziyasi shuni talab qiladi"
-      - "Bu faqat forensik laboratoriyada kerak"
-      - "Aks holda qoidalar yuklanmaydi"
-      - "Turli manbalardagi yozuvlarni bitta tartibga qo'yishda xato tartib noto'g'ri sababga olib boradi"
+      - "SIEM litsenziyasi har manba uchun soat mintaqasini talab qiladi"
+      - "Bu faqat sudga boradigan ishda kerak, ichkida UTC o'zi bo'ladi"
+      - "Aks holda Sigma qoidalari maydonlarni parse qila olmaydi"
+      - "Vaqt tartibi xato bo'lsa, sabab haqida noto'g'ri xulosa chiqadi"
     answer: 3
     explain: "Timeline sabab va oqibat haqida xulosa beradi. Soat og'ishi yoki yozilmagan mintaqa bo'lsa, keyin bo'lgan hodisa oldin ko'rinishi mumkin (10 va 102-darslar)."
 task:

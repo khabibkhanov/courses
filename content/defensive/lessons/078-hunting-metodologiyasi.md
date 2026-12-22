@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Qaysi gipoteza tekshirishga yaroqli?"
     options:
-      - "Tarmog'imizda hujumchi bor"
-      - "Serverlarimiz xavfsiz emas"
-      - "Uch kun ichida Linux serverlarda kimdir cron, systemd yoki SSH kalit orqali yangi kirish nuqtasi yozgan; buni auditd yozuvlari ko'rsatadi yoki rad etadi"
-      - "Antivirus hamma zararli dasturni ushlaydi"
+      - "Tarmog'imizda hozir hujumchi bor va u allaqachon serverlarga kirib olgan bo'lishi mumkin"
+      - "Linux serverlarimiz xavfsiz emas, shuning uchun ularning barcha loglarini varaqlash kerak"
+      - "Uch kunda Linux serverda yangi cron yoki SSH kalit yozilgan; auditd ko'rsatadi yoki rad etadi"
+      - "Antivirus barcha zararli dasturni ushlagani uchun serverlarda persistence bo'lishi mumkin emas"
     answer: 2
     explain: "Yaroqli gipoteza xatti-harakat, joy, vaqt va dalil manbasini aytadi, shuning uchun uni rad etish mumkin. Qolganlari yo umumiy, yo o'lchab bo'lmaydi."
   - q: "Ov oxirida hech narsa topilmadi, lekin doiradagi olti serverdan uchtasi auditd yozuvini yubormagan. Hisobotga nima yoziladi?"
     options:
-      - "Gipoteza uchala ko'rinadigan serverda rad etildi, qolgan uchtasi bo'yicha xulosa yo'q: yig'ish bo'shlig'i alohida vazifa"
-      - "Gipoteza to'liq rad etildi"
-      - "Ov muvaffaqiyatsiz bo'ldi va yozilmaydi"
-      - "Uch server buzib kirilgan"
+      - "Ko'ringan uchtasida rad etildi, qolgan uchtasida xulosa yo'q: bo'shliq alohida vazifa"
+      - "Gipoteza oltalasida rad etildi, chunki ko'rilgan uch server qolganlari uchun ham namuna"
+      - "Ov muvaffaqiyatsiz: topilma ham, to'liq ma'lumot ham bo'lmagani uchun hisobot yozilmaydi"
+      - "Yozuv yubormagan uch server buzib kirilgan, chunki auditd jimligi log o'chirilganini bildiradi"
     answer: 0
     explain: "Yo'qlik dalili faqat ko'ra olgan joyda ishlaydi. Qolgan hostlar haqida \"yo'q\" deyish asossiz, \"bor\" deyish ham asossiz."
   - q: "PEAK'ning baseline (EDA) turi gipoteza asosidagi ovdan nima bilan farq qiladi?"
     options:
-      - "U faqat IOC ro'yxati bo'yicha qidiradi"
+      - "Tashqaridan olingan IOC ro'yxatini tarixiy loglardan qidiradi"
       - "Avval normal holat o'lchanadi, keyin undan chetlanishlar tekshiriladi"
-      - "U faqat tarmoq telemetriyasida ishlaydi"
-      - "U incident tasdiqlangandan keyin boshlanadi"
+      - "O'qitilgan algoritm ovga yo'llanmalarni o'zi topib beradi"
+      - "Incident tasdiqlangach, buzilgan hostni normal holatga qaytaradi"
     answer: 1
     explain: "Baseline ovida oldindan aniq xatti-harakat taxmini shart emas: ma'lumot manbasining odatiy taqsimoti o'rganiladi va g'ayrioddiy qiymatlar tekshiriladi."
   - q: "Ov davomida tahlilchi doiradan tashqaridagi boshqa shubhali narsani ko'rdi (masalan, eski servis akkauntidagi g'alati kirish). Nima qiladi?"
     options:
-      - "Gipotezani jimgina shu tomonga o'zgartiradi"
-      - "E'tibor bermaydi"
-      - "Butun ovni to'xtatib yangi ov boshlaydi"
-      - "Dalil kuchli bo'lsa darhol eskalatsiya qiladi, aks holda keyingi ovlar navbatiga yozadi va joriy doirada qoladi"
+      - "Gipotezani shu tomonga o'zgartirib davom etadi, chunki yangi iz har doim eskisidan muhim"
+      - "Doiradan tashqarida bo'lgani uchun uni yozmaydi va e'tiborini joriy gipotezada saqlaydi"
+      - "Joriy ovni darhol to'xtatib, o'sha akkaunt bo'yicha yangi gipoteza bilan yangi ov boshlaydi"
+      - "Dalil kuchli bo'lsa eskalatsiya qiladi, aks holda navbatga yozib, joriy doirada qoladi"
     answer: 3
-    explain: "Faol hodisa alomati kutmaydi. Qolgan g'oyalar backlog'ga: doira yo'qolsa, ov tugamaydi va natija solishtirib bo'lmaydi."
+    explain: "Faol hodisa alomati kutmaydi. Qolgan g'oyalar backlog'ga: doira yo'qolsa, ov tugamaydi va natijani solishtirib bo'lmaydi."
   - q: "Sqrrl modelida HM1 darajasidagi tashkilot nima qiladi?"
     options:
-      - "Faqat avtomatik alertlarga tayanadi va deyarli ma'lumot yig'maydi"
-      - "Asosan alert bilan ishlaydi, lekin ma'lumot yig'adi va unda tarixiy IOC qidiradi"
-      - "O'z protseduralarini yaratib e'lon qiladi"
-      - "Har muvaffaqiyatli ovni avtomatik detection'ga aylantiradi"
+      - "Faqat avtomatik alertlarga tayanadi va ov qilmaydi"
+      - "Ma'lumot yig'adi va unda ma'lum indikatorlarni qidiradi"
+      - "Boshqalar yozgan tahlil protseduralarini muntazam qo'llaydi"
+      - "O'z protseduralarini yaratib, ularni detection'ga aylantiradi"
     answer: 1
-    explain: "HM0 - deyarli yig'ish yo'q, HM1 - yig'ilgan ma'lumotda indikator qidirish, HM3 - o'z protseduralari, HM4 - muvaffaqiyatli ovlarni avtomatlashtirish."
+    explain: "HM0 - deyarli yig'ish yo'q, HM1 - yig'ilgan ma'lumotda indikator qidirish, HM2 - boshqalar yozgan protseduralar, HM3 - o'z protseduralari, HM4 - muvaffaqiyatli ovlarni avtomatlashtirish."
   - q: "auditd yozuvi kelib turgan serverda `key=persist` yozuvi yo'q. Bu nimani isbotlaydi?"
     options:
-      - "Persistence yo'qligini to'liq isbotlaydi"
-      - "Server buzib kirilmaganini isbotlaydi"
-      - "Kuzatilgan yo'llar va yuklangan qoidalar doirasida shu davrda yozilmaganini; qoida yuklanganini alohida tekshirish kerak"
-      - "Hech narsani, chunki auditd ishonchsiz"
+      - "Persistence yo'qligini: auditd yozayotgan serverda har qanday yangi fayl persist kalitini oladi"
+      - "Server buzib kirilmaganini, chunki persistence qoldirmagan hujumchi hostda ishlay olmaydi"
+      - "Kuzatilgan yo'llarda yozuv ko'rinmaganini; qoida yuklanganini alohida tekshirish kerak"
+      - "Hech narsani, chunki root yozuvlarni o'chira olgani uchun auditd'dan xulosa chiqarilmaydi"
     answer: 2
     explain: "Dalil qoidalar qamragan yo'l va syscall'lar bilan chegaralangan. Qoidalar yuklanmagan yoki joy kuzatilmagan bo'lsa, jimlik tasodifiy bo'ladi."
 task:
@@ -330,7 +330,7 @@ check("hodisa umuman yo'q", () => verdict([], [], ["x"]).outcome === "aniqlab bo
 
 ## Qachon qo'llamaslik kerak
 
-**Ma'lumot bo'lmasa, ov boshlanmaydi.** Loglar saqlanmaydigan yoki faqat ikki kunlik saqlanadigan joyda avval yig'ish va retention tuzatiladi (21-dars).
+**Ma'lumot bo'lmasa, ov boshlanmaydi.** Loglar saqlanmaydigan yoki faqat ikki kunlik saqlanadigan joyda avval yig'ish va retention tuzatiladi (20 va 21-darslar).
 
 **Navbat yonayotganda ov ortiqcha yuk.** Kritik alertlar ko'rilmay yotsa, ovga vaqt ajratish noto'g'ri ustuvorlik. Ov uchun alohida vaqt oldindan ajratiladi.
 

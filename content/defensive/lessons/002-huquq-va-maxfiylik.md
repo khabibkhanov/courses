@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Tahlilchi phishing hodisasini tekshirayotib, hamkasbining shaxsiy pochta mavzularini ko'rib chiqmoqchi: \"log baribir SIEM'da turibdi\". Nima to'g'ri?"
     options:
-      - "Log allaqachon yig'ilgan, demak uni har qanday maqsadda o'qish mumkin"
-      - "Foydalanish bildirilgan maqsad va xizmat vazifasi doirasida bo'ladi: hodisaga aloqasi yo'q yozuv ochilmaydi"
-      - "Faqat tungi smenada ko'rish mumkin"
-      - "Xodim tahlilchining do'sti bo'lsa, og'zaki rozilik yetarli"
+      - "Log qonuniy yig'ilgan, shuning uchun uni istalgan xizmat savoli uchun o'qish mumkin"
+      - "Maqsad va xizmat vazifasidan chiqilmaydi: hodisaga aloqasiz yozuv ochilmaydi"
+      - "Mavzu satri xat matni emas, shunchaki metama'lumot, shuning uchun uni ko'rish erkin"
+      - "Ko'rganini hech kimga aytmasa, ochib o'qish qoidani buzmaydi"
     answer: 1
     explain: "O'RQ-547 12-moddasi foydalanishni bildirilgan maqsad va xodimning majburiyati bilan cheklaydi. Yozuv mavjudligi uni o'qish huquqini bermaydi; vaqt va do'stlik asos emas."
   - q: "O'RQ-764 ning 16-moddasi hodisa haqida xabar berish bo'yicha nimani aytadi?"
     options:
-      - "Har qanday hodisa 24 soat ichida xabar qilinadi"
-      - "Faqat zarar isbotlangandan keyin xabar beriladi"
-      - "Vakolatli organ xabardor qilinadi va raqamli izlar saqlanadi; modda matnida muddat ko'rsatilmagan"
-      - "Xabar berish faqat ixtiyoriy"
+      - "Har qanday kiberxavfsizlik hodisasi aniqlangach, 24 soat ichida organga xabar qilinadi"
+      - "Xabar faqat zarar miqdori isbotlangandan keyin, tekshiruv hisoboti bilan birga yuboriladi"
+      - "Vakolatli organ xabardor qilinadi, raqamli izlar saqlanadi; muddat yozilmagan"
+      - "Hodisani resurs egasi o'zi tekshiradi, vakolatli organga faqat so'rov kelsa javob beradi"
     answer: 2
     explain: "Modda xabardor qilishni majburiyat qiladi, lekin muddatni yozmagan. 24 va 72 soat VMQ-415 ning chet elga uzatilgan shaxsga doir ma'lumot sizib chiqishi bo'yicha bandi, umumiy hodisalarga ko'chirilmaydi."
   - q: "Jamoa SIEM'ga API so'rov tanasini to'liq yozmoqchi: \"keyin kerak bo'lib qolar\". Unda telefon va pasport raqami bor. To'g'ri javob qaysi?"
     options:
-      - "Yig'iladigan hajm maqsad uchun zarur va yetarli bo'lsin: kerakli maydonlar olinadi, qolganlari yozilmaydi yoki maskalanadi"
-      - "SIEM ichki tizim bo'lgani uchun cheklov yo'q"
-      - "Shifrlangan bo'lsa, hamma narsani yozish mumkin"
-      - "Faqat 30 kundan uzoq saqlansa muammo bo'ladi"
+      - "Maqsadga zarur maydonlar olinadi, qolgani yozilmaydi yoki maskalanadi"
+      - "SIEM ichki tizim va kirish cheklangan, shuning uchun tana to'liq yoziladi"
+      - "Indeks diskda shifrlansa, so'rov tanasini to'liq saqlash mumkin"
+      - "To'liq tana yoziladi, 30 kundan keyin avtomatik o'chadigan qilinadi"
     answer: 0
     explain: "O'RQ-547 10 va 19-moddalar hajm va xususiyat maqsadga mos bo'lishini talab qiladi. Shifrlash himoya beradi, ortiqcha yig'ishni oqlamaydi; muddat alohida talab."
   - q: "Domen administratori vazifasi yo'q holda fayl serveridagi jurnalni o'chirib tashladi (unga kirish huquqi bor). Birinchi navbatda qaysi norma ko'riladi?"
     options:
-      - "Hech qaysi, ruxsatli xodimga qonun tegmaydi"
-      - "Faqat 278-6, chunki har o'chirish zararli dastur bilan bog'liq"
-      - "Faqat O'RQ-764 24-moddasi"
-      - "Ma'muriy kodeksning 155-1-moddasi (ruxsati bor shaxsning qoidani buzishi); zarar va holatga qarab Jinoyat kodeksi moddalari ham ko'rilishi mumkin (kurs talqini)"
+      - "Hech qaysi: ruxsat berilgan xodimning amali faqat ichki intizom masalasi"
+      - "Jinoyat kodeksi 278-6: jurnalni o'chirish zararli dastur ishlatishga tenglashtiriladi"
+      - "O'RQ-764 24-moddasi: o'chirish zaiflikni oshkor qilish tartibini buzadi"
+      - "Ma'muriy kodeks 155-1; zarar va holatga qarab Jinoyat kodeksi ham (kurs talqini)"
     answer: 3
     explain: "155-1 aynan tizimga ruxsati bor shaxsga qaratilgan. 278-6 zararli dastur haqida, 24-modda esa zaiflik axborotini oshkor qilish haqida."
   - q: "Hodisaga aloqador loglar 90 kunlik rotatsiya bilan o'chib ketishidan 3 kun qoldi. Eng to'g'ri harakat qaysi?"
     options:
-      - "Rotatsiyani to'xtatib bo'lmaydi: qonun har doim o'chirishni talab qiladi"
-      - "Hodisaga oid yozuvlarni alohida saqlab qo'yish (hold), sababi va muddatini hujjatlashtirish, qolgan loglar odatdagidek o'chsin"
-      - "Hamma logni cheksiz saqlashga o'tish"
-      - "Loglarni shaxsiy noutbukka ko'chirib olish"
+      - "Rotatsiyaga tegmaslik: maqsadga qarab belgilangan muddatni hodisa ham o'zgartirmaydi"
+      - "Hodisaga oid yozuvlarni sabab va muddatli hold bilan saqlash, qolgani o'chsin"
+      - "Hamma rotatsiyani to'xtatib, tergovdan keyin ham cheksiz saqlash"
+      - "Kerakli loglarni tahlilchi noutbukiga ko'chirib olish va tergovdan keyin o'chirib yuborish"
     answer: 1
-    explain: "16-modda raqamli izlar yo'qolishiga yo'l qo'ymaslikni talab qiladi, O'RQ-547 esa muddatni maqsad bilan bog'laydi. Tor hold ikkalasiga mos; cheksiz saqlash va shaxsiy nusxa ikkalasini ham buzadi."
+    explain: "O'RQ-764 16-moddasi raqamli izlar yo'qolishiga yo'l qo'ymaslikni talab qiladi, O'RQ-547 esa muddatni maqsad bilan bog'laydi. Tor hold ikkalasiga mos; cheksiz saqlash va shaxsiy nusxa ikkalasini ham buzadi."
   - q: "Tahlilchi login'larni hash bilan almashtirib, \"endi bu anonim ma'lumot\" deydi. Nega bu noto'g'ri?"
     options:
-      - "Hash har doim qaytariladi, chunki algoritm zaif"
-      - "Anonimlashtirish faqat qog'oz hujjatga tegishli"
-      - "Loginlar ro'yxati kichik va kalit mavjud bo'lsa, shaxsni qayta aniqlash mumkin: bu pseudonymization, egasizlantirish emas"
-      - "Hash'lash qonunda taqiqlangan"
+      - "SHA-256 ni teskari hisoblash oson, asl qiymat to'g'ridan-to'g'ri tiklanadi"
+      - "Anonim bo'lishi uchun hash'ning faqat dastlabki sakkiz belgisi qolishi kerak edi"
+      - "Loginlar ro'yxati kichik: hash'lab solishtirib, shaxsni qayta aniqlash mumkin"
+      - "Hash'lash yetarli, faqat har bir subyektdan alohida rozilik kerak edi"
     answer: 2
-    explain: "16-moddadagi egasizlantirish subyektni aniqlash imkoni qolmasligini talab qiladi. Ma'lum loginlarni hash'lab solishtirish mumkin bo'lgani uchun yozuv shaxsga doir bo'lib qoladi (kurs talqini)."
+    explain: "O'RQ-547 16-moddasidagi egasizlantirish subyektni aniqlash imkoni qolmasligini talab qiladi. Ma'lum loginlarni hash'lab solishtirish mumkin bo'lgani uchun yozuv shaxsga doir bo'lib qoladi (kurs talqini)."
 task:
   title: "Log'ga kirish so'rovini tekshirish"
   prompt: |
@@ -141,7 +141,7 @@ task:
 
 ## Muammo
 
-Kechasi L1 tahlilchisi Malika Ergasheva hisobidan noodatiy kirish haqida alert oladi. SIEM'da uning pochta mavzulari, ochgan saytlari, VPN manzillari va ish vaqti bir qidiruv bilan chiqadi. Qaysi biri hodisaga tegishli, qaysi biri shunchaki boshqa odamning hayoti? Ertalab rahbar "u ishdan bo'shamoqchimi, loglardan qarab ber" deydi. Bir haftadan keyin ma'lum bo'ladiki, API so'rov tanasi to'liq yozilgan va haydovchilarning pasport raqamlari hamma dasturchiga ochiq indeksda yotibdi. Hodisa tasdiqlanganda esa hech kim kimga xabar berishni bilmaydi.
+Kechasi L1 tahlilchisi dispetcher Malika Ergasheva hisobidan noodatiy kirish haqida alert oladi. SIEM'da uning pochta mavzulari, ochgan saytlari, VPN manzillari va ish vaqti bir qidiruv bilan chiqadi. Qaysi biri hodisaga tegishli, qaysi biri shunchaki boshqa odamning hayoti? Ertalab rahbar "u ishdan bo'shamoqchimi, loglardan qarab ber" deydi. Bir haftadan keyin ma'lum bo'ladiki, API so'rov tanasi to'liq yozilgan va haydovchilarning pasport raqamlari hamma dasturchiga ochiq indeksda yotibdi. Hodisa tasdiqlanganda esa hech kim kimga xabar berishni bilmaydi.
 
 SOC boshqalarning tizimini buzmaydi, lekin boshqalar haqidagi ma'lumotning eng katta to'plamlaridan birini yuritadi. Shuning uchun texnik imkoniyat bilan huquqiy vakolatni ajratish kerak: "ko'ra olaman" va "ko'rishim kerak" bir narsa emas. Bu dars to'rt savolga javob beradi: nimani yig'ish mumkin, kim ko'ra oladi, qancha saqlanadi, hodisa haqida kimga xabar beriladi.
 
@@ -288,7 +288,7 @@ xom maydonlar: from, to, subject, spf, dkim, dmarc, urls, attachments, action
 qayta aniqlash: m.ergasheva
 ```
 
-Oxirgi qator darsning muhim qismi: xodimlar ro'yxati ma'lum bo'lsa, hash'lab solishtirish bilan odam qayta topiladi. Bu pseudonymization (taxallus berish), 16-moddadagi egasizlantirish emas. U ko'rinishni toraytiradi, lekin yozuvni shaxsga doir bo'lmagan qilmaydi. Real tizimda maxfiy kalitli HMAC va kalitni alohida saqlash qayta aniqlashni qiyinlashtiradi (AppSec kursining kriptografiya darslari), ammo kalit egasi baribir bog'lay oladi.
+Oxirgi qator darsning muhim qismi: xodimlar ro'yxati ma'lum bo'lsa, hash'lab solishtirish bilan odam qayta topiladi. Bu pseudonymization (taxallus berish), O'RQ-547 16-moddasidagi egasizlantirish emas. U ko'rinishni toraytiradi, lekin yozuvni shaxsga doir bo'lmagan qilmaydi. Real tizimda maxfiy kalitli HMAC va kalitni alohida saqlash qayta aniqlashni qiyinlashtiradi (AppSec kursining kriptografiya darslari), ammo kalit egasi baribir bog'lay oladi.
 
 Uchinchi qadam: hodisa tasdiqlanganda qaysi majburiyatlar yonadi. Funksiya yuqoridagi jadvalni kodga ko'chiradi; u huquqiy xulosa chiqarmaydi, faqat unutilmasin degan ro'yxat.
 

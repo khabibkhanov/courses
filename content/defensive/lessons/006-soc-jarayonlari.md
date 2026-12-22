@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Tahlilchi ikki daraja orasida ikkilanyapti (SEV-2 yoki SEV-3). PagerDuty hujjatidagi maslahat qaysi?"
     options:
-      - "Past darajani tanlab, keyin ko'tarish"
-      - "Yig'ilish chaqirib daraja haqida kelishib olish"
-      - "Yuqorisini tanlab ishlash, bahsni hodisadan keyinga qoldirish"
-      - "Darajasiz qoldirish"
+      - "Avval pastini tanlab, dalil ko'paysa ko'tarish: behuda chaqiruv qimmat"
+      - "Ishni to'xtatib yig'ilish qilish va daraja kelishilgach javobni boshlash"
+      - "Yuqorisini tanlab ishlash, daraja bahsini hodisadan keyinga qoldirish"
+      - "Darajani bo'sh qoldirib tergovni boshlash, uni post-mortemda qo'yish"
     answer: 2
     explain: "Hujjat hodisa paytida daraja haqida bahslashmaslikni, yuqorisini tanlashni va keyin post-mortemda qayta ko'rishni aytadi. Bu PagerDuty tavsiyasi, universal standart emas."
   - q: "Eskalatsiya va elevation farqi nimada (NIST SP 800-61r3 bo'yicha)?"
     options:
-      - "Eskalatsiya - resurs yoki vaqtni ko'paytirish, elevation - javobga yuqori boshqaruv darajasini jalb etish"
-      - "Farqi yo'q"
-      - "Eskalatsiya faqat L1 uchun, elevation faqat L2 uchun"
-      - "Elevation alertni yopish degani"
+      - "Eskalatsiya resurs yoki vaqtni oshirish, elevation yuqori boshqaruvni jalb etish"
+      - "Eskalatsiya hodisa severity'sini ko'tarish, elevation tahlilchi huquqlarini vaqtincha oshirish"
+      - "Eskalatsiya tashqi tomonlarga xabar berish, elevation esa ishni ichkarida L1 dan L2 ga o'tkazish"
+      - "Ikkisi sinonim: 61r3 ikkalasini ham hodisani incident lead'ga topshirish ma'nosida ishlatadi"
     answer: 0
     explain: "RS.MA-04 izohida escalation resurs yoki vaqtni ko'paytirishni, elevation esa boshqaruvning yuqori darajasini jalb etishni anglatadi."
   - q: "Tungi smena tugayapti. Yarim tekshirilgan alert bor. To'g'ri topshirish qaysi?"
     options:
-      - "Alertni yopib, \"ertaga qarashar\" deb yozish"
-      - "Faqat og'zaki aytish"
-      - "Kartani o'zingizda qoldirib uyda davom etish"
-      - "Kartada ko'rilgan fakt, tekshirilgan narsa, noma'lumlar, keyingi qadam va egani yozib, topshirish logiga kiritish va qabul qilganidan tasdiq olish"
+      - "\"Ertaga davom etadi\" deb yopish, kunduzgi smena kerak bo'lsa qayta ochadi"
+      - "Kirayotgan tahlilchiga og'zaki aytib berish, yozuvni tekshiruvdan keyin qilish"
+      - "Fakt, tekshiruv, noma'lum, keyingi qadam va egani yozib, qabul tasdig'ini olish"
+      - "Kartani o'z nomida qoldirib, ertaga kechki smenada o'zi tugatish"
     answer: 3
     explain: "Topshirish uzluksizlik va javobgarlik uchun hujjatlashtiriladi. Og'zaki gap yo'qoladi, erta yopish esa dalil va ko'rinishni yo'q qiladi."
   - q: "Runbook va playbook farqi bo'yicha qaysi ta'rif kursda qabul qilingan?"
     options:
-      - "Ikkalasi bir xil narsa, faqat nomi boshqa"
-      - "Runbook - bitta alert yoki amalni qadamma-qadam bajarish; playbook - hodisa turining qarorlar va tartib zanjiri"
-      - "Playbook faqat marketing uchun"
-      - "Runbook faqat avtomat skript"
+      - "Runbook hodisa turining qarorlar zanjiri, playbook esa bitta amal qadamlari"
+      - "Runbook bitta alert yoki amal qadamlari, playbook hodisa turining qarorlari"
+      - "Runbook avtomat ishlaydigan skript, playbook odam bajaradigan hujjat"
+      - "Runbook L1 tahlilchilari uchun, playbook rahbariyat uchun hujjat"
     answer: 1
     explain: "Bu kursdagi kelishuv; tashkilotlarda nomlar har xil ishlatiladi, shuning uchun o'z jamoangizda ta'rifni yozib qo'ying."
   - q: "Navbatda 200 ta alert, ko'pi yopilmay qoladi. SEV1 bitta. NIST RS.MA nimani aytadi?"
     options:
-      - "Kelish tartibida ishlash eng adolatli"
-      - "Avval eng oson alertlarni yopish"
-      - "Hodisalarni birinchi kelgan - birinchi xizmat tartibida emas, xavfni baholab ustuvorlik bilan ishlash"
-      - "Hammasini bir vaqtda ochish"
+      - "Kelish tartibida ishlash: hech bir alert unutilmaydi, hammasi adolatli ko'riladi"
+      - "Avval tez yopiladiganlarini tugatib, keyin SEV1 ga to'liq e'tibor berish"
+      - "Kelish tartibida emas, xavfni baholab ustuvorlik bo'yicha ishlash"
+      - "Alertlarni tahlilchilarga teng bo'lib, har biri o'z ulushini parallel ochishi"
     answer: 2
     explain: "61r3 resurs cheklangani uchun hodisalarni first-come, first-served asosida ko'rib chiqmaslikni tavsiya qiladi."
   - q: "Playbook'da `disable` (akkauntni o'chirish) `evidence` dan keyin turadi. Nega?"
     options:
-      - "Avval mavjud loglar va sessiyalar saqlanadi, keyin o'zgartirish kiritiladi: aks holda dalil yo'qolishi mumkin"
-      - "Chunki o'chirish xavfli emas"
-      - "Alifbo tartibi"
-      - "Akkauntni o'chirish hech qachon mumkin emas"
+      - "O'zgartirishdan oldin log va sessiyalar saqlanadi, aks holda dalil yo'qoladi"
+      - "Dalil yig'ilayotganda hujumchi akkauntdan foydalana olmaydi, shoshilish shart emas"
+      - "O'chirish tasdiq talab qiladi, `evidence` qadami esa shu tasdiqni beradi"
+      - "Qadamlar egalarining bandligiga qarab joylanadi, mantiqiy bog'liqlik yo'q"
     answer: 0
     explain: "Modeldagi bog'liqlik o'zgartirishdan oldin dalil saqlashni ifodalaydi. Faol zarar davom etayotgan bo'lsa, containment va dalil yig'ish parallel bo'lishi mumkin: tartib qaror, dogma emas."
 task:
@@ -138,7 +138,9 @@ stateDiagram-v2
     investigating --> contained
     investigating --> closed
     contained --> eradicated
+    contained --> investigating: "qayta paydo bo'ldi"
     eradicated --> recovered
+    eradicated --> investigating: "qayta paydo bo'ldi"
     recovered --> closed
     recovered --> investigating: "qayta paydo bo'ldi"
 ```

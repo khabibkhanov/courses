@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`B2` kodi nimani bildiradi?"
     options:
-      - "Manba B darajasida va xabar ikkinchi manba tomonidan tasdiqlangan"
-      - "Xabar 80 foiz ehtimol bilan to'g'ri"
-      - "Manba odatda ishonchli, ushbu xabar ehtimol to'g'ri (tasdiqlanmagan)"
-      - "Ikkinchi darajali xavf"
+      - "Manba B darajada, xabar esa ikkinchi mustaqil manbada tasdiqlangan"
+      - "Xabar taxminan 80 foiz ehtimol bilan to'g'ri, chunki B yuqori daraja"
+      - "Manba odatda ishonchli, xabari esa tasdiqlanmagan, lekin ehtimol to'g'ri"
+      - "Manba B toifali, xabarning xavf darajasi esa ikkinchi pog'onada turadi"
     answer: 2
     explain: "Harf manbaga, raqam shu xabarning o'ziga tegishli. 2 - probably true: tasdiqlanmagan, lekin mantiqiy va boshqa ma'lumotga mos. Foizga aylantirish standartning o'zida yo'q."
   - q: "Blog, forum va CERT bir xil IP haqida yozdi. Blog va forum CERT xabarini takrorlagan. Nechta mustaqil tasdiq bor?"
     options:
-      - "Uchta"
-      - "Ikkita"
-      - "Hech qanday"
-      - "Bitta"
+      - "Uchta: blog, forum va CERT alohida tashkilotlar, har biri o'z tahriri bilan chiqqan"
+      - "Ikkita: CERT birinchi dalil, blog va forum birgalikda ikkinchi dalil bo'ladi"
+      - "Hech qanday: takror paydo bo'lgach, CERT xabarini ham dalil deb sanab bo'lmaydi"
+      - "Bitta: blog va forum CERT xabarini takrorlagan, shuning uchun uchalasining kelib chiqishi bir"
     answer: 3
     explain: "Bitta kelib chiqishli xabarlar bitta dalil. Takrorni tasdiq sanash ishonchni sun'iy oshiradi."
   - q: "TLP:AMBER yorliqli ma'lumotni SOC xizmat ko'rsatadigan mijozga berish mumkinmi?"
     options:
-      - "Ha, need-to-know asosida, chunki AMBER mijozlarni qamraydi; faqat tashkilot ichi uchun AMBER+STRICT"
-      - "Hech qachon"
-      - "Faqat ommaviy kanalda e'lon qilsa"
-      - "Faqat RED ga o'zgartirilgandan keyin"
+      - "Ha, need-to-know asosida: AMBER mijozlarni ham qamrab oladi"
+      - "Yo'q: AMBER faqat tashkilot ichida qoladi, mijoz tashqi tomon hisoblanadi"
+      - "Ha, lekin mijoz uni o'z hamjamiyatiga ham cheklovsiz uzatishi mumkin bo'ladi"
+      - "Faqat manbadan har bir mijoz uchun alohida yozma ruxsat olingandan keyin"
     answer: 0
     explain: "TLP 2.0 da AMBER tashkilot va uning mijozlariga need-to-know asosida ruxsat beradi; manba faqat tashkilot bilan cheklamoqchi bo'lsa AMBER+STRICT yozadi."
   - q: "TLP:GREEN ma'lumotni ochiq ijtimoiy tarmoqda e'lon qilish mumkinmi?"
     options:
-      - "Ha, GREEN eng erkin yorliq"
-      - "Yo'q: hamjamiyat ichida tarqaladi, lekin ommaviy kanal orqali emas"
-      - "Faqat manba nomi ko'rsatilsa"
-      - "Ha, 24 soatdan keyin"
+      - "Ha, GREEN hamjamiyatga ochiq, ijtimoiy tarmoq obunachilari ham hamjamiyat"
+      - "Yo'q: hamjamiyat ichida tarqatiladi, lekin ommaviy kanalda e'lon qilinmaydi"
+      - "Ha, agar manba nomi va ichki tafsilotlar olib tashlansa, yorliq cheklovi tugaydi"
+      - "Faqat shaxsiy sahifada: u tashkilotning rasmiy ommaviy kanali hisoblanmaydi"
     answer: 1
     explain: "GREEN peers va hamkorlar uchun; ommaviy kanal taqiqlangan. Cheklovsiz tarqatish CLEAR'da."
   - q: "Ikki manbaning xabari bir-biriga zid: B2 'domen zararli', C3 'domen qonuniy xizmat'. Nima qilish kerak?"
     options:
-      - "Ziddiyatni yozib, o'z loglarida va mustaqil manbada tekshirish; blok o'rniga kuzatuvni tanlash"
-      - "Harfi kattasini tanlab, ikkinchisini o'chirish"
-      - "O'rtacha ball hisoblab blok qilish"
-      - "Ikkalasini ham rad etish"
+      - "Ziddiyatni yozib qo'yib, o'z loglari va mustaqil manbada qo'shimcha tekshirish"
+      - "Harfi yuqori bo'lgan B2 ni qabul qilib, C3 xabarni bazadan o'chirib tashlash"
+      - "Ikkala bahoning o'rtacha ballini hisoblab, chegaradan oshsa domenni darhol bloklash"
+      - "Ikkala xabarni ham rad etish, chunki ziddiyat ikkala manbani ham F darajaga tushiradi"
     answer: 0
     explain: "Ziddiyat yangi dalil talab qiladi. Ball formulasi ziddiyatni yashiradi; qaror sababi yozilishi kerak."
   - q: "Hisobot TLP:RED. Siz uni IR guruhi chatiga joylamoqchisiz (ular yig'ilishda bo'lmagan). To'g'ri yo'l?"
     options:
-      - "Joylash mumkin, chunki ichki chat"
-      - "Yorliqni AMBER ga o'zgartirib joylash"
-      - "Matnni qisqartirib joylash"
-      - "Manbadan aniq ruxsat so'rash"
+      - "Joylash mumkin: chat ichki va a'zolari bir tashkilot, bir jamoaning xodimlari"
+      - "Yorliqni o'zingiz AMBER ga o'zgartirib joylash va buni xabarda ochiq yozib qo'yish"
+      - "Manba nomi va IoC'larni olib tashlab, qisqacha mazmunini o'z so'zingiz bilan joylash"
+      - "Joylashdan oldin manbadan aniq ruxsat so'rash, chunki RED faqat shaxsan oluvchilarga"
     answer: 3
     explain: "RED faqat shaxsan oluvchilar uchun. Kengroq tarqatish uchun manbadan aniq ruxsat kerak; yorliqni o'zingiz pasaytira olmaysiz."
 task:
@@ -197,7 +197,7 @@ Kod qo'yish uchun tahlilchi ketma-ket uch savolni beradi. Birinchi savol manbaga
 
 Jadvaldagi harf va raqamlar misol, standartning o'zi ularni qarorga bog'lamaydi. Har tashkilot o'z "kod bo'yicha harakat" jadvalini yozadi va uni yiliga bir marta FP tajribasi bo'yicha tekshiradi.
 
-Baho o'zgaradi. Bugun F6 bo'lgan xabar ertaga hamkor tasdig'i bilan C2 bahosiga (C manba, 2 ma'lumot) ko'tarilishi, B2 xabar esa manba o'zi tuzatgach 5 ga tushishi mumkin. Shuning uchun baho yozuvida tarix saqlanadi: kim, qachon, nega o'zgartirdi. Eski bahoni o'chirib yangisini yozsangiz, qaror nega qabul qilinganini keyin tiklab bo'lmaydi.
+Baho o'zgaradi. Bugun F6 bo'lgan xabar ertaga hamkorning mustaqil tasdig'i bilan F1 bo'lishi mumkin (raqam o'zgaradi, harf esa manbaning bahosi, bitta tasdiqdan ko'tarilmaydi), B2 xabar esa manba o'zi tuzatgach B5 ga tushishi mumkin. Shuning uchun baho yozuvida tarix saqlanadi: kim, qachon, nega o'zgartirdi. Eski bahoni o'chirib yangisini yozsangiz, qaror nega qabul qilinganini keyin tiklab bo'lmaydi.
 
 ### TLP amalda uchraydigan savollar
 

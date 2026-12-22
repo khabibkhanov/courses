@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`stats count by src` dan keyin so'rovda `user` ustunini ishlatib bo'ladimi?"
     options:
-      - "Ha, hodisadagi barcha maydonlar saqlanib qoladi"
-      - "Yo'q, agregatsiyadan keyin faqat guruh kaliti va hisoblangan ustunlar qoladi"
-      - "Faqat `sort` dan keyin"
-      - "Faqat `user` matn bo'lsa"
+      - "Ha, chunki `stats` faqat `count` ustunini qo'shadi, hodisa maydonlari joyida qoladi"
+      - "Yo'q: `stats` dan keyin natijada faqat guruh kaliti va hisoblangan ustunlar qoladi"
+      - "Ha, `user` qiymati har `src` guruhining birinchi hodisasidan olinadi"
+      - "Yo'q, guruh kaliti `src` ham yo'qoladi va yakka `count` qoladi"
     answer: 1
     explain: "Agregatsiya hodisalar ro'yxatini jamlama jadvalga aylantiradi. Kerakli maydonni `dc(user)` yoki `values(user)` kabi agregat sifatida yoki guruh kalitiga qo'shib oling."
   - q: "SPL qidiruv satrida `A B OR C` yozilgan. Splunk hujjatiga ko'ra `search` buyrug'i buni qanday o'qiydi?"
     options:
       - "(A va B) yoki C"
-      - "A yoki B yoki C"
-      - "Xato beradi"
+      - "A yoki (B va C)"
+      - "(A yoki B) va C"
       - "A va (B yoki C)"
     answer: 3
     explain: "`search` buyrug'ida OR AND dan oldin hisoblanadi. `where` va `eval` ifodalarida tartib teskari. Qavs qo'yish ikkala holatda ham savolni bartaraf qiladi."
   - q: "SPL'da `status!=200` va `NOT status=200` farqi nima?"
     options:
-      - "`!=` maydoni yo'q hodisalarni tashlaydi, `NOT` esa ularni ham qaytaradi"
-      - "Farqi yo'q"
-      - "`NOT` faqat raqamlar bilan ishlaydi"
-      - "`!=` faqat `where` ichida ishlaydi"
+      - "`!=` maydoni yo'q hodisani tashlaydi, `NOT` esa qaytaradi"
+      - "Farqi yo'q: ikkalasi ham maydoni yo'q hodisalarni natijaga qo'shadi"
+      - "`!=` maydoni yo'q hodisani ham qaytaradi, `NOT` esa ularni tashlab ketadi"
+      - "`NOT` qiymatni son sifatida, `!=` esa har doim matn sifatida solishtiradi"
     answer: 0
     explain: "Splunk hujjati shu farqni alohida tushuntiradi. Maydoni yo'q hodisalar kerak bo'lsa `NOT`, faqat maydoni bor va boshqa qiymatlilar kerak bo'lsa `!=`."
   - q: "Har manbadan nechta turli akkauntga urinish bo'lganini sanash uchun qaysi agregat kerak?"
     options:
-      - "count"
-      - "max"
-      - "dc(user), ya'ni noyob qiymatlar soni"
-      - "avg"
+      - "`count`, chunki har urinish alohida akkaunt deb hisoblanadi"
+      - "`values(user)`, chunki u akkauntlar ro'yxatini emas, sonini beradi"
+      - "`dc(user)`, chunki u noyob akkauntlar sonini beradi"
+      - "`count(user)`, chunki u har akkauntni faqat bir marta sanaydi"
     answer: 2
     explain: "`count` urinishlar sonini beradi: bitta akkauntga 100 urinish ham 100. Noyob akkauntlar soni uchun distinct count kerak."
   - q: "KQL'da `take 10` natijasi haqida qaysi gap to'g'ri?"
     options:
-      - "Har doim eng yangi 10 qator"
-      - "10 qatorgacha qaytaradi, ma'lumot saralanmagan bo'lsa qaysi qatorlar kelishi kafolatlanmaydi"
-      - "Tasodifiy, ammo statistik vakil namuna"
-      - "Eng katta 10 qiymat"
+      - "Har doim eng yangi 10 qator, chunki KQL natijani vaqt bo'yicha saralab qaytaradi"
+      - "10 tagacha qator, saralanmagan bo'lsa qaysilari kelishi noaniq"
+      - "Butun natijadan statistik vakil bo'ladigan tasodifiy 10 qatorlik namuna"
+      - "Birinchi ustun bo'yicha eng katta qiymatli 10 ta qator"
     answer: 1
     explain: "Microsoft hujjati `take` uchun tartib kafolatlanmasligini aytadi. Eng kattalari kerak bo'lsa `top` yoki `sort` ishlating."
   - q: "So'rov juda sekin. Birinchi navbatda nima qilish mantiqli?"
     options:
-      - "`sort` ni so'rov boshiga ko'chirish"
-      - "Barcha maydonlarni chiqarish"
-      - "Vaqt oralig'ini kattalashtirish"
-      - "Vaqt oralig'i va manba filtrini iloji boricha erta toraytirish"
+      - "`sort` ni boshiga ko'chirib, keyingi bosqichlarga tartiblangan ma'lumot berish"
+      - "Filtrni `stats` dan keyinga o'tkazib, agregatsiyani bir marta bajarish"
+      - "Vaqt oralig'ini kengaytirib, tizim keshidagi natijalardan ko'proq foydalanish"
+      - "Vaqt oralig'ini va manba filtrini so'rov boshida iloji boricha tor qilib, erta qo'llash"
     answer: 3
     explain: "Keyingi bosqichlar qancha kam qator olsa, shuncha arzon. Vaqt va manba odatda indeks bo'yicha kesiladi."
 task:

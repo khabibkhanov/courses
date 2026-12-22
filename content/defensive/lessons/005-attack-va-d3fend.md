@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Vendor taqdimotida \"ATT&CK texnikalarining 95 foizini qoplaymiz\" deyilgan. Birinchi so'raladigan savol qaysi?"
     options:
-      - "Mahsulotning logotipi ATT&CK saytida bormi"
-      - "Qolgan 5 foiz qaysi taktikaga tegishli"
-      - "Maxraj nima, qaysi log manbalari talab qilinadi va har texnika sinov hodisasida alert berganmi"
-      - "Qoidalar soni nechta"
+      - "Qolgan 5 foiz qaysi taktikada va ular qaysi versiyada qo'shiladi"
+      - "Jami qoidalar soni nechta: qoida ko'p bo'lsa, qamrov chuqur bo'ladi"
+      - "Maxraj nima, qaysi log kerak va har texnika sinovda alert berganmi"
+      - "Foiz ATT&CK'ning joriy versiyasi bo'yicha hisoblanganmi"
     answer: 2
     explain: "Foiz maxraj va \"qoplash\" ta'rifisiz ma'nosiz. Qoida yozilgan bo'lsa ham, manba yig'ilmasa yoki qoida o'sha texnika izida sinalmagan bo'lsa, amalda himoya yo'q. Qoidalar soni chuqurlikni ko'rsatmaydi."
   - q: "ATT&CK'dagi analytic nimani beradi?"
     options:
-      - "Muayyan platforma uchun nimani kuzatish: data component, log manbasi va muhitga qarab sozlanadigan element'lar"
-      - "Har qanday SIEM'ga o'zgarishsiz qo'yiladigan tayyor qoida"
-      - "Hujumni to'xtatadigan mitigation"
-      - "Texnikani ishlatadigan guruhlar ro'yxati"
+      - "Bitta platforma uchun nimani kuzatish: ma'lumot, log manbasi, sozlanadigan element'lar"
+      - "Chegara va istisnolari tanlab qo'yilgan, har qanday SIEM'ga o'zgarishsiz qo'yiladigan qoida"
+      - "Texnikaning oldini olish yoki ta'sirini kamaytirish uchun tavsiya etilgan sozlamalar ro'yxati"
+      - "Shu texnikani ishlatgan guruhlar va zararli dasturlarning to'liq ro'yxati"
     answer: 0
     explain: "Analytic aniqlash g'oyasini va kerakli telemetriyani tasvirlaydi. Threshold, oyna va istisnolarni (mutable element) o'z muhitingizda tanlaysiz, so'rovni o'z tilingizda yozasiz."
   - q: "D3FEND MFA push so'rovlari texnikasi (T1621) uchun `Process Spawn Analysis` ni ko'rsatdi. To'g'ri munosabat qaysi?"
     options:
-      - "Darhol EDR qoidasi yozish: D3FEND tavsiya qilgan"
-      - "D3FEND xato, undan umuman foydalanmaslik kerak"
-      - "T1621 ni qamrov ro'yxatidan o'chirish"
-      - "Bog'lanish umumiy artefaktlardan avtomatik chiqarilgan: nomzod sifatida ko'rib, o'z ssenariyingizda ishlamasligini sabab bilan yozish"
+      - "EDR'da process qoidasi yozish: D3FEND bog'lanishi sinalgan tavsiya"
+      - "D3FEND'dan voz kechish: bitta o'rinsiz bog'lanish lug'at xatoligini ko'rsatadi"
+      - "`T1621` ni qamrov ro'yxatidan chiqarish: mos chorasiz uni aniqlab bo'lmaydi"
+      - "Uni nomzod deb ko'rib, bu ssenariyda nega ishlamasligini yozish"
     answer: 3
     explain: "D3FEND sahifalari bunday bog'lanishlarni inferred va experimental deb belgilaydi, FAQ esa chorani buyurmasligi va samaradorlikni baholamasligini aytadi. IdP'dagi push rad etishlariga process tahlili yordam bermaydi."
   - q: "Qoidada `attack.t1505.003` tegi bor, lekin laboratoriya T1505.003 deb belgilagan web hodisalarida u alert bermadi, chunki u auditd'dagi shell ishga tushishiga qaraydi. Qamrov jadvalida nima yozasiz?"
     options:
-      - "Qoplangan: teg bor"
-      - "Qoida bor, lekin bu izda sinalmagan: web log uchun alohida qoida yoki qoidani to'g'ri sinov bilan tasdiqlash kerak"
-      - "Texnika mavjud emas"
-      - "Web loglarni yig'ishni to'xtatish kerak"
+      - "Qoplangan: qoida `attack.t1505.003` tegli va auditd manbasi yig'ilyapti"
+      - "Qoida bor, shu web izida sinalmagan: web log uchun qoida va sinov kerak"
+      - "Qoida buzuq: web hodisasida alert bermadi, uni jadvaldan olib tashlash kerak"
+      - "Texnika bu muhitga tegishli emas: web izida qoida hech narsa topmadi"
     answer: 1
     explain: "Teg muallifning da'vosi, sinov esa dalil. Qoida texnika zanjirining boshqa qadamini ko'rishi mumkin; yuklangan faylga murojaat bosqichi alohida tekshirilmasa, u ko'r nuqta bo'lib qoladi."
   - q: "ATT&CK mitigation va D3FEND countermeasure haqida qaysi fikr to'g'ri?"
     options:
-      - "Ikkalasi ham real vaqtda hujumni to'xtatadigan dastur"
-      - "Mitigation faqat aniqlash, D3FEND faqat oldini olish haqida"
-      - "Ikkalasi ham reja uchun lug'at: nima qilish mumkinligini aytadi, sizning muhitingizda qanchalik ishlashini o'zingiz tekshirasiz"
-      - "D3FEND ATT&CK'ni almashtirgan"
+      - "Mitigation faqat aniqlash, D3FEND esa faqat oldini olish choralarini sanaydi"
+      - "Mitigation sinalgan va kafolatlangan chora, D3FEND esa sinalmagan taklif"
+      - "Ikkalasi reja uchun lug'at: muhitingizda ishlashini o'zingiz tekshirasiz"
+      - "D3FEND v20 dan boshlab ATT&CK mitigation'larining yangi nomi"
     answer: 2
     explain: "Mitigation texnikaga bog'langan umumiy chora, D3FEND choralarni batafsilroq tasniflaydi va Harden, Detect kabi guruhlarga ajratadi. Ikkalasi ham samaradorlik kafolati emas."
   - q: "SOC faqat Windows, Linux va IdP loglarini yig'adi. Qoidalar kutubxonasi o'zgarmadi. Qaysi ko'rsatkich pasaymaydi?"
     options:
-      - "\"Qoida bor\" foizi: u fayllarni sanaydi, shuning uchun manba o'chsa ham o'zgarmaydi"
-      - "\"Telemetriya bor\" foizi"
-      - "\"Sinalgan\" foizi"
-      - "Uchalasi ham bir xil pasayadi"
+      - "\"Qoida bor\" foizi: u qoida fayllarini sanaydi, manba o'chsa ham o'zgarmaydi"
+      - "\"Telemetriya bor\" foizi: texnika izi manbalar ro'yxatiga bog'liq emas"
+      - "\"Sinalgan\" foizi: bir marta o'tgan sinov manba uzilgach ham saqlanadi"
+      - "Uchalasi ham pasayadi, chunki ular bir xil manbalardan hisoblanadi"
     answer: 0
     explain: "Shu sababli faqat qoida sonidan tuzilgan qamrov xaritasi aldaydi: DNS qoidasi bor, DNS logi esa kelmayapti."
 task:
@@ -145,7 +145,7 @@ Oxirgi bo'g'in ATT&CK'da yo'q. Katalog "shu ma'lumotda shunday naqshni qidiring"
 
 ### Mitigation va D3FEND
 
-Texnika sahifasida aniqlashdan tashqari **mitigation** ham bor. Password spraying uchun akkauntdan foydalanish siyosati (`M1036`), MFA (`M1032`) va parol siyosati (`M1027`). `M1036` tavsifining o'zi ogohlantiradi: juda qattiq bloklash siyosati hamma akkauntni qulflab, o'zi xizmat to'xtashiga aylanishi mumkin.
+Texnika sahifasida aniqlashdan tashqari **mitigation** ham bor. Password spraying uchun akkauntdan foydalanish siyosati (`M1036`), MFA (`M1032`) va parol siyosati (`M1027`). Shu sahifadagi `M1036` tavsifining o'zi ogohlantiradi: juda qattiq bloklash siyosati hamma akkauntni qulflab, o'zi xizmat to'xtashiga aylanishi mumkin.
 
 **D3FEND** - MITRE'ning kiberhimoya choralari bo'yicha bilim grafi (laboratoriyada 1.6.0). Mitigation qisqa tavsiya bo'lsa, D3FEND choralarni batafsil tasniflaydi: `Harden` (mustahkamlash), `Detect` (aniqlash), `Isolate` (ajratish), `Deceive` (aldash), `Evict` (chiqarib yuborish) va boshqa guruhlar. Har chora qaysi raqamli artefakt ustida ishlashi bilan tasvirlanadi.
 

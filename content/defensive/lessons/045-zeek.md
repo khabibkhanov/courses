@@ -18,48 +18,48 @@ quiz:
     options:
       - "Ulanish o'rnatilgan va normal yopilgan"
       - "Server ulanishni `RST` bilan rad etgan"
-      - "Boshlovchi `SYN` yuborgan, javob ko'rinmagan"
-      - "Ma'lumot uzatilgan, lekin yopilmagan"
+      - "`SYN` yuborilgan, javob esa ko'rinmagan"
+      - "Ma'lumot uzatilgan, lekin ulanish yopilmagan"
     answer: 2
     explain: "`S0` - urinish ko'rildi, javob yo'q. Rad etish `REJ`, o'rnatilib yopilmagan `S1`. Javob sensorga yetib kelmagan bo'lishi ham mumkin."
   - q: "`history: ShADadFf` da katta va kichik harflar nimani ajratadi?"
     options:
-      - "Katta harf boshlovchi (originator), kichik harf javob beruvchi tomonning hodisasi"
-      - "Katta harf xato, kichik harf normal"
-      - "Katta harf TCP, kichik harf UDP"
-      - "Katta harf birinchi paket, kichik harf keyingilari"
+      - "Katta harf boshlovchi tomonni, kichik harf javob beruvchini"
+      - "Katta harf muvaffaqiyatli paketni, kichik harf buzuq paketni"
+      - "Katta harf TCP bayrog'ini, kichik harf UDP datagrammasini"
+      - "Katta harf hodisaning birinchisini, kichik harf takrorini"
     answer: 0
     explain: "Zeek har yo'nalishning hodisasini registr bilan belgilaydi: `S` boshlovchining `SYN` i, `h` javob beruvchining `SYN-ACK` i."
   - q: "`dns.log` va `http.log` yozuvlari turli `uid` ga ega. So'rov va yuklab olishni qanday bog'laysiz?"
     options:
-      - "Bog'lab bo'lmaydi"
-      - "`dns.log` dagi javob IP'si bilan `conn.log` dagi `id.resp_h` ni, mijoz manzili va vaqt oralig'ini solishtirib"
-      - "`uid` larning birinchi harflarini solishtirib"
-      - "Port raqamini solishtirib"
+      - "Bog'lab bo'lmaydi: turli `uid` yozuvlari o'zaro aloqasiz ekanini bildiradi"
+      - "DNS javobidagi IP, mijoz manzili va vaqtni `conn.log` bilan solishtirib"
+      - "`uid` larning umumiy boshlang'ich belgilarini solishtirib, bitta sessiyani topib"
+      - "`dns.log` va `http.log` dagi manba portlarini tenglashtirib"
     answer: 1
     explain: "`uid` bitta ulanishni bildiradi. DNS va HTTP alohida ulanishlar, shuning uchun manzil, mijoz va vaqt ustidan korrelyatsiya kerak (28-dars)."
   - q: "`files.log` da `missing_bytes` noldan katta. Shu faylning hash'i bo'yicha nima qilasiz?"
     options:
-      - "Uni reputatsiya bazasidan qidirib, topilmasa toza deb hisoblayman"
-      - "Faylni zararli deb belgilayman"
-      - "Hash'ni e'tiborsiz qoldirib, faylni ochib ko'raman"
-      - "Hash to'liq faylniki emasligini belgilab, faylni boshqa manbadan (host, proxy) olishga harakat qilaman"
+      - "Reputatsiya bazasidan qidirib, topilmasa faylni toza deb yopish"
+      - "Bayt yetishmagani uchun faylni darhol zararli deyish"
+      - "Hash'ni e'tiborsiz qoldirib, faylni ish stansiyasida ochib ko'rish"
+      - "Hash to'liq emasligini belgilab, faylni boshqa manbadan olish"
     answer: 3
     explain: "Yetishmayotgan baytli faylning hash'i asl faylniki emas. Sensor yo'qotishi yoki uzilgan ulanish sabab bo'lishi mumkin."
   - q: "Zeek `capture_loss.log` da katta yo'qotish ko'rsatyapti. Shu vaqt oralig'idagi \"hodisa yo'q\" xulosasi nima?"
     options:
-      - "Ishonchli, chunki loglar bo'sh"
-      - "Ishonchli emas: sensor trafikning bir qismini ko'rmagan, manfiy xulosa zaiflashadi"
-      - "Faqat UDP uchun ishonchsiz"
-      - "Log'ni o'chirib, qayta yuritish kerak"
+      - "Ishonchli: so'rov bo'sh natija berdi, demak hodisa bo'lmagan"
+      - "Ishonchsiz: sensor shu paytdagi trafikning bir qismini ko'rmagan"
+      - "Faqat UDP uchun ishonchsiz: TCP yo'qotishni qayta yuborish qoplaydi"
+      - "Loglar o'chirilib qayta yozdirilgach, ishonchli bo'ladi"
     answer: 1
     explain: "Yo'qlik dalili faqat manba sog'lom bo'lganda ma'noli (30-dars). Yo'qotish bo'lsa, \"ko'rmadik\" va \"bo'lmadi\" farqlanadi."
   - q: "Bitta ichki host 40 ta turli ichki manzilga `S0` va `REJ` holatida ulanishga urindi. Qaysi xulosa to'g'ri?"
     options:
-      - "Bu aniq hujum"
-      - "Zararsiz, chunki ulanish o'rnatilmagan"
-      - "Skanerlashga o'xshash xatti-harakat; hostning roli (zaiflik skaneri, monitoring) va egasi tekshiriladi"
-      - "Firewall buzilgan"
+      - "Tasdiqlangan hujum: hostni darhol uzib, akkauntni bloklash"
+      - "Zararsiz: birorta ulanish o'rnatilmagan, ma'lumot o'tmagan"
+      - "Skanerlashga o'xshaydi: hostning roli va egasi tekshiriladi"
+      - "Firewall buzilgan: aks holda bunday urinish logga tushmaydi"
     answer: 2
     explain: "Ko'p manzilga muvaffaqiyatsiz urinish tekshirishga arziydi, lekin inventarizatsiya skaneri ham shunday ko'rinadi. Kontekst qaror qiladi."
 task:
@@ -218,7 +218,7 @@ soc.table(z.files, ["name", "mime", "size", "complete"]);
  tarif.txt | text/plain | 3840 | true
 ```
 
-Olti ulanishdan uchta xizmat tanildi, ikkitasi `-` (ma'lumot uzatilmagani uchun). `ssl.log` faqat handshake boshidagi `ClientHello` ko'rganini beradi; haqiqiy Zeek'da `version`, `cipher`, `established` kabi maydonlar ham bor, laboratoriyaning `client_version` va `offered_alpn` maydonlari esa o'z nomlashi.
+Olti ulanishdan to'rttasida xizmat tanildi (uch xil: `dns`, `http`, `ssl`), ikkitasida `-` (ma'lumot uzatilmagani uchun). `ssl.log` faqat handshake boshidagi `ClientHello` ko'rganini beradi; haqiqiy Zeek'da `version`, `cipher`, `established` kabi maydonlar ham bor, laboratoriyaning `client_version` va `offered_alpn` maydonlari esa o'z nomlashi.
 
 ### uid va uid'lararo bog'lanish
 

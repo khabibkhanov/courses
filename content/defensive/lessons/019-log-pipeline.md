@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Markaziy server 30 daqiqa ishlamadi. Agentda faqat xotira buferi bor, u to'lganda yangi hodisa tashlanadi. Natija?"
     options:
-      - "Hamma hodisa keyin keladi"
-      - "Bufer sig'imidan oshgan hodisalar yo'qoladi va buni alohida o'lchov bo'lmasa bilmaysiz"
-      - "Manba avtomatik to'xtaydi"
-      - "Dublikatlar paydo bo'ladi, lekin yo'qotish yo'q"
+      - "Agent hammasini manbadan qayta o'qiydi"
+      - "Sig'imdan oshgani yo'qoladi va o'lchovsiz bu bilinmaydi"
+      - "Bufer to'lishi bilan manba to'xtab, qabul qiluvchi qaytgach davom etadi"
+      - "Yo'qotish bo'lmaydi, lekin qayta yuborilgan dublikatlar ko'payib ketadi"
     answer: 1
     explain: "Tashlab yuborish siyosatida sig'imdan ortig'i qaytmaydi. Shuning uchun yo'qotilgan hodisalar soni metrikasi va 'manba jim' alerti kerak."
   - q: "At-least-once yetkazishda qabul qiluvchi oldi, lekin tasdiq (ack) yo'qoldi. Nima bo'ladi?"
     options:
-      - "Jo'natuvchi paketni qayta yuboradi va omborda dublikat paydo bo'ladi"
-      - "Paket yo'qoladi"
-      - "Qabul qiluvchi ack'ni qayta so'raydi va dublikat bo'lmaydi"
-      - "Hammasi o'chib qoladi"
+      - "Paket qayta yuboriladi va omborda dublikat paydo bo'ladi"
+      - "Jo'natuvchi o'chirgani uchun paket yo'qoladi"
+      - "Qabul qiluvchi ack'ni qayta yuboradi, jo'natuvchi esa paketni takrorlamaydi"
+      - "Navbat operator tasdig'igacha to'xtaydi"
     answer: 0
     explain: "Jo'natuvchi tasdiqsiz paket yetib borganini bilmaydi. Qayta yuborish yo'qotishdan himoya qiladi, narxi dublikat. Dublikat kalit bo'yicha olib tashlanadi."
   - q: "UDP syslog ishlatilyapti va qabul qiluvchi to'lib qoldi. Jo'natuvchi nimani biladi?"
     options:
-      - "Xato kodini oladi"
-      - "Qayta yuboradi"
-      - "Hech narsani: tasdiq yo'q, ortig'i jimgina yo'qoladi"
-      - "Disk buferiga yozadi"
+      - "Qabul qiluvchidan xato kodini olib, yuborishni sekinlatadi"
+      - "Ack kelmaganini sezib, yo'qolgan datagrammalarni qayta yuboradi"
+      - "Hech narsani: UDP'da tasdiq yo'q, ortig'i jim yo'qoladi"
+      - "Syslog protokoli bo'yicha ortig'ini o'zi disk buferiga yozib qo'yadi"
     answer: 2
     explain: "UDP'da tasdiq va qayta yuborish yo'q. Muhim manbalar uchun TCP yoki TLS va agent buferi kerak."
   - q: "Fluent Bit'da output uchun `storage.total_limit_size` to'ldi. Hujjatga ko'ra nima bo'ladi?"
     options:
-      - "Input abadiy to'xtaydi"
-      - "Fluent Bit o'chadi"
-      - "Yangi chunk tashlanadi"
-      - "Joy ochish uchun navbatdagi eng eski chunk tashlanadi"
+      - "Input qayta ishga tushirilguncha to'xtaydi"
+      - "Fluent Bit chiqish xatosi bilan to'xtaydi va navbatdagi hamma chunk diskda qoladi"
+      - "Yangi kelgan chunk tashlanadi, navbatdagi eski ma'lumot esa saqlanib qoladi"
+      - "Navbatdagi eng eski chunk o'chirilib, yangisiga joy ochiladi"
     answer: 3
     explain: "Chegara navbat hajmini cheklaydi va eng eski ma'lumot yo'qoladi. Uzoq uzilishda aynan hodisaning boshlanishi ketishi mumkin, shuning uchun chegara uzilish davomiyligidan hisoblanadi."
   - q: "Dublikatlarni faqat xabar matni bo'yicha olib tashlash taklif qilindi. Xavfi?"
     options:
-      - "Hech qanday"
-      - "Haqiqatan takrorlangan hodisalar (masalan ketma-ket muvaffaqiyatsiz kirishlar) birlashib ketadi"
-      - "Matn juda qisqa bo'ladi"
-      - "Ombor to'ladi"
+      - "Xavfi yo'q: bir xil matn doim bitta hodisa"
+      - "Haqiqiy takrorlar (ketma-ket xato kirishlar) ham o'chib ketadi"
+      - "Faqat UDP'dan kelgan nusxalar o'chadi"
+      - "Matnlarni solishtirish indeksni to'ldirib yuboradi"
     answer: 1
     explain: "Bir xil matnli alohida hodisalar aynan hujum signali bo'lishi mumkin. Kalit manba, hodisaning manba bergan raqami va boshqa noyob maydonlardan tuziladi."
   - q: "`block` (backpressure) siyosati qachon muammo tug'diradi?"
     options:
-      - "Har doim: u hech qachon ishlatilmaydi"
-      - "Faqat disk bo'sh bo'lsa"
-      - "Manba kutib turolmasa: push manbasi yoki ishlab chiqarish ilovasi sekinlashishi mumkin"
-      - "Dublikatlar ko'paygani uchun"
+      - "Har doim: `block` hodisani yo'qotadi, shuning uchun u amalda ishlatilmaydi"
+      - "Faqat agent diski bo'sh bo'lsa, chunki kutish uchun yozadigan joy qolmaydi"
+      - "Manba kutolmasa: ilova sekinlashishi yoki UDP yo'qotishi mumkin"
+      - "Qayta yuborishlar ko'payib, qabul qiluvchida dublikatlar to'planib qolganda"
     answer: 2
     explain: "Backpressure yuqoriga tarqaladi. Fayldan o'qiydigan agent kutib tura oladi, ilovaga sinxron yozadigan yoki UDP yuboradigan manba esa yo'q."
 task:

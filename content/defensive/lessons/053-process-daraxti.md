@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Loglarda `powershell.exe` ning ota PID'i 5120. Shu hostda 5120 PID'li ikki process bo'lgan: `notepad.exe` (tugagan) va `WINWORD.EXE` (ishlayotgan). Qaysi biri ota?"
     options:
-      - "Birinchi uchragani, ya'ni notepad.exe"
-      - "PowerShell boshlangan paytda ishlayotgani, ya'ni WINWORD.EXE; bundan ham ishonchlisi ProcessGuid bo'yicha bog'lash"
-      - "Ikkalasi ham, ikkita daraxt chiziladi"
-      - "PID'dan hech narsa aniqlab bo'lmaydi"
+      - "Loglarda birinchi uchragani, ya'ni notepad.exe, chunki u 5120 raqamini oldinroq olgan"
+      - "PowerShell boshlanganda tirik turgani, ya'ni WINWORD.EXE (ProcessGuid yanada aniq)"
+      - "Ikkalasi ham ota sanaladi: har biri uchun alohida daraxt chizib, ikkalasi tekshiriladi"
+      - "Aniqlab bo'lmaydi: PID qayta berilgach, vaqt yordamida ham bog'lab bo'lmaydi"
     answer: 1
     explain: "PID faqat process tirik turganida noyob. Vaqt oralig'i yoki ProcessGuid bog'lanishni aniqlaydi; birinchi uchraganini olish xato ota beradi."
   - q: "`winword.exe > powershell.exe` juftligi alert berdi. Bu nimani isbotlaydi?"
     options:
-      - "Host buzilgani isbotlandi"
-      - "Hujjat ichida zararli makro borligi isbotlandi"
-      - "Noodatiy bog'lanishni ko'rsatadi; buyruq satri, hujjat manbasi va keyingi faoliyat tekshirilishi kerak"
-      - "Hech narsani, chunki ikkalasi ham imzolangan dastur"
+      - "Host buzilganini isbotlaydi, chunki ofis dasturi hech qachon PowerShell chaqirmaydi"
+      - "Hujjatda zararli makro borligini isbotlaydi, chunki boshqa yo'l bilan bunday bog'lanmaydi"
+      - "Faqat noodatiy bog'lanishni: buyruq satri, hujjat manbasi va keyingi faoliyat tekshiriladi"
+      - "Hech narsani, chunki ikkala dastur ham imzolangan va tizimga qonuniy o'rnatilgan"
     answer: 2
     explain: "Juftlik qoidasi signal. Ofis qo'shimchasi yoki ichki avtomatika ham shunday ko'rinishi mumkin. Imzolangan bo'lishi esa hech narsani oqlamaydi."
   - q: "Daraxtda ildiz tugun yonida \"yaratilish hodisasi yo'q\" yozuvi bor. Bu nimani bildiradi?"
     options:
-      - "Ota process loglarda yo'q: log yoqilishidan oldin boshlangan, filtrlangan yoki yetib kelmagan bo'lishi mumkin"
-      - "Ota process mavjud bo'lmagan"
-      - "Bu hujumning aniq belgisi"
-      - "Daraxt buzilgan, natijani tashlab yuborish kerak"
+      - "Ota process loglarda yo'q: oldin boshlangan, filtrlangan yoki yetib kelmagan"
+      - "Ota process umuman bo'lmagan, ya'ni bu tugunni operatsion tizim yadrosi bevosita yaratgan"
+      - "Ota ataylab yashirilgan, shuning uchun bu yozuv hujumning aniq belgisi hisoblanadi"
+      - "Daraxt noto'g'ri yig'ilgan, shuning uchun undagi qolgan bog'lanishlar ham yaroqsiz"
     answer: 0
     explain: "Zanjirning yuqorisi ko'rinmasligi oddiy hol. Buni yozib qo'yish kerak, o'ylab to'ldirmaslik. Xizmat processlari ko'pincha loglashdan oldin boshlanadi."
   - q: "Stack counting'da `explorer.exe > powershell.exe` 6 hostda 18 marta, `php-fpm8.1 > id` bir hostda bir marta uchradi. Ikkinchisi nega birinchi tekshiriladi?"
     options:
-      - "Chunki son kichik bo'lsa har doim hujum"
-      - "Chunki PowerShell xavfsiz"
-      - "Chunki nomi qisqa"
-      - "Noyob va web server ostida shell buyrug'i odatdagi vazifaga mos kelmaydi; noyoblik ustuvorlik beradi, hukm emas"
+      - "Chunki bir marta uchragan juftlikning hujum ekani statistik jihatdan isbotlangan bo'ladi"
+      - "Chunki bir necha hostda takrorlangan PowerShell juftligi xavfsiz deb tasdiqlangan sanaladi"
+      - "Chunki `id` Linux'da faqat huquq oshirishda ishlatiladi"
+      - "Noyob va web server vazifasiga mos emas: bu ustuvorlik beradi, hukm emas"
     answer: 3
     explain: "Noyoblik ko'rib chiqish tartibini belgilaydi. Kontekst (web server nega `id` ishlatadi) qo'shimcha sabab. Noyob narsa zararsiz ham bo'lishi mumkin."
   - q: "Windows 4688 hodisasida `Process Command Line` bo'sh. Eng ehtimoliy sabab?"
     options:
-      - "Process argumentsiz bo'lishi shart"
-      - "Buyruq satrini yozish alohida siyosat bilan yoqiladi va standart holatda o'chiq"
-      - "4688 faqat muvaffaqiyatsiz processlar uchun"
-      - "Sysmon uni o'chirib tashlagan"
+      - "Argumentsiz ishga tushgan: 4688 argumentlarni doim yozadi"
+      - "Buyruq satrini yozish alohida siyosat bilan yoqiladi va u standart holatda o'chiq"
+      - "Maydon faqat process muvaffaqiyatsiz boshlanganda to'ldiriladi, boshqa hollarda bo'sh"
+      - "Sysmon o'rnatilgan hostda Windows takrorlamaslik uchun bu maydonni bo'sh qoldiradi"
     answer: 1
     explain: "Audit Process Creation yoqilgan bo'lsa ham buyruq satri uchun alohida \"Include command line in process creation events\" siyosati kerak. Sysmon bunga ta'sir qilmaydi."
   - q: "Linux'da ota process tugagach, bola process PPID'i o'zgaradi. Tergovga ta'siri?"
     options:
-      - "Ta'siri yo'q"
-      - "Bola ham avtomatik tugaydi"
-      - "Keyinroq olingan process ro'yxati haqiqiy yaratuvchini ko'rsatmasligi mumkin; yaratilish paytidagi log ishonchliroq"
-      - "Audit log ham o'zgaradi"
+      - "Ta'siri yo'q: yadro asl PPID'ni saqlaydi va `ps` doim haqiqiy yaratuvchini ko'rsatadi"
+      - "Ota bilan birga bola ham tugaydi, shuning uchun tirik ro'yxatda yetim process uchramaydi"
+      - "Tirik ro'yxat asl yaratuvchini ko'rsatmasligi mumkin; yaratilish logiga tayaniladi"
+      - "Audit logdagi eski `ppid` ham yangilanadi, shuning uchun asl zanjirni tiklab bo'lmaydi"
     answer: 2
     explain: "Yetim process boshqa processga (odatda init) o'tkaziladi, shuning uchun hozirgi holat tarixni buzib ko'rsatadi. Yaratilish paytida yozilgan hodisa o'zgarmaydi."
 task:

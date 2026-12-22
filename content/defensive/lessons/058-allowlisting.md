@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Audit rejimida kecha `3076` hodisalari ko'p chiqdi. Bu nimani anglatadi?"
     options:
-      - "O'sha dasturlar bloklangan"
-      - "Dasturlar ishlagan, lekin enforce rejimida bloklangan bo'lar edi: har birining egasi va sababi aniqlanadi"
-      - "Hamma fayl zararli"
-      - "Siyosat buzilgan va o'chirilishi kerak"
+      - "O'sha dasturlar bloklangan va foydalanuvchilar ularni ishga tushira olmagan"
+      - "Dasturlar ishlagan, lekin enforce'da bloklanardi: egasi va sababi aniqlanadi"
+      - "Bu fayllarning hammasi zararli, chunki ro'yxatda yo'q narsa zararli sanaladi"
+      - "Siyosat noto'g'ri tuzilgan, shuning uchun hamma fayl allow ro'yxatiga qo'shiladi"
     answer: 1
     explain: "Audit rejimi hech narsani to'xtatmaydi, faqat yozadi. U qoidalarni sozlash uchun; natija tekshiruvsiz allow ro'yxatiga qo'shilmaydi."
   - q: "`C:\\Windows\\**` path qoidasi bor, `Temp` uchun alohida qoida yo'q. Asosiy xavf nima?"
     options:
-      - "Hech qanday xavf yo'q, Windows papkasi himoyalangan"
-      - "Qoida juda tor"
-      - "Hash qoidalari ishlamay qoladi"
-      - "Ichki papkalardan ayrimlariga oddiy foydalanuvchi yoza oladi, u yerga qo'yilgan fayl ham ruxsatli bo'ladi"
+      - "Xavf yo'q, chunki `C:\\Windows` ichidagi hamma papkaga faqat administrator yoza oladi"
+      - "Qoida juda tor: `Temp` ga tushgan tizim yangilanishlari bloklanib, ishni to'xtatadi"
+      - "Path qoidasi bor joyda hash va publisher qoidalari baholanmay, e'tiborsiz qoladi"
+      - "Ayrim ichki papkaga oddiy foydalanuvchi yoza oladi, u yerdagi fayl ham qoidaga mos keladi"
     answer: 3
     explain: "Path qoidasi fayl kimligini emas, joyini tekshiradi. Yozish huquqi cheklanmagan har ichki papka ochiq eshik. App Control ish vaqtida yozuvchanlikni tekshiradi, lekin uni o'chirish yoki boshqa vosita ishlatish mumkin."
   - q: "Hash qoidasi bilan ruxsat berilgan eski hisobot dasturi yangilandi va ishlamay qoldi. Sabab?"
     options:
-      - "Yangi fayl boshqa digestga ega, eski qoida unga mos kelmaydi; yangilash jarayoniga qoidani yangilash kiradi"
-      - "Hash qoidasi publisher'ni ham tekshiradi"
-      - "Yangilanish antivirus tomonidan o'chirilgan"
-      - "Audit rejimi yoqilgan"
+      - "Yangi faylning digesti boshqa, shuning uchun eski hash qoidasi unga mos kelmaydi"
+      - "Hash qoidasi publisher'ni ham tekshiradi, yangilanishda esa imzo sertifikati almashgan"
+      - "Hash qoidasi fayl yo'liga bog'langan, yangilanish esa dasturni boshqa papkaga ko'chirgan"
+      - "Yangilangan fayl avtomatik deny ro'yxatiga tushib, administrator tasdig'ini kutib turadi"
     answer: 0
     explain: "Hash bitta aniq faylni bildiradi. Aniqligi kuchli tomoni, yangilanishda qo'lda ish esa narxi."
   - q: "Publisher qoidasi \"shu ishlab chiqaruvchining hamma fayli\" ga ruxsat beradi. Qaysi fikr to'g'ri?"
     options:
-      - "Bu eng xavfsiz variant, cheklovsiz"
-      - "Imzolanmagan fayllarga ham ta'sir qiladi"
-      - "Qulay, lekin keng: o'sha imzo bilan chiqqan istalgan vosita ruxsatli bo'ladi, shuning uchun tor darajani tanlash va deny qoidalar kerak bo'lishi mumkin"
-      - "Publisher qoidasi yangilanishda har safar buziladi"
+      - "Bu eng xavfsiz variant, chunki imzolangan vositani hujumchi hech qachon ishlata olmaydi"
+      - "U imzosiz fayllarga ham o'tadi, agar ular noshir papkasida tursa"
+      - "Qulay, lekin keng: o'sha imzo bilan chiqqan istalgan vositaga ham ruxsat beradi"
+      - "Har yangilanishda buziladi, chunki yangi versiyaning imzosi boshqa noshirni ko'rsatadi"
     answer: 2
     explain: "Imzo kelib chiqishni bildiradi. Ishlab chiqaruvchining ko'p vositasi orasida suiiste'mol qilinishi mumkinlari bor (56-dars)."
   - q: "Ofis dasturidan child process yaratishni bloklaydigan ASR qoidasini yoqishdan oldin birinchi qadam?"
     options:
-      - "Darhol block rejimida butun parkka tarqatish"
-      - "Audit rejimida ishlatib, qaysi qonuniy vazifalar bunga tayanishini hodisalardan aniqlash"
-      - "Ofis dasturlarini o'chirish"
-      - "Antivirusni o'chirish"
+      - "Darhol block rejimida butun parkka tarqatib, shikoyat kelgan hostlarda qoidani o'chirish"
+      - "Audit rejimida yoqib, qaysi qonuniy vazifalar bunga tayanishini hodisalardan aniqlash"
+      - "Warn rejimini yakuniy himoya qilib, qarorni foydalanuvchiga qoldirish"
+      - "Hamma ofis qo'shimchalarini istisnoga yozib, birdaniga block rejimini yoqish"
     answer: 1
     explain: "Audit rejimi ta'sirni ishga tegmasdan o'lchaydi. Keyin istisnolar egasi bilan yoziladi va bosqichma-bosqich block'ga o'tiladi."
   - q: "Siyosatda bir fayl uchun ham allow, ham deny qoidasi mos keldi. App Control qanday qaror qiladi?"
     options:
-      - "Birinchi yozilgani yutadi"
-      - "Allow yutadi"
-      - "Fayl karantinga olinadi"
-      - "Aniq (explicit) deny qoidalari birinchi qayta ishlanadi, shuning uchun fayl rad etiladi"
+      - "Siyosatda birinchi yozilgan qoida yutadi, keyingi mos qoidalar umuman o'qilmaydi"
+      - "Allow yutadi, chunki ruxsat ro'yxatidagi fayl ish jarayoniga kerak deb hisoblanadi"
+      - "Aniqroq identifikator yutadi: hash qoidasi har doim path qoidasidan ustun turadi"
+      - "Explicit deny qoidalari birinchi ko'riladi, shuning uchun fayl rad etiladi"
     answer: 3
     explain: "Microsoft hujjatidagi ustuvorlik tartibida avval barcha explicit deny, keyin explicit allow ko'riladi."
 task:
@@ -178,7 +178,7 @@ Bu yozuvlar Code Integrity loglaridan keladi va SIEM'ga yuborilishi kerak (21-da
 
 **Attack surface** hujumchi urinishi mumkin bo'lgan hamma kirish va bajarish yo'llari. Allowlisting ularning bir qismini yopadi. Microsoft Defender'dagi **ASR (attack surface reduction) qoidalari** esa ma'lum xulqlarni yopadi: masalan barcha ofis dasturlariga child process yaratishni bloklash yoki pochta mijozi va webmail'dan kelgan bajariladigan kontentni bloklash. Bu 56-darsdagi "ofis dasturidan interpretator" belgisining bloklovchi ko'rinishi.
 
-Microsoft hujjatiga ko'ra qoidani block, audit yoki warn rejimida yoqish mumkin. Audit rejimi amalni bajarmaydi, lekin yozib qo'yadi. Warn rejimida blokni ogohlantirish oynasidan 24 soatga ochish mumkin (Defender platformasining 4.18.26060 versiyasidan boshlab buning uchun administrator tasdig'i kerak), shuning uchun uni to'liq himoya deb hisoblamang. Qoidalarni keng yoqishdan oldin audit rejimida sinash tavsiya qilinadi.
+Microsoft hujjatiga ko'ra qoidani block, audit yoki warn rejimida yoqish mumkin. Audit rejimi hech narsani bloklamaydi, faqat yozib qo'yadi. Warn rejimida blokni ogohlantirish oynasidan 24 soatga ochish mumkin (Defender platformasining 4.18.26060 versiyasidan boshlab buning uchun administrator tasdig'i kerak), shuning uchun uni to'liq himoya deb hisoblamang. Qoidalarni keng yoqishdan oldin audit rejimida sinash tavsiya qilinadi.
 
 Undan tashqari attack surface kamaytirishning vositadan mustaqil yo'llari bor: keraksiz dastur va xizmatni o'chirish, foydalanuvchiga administrator huquqini bermaslik, skript interpretatorlarini faqat kerakli akkauntlarga qoldirish. Keyingi darsdagi hardening shu qatlam.
 

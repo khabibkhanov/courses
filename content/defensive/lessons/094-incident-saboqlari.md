@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Tahlilchi alertni 40 daqiqa e'tiborsiz qoldirdi. Blameless tahlilda eng foydali savol?"
     options:
-      - "Nega u beparvo?"
-      - "O'sha paytda navbatda nima bor edi, alert qanday ko'rindi va qaysi shart unga e'tibor berishni qiyinlashtirdi?"
-      - "Uni jazolash kerakmi?"
-      - "Boshqa tahlilchi yaxshiroqmi?"
+      - "Nega tahlilchi shunchalik beparvo bo'ldi va buni ilgari ham qilganmi?"
+      - "O'sha paytda navbatda nima bor edi, alert qanday ko'rindi va nima xalaqit berdi?"
+      - "Takrorlanmasligi uchun unga qanday intizomiy chora beriladi?"
+      - "Boshqa, tajribaliroq tahlilchi shu alertni necha daqiqada ko'rgan bo'lardi?"
     answer: 1
     explain: "Blameless yondashuv odamni emas, qaror qabul qilingan sharoitni o'rganadi: navbat, shovqin, alert matni, qo'llanma. Tuzatiladigan narsa shular."
   - q: "Qaysi chora yaxshiroq yozilgan?"
     options:
-      - "\"Phishing'ga ehtiyotroq bo'lish\""
-      - "\"Xavfsizlikni yaxshilash\""
-      - "\"2026-04-15 gacha IT: push MFA'ni raqam kiritish bilan almashtirish; tekshiruv: identity sozlamasi eksporti\""
-      - "\"Jamoa diqqatini oshirish\""
+      - "\"Barcha xodimlar kelgan xatlarga, ayniqsa havolalarga, ehtiyotroq bo'lsin\""
+      - "\"IT bo'limi pochta va akkaunt xavfsizligini imkon qadar tezroq yaxshilasin\""
+      - "\"15-aprelgacha IT push MFA'ga raqam kiritishni yoqadi, tekshiruv: sozlama eksporti\""
+      - "\"Har chorakda phishing bo'yicha o'qitish o'tkazib, jamoa diqqatini oshirib borish\""
     answer: 2
     explain: "Egasi, muddati, o'lchovi va aniq tizim o'zgarishi bor. Qolganlari bajarilganini hech kim tekshira olmaydi."
   - q: "Nega bitta \"ildiz sabab\" o'rniga bir nechta contributing factor yoziladi?"
     options:
-      - "Hodisa odatda bir necha sharoitning birikmasidan chiqadi: faqat bittasi tuzatilsa, qolganlari boshqa yo'l bilan qaytaradi"
-      - "Hujjat uzun ko'rinishi uchun"
-      - "Sabab hech qachon topilmaydi"
-      - "Qonun talab qiladi"
+      - "Hodisa odatda bir necha sharoit birikmasidan kelib chiqadi"
+      - "Ko'p omil javobgarlikni taqsimlaydi va hech kim ayblanmaydi"
+      - "Ildiz sababni topib bo'lmaydi, faqat taxminlar ro'yxati tuziladi"
+      - "Sabab so'nggi odam xatosi, qolgani hujjat to'liqligi uchun yoziladi"
     answer: 0
     explain: "Parol, MFA sozlamasi, alert kechikishi va playbook bo'shlig'i birga ishladi. Har biriga alohida chora va himoya qatlami."
   - q: "Tiklash hali davom etmoqda, lekin bitta muhim kamchilik ko'rindi: log manbasi o'chiq edi. Nima qilasiz?"
     options:
-      - "Postmortem'gacha kutasiz"
-      - "Faqat rahbarga aytasiz"
-      - "Unutasiz"
-      - "Saboqni darhol egasiga yetkazib tuzatishni boshlaysiz; hujjatga keyin ham kiradi"
+      - "Postmortem yig'ilishigacha kutib, barcha saboqni bitta hujjatda birga berasiz"
+      - "Faqat rahbarga aytib, tuzatishni hodisa to'liq yopilgandan keyinga rejalashtirasiz"
+      - "Tiklash tugamaguncha log sozlamasiga tegmaysiz: har qanday o'zgarish tergovni buzadi"
+      - "Saboqni darhol egasiga yetkazib tuzatishni boshlaysiz, hujjatga keyin kiritasiz"
     answer: 3
     explain: "NIST SP 800-61r3 saboqlarni tiklash tugashini kutmasdan ulashishni ta'kidlaydi: keyingi hujum postmortem'ni kutmaydi."
   - q: "Postmortem'dan 3 oy o'tdi, choralarning yarmi bajarilmagan. Bu nimani bildiradi?"
     options:
-      - "Postmortem keraksiz"
-      - "Choralar kuzatilmayapti: egasi, muddat va ustuvorlik ko'rib chiqilishi, qabul qilingan xavf yozilishi kerak"
-      - "Hujum qayta bo'lmaydi"
-      - "Ro'yxatni o'chirish kerak"
+      - "Postmortem foyda bermayapti, keyingi hodisalarda uni o'tkazmaslik mumkin"
+      - "Choralar kuzatilmayapti: egasi, muddati va qabul qilingan xavf qayta ko'riladi"
+      - "Shu 3 oyda hujum takrorlanmagan bo'lsa, qolgan choralar endi kerak emas"
+      - "Muddati o'tgan bandlarni ro'yxatdan o'chirib, faqat bajarilganlarini hisobotda qoldirish kerak"
     answer: 1
     explain: "Bajarilmagan chora - qabul qilingan xavf, lekin ongli ravishda qabul qilingan bo'lsin: kim, nega va qachongacha."
 task:

@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Flow yozuvida `10.20.10.118 -> 10.20.10.20:445`, `orig_bytes=400000`, `resp_bytes=6200000000`. Nima bo'lgan?"
     options:
-      - "ws-118 fayl serverga 6,2 GB yukladi"
-      - "Fayl server tashqariga 6,2 GB yubordi"
-      - "Ulanishni ws-118 ochgan va serverdan 6,2 GB olgan: orig boshlovchining, resp javob beruvchining baytlari"
-      - "Bu xato yozuv, chunki resp orig'dan katta bo'lolmaydi"
+      - "ws-118 fayl serverga 6,2 GB yuklagan, chunki yozuv ws-118 manzilidan boshlanadi"
+      - "Fayl server ulanishni o'zi ochib, ws-118 ga 6,2 GB ma'lumot yuborgan"
+      - "ws-118 ulanish ochib, serverdan 6,2 GB olgan: `resp` javob beruvchiniki"
+      - "Yozuv xato: bitta TCP ulanishda `resp_bytes` `orig_bytes` dan bunchalik oshmaydi"
     answer: 2
     explain: "Flow yo'nalishi ulanishni kim ochganidan hisoblanadi. Ma'lumot oqimi esa javob tomondan kelishi mumkin. Yo'nalishni aralashtirish exfiltration bilan oddiy o'qishni almashtirib qo'yadi."
   - q: "Ulanishning `conn_state` qiymati `S0`. Nimani anglatadi?"
@@ -30,28 +30,28 @@ quiz:
       - "Sensor paket yo'qotgan"
     answer: 0
     explain: "Zeek'da S0: urinish ko'rildi, javob yo'q. Rad etish REJ, normal ochilish va yopilish SF. Bitta manbadan ko'p manzilga S0 skanerga o'xshashi mumkin, lekin o'chiq server ham shunday ko'rinadi."
-  - q: "Tashqi hamkor: `198.51.100.2` portidan `41022` 14:03 da shubhali so'rov keldi, deb yozdi. Bu ofis NAT manzili. Ichki manbani topish uchun nima kerak?"
+  - q: "Tashqi hamkor: `198.51.100.2` manzilining `41022` portidan 14:03 da shubhali so'rov keldi, deb yozdi. Bu ofis NAT manzili. Ichki manbani topish uchun nima kerak?"
     options:
-      - "Faqat ichki DNS logi"
-      - "Faqat hamkor yuborgan IP"
-      - "Tashqi IP va port bo'yicha, vaqtsiz, birinchi mos yozuv"
-      - "NAT jadvali yozuvi: tashqi IP, tashqi port va vaqt oralig'i uchalasi mos"
+      - "Faqat hamkor IP'si bo'yicha DNS logi"
+      - "Proxy logida hamkor manzili bo'yicha qidiruv, port va vaqt bu yerda ahamiyatsiz"
+      - "NAT jadvalida tashqi IP va port bo'yicha, vaqtga qaramay, birinchi mos yozuv"
+      - "Tashqi IP, port va vaqti mos keladigan NAT yozuvi"
     answer: 3
     explain: "NAT portlari qayta ishlatiladi, shuning uchun vaqtsiz qidiruv boshqa hostni ko'rsatishi mumkin. Vaqt mintaqasi va soat og'ishini ham tekshiring (10-dars)."
   - q: "Proxy logida HTTPS uchun faqat `CONNECT fayl-bulut.example.net`. Nima ko'rinmaydi?"
     options:
-      - "Manzil nomi"
-      - "Yuklangan fayl nomi va mazmuni hamda URL yo'li (TLS ochilmagan bo'lsa)"
-      - "Yuborilgan baytlar soni"
-      - "Qaysi foydalanuvchi"
+      - "Manzil host nomi: faqat IP ko'rinadi"
+      - "Fayl nomi, mazmuni va URL yo'li (TLS ochilmagan bo'lsa)"
+      - "Yuborilgan va olingan baytlar soni"
+      - "Proxy'da autentifikatsiya qilgan foydalanuvchi"
     answer: 1
     explain: "CONNECT tunnelida proxy manzil va hajmni ko'radi, ichidagi HTTP'ni ko'rmaydi. Yo'l va fayl uchun TLS inspeksiyasi (huquqiy va texnik narxi bor) yoki endpoint telemetriyasi kerak."
   - q: "Uzoq davom etgan yuklash flow logda oltita yozuv bo'lib chiqdi. Exfiltration qoidasi har yozuvni alohida 2 GB chegarasi bilan tekshiradi. Muammo?"
     options:
-      - "Flow yozuvlari har doim bitta bo'ladi"
-      - "Oltita yozuv bir-birini yo'q qiladi"
-      - "Har biri chegaradan past bo'lsa, jami katta bo'lsa ham alert chiqmaydi: manba va manzil bo'yicha oynada yig'ish kerak"
-      - "Chegarani nolga tushirish kifoya"
+      - "Muammo yo'q: NetFlow eksporteri bitta ulanish uchun doim bitta yozuv chiqaradi"
+      - "Alert olti marta takrorlanib, navbatni bir xil hodisa bilan to'ldirib yuboradi"
+      - "Har bo'lak chegaradan past qolishi mumkin: oynada yig'ish kerak"
+      - "Qoida noto'g'ri maydonni tekshiryapti, yuklash hajmi `duration` dan hisoblanadi"
     answer: 2
     explain: "Eksporter uzoq flow'ni davriy yoki harakatsizlikdan keyin bo'lib yuboradi, bir necha alohida ulanish ham bo'lishi mumkin. Yig'ish bo'lmasa qoida bo'lingan hajmni ko'rmaydi (27-dars)."
   - q: "Ichki sensor faqat internet chiqishidagi portda turibdi. Qaysi harakatni ko'rmaydi?"
@@ -229,7 +229,7 @@ ws-118 -> 203.0.113.67: 5.65 GB
 ws-118 -> fs01: 0.00 GB
 ```
 
-Birinchi qator eng katta, lekin u rejali tungi backup: `fs01` dan ichki `mon01` ga. Faqat "eng katta hajm" bo'yicha alert yozgan SOC har kecha backup'ni alert qiladi. Ikkinchi qator tashqi manzilga 5,6 GB, bir Texnik akkaunti stansiyasidan: bu kontekstga zid. Uni tekshiramiz.
+Birinchi qator eng katta, lekin u rejali tungi backup: `fs01` dan ichki `mon01` ga. Faqat "eng katta hajm" bo'yicha alert yozgan SOC har kecha backup'ni alert qiladi. Ikkinchi qator tashqi manzilga 5,65 GB, bir Texnik akkaunti stansiyasidan: bu kontekstga zid. Uni tekshiramiz.
 
 ```soc run
 const day = soc.day({ date: "2026-03-10", seed: 7, scenarios: ["exfiltration"] });

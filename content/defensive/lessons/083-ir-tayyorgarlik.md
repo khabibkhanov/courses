@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "IR rejasida `tech-lead` uchun bitta ism va ish pochtasi yozilgan. Eng jiddiy ikki bo'shliq qaysi?"
     options:
-      - "Lavozim nomi va imzo yo'q"
+      - "Rol uchun lavozim nomi, ish stoli raqami va rahbarning imzosi ko'rsatilmagan"
       - "Zaxira kishi va korporativ tizimga bog'liq bo'lmagan aloqa kanali yo'q"
-      - "Telefon raqami xalqaro formatda emas"
-      - "Ro'yxat alifbo tartibida emas"
+      - "Ish pochtasi yozilgani uchun kontakt ro'yxati maxfiy hujjat darajasidan chiqib ketgan"
+      - "tech-lead incident commander vazifasini ham olishi kerak, alohida rol ortiqcha"
     answer: 1
     explain: "Odam ta'tilda yoki uxlayotgan bo'lishi mumkin, pochta esa aynan buzilgan tizim bo'lishi mumkin. Qolganlari hodisaga javobni to'xtatmaydi."
   - q: "Tabletop mashqining to'g'ri tavsifi qaysi?"
     options:
-      - "Ishlab turgan tizimda haqiqiy hujum o'tkazish"
-      - "Zaxiradan tiklashni to'liq bajarib ko'rish"
-      - "Fasilitator ssenariy va savollar beradi, qatnashchilar rollari va qarorlarini muhokama qiladi; uskuna ishga tushirilmaydi"
-      - "Har xodim uchun yozma imtihon"
+      - "Ishlab turgan tizimda kelishilgan hujum o'tkazib, jamoaning real javob vaqtini o'lchash"
+      - "Qatnashchilar vazifalarini simulyatsiya qilingan muhitda uskunada bajarib ko'radi"
+      - "Fasilitator ssenariy beradi, qatnashchilar qarorni muhokama qiladi; uskuna ishlamaydi"
+      - "Har xodim IR rejasidan yozma imtihon topshiradi va olgan bali reja sifatini ko'rsatadi"
     answer: 2
     explain: "800-84 tabletop'ni muhokamaga asoslangan mashq deb ta'riflaydi. Vazifani simulyatsiya muhitida bajarib ko'rish functional exercise."
   - q: "SSO buzilgan deb gumon qilinyapti. Jamoa korporativ chatda muhokama boshlamoqchi. Nega bu xavfli?"
     options:
-      - "Chat sekin ishlaydi"
-      - "Hujumchi SSO orqali chatga kira olsa, javob rejasini o'qiydi, kanal esa o'chib qolishi ham mumkin"
-      - "Chatda fayl yuborib bo'lmaydi"
-      - "Qonun chatdan foydalanishni taqiqlaydi"
+      - "Korporativ chat hodisa paytida sekinlashib, katta dalil fayllarini sig'dirmaydi"
+      - "Hujumchi SSO orqali rejani o'qishi, kanal esa o'chib qolishi ham mumkin"
+      - "Chat yozuvlari dalil emas, shuning uchun timeline tuzib bo'lmaydi"
+      - "Chat faqat texnik jamoaga ochiq, rahbariyat xabarsiz qoladi"
     answer: 1
     explain: "Buzilgan tizim orqali javobni muvofiqlashtirish ham maxfiylikni, ham ochiqlikni xavf ostiga qo'yadi. Oldindan kelishilgan mustaqil kanal kerak."
   - q: "PagerDuty hujjatidagi Incident Commander haqida qaysi gap to'g'ri?"
     options:
-      - "Eng tajribali muhandis bo'lib, muammoni o'zi tuzatadi"
-      - "Faqat rahbariyatga xat yozadi"
-      - "Hodisa holatining yagona manbai, ishni taqsimlaydi va o'zi tuzatuvchi bo'lmaydi"
-      - "Faqat hodisadan keyingi tahlilni yozadi"
+      - "Eng tajribali muhandis sifatida muammoni o'zi tuzatadi"
+      - "Mijozlarga xabar yozadi, ish taqsimlash esa tech lead'da"
+      - "Holatning yagona manbai: ishni taqsimlaydi va texnik ishni o'zi bajarmaydi"
+      - "Vaqt va qarorlarni yozib boradi, lekin hech kimga ish bermaydi"
     answer: 2
     explain: "IC muvofiqlashtiradi. Qo'li tuzatish bilan band bo'lsa, umumiy manzarani hech kim ushlab turmaydi."
   - q: "Mashqdan keyin eng foydali natija qaysi?"
     options:
-      - "Hamma qatnashchiga sertifikat"
-      - "Ssenariy muvaffaqiyatli o'tgani haqida hisobot"
-      - "Mashqni hech kimga aytmaslik"
-      - "Topilgan bo'shliqlar ro'yxati, har biriga egasi va muddati"
+      - "Hamma ssenariyni tugatgani haqida sertifikat va to'liq davomat ro'yxati"
+      - "Har injectga javob berilgani va rejaga o'zgartirish kerak emasligi haqida hisobot"
+      - "Eng sekin javob bergan xodimlar ismi va bahosi"
+      - "Topilgan bo'shliqlar ro'yxati, har biriga egasi va muddati bilan"
     answer: 3
     explain: "`ID.IM-02` mashqlarni takomillashish manbai deb ko'radi. Bo'shliqsiz o'tgan mashq ko'pincha juda oson ssenariyni bildiradi."
   - q: "IR siyosatida `hostni tarmoqdan uzish vakolati` nega oldindan yoziladi?"
     options:
-      - "Tunda tahlilchi ruxsat izlab vaqt yo'qotmasligi va keyin vakolatsiz harakat deb ayblanmasligi uchun"
-      - "Hostni hech qachon uzmaslik uchun"
-      - "Faqat auditor ko'rishi uchun"
-      - "EDR litsenziyasi shuni talab qiladi"
+      - "Tunda ruxsat izlab vaqt ketmasligi va harakat vakolatsiz deb qaralmasligi uchun"
+      - "Har qanday uzish faqat rahbarning yozma buyrug'idan keyin bajarilishini belgilash uchun"
+      - "Auditor bandni ko'rsa bas, amalda qaror tunda vaziyatga qarab topiladi"
+      - "Tahlilchi istalgan serverni hech kimga aytmay uza olishi uchun"
     answer: 0
     explain: "800-61r3 siyosat elementlari qatorida rollar va vakolatlarni, jumladan texnik aktivni uzish yoki o'chirish huquqini sanaydi."
 task:

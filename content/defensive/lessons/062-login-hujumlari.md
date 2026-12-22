@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Bitta manba 40 daqiqada 22 ta urinish qilgan: 18 akkaunt, har biriga ko'pi bilan 2 ta. Akkaunt bo'yicha \"5 ta xato - blok\" siyosati yoqilgan. Qaysi xulosa to'g'ri?"
     options:
-      - "Xavf yo'q: hech bir akkaunt bloklanmadi"
-      - "Bu brute force, chunki urinishlar soni 20 dan ko'p"
-      - "Bu spraying shakli: akkaunt bo'yicha hisoblagich uni ko'rmaydi, manba va xizmat kesimida hisoblash kerak"
-      - "Bu credential stuffing, chunki akkaunt ko'p"
+      - "Xavf yo'q: hech bir akkauntda 5 ta xato yig'ilmagan va hech kim bloklanmagan"
+      - "Bu brute force: bitta manbadan qisqa vaqtda 20 dan ortiq xato urinish kelgan"
+      - "Spraying shakli: akkaunt hisoblagichi ko'rmaydi, manba va xizmat kesimida sanash kerak"
+      - "Bu credential stuffing: ko'p akkauntga oz urinish sizgan juftliklar belgisi"
     answer: 2
     explain: "Har akkauntga 1-2 urinish lockout chegarasidan ataylab past turadi, shuning uchun akkaunt kesimi jim qoladi. Urinish soni yolg'iz brute force'ni bildirmaydi (u bitta akkauntga ko'p urinish). Stuffing'da odatda katalogda yo'q loginlar ko'p bo'ladi, bu yerda hammasi ichki akkaunt."
   - q: "Domen kontrollerida bitta akkaunt uchun ketma-ket 4771 hodisalari, Failure Code 0x18. Bu nimani bildiradi?"
     options:
-      - "Kerberos pre-authentication noto'g'ri parol bilan rad etilgan; Client Address orqali qaysi mashinadan ekanini tekshirish kerak"
-      - "Akkaunt o'chirilgan"
-      - "Akkaunt muvaffaqiyatli kirdi"
-      - "Domen kontrolleri soati noto'g'ri"
+      - "Parol noto'g'ri: manba mashinani `Client Address` orqali tekshirish kerak"
+      - "Akkaunt o'chirilgan, shuning uchun KDC bilet so'rovini rad etyapti"
+      - "Parol to'g'ri va TGT berilgan, `0x18` esa xizmat biletiga ruxsat yo'qligini bildiradi"
+      - "Mashina va domen kontrolleri soati orasidagi farq chegaradan oshib ketgan"
     answer: 0
     explain: "0x18 (KDC_ERR_PREAUTH_FAILED) Microsoft jadvalida noto'g'ri parol sifatida ko'rsatilgan. O'chirilgan yoki bloklangan akkaunt uchun boshqa kod (0x12, KDC_ERR_CLIENT_REVOKED) keladi, soat farqi uchun ham alohida kod bor."
   - q: "SSH'da 140 ta `Failed password`, keyin o'sha manbadan `Accepted password`, so'ng `sudo`. Guessing qoidasi urinishlar va kirishni topdi, `sudo` satri qoidaga tushmadi. Tahlilchi nima qilishi kerak?"
     options:
-      - "Alertni yopish: qoida precision 1.0 ko'rsatdi"
-      - "Faqat manba IP'ni bloklash"
-      - "`sudo` alohida hodisa, unga boshqa tahlilchi qarasin"
-      - "Muvaffaqiyatli kirishdan keyingi barcha harakatni (shu jumladan `sudo`) timeline'ga qo'shib, incident sifatida ko'tarish"
+      - "Alertni yopish: qoida precision 1.0 ko'rsatdi, `sudo` satri esa hujum hodisasi emas"
+      - "Faqat manba IP'ni bloklash: shunda ochiq sessiya ham, undagi keyingi harakat ham to'xtaydi"
+      - "`sudo`ni alohida past darajali alert qilib, login alertidan mustaqil navbatga qo'yish"
+      - "Kirishdan keyingi amallarni timeline'ga qo'shib, incident ko'tarish"
     answer: 3
     explain: "Login qoidasining ishi hujum boshlanishini ko'rsatish. Zarar kirishdan keyin boshlanadi va uni alohida ko'rib chiqish kerak. IP bloklash kirib bo'lingan sessiya va o'rnatilgan narsalarga ta'sir qilmaydi."
   - q: "Ofis NAT manzilidan ertalab 30 xodimning har biri bitta xato parol kiritdi va keyin kirdi. \"Bir manbadan 10 dan ko'p akkaunt\" qoidasi ishladi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "Qoidani butunlay o'chirish"
-      - "Sababni tekshirish (masalan parol muddati, yangi qurilma), NAT manzilni belgilash va qoidaga muvaffaqiyatsiz bo'lib qolgan akkaunt ulushi kabi qo'shimcha shart qo'shish"
-      - "NAT manzilni istisnolar ro'yxatiga qo'shib, undan keladigan hamma narsani e'tiborsiz qoldirish"
-      - "30 akkauntning hammasini bloklash"
+      - "Qoidani o'chirish: ofis NAT'i ortida bunday shakl har doim yolg'on signal bo'ladi"
+      - "Sababni tekshirib, NAT'ni belgilash va muvaffaqiyatsiz qolgan akkauntlar ulushini shartga qo'shish"
+      - "NAT manzilini istisnolarga qo'shish: xodimlar tanilgan, undan kelgan urinishlar xavfsiz"
+      - "Chegarani 10 dan 100 akkauntga ko'tarish: ertalabki xatolar qoidani boshqa ishga tushirmaydi"
     answer: 1
     explain: "Bu benign true positive yoki false positive bo'lishi mumkin, lekin NAT'ni to'liq istisno qilish ichkaridagi buzilgan mashinadan spraying'ni ko'rinmas qiladi. Shart qo'shish aniqlikni oshiradi va ko'r nuqta ochmaydi."
   - q: "Spraying topildi, shundan 1 akkaunt (MFA talab qilmaydigan VPN) muvaffaqiyatli kirdi. Faqat parolni almashtirish nega yetarli emas?"
     options:
-      - "Parol almashtirish hech narsa qilmaydi"
-      - "Faqat manba IP bloklansa bas"
-      - "Ochiq sessiyalar va tokenlar alohida bekor qilinishi, MFA yoqilishi va o'sha sessiyada qilingan amallar tekshirilishi kerak"
-      - "Akkauntni o'chirib yangisini ochish kerak"
+      - "Eski parol tergov dalili bo'lib, uni almashtirish kirish loglaridagi izlarni o'chiradi"
+      - "Hujumchi manbasi boshqa akkauntlarga urinishi mumkin, shuning uchun IP bloklansa yetadi"
+      - "Sessiya va tokenlar qolishi mumkin, MFA yo'li ochiq, qilingan amallar tekshirilmagan"
+      - "Parol almashtirilsa akkaunt bloklanadi va xodim ish kuni davomida tizimga kira olmaydi"
     answer: 2
     explain: "Parol almashtirish o'z-o'zidan mavjud sessiyani to'xtatishi shart emas (65-darsda batafsil). Shuningdek muammoning ildizi MFA'siz kirish yo'li bo'lib, u yopilmasa keyingi parol ham xavf ostida."
   - q: "Laboratoriyada manba bo'yicha qoida har biri bitta urinish qilgan 24 manbani ko'rmadi. To'g'ri javob qaysi?"
     options:
-      - "Xizmat darajasida (manbadan qat'i nazar) qisqa oynada muvaffaqiyatsiz akkauntlar sonini baseline bilan solishtiruvchi ikkinchi qoida qo'shish"
-      - "Chegarani 1 ga tushirish"
-      - "Hech narsa qilish kerak emas, bunday holat bo'lmaydi"
-      - "Har bir muvaffaqiyatsiz urinishga alert yaratish"
+      - "Xizmat bo'yicha rad olgan akkauntlar sonini baseline bilan solishtiruvchi qoida qo'shish"
+      - "Manba bo'yicha qoidaning chegarasini 1 akkauntga tushirib, har bir manbani alertga chiqarish"
+      - "Akkaunt bo'yicha qoida yetadi: tarqoq urinishda har bir akkauntning hisoblagichi o'zi oshadi"
+      - "Har bir muvaffaqiyatsiz urinishga alert ochib, tahlilchiga naqshni qo'lda izlashni topshirish"
     answer: 0
     explain: "Manba kesimi tarqoq urinishni ko'rmaydi, shuning uchun boshqa kesim kerak. Chegarani 1 ga tushirish yoki har urinishga alert berish navbatni shovqinga to'ldiradi."
 task:

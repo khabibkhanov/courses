@@ -30,10 +30,10 @@ sources:
 quiz:
   - q: "Mijoz NTP so'rovida `offset = +12 s`, `delay = 8 ms` oldi. Bu nimani anglatadi?"
     options:
-      - "Mijoz soati serverdan 12 soniya oldinda"
-      - "Server soati mijoz soatidan 12 soniya oldinda, ya'ni mijoz orqada"
-      - "Tarmoq kechikishi 12 soniya"
-      - "Og'ish 8 ms, qolgani shovqin"
+      - "Mijoz soati serverdan 12 soniya oldinda, uni orqaga surish kerak"
+      - "Server soati mijoznikidan 12 soniya oldinda, ya'ni mijoz orqada qolgan"
+      - "So'rov va javobning borib-kelish vaqti jami 12 soniya"
+      - "Haqiqiy og'ish 8 ms, 12 soniya esa asimmetrik yo'l xatosi"
     answer: 1
     explain: "RFC 5905 da offset server soatining mijoznikiga nisbatan farqi. Musbat qiymat server oldinda, mijoz orqada degani. Delay esa tarmoqdagi borib-kelish vaqti, og'ish emas."
   - q: "Ikki log satri: `2026-03-10T09:00:00+05:00` va `2026-03-10T06:00:00Z`. Qaysi biri oldin yuz bergan?"
@@ -46,18 +46,18 @@ quiz:
     explain: "+05:00 ni ayirsak birinchisi 04:00Z. Satr sifatida saralash bu yerda noto'g'ri natija beradi, chunki RFC 3339 bunday saralashni faqat bir xil mintaqa va bir xil kasr uzunligida kafolatlaydi."
   - q: "Bitta host soati 17 daqiqa orqada ekani hodisadan keyin aniqlandi. To'g'ri ish qaysi?"
     options:
-      - "Xom logni o'zgartirmasdan, og'ishni yozib qo'yish va tahlil nusxasida vaqtni tuzatish"
-      - "Xom loglardagi vaqtlarni qo'lda to'g'irlab, qayta saqlash"
-      - "Shu hostning hamma loglarini tashlab yuborish"
-      - "Hostni darhol qayta yoqish, shunda soat tuzaladi"
+      - "Xom logni o'zgartirmay, og'ishni hujjatlab, tahlil nusxasida tuzatish"
+      - "Xom logdagi vaqtni 17 daqiqaga surib saqlash, eskisini o'chirish"
+      - "Shu hostning hamma logini ishonchsiz deb timeline'dan chiqarish"
+      - "Hostni qayta yuklash: NTP soatni ham, eski yozuvlarni ham tuzatadi"
     answer: 0
     explain: "Xom dalil o'zgarmaydi (95-dars). Og'ish, qanday o'lchangani va qaysi oraliqqa tegishliligi yoziladi, tuzatish tahlil bosqichida qo'llanadi. Qayta yoqish dalilni yo'qotishi mumkin."
   - q: "Soat og'ishini tarmoq yozuvlari juftligidan o'lchashda nega bitta juftlik emas, mediana olinadi?"
     options:
-      - "Mediana har doim o'rtachadan tezroq hisoblanadi"
-      - "NTP talabi"
-      - "Bitta juftlik yetarli, mediana ortiqcha"
-      - "Ayrim juftliklar noto'g'ri bog'langan yoki kechikib yozilgan bo'lishi mumkin, mediana bunday chetga chiquvchi qiymatlarga chidamli"
+      - "Mediana tarmoq asimmetriyasi xatosini butunlay yo'q qiladi"
+      - "RFC 5905 og'ish o'lchovida aynan medianani talab qiladi"
+      - "O'rtacha bilan natija bir xil, mediana faqat hisoblashga oson"
+      - "Adashgan yoki kechikkan juftliklar medianani kam buzadi"
     answer: 3
     explain: "Juftlash evristik: boshqa ulanish adashib bog'lanishi yoki yozuv kechikishi mumkin. Mediana bitta katta xatoni natijaga singdirmaydi (29-darsda baseline uchun ham shu fikr)."
   - q: "`Mar 10 09:00:02 app01 sshd[11]: ...` satridan nimani bilib bo'lmaydi?"
@@ -70,10 +70,10 @@ quiz:
     explain: "RFC 3164 vaqti `Mmm dd hh:mm:ss` shaklida: yil ham, mintaqa ham yo'q. Yig'ish bosqichi ularni taxmin qiladi yoki qo'shadi, taxmin esa xato bo'lishi mumkin."
   - q: "SIEM'da hodisalar `ingest` vaqti bo'yicha saralangan. Qachon bu noto'g'ri xulosa beradi?"
     options:
-      - "Hech qachon, ingest vaqti eng aniqi"
-      - "Manba uzilib, keyin buferdagi hodisalarni bir yo'la yuborganda tartib hodisa tartibiga mos kelmaydi"
-      - "Faqat Windows hodisalarida"
-      - "Faqat `Z` ko'rinishidagi vaqtlarda"
+      - "Manba soati sinxron bo'lib, yozuvlar SIEM'ga kechikmay kelayotganda"
+      - "Manba uzilib, buferdagi eski hodisalarni birdan yuborganda"
+      - "Manba mahalliy ofset bilan yozib, SIEM uni to'g'ri o'girganda"
+      - "Hodisalar bitta hostdan uzluksiz va tartib bilan kelganda"
     answer: 1
     explain: "Ingest vaqti hodisa qachon yetib kelganini aytadi. Uzilishdan keyin eski hodisalar bir daqiqada keladi. Ikkala vaqtni alohida saqlang (19-dars)."
 task:
@@ -138,7 +138,7 @@ task:
 
 ## Muammo
 
-Tahlilchi phishing holatini tekshiryapti va ish stansiyasi `ws-117` loglarini pochta loglari bilan yonma-yon qo'yadi. Rasm g'alati: shubhali jarayon xat kelishidan ancha oldin ishga tushgan. U "xat bu yerda aloqasiz, zararli fayl ilgariroq kelgan ekan" deb yozishga tayyor. Aslida esa ish stansiyasi soati orqada qolgan va hodisalar tartibi teskari ko'rinyapti.
+Tahlilchi phishing holatini tekshiryapti va ish stansiyasi `ws-117` loglarini pochta loglari bilan yonma-yon qo'yadi. Rasm g'alati: shubhali jarayon xat kelishidan oldin ishga tushgan. U "xat bu yerda aloqasiz, zararli fayl ilgariroq kelgan ekan" deb yozishga tayyor. Aslida esa ish stansiyasi soati orqada qolgan va hodisalar tartibi teskari ko'rinyapti.
 
 Vaqt log yozuvining eng ko'p ishlatiladigan va eng kam tekshiriladigan maydoni. Timeline, korrelyatsiya, "muvaffaqiyatli kirish urinishlardan keyin keldi" degan xulosa, hammasi soatlar mosligiga tayanadi. NIST SP 800-92 ham buni ochiq muammo deb qayd etadi: manba soati noto'g'ri bo'lsa, yozuvdagi vaqt ham noto'g'ri bo'ladi va bir nechta hostni birga tahlil qilish qiyinlashadi.
 

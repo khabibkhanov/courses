@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "CI kaliti odatda bitta ofis IP'sidan `PutObject` va `GetObject` chaqiradi. Bugun boshqa IP'dan `ListUsers` va `ListSecrets` keldi, ko'pi `AccessDenied`. Eng to'g'ri baho?"
     options:
-      - "Rad etilgan chaqiruvlar zararsiz, chunki hech narsa olinmadi"
-      - "Profildan chetlanish va ruxsatlarni paypaslash belgisi: kalit egasi bilan tekshirish va kalitni cheklashga tayyorlanish"
-      - "Ruxsatlar yetarli emas, kalitga qo'shimcha huquq berish kerak"
-      - "`AccessDenied` bo'lgani uchun faqat oylik hisobotga yozish"
+      - "Rad etilgan chaqiruvlar zararsiz: ruxsat tizimi ishlagan va hech qanday ma'lumot olinmagan"
+      - "Ruxsat paypaslash belgisi: egasi bilan tekshirib, kalitni cheklashga darhol tayyorlanish"
+      - "CI pipeline yangi ruxsat so'rayapti: kalitga `ListUsers` va `ListSecrets` huquqini qo'shish kerak"
+      - "`ListUsers` va `ListSecrets` o'qish amallari: ma'lumotni o'zgartirmaydi, oylik hisobotga yozish yetadi"
     answer: 1
     explain: "Rad javobi muvaffaqiyatsizlikni ko'rsatadi, niyatni yo'qotmaydi: kimdir bu kalit bilan nima qila olishini sinayapti, ba'zi chaqiruvlar o'tgan bo'lishi ham mumkin."
   - q: "Begona manzildan `CreateAccessKey` chaqirildi, `requestParameters.userName` boshqa foydalanuvchi. Sizgan CI kalitini o'chirish yetarlimi?"
     options:
-      - "Ha, hujumchida boshqa hech narsa yo'q"
-      - "Ha, agar parol ham almashtirilsa"
-      - "Yo'q: yangi yaratilgan kalit alohida, u ham topilib cheklanadi va qolgan identity o'zgarishlari tekshiriladi"
-      - "Yo'q, butun akkauntni yopish kerak"
+      - "Ha: yangi kalit eski kalitdan olingan, shuning uchun eskisi o'chirilsa yangisi ham bekor bo'ladi"
+      - "Ha, agar CI foydalanuvchisining konsol paroli ham almashtirilsa va MFA yoqilsa"
+      - "Yo'q: yangi kalit alohida, u ham cheklanadi va boshqa identity o'zgarishlari tekshiriladi"
+      - "Yo'q: bitta kalitni o'chirish befoyda, butun cloud akkauntni darhol yopish va qayta ochish kerak"
     answer: 2
     explain: "T1098 va T1078.004 aynan shuni tasvirlaydi: hujumchi qo'shimcha credential yaratib kirishni saqlaydi. Birinchi kalitni o'chirish yangisiga ta'sir qilmaydi."
   - q: "IAM user access key `Inactive` qilindi. Qaysi holat hali ochiq qolishi mumkin?"
     options:
-      - "Shu kalit bilan `GetSessionToken` orqali oldin olingan vaqtinchalik credential"
-      - "Kalit bilan yangi so'rovlar"
-      - "Konsol paroli ham avtomatik o'chadi"
-      - "Hech narsa"
+      - "Shu kalit bilan `GetSessionToken` orqali oldin olingan va muddati tugamagan vaqtinchalik credential"
+      - "Shu uzoq muddatli kalit bilan imzolangan yangi API so'rovlari yana bir muddat qabul qilinadi"
+      - "Foydalanuvchining konsol paroli kalit bilan birga `Inactive` bo'ladi va jamoa kira olmay qoladi"
+      - "Hech qanday holat: `Inactive` kalit va undan chiqqan hamma narsa bir zumda ishlamay qoladi"
     answer: 0
     explain: "AWS hujjatiga ko'ra GetSessionToken yoki GetFederationToken bergan vaqtinchalik credential kalit o'chirilgandan keyin ham ishlaydi. Ularni IAM user'ga deny policy bilan bloklash kerak."
   - q: "GuardDuty yoqilgan, S3 himoya rejasi yo'q. Hujumchi begona manzildan ko'p `GetObject` chaqirdi. Nimani kutish to'g'ri?"
     options:
-      - "`Exfiltration:IAMUser/AnomalousBehavior` albatta chiqadi"
-      - "GuardDuty hamma S3 o'qishni ko'radi"
-      - "Kafolat yo'q: bu anomaliya turi management amallariga tayanadi, obyekt o'qish esa data event"
-      - "CloudTrail o'qishni har doim yozadi, shuning uchun alert bor"
+      - "`Exfiltration:IAMUser/AnomalousBehavior` albatta chiqadi, chunki begona manzildan o'qish anomaliya"
+      - "Albatta finding chiqadi: GuardDuty CloudTrail'ni o'qiydi, demak har bir S3 obyekt o'qilishini ko'radi"
+      - "Kafolat yo'q: bu anomaliya turi management amallarini ko'radi, S3 obyekt o'qish esa data event"
+      - "`UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS` chiqadi, chunki manzil tashqi"
     answer: 2
     explain: "Finding turi management (control plane) amallarini ko'radi. Data event'lar trail'da alohida yoqiladi, ularni kuzatish uchun tegishli himoya rejasi yoki o'z qoidangiz kerak."
   - q: "Profil 2 kunlik tarix asosida qurilgan. Yangi oyda CI yangi runner IP'siga ko'chdi va `unusual` hammasini belgiladi. Nima qilish to'g'ri?"
     options:
-      - "Qoidani o'chirish"
-      - "Har bir yangi IP'ni avtomatik ruxsat etilganlarga qo'shish"
-      - "Alertni faqat kunduzi ko'rsatish"
-      - "O'zgarishni egasi va change yozuvi bilan tasdiqlab, profilni yangilash; identity o'zgartiruvchi amallar uchun istisno bermaslik"
+      - "Shovqin bergan `unusual` qoidasini o'chirib, faqat `AccessDenied` sanog'ini qoldirish"
+      - "Har yangi IP'dan birinchi muvaffaqiyatli chaqiruvdan so'ng uni avtomatik profilga qo'shish"
+      - "Profilni 2 kunlik holida qoldirib, shu CI kalitining hamma chetlanishini past darajaga tushirish"
+      - "O'zgarishni CI egasi va change yozuvi bilan tasdiqlab, yangi IP bilan profilni yangilash"
     answer: 3
     explain: "Profil eskiradi, yangilanishi nazorat ostida bo'lishi kerak. Avtomatik qo'shish hujumchi manzilini ham odatiyga aylantiradi."
   - q: "`sourceIPAddress` o'rnida xizmat DNS nomi turibdi. Parser nima qilishi kerak?"
     options:
-      - "Yozuvni tashlab yuborish"
-      - "IP o'rniga matn kelishini ko'tarib, geo va profil mantig'idan alohida ko'rsatish"
-      - "Uni 0.0.0.0 ga almashtirish"
-      - "Uni hujum deb belgilash"
+      - "Yozuvni tashlab yuborish, chunki IP'siz hodisani geo va profil mantig'i baholay olmaydi"
+      - "Matn kelishini qabul qilib, yozuvni geo va IP profilidan tashqarida alohida ko'rsatish"
+      - "Qiymatni `0.0.0.0` ga almashtirib, qolgan IP manzillar bilan bir xil profil mantig'idan o'tkazish"
+      - "Yozuvni hujum deb belgilash, chunki haqiqiy chaqiruvchi manzili yashirilgan bo'ladi"
     answer: 1
     explain: "AWS xizmati sizning nomingizdan chaqirganda shunday bo'lishi mumkin. Yozuv yo'qolmasligi kerak, lekin IP sifatida ham talqin qilinmaydi."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ish stansiyasi tashqi manzilga 5 GB yubordi, 12 MB oldi. Bundan nima isbotlanadi?"
     options:
-      - "Maxfiy ma'lumot o'g'irlandi"
-      - "Hujumchi hostni boshqaryapti"
-      - "Katta hajm tashqariga yuklangan; nima yuklangani va kim ruxsat bergani tekshirilishi kerak"
-      - "Manzil zararli"
+      - "Maxfiy ma'lumot o'g'irlangani: yuborilgani olinganidan ko'p"
+      - "Host boshqarilayotgani: bunday nisbat faqat C2 da bo'ladi"
+      - "Katta hajm yuklangani; tarkib va ruxsat hali noma'lum"
+      - "Manzil zararliligi: qonuniy xizmat kam ma'lumot oladi"
     answer: 2
     explain: "Flow hajm va yo'nalishni beradi, tarkib va niyatni emas. Zaxira nusxa, video material yoki ruxsat etilgan fayl almashuvi ham shunday ko'rinadi."
   - q: "Nega yuklash hajmi mutlaq chegara bilan emas, hostning o'z oldingi kunlari bilan ham solishtiriladi?"
     options:
-      - "Har rolning odati boshqa: dizayner uchun gigabaytlar odatiy, buxgalter stansiyasi uchun emas"
-      - "Baseline bo'lsa mutlaq chegara umuman kerak emas"
-      - "Flow logi mutlaq hajmni saqlamaydi"
-      - "Baseline hujumni avtomatik bloklaydi"
+      - "Har rol va hostning odatiy yuklash hajmi keskin farq qiladi"
+      - "Baseline bo'lsa chegara ortiqcha: o'n barobar o'sishning o'zi yetarli"
+      - "Flow logi mutlaq hajmni saqlamaydi, faqat o'zgarishni beradi"
+      - "Baseline'dan oshgan ulanishni firewall o'zi bloklay oladi"
     answer: 0
     explain: "Baseline kontekst beradi. Mutlaq chegara ham kerak: kichik hajmli hostda 100 baytdan 1000 baytga o'sish 10 barobar, lekin ahamiyatsiz."
   - q: "Fayl serveridan stansiyaga 6 GB o'qildi, 20 daqiqadan keyin o'sha stansiya tashqariga 5.7 GB yubordi. Eng to'g'ri talqin?"
     options:
-      - "Ikki hodisa bog'lanmagan"
-      - "Yig'ish va chiqarishga o'xshash ketma-ketlik: fayl ruxsatlari, foydalanuvchi va manzil tekshiriladi, lekin baytlar bir xil ekani hali isbotlanmagan"
-      - "Aniq bir xil fayllar ko'chirildi"
-      - "Fayl serveri buzilgan"
+      - "Ikki hodisa bog'lanmagan: manzillari boshqa, alohida ko'riladi"
+      - "Yig'ib chiqarishga o'xshaydi, lekin aynan o'sha baytlar isbotlanmagan"
+      - "Aynan o'sha fayllar chiqib ketgan: hajm va vaqt mosligi buni to'liq isbotlaydi"
+      - "Fayl serveri buzilgan va ma'lumotni stansiya orqali o'zi tashqariga yuborgan"
     answer: 1
     explain: "Vaqt va hajm mosligi kuchli belgi, lekin bir xil kontent ekanini fayl darajasidagi log yoki hash ko'rsatadi."
   - q: "DLP tarmoq nuqtasida turibdi, ma'lumot TLS ichida tashqi xizmatga ketmoqda va shifr ochilmaydi. DLP nima qiladi?"
     options:
-      - "Kontentni baribir o'qiydi"
-      - "Ulanishni avtomatik uzadi"
-      - "Hamma fayl nomini ko'radi"
-      - "Kontent bo'yicha tekshira olmaydi: metadata qoladi, kontent nazorati endpoint yoki xizmat tomonida bo'lishi kerak"
+      - "Kontentni o'qiydi: TLS faqat manzilni shifrlaydi"
+      - "Ulanishni albatta uzadi: shifrli yuklash taqiqlangan"
+      - "Fayl nomi va turini ko'radi, faqat matnni emas"
+      - "Kontentni tekshira olmaydi, faqat metadata qoladi"
     answer: 3
     explain: "Tarmoqdagi kontent inspeksiyasi shifrlangan oqimni ko'rmaydi. Agent asosidagi yoki xizmat ichidagi nazorat boshqa nuqtani qamraydi."
   - q: "Tashqi ma'lum bulut xizmatini butunlay bloklash taklif qilindi. Asosiy savol qaysi?"
     options:
-      - "Xizmat nomi qancha uzun"
-      - "Qaysi bo'limlar undan qonuniy ishlaydi va ruxsat etilgan alternativa bormi"
-      - "Blok qoidasi necha baytli"
-      - "DNS serverini almashtirish kerakmi"
+      - "IP oralig'i firewall'da to'liq ro'yxat qilinganmi"
+      - "Undan kim qonuniy ishlaydi va qanday alternativa bor"
+      - "Keyin DLP'ni o'chirib, litsenziyani tejash mumkinmi"
+      - "U ommaviy sizish xabarlarida tilga olinganmi"
     answer: 1
     explain: "Ko'r-ko'rona blok ishni to'xtatadi va odamlarni shaxsiy vositalarga haydaydi. Korporativ akkaunt va ruxsat ro'yxati, qolganiga nazorat yaxshiroq."
   - q: "Flow'da `resp_bytes` katta, `orig_bytes` kichik bo'lgan tashqi ulanish. Odatda nima?"
     options:
-      - "Yuklab olish: boshlovchi kam yuborib, ko'p olgan"
-      - "Exfiltration"
-      - "SYN flood"
-      - "Sertifikat xatosi"
+      - "Yuklab olish: host kam yuborgan, ko'p qabul qilgan"
+      - "Exfiltration: `resp_bytes` tashqariga chiqqan baytlar"
+      - "SYN flood: katta javob ulanish yarim ochiqligini bildiradi"
+      - "Sertifikat xatosi: handshake qayta-qayta yuborilmoqda"
     answer: 0
     explain: "`orig` boshlovchidan javob beruvchiga, `resp` teskari yo'nalish. Ichkaridan boshlangan ulanishda tashqariga chiqish `orig_bytes` da."
 task:
@@ -178,7 +178,7 @@ Tarmoqdagi hajm qoidasi faqat bitta yo'lni ko'radi. Himoyachi ma'lumot chiqishi 
 | Olinadigan disk | endpoint agenti, qurilma auditi | agentsiz qurilma |
 | Cloud'dagi ruxsat o'zgartirish yoki nusxa | cloud audit logi (69-dars) | tarmoqda umuman trafik yo'q |
 
-Oxirgi qatorga alohida e'tibor bering: obyektni ommaviy qilish yoki boshqa akkauntga nusxalash sizning tarmog'ingizdan o'tmaydi. ATT&CK bunday holatni alohida sub-technique sifatida ko'radi (`T1537` Transfer Data to Cloud Account). Demak "egress'da hech narsa yo'q" javobi cloud hodisasini istisno qilmaydi.
+Oxirgi qatorga alohida e'tibor bering: obyektni ommaviy qilish yoki boshqa akkauntga nusxalash sizning tarmog'ingizdan o'tmaydi. ATT&CK bunday holatni alohida texnika sifatida ko'radi (`T1537` Transfer Data to Cloud Account). Demak "egress'da hech narsa yo'q" javobi cloud hodisasini istisno qilmaydi.
 
 ### Triage tartibi
 
@@ -220,7 +220,7 @@ juftlik: 241, belgilangan: 1
 eng katta yuklash: 10.20.10.20 -> 10.20.20.40 38 GB, port 22
 ```
 
-241 juftlikdan bittasi belgilandi: `ws-118` dan 5.7 GB, qaytgani 12 MB, hostning kundalik yuklashidan o'n minglab barobar ko'p. Factor bu qadar katta chiqishiga sabab: odatiy kunda bu stansiya tashqariga juda oz yuborgan. Ikkinchi qatorlardagi telemetriya esa davriy, lekin hajmi arzimas (48-dars). Kun ichidagi eng katta yuklash 38 GB, lekin u **ichki** zaxira nusxa (`fs01` dan `mon01` ga SSH): shuning uchun tashqi yo'nalish sharti hajmdan oldin qo'llanadi.
+241 juftlikdan bittasi belgilandi: `ws-118` dan 5.7 GB, qaytgani 12 MB, hostning kundalik yuklashidan o'n minglab barobar ko'p. Factor bu qadar katta chiqishiga sabab: odatiy kunda bu stansiya tashqariga juda oz yuborgan. Qolgan ikki qatordagi telemetriya esa davriy, lekin hajmi arzimas (48-dars). Kun ichidagi eng katta yuklash 38 GB, lekin u **ichki** zaxira nusxa (`fs01` dan `mon01` ga SSH): shuning uchun tashqi yo'nalish sharti hajmdan oldin qo'llanadi.
 
 Bulutga yuklashdan oldin nima bo'lganini qaraymiz:
 

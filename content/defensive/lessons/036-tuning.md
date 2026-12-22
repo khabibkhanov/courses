@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Katta hajm qoidasiga `host: fs01` istisnosi qo'shildi: yolg'on alert 7 dan 0 ga tushdi, haqiqiy alertlar soni o'zgarmadi. Nimani aytish mumkin?"
     options:
-      - "Istisno xavfsiz: o'lchov buni isbotladi"
-      - "Mavjud ma'lumotda hech narsa yo'qolmadi, lekin fs01 dan tashqariga chiqish endi ko'rinmaydi: buni alohida sinov hodisasi ko'rsatadi"
-      - "Qoida endi recall'ni yo'qotdi"
-      - "Istisno faqat zaxira oqimiga ta'sir qildi"
+      - "Istisno xavfsiz: haqiqiy alertlar soni o'zgarmagani buni to'liq isbotlaydi"
+      - "Bu yozuvlarda TP yo'qolmadi, lekin ko'r nuqta bo'lishi mumkin"
+      - "Qoida recall'ni yo'qotdi, chunki yolg'on alertlar soni noldan pastga tushmaydi"
+      - "Istisno faqat zaxira oqimiga ta'sir qildi, chunki boshqa son o'zgarmadi"
     answer: 1
     explain: "TP o'zgarmagani faqat shu yozuvlarda fs01 hujumi yo'qligini bildiradi. `fs01 tashqariga` sinovi yiqilgani istisno butun hostni yashirayotganini ko'rsatdi."
   - q: "Istisnoda `owner`, `reason` va `expires` nima uchun kerak?"
     options:
-      - "Sigma ularsiz qoidani o'qimaydi"
-      - "Ular FP sonini kamaytiradi"
-      - "Keyin kim, nega yashirganini bilish va vaqti kelganda qayta ko'rish uchun"
-      - "Ular istisnoni torroq qiladi"
+      - "Sigma spetsifikatsiyasi ularsiz istisnoni o'qishga ruxsat bermaydi"
+      - "Ular yordamida FP soni mantiqni o'zgartirmasdan kamayadi"
+      - "Istisnoni kim, nega va qachongacha yozganini bilish va muddati kelganda qayta ko'rib chiqish uchun"
+      - "Ular istisno shartini avtomatik ravishda torroq qilib, ko'r nuqtani kichraytiradi"
     answer: 2
     explain: "Bu maydonlar mantiqni o'zgartirmaydi, hisobdorlikni beradi. Muddat tugaganda istisno o'z-o'zidan o'chadi yoki ongli ravishda uzaytiriladi."
   - q: "Sigma filter qoidaga qo'shilganda zararsiz zaxira oqimini chiqarib tashlash uchun `condition` qanday bo'lishi kerak (pySigma xatti-harakati)?"
     options:
-      - "`not selection`, chunki filter sharti qoida shartiga AND bilan qo'shiladi"
-      - "`selection`, chunki filter so'zi o'zi inkorni bildiradi"
-      - "`or selection`"
-      - "`condition` yozilmaydi"
+      - "`not selection`, ya'ni filtrga tushmagan hodisalar qoladi"
+      - "`selection`, chunki filter so'zining o'zi inkorni bildiradi"
+      - "`selection or not selection`, shunda qoida ikkala holatni ham qamraydi"
+      - "`condition` yozilmaydi, chunki filter standart holda chiqarib tashlaydi"
     answer: 0
     explain: "Natija `(qoida sharti) and (filter sharti)`. `selection` bilan qoida faqat zaxira oqimiga toraytiriladi, ya'ni teskari natija chiqadi. pySigma'da `condition` majburiy."
   - q: "Bitta qoidada bir oyda 200 ta FP bitta rejalashtirilgan skanerdan keldi. Eng yaxshi birinchi qadam?"
     options:
-      - "Qoidani o'chirish"
-      - "Skanerning butun subnetini istisno qilish"
-      - "Alertlarni ko'rmasdan avtomatik yopish"
-      - "Skaner manbasi, nishoni va ish vaqtini aniqlab, shu uchlikka bog'langan muddatli istisno yozish"
+      - "Skaner alertlari tugaguncha qoidani butunlay o'chirib, keyinroq qayta yoqish"
+      - "Skaner turgan butun subnetni muddatsiz istisno qilib, shovqinni darhol yopish"
+      - "Skanerdan kelgan alertlarni ko'rmasdan avtomatik yopadigan qoida yozish"
+      - "Manba, nishon va ish vaqtini aniqlab, shu uch belgiga birga bog'langan muddatli istisno yozish"
     answer: 3
     explain: "Istisno qancha ko'p maydonga bog'lansa, shuncha kam narsani yashiradi. Subnet yoki qoidani o'chirish ko'r nuqtani keraksiz kengaytiradi."
   - q: "Istisno ichki tarmoqqa (`10.0.0.0/8`) ketadigan hamma oqimni chiqarib tashlaydi. Qanday ko'r nuqta paydo bo'ladi?"
     options:
-      - "Tashqi manzilga chiqish ko'rinmay qoladi"
-      - "Ichki hostga katta hajm yig'ish ko'rinmay qoladi"
-      - "Hech qanday, ichki tarmoq ishonchli"
-      - "Faqat DNS ko'rinmay qoladi"
+      - "Ichki hostlardan internetdagi tashqi manzilga chiqadigan katta oqim"
+      - "Ma'lumotni tashqariga chiqarishdan oldin ichki hostga yig'ish"
+      - "Hech qanday, chunki ichki tarmoqdagi manzillar ta'rifan ishonchli"
+      - "Faqat ichki DNS server orqali o'tadigan so'rovlar va ularning javoblari"
     answer: 1
     explain: "Ma'lumot tashqariga chiqishdan oldin ichki hostga yig'ilishi mumkin. Ichki manzil ishonchli degani emas."
   - q: "`blindSpot` natijasida `hiddenMalicious` bo'sh. Bu nimani isbotlaydi?"
     options:
-      - "Istisno hech qachon hujumni yashirmaydi"
-      - "Qoida to'liq"
+      - "Istisno hech qanday ma'lumotda hujumni yashira olmasligini"
+      - "Qoida shu texnikaning barcha shakllarini to'liq qamrashini"
       - "Faqat tekshirilgan ma'lumotdagi ma'lum hujum hodisalari yashirilmaganini"
-      - "Muddat kerak emas"
+      - "Istisnoga muddat va egani belgilash endi shart emasligini"
     answer: 2
     explain: "O'lchov qo'lingizdagi ma'lumot bilan chegaralanadi. Ma'lumotda bo'lmagan hujum shakli uchun sinov hodisasini o'zingiz yozasiz."
 task:
@@ -234,7 +234,7 @@ ichki tarmoqning hammasi: FP 7->0, TP 6->6, sinov 2/3
 fs01 + backup manzili + port: FP 7->0, TP 6->6, sinov 3/3
 ```
 
-Jadvalning birinchi ikki ustuni uchala variantda aynan bir xil: FP 7 dan 0 ga, TP 6 dan 6 ga. Faqat shu ko'rsatkichlarga qaragan jamoa birinchi variantni tanlashi ham mumkin edi. Farqni sinov hodisalari ko'rsatdi: `butun fs01` fayl serveridan internetga chiqishni ham yashiradi, `ichki tarmoqning hammasi` esa ma'lumot ichki hostga yig'ilishini. Uchinchi variant ham ko'r nuqtasiz emas: fs01 buzilsa, hujumchi aynan shu manzil va portdan foydalanishi mumkin. Buni zaxira serveri tomonidagi nazorat yoki hajm chegarasi bilan yopasiz va istisno yozuvida shu qoldiq xavfni yozib qo'yasiz.
+FP va TP ko'rsatkichlari uchala variantda aynan bir xil: FP 7 dan 0 ga, TP 6 dan 6 ga. Faqat shu ko'rsatkichlarga qaragan jamoa birinchi variantni tanlashi ham mumkin edi. Farqni sinov hodisalari ko'rsatdi: `butun fs01` fayl serveridan internetga chiqishni ham yashiradi, `ichki tarmoqning hammasi` esa ma'lumot ichki hostga yig'ilishini. Uchinchi variant ham ko'r nuqtasiz emas: fs01 buzilsa, hujumchi aynan shu manzil va portdan foydalanishi mumkin. Buni zaxira serveri tomonidagi nazorat yoki hajm chegarasi bilan yopasiz va istisno yozuvida shu qoldiq xavfni yozib qo'yasiz.
 
 E'tibor bering: paketdagi tayyor exfiltration qoidasi ichki manzillarni mantiqning o'zida chiqarib tashlaydi. Bu 3-qadamga misol: qoida niyati "tashqariga chiqish" bo'lsa, ichki yo'nalish uning doirasi emas. Unda ichki yig'ishni boshqa qoida ko'rishi kerak va bu qamrov xaritasida yoziladi (39-dars).
 

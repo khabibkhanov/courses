@@ -18,42 +18,42 @@ sources:
 quiz:
   - q: "`auditd` `/home/deploy/.aws/credentials` o'qilganini, ikki daqiqadan keyin `app01` dan `203.0.113.50` ga 4200 baytlik ulanishni, 17 soatdan keyin shu manzildan `ci-deployer` chaqiruvlarini ko'rsatdi. Qaysi gap fakt?"
     options:
-      - "Kalit `app01` dagi fayldan o'g'irlangan"
-      - "4200 bayt ichida kalit bo'lgan"
-      - "Fayl `deploy` sessiyasida ochilgan va keyin shu hostdan o'sha manzilga ulanish bo'lgan"
-      - "Cloud'dagi chaqiruvlarni `app01` yuborgan"
+      - "Hujumchi kalitni `app01` dagi `credentials` faylidan o'g'irlab, cloud'ga kirgan"
+      - "4200 baytlik ulanishda aynan shu access key bo'lgan"
+      - "Fayl `deploy` sessiyasida ochilgan, keyin tashqi ulanish bo'lgan"
+      - "`ci-deployer` chaqiruvlarini `app01` ning o'zi yuborgan"
     answer: 2
     explain: "Fayl ochilishi va ulanish yozilgan. Ulanish mazmuni ko'rinmaydi, shuning uchun kalit shu yo'l bilan chiqqani taxmin: kuchli, lekin isbotlanmagan."
   - q: "Baseline bo'yicha `deploy` har doim `10.20.20.40` dan `publickey` bilan kirgan. 22:06 da `password` bilan kirish bo'ldi. Bu nimani beradi?"
     options:
-      - "Chetlanish: hodisani tekshirishga asos va ildiz sababga ishora (parol bilan kirish yoqilgan)"
-      - "O'zi bilan buzilish isboti"
-      - "Hech narsa, chunki akkaunt bir xil"
-      - "Faqat `sshd` sozlanmaganini"
+      - "Odatdan chetlanish: tekshirishga asos va ildiz sababga ishora beradi"
+      - "Buzilish isboti: odatdan tashqari har kirish hujumchiniki"
+      - "Hech narsa: akkaunt o'sha, usul o'zgarishi ahamiyatsiz"
+      - "Faqat `sshd` sozlamasi xatosi, tergovga aloqasi yo'q"
     answer: 0
     explain: "Parol qabul qilingani server parol autentifikatsiyasiga ruxsat berganini ko'rsatadi. Chetlanishning o'zi esa begona qo'l bo'lganini isbotlamaydi, uni manba, urinishlar va keyingi harakatlar bilan birga o'qiysiz."
   - q: "`www` da kirishdan keyin auditd yozuvi yo'q. Hisobotda qanday yoziladi?"
     options:
-      - "`www` da boshqa harakat bo'lmagan"
-      - "`www` da auditd o'chirilgan"
-      - "Bu muhim emas, chunki hodisa `app01` da"
-      - "`www` da kirishdan keyingi harakatlar bu ma'lumotdan aniqlanmaydi; `sudo` satri va flow yozuvidan boshqasi noma'lum"
+      - "`www` da `sudo id` dan keyin boshqa harakat bo'lmagan, hujum `app01` ga ko'chgan"
+      - "Hujumchi `www` da auditd'ni o'chirgan, shuning uchun yozuv qolmagan"
+      - "Yozilmaydi: asosiy ta'sir `app01` da bo'lgani uchun `www` dagi bo'shliq ahamiyatsiz"
+      - "`www` dagi keyingi harakatlarni bu ma'lumotdan aniqlab bo'lmaydi"
     answer: 3
     explain: "Yozuv yo'qligi harakat yo'qligini isbotlamaydi. Sababi ham noma'lum: qoida qamramagan yoki yozuv yetib kelmagan bo'lishi mumkin."
   - q: "Ildiz sabab sifatida qaysi ifoda foydali?"
     options:
-      - "Hujumchi aqlli edi"
-      - "`deploy` internetga ochiq SSH'da parol bilan kira olgan, o'sha parol bilan `app01` ga ham o'tilgan va sessiyada root huquqi bo'lgan"
-      - "Kimdir parolni yomon tanlagan"
-      - "Monitoring sekin ishlagan"
+      - "Hujumchi tajribali bo'lib, odatiy himoyani chetlab o'tishni bilgan"
+      - "`deploy` ochiq SSH'da parol bilan kirib, root'gacha yeta olgan"
+      - "Akkaunt egasi parolni yomon tanlagan va xavfsizlik o'qishidan o'tmagan"
+      - "Monitoring sekin ishlagan va navbatchi alertni kech ochgan, shuning uchun kirildi"
     answer: 1
     explain: "Foydali ildiz sabab o'zgartiriladigan shartlarni nomlaydi. Odamni ayblash yoki tashqi aktyor sifati hech qaysi nazoratni ko'rsatmaydi (94-dars)."
   - q: "Laboratoriya `app01` dan `203.0.113.50` ga ulanishni `T1041` (Exfiltration Over C2 Channel) deb belgilagan. Tahlilchi nima qilishi kerak?"
     options:
-      - "Belgini ko'chirish, chunki javob kaliti shunday"
-      - "Ulanishni tashlab yuborish"
-      - "Ta'rifni tekshirish: C2 kanal ko'rinmagani uchun bu texnikani yozmasdan, kuzatilgan faktni va ehtimolni alohida yozish"
-      - "Har qanday tashqi ulanishni `T1041` deb yozish"
+      - "`truth` javob kaliti dalildan ustun deb belgini ko'chirish"
+      - "Mazmuni shifrlangan ulanishni timeline'dan olib tashlash"
+      - "Faktni va ehtimolni alohida yozib, `T1041` ni hozircha qo'ymaslik"
+      - "Port 443 C2 ga xos deb, har tashqi ulanishga `T1041` yozish"
     answer: 2
     explain: "`T1041` mavjud C2 kanali orqali chiqarishni anglatadi. Bitta qisqa ulanish C2 kanalini ko'rsatmaydi. ATT&CK belgisi dalilni almashtirmaydi."
 task:

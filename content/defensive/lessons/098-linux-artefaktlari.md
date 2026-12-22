@@ -24,50 +24,50 @@ sources:
 quiz:
   - q: "`~/.bash_history` da shubhali buyruq yo'q. Bundan nima kelib chiqadi?"
     options:
-      - "Buyruq hech qachon ishlatilmagan"
-      - "Hujumchi kirmagan"
-      - "Hech narsa isbotlanmaydi: tarix sozlamaga bog'liq, shell chiqishida yoziladi va foydalanuvchi uni o'zgartira oladi"
-      - "Server toza"
+      - "Buyruq ishlatilmagan: bash uni darhol yozardi"
+      - "Hujumchi interaktiv kirmagan: har qanday login tarixda iz qoldiradi"
+      - "Hech narsa isbotlanmaydi: tarix sozlamaga va foydalanuvchiga bog'liq"
+      - "Tarix fayli bo'sh emas, demak server toza"
     answer: 2
     explain: "Bash HISTCONTROL va HISTFILE sozlamalariga qarab yozadi, ro'yxat odatda shell tugaganda faylga tushadi, fayl egasining nazoratida. Mustaqil manba (auditd execve, jarayon loglari) kerak."
   - q: "wtmp da `pts/1` uchun USER_PROCESS yozuvi bor, DEAD_PROCESS yo'q. Eng to'g'ri talqin?"
     options:
-      - "Sessiya hali ochiq bo'lishi yoki logout yozilmagan (masalan to'satdan o'chgan) bo'lishi mumkin: tasdiq uchun boshqa manba kerak"
-      - "Foydalanuvchi albatta hali ham tizimda"
-      - "Yozuv soxta"
-      - "Login muvaffaqiyatsiz bo'lgan"
+      - "Sessiya ochiq yoki logout yozilmagan: boshqa manba bilan tasdiqlash kerak"
+      - "Foydalanuvchi albatta hozir ham tizimda"
+      - "Yozuv soxta: haqiqiy login har doim o'z juftligi bilan birga yoziladi"
+      - "Login muvaffaqiyatsiz, shuning uchun logout yo'q"
     answer: 0
     explain: "Juftlik yo'qligi noma'lumlik. Ishlab turgan tizimda process ro'yxati, journal va reboot yozuvlari bilan solishtiriladi."
   - q: "`ls -l /proc/4242/exe` natijasida `(deleted)` ko'rindi. Bu nimani anglatadi?"
     options:
-      - "Process ham o'chirilgan"
-      - "Fayl nomi fayl tizimidan olib tashlangan, lekin process uni hali ishlatmoqda: tarkib tugaguncha saqlanishi mumkin, shuning uchun processni to'xtatishdan oldin nusxa olish rejalanadi"
-      - "Disk buzilgan"
-      - "Bu har doim zararli dastur"
+      - "Process tugagan, `/proc` da qoldig'i turibdi"
+      - "Fayl nomi o'chirilgan, lekin process uni ishlatmoqda"
+      - "Fayl tizimi shikastlangan: yadro faylni topa olmayapti va uni yo'qolgan deb ko'rsatyapti"
+      - "Bu zararli dastur belgisi: qonuniy xizmatning fayli ishlab turganda o'chmaydi"
     answer: 1
     explain: "unlink semantikasi: ochiq fayl oxirgi deskriptor yopilguncha qoladi. Paket yangilanishidan keyin ham shunday bo'ladi, shuning uchun hukm emas."
   - q: "wtmp faylidagi manba manzili 203.0.113.20. Keyingi to'g'ri qadam?"
     options:
       - "Manzilni bloklab, hodisani yopish"
-      - "Manzil ichki emas, demak albatta hujum"
-      - "wtmp ni o'zgartirib manzilni to'g'rilash"
-      - "sshd logidagi usul (parol yoki kalit), shu vaqtdagi buyruq va odatiy manbalar bilan solishtirish"
+      - "Tashqi manzil, demak hujum tasdiqlandi"
+      - "wtmp'dagi manzilni ofisning ma'lum manziliga tahrirlash"
+      - "sshd logi, buyruq izi va odatiy manbalar bilan solishtirish"
     answer: 3
     explain: "wtmp faqat login yozuvini beradi: usul, buyruq va odat boshqa manbalarda. Bitta manba asosida yopilmaydi."
   - q: "dpkg.log vaqti mahalliy, auditd esa Unix soniyasida. Birlashtirishdan oldin nima qilinadi?"
     options:
-      - "Ikkisini matn sifatida saralaymiz"
-      - "Server mintaqasini aniqlab, hamma vaqt UTC'ga keltiriladi va qo'llangan siljish yoziladi"
-      - "dpkg.log tashlab yuboriladi"
-      - "auditd vaqtiga 5 soat qo'shiladi, har doim"
+      - "Ikkala fayl satrlarini birlashtirib, matn sifatida alifbo tartibida saralash"
+      - "Server vaqt mintaqasini aniqlab, ikkalasini UTC'ga keltirish"
+      - "Mahalliy vaqtli `dpkg.log` ni timeline'dan butunlay chiqarish"
+      - "Har doim auditd vaqtiga 5 soat qo'shib, `dpkg.log` bilan tenglashtirish"
     answer: 1
     explain: "Mintaqani yozib qo'yish shart; taxminiy siljish qo'shish noto'g'ri tartib beradi."
   - q: "`journalctl --verify` muvaffaqiyatli o'tdi. Bu nimani isbotlaydi?"
     options:
-      - "Har log yozuvi rost"
-      - "Hech qanday log o'chirilmagan"
-      - "Fayl ichki jihatdan izchil; FSS va tekshiruv kaliti bo'lsa, haqiqiylik ham tekshiriladi, lekin kiritilgan matn rostligi emas"
-      - "Server buzilmagan"
+      - "Har bir log yozuvidagi xabar matni haqiqatan rost ekanini"
+      - "Hodisa oralig'idagi hech bir journal fayli o'chirilmaganini"
+      - "Journal fayllari ichki jihatdan izchil ekanini"
+      - "Server buzilmagan va hujumchi root huquqini olmaganini"
     answer: 2
     explain: "man: verify fayl ichki izchilligini tekshiradi, FSS va --verify-key bilan haqiqiylikni. O'chirilgan butun fayl yoki manbada o'zgartirilgan xabar uchun markaziy nusxa kerak."
 task:
@@ -268,7 +268,7 @@ ogohlantirish: 1 ta yozuvda vaqt yo'q
 2026-03-03T04:12:43Z status jq:amd64 installed
 ```
 
-Ikki ogohlantirish: vaqtsiz yozuv va vaqt orqaga ketishi. Ikkalasi ham "tahrirlangan" degani emas (bir nechta shell faylni qo'shib yozishi mumkin), lekin tartibga ishonmaslik sababi. `dpkgLog` ning ikkinchi argumenti server mintaqasi (UTC+5): 09:12 mahalliy vaqt UTC'da 04:12 bo'lib chiqadi. Shu vaqt wtmp'dagi tashqi sessiya ichiga tushadi, lekin kim o'rnatganini paket jurnali aytmaydi.
+Ikki ogohlantirish: vaqtsiz yozuv va vaqt orqaga ketishi. Ikkalasi ham "tahrirlangan" degani emas (bir nechta shell faylni qo'shib yozishi mumkin), lekin tartibga ishonmaslik sababi. `dpkgLog` ning ikkinchi argumenti server mintaqasi (UTC+5): 09:12 mahalliy vaqt UTC'da 04:12 bo'lib chiqadi. Shu vaqt wtmp'dagi tashqi sessiya ichiga tushadi, lekin `a.karimov` sessiyasi ham shu daqiqani qamraydi, va kim o'rnatganini paket jurnali aytmaydi.
 
 ### Mashq: tarixdagi buyruqni sessiyaga bog'lang
 

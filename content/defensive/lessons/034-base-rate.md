@@ -20,26 +20,26 @@ quiz:
     explain: "Precision = TP / (TP + FP). Hujumlarning ushlangan ulushi recall, zararsizlarning alert bergan ulushi FPR."
   - q: "Hech qachon alert bermaydigan detector: 1 000 000 hodisadan 100 tasi hujum. Uning accuracy'si qancha?"
     options:
-      - "0%"
-      - "50%"
-      - "99%"
+      - "0.00%"
+      - "50.00%"
+      - "99.00%"
       - "99.99%"
     answer: 3
     explain: "999 900 hodisada to'g'ri javob. Accuracy kam uchraydigan hodisa uchun deyarli hech narsa demaydi."
   - q: "Precision juda past, asosiy sabab hujumlarning kamligi. Qaysi o'zgarish eng katta ta'sir qiladi?"
     options:
-      - "False positive rate'ni bir tartibga kamaytirish"
-      - "Recall'ni 99% dan 100% ga chiqarish"
-      - "Alertlar rangini o'zgartirish"
-      - "Loglarni uzoqroq saqlash"
+      - "Zararsiz hodisalardagi false positive rate'ni bir tartibga kamaytirish"
+      - "Recall'ni 99% dan 100% ga chiqarib, o'tib ketayotgan hujumlarni yopish"
+      - "Loglarni uzoqroq saqlab, hisobga kiradigan hodisalar sonini oshirish"
+      - "Alertlarni daraja bo'yicha saralab, muhimlarini navbat tepasiga chiqarish"
     answer: 0
     explain: "Zararsiz hodisalar ulkan bo'lgani uchun FP soni FPR ga to'g'ri proporsional. Recall'ni 1% oshirish TP sonini deyarli o'zgartirmaydi."
   - q: "Laboratoriyada bitta xato parol qoidasining precision'i 1 kunda 0.952, 30 kunda 0.517 bo'ldi. Nega?"
     options:
-      - "Qoida matni o'zgardi"
-      - "Hujum kuchaydi"
-      - "Hujum hodisalari o'sha, zararsiz xatolar esa vaqt bilan ko'paydi"
-      - "Recall tushdi"
+      - "30 kunlik o'lchovda qoida matni yoki chegarasi o'zgarib, u kengroq bo'lib qolgan"
+      - "30 kun ichida hujum kuchaygan va yangi urinishlar FP deb hisoblangan"
+      - "Hujum hodisalari o'shaligicha qolgan, zararsiz xatolar esa vaqt o'tishi bilan ko'payib borgan"
+      - "Uzun davrda recall tushgan, precision esa recall bilan birga pasayib boradi"
     answer: 2
     explain: "O'lchovda hujum bitta va o'zgarmas. Zararsiz trafik ko'paygan sari FP to'planadi, ya'ni base rate tushadi."
   - q: "Kuniga 300 alert, har biriga 8 daqiqa, tahlilchi smenada sof 6 soat ishlaydi. Kamida nechta tahlilchi-smena kerak?"
@@ -52,10 +52,10 @@ quiz:
     explain: "300 * 8 = 2400 daqiqa; 2400 / 360 = 6.67, yuqoriga yaxlitlanadi: 7."
   - q: "Correlation qoidasining precision'i 1, recall'i 0.726. Bu nimani anglatadi?"
     options:
-      - "Qoida mukammal"
-      - "Alertlarning 27% i yolg'on"
-      - "Zararsiz hodisalarning 27% i belgilangan"
-      - "Berilgan alertlar to'g'ri, lekin yomon hodisalarning bir qismi alertga kirmagan"
+      - "Qoida mukammal: precision 1 bo'lsa, recall faqat ikkinchi darajali yordamchi son"
+      - "Alertlarning 27% i yolg'on bo'lib, ularni tahlilchi qo'lda yopishi kerak"
+      - "Zararsiz hodisalarning 27% i alertga kirib, navbatni keraksiz to'ldirgan"
+      - "Alertlar to'g'ri, lekin yomon hodisalarning bir qismi alertga kirmagan"
     answer: 3
     explain: "Precision 1 jim qolgan hujum haqida hech narsa demaydi. Ikkala ko'rsatkich birga o'qiladi."
 task:

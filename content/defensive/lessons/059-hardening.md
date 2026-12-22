@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "`systemd-analyze security` xizmatga yuqori exposure bahosi berdi. Bu nimani isbotlaydi?"
     options:
-      - "Xizmat zaif va hujum qilingan"
-      - "systemd darajasida sandboxing kam qo'llanilgan; xizmat o'z kodida himoyalangan yoki yo'qligini bu baho ko'rsatmaydi"
-      - "Kernel eskirgan"
-      - "Xizmat root ostida ishlamayapti"
+      - "Xizmatda zaiflik borligini va u orqali allaqachon hujum qilinganini"
+      - "systemd sandboxing kam qo'llangan; ilovaning o'z himoyasi bu bahoda ko'rinmaydi"
+      - "Host kernel'i eskirganini va unga xavfsizlik yamoqlari o'rnatilmaganini"
+      - "Xizmat `root` ostida ishlayotganini va hostni to'liq boshqara olishini"
     answer: 1
     explain: "Man sahifasi yuqori baho na himoya yo'qligini, na haqiqiy zaiflikni bildirmasligini yozadi. U qaysi sozlamalarni qo'shish foydali bo'lishini ko'rsatadi."
   - q: "Kubernetes tugunida `net.ipv4.ip_forward=1`. To'g'ri yondashuv?"
     options:
-      - "Har doim 0 qilish, chunki qoida shunday"
-      - "Qoidani o'chirib tashlash"
-      - "Nimaga kerakligini va egasini yozib, muddatli istisno sifatida qayd etish va muddatida qayta ko'rish"
-      - "Alertni e'tiborsiz qoldirish"
+      - "Benchmark talabi uchun 0 qilish, buzilsa keyin qaytarish"
+      - "Kubernetes tugunlari uchun bu kalit tekshiruvini baseline'dan butunlay olib tashlash"
+      - "Sabab va egasini yozib, muddatli istisno qilish va muddatida qayta ko'rish"
+      - "Bir marta tasdiqlab muddatsiz istisno qilish, chunki klaster talabi o'zgarmaydi"
     answer: 2
     explain: "Benchmark umumiy tavsiya, muhit talabi bo'lsa istisno qonuniy. Muddatsiz va egasiz istisno esa ko'r joyga aylanadi."
   - q: "`ProtectSystem=strict` qo'shilgandan keyin API xizmati log fayliga yoza olmay ishdan chiqdi. Nima qilish kerak?"
     options:
-      - "Hardening'ni butunlay olib tashlash"
-      - "Xizmatni root qilib ishga tushirish"
-      - "`SystemCallFilter` qo'shish"
-      - "Zarur yozish papkasini aniq ochish (masalan `ReadWritePaths`) va o'zgarishni sinovdan qayta o'tkazish"
+      - "Hardening'ni olib tashlash: `ProtectSystem` bilan log yozib bo'lmaydi"
+      - "Xizmatni `root` ostida ishga tushirib, fayl tizimi cheklovini chetlash"
+      - "`SystemCallFilter` ro'yxatiga yozish syscall'larini qo'shib, xizmatni qayta ishga tushirish"
+      - "Faqat zarur log papkasini `ReadWritePaths` bilan ochib, o'zgarishni qayta sinash"
     answer: 3
     explain: "`strict` butun fayl tizimini faqat o'qishga o'giradi. Kerakli joyni tor ochish kerak, himoyani o'chirish emas."
   - q: "Konfiguratsiya fayli to'g'ri, lekin ishlayotgan kernel boshqa qiymatda. Qaysi fikr to'g'ri?"
     options:
-      - "Fayl va joriy qiymat alohida tekshiriladi: biri niyat, ikkinchisi holat"
-      - "Fayl to'g'ri bo'lsa hammasi joyida"
-      - "Joriy qiymat hech qachon fayldan farq qilmaydi"
-      - "Faqat fayl muhim"
+      - "Fayl va joriy qiymat alohida o'qiladi: biri niyat, ikkinchisi holat"
+      - "Fayl to'g'ri bo'lsa, kernel qiymati keyingi tekshiruvgacha o'zi unga qaytib qoladi"
+      - "Joriy qiymat fayldan farq qilolmaydi, demak o'lchov vositasi noto'g'ri o'qiyapti"
+      - "Bunday farq faqat kernel buzilganda chiqadi, shuning uchun host qayta o'rnatiladi"
     answer: 0
     explain: "Qiymat qo'lda o'zgartirilgan, keyingi faylda ustidan yozilgan yoki hali qo'llanmagan bo'lishi mumkin. Drift shunday tekshiriladi."
   - q: "CIS Level 2 tavsiyasini barcha serverlarga birdaniga qo'llashning asosiy xavfi?"
     options:
-      - "Level 2 faqat Windows uchun"
-      - "CIS FAQ'iga ko'ra noto'g'ri yoki ehtiyotsiz qo'llansa, tashkilotga salbiy ta'sir qilishi mumkin: avval sinov va muhitga moslash kerak"
-      - "Level 2 Level 1 dan zaifroq"
-      - "Hech qanday xavf yo'q"
+      - "Level 2 profili faqat Windows uchun yozilgan, Linux serverda uni qo'llab bo'lmaydi"
+      - "Ehtiyotsiz qo'llansa ishga zarar yetishi mumkin: avval sinov va muhitga moslash"
+      - "Level 2 Level 1 o'rnini bosadi va uning asosiy himoya bandlarini bekor qiladi"
+      - "Level 2 qo'llangach patching to'xtatiladi, chunki yamoqlar qat'iy sozlamani buzadi"
     answer: 1
     explain: "Level 2 xavfsizlik juda muhim muhitlar uchun. Har sozlama sinovsiz qo'llansa ishlashni buzishi mumkin."
   - q: "Drift hisobotida `telnetd` paketi paydo bo'lgan. Birinchi savol qaysi?"
     options:
-      - "Uni sanash foizga qanday ta'sir qiladi"
-      - "Paketni darhol o'chirib, yozuv qoldirmaslik"
+      - "Uni sanash hardening foizini qanchaga tushiradi va hisobotda qanday ko'rinadi"
+      - "Paketni hozirning o'zida qanday o'chirish va hisobotda farqni qanday yopish mumkin"
       - "Kim, qachon va qaysi tiket bilan o'rnatgan, xizmat ishlayaptimi va kimga ochiq"
-      - "Bu kosmetik farq"
+      - "Paket boshqa hostlarda ham bormi, bo'lsa uni normal holat deb baseline'ga qo'shsa bo'ladimi"
     answer: 2
     explain: "Drift dalil emas, savol. Avval kelib chiqishi va ta'siri aniqlanadi, keyin o'chirish yoki istisno qarori qabul qilinadi."
 task:
