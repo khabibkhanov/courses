@@ -158,7 +158,7 @@ Capstone'ni boshlashdan oldin yozib qo'yiladiganlar (83-dars):
 
 ### Bo'shliq yozuvi qanday ko'rinadi
 
-Topilgan har bo'shliq bir qatorlik "yo'q" emas, qaror qabul qilsa bo'ladigan yozuv bo'lsin. Unda to'rt narsa bor: qaysi savol javobsiz qoladi, qaysi aktivda, hozir uni qisman nima qoplaydi va kim, qachongacha yopadi. Masalan:
+Topilgan har telemetriya bo'shlig'i bir qatorlik "yo'q" emas, qaror qabul qilsa bo'ladigan yozuv bo'lsin. Unda to'rt narsa bor: qaysi savol javobsiz qoladi, qaysi aktivda, hozir uni qisman nima qoplaydi va kim, qachongacha yopadi. Masalan:
 
 ```text
 Savol: dc01'da qaysi process ishga tushgan?

@@ -231,7 +231,7 @@ Bitta Sigma qoidasi bitta hodisani baholaydi. "O'n marta takrorlandi" yoki "xato
 
 ## Misol: qoidani toraytirish
 
-> **Ta'lim maqsadida.** Kerberoasting va fayl servisiga oid izlar bu yerda faqat sintetik Windows loglari. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Kerberoasting, shubhali PowerShell va servis o'rnatish izlari bu yerda faqat sintetik Windows loglari. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Bir shartdan ikkinchisiga
 

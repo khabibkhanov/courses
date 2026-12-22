@@ -1,7 +1,7 @@
 ---
 n: 89
 slug: playbook-akkaunt
-title: "Playbook: akkaunt kompromati"
+title: "Playbook: akkaunt buzilishi"
 summary: "Buzilgan akkauntda qaysi qadam qaysi qadamdan oldin bajariladi: dalilni saqlash, akkauntni o'chirish, sessiya va tokenlarni bekor qilish, parol, MFA, OAuth ruxsatlari va pochta qoidalari. Nega parol almashtirishning o'zi yetmaydi. Laboratoriyada sintetik BEC izidan tozalash ro'yxati yig'iladi va playbook tartibi tekshiriladi."
 duration: 50
 sources:
@@ -104,7 +104,7 @@ Buzilgan akkaunt - bir nechta mustaqil narsa: parol, sessiyalar, tokenlar, MFA u
 
 ## Asosiy g'oya
 
-Valid Accounts (ATT&CK `T1078`) usulida hujumchi haqiqiy credential yoki sessiya bilan kiradi, ya'ni logda hammasi "muvaffaqiyatli kirish" bo'lib ko'rinadi. Shuning uchun **akkaunt kompromati** javobi ikki savolga tayanadi: u nima bilan kirdi (parol, token, sessiya) va ichkarida nima qoldirdi.
+Valid Accounts (ATT&CK `T1078`) usulida hujumchi haqiqiy credential yoki sessiya bilan kiradi, ya'ni logda hammasi "muvaffaqiyatli kirish" bo'lib ko'rinadi. Shuning uchun **akkaunt buzilishi** javobi ikki savolga tayanadi: u nima bilan kirdi (parol, token, sessiya) va ichkarida nima qoldirdi.
 
 Tartib quyidagicha; har qadam oldingisiga bog'liq.
 

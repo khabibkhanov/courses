@@ -30,19 +30,19 @@ quiz:
     explain: "NIST SP 800-86 ta'kidlaydi: volatile ma'lumot faqat o'chirilmagan va qayta yuklanmagan tizimdan yig'iladi."
   - q: "`malfind` `chrome.exe` ichida bajarish va yozish ruxsati bo'lgan, faylsiz xotira sohasini ko'rsatdi. To'g'ri qaror qaysi?"
     options:
+      - "Belgini nomzod deb yozib, JIT ehtimolini, sohaning tarkibi va boshqa dalillarni tekshirish"
       - "Darhol incident ochib, hamma stansiyalarni uzish"
       - "Natijani o'chirish: brauzer doim toza"
-      - "Belgini nomzod deb yozib, JIT ehtimolini, sohaning tarkibi va boshqa dalillarni tekshirish"
       - "Faqat fayl nomiga qarab hukm chiqarish"
-    answer: 2
-    explain: "JIT kompilyatorlar ham bajariladigan xotira yaratadi. Plagin ta'rifi "potentsial inject qilingan kod" deydi: bu hukm emas, saralash."
+    answer: 0
+    explain: "JIT kompilyatorlar ham bajariladigan xotira yaratadi. Plagin ta'rifi \"potentsial inject qilingan kod\" deydi: bu hukm emas, saralash."
   - q: "Xotira nusxasi 8 daqiqada olindi va tizim shu paytda ishlab turdi. Qaysi xulosa to'g'ri?"
     options:
       - "Nusxa bitta aniq lahzaning surati"
-      - "Nusxa turli paytdagi sahifalardan yig'ilgan, shuning uchun ro'yxat va ko'rsatkichlar bir-biriga zid bo'lishi mumkin (smear)"
       - "Uzoq nusxalash dalilni ishonchliroq qiladi"
       - "Smear faqat disk image'da bo'ladi"
-    answer: 1
+      - "Nusxa turli paytdagi sahifalardan yig'ilgan, shuning uchun ro'yxat va ko'rsatkichlar bir-biriga zid bo'lishi mumkin (smear)"
+    answer: 3
     explain: "Jonli tizimda sahifalar o'zgarib turadi. Smear'ni hisobga olib, bitta zid natijadan xulosa chiqarilmaydi."
   - q: "Xotira nusxasini tahlilga berishdan oldin nima qilinadi?"
     options:
@@ -113,7 +113,7 @@ task:
 
 ## Muammo
 
-Payshanba, soat 11:00. EDR `ws-122` dan `powershell.exe` boshqa process'ga yozayotganini ko'rsatdi. Diskda shubhali fayl yo'q, antivirus jim. Administrator "qayta yuklab qo'yaylik, o'tib ketadi" deydi. Shu paytda stansiyani qayta yuklash dalilning eng qimmatli qismini yo'q qiladi: ishlab turgan process'lar, ochiq ulanishlar va faqat xotirada mavjud bo'lgan kod qayta yoqilgandan keyin tiklanmaydi.
+Seshanba, soat 11:00. EDR `ws-122` dan `powershell.exe` boshqa process'ga yozayotganini ko'rsatdi. Diskda shubhali fayl yo'q, antivirus jim. Administrator "qayta yuklab qo'yaylik, o'tib ketadi" deydi. Shu paytda stansiyani qayta yuklash dalilning eng qimmatli qismini yo'q qiladi: ishlab turgan process'lar, ochiq ulanishlar va faqat xotirada mavjud bo'lgan kod qayta yoqilgandan keyin tiklanmaydi.
 
 Ikkinchi xato teskari tomonda. Tahlilchi xotira nusxasini oldi, vositani ishga tushirdi va birinchi g'alati qatorni ko'rib "rootkit" deb yozdi. Aslida o'sha qator brauzerning oddiy xulqi yoki nusxa olish paytidagi nomuvofiqlik edi. Xotira tahlili boy, lekin shovqinli manba: har belgi savol, javob emas.
 
@@ -180,7 +180,7 @@ Windows process o'ziga yuklangan modullarni uch xil ro'yxatda yuritadi (yuklash,
 
 ### Ulanishlar va buyruq satri
 
-`windows.netscan` xotirani tarmoq obyektlari uchun skanerlaydi va ulanishni PID bilan bog'laydi. Skaner bo'lgani uchun u allaqachon yopilgan ulanish qoldiqlarini ham ko'rsatishi mumkin. Shuning uchun holat (`ESTABLISHED`, `CLOSED`) va vaqtni o'qing, manzilni esa proxy yoki flow logida qidiring (45-dars). Logda ham shu manzil va vaqt bo'lsa, ikki mustaqil manba bir-birini tasdiqlaydi.
+`windows.netscan` xotirani tarmoq obyektlari uchun skanerlaydi va ulanishni PID bilan bog'laydi. Skaner bo'lgani uchun u allaqachon yopilgan ulanish qoldiqlarini ham ko'rsatishi mumkin. Shuning uchun holat (`ESTABLISHED`, `CLOSED`) va vaqtni o'qing, manzilni esa proxy yoki flow logida qidiring (17-dars). Logda ham shu manzil va vaqt bo'lsa, ikki mustaqil manba bir-birini tasdiqlaydi.
 
 `windows.cmdline` process'ning buyruq satrini, `windows.dlllist` esa yuklangan modullar ro'yxatini ko'rsatadi. Bu ma'lumot process xotirasidan o'qiladi, ya'ni process'ning o'zi nazorat qiladigan joydan: bo'sh yoki g'alati buyruq satri ham belgi, lekin unga yakka o'zi tayanmang. Sysmon yoki audit logidagi process yaratilishi yozuvi (15 va 13-darslar) alohida, tashqarida saqlangan manba sifatida qimmatroq.
 
@@ -219,7 +219,7 @@ Bir nechta stansiyada bir xil natija chiqsa, u umumiy dasturga xos bo'lishi mumk
 
 ### Linux xotirasi
 
-Volatility 3 Linux uchun ham `linux.pslist`, `linux.pstree`, `linux.bash` va `linux.malfind` kabi plaginlarga ega. Farq shundaki, Linux yadrosi uchun symbol table distributiv va yadro versiyasiga mos tayyorlanishi kerak. Serverlar parkingizdagi yadro versiyalari ro'yxati va tayyor symbol'lar hodisadan oldin kerak bo'ladi, hodisa paytida tayyorlash soatlab vaqt oladi.
+Volatility 3 Linux uchun ham `linux.pslist`, `linux.pstree`, `linux.bash` va `linux.malware.malfind` kabi plaginlarga ega. Farq shundaki, Linux yadrosi uchun symbol table distributiv va yadro versiyasiga mos tayyorlanishi kerak. Serverlar parkingizdagi yadro versiyalari ro'yxati va tayyor symbol'lar hodisadan oldin kerak bo'ladi, hodisa paytida tayyorlash soatlab vaqt oladi.
 
 ## Misol: kichik xotira modeli
 
@@ -284,7 +284,7 @@ Faylsiz RWX sohalar:
  5120 | chrome.exe     | 0x2a0000
 ```
 
-Endi manzara birlashadi. `yangilovchi.exe` 203.0.113.45:443 ga ochiq ulanishga ega. `powershell.exe` va `chrome.exe` ichida faylsiz bajariladigan soha bor, lekin ma'nosi har xil: birinchisi shubhali zanjirning bir bo'g'ini, ikkinchisi esa JIT bilan izohlanishi mumkin. 6004 raqamli process ikkala ro'yxatda ham yo'q, faqat yopilgan SMB ulanishi qolgan: tugagan process izi ham bo'lishi mumkin, fileserver logi (`fs01`) bilan tekshiriladi.
+Endi manzara birlashadi. `yangilovchi.exe` 203.0.113.45:443 ga ochiq ulanishga ega. `powershell.exe` va `chrome.exe` ichida faylsiz bajariladigan soha bor, lekin ma'nosi har xil: birinchisi shubhali zanjirning bir bo'g'ini, ikkinchisi esa JIT bilan izohlanishi mumkin. 6004 raqamli process ikkala ro'yxatda ham yo'q, faqat `dc01` ga (10.20.10.10) yopilgan SMB ulanishi qolgan: tugagan process izi bo'lishi mumkin, domain controller logi bilan tekshiriladi.
 
 Tahlilchi xulosaga shunday yozadi: "`ws-122` xotirasida (olingan 06:00:00 UTC) pslist'da yo'q `yangilovchi.exe` (PID 4510) 203.0.113.45:443 ga ulangan. Buning sababi yashirish yoki smear bo'lishi mumkin; disk fayli, EDR va proxy logi bilan tekshirilmoqda". "Rootkit topildi" deb yozilmaydi.
 
@@ -329,7 +329,7 @@ check("ichki manzilga ulanish ball bermaydi", () => one(900, { ...base, connecti
 ## Amalda nima qilish kerak
 
 - Jonli javob rejasiga xotira olish qadamini, vositani va mezonni yozing; yiliga kamida bir marta sinab ko'ring.
-- Volatile ma'lumotni avval oling, keyin containment (86-dars); host'ni tarmoqdan ajratish xotirani saqlaydi, o'chirish esa yo'q qiladi.
+- Volatile ma'lumotni avval oling, keyin containment (86-dars); host'ni tarmoqdan ajratish xotirani saqlaydi, lekin ochiq ulanishlar uzilishi mumkin; o'chirish esa hammasini yo'q qiladi.
 - Dump uchun SHA-256, vaqt, vosita, versiya va olish davomiyligini yozing.
 - `pslist` va `psscan` farqini, ulanishlarni va modul ro'yxatlarini birga ko'ring.
 - Har belgi yoniga muqobil izoh (JIT, smear, tugagan process) va uni rad etadigan dalilni yozing.

@@ -43,7 +43,7 @@ quiz:
       - "Hech narsa, ularni tekshirish shart emas"
       - "Domen xavfsiz"
     answer: 1
-    explain: "Qabul qilish kompromat emas. Ular tekshirish ro'yxatiga kiradi: DNS, proxy va login yozuvlari bosgan-bosmaganini ko'rsatadi."
+    explain: "Qabul qilish buzilish emas. Ular tekshirish ro'yxatiga kiradi: DNS, proxy va login yozuvlari bosgan-bosmaganini ko'rsatadi."
   - q: "Scoping natijasida yangi obyekt chiqmay qoldi. Bu qamrov to'liq ekanini isbotlaydimi?"
     options:
       - "Ha, algoritm tugadi"
@@ -177,7 +177,7 @@ Formuladan olinadigan foyda aniq son emas, **qaysi omillar baholanganini** yozib
 
 ### Iterativ kengaytirish
 
-`DE.AE-04` ta'sir va qamrovni baholab, keyin **qayta ko'rib aniqlashtirishni** tavsiya qiladi. `RS.AN-08` esa hodisa ko'lamini baholash va tasdiqlashni alohida natija qiladi va ogohlantiradi: bu qadam o'tkazib yuborilsa yoki yuzaki bajarilsa, ko'lam kichik baholanadi va hodisa boshqa nishonlarda davom etadi. Tavsiya: kompromat ko'rsatkichlari va persistence dalilini ma'lum nishonlarda ham, boshqa ehtimoliy nishonlarda ham qidiring.
+`DE.AE-04` ta'sir va qamrovni baholab, keyin **qayta ko'rib aniqlashtirishni** tavsiya qiladi. `RS.AN-08` esa hodisa ko'lamini baholash va tasdiqlashni alohida natija qiladi va ogohlantiradi: bu qadam o'tkazib yuborilsa yoki yuzaki bajarilsa, ko'lam kichik baholanadi va hodisa boshqa nishonlarda davom etadi. Tavsiya: buzilish ko'rsatkichlari va persistence dalilini ma'lum nishonlarda ham, boshqa ehtimoliy nishonlarda ham qidiring.
 
 Usul oddiy sikl:
 
@@ -212,7 +212,7 @@ Topilgan obyektlarni bitta "zararlangan" ro'yxatiga qo'shmang. Har biriga holat 
 
 | Holat | Ma'nosi | Misol |
 |---|---|---|
-| Tasdiqlangan | kompromatga bevosita dalil bor | `ws-117` da shubhali process va tashqi ulanish |
+| Tasdiqlangan | buzilishga bevosita dalil bor | `ws-117` da shubhali process va tashqi ulanish |
 | Gumon | bog'lanish bor, dalil yetarli emas | xat olgan, bosgani noma'lum |
 | Tekshirilgan, iz topilmadi | qaysi manba va oraliqda qaralgani yozilgan | DNS logida domen so'ralmagan |
 | Tekshirib bo'lmaydi | telemetriya yo'q | agentsiz host |
@@ -223,7 +223,7 @@ Scoping bir martalik ish emas. Har yangi artefakt (yangi manzil, yangi akkaunt, 
 
 ## Misol: bitta domendan boshlab
 
-> **Ta'lim maqsadida.** Phishing xati ortidan endpoint kompromati izi bu yerda sintetik log sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin; pochta va brauzer yozuvlarini faqat vakolat va zarur hajmda ko'ring (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Phishing xati ortidan endpoint buzilishi izi bu yerda sintetik log sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin; pochta va brauzer yozuvlarini faqat vakolat va zarur hajmda ko'ring (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
 
 Seed - phishing domeni. Kengaytirish faqat shubhali hodisalar orqali. Laboratoriyada shubhalilik javob kaliti `truth` dan olinadi. Real hodisada bunday kalit yo'q: o'rniga tahlilchi IOC, noodatiy process va yangi manzillar bo'yicha filtr yozadi, natija esa undan yomonroq bo'ladi.
 

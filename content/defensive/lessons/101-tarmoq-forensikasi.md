@@ -33,18 +33,18 @@ quiz:
   - q: "Capture ulanish o'rtasidan boshlangan: `SYN` yo'q. Nimaga ehtiyot bo'lasiz?"
     options:
       - "Hech narsaga: oqim to'liq"
-      - "Oqim boshi va sarlavhalar yo'qolgan bo'lishi, boshlovchi tomon esa taxmin ekaniga"
       - "Faqat checksum'ga"
       - "Ulanish soxta ekaniga"
-    answer: 1
+      - "Oqim boshi va sarlavhalar yo'qolgan bo'lishi, boshlovchi tomon esa taxmin ekaniga"
+    answer: 3
     explain: "SYN'siz boshlanish va yo'nalishni aniqlash mumkin emas, birinchi bayt raqami ma'lum emas. Hisobotda cheklov sifatida yoziladi."
   - q: "Ikki segment bir xil sequence oralig'ini turli baytlar bilan egalladi. To'g'ri yondashuv?"
     options:
+      - "Ziddiyatni qayd etib, qaysi nusxa qabul qilinganini vosita va qabul qiluvchi bo'yicha tekshirish"
       - "Keyingi kelganini doim to'g'ri deb olish"
       - "Bu oddiy retransmit, e'tiborsiz qoldirish"
-      - "Ziddiyatni qayd etib, qaysi nusxa qabul qilinganini vosita va qabul qiluvchi bo'yicha tekshirish"
       - "Capture'ni o'chirib yuborish"
-    answer: 2
+    answer: 0
     explain: "Qabul qiluvchi steklar va vositalar ziddiyatni turlicha hal qilishi mumkin. Jim tanlash xulosani vositaga bog'lab qo'yadi."
   - q: "Shifrlangan HTTPS ulanishidan fayl ajratishga harakat qilmoqdasiz. Nima kutasiz?"
     options:
@@ -118,7 +118,7 @@ task:
 
 ## Muammo
 
-Dushanba, soat 09:40. `ws-117` dan `avtopark-hujjat.test` ga ulanish bo'lgani aniq: proxy logida yozuv bor. Rahbar savol beradi: "Stansiyaga nima tushdi?" Proxy javobi "184000 bayt keldi" deydi, xolos. Agar o'sha paytning paket yozuvi saqlangan bo'lsa, javobni tiklash mumkin: qaysi obyektlar so'ralgan, qaysi baytlar qaytgan, hash'i nima va u keyin host'da paydo bo'lganmi.
+Seshanba, soat 10:40. `ws-117` dan `avtopark-hujjat.test` ga ulanish bo'lgani aniq: proxy logida yozuv bor. Rahbar savol beradi: "Stansiyaga nima tushdi?" Proxy javobi "184000 bayt keldi" deydi, xolos. Agar o'sha paytning paket yozuvi saqlangan va trafik shifrlanmagan bo'lsa, javobni tiklash mumkin: qaysi obyektlar so'ralgan, qaysi baytlar qaytgan, hash'i nima va u keyin host'da paydo bo'lganmi.
 
 Xato ham shu yerda yashirin. Tahlilchi vosita ko'rsatgan faylni oladi, hash'ini reputatsiya bazasida qidiradi, "topilmadi" degan javobni ko'rib "toza" deb yozadi. Fayl esa yarim edi: sensor uchta paketni tashlab ketgan.
 
@@ -184,7 +184,7 @@ RFC 9293 bo'yicha har oktet o'z raqamiga ega, shuning uchun takrorni aniqlash mu
 Tarmoqdan ajratilgan faylning SHA-256 i diskdagi fayl hash'iga teng bo'lsa, ikkalasining tarkibi bir xil. Bu kuchli dalil, lekin chegaralari bor:
 
 - tenglik yo'lni isbotlamaydi: diskda shu tarkib boshqa yo'l bilan kelgan bo'lishi mumkin, vaqt tartibini tekshiring;
-- farq aloqa yo'qligini isbotlamaydi: fayl diskda o'zgartirilgan, ochilgan arxivdan chiqqan yoki yozuvni antivirus karantinga olgan bo'lishi mumkin;
+- farq aloqa yo'qligini isbotlamaydi: fayl diskda o'zgartirilgan, ochilgan arxivdan chiqqan yoki uni antivirus karantinga olgan bo'lishi mumkin;
 - to'liq bo'lmagan fayl hash'i solishtirishga yaramaydi.
 
 ### Zeek hisoblagichlari
@@ -215,6 +215,8 @@ flowchart LR
 > **Ta'lim maqsadida.** Phishing yuklab olish izi bu yerda sintetik paketlar sifatida berilgan; trafikni faqat vakolat doirasida yozing (O'RQ-547, 10 va 19-moddalar). Uni ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Ikki obyekt bitta ulanishda
+
+Bu yerda yuklash ochiq HTTP (80-port) orqali modellashtirilgan, shuning uchun tarkib ko'rinadi. Trafik TLS ichida bo'lsa (102-darsdagi proxy yozuvi `CONNECT`), bu qadam ishlamaydi va javobni host dalili beradi.
 
 ```soc run
 const N = soc.net, me = "10.20.10.117", srv = "203.0.113.45";
@@ -247,7 +249,7 @@ Real tarmoqda keyingi qadam: `uid` orqali `conn` va `http` yozuvlarini, vaqt orq
 
 ### Capture buzilsa
 
-Endi bitta yozuvning to'rt nusxasini solishtiramiz: to'liq, o'rtasi teshik, birinchi segmenti yo'q va ziddiyatli.
+Endi bitta yozuvning besh nusxasini solishtiramiz: to'liq, o'rtasi teshik, birinchi segmenti yo'q va ikki xil tartibdagi ziddiyatli.
 
 ```soc run
 const N = soc.net, me = "10.20.10.117", srv = "203.0.113.45";

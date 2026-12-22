@@ -32,19 +32,19 @@ quiz:
     explain: "Bir manbaning takrori takror hodisa bo'lishi mumkin. Dedup faqat bir hodisaning turli manbalardagi nusxalari uchun."
   - q: "Vaqt maydonida zona ko'rsatilmagan `2026-03-10 09:00:00` qiymati bor. Nima qilasiz?"
     options:
+      - "Manbaning zonasini konfiguratsiya yoki nazorat hodisasi bilan aniqlayman, aniqlanmasa noaniq deb belgilayman"
       - "UTC deb jim qabul qilaman"
       - "Toshkent vaqti deb jim qabul qilaman"
-      - "Manbaning zonasini konfiguratsiya yoki nazorat hodisasi bilan aniqlayman, aniqlanmasa noaniq deb belgilayman"
       - "Qatorni o'chiraman"
-    answer: 2
+    answer: 0
     explain: "Jim taxmin tartibni soatlarga siljitishi mumkin. Zonani isbotlang yoki cheklov sifatida yozing."
   - q: "Timeline'da `WINWORD` dan keyin `powershell` ishga tushgan. Bu nimani isbotlaydi?"
     options:
       - "Word hujjati powershell'ni ishga tushirganini"
-      - "Faqat vaqt tartibini; sabab uchun ota process yoki boshqa bog'lovchi dalil kerak"
       - "Hech qanday bog'liqlik yo'qligini"
       - "Foydalanuvchi aybdorligini"
-    answer: 1
+      - "Faqat vaqt tartibini; sabab uchun ota process yoki boshqa bog'lovchi dalil kerak"
+    answer: 3
     explain: "Yaqin vaqt sabab emas. ProcessGuid yoki ota process maydoni bog'lanishni ko'rsatadi (53-dars)."
   - q: "Pivot nuqta sifatida nima eng foydali?"
     options:
@@ -56,11 +56,11 @@ quiz:
     explain: "Pivot ma'lum nuqtadan oldin va keyin nima bo'lganini so'raydi, shuning uchun nuqta o'zi ishonchli bo'lsin."
   - q: "Nega super timeline'dagi qatorlarda manba ustuni saqlanadi?"
     options:
-      - "Jadval chiroyli ko'rinishi uchun"
       - "Har vaqtning ma'nosi va ishonchliligi manbaga bog'liq, tekshirish uchun manbaga qaytiladi"
+      - "Jadval chiroyli ko'rinishi uchun"
       - "Fayl hajmi uchun"
       - "Uni saqlash shart emas"
-    answer: 1
+    answer: 0
     explain: "Bitta vaqt yaratilish, o'zgarish yoki qabul vaqti bo'lishi mumkin. Manba va vaqt turi yo'qolsa, qator talqin qilinmaydi."
 task:
   title: "Vaqt zonasi, skew va ehtiyotkor dedup"

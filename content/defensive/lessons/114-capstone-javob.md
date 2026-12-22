@@ -140,7 +140,7 @@ Uchta fayl, bitta yoqilgan service va root huquqiga ega bo'lgan sessiya. Ajratis
 
 ### Bir vaqtda yoki ketma-ket
 
-Containment amallarini birin-ketin, orasida soatlab tanaffus bilan bajarish hujumchiga qolgan yo'llarni ishlatish imkonini beradi. Shuning uchun bog'langan amallar bitta oynada, oldindan kelishilgan ro'yxat bo'yicha qilinadi: `app01` ajratiladi, `deploy` ning parol bilan kirishi yopiladi, `www` dan `app01:22` yo'li to'siladi, begona cloud kaliti Inactive qilinadi. Ro'yxatda har qatorning bajaruvchisi, tasdiqlovchisi va tekshiruvi bo'ladi. Muhokama buzilgan bo'lishi mumkin bo'lgan serverlar va akkauntlardan tashqaridagi kanalda olib boriladi (83-dars).
+Containment amallarini birin-ketin, orasida soatlab tanaffus bilan bajarish hujumchiga qolgan yo'llarni ishlatish imkonini beradi. Shuning uchun bog'langan amallar bitta containment to'plami sifatida, bitta oynada, oldindan kelishilgan ro'yxat bo'yicha qilinadi: `app01` ajratiladi, `deploy` ning parol bilan kirishi yopiladi, `www` dan `app01:22` yo'li to'siladi, begona cloud kaliti Inactive qilinadi. Ro'yxatda har qatorning bajaruvchisi, tasdiqlovchisi va tekshiruvi bo'ladi. Muhokama buzilgan bo'lishi mumkin bo'lgan serverlar va akkauntlardan tashqaridagi kanalda olib boriladi (83-dars).
 
 `deploy` akkauntini butunlay o'chirish ham variant, lekin u rejali deploy'ni to'xtatadi: hodisa paytida ham 4-mart kuni `mon01` dan deploy va xizmat restarti bo'lgan. Bu restart qonuniy ko'rinsa ham, hisobotda qayd etiladi: persistence yozilgan hostda xizmat qayta ishga tushgan. Qarorni platforma jamoasi bilan qabul qiling: deploy'ni vaqtincha muzlatish ko'pincha akkauntni o'chirishdan arzon.
 

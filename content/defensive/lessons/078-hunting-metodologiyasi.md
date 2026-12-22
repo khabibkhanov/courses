@@ -25,7 +25,7 @@ quiz:
       - "Gipoteza uchala ko'rinadigan serverda rad etildi, qolgan uchtasi bo'yicha xulosa yo'q: yig'ish bo'shlig'i alohida vazifa"
       - "Gipoteza to'liq rad etildi"
       - "Ov muvaffaqiyatsiz bo'ldi va yozilmaydi"
-      - "Uch server kompromat qilingan"
+      - "Uch server buzib kirilgan"
     answer: 0
     explain: "Yo'qlik dalili faqat ko'ra olgan joyda ishlaydi. Qolgan hostlar haqida \"yo'q\" deyish asossiz, \"bor\" deyish ham asossiz."
   - q: "PEAK'ning baseline (EDA) turi gipoteza asosidagi ovdan nima bilan farq qiladi?"
@@ -55,7 +55,7 @@ quiz:
   - q: "auditd yozuvi kelib turgan serverda `key=persist` yozuvi yo'q. Bu nimani isbotlaydi?"
     options:
       - "Persistence yo'qligini to'liq isbotlaydi"
-      - "Server kompromat qilinmaganini isbotlaydi"
+      - "Server buzib kirilmaganini isbotlaydi"
       - "Kuzatilgan yo'llar va yuklangan qoidalar doirasida shu davrda yozilmaganini; qoida yuklanganini alohida tekshirish kerak"
       - "Hech narsani, chunki auditd ishonchsiz"
     answer: 2

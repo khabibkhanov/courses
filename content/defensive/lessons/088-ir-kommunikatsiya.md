@@ -328,4 +328,4 @@ check("checkNotice kamchilik topmaydi", () => soc.ir.checkNotice(run([F("happene
 - Tashqariga faqat tasdiqlangan fakt chiqadi; noma'lum narsa "hali aniqlanmadi" deb aytiladi.
 - Ritm va shablon hodisadan oldin kelishiladi; yangilik bo'lmasa ham va'da qilingan xabar yuboriladi.
 - Qonuniy muddatlar 2-darsdagi jadvaldan olinadi va har hodisada qaror yoziladi.
-- Keyingi darsdan boshlab playbook'lar: birinchisi akkaunt kompromati.
+- Keyingi darsdan boshlab playbook'lar: birinchisi akkaunt buzilishi.

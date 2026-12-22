@@ -147,7 +147,7 @@ Maxraj tanlovining uch keng tarqalgan variantini solishtiring:
 
 - **Butun matritsa.** Halol, lekin sizga tegishli bo'lmagan platformalar ham kiradi va son doim kichik chiqadi.
 - **Sizdagi platformalar.** Windows, Linux, bulut, Kubernetes va hokazo. Ko'pincha eng foydali.
-- **Tahdid modeli bo'yicha ro'yxat.** Sohangizga xos ssenariylar (5-dars). Aniqroq, lekin ro'yxatning o'zi tanlov: unutilgan texnika foizda ko'rinmaydi.
+- **Tahdid modeli bo'yicha ro'yxat.** Sohangizga xos ssenariylar (4-dars). Aniqroq, lekin ro'yxatning o'zi tanlov: unutilgan texnika foizda ko'rinmaydi.
 
 Qaysi birini tanlasangiz ham, hisobotda maxrajni yozing va uni o'zgartirganda eski sonlar bilan solishtirmang.
 
@@ -285,7 +285,7 @@ Har muhim texnika uchun qisqa izoh yozing: qaysi kirish nuqtalari (VPN, IdP, SSH
 
 Xarita qizil kataklar ro'yxatini beradi, lekin hammasini bir vaqtda yopib bo'lmaydi. Har bo'shliqqa to'rt savol bering:
 
-1. Bu texnika tahdid modelimizdagi ssenariyda bormi (5-dars)?
+1. Bu texnika tahdid modelimizdagi ssenariyda bormi (4-dars)?
 2. U qaysi muhim aktivga yo'l ochadi?
 3. Telemetriya tayyormi (qoida yozish arzon) yoki avval manba ulash kerakmi?
 4. Uni oldini olish nazorati yopadimi? Patch yoki sozlama bilan yo'q qilinadigan yo'lga detection yozish ikkinchi navbatda.
@@ -312,7 +312,7 @@ Sinov sanasini saqlash uchun alohida tizim shart emas: qoida fayli yonida sinov 
 
 **Kichik jamoada hamma katakni baholashga urinmang.** DeTT&CT hujjati ham bilgan va ko'rsatmoqchi bo'lgan qismingizdan boshlashni tavsiya qiladi.
 
-**Kichik ro'yxatda foizni yaxlitlab aldanmang.** Sakkiz texnikadan bittasi 12 foiz; bitta qoida qo'shilishi sonni keskin o'zgartiradi. Kichik maxrajda foizdan ko'ra "8 tadan 6 tasi" deb yozish halolroq.
+**Kichik ro'yxatda foizni yaxlitlab aldanmang.** Sakkiz texnikadan bittasi 12.5 foiz; bitta qoida qo'shilishi sonni keskin o'zgartiradi. Kichik maxrajda foizdan ko'ra "8 tadan 6 tasi" deb yozish halolroq.
 
 ## Amalda nima qilish kerak
 

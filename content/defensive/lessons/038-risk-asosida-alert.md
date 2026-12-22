@@ -210,7 +210,7 @@ minRules 3: 1 risk alert: fs01
 
 46 alertdan 36 signal hosil bo'ldi: host maydoni yo'q alertlar (masalan IdP) bu kesimga kirmaydi. Bu o'z-o'zidan ko'r nuqta: obyekt maydoni bo'lmagan hodisa hech kimning balliga qo'shilmaydi, buni sanang.
 
-Jadvalda uchta narsaga qarang. Birinchidan, eng yuqori ball `ws-118` da, lekin u bitta qoidaning 6 marta takrori. `fs01` to'rt xil qoidadan ball yig'di (lateral movement, servis o'rnatish, soya nusxalarini o'chirish, ommaviy shifrlash): bu zanjir. Ikkinchidan, `minRules 2` `ws-118` ni risk alertdan chiqaradi, garchi u haqiqiy exfiltration. Xulosa: risk yig'indisi **qo'shimcha** kanal. Yolg'iz o'zi jiddiy qoida o'z alertini berishda davom etadi. Uchinchidan, `ws-110` 99.998 ball bilan 100 chegarasi ostida qoldi: ikkita 50 ballik signal orasidagi bir necha daqiqalik so'nish yetdi. Chegarani ballar yig'indisiga teng qo'ymang.
+Jadvalda uchta narsaga qarang. Birinchidan, eng yuqori ball `ws-118` da, lekin u bitta qoidaning 6 marta takrori. `fs01` to'rt xil qoidadan ball yig'di (lateral movement, servis o'rnatish, soya nusxalarini o'chirish, ommaviy shifrlash): bu zanjir. Ikkinchidan, `minRules 2` `ws-118` ni risk alertdan chiqaradi, garchi u haqiqiy exfiltration. Xulosa: risk yig'indisi **qo'shimcha** kanal. Yolg'iz o'zi jiddiy qoida o'z alertini berishda davom etadi. Uchinchidan, `ws-110` 99.998 ball bilan 100 chegarasi ostida qoldi: ikkita 50 ballik signal orasidagi 6 soniyalik so'nish yetdi. Chegarani ballar yig'indisiga teng qo'ymang.
 
 ### Vaqt: so'nish tanlovi
 

@@ -13,6 +13,8 @@ sources:
     note: "Timestomping, $SI va $FN farqi, ikkalasini birga o'zgartirish, aniqlash strategiyasi"
   - id: k-ext4
     note: "ext4 inode'da crtime va dtime, qo'shimcha nanosekund maydonlari"
+  - id: man-mount
+    note: "relatime qoidasi: atime qachon yangilanadi"
 quiz:
   - q: "Linux faylida mtime o'tgan yil, ctime esa kecha. Eng to'g'ri talqin qaysi?"
     options:

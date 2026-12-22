@@ -24,17 +24,17 @@ quiz:
     options:
       - "Kattaroq sonni yozish"
       - "Farqni jim tuzatish"
-      - "Filtr, manba va vaqt oralig'ini solishtirib, qaysi satr qo'shimcha ekanini aniqlash"
       - "Hisobotni o'chirish"
-    answer: 2
+      - "Filtr, manba va vaqt oralig'ini solishtirib, qaysi satr qo'shimcha ekanini aniqlash"
+    answer: 3
     explain: "Son qanday olinganini yozgan hisobot qayta tekshiriladi. Farq muhim: qo'shimcha satr muvaffaqiyatli kirish bo'lishi mumkin."
   - q: "Kuzatuvga bitta izoh mos keladi. Nega muqobil izohlar ham yoziladi?"
     options:
-      - "Hisobot uzunroq ko'rinsin"
       - "Boshqa sabablarni rad etgan dalil ko'rsatilmasa, xulosa tekshirilmagan taxmin bo'lib qoladi"
+      - "Hisobot uzunroq ko'rinsin"
       - "Qonun har doim uchta izoh talab qiladi"
       - "Muqobil izoh faqat tergovchi ishi"
-    answer: 1
+    answer: 0
     explain: "NIST SP 800-86 bir nechta asosli izoh bo'lsa, har birini ko'rib chiqishni va isbotlash yoki rad etishga urinishni aytadi."
   - q: "Xotira dumpi olinmagan. Bu hisobotda qanday yoziladi?"
     options:

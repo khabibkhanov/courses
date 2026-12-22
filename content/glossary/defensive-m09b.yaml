@@ -14,7 +14,7 @@
   uz: "Hodisada kimga kim, qaysi kanal bilan, qaysi holatda va kimning tasdig'i bilan xabar berishi yozilgan jadval."
   course: defensive
   lesson: 88
-- term: akkaunt kompromati
+- term: akkaunt buzilishi
   uz: "Hujumchi akkauntning paroli, sessiyasi yoki tokeni bilan ishlay olgan holat. Javob parol bilan cheklanmaydi: sessiya, MFA, ilova ruxsati va pochta sozlamasi ham yopiladi."
   course: defensive
   lesson: 89
@@ -66,10 +66,6 @@
   lesson: 92
 - term: idempotentlik
   uz: "Amal bir necha marta bajarilganda ham bir marta bajarilgandagi natija saqlanishi. Playbook'da qayta urinishni xavfsiz qiladi."
-  course: defensive
-  lesson: 93
-- term: blast radius
-  uz: "Bitta xato, buzilgan akkaunt yoki avtomatik qoida tegishi mumkin bo'lgan doira: nishonlar, aktivlar va ta'sir."
   course: defensive
   lesson: 93
 - term: tasdiq darvozasi

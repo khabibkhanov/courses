@@ -8,7 +8,7 @@ sources:
   - id: yara-docs
     note: "Qoida tuzilishi, identifikatorlar, hex joker va sakrashlar, nocase/wide/ascii/fullword, regex cheklovi, #a, @a[i], filesize, uint funksiyalari, N of to'plamlar, ishlatilmagan stringlar"
   - id: yara-x
-    note: "YARA-X: YARA'ning yangi avlodi; YARA hali qo'llab-quvvatlanadi, yangi imkoniyatlar YARA-X'da"
+    note: "YARA-X: YARA'ning yangi avlodi; YARA maintenance mode'da, yangi imkoniyatlar YARA-X'da"
 quiz:
   - q: "YARA qoidasida qaysi bo'lim majburiy?"
     options:
@@ -161,7 +161,7 @@ Har holatda moslik natijasi yonida kontekst kerak: fayl qayerda, kim yaratgan, q
 - `filesize < 2MB`: fayl o'lchami (KB 1024, MB 1024 x 1024 bayt);
 - `uint16(0) == 0x5A4D`: berilgan joydan son o'qish, little-endian; `uint16be` va boshqalar teskari tartib uchun.
 
-`filesize` va `uint` funksiyalari tez filtr sifatida foydali. `filesize` process xotirasini skanerlashda ma'noga ega emas. Ishlatilmagan string xato beradi: nomi `$_` bilan boshlanganlar bundan mustasno. Bu qoidani toza tutishga yordam beradi.
+`filesize` va `uint` funksiyalari tez filtr sifatida foydali. `filesize` process xotirasini skanerlashda ma'noga ega emas. Ishlatilmagan string xato beradi: nomi `$_` bilan boshlanganlar bundan mustasno (YARA 4.5.0 dan). Bu qoidani toza tutishga yordam beradi.
 
 Regex ixtiyoriy kuchli, lekin qimmat va cheklovli: hujjatga ko'ra regex qidiruvi default holda mos kelgan joydan 4096 baytdan oshmaydi va bu jim kesiladi. Uzun parametrga umid qilgan qoida sezilmasdan ishlamay qolishi mumkin.
 
@@ -185,7 +185,7 @@ Hex naqsh matn bo'lmagan qism uchun. Masalan `{ 4D 5A ?? ?? }` ikki aniq baytdan
 
 ### YARA va YARA-X
 
-VirusTotal YARA'ning yangi avlodi **YARA-X** ni yuritadi. Loyiha hujjatiga ko'ra YARA hali qo'llab-quvvatlanadi, lekin yangi katta imkoniyatlar va modullar YARA-X'da paydo bo'ladi. Ikki vosita orasida qoida darajasida farqlar bor; ko'chirishdan oldin o'z qoidalaringizni ikkalasida ham sinang.
+VirusTotal YARA'ning yangi avlodi **YARA-X** ni yuritadi. Loyiha hujjatiga ko'ra asl YARA maintenance mode'ga o'tgan: unga faqat muhim xato va xavfsizlik tuzatishlari kiritiladi, yangi imkoniyatlar YARA-X'da paydo bo'ladi. Ikki vosita orasida qoida darajasida farqlar bor; ko'chirishdan oldin o'z qoidalaringizni ikkalasida ham sinang.
 
 ### Laboratoriya nimani qilmaydi
 

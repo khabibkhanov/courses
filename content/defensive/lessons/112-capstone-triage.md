@@ -129,7 +129,7 @@ Ikki yo'l xato. Birinchisi yuqoridan boshlab bittama-bitta yopib borish: birinch
 2. U muvaffaqiyatli bo'lganmi?
 3. Uning ruxsati bormi va buni kim tasdiqlaydi?
 
-Javoblar uch hukm beradi: bo'lmagan bo'lsa false positive, bo'lgan va ruxsatli bo'lsa benign true positive, bo'lgan va ruxsatsiz bo'lsa true positive. Ikkinchi savol hukmni emas, shoshilinchlikni belgilaydi.
+Javoblar uch xil alert hukmi beradi: bo'lmagan bo'lsa false positive, bo'lgan va ruxsatli bo'lsa benign true positive, bo'lgan va ruxsatsiz bo'lsa true positive. Ikkinchi savol hukmni emas, shoshilinchlikni belgilaydi.
 
 ### Tartib: kelish vaqti emas, xavf
 
@@ -153,7 +153,7 @@ Uchinchi holat ham bor: fakt yetmaydi. Manba jim bo'lsa yoki egasi javob bermasa
 
 ### Scoping: ikki rejim
 
-Scoping seed obyektdan (manzil, akkaunt, host) boshlanadi va har raundda yangi obyektlar qo'shadi. Filtrsiz rejimda begona faoliyat hodisaga yopishadi: monitoring serveri, xizmat akkauntlari. Filtr bilan rejim toza, lekin u faqat siz shubhali deb bilgan belgilarni kengaytiradi. Ikkalasi ham kerak: filtr asosiy zanjirni beradi, keyin har topilgan host va akkaunt vaqt oynasida qo'lda ko'riladi.
+Scoping seed obyektdan (manzil, akkaunt, host) boshlanadi va har raundda yangi obyektlar qo'shadi. Filtrsiz rejimda begona faoliyat hodisaga yopishadi: monitoring serveri, xizmat akkauntlari. Scoping filtri yoqilgan rejim toza, lekin u faqat siz shubhali deb bilgan belgilarni kengaytiradi. Ikkalasi ham kerak: filtr asosiy zanjirni beradi, keyin har topilgan host va akkaunt vaqt oynasida qo'lda ko'riladi.
 
 ### Vaqt chegarasi va yozuv
 

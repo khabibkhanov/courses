@@ -126,7 +126,7 @@ NIST lug'ati **honeypot** ni buzg'unchilarni jalb qiladigan qilib yaratilgan tiz
 
 Canarytokens hujjati g'oyani sodda tushuntiradi: tokenni hech kim bo'lmasligi kerak bo'lgan joyga qo'yasiz, unga tegilsa signal olasiz. MITRE ham kiber aldov bo'yicha Engage tashabbusini yuritadi.
 
-Tuzoqning qiymati hisobda ko'rinadi. 34-darsdagi asos stavka muammosi shundan kelgan edi: oddiy faoliyat juda ko'p, shuning uchun yaxshi qoidaning ham precision'i past. Hech kim tegmasligi kerak bo'lgan obyektda "oddiy faoliyat" deyarli yo'q, demak alertning ma'nosi ancha baland. Lekin bu recall haqida hech narsa demaydi: hujumchi tuzoqqa umuman tegmasligi mumkin. Tuzoq boshqa qoidalar o'rnini bosmaydi, ularni to'ldiradi.
+Tuzoqning qiymati hisobda ko'rinadi. 34-darsdagi base rate muammosi shundan kelgan edi: oddiy faoliyat juda ko'p, shuning uchun yaxshi qoidaning ham precision'i past. Hech kim tegmasligi kerak bo'lgan obyektda "oddiy faoliyat" deyarli yo'q, demak alertning ma'nosi ancha baland. Lekin bu recall haqida hech narsa demaydi: hujumchi tuzoqqa umuman tegmasligi mumkin. Tuzoq boshqa qoidalar o'rnini bosmaydi, ularni to'ldiradi.
 
 ### Qayerga qo'yiladi
 

@@ -28,9 +28,9 @@ quiz:
       - "Boshqa persistence yo'llari, masalan SSH kaliti va systemd unit, va kirish yo'li qolgan bo'lishi mumkin"
     answer: 3
     explain: "Bitta artefakt butun persistence emas. CISA hujumchilar ko'pincha bir nechta mexanizm ishlatishini eslatadi; ildiz sabab yopilmasa hodisa takrorlanadi."
-  - q: "Eng so'nggi zaxira nusxa olindi, lekin kompromat belgisi undan oldingi kunda. Nima qilasiz?"
+  - q: "Eng so'nggi zaxira nusxa olindi, lekin buzilish belgisi undan oldingi kunda. Nima qilasiz?"
     options:
-      - "Kompromatdan oldingi, butunligi tekshirilgan nusxani tanlaysiz va yo'qotiladigan oraliqni rahbarga aytasiz"
+      - "Buzilishdan oldingi, butunligi tekshirilgan nusxani tanlaysiz va yo'qotiladigan oraliqni rahbarga aytasiz"
       - "Eng yangisini tiklaysiz: ma'lumot yo'qotilmaydi"
       - "Nusxani tekshirmasdan tiklab, keyin ko'rasiz"
       - "Tiklashni butunlay bekor qilasiz"
@@ -55,17 +55,17 @@ quiz:
   - q: "Tiklangan tizimda eng muhim tekshiruv qaysi?"
     options:
       - "Server yoqilganmi"
-      - "Ildiz sabab bartaraf etilgani va kompromat belgilari yo'qligi, undan keyin ishlashini egasi tasdiqlashi"
+      - "Ildiz sabab bartaraf etilgani va buzilish belgilari yo'qligi, undan keyin ishlashini egasi tasdiqlashi"
       - "Disk bo'sh joyi"
       - "Versiya raqami"
     answer: 1
-    explain: "`RC.RP-05` tiklangan aktivni ishlab chiqarishga qo'yishdan oldin kompromat belgilariga tekshirish va ildiz sababni tuzatishni talab qiladi."
+    explain: "`RC.RP-05` tiklangan aktivni ishlab chiqarishga qo'yishdan oldin buzilish belgilariga tekshirish va ildiz sababni tuzatishni talab qiladi."
 task:
   title: "Tiklash nuqtasini tanlash"
   prompt: |
-    `restorePoint(backups, evidence, now)` funksiyasini yozing. `backups` - `{ at, verified }` ro'yxati (tartibsiz bo'lishi mumkin), `evidence` - kompromat izlari vaqtlari, `now` - hozirgi vaqt.
+    `restorePoint(backups, evidence, now)` funksiyasini yozing. `backups` - `{ at, verified }` ro'yxati (tartibsiz bo'lishi mumkin), `evidence` - buzilish izlari vaqtlari, `now` - hozirgi vaqt.
 
-    1. Kompromat boshlanishi - `evidence` ichidagi **eng erta** vaqt. Ro'yxat bo'sh bo'lsa natija `null`.
+    1. Buzilish boshlanishi - `evidence` ichidagi **eng erta** vaqt. Ro'yxat bo'sh bo'lsa natija `null`.
     2. Faqat `verified` va boshlanishdan **qat'iy oldin** olingan nusxalar yaroqli.
     3. Ulardan eng yangisini qaytaring: `{ at, lossHours }`, `lossHours` - `now` dan nusxagacha soat.
     4. Yaroqlisi bo'lmasa `null`.
@@ -107,7 +107,7 @@ task:
   solutionNotes: |
     - Eng erta iz hisobga olinadi: yangi, ertaroq dalil topilsa nuqta orqaga suriladi.
     - Filtr avval, saralash keyin: tartibsiz ro'yxatda "oxirgi element" hech narsani bildirmaydi.
-    - `verified` butunlik tekshiruvi, "zararsiz" degani emas: kompromat boshlanishi noto'g'ri baholangan bo'lsa, tekshirilgan nusxa ham buzilgan bo'lishi mumkin.
+    - `verified` butunlik tekshiruvi, "zararsiz" degani emas: buzilish boshlanishi noto'g'ri baholangan bo'lsa, tekshirilgan nusxa ham buzilgan bo'lishi mumkin.
   checklist:
     - "eng erta iz asos"
     - "tekshirilmagan nusxa tanlanmaydi"
@@ -147,7 +147,7 @@ Buzilgan hostda yoki akkaunt orqali ko'rish mumkin bo'lgan har sir buzilgan deb 
 |---|---|
 | `RC.RP-01` | tiklash hodisaga javob jarayonidan ishga tushiriladi, mas'ullar reja va kerakli ruxsatlardan xabardor |
 | `RC.RP-02` | amallar tanlanadi, qamrovi va ustuvorligi belgilanadi |
-| `RC.RP-03` | zaxira nusxa va tiklash aktivlari ishlatishdan oldin butunlik va kompromat belgisiga tekshiriladi |
+| `RC.RP-03` | zaxira nusxa va tiklash aktivlari ishlatishdan oldin butunlik va buzilish belgisiga tekshiriladi |
 | `RC.RP-04` | muhim xizmatlar to'g'ri tartibda qaytganini tasdiqlash, tiklangan tizimni kuzatish |
 | `RC.RP-05` | tiklangan aktiv ishlab chiqarishdan oldin tekshiriladi, ildiz sabab tuzatiladi |
 | `RC.RP-06` | tiklash tugashi mezon bilan e'lon qilinadi, hodisa hujjati yakunlanadi |
@@ -264,7 +264,7 @@ const backups = [
 ];
 for (const start of ["2026-03-09T20:00:00Z", "2026-03-10T01:00:00Z"]) {
   const r = soc.ir.cleanBackup(backups, start, "2026-03-11T09:00:00Z");
-  console.log(`kompromat ${start}: nusxa ${r?.at}, yo'qotiladigan oraliq ${r?.lossHours} soat`);
+  console.log(`buzilish ${start}: nusxa ${r?.at}, yo'qotiladigan oraliq ${r?.lossHours} soat`);
 }
 ```
 
@@ -281,17 +281,17 @@ jamoa: 2
   db01   6-11 soat, RTO 12: ulguradi
   fs01   6-14 soat, RTO 24: ulguradi
   app01  11-13 soat, RTO 12: ULGURMAYDI
-kompromat 2026-03-09T20:00:00Z: nusxa 2026-03-08T21:00:00Z, yo'qotiladigan oraliq 60 soat
-kompromat 2026-03-10T01:00:00Z: nusxa 2026-03-09T21:00:00Z, yo'qotiladigan oraliq 36 soat
+buzilish 2026-03-09T20:00:00Z: nusxa 2026-03-08T21:00:00Z, yo'qotiladigan oraliq 60 soat
+buzilish 2026-03-10T01:00:00Z: nusxa 2026-03-09T21:00:00Z, yo'qotiladigan oraliq 36 soat
 ```
 
 Bitta jamoada `app01` 13-soatda tayyor bo'ladi, RTO esa 12. Ikkinchi jamoa `www` ni parallel qiladi, ammo `app01` hamon kechikadi, chunki zanjir `dc01 -> db01 -> app01` ketma-ket. Qo'shimcha odam ketma-ket bog'liqlikni qisqartirmaydi: variantlar zanjirni tezlashtirish yoki `app01` ni muvaqqat rejimda ko'tarish. Buni hodisa paytida emas, rejada bilib olish kerak.
 
-Oxirgi ikki satr bitta zaxira ro'yxatidan ikki xil natija beradi. Kompromat boshlanishi 03-09 20:00 deb hisoblansa, 36 soatlik emas, 60 soatlik ma'lumot yo'qotiladi. Scoping'dagi vaqt aniqligi to'g'ridan-to'g'ri biznes narxiga aylanadi.
+Oxirgi ikki satr bitta zaxira ro'yxatidan ikki xil natija beradi. Buzilish boshlanishi 03-09 20:00 deb hisoblansa, 36 soatlik emas, 60 soatlik ma'lumot yo'qotiladi. Scoping'dagi vaqt aniqligi to'g'ridan-to'g'ri biznes narxiga aylanadi.
 
 ### Jadvaldan rejaga
 
-Model uchta narsani yashiradi va reja tuzganda ularni qo'shish kerak. Birinchisi, tekshiruv vaqti: nusxani tiklash tugashi xizmat tayyor degani emas, kompromat belgisini qidirish va egasi sinovi ham soat oladi. Ikkinchisi, muvaffaqiyatsiz urinish: nusxa buzuq chiqsa, undan oldingisiga qaytiladi va yo'qotiladigan oraliq kattalashadi. Uchinchisi, qayta kiritiladigan ma'lumot: tiklash nuqtasidan keyingi buyurtma, to'lov yoki yozuvlarni kim va qaysi manbadan tiklashi oldindan aytilsin. Hodisa paytida rahbarga aniq soat emas, taxminiy oraliq va uni o'zgartiradigan omillar aytiladi; har marra yopilganda reja yangilanadi.
+Model uchta narsani yashiradi va reja tuzganda ularni qo'shish kerak. Birinchisi, tekshiruv vaqti: nusxani tiklash tugashi xizmat tayyor degani emas, buzilish belgisini qidirish va egasi sinovi ham soat oladi. Ikkinchisi, muvaffaqiyatsiz urinish: nusxa buzuq chiqsa, undan oldingisiga qaytiladi va yo'qotiladigan oraliq kattalashadi. Uchinchisi, qayta kiritiladigan ma'lumot: tiklash nuqtasidan keyingi buyurtma, to'lov yoki yozuvlarni kim va qaysi manbadan tiklashi oldindan aytilsin. Hodisa paytida rahbarga aniq soat emas, taxminiy oraliq va uni o'zgartiradigan omillar aytiladi; har marra yopilganda reja yangilanadi.
 
 ### Mashq: tiklash nuqtasini tanlash
 
@@ -326,7 +326,7 @@ check("iz bo'lmasa nuqta tanlanmaydi", () => restorePoint(backups, [], now) === 
 
 ## Qachon qo'llamaslik kerak
 
-**"Faylni o'chirdik" bilan yopmang.** Server darajasidagi kompromatda ishonchli yo'l ko'pincha toza image'dan qayta qurish. Joyida tozalash hamma o'zgarishni bilishga tayanadi, bu esa kam uchraydigan holat.
+**"Faylni o'chirdik" bilan yopmang.** Server darajasidagi buzilishda ishonchli yo'l ko'pincha toza image'dan qayta qurish. Joyida tozalash hamma o'zgarishni bilishga tayanadi, bu esa kam uchraydigan holat.
 
 **Sababni bilmasdan tiklamang.** Xizmatni qaytarish bosimi katta bo'lsa, cheklov bilan qaytaring va qolgan xavfni rahbarga ochiq ayting.
 

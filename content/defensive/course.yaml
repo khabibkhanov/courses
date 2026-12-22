@@ -148,9 +148,9 @@ modules:
       - { n: 86, slug: containment, title: "Containment: ajratish qarori, narxi va vaqti", sources: [nist-61r3, cisa-playbooks, ms-ir-containment] }
       - { n: 87, slug: eradication-recovery, title: "Eradication va recovery: ildiz sabab, qayta tiklash va kuzatuv", sources: [nist-61r3, nist-800-184, cisa-playbooks] }
       - { n: 88, slug: ir-kommunikatsiya, title: "Hodisa kommunikatsiyasi: rahbariyat, mijozlar, regulyator va jamoa", sources: [nist-61r3, pagerduty-response, lex-cyber, lex-pdp] }
-      - { n: 89, slug: playbook-akkaunt, title: "Playbook: akkaunt kompromati", sources: [cisa-playbooks, ms-ir-token, entra-revoke, attack-t1078] }
+      - { n: 89, slug: playbook-akkaunt, title: "Playbook: akkaunt buzilishi", sources: [cisa-playbooks, ms-ir-token, entra-revoke, attack-t1078] }
       - { n: 90, slug: playbook-ransomware, title: "Playbook: ransomware hodisasi", sources: [cisa-stopransomware, nist-ir-8374, nist-800-184] }
-      - { n: 91, slug: playbook-web-server, title: "Playbook: web server kompromati", sources: [cisa-webshell, attack-t1505-003, nist-800-86] }
+      - { n: 91, slug: playbook-web-server, title: "Playbook: web server buzilishi", sources: [cisa-webshell, attack-t1505-003, nist-800-86] }
       - { n: 92, slug: playbook-cloud-kalit, title: "Playbook: sizgan cloud kaliti", sources: [aws-ir-guide, aws-revoke-sessions, aws-cloudtrail-userid, aws-compromised-key] }
       - { n: 93, slug: soar, title: "SOAR va avtomatlashtirish: idempotentlik, tasdiq va blast radius", sources: [nist-gloss-soar, cacao-20, openc2] }
       - { n: 94, slug: incident-saboqlari, title: "Hodisadan keyin: blameless tahlil, sabablar va choralar", sources: [sre-postmortem, nist-61r3, pagerduty-postmortem] }

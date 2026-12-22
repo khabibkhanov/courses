@@ -1897,3 +1897,15 @@ pysigma-filters:
   year: 2026
   kind: docs
   url: https://github.com/SigmaHQ/pySigma/blob/main/sigma/filters.py
+man-mount:
+  title: "mount(8)"
+  author: "util-linux loyihasi (man7.org nashri)"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/mount.8.html
+debian-13-notes:
+  title: "Debian 13 (trixie) Release Notes: Issues to be aware of"
+  author: "Debian Project"
+  year: 2025
+  kind: docs
+  url: https://www.debian.org/releases/trixie/release-notes/issues.html

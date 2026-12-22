@@ -31,10 +31,10 @@ quiz:
   - q: "Qoida oxirgi 1 soatlik oynada kamida 10 ta ulanish talab qiladi. Har 4 soatda ulanadigan kanal uchun natija?"
     options:
       - "Albatta topiladi"
-      - "Ko'rinmaydi: oyna va minimal son bunday davrga mos emas, uzunroq oynali alohida hisob kerak"
       - "Yuqori ball bilan chiqadi"
+      - "Ko'rinmaydi: oyna va minimal son bunday davrga mos emas, uzunroq oynali alohida hisob kerak"
       - "Faqat UDP bo'lsa topiladi"
-    answer: 1
+    answer: 2
     explain: "Oynada bitta yoki nol ulanish bo'ladi. Himoyachi qisqa va uzun oynali ikkita hisob yuritadi va kamyob yangi manzillarni alohida ko'radi."
   - q: "Ball 0.88, mijoz bitta, manzil kecha ko'rinmagan, nom yangi ro'yxatdan o'tgan toifasida. Qaysi qadam to'g'ri?"
     options:

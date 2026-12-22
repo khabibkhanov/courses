@@ -296,7 +296,7 @@ value_count  group-by src : 3 alert 203.0.113.12, 203.0.113.11, 203.0.113.13
 
 Akkaunt bo'yicha guruhlash hech narsa ko'rmadi: hujum ataylab har akkauntga oz urinish qiladi. Manba bo'yicha ikki variant bu ssenariyda bir xil natija berdi. Farq qonuniy holatda ko'rinadi: parolini o'n marta xato tergan bitta xodim `event_count` ni yoqadi, `value_count` ni yoqmaydi. Shu uchun akkauntlar xilma-xilligini sanaydigan variant tanlanadi.
 
-Uch manbaning har biri alohida alert. Agar hujum har manbadan chegaradan kam akkauntga urinsa, qoida ko'rmaydi. Himoyachi uchun yechim: `group-by` ni muhit bo'ylab umumiy belgiga (masalan noma'lum qurilma va muvaffaqiyatsiz sabab) qo'shimcha qoida qilish va umumiy muvaffaqiyatsiz kirish sonining baseline'ini kuzatish (29-dars).
+Uch manbaning har biri alohida alert. Agar hujum har manbadan chegaradan kam akkauntga urinsa, qoida ko'rmaydi. Himoyachi uchun yechim: manbaga emas, boshqa umumiy belgiga (masalan noma'lum qurilma yoki bir xil xato sababi) guruhlaydigan ikkinchi qoida qo'shish va umumiy muvaffaqiyatsiz kirish sonining baseline'ini kuzatish (29-dars).
 
 ### Oyna kengligi
 

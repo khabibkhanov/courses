@@ -119,7 +119,7 @@ Containment - "nimadir qilish" emas. U aniq savolga javob: hodisaning qaysi yo'l
 
 800-61r3 `RS.MI-01` eslatmasi containment'ni hodisaning kengayishini oldini olish deb tushuntiradi. U qo'shimcha zararni to'xtatadi va tashkilot resurslari bosib ketilmasligiga yordam beradi. Bu tozalash (eradication) emas: hujumchining izi va persistence hali joyida bo'lishi mumkin (87-dars).
 
-`RS.MI` eslatmasi amallarni oldindan mezon bilan tanlashni osonroq deb biladi: hodisa turi (cloud xizmati kompromati, foydalanuvchi endpoint'ida ransomware) va ustuvorlik omillari (85-dars) asosida. Yana bir o'lchov - chora muddati: bir necha soatda olib tashlanishi kerak bo'lgan favqulodda chora, ikki hafta ichida olib tashlanadigan vaqtinchalik chora va doimiy yechim. Muddati yozilmagan "vaqtinchalik" firewall qoidasi yillar qoladi.
+`RS.MI` eslatmasi amallarni oldindan mezon bilan tanlashni osonroq deb biladi: hodisa turi (cloud xizmati buzilishi, foydalanuvchi endpoint'ida ransomware) va ustuvorlik omillari (85-dars) asosida. Yana bir o'lchov - chora muddati: bir necha soatda olib tashlanishi kerak bo'lgan favqulodda chora, ikki hafta ichida olib tashlanadigan vaqtinchalik chora va doimiy yechim. Muddati yozilmagan "vaqtinchalik" firewall qoidasi yillar qoladi.
 
 ### Variantlar
 
@@ -167,7 +167,7 @@ Oxirgi qadam CISA playbook'idagi mantiq: yangi belgi topilmasa, containment muva
 
 r3 containment'ni ayrim hollarda avtomatlashtirishni ko'rib chiqishni aytadi (zararli faylni karantinga olish, endpoint'ni ajratilgan tarmoqqa o'tkazish) va handler qo'lda ham amal tanlay olishini tavsiya qiladi. Microsoft incident response playbook'lari ro'yxati phishing, password spray, ilova roziligi, buzilgan ilovalar va token o'g'irlash uchun aniqlash va cheklash tartiblarini beradi: ularda boshlashdan oldin yoqilishi kerak loglar va rollar alohida ko'rsatilgan. Ya'ni containment playbook'i faqat tugmalar ro'yxati emas, u oldindan kerak bo'ladigan huquqlar ro'yxati ham.
 
-### Akkaunt va cloud kompromatida
+### Akkaunt va cloud buzilishida
 
 Hamma containment host haqida emas. Akkaunt buzilganida tarmoqdan ajratadigan narsa yo'q: hujumchi istalgan joydan kiradi. Bu yerda yo'llar boshqa: yangi kirishni to'xtatish, berilgan sessiya va token'larni bekor qilish, ilovaga berilgan rozilikni olib tashlash, akkaunt yaratgan pochta qoidasi yoki yangi kalitni ko'rish. Parolni almashtirib to'xtab qolish 65-darsdagi xatoning o'zi.
 

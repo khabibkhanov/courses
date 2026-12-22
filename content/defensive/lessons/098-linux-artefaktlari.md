@@ -19,6 +19,8 @@ sources:
     note: "/proc/pid/exe havolasi va o'chirilgan faylda (deleted) qo'shimchasi"
   - id: man-unlink
     note: "ochiq fayl oxirgi deskriptor yopilguncha saqlanishi"
+  - id: debian-13-notes
+    note: "last, lastb va lastlog olib tashlangani, o'rniga wtmpdb va lastlog2"
 quiz:
   - q: "`~/.bash_history` da shubhali buyruq yo'q. Bundan nima kelib chiqadi?"
     options:

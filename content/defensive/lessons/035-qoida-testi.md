@@ -184,12 +184,14 @@ yamllint rules/
 sigma check --fail-on-error --fail-on-issues rules/
 # maqsad SIEM uchun tarjima qilinishini tekshirish
 sigma plugin install splunk
+sigma plugin install sysmon
 sigma convert -t splunk -p sysmon rules/windows/process_creation
 # toza baseline logida hech bir qoida mos kelmasligi kerak
+# (EVTX o'qish uchun: pip install 'sigma-cli[evtx]')
 sigma match --fail-on-match -e baseline/sysmon.evtx rules/windows
 ```
 
-`sigma match` log faylini qoidaga solishtiradi va `--fail-on-match` bilan moslik bo'lsa 1 kodi bilan tugaydi; sigma-cli hujjati correlation qoidalari ham qo'llanishini aytadi. Toza baseline salbiy testning keng ko'rinishi. Baselinega kirmagan kunlik ish bu yerda ko'rinmasligini yodda tuting.
+`sigma match` log faylini qoidaga solishtiradi va `--fail-on-match` bilan moslik bo'lsa 1 kodi bilan tugaydi; sigma-cli hujjati correlation qoidalari ham qo'llanishini aytadi. Toza baseline salbiy testning keng ko'rinishi. Baseline'ga kirmagan kunlik ish bu yerda ko'rinmasligini yodda tuting.
 
 `sigma convert` bosqichi qo'llab-quvvatlanmagan konstruksiyani (masalan ba'zi correlation turlarini) merge'dan oldin ochadi. Lekin tarjima bo'lgani natija to'g'riligini isbotlamaydi: maydon nomlari pipeline bilan mos kelmasa, so'rov xatosiz ishlab hech narsa topmaydi. Mumkin bo'lsa, tarjima qilingan so'rovni test indeksida namunaviy loglar ustida ham ishlating.
 

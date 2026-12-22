@@ -289,6 +289,10 @@ check("capstone'da faqat hujum chaqiruvlari", () => { const hit = soc.detect.mat
 check("boshqa kunlarning oddiy loglarida jim", () => soc.detect.match(rule, soc.day({ seed: 4, days: 3 }).events).length === 0);
 ```
 
+### Yangi qoidani ishga tushirish
+
+Hodisa tergovidan chiqqan qoida darrov navbatga paging sifatida qo'shilmaydi. Avval u sinov holatida yuradi: tabiiy fon qancha signal berishi o'lchanadi, soxta signal manbalari yoziladi, egasi va qayta ko'rish sanasi belgilanadi (35 va 36-darslar). Qoida hodisadagi aniq manzilga bog'lanmasin: `203.0.113.20` bloklangan, keyingi urinish boshqa manzildan keladi. Har qoidaning yonida ikkita regressiya namunasi saqlansin, ushlashi kerak bo'lgan va ushlamasligi kerak bo'lgan hodisa. Shunda maydon nomi yoki parser o'zgarsa, qoida jimgina o'lib qolganini test aytadi.
+
 ## Qachon qo'llamaslik kerak
 
 Har kichik hodisaga to'liq uch qatlamli hisobot yozmang. Muhim ta'sirli, yangi turdagi yoki nazoratdagi bo'shliqni ko'rsatgan hodisalarga to'liq tahlil qiling; qolganiga qisqa yozuv yetadi. Mezonni oldindan yozing.

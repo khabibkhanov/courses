@@ -1,0 +1,89 @@
+- term: telemetriya bo'shlig'i
+  aliases: []
+  uz: "Tergov savoliga javob beradigan hodisa yoki maydon yig'ilmayotgan joy. Egasi va muddati bilan yoziladi."
+  course: defensive
+  lesson: 111
+
+- term: mashq to'plami
+  aliases: []
+  uz: "Qoidani tekshiriladigan hodisadan mustaqil sinash uchun oldindan tayyorlangan nazoratli ma'lumot."
+  course: defensive
+  lesson: 111
+
+- term: hodisa kartasi
+  aliases: []
+  uz: "Hodisa bo'yicha faktlar, qarorlar, mas'ullar va ochiq savollar yuritiladigan yagona yozuv."
+  course: defensive
+  lesson: 111
+
+- term: alert hukmi
+  aliases: []
+  uz: "Tekshiruvdan keyin alertga beriladigan baho: false positive, benign true positive yoki true positive."
+  course: defensive
+  lesson: 112
+
+- term: seed obyekt
+  aliases: []
+  uz: "Scoping boshlanadigan dastlabki manzil, akkaunt yoki host."
+  course: defensive
+  lesson: 112
+
+- term: scoping filtri
+  aliases: []
+  uz: "Qamrovni kengaytirishda begona faoliyat qo'shilib ketmasligi uchun hodisalarga qo'yiladigan shart."
+  course: defensive
+  lesson: 112
+
+- term: dalil havolasi
+  aliases: []
+  uz: "Timeline satri yoki xulosani tasdiqlaydigan aniq manba yozuviga ko'rsatkich."
+  course: defensive
+  lesson: 113
+
+- term: ishonch darajasi
+  aliases: []
+  uz: "Xulosaning dalillar bilan qanchalik mustahkam tayanganini ko'rsatadigan baho."
+  course: defensive
+  lesson: 113
+
+- term: muqobil izoh
+  aliases: []
+  uz: "Kuzatilgan faktlarni boshqacha tushuntiradigan va rad etilishi yoki tasdiqlanishi kerak bo'lgan taxmin."
+  course: defensive
+  lesson: 113
+
+- term: umumiy kalit
+  aliases: []
+  uz: "Bir nechta jarayon yoki jamoa birga ishlatadigan access key. Uni to'xtatish qonuniy ishga ham ta'sir qiladi."
+  course: defensive
+  lesson: 114
+
+- term: containment to'plami
+  aliases: []
+  uz: "Hodisaning barcha chegaralash ehtiyojlarini birga yopadigan, bir oynada bajariladigan amallar ro'yxati."
+  course: defensive
+  lesson: 114
+
+- term: kuzatuv muddati
+  aliases: []
+  uz: "Javob amallaridan keyin qaytalanish belgilari alohida tekshirib turiladigan davr."
+  course: defensive
+  lesson: 114
+
+- term: rahbariyat xulosasi
+  aliases: []
+  uz: "Hisobotning texnik bo'lmagan qismi: nima bo'ldi, ta'sir, hozirgi holat va kerakli qarorlar."
+  course: defensive
+  lesson: 115
+
+- term: texnik hisobot
+  aliases: []
+  uz: "Qamrov, timeline, dalillar, xulosalar va cheklovlar tekshirsa bo'ladigan shaklda yozilgan hujjat."
+  course: defensive
+  lesson: 115
+
+- term: choralar rejasi
+  aliases: []
+  uz: "Hodisadan chiqqan har o'zgarishning egasi, muddati va o'lchovi ko'rsatilgan ro'yxati."
+  course: defensive
+  lesson: 115

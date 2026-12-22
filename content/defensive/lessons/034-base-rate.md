@@ -155,7 +155,7 @@ precision 50% uchun eng katta FPR: 0.000099
 
 Birinchi satrlarga qarang. FPR 1% bo'lganda 99 ta to'g'ri alertga qariyb 10 000 ta yolg'on alert to'g'ri keladi va precision 1% atrofida. Accuracy esa 99% - hech narsa qilmaydigan detectornikidan past, lekin ikkalasi ham "99%" ko'rinishida. Accuracy kam uchraydigan hodisa uchun yaroqsiz o'lchov.
 
-Precision'ni 50% ga yetkazish uchun FPR o'n mingdan bir atrofigacha tushishi kerak. Formula oddiy: ruxsat etiladigan `FPR = TPR * p * (1 - P) / (P * (1 - p))`, bu yerda `p` - base rate, `P` - istalgan precision. `p` juda kichik bo'lsa, chegara `p` ning o'ziga yaqinlashadi: yolg'on alertlar ulushi hujum ulushidan oshmasligi kerak.
+Precision'ni 50% ga yetkazish uchun FPR o'n mingdan bir atrofigacha tushishi kerak. Formula oddiy: ruxsat etiladigan `FPR = TPR * p * (1 - P) / (P * (1 - p))`, bu yerda `p` - base rate, `P` - istalgan precision. `P` 50% va TPR 1 ga yaqin bo'lsa, chegara `p` ning o'ziga teng atrofida: FPR base rate'dan oshmasligi kerak.
 
 Recall'ni oshirishga urinish esa bu yerda kam yordam beradi. TPR 99% dan 100% ga chiqsa, TP 99 dan 100 ga o'tadi, 9999 ta FP joyida qoladi.
 
@@ -185,7 +185,7 @@ Masalan, kuniga 300 alert, har biri 8 daqiqa, sof ish 360 daqiqa bo'lsa, 6.7, ya
 
 Haqiqiy base rate'ni hech kim aniq bilmaydi: aniqlanmagan hujumlar sanalmaydi. Shunga qaramay uni chegaralash mumkin. Birinchidan, birlikni tanlang: log yozuvi, login urinishi yoki kunlik "foydalanuvchi-kun". Ikkinchidan, maxrajni o'lchang: bir kunda shu birlikdan nechta bor. Uchinchidan, suratga o'tgan yil tasdiqlangan incidentlar sonidan boshlang va uni 10 baravar ko'p hamda 10 baravar kam deb ham hisoblab ko'ring.
 
-Agar uchala stsenariyda ham precision past chiqsa, xulosa ishonchli: FPR'ni kamaytirmasdan qoida yoqilmaydi. Agar xulosa stsenariyga qarab o'zgarsa, buni yashirmang va qoidani avval sinov rejimida ishlatib, alertlarni yorliqlab, haqiqiy precision'ni o'lchang. Teskari yo'l ham foydali: jamoa ko'ra oladigan alert sonidan kelib chiqib, ruxsat etiladigan FPR ni hisoblang. Kuniga 20 ta yolg'on alertga chidaydigan jamoa uchun 1 000 000 zararsiz hodisada FPR 2e-5 dan oshmasligi kerak.
+Agar uchala ssenariyda ham precision past chiqsa, xulosa ishonchli: FPR'ni kamaytirmasdan qoida yoqilmaydi. Agar xulosa ssenariyga qarab o'zgarsa, buni yashirmang va qoidani avval sinov rejimida ishlatib, alertlarni yorliqlab, haqiqiy precision'ni o'lchang. Teskari yo'l ham foydali: jamoa ko'ra oladigan alert sonidan kelib chiqib, ruxsat etiladigan FPR ni hisoblang. Kuniga 20 ta yolg'on alertga chidaydigan jamoa uchun 1 000 000 zararsiz hodisada FPR 2e-5 dan oshmasligi kerak.
 
 ## Misol: shovqin o'sganda precision
 

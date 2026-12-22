@@ -232,7 +232,7 @@ app01 (high): akkauntlar deploy
 fs01 (high): 31 ta akkaunt
 ```
 
-`db01` da xizmat akkaunti `deploy` va IT administrator ko'rinadi: ularning kompromati to'g'ridan-to'g'ri crown jewel'ga yo'l. `fs01` ga deyarli hamma xodim kiradi, shuning uchun uni ajratish qarori (86-darsda) ko'p odamga ta'sir qiladi. Bu loglardagi ko'rinish, ruxsatlar ro'yxati emas: hech qachon kirmagan akkauntning huquqi bo'lishi mumkin.
+`db01` da xizmat akkaunti `deploy` va IT administrator ko'rinadi: ularning buzilishi to'g'ridan-to'g'ri crown jewel'ga yo'l. `fs01` ga deyarli hamma xodim kiradi, shuning uchun uni ajratish qarori (86-darsda) ko'p odamga ta'sir qiladi. Bu loglardagi ko'rinish, ruxsatlar ro'yxati emas: hech qachon kirmagan akkauntning huquqi bo'lishi mumkin.
 
 ### Mashq: solishtirish
 

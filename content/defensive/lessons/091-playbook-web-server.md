@@ -1,7 +1,7 @@
 ---
 n: 91
 slug: playbook-web-server
-title: "Playbook: web server kompromati"
+title: "Playbook: web server buzilishi"
 summary: "Web serverda shubhali fayl yoki process ko'rinsa: dalilni saqlash, trafikdan chiqarish, shu server yetadigan sir va tizimlarni tekshirish, zaif joyni tuzatish va toza image'dan qayta deploy. Nega faylni o'chirish yetarli emas. Laboratoriyada sintetik web shell izi web va auditd loglaridan hamda fayl baseline'idan topiladi."
 duration: 50
 sources:

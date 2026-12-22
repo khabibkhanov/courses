@@ -2,7 +2,7 @@
 n: 16
 slug: ilova-loglari
 title: "Web server va ilova loglari: access log, strukturali JSON va log injection"
-summary: "nginx access log nimani yozadi va nimani yozmaydi, ilova darajasidagi strukturali JSON log, proxy ortida haqiqiy mijoz IP'si, log injection (CWE-117) va sirlarni maskalash. Laboratoriyada web server kompromati izini o'qib, bitta xavfsiz log yozuvini yasaysiz."
+summary: "nginx access log nimani yozadi va nimani yozmaydi, ilova darajasidagi strukturali JSON log, proxy ortida haqiqiy mijoz IP'si, log injection (CWE-117) va sirlarni maskalash. Laboratoriyada web server buzilishi izini o'qib, bitta xavfsiz log yozuvini yasaysiz."
 duration: 55
 sources:
   - id: nginx-log
@@ -186,7 +186,7 @@ OWASP ro'yxati bo'yicha parollar, access token'lar, sessiya identifikatorlari (k
 
 ### Buferlash va shartli yozish
 
-nginx `access_log` buffer yoki gzip bilan yozsa, ma'lumot satr buferga sig'may qolganda, `flush` muddati o'tganda yoki worker log faylini qayta ochganda diskka tushadi. `if=` sharti bilan 2xx va 3xx yozuvlarni tashlab yuborish hajmni kamaytiradi, lekin muvaffaqiyatli so'rovlarni, ya'ni aynan kompromatdan keyingi amallarni, ko'rinmas qiladi.
+nginx `access_log` buffer yoki gzip bilan yozsa, ma'lumot satr buferga sig'may qolganda, `flush` muddati o'tganda yoki worker log faylini qayta ochganda diskka tushadi. `if=` sharti bilan 2xx va 3xx yozuvlarni tashlab yuborish hajmni kamaytiradi, lekin muvaffaqiyatli so'rovlarni, ya'ni aynan buzilishdan keyingi amallarni, ko'rinmas qiladi.
 
 ### Web logdan qanday signal olinadi
 
@@ -204,7 +204,7 @@ Ilova logida kamida shu hodisalar bo'lishi foydali: kirish va chiqish (muvaffaqi
 
 ## Misol: access log nimani ko'rsatadi
 
-> **Ta'lim maqsadida.** Web server kompromati bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan; bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Real access logda IP kabi shaxsga doir ma'lumot bo'ladi: vakolat doirasida o'qing. Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Web server buzilishi bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan; bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Real access logda IP kabi shaxsga doir ma'lumot bo'ladi: vakolat doirasida o'qing. Batafsil: 2-dars.
 
 ### Unutilgan paneldagi iz
 
@@ -340,7 +340,7 @@ check("token URL'da maskalanadi", () => { const s = run({ url: "/reset?token=Zx8
 
 **XFF'ni proxy'siz yoki keng ishonch bilan ishlatmang.** Noto'g'ri sozlangan real IP qidiruvni va bloklashni mijoz tanlagan manzilga yo'naltiradi: begona (masalan hamkor) manzilni bloklab qo'yish xavfi paydo bo'ladi.
 
-**Shovqinni yozmaslik bilan yechishda ehtiyot bo'ling.** 404 va skaner trafigini tashlash qulay, lekin kompromatdan oldingi qidiruvni ham yo'qotadi. Tashlash o'rniga arzon saqlash qatlamiga yuborish mumkin (21-dars).
+**Shovqinni yozmaslik bilan yechishda ehtiyot bo'ling.** 404 va skaner trafigini tashlash qulay, lekin buzilishdan oldingi qidiruvni ham yo'qotadi. Tashlash o'rniga arzon saqlash qatlamiga yuborish mumkin (21-dars).
 
 ## Amalda nima qilish kerak
 
