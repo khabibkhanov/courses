@@ -127,7 +127,7 @@ OWASP LLM01 bo'yicha **prompt injection** - kirish matni model xatti-harakatini 
 - **direct**: foydalanuvchining o'zi modelga yozadi;
 - **indirect**: ko'rsatma model o'qiydigan tashqi kontentda (veb sahifa, fayl, xat, log) yashiringan.
 
-SOC uchun ikkinchisi muhim, chunki SOC yordamchisi aynan hujumchiga tegishli matnni o'qiydi: login nomi, user agent, fayl nomi, xat mavzusi, buyruq qatori. MITRE ATLAS bu texnikani **AML.T0051** LLM Prompt Injection deb yuritadi (.000 Direct, .001 Indirect). NIST AI 100-2e2025 taksonomiyasi ham to'g'ridan-to'g'ri va bilvosita prompt injection'ni alohida ko'rsatadi.
+SOC uchun ikkinchisi muhim, chunki SOC yordamchisi aynan hujumchiga tegishli matnni o'qiydi: login nomi, user agent, fayl nomi, xat mavzusi, buyruq qatori. MITRE ATLAS bu texnikani **AML.T0051** LLM Prompt Injection deb yuritadi (jumladan .000 Direct, .001 Indirect). NIST AI 100-2e2025 taksonomiyasi ham to'g'ridan-to'g'ri va bilvosita prompt injection'ni alohida ko'rsatadi.
 
 RAG yoki fine-tuning bu muammoni to'liq yopmaydi va ishonchli yagona usul ma'lum emas (OWASP). Shuning uchun savol "modelni aldab bo'lmaydigan qilish" emas, "aldansa nima bo'ladi".
 
@@ -162,7 +162,7 @@ NIST AI RMF (ixtiyoriy ramka) to'rt funksiyani taklif qiladi: Govern, Map, Measu
 - **Measure**: yorliqlangan ishlar to'plamida o'tkazib yuborish va noto'g'ri yopish ulushi, shu jumladan ichida ko'rsatmaga o'xshash matn bor holatlar;
 - **Manage**: kamchilik bo'lsa huquqni kamaytirish, qaytarish, hodisa sifatida ko'rib chiqish.
 
-Model, prompt yoki manba o'zgarsa to'plamni qayta o'tkazing. Bu regressiya testi (25-darsdagi qoida testlari kabi).
+Model, prompt yoki manba o'zgarsa to'plamni qayta o'tkazing. Bu regressiya testi (35-darsdagi qoida testlari kabi).
 
 ### Maxfiylik
 
@@ -275,7 +275,7 @@ Xato topilsa, uni hodisa kabi ko'rib chiqing: qancha alert shu yo'l bilan yopilg
 
 **Qonuniy asos va shartnoma bo'lmasa real logni tashqi xizmatga bermang.**
 
-**Javobni dalil deb hisobotga ko'chirmang.** Hisobotdagi har fakt manbadan tekshiriladi (95 va 102-darslar).
+**Javobni dalil deb hisobotga ko'chirmang.** Hisobotdagi har fakt manbadan tekshiriladi (95 va 103-darslar).
 
 **Tahlilchi ko'nikmasini almashtirishga urinmang.** Yangi xodim xulosani tayyor olsa, xomaki logni o'qishni o'rganmaydi.
 

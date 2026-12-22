@@ -2,7 +2,7 @@
 n: 110
 slug: karyera
 title: "Karyera: rollar, portfolio, sertifikatlar va o'z laboratoriyangiz"
-summary: "Mudofaa sohasidagi rollar (NICE Framework), xavfsiz uy laboratoriyasi, ish namunasi bo'lgan yozma tergov hisoboti, CompTIA CySA+ haqida rasmiy faktlar va halol o'sish yo'li."
+summary: "Himoya sohasidagi rollar (NICE Framework), xavfsiz uy laboratoriyasi, ish namunasi bo'lgan yozma tergov hisoboti, CompTIA CySA+ haqida rasmiy faktlar va halol o'sish yo'li."
 duration: 45
 sources:
   - id: nist-nice
@@ -193,7 +193,7 @@ soc.table(soc.q(linux, 'host=www src=203.0.113.20 "Accepted" | fields time, mess
  2026-03-02T22:06:32.348Z | Accepted password for deploy from 203.0.113.20 port 51514 ssh2
 ```
 
-Bitta manbadan 140 xato, qolganlarida uchtadan. Olti yarim daqiqada tanlash tugab, bir necha soniyadan keyin kirish bo'lgan. Vaqt UTC: Toshkentda bu 3-mart tongi soat 03:00 atrofi.
+Bitta manbadan 140 xato, boshqa manbalarda ko'pi bilan uchtadan. Olti yarim daqiqada tanlash tugab, bir necha soniyadan keyin kirish bo'lgan. Vaqt UTC: Toshkentda bu 3-mart tongi soat 03:00 atrofi.
 
 Endi xulosani yozamiz va `soc.forensics.checkReport` bilan tekshiramiz. U faqat hisobot shaklini ko'radi: xulosa to'g'riligini emas.
 
@@ -235,7 +235,7 @@ Namunaga yana ikki narsa qo'shing: darhol cheklash (sessiyani uzish, hisobni blo
 ### Portfolio nimadan iborat
 
 - bir-ikki sahifalik tergov hisoboti;
-- bitta aniqlash qoidasi, sinov ma'lumoti va noto'g'ri musbat izohi;
+- bitta aniqlash qoidasi, sinov ma'lumoti va false positive izohi;
 - bitta hardening yoki tiklash sinovi: oldin, o'zgarish, keyin;
 - o'z xatoingiz va undan saboq (blameless ruhda, 94-dars).
 
@@ -243,7 +243,7 @@ Ish joyi ma'lumoti, mijoz nomi, ichki IP va skrinshotlarni hech qachon qo'ymang.
 
 ### Sertifikat: CySA+ misoli
 
-CompTIA CySA+ V4 (CS0-004) 2026-06-23 da chiqqan. Ko'pi bilan 85 savol, 165 daqiqa, o'tish bali 750 (100-900 shkalada). Domenlar: Security Operations 34%, Vulnerability Management 26%, Incident Response and Management 24%, Reporting and Communication 16%. CompTIA 4 yilga yaqin SOC yoki zaiflik tahlilchisi tajribasini tavsiya qiladi. V3 ning inglizcha imtihoni 2026-12-22 da yopilmoqda. Ro'yxatdan o'tishdan oldin rasmiy sahifani qayta o'qing.
+CompTIA CySA+ V4 (CS0-004) 2026-06-23 da chiqqan. Ko'pi bilan 85 savol, 165 daqiqa, o'tish bali 750 (100-900 shkalada). Domenlar: Security Operations 34%, Vulnerability Management 26%, Incident Response and Management 24%, Reporting and Communication 16%. CompTIA 4 yilga yaqin SOC yoki zaiflik tahlilchisi tajribasini tavsiya qiladi. V3 ning inglizcha imtihoni uchun e'lon qilingan yopilish sanasi: 2026-12-22. Ro'yxatdan o'tishdan oldin rasmiy sahifani qayta o'qing.
 
 Boshlovchi uchun bu birinchi qadam bo'lishi shart emas. Ish e'lonlari qaysi sertifikatni so'rashini o'zingiz tekshiring; narx va talab vaqt bilan o'zgaradi.
 
@@ -269,7 +269,7 @@ check("hujjat oralig'i ruxsat", () => !review("192.0.2.5 198.51.100.9").some((x)
 
 ### Laboratoriyadan hisobotgacha: bitta hafta namunasi
 
-Muddat emas, tartib muhim. Bitta kichik loyiha quyidagicha borishi mumkin: o'z VM da auth logni markazga yuborish va soatni sinxronlash; o'zingizning akkauntingizga noto'g'ri parol kiritib, izini ko'rish; shu izga qoida yozib, zararsiz kirish bilan noto'g'ri musbatni sinash; tiklash uchun konfiguratsiyani saqlab, buzib, qaytarish; oxirida ikki sahifalik hisobot. Har qadamda nima kutgan edingiz va nima chiqdi, deb yozing. Kutilmagan natija eng qimmatli qism: parser maydonni yo'qotgani yoki soat siljigani kabi.
+Muddat emas, tartib muhim. Bitta kichik loyiha quyidagicha borishi mumkin: o'z VM da auth logni markazga yuborish va soatni sinxronlash; o'zingizning akkauntingizga noto'g'ri parol kiritib, izini ko'rish; shu izga qoida yozib, zararsiz kirish bilan false positive'ni sinash; tiklash uchun konfiguratsiyani saqlab, buzib, qaytarish; oxirida ikki sahifalik hisobot. Har qadamda nima kutgan edingiz va nima chiqdi, deb yozing. Kutilmagan natija eng qimmatli qism: parser maydonni yo'qotgani yoki soat siljigani kabi.
 
 Hisobotni bir kun o'tib qayta o'qing: notanish odam buyruq va so'rovlaringizni takrorlay oladimi? Takrorlay olmasa, u hisobot emas, eslatma.
 
@@ -294,7 +294,7 @@ Hisobotni bir kun o'tib qayta o'qing: notanish odam buyruq va so'rovlaringizni t
 
 ### Kurs xaritasi sizning portfolio'ngizda
 
-Kursda bajargan mashqlaringiz allaqachon xomashyo. Log va parsing darslaridan "qaysi maydon yo'qoldi va uni qanday topdim" degan qisqa yozuv chiqadi. Aniqlash darslaridan qoida, sinov hodisalari va noto'g'ri musbat izohi. Hodisaga javob darslaridan cheklash qarori va uning xarajati. Forensics darslaridan vaqt chizig'i va ishonch darajasi. Ularni shundayligicha ko'chirmang: o'z so'zingiz bilan, o'z laboratoriyangizdagi ma'lumotda qayta bajaring, aks holda intervyuda birinchi "nega" savolida to'xtab qolasiz.
+Kursda bajargan mashqlaringiz allaqachon xomashyo. Log va parsing darslaridan "qaysi maydon yo'qoldi va uni qanday topdim" degan qisqa yozuv chiqadi. Aniqlash darslaridan qoida, sinov hodisalari va false positive izohi. Hodisaga javob darslaridan cheklash qarori va uning xarajati. Forensics darslaridan vaqt chizig'i va ishonch darajasi. Ularni shundayligicha ko'chirmang: o'z so'zingiz bilan, o'z laboratoriyangizdagi ma'lumotda qayta bajaring, aks holda intervyuda birinchi "nega" savolida to'xtab qolasiz.
 
 Bir narsani halol yozing: nima sintetik. "Haqiqiy kompaniya hodisasi" deb ko'rsatilgan o'quv namunasi ishonchni butunlay yo'q qiladi. Sintetik ekani esa kamchilik emas, chunki baholanadigan narsa sizning usulingiz.
 

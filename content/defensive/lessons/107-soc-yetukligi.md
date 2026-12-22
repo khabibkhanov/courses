@@ -113,7 +113,7 @@ SOC yetukligi vosita sonida emas. U savolga javob: va'da qilingan ishni shu odam
 
 ### Post va odam
 
-**Post** (seat) bir vaqtda ishlayotgan bitta o'rin. Uzluksiz bitta post haftada 168 soat. Bitta xodim 40 soat ishlaydi, uning bir qismi ta'til, kasallik va o'qishga ketadi. Shuning uchun:
+**Post** (seat) bir vaqtda ishlayotgan bitta o'rin. Uzluksiz bitta post haftada 168 soat. Bitta xodim 40 soat ishlaydi, uning bir qismi ta'til, kasallik va o'qishga ketadi. Shuning uchun (kurs hisobi, standart talabi emas):
 
 ```text
 kerakli odam = post x 168 / (haftalik soat x mavjudlik)
@@ -173,7 +173,7 @@ Tashqi provayderga kuzatuv topshiriladi, mas'uliyat emas. Shartnomada yozilsin: 
 
 ### Budjet
 
-Budjet uch qatordan iborat: odam (eng katta va eng sekin o'zgaradigan), ma'lumot va vosita (hajmga bog'liq, 19 va 22-darslar), o'qish va mashq (birinchi qisqartiriladigan, natijasi kech ko'rinadigan). So'rovni bo'shliqdan boshlang: nima ko'rinmaydi yoki kechikadi, qaysi aktivga tegadi, hozirgi o'lchov qancha, xarajatdan keyin qancha bo'ladi. NICE Framework ish rollari va vazifalarni umumiy tilda nomlaydi; vakansiya va o'qish rejasini shu rollar asosida yozish "universal xavfsizlikchi" izlashdan aniqroq.
+Budjet uch qatordan iborat: odam (eng katta va eng sekin o'zgaradigan), ma'lumot va vosita (hajmga bog'liq, 21 va 22-darslar), o'qish va mashq (birinchi qisqartiriladigan, natijasi kech ko'rinadigan). So'rovni bo'shliqdan boshlang: nima ko'rinmaydi yoki kechikadi, qaysi aktivga tegadi, hozirgi o'lchov qancha, xarajatdan keyin qancha bo'ladi. NICE Framework ish rollari va vazifalarni umumiy tilda nomlaydi; vakansiya va o'qish rejasini shu rollar asosida yozish "universal xavfsizlikchi" izlashdan aniqroq.
 
 ### Darajalar va navbat tuzilmasi
 
@@ -185,7 +185,7 @@ SOC ishini bitta son bilan o'lchab bo'lmaydi. Kichik to'plam yetadi (kurs tavsiy
 
 | O'lchov | Nima ko'rsatadi | Tuzoq |
 |---|---|---|
-| Kuniga alert va noto'g'ri musbat ulushi | shovqin | qoidani o'chirib "yaxshilash" |
+| Kuniga alert va false positive ulushi | shovqin | qoidani o'chirib "yaxshilash" |
 | MTTD va MTTR (7-dars) | tezlik | o'rtacha dumni yashiradi |
 | Qoplangan manbalar ulushi | ko'rlik | manba bor, maydon yo'q |
 | Smenadagi band soat va tungi chaqiruv soni | charchoq xavfi | yashirin qo'shimcha ish yozilmaydi |

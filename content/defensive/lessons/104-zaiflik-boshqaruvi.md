@@ -170,7 +170,7 @@ Jadvalning 16 satridan bir nechtasi (kalendar kun):
 | ha | yo'q | ha | ha | 3 kun |
 | ha | yo'q | yo'q | yo'q | 60 kun |
 | yo'q | ha | ha | ha | 3 kun va forensic triage |
-| yo'q | yo'q | yo'q | yo'q | tizimning rejali yangilanishida |
+| yo'q | yo'q | yo'q | yo'q | tizimning navbatdagi rejali yirik yangilanishida |
 
 Ikki xulosa. Birinchi: CVSS balli jadvalda umuman yo'q. Ikkinchi: eng og'ir satrlarda patch yetarli emas, **forensic triage** ham talab qilinadi, ya'ni tizim allaqachon buzilmaganini tekshirish. Bu to'g'ridan-to'g'ri SOC ishi: patch eshikni yopadi, ichkariga kirib bo'lganini olib chiqmaydi.
 
@@ -282,7 +282,7 @@ check("yopiq tizimga kompensatsiya shart emas", () => vulnPlan({ ...base, expose
 
 ### Yopilganini isbotlash va istisno
 
-Zaiflik "yangilandi" degan xabar bilan yopilmaydi. Yopish dalili: qayta skan yoki versiya tekshiruvi, xizmat haqiqatan yangi versiyada qayta ishga tushgani va kerak bo'lsa kompromat izlari tekshirilgani. Eski kutubxona diskda qolib, process uni xotirada ushlab turgan bo'lishi mumkin, shuning uchun paket yangilangani yetarli emas.
+Zaiflik "yangilandi" degan xabar bilan yopilmaydi. Yopish dalili: qayta skan yoki versiya tekshiruvi, xizmat haqiqatan yangi versiyada qayta ishga tushgani va kerak bo'lsa buzilish izlari tekshirilgani. Eski kutubxona diskda qolib, process uni xotirada ushlab turgan bo'lishi mumkin, shuning uchun paket yangilangani yetarli emas.
 
 Yangilab bo'lmaydigan holat ham bo'ladi: sotuvchi tuzatish chiqarmagan, ilova eski versiyaga bog'liq. Unda istisno yoziladi: qaysi zaiflik, qaysi host, nega, qanday vaqtinchalik choralar (kirishni cheklash, xizmatni o'chirish, qo'shimcha aniqlash qoidasi), kim tasdiqlagan va qachon qayta ko'riladi. Muddatsiz istisno yo'qolgan xavf emas, unutilgan xavfdir. SOC bunday hostlarga kuchaytirilgan monitoring qo'yadi va alert kartasida zaiflikni ko'rsatadi, shunda tahlilchi shubhali harakatni boshqacha baholaydi.
 
@@ -305,7 +305,7 @@ Yangilab bo'lmaydigan holat ham bo'ladi: sotuvchi tuzatish chiqarmagan, ilova es
 | Faqat CVSS bali bo'yicha tartiblash | ekspluatatsiya va aktiv o'rni ko'rinmaydi, navbat "kritik"lar bilan to'ladi | KEV, ekspozitsiya va ta'sirni birga o'qing |
 | Skaner topgan narsani to'liq ro'yxat deb bilish | skaner ko'rmagan host va dastur navbatga tushmaydi | aktiv inventarini manbalar bilan solishtiring |
 | Yangilashni IT ga tashlab, yopilganini tekshirmaslik | muddat qog'ozda bajarilgan, host ochiq qoladi | qayta tekshiruv va dalilni talab qiling |
-| Ekspluatatsiya bo'lgan hostni faqat yangilash | hujumchi qoldirgan narsa o'chmaydi | avval kompromat baholash, keyin yangilash |
+| Ekspluatatsiya bo'lgan hostni faqat yangilash | hujumchi qoldirgan narsa o'chmaydi | avval buzilishni baholash, keyin yangilash |
 | Har CVE ga alohida ticket | egalar ko'mib tashlanadi | bir tuzatish yopadigan zaifliklarni guruhlang |
 
 ## Amalda nima qilish kerak

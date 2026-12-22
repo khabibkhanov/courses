@@ -160,7 +160,7 @@ Natijani ayblov sifatida ishlatmang: bo'shliq topish mashqning maqsadi. Kimningd
 
 ### Texnikani tanlash
 
-Ro'yxatdagi hamma texnikani sinab bo'lmaydi. Tanlov uch savoldan chiqadi: tahdid modelingizda qaysi aktyor va yo'l bor (3 va 73-darslar), qaysi aktivga tegadi va qaysi aniqlash yangi yoki yaqinda o'zgargan. Allaqachon har hafta haqiqiy alert beradigan qoidani sinashdan ko'ra, hech qachon ishlamagan jim qoidani sinash ko'proq ma'lumot beradi.
+Ro'yxatdagi hamma texnikani sinab bo'lmaydi. Tanlov uch savoldan chiqadi: tahdid modelingizda qaysi aktyor va yo'l bor (4 va 73-darslar), qaysi aktivga tegadi va qaysi aniqlash yangi yoki yaqinda o'zgargan. Allaqachon har hafta haqiqiy alert beradigan qoidani sinashdan ko'ra, hech qachon ishlamagan jim qoidani sinash ko'proq ma'lumot beradi.
 
 ## Misol: sinov natijasini qadamlarga yoyish
 

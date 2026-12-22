@@ -115,7 +115,7 @@ task:
 
 ## Muammo
 
-Juma kechasi 01:00 da `fs01` dagi fayllar ochilmay qoladi. IT administratori xotirjam: "Har kecha nusxa olamiz". Keyin ketma-ket uch narsa ma'lum bo'ladi. Zaxira serveri domen akkaunti bilan boshqarilgan va undagi nusxalar ham o'chirilgan. Bulutdagi nusxa bor, lekin uni oxirgi marta hech kim tiklab ko'rmagan. Tiklash tezligi o'lchanmagan, rahbar esa "ertalab soat 9 ga ishlaydi-mi?" deb so'raydi.
+Chorshanba kechasi 01:00 da `fs01` dagi fayllar ochilmay qoladi. IT administratori xotirjam: "Har kecha nusxa olamiz". Keyin ketma-ket uch narsa ma'lum bo'ladi. Zaxira serveri domen akkaunti bilan boshqarilgan va undagi nusxalar ham o'chirilgan. Bulutdagi nusxa bor, lekin uni oxirgi marta hech kim tiklab ko'rmagan. Tiklash tezligi o'lchanmagan, rahbar esa "ertalab soat 9 ga ishlaydimi?" deb so'raydi.
 
 Uch savolning javobi hodisadan oldin yozilgan bo'lishi kerak: qancha ma'lumot yo'qotishga rozimiz, qancha vaqtda qaytishimiz shart va buni bajara olishimizga dalil bormi. SOC uchun bu chetdagi mavzu emas: containment qarori, tiklash tartibi va "toza nusxa qaysi" savoli aynan hodisa tergoviga bog'liq.
 
@@ -315,7 +315,7 @@ check("chegaradagi nusxa olinmaydi", () => pickBackup([v("2026-04-11T02:00:00Z")
 
 Hisob chiqqanda rahbar texnik tafsilot emas, qaror so'raydi. Javobni uch raqam bilan bering: qaytish vaqti (bitta oqim yoki parallel), yo'qoladigan ma'lumot davri va bu raqamlar qaysi farazga tayanadi. Masalan: "tergov bo'yicha toza nusxa 1-mart kechasi olingan, ikki kundan ortiq yozuv yo'qoladi, uni buyurtma ilovasi va bank ko'chirmasidan qisman qayta yig'ish mumkin; bunga alohida odam va vaqt kerak". Variantlar va ularning xavfi aytiladi, tanlov xizmat egasida qoladi.
 
-Raqam va'da emas. Buzilish vaqti tergov davomida o'zgarsa, nusxa tanlovi ham o'zgaradi, shuning uchun har yangilanishda "hozircha" deb va qachon qayta aytishingizni yozing (89-darsdagi aloqa ritmi).
+Raqam va'da emas. Buzilish vaqti tergov davomida o'zgarsa, nusxa tanlovi ham o'zgaradi, shuning uchun har yangilanishda "hozircha" deb va qachon qayta aytishingizni yozing (88-darsdagi aloqa tartibi).
 
 ## Qachon qo'llamaslik kerak
 

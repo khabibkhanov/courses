@@ -12,7 +12,7 @@ sources:
   - id: aicpa-soc
     note: "SOC xizmatlari to'plami: SOC 2 xavfsizlik, mavjudlik, ishlov yaxlitligi, maxfiylik va shaxsiy hayot (privacy) bo'yicha nazoratlarni tekshiradi"
   - id: iso-27035
-    note: "ISO/IEC 27035-1:2023 rasmiy sahifasi: hodisa boshqaruvining olti bosqichi"
+    note: "ISO/IEC 27035-1:2023 rasmiy sahifasi: hodisa boshqaruvi jarayoni; besh bosqich nomi standartning ochiq mundarijasidan (5.2-5.6)"
 quiz:
   - q: "Kompaniya PCI DSS auditidan o'tdi. Qaysi xulosa to'g'ri?"
     options:
@@ -127,7 +127,7 @@ Teskari xato ham bor: audit toza o'tdi, demak xavfsizmiz. Muvofiqlik va xavfsizl
 | Doira | tashkilot belgilagan boshqaruv tizimi | karta ma'lumotini saqlaydigan, ishlaydigan, uzatadigan muhit va unga ta'sir qiladigan tizimlar | tekshirilayotgan xizmat tizimi |
 | Nimaga e'tibor | xavfni boshqarish jarayoni va tanlangan nazoratlar | aniq texnik va tashkiliy talablar | xavfsizlik, mavjudlik, ishlov yaxlitligi, maxfiylik, privacy mezonlari |
 
-**ISO/IEC 27001:2022** axborot xavfsizligi boshqaruv tizimini (ISMS) o'rnatish, yuritish va yaxshilashga talab qo'yadi (2024-yilda iqlim o'zgarishi bo'yicha kichik tuzatish chiqqan). U "shu devor bo'lsin" demaydi: xavfni baholaysiz, nazorat tanlaysiz va ishlashini ko'rsatasiz. Hodisa boshqaruvi uchun alohida qo'llanma **ISO/IEC 27035-1:2023**: tayyorgarlik, aniqlash, xabar berish, baholash, javob va saboq olish.
+**ISO/IEC 27001:2022** axborot xavfsizligi boshqaruv tizimini (ISMS) o'rnatish, yuritish va yaxshilashga talab qo'yadi (2024-yilda iqlim o'zgarishi bo'yicha kichik tuzatish chiqqan). U "shu devor bo'lsin" demaydi: xavfni baholaysiz, nazorat tanlaysiz va ishlashini ko'rsatasiz. Hodisa boshqaruvi uchun alohida qo'llanma **ISO/IEC 27035-1:2023** besh bosqichni ajratadi: rejalash va tayyorgarlik, aniqlash va xabar berish, baholash va qaror, javob, saboq olish.
 
 **SOC 2** dagi "SOC" Security Operations Center emas, System and Organization Controls. Bu auditor xizmat ko'rsatuvchining tizim tavsifi va nazoratlarini tekshirib beradigan hisobot. Mijoz uni sizga ishonish uchun o'qiydi.
 
@@ -135,7 +135,7 @@ Teskari xato ham bor: audit toza o'tdi, demak xavfsizmiz. Muvofiqlik va xavfsizl
 
 ## Chuqurroq: SOC'ga tegadigan talablar va dalil
 
-PCI DSS v4.0 dan SOC bevosita ta'minlaydigan bandlar (rasmiy SAQ D matnidan, o'z so'zimiz bilan; v4.0.1 shu versiyaning cheklangan tahriri, audit oldidan amaldagi matnni oching):
+PCI DSS v4.0 dan SOC bevosita ta'minlaydigan bandlar (rasmiy SAQ D matnidan, o'z so'zimiz bilan; v4.0 2024-12-31 da iste'moldan chiqqan, amaldagi v4.0.1 esa talab qo'shmagan va o'chirmagan cheklangan tahrir, audit oldidan aynan uning matnini oching):
 
 | Talab | Mazmuni | SOC dalili |
 |---|---|---|
